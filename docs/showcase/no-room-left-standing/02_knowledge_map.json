@@ -1,0 +1,537 @@
+{
+  "target": "There exists a bounded linear operator T on the separable Hilbert space \u2113\u00b2 with \u2016T\u2016 \u2264 1 whose only closed invariant subspaces are {0} and \u2113\u00b2 itself, so the invariant subspace problem on Hilbert space has the answer NO. Precisely: T is the norm limit of operators T\u0302_n induced by nilpotent cyclic 'blocks' (K_n, T_n) on a tower K_0 = \u2102 \u2282 K_1 \u2282 K_2 \u2282 \u2026, starting from T_0 = 0 on a single point. Each K_{n+1} is D orthogonal copies of K_n. Each T_{n+1} is T_n acting in every copy plus a structured coupling of norm at most \u03c4_{n+1}, with \u03c4_{n+1} \u2264 \u03c4_n/2, so that \u2016T \u2212 T\u0302_n\u2016 \u2264 2\u03c4_{n+1}. If a closed subspace M with {0} \u2260 M \u2260 \u2113\u00b2 were invariant, then for unit vectors \u03be \u2208 M and \u03b6 \u22a5 M we would need \u27e8q(T)\u03be, \u03b6\u27e9 = 0 for every polynomial q. The construction instead produces a polynomial q with Re\u27e8q(T)\u03be, \u03b6\u27e9 \u2265 \u03bc/2 \u2212 \u03c1_N \u2212 \u03b3_{N+1} \u2212 \u03b4_N \u2265 \u03bc/4 \u2212 \u03b4_N > 0 for N large. The viewer must leave with two beliefs: (1) the answer is no; (2) the reason is an error budget that provably never runs out: income \u03bc/2 from Reach averaged over fibers, total structural expenses \u03a3\u03b3_m \u2264 \u03bc/4, and a tail \u03b4_N that tends to 0. The film illustrates this argument and does not prove it; the verification claim is the paper's report of its Lean 4 + Mathlib development. EDGE CONVENTION used below: each edge is [prerequisite_id, dependent_id], so arrows point from foundations toward the target.",
+  "nodes": [
+    {
+      "id": "target",
+      "name": "An operator on \u2113\u00b2 with no closed invariant subspace except {0} and everything",
+      "why_needed": "This is the core claim itself: the answer to the invariant subspace problem on Hilbert space is NO.",
+      "depth": 0,
+      "assumed": false,
+      "visual_seed": "Final 3D set piece, camera in slow orbit (ambient rate \u2264 0.16) around the whole tower. Translucent slabs standing for candidate 'rooms' M appear at many tilts through the structure, and each dissolves as a gold thread (a polynomial in T) carries a coral vector out through its face. Nothing is left standing. Headline: 'No room left standing.' The tower must be captioned as a schematic: true dimensions are astronomically larger. The single point K_0 = \u2102 stays lit at the base, so the last image contains the seed: an operator with no resting place, built from zero."
+    },
+    {
+      "id": "contradiction",
+      "name": "The zero that cannot be zero: Re\u27e8q(T)\u03be, \u03b6\u27e9 \u2265 \u03bc/4 \u2212 \u03b4_N > 0",
+      "why_needed": "The target follows the instant the number invariance forces to be exactly 0 is shown to be a definite positive amount.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "THE BIG ZOOM. On the floor at z = 0, read top-down (phi = 0, theta = \u221290\u00b0), lies the multi-part MathTex 'Re \u27e8 q(T) \u03be , \u03b6 \u27e9 = 0' with \u03be coral, \u03b6 blue, q(T) gold and the 0 off-white. Everything but the 0 dims to gray. The camera dives at 3x into the counter of the 0, where the chain '\u03bc/2 \u2212 \u03c1_N \u2212 \u03b3_{N+1} \u2212 \u03b4_N \u2265 \u03bc/4 \u2212 \u03b4_N > 0' is written small in world space and resolves only on arrival. The '> 0' ignites with a glow layer (stroke copies), the enclosing 0 fractures along its stroke and falls away. Pull back to zoom = 1: the '= 0' is struck through. Caption swap: 'If M is invariant, no polynomial in T can move \u03be toward \u03b6.' then 'But we built a polynomial that moves it by at least \u03bc/4. Contradiction.'"
+    },
+    {
+      "id": "budget",
+      "name": "The error budget: income \u03bc/2, expenses \u03a3\u03b3 \u2264 \u03bc/4, tail \u03b4_N \u2192 0",
+      "why_needed": "The contradiction is exactly the statement that this budget closes with a positive remainder, so the viewer must see every constant as one segment of one bar.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "One horizontal bar on the floor, drawn in units of \u03bc (never a numeric \u03bc: it has no closed form). A gold income segment of length \u03bc/2. Olive expense segments bite in from the right with lengths computed in the scene file from the geometric bound \u03b3_m \u2264 2^(\u2212m\u22122)\u00b7\u03bc: each is half the last, and a ghost bracket marks the limit of their sum at \u03bc/4, which they approach and never cross. A gray sliver \u03b4_N is driven by a ValueTracker for N and shrinks as N advances. The remainder is a glowing gold segment that never closes. This bar is the film's central device: it should first appear empty at the Tower station, gain its income at Fibers, lose its olive slices at Splitting and Limit, and be the object found inside the 0 in the big zoom. All segment lengths come from one function in the file, shared with any number shown on screen."
+    },
+    {
+      "id": "wall",
+      "name": "Invariance is a wall: \u27e8q(T)\u03be, \u03b6\u27e9 = 0 for every polynomial q",
+      "why_needed": "The contradiction needs a precise quantity that the adversary's hypothesis pins to zero, and this is it.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "A translucent slab (the supposed room M) standing in the 3D world, labelled schematic. A coral arrow \u03be lies inside the slab; a blue arrow \u03b6 stands perpendicular on its face. Gold arcs, each a polynomial q(T) applied to \u03be, launch from \u03be and every one bends back into the slab, landing with zero shadow on \u03b6. A small readout of the \u03b6-component stays at 0. Headline before the symbols: 'Suppose a closed room exists.' Then the tension question as a caption: 'Can any polynomial in T throw \u03be over the wall?'"
+    },
+    {
+      "id": "separating_pair",
+      "name": "The separating pair: unit \u03be \u2208 M and unit \u03b6 \u22a5 M",
+      "why_needed": "The wall equation is written in terms of these two vectors, which exist exactly because M is closed, nonzero and not everything.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "Two unit arrows that keep their colors for the whole film: coral \u03be (matter, the vector trapped inside M) and blue \u03b6 (the witness outside). Show why each exists in one beat: M \u2260 {0} gives \u03be; M closed and \u2260 \u2113\u00b2 gives a nonzero perpendicular direction, hence \u03b6. Later, at Fibers, these same two arrows are the things that get projected down the tower, and their small tails outside K_N are the gray \u03b4_N."
+    },
+    {
+      "id": "polys_only",
+      "name": "Polynomials in T are the only tools: M invariant under T is invariant under every q(T)",
+      "why_needed": "It turns the single hypothesis T(M) \u2282 M into the infinite family of constraints \u27e8q(T)\u03be, \u03b6\u27e9 = 0 that the proof attacks.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "A coral vector inside the slab is hit by T and stays inside. Hit again: T\u00b2, still inside. Then scaled copies and sums: a fan of gold arrows a_0 \u03be + a_1 T\u03be + a_2 T\u00b2\u03be + \u2026 all lying in the slab. Because M is closed, limits of such fans stay inside too. Caption: 'If T cannot leave the room, neither can any polynomial in T.' Gold (interaction) is from here on the color of q(T) and of everything built from polynomials."
+    },
+    {
+      "id": "limit_pass",
+      "name": "Limit step: passing from T_N to T costs \u03b3_{N+1} and \u03b4_N",
+      "why_needed": "The polynomial is built at a finite level N, but the wall equation concerns the limit operator T, so the last two expenses of the budget are paid here.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "At the top of the tower the camera rises from level N into a hazy continuation that stands for the limit. Two things fall off the estimate as it goes: one more olive slice \u03b3_{N+1} (T differs from the level-N operator by a controlled amount on the polynomial we built), and a gray mist \u03b4_N, the part of \u03be and \u03b6 that lies outside K_N. As N increases the mist thins, tied to the same ValueTracker as the budget bar's gray sliver. Caption: 'Moving to the limit costs one more slice, plus a tail that vanishes.' One phrase in the coda may note that the Lean development uses 2\u03b4_N and a strong limit; do not dwell."
+    },
+    {
+      "id": "splitting",
+      "name": "Splitting step: glue the per-fiber operators into ONE polynomial in T_N, cost \u03c1_N = \u03a3\u03b3_m",
+      "why_needed": "Reach gives a separate good operator on each fiber, but invariance is only violated by a single polynomial in T, so the fibers must be reassembled at a controlled price.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "The ascent. From the 2^(N\u2212n) leaves of a binary tree of sign-paths, pairs of gold operators merge upward level by level: at each junction the two operators acting on the '+' and '\u2212' end slots fuse into one, using the Split power of that level. Each junction releases a small olive slice \u03b3_m that flies to the budget bar. When the tree has collapsed to a single gold strand at level N, the accumulated olive stack is labelled \u03c1_N. Caption: 'Climb back up, gluing every fiber into one polynomial.' The camera rises with the merge; this is the second half of one continuous descent-and-ascent move."
+    },
+    {
+      "id": "fibers",
+      "name": "Fibers step: Chebyshev over sign-paths, at least half are good, average \u2265 \u03bc/2",
+      "why_needed": "It supplies the income side of the budget by showing that Reach applies with full strength on at least half of the ways \u03be and \u03b6 can be pushed down to level n.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "The descent. \u03be (coral) and \u03b6 (blue) at level N are projected down a binary tree: at each level a branch '+' or '\u2212' is chosen (the maps V^\u00b1), giving 2^(N\u2212n) sign-paths s \u2208 {\u00b1}^(N\u2212n), each ending in a small pair (\u03be_s, \u03b6_s) at level n. Draw a schematic tree with a small number of levels and label it schematic. Leaves where the pair keeps enough weight in the right slots light up as 'good'; a tally computed in the file shows the good fraction is at least one half (Chebyshev: the bad paths cannot outnumber the good because the total energy is bounded). On every good leaf a gold spark of size \u2265 \u03bc appears (Reach). Averaged over all leaves: \u2265 \u03bc/2. That half-length gold bar flies to the budget as income. Caption: 'On at least half the paths, Reach delivers its full strength.'"
+    },
+    {
+      "id": "limit_operator",
+      "name": "The limit operator: T = lim T\u0302_n, \u2016T\u2016 \u2264 1, \u2016T \u2212 T\u0302_n\u2016 \u2264 2\u03c4_{n+1}",
+      "why_needed": "The target operator T only exists because the corrections added at each level form a convergent series.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "A column of correction bars beside the tower, one per level, each at most half the height of the one below (\u03c4_{n+1} \u2264 \u03c4_n/2), heights computed in the file. Stack them: the partial sums converge under a ceiling line, and the remaining gap above level n is bracketed as 2\u03c4_{n+1}. Simultaneously the operators T\u0302_n, drawn as progressively finer flow patterns on the tower, settle to a fixed pattern. Fixed-in-frame card over the set piece: \u2016T \u2212 T\u0302_n\u2016 \u2264 2\u03c4_{n+1}. Caption: 'Each correction is at most half the last, so the limit exists.' Do not claim any spectral property of T; the paper states none in scope."
+    },
+    {
+      "id": "constants_schedule",
+      "name": "The schedule of constants: \u03c4_{n+1} \u2264 \u03c4_n/2 and \u03b3_{n+1} = 24 L_n \u03c4_{n+1} \u2264 2^(\u2212n\u22123) min(\u03bc_0, \u2026, \u03bc_n), hence \u03a3_{m>n} \u03b3_m \u2264 \u03bc_n/4",
+      "why_needed": "The budget closes only because the perturbation sizes are chosen, level by level, small enough relative to every earlier Reach strength.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "A single dial per level, turned down as the tower rises. Turning the dial \u03c4_{n+1} down shrinks its olive slice \u03b3_{n+1} = 24\u00b7L_n\u00b7\u03c4_{n+1} in lockstep (show the product as one linkage: the dial drives the slice through a gear labelled 24 L_n). The slices line up as a geometric series that fits inside a quarter of the \u03bc bar. This is the answer to the viewer's fear of an epsilon-swamp: all nested constants become one linkage and one bar. Honest notes to keep on screen or in caption: \u03bc_n and L_n are existence constants (compactness, Lipschitz bound) with no closed form, so they appear as symbols and units only. The first constraint can be computed: with L_0 = 1 and \u03bc_0 = 1, \u03b3_1 = 24\u00b7\u03c4_1 \u2264 1/8 forces \u03c4_1 \u2264 1/192; compute this in the file rather than typing it."
+    },
+    {
+      "id": "tower",
+      "name": "The tower K_0 = \u2102 \u2282 K_1 \u2282 K_2 \u2282 \u2026, with the embedding b \u21a6 ([b]_0 + [b]_{D\u22121})/\u221a2 and the maps V^\u00b1",
+      "why_needed": "The limit operator, the fibers and the sign-paths all live on this nested structure, and the embedding is what makes each level sit inside the next.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "FIRST 3D SET PIECE. A self-similar structure rising from one glowing point: level 1 is D copies of the point arranged in a row or ring, level 2 is D copies of that whole arrangement, and so on, with the camera in a continuous theta sweep. The embedding is shown as the lower level reappearing split equally between the FIRST and LAST copies of the level above, each at amplitude 1/\u221a2 (compute the factor in the file): two bright end slots, dim slots between. V^+ and V^\u2212 read off the sum and difference of the two end slots; these are the '+' and '\u2212' branches of the fiber tree. Estimate (3) is one caption: 'At most half the energy sits in the two end slots.' SECONDARY ZOOM here: dive into the letter T and find it made of D copies of T_n, each made of copies of T_{n\u22121}, down to K_0 = \u2102 carrying T_0 = 0. Label: schematic; only level 1 (D = 3) is drawn at true size. Keep everything within 20 units of the frame center along the view axis."
+    },
+    {
+      "id": "intuition_dies",
+      "name": "Where finite-dimensional intuition dies: every T_n has invariant subspaces, only the limit has none",
+      "why_needed": "Without this the result feels impossible, since the viewer knows every finite matrix keeps a line; they must see that each level's invariant chain is broken by the next level's coupling.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "At level n the block's staircase of invariant subspaces is drawn in olive, solid and reassuring. Add level n+1: the coupling threads (gold, thin, of size \u03c4) run from slot j to slot j+1 and cut across every step of the old staircase, which cracks. A new, longer staircase forms at level n+1. Repeat once more, faster. Caption: 'Every finite level still has rooms. The next level breaks each one.' Then the honest line: 'Only the limit has none.' The picture shows the mechanism, not a proof that the limit has no invariant subspace; that is the job of Fibers, Splitting and Limit."
+    },
+    {
+      "id": "step",
+      "name": "Lemma 3.2, the step: S = x + \u03b5R on K \u2297 \u2102^D with S^d = \u03b5y and \u2016S \u2212 t \u2297 1\u2016 \u2264 \u03c4",
+      "why_needed": "The tower is built by applying this one step repeatedly, so its three guarantees (closeness, Reach, Split) are the whole engine of the construction.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "The watchmaker beat. D identical copies of the staircase block side by side: that is x = t \u2297 1, the old block running in every slot. Then a whisper-thin gold thread from the bottom of slot j\u22121 into slot j: the coupling. The operator y is shown by its formula (y v)_j = u_j\u00b7t\u00b7v_j + \u03c4\u00b7v_{j\u22121}: inside each slot it is the old block scaled by that slot's multiplier u_j, plus a \u03c4-sized hand-off from the previous slot. Animate a vector: run S once, it descends one step in its slot; run it d times, it reaches the bottom and reappears one slot over. Caption: 'Run the old block d times and you have moved one slot over.' Card: S^d = \u03b5y. Then (a) as a caption with the number \u03c4 shown at its true small size: 'The new operator differs from the old by at most \u03c4.' The verification that the g_ij form a basis and the filtration argument for y^D = 0 get at most one visual beat."
+    },
+    {
+      "id": "reach",
+      "name": "Reach (Lemma 3.2 b): some allowed polynomial A has Re\u27e8Av, w\u27e9 \u2265 \u03bc from slot 0 to slot D\u22121",
+      "why_needed": "This is the only source of income in the budget: a guaranteed positive amount by which a polynomial can carry first-slot weight onto last-slot weight.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "A coral vector v with visible weight in slot 0 on the left; a blue vector w with visible weight in slot D\u22121 on the far right. A gold arc built from the coupling threads carries v across all the slots and lands on w with an overlap meter reading 'at least \u03bc'. \u03bc is drawn as a gold unit length with no number: caption '\u03bc exists by compactness; it has no formula.' Gold \u03bc keeps this identity through the budget bar and the big zoom."
+    },
+    {
+      "id": "split_power",
+      "name": "Split (Lemma 3.2 c): \u2016G \u2212 A_\u2212 \u2295 0 \u2295 \u2026 \u2295 0 \u2295 A_+\u2016 \u2264 24L\u03c4",
+      "why_needed": "The Splitting step needs a single allowed polynomial that acts almost independently, with chosen operators, on the two end slots.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "The row of D slots seen top-down. Two gold spotlights fall on slot 0 and slot D\u22121 only; the middle slots stay dark. On the left end the operator A_\u2212 acts, on the right end A_+, independently. A thin olive halo of width 24\u00b7L\u00b7\u03c4 surrounds the picture: the cost of the approximation, which is the \u03b3 of that level. One-line reason as a caption: 'W_\u00b1 = \u00bd(y\u00b2 \u00b1 Sy) nearly isolates one end, and it is a polynomial in S.' The underlying fact is that the multipliers are \u22121 and +1 on the two ends and tiny in between, so combining y\u00b2 with \u00b1Sy cancels one end and keeps the other. The detailed arithmetic (6\u03c4, 3\u03c4, 9/2 \u03c4, \u03b2 = 12L\u03c4) stays in the companion paper."
+    },
+    {
+      "id": "schematic_scale",
+      "name": "True scale: D_1 = 3, but level 2 already needs D in the hundreds of millions",
+      "why_needed": "Charter rule 11 requires that the pictures not claim more than the mathematics, so the viewer must be told how far the drawn tower is from the real one.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "A counter on a fixed-in-frame card while the tower rises. Level 1: d = 1 gives D = \u03bd(d\u22121) + 2d + 1 = 3 whatever \u03bd is, so K_1 = \u2102\u00b3 is drawn exactly. Level 2: d = 3, \u03c4_2 \u2264 1/384, \u03bd \u2265 d\u00b7\u03c4^(\u2212d), D = 2\u03bd + 7. The scene file computes these from the formulas (expected: \u03bd on the order of 1.7 \u00d7 10^8 and D_2 on the order of 3.4 \u00d7 10^8, to be recomputed in the file and checked against the paper's exact recipe, not typed). The drawn level 2 shrinks to a dot beside a bar showing the true count on a log scale. Caption: 'Schematic. The real second level has hundreds of millions of copies.'"
+    },
+    {
+      "id": "multipliers",
+      "name": "Lemma 3.1, the multipliers: \u220f(1 \u2212 u_j z) \u2261 1 mod z^d with u_0 = \u22121, u_{D\u22121} = +1 and |u_j| \u2264 \u03c4 otherwise",
+      "why_needed": "The step needs slot weights that are full strength and opposite at the two ends, nearly zero in between, and yet invisible to the nilpotent block as a whole.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "The complex plane on the floor with the unit circle drawn. Two bright poles at \u22121 and +1 (blue and coral, or both gold with distinct markers) and a tight swarm of dots inside a small disc of radius \u03c4 at the origin. All points are computed in the scene file for a small case from the actual recipe: the two end factors give (1 + z)(1 \u2212 z) = 1 \u2212 z\u00b2; expand (1 \u2212 z\u00b2)^(\u22121/\u03bd) as a power series, truncate below degree d, take the reciprocals of the roots of that polynomial as multipliers, use \u03bd copies of each so the product is \u2261 (1 \u2212 z\u00b2)^(\u22121) mod z^d, and pad with 2d \u2212 1 zero multipliers, for a total of D = \u03bd(d\u22121) + 2d + 1. Then verify on screen: multiply out \u220f(1 \u2212 u_j z) numerically and show the coefficients of z^1 \u2026 z^(d\u22121) printed as computed values at machine-precision size, next to the statement '\u2261 1 mod z^d'. Why it matters, one caption: 'Since t^d = 0, the block cannot see anything beyond z^(d\u22121).' The bound h_k \u2264 1/\u03bd gets at most a caption. For the small case the swarm radius will not be tiny; state the actual computed radius rather than pretending it is \u03c4 of the real construction."
+    },
+    {
+      "id": "ideal",
+      "name": "The ideal I(t) = t\u00b2\u2102[t], its unit ball I_1(t), and the Lipschitz constant L",
+      "why_needed": "Reach and Split are statements about operators drawn from this set, and the cost of every approximation is measured by its Lipschitz constant L.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "A shelf of allowed tools: polynomials in t with no constant and no linear term (t\u00b2, t\u00b3, t\u00b2 + 5t\u2074, \u2026) as gold tokens, with the two forbidden tokens '1' and 't' grayed out and set aside. A gold sphere of radius 1 encloses the ones of operator norm \u2264 1: that is I_1(t). Caption: 'The polynomials we are allowed to use, kept at size at most 1.' ONE zoom only, on the letter L in the estimates (1): fly into L, caption 'L measures how much the tools move when the operator is nudged.' Show a nudge of size \u03c4 in the operator producing a wobble of size at most L\u00b7\u03c4 in the tool. L is an existence constant; show no number."
+    },
+    {
+      "id": "copies_slots",
+      "name": "D orthogonal copies with slots 0 \u2026 D\u22121: K \u2297 \u2102^D and t \u2297 1",
+      "why_needed": "The step, the multipliers and the embedding are all indexed by slots, so the viewer needs the picture of one space repeated D times before anything is coupled.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "The copy machine. One staircase block is stamped out D times along a line, slots numbered 0 to D\u22121 underneath, mutually orthogonal (show the copies on perpendicular decks or with a right-angle mark). A vector in the big space is a row (v_0, v_1, \u2026, v_{D\u22121}), one piece per slot. The same block runs in every slot at once: t \u2297 1. Slot 0 and slot D\u22121 get distinct, persistent markers because every later idea (embedding, Reach, Split, V^\u00b1) is about the two ends."
+    },
+    {
+      "id": "block",
+      "name": "A block: nilpotent t with t^d = 0 and a cyclic vector e, whose invariant subspaces form one chain",
+      "why_needed": "Blocks are the atoms of every level of the tower, and their single chain of invariant subspaces is what makes Reach possible and what the next level must break.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "A staircase. On the top step a glowing vector e. Apply t: it drops one step to te, then t\u00b2e, \u2026, and off the bottom step into 0 after d moves. Card: t^d = 0. The invariant subspaces are drawn as nested olive shelves: everything from step k downward is ran t^k, and the shelves ran t^0 \u2283 ran t^1 \u2283 \u2026 \u2283 0 form one chain with nothing else. Key fact (B) as one caption with one animation: pick any nonzero v; it sits at some first step k (v = t^k p(t) e with p(0) \u2260 0), and the polynomials in t applied to v fill exactly the shelf from k downward (\u2102[t]v = ran t^k). Caption: 'Every vector generates one whole shelf, nothing less.' Olive (structure) is the block's color. Why nilpotent atoms: their invariant subspaces are completely known, a single ladder, so there is nothing hidden to control."
+    },
+    {
+      "id": "seed",
+      "name": "The seed: K_0 = \u2102, T_0 = 0, the zero operator on a single point",
+      "why_needed": "The construction is an induction, and this trivial block is its base case and the film's first zero.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "One point of light on a dark floor with a large '0' beside it. It is a block with a staircase of one step: d = 1, t = 0. Hold on it longer than feels necessary. Caption: 'The whole construction starts here: the zero operator on one point.' This zero must rhyme visually (same glyph, same off-white, same framing) with the zero in the wall equation that the big zoom later dives into: the first zero is the seed, the last zero is the one that cannot hold."
+    },
+    {
+      "id": "question",
+      "name": "The invariant subspace problem: must every bounded operator on Hilbert space keep a closed room M with T(M) \u2282 M, {0} \u2260 M \u2260 H?",
+      "why_needed": "The target is a negative answer to this question, so the viewer must hold its exact statement, including the words 'closed' and 'nontrivial'.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "The warm finite room of the opening falls away: the floor grid extends to the horizon and the axes multiply past counting. A translucent slab hangs in the space with the dare as a headline: 'Must every operator on Hilbert space keep a closed room?' Define the room with one image: vectors inside the slab are hit by T and land inside the slab again. 'Closed' gets one caption: 'A room that contains its own limits.' The door metaphor from the brief: a locked door everyone assumed opened inward."
+    },
+    {
+      "id": "history",
+      "name": "One beat of history: Enflo and Read on Banach spaces, Lomonosov's positive theorem, Hilbert space unresolved; 2023 preprints announcing the opposite",
+      "why_needed": "It tells the viewer why the question mattered and meets, in one neutral caption, the fact that others have announced a different conclusion.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "A constellation, felt and not lectured: three or four points of light with names fading in and out around the hanging slab. 'Enflo, Read: counterexamples on Banach spaces, including \u2113\u00b9.' 'Lomonosov: commuting with a compact operator forces an invariant subspace.' Optionally 'Argyros\u2013Haydon' as a single name. At the center, unlit: 'Hilbert space'. One neutral caption, no adjectives: 'In 2023, preprints by Enflo and by Neville announced the opposite conclusion.' No biography, no ranking of significance, no reception."
+    },
+    {
+      "id": "honesty_lean",
+      "name": "The honest coda: what the paper reports as checked, what the film is, what is schematic",
+      "why_needed": "A claim this large from an AI-authored paper is only watchable if the film states plainly what it shows, what it does not prove, and where the verification claim comes from.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "After the final orbit the camera settles and fixed-in-frame cards replace one another, never stacked. Card 1: 'theorem not_ISP : \u00ac ISP' and the name onL2, with the caption 'The paper reports a Lean 4 + Mathlib formalization: no sorry, axioms propext, Classical.choice, Quot.sound only, two independent kernel-export checkers.' Phrase it as the paper's report, not the film's own verification. Card 2, the honesty card: 'This film is a map of the argument, not the proof.' 'The pictures are schematics: the true dimensions are astronomically large.' '\u03bc and L exist by compactness; they have no formula.' One phrase on the Lean deviations (strong limit of T_n P_n, 2\u03b4_N) at most. Card 3, lineage in one sentence: the construction was inspired by shift-like blocks in OpenAI's October 2026 hyperinvariant-subspace work, with commuting projections replaced by small couplings. End on the lit seed point."
+    },
+    {
+      "id": "finite_eigen",
+      "name": "Every matrix has an eigenvector, so every finite-dimensional operator keeps an invariant line",
+      "why_needed": "It is the comfort the film opens with and the intuition the question extends to infinite dimensions.",
+      "depth": 9,
+      "assumed": true,
+      "visual_seed": "A small warm world: a 3D cloud of arrows is stirred by a matrix, everything swirls, and one line through the origin stays put, glowing. Headline: 'Every finite machine leaves some room untouched.' A nod, a few seconds, no derivation."
+    },
+    {
+      "id": "hilbert_basics",
+      "name": "\u2113\u00b2, inner product, orthogonality, bounded operator, operator norm, norm limits",
+      "why_needed": "The question, the separating pair, the tower's orthogonal copies and the convergence of T\u0302_n are all stated in this language.",
+      "depth": 9,
+      "assumed": true,
+      "visual_seed": "Infinitely many perpendicular axes receding into the dark, a vector as a sequence of fading bar heights whose squares sum to a finite total. An operator as a flow that stretches no vector by more than a fixed factor. Shown only as the backdrop when the floor falls away; captions carry it for the general viewer."
+    },
+    {
+      "id": "poly_of_operator",
+      "name": "Polynomials of an operator: q(T) = a_0 + a_1 T + a_2 T\u00b2 + \u2026, and congruence of polynomials mod z^d",
+      "why_needed": "Blocks, the ideal, the multipliers and the wall equation are all written with polynomials applied to operators.",
+      "depth": 9,
+      "assumed": true,
+      "visual_seed": "A machine with a crank: one turn is T, two turns T\u00b2, and a recipe card mixing the outputs with coefficients. 'Mod z^d' is a guillotine that chops off every term from z^d upward. A nod inside the Blocks and Multipliers stations, not a lesson."
+    },
+    {
+      "id": "geometric_series",
+      "name": "Geometric series: halving terms have a finite sum, and the tail after n terms is at most the last term kept",
+      "why_needed": "Both the existence of the limit T and the bound \u03a3\u03b3_m \u2264 \u03bc/4 are geometric series.",
+      "depth": 9,
+      "assumed": true,
+      "visual_seed": "A bar repeatedly cut in half, the pieces laid end to end, never passing a marked line. The same image is reused twice, for the \u03c4 column at the Tower and for the olive slices of the budget, so the viewer recognises one idea doing two jobs."
+    },
+    {
+      "id": "chebyshev",
+      "name": "Chebyshev/Markov counting: if the average of nonnegative quantities is bounded, most of them cannot be large",
+      "why_needed": "The Fibers step uses it to guarantee that at least half of the sign-paths are good.",
+      "depth": 9,
+      "assumed": true,
+      "visual_seed": "A row of jars sharing a fixed total of sand: at most half of them can hold more than twice the average. Flash it as a one-line caption at the fiber tree: 'A fixed total cannot overload most of the paths.'"
+    },
+    {
+      "id": "compactness_nod",
+      "name": "A continuous positive function on a compact set has a positive minimum",
+      "why_needed": "It is the reason the Reach strength \u03bc exists as a definite positive number even though no formula for it is available.",
+      "depth": 9,
+      "assumed": true,
+      "visual_seed": "A landscape over a closed, bounded region that never touches the ground: its lowest point is still a definite height above zero, and that height is \u03bc. Used for one caption at Reach: '\u03bc is the lowest point of a landscape that never touches zero.' The full continuity and compactness argument is out of scope."
+    }
+  ],
+  "edges": [
+    [
+      "finite_eigen",
+      "question"
+    ],
+    [
+      "hilbert_basics",
+      "question"
+    ],
+    [
+      "question",
+      "history"
+    ],
+    [
+      "question",
+      "target"
+    ],
+    [
+      "poly_of_operator",
+      "block"
+    ],
+    [
+      "poly_of_operator",
+      "polys_only"
+    ],
+    [
+      "poly_of_operator",
+      "ideal"
+    ],
+    [
+      "poly_of_operator",
+      "multipliers"
+    ],
+    [
+      "seed",
+      "block"
+    ],
+    [
+      "block",
+      "ideal"
+    ],
+    [
+      "block",
+      "copies_slots"
+    ],
+    [
+      "block",
+      "multipliers"
+    ],
+    [
+      "block",
+      "intuition_dies"
+    ],
+    [
+      "hilbert_basics",
+      "copies_slots"
+    ],
+    [
+      "copies_slots",
+      "step"
+    ],
+    [
+      "multipliers",
+      "step"
+    ],
+    [
+      "ideal",
+      "reach"
+    ],
+    [
+      "ideal",
+      "split_power"
+    ],
+    [
+      "compactness_nod",
+      "reach"
+    ],
+    [
+      "step",
+      "reach"
+    ],
+    [
+      "step",
+      "split_power"
+    ],
+    [
+      "multipliers",
+      "split_power"
+    ],
+    [
+      "step",
+      "intuition_dies"
+    ],
+    [
+      "seed",
+      "tower"
+    ],
+    [
+      "step",
+      "tower"
+    ],
+    [
+      "copies_slots",
+      "tower"
+    ],
+    [
+      "tower",
+      "schematic_scale"
+    ],
+    [
+      "multipliers",
+      "schematic_scale"
+    ],
+    [
+      "constants_schedule",
+      "schematic_scale"
+    ],
+    [
+      "reach",
+      "constants_schedule"
+    ],
+    [
+      "split_power",
+      "constants_schedule"
+    ],
+    [
+      "geometric_series",
+      "constants_schedule"
+    ],
+    [
+      "tower",
+      "limit_operator"
+    ],
+    [
+      "constants_schedule",
+      "limit_operator"
+    ],
+    [
+      "geometric_series",
+      "limit_operator"
+    ],
+    [
+      "hilbert_basics",
+      "limit_operator"
+    ],
+    [
+      "limit_operator",
+      "intuition_dies"
+    ],
+    [
+      "question",
+      "polys_only"
+    ],
+    [
+      "question",
+      "separating_pair"
+    ],
+    [
+      "hilbert_basics",
+      "separating_pair"
+    ],
+    [
+      "polys_only",
+      "wall"
+    ],
+    [
+      "separating_pair",
+      "wall"
+    ],
+    [
+      "limit_operator",
+      "wall"
+    ],
+    [
+      "tower",
+      "fibers"
+    ],
+    [
+      "reach",
+      "fibers"
+    ],
+    [
+      "chebyshev",
+      "fibers"
+    ],
+    [
+      "separating_pair",
+      "fibers"
+    ],
+    [
+      "fibers",
+      "splitting"
+    ],
+    [
+      "split_power",
+      "splitting"
+    ],
+    [
+      "constants_schedule",
+      "splitting"
+    ],
+    [
+      "splitting",
+      "limit_pass"
+    ],
+    [
+      "limit_operator",
+      "limit_pass"
+    ],
+    [
+      "separating_pair",
+      "limit_pass"
+    ],
+    [
+      "fibers",
+      "budget"
+    ],
+    [
+      "splitting",
+      "budget"
+    ],
+    [
+      "limit_pass",
+      "budget"
+    ],
+    [
+      "constants_schedule",
+      "budget"
+    ],
+    [
+      "budget",
+      "contradiction"
+    ],
+    [
+      "wall",
+      "contradiction"
+    ],
+    [
+      "contradiction",
+      "target"
+    ],
+    [
+      "intuition_dies",
+      "target"
+    ],
+    [
+      "schematic_scale",
+      "honesty_lean"
+    ],
+    [
+      "history",
+      "honesty_lean"
+    ],
+    [
+      "target",
+      "honesty_lean"
+    ]
+  ],
+  "spine": [
+    "finite_eigen",
+    "question",
+    "seed",
+    "block",
+    "ideal",
+    "copies_slots",
+    "multipliers",
+    "step",
+    "reach",
+    "split_power",
+    "tower",
+    "constants_schedule",
+    "limit_operator",
+    "intuition_dies",
+    "polys_only",
+    "separating_pair",
+    "wall",
+    "fibers",
+    "splitting",
+    "limit_pass",
+    "budget",
+    "contradiction",
+    "target",
+    "honesty_lean"
+  ]
+}

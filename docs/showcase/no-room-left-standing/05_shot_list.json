@@ -1,0 +1,4045 @@
+{
+  "shots": [
+    {
+      "beat": 1,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "headline_A1",
+      "params": {
+        "text": "Does every machine keep a room it never leaves?",
+        "font_size": 72,
+        "fixed_in_frame": true,
+        "fade_in": 0.8,
+        "hold": 2.4,
+        "fade_out": 0.8,
+        "camera_start": {
+          "phi": 0,
+          "theta": -90,
+          "zoom": 1.0,
+          "frame_center": "S1"
+        },
+        "conventions": {
+          "stations": {
+            "S1": [
+              0,
+              0,
+              0
+            ],
+            "S2": [
+              18,
+              0,
+              0
+            ],
+            "S3": [
+              36,
+              0,
+              0
+            ],
+            "S4": [
+              54,
+              0,
+              0
+            ],
+            "S5": [
+              72,
+              0,
+              0
+            ],
+            "S6": [
+              90,
+              0,
+              0
+            ],
+            "S7": [
+              108,
+              0,
+              0
+            ],
+            "S8": [
+              126,
+              0,
+              0
+            ],
+            "S9": [
+              144,
+              0,
+              0
+            ],
+            "S10": [
+              162,
+              0,
+              0
+            ],
+            "S11": [
+              180,
+              0,
+              0
+            ],
+            "S12": [
+              198,
+              0,
+              0
+            ],
+            "S13": [
+              198,
+              16,
+              0
+            ],
+            "S14": [
+              214,
+              16,
+              0
+            ],
+            "S15": [
+              214,
+              0,
+              0
+            ],
+            "S16": "same point as S12: act 16 returns to the wall",
+            "S17": [
+              198,
+              -18,
+              0
+            ],
+            "S18": [
+              216,
+              -18,
+              0
+            ],
+            "S19": [
+              234,
+              -18,
+              0
+            ]
+          },
+          "seconds": "Timeline is the plain sum of seconds. A CAPTION with sync=with_next fades in over 0.5 s and is read during the following shot.",
+          "angles": "phi and theta are in degrees. Top-down reading pose is phi 0, theta -90. Rest pose between zooms is phi 18, theta -90.",
+          "transit": "Each act opens with a HEADLINE, then ONE move_camera (the RETURN_2D or TILT_3D that follows). The headline stays up during that flight and fades in its last 0.6 s. The station being left fades inside the same call via added_anims and is removed.",
+          "set_piece": "From the landing of a TILT_3D until the next RETURN_2D, begin_ambient_camera_rotation(rate=0.05) is running. ORBIT shots raise the rate for the featured action. A BEAT inside a set piece stills the action only; the drift continues.",
+          "cards": "position card_top means one fixed-in-frame formula on a dark plate (#0c0c0b, opacity 0.85) at the top edge. A new card replaces the old one. A card may carry one computed readout line on the same plate.",
+          "captions": "Fixed-in-frame lower third, italic, font_size 30, colour #faf9f5. A new caption replaces the old one. A caption persists until replaced or until its formula leaves.",
+          "floor_formulas": "World-space multi-argument MathTex at z=0, scaled to width at most 11.5, coloured per the dossier glossary.",
+          "zoom_style": "On ZOOM_IN or TERM_TOUR: the other parts dim to opacity 0.25, the target takes its identity colour plus a glow layer of two stroke copies, and the camera goes to phi 0, theta -90.",
+          "text_budget": "Never more than one headline, or one formula (floor or card) plus one caption. Geometry carries no text labels; captions carry every number."
+        }
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 2,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "F01_finite_eigen on the floor",
+      "params": {
+        "position": "S1+(0,0.4,0)",
+        "animation": "Write",
+        "run_time": 1.2,
+        "colors": "B olive, phi coral, lambda gray"
+      },
+      "formula_id": "F01_finite_eigen",
+      "seconds": 1.5
+    },
+    {
+      "beat": 3,
+      "act_number": 1,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "In a finite space, some line always stays put.",
+      "formula_id": "F01_finite_eigen",
+      "seconds": 3.0
+    },
+    {
+      "beat": 4,
+      "act_number": 1,
+      "verb": "TILT_3D",
+      "target": "set piece 1: the fading bars of a square-summable vector",
+      "params": {
+        "phi": 62,
+        "theta": -60,
+        "zoom": 0.9,
+        "frame_center": "S1+(2.5,0,1.2)",
+        "run_time": 3.0,
+        "added_anims": "FadeOut F01_finite_eigen and its caption. LaggedStart GrowFromEdge of 24 coral columns along +x, heights BAR_UNIT*x_k with x_k = 1/(k+1) from one function, opacity falling with k.",
+        "note": "Heights are computed. The row continues past the last drawn bar as a fading dotted line."
+      },
+      "seconds": 3.5
+    },
+    {
+      "beat": 5,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "F01_square_summable on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "FadeIn",
+        "readout": "Partial sum of the squares, ticking up toward math.pi**2/6, formatted to three decimals from the file."
+      },
+      "formula_id": "F01_square_summable",
+      "seconds": 1.5
+    },
+    {
+      "beat": 6,
+      "act_number": 1,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Hilbert space: infinitely many directions, squared lengths with a finite total.",
+      "formula_id": "F01_square_summable",
+      "seconds": 3.0
+    },
+    {
+      "beat": 7,
+      "act_number": 1,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "sync": "with_next"
+      },
+      "caption_text": "Only the squares must add up. Here they total pi squared over six.",
+      "formula_id": "F01_square_summable",
+      "seconds": 0.5
+    },
+    {
+      "beat": 8,
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "bars_l2",
+      "params": {
+        "rate": 0.08,
+        "run_time": 3.5,
+        "action": "A thin gray square grows on top of each bar (area x_k squared) and the squares slide into one finite pile whose height is the computed partial sum."
+      },
+      "seconds": 3.5
+    },
+    {
+      "beat": 9,
+      "act_number": 1,
+      "verb": "RETURN_2D",
+      "target": "station 1 floor",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S1",
+        "run_time": 2.2,
+        "added_anims": "FadeOut the bars, the card and the caption."
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 10,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "F01_isp_statement on the floor",
+      "params": {
+        "position": "S1",
+        "animation": "Write, LaggedStart by part",
+        "run_time": 1.3
+      },
+      "formula_id": "F01_isp_statement",
+      "seconds": 1.5
+    },
+    {
+      "beat": 11,
+      "act_number": 1,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "note": "The word closed lives only in the caption. Do not drop it."
+      },
+      "caption_text": "Must every operator keep a closed room, neither nothing nor everything?",
+      "formula_id": "F01_isp_statement",
+      "seconds": 3.0
+    },
+    {
+      "beat": 12,
+      "act_number": 1,
+      "verb": "TERM_TOUR",
+      "target": "F01_isp_statement: the room, then the keeping",
+      "params": {
+        "stops": [
+          {
+            "part_index": 2,
+            "zoom": 2.6,
+            "move": 1.4,
+            "hold": 2.1
+          },
+          {
+            "part_index": 8,
+            "zoom": 2.6,
+            "move": 1.4,
+            "hold": 2.1
+          }
+        ],
+        "phi": 0,
+        "theta": -90,
+        "glow_color": "#788c5d"
+      },
+      "caption_text": [
+        "The room: a closed subspace that contains its own limits.",
+        "Whatever starts inside the room lands inside the room."
+      ],
+      "formula_id": "F01_isp_statement",
+      "part_index": [
+        2,
+        8
+      ],
+      "seconds": 7.0
+    },
+    {
+      "beat": 13,
+      "act_number": 1,
+      "verb": "PULL_BACK",
+      "target": "F01_isp_statement whole",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S1",
+        "run_time": 1.5,
+        "restore_opacity": true
+      },
+      "formula_id": "F01_isp_statement",
+      "seconds": 1.5
+    },
+    {
+      "beat": 14,
+      "act_number": 1,
+      "verb": "BEAT",
+      "target": "the question hangs",
+      "params": {
+        "wait": 1.0
+      },
+      "seconds": 1.0
+    },
+    {
+      "beat": 15,
+      "act_number": 2,
+      "verb": "HEADLINE",
+      "target": "headline_A2",
+      "params": {
+        "text": "We start from nothing.",
+        "font_size": 76,
+        "fade_in": 0.7,
+        "hold": 2.8
+      },
+      "seconds": 3.5
+    },
+    {
+      "beat": 16,
+      "act_number": 2,
+      "verb": "RETURN_2D",
+      "target": "transit to station 2",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S2",
+        "run_time": 2.5,
+        "added_anims": "FadeOut station 1. The headline fades in the last 0.6 s."
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 17,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "F02_seed on the floor, with the planted zero",
+      "params": {
+        "position": "S2",
+        "build": "Parts 0 to 5 are ordinary MathTex about 0.9 units tall. Part 6 is replaced by make_zero(): MathTex('0') in #faf9f5 scaled to height ZERO_H = 3.0 world units, a monumental glyph placed right of the equals sign. Keep it addressable as part 6. Total width at most 12.",
+        "prop": "One small glowing olive point at S2+(-4.2,1.9,0) stands for K_0, a single complex line.",
+        "animation": "Write the left side, then DrawBorderThenFill the zero over 1.2 s."
+      },
+      "formula_id": "F02_seed",
+      "seconds": 2.0
+    },
+    {
+      "beat": 18,
+      "act_number": 2,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Level zero: one point of light, and the machine that sends everything to nothing.",
+      "formula_id": "F02_seed",
+      "seconds": 3.0
+    },
+    {
+      "beat": 19,
+      "act_number": 2,
+      "verb": "ZOOM_IN",
+      "target": "the planted zero",
+      "params": {
+        "zoom": 2.4,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "zero.get_center()",
+        "run_time": 2.4,
+        "hold": 0.6,
+        "plant": "Store ZERO_FRAMING = zoom 2.4 centred on the glyph. Beat 177 must reuse this constant exactly."
+      },
+      "formula_id": "F02_seed",
+      "part_index": 6,
+      "seconds": 3.0
+    },
+    {
+      "beat": 20,
+      "act_number": 2,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Remember this zero. The whole proof is built on it.",
+      "formula_id": "F02_seed",
+      "seconds": 3.0
+    },
+    {
+      "beat": 21,
+      "act_number": 2,
+      "verb": "BEAT",
+      "target": "the zero fills the frame",
+      "params": {
+        "wait": 1.0
+      },
+      "seconds": 1.0
+    },
+    {
+      "beat": 22,
+      "act_number": 2,
+      "verb": "PULL_BACK",
+      "target": "F02_seed whole",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S2",
+        "run_time": 2.0
+      },
+      "formula_id": "F02_seed",
+      "seconds": 2.0
+    },
+    {
+      "beat": 23,
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "headline_A3",
+      "params": {
+        "text": "A block is a staircase that ends in nothing.",
+        "font_size": 68,
+        "fade_in": 0.7,
+        "hold": 2.8
+      },
+      "seconds": 3.5
+    },
+    {
+      "beat": 24,
+      "act_number": 3,
+      "verb": "TILT_3D",
+      "target": "set piece 2: the staircase",
+      "params": {
+        "phi": 60,
+        "theta": -50,
+        "zoom": 0.95,
+        "frame_center": "S3+(0,1.5,1.2)",
+        "run_time": 3.0,
+        "added_anims": "FadeOut station 2. LaggedStart of STAIR_D = 5 olive Prisms at S3+(0,1.5,0), step i at height (STAIR_D-1-i)*STEP_H. A coral arrow e stands on the top step.",
+        "note": "Step positions are computed from the index. The staircase shows the order of the basis, not angles."
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 25,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "F03_nilpotent on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "FadeIn",
+        "note": "Keep this card styling as a reusable function. It is recalled in beat 69."
+      },
+      "formula_id": "F03_nilpotent",
+      "seconds": 1.5
+    },
+    {
+      "beat": 26,
+      "act_number": 3,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Each turn of the block moves the vector one step down.",
+      "formula_id": "F03_nilpotent",
+      "seconds": 2.5
+    },
+    {
+      "beat": 27,
+      "act_number": 3,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "sync": "with_next"
+      },
+      "caption_text": "After d turns it has fallen off the bottom. Nothing is left.",
+      "formula_id": "F03_nilpotent",
+      "seconds": 0.5
+    },
+    {
+      "beat": 28,
+      "act_number": 3,
+      "verb": "ORBIT",
+      "target": "staircase",
+      "params": {
+        "rate": 0.08,
+        "run_time": 5.0,
+        "action": "The coral arrow hops down one step per turn, STAIR_D hops of 0.8 s. On the last hop it leaves the bottom step and fades to nothing. Each step it leaves pulses olive."
+      },
+      "seconds": 5.0
+    },
+    {
+      "beat": 29,
+      "act_number": 3,
+      "verb": "RETURN_2D",
+      "target": "station 3 floor, staircase seen in plan",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S3",
+        "run_time": 2.2,
+        "added_anims": "FadeOut the card. The staircase stays; in plan it reads as a strip of five tiles across the top of the frame. The coral arrow returns to the top tile."
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 30,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "F03_descent on the floor apron",
+      "params": {
+        "position": "S3+(0,-2.2,0)",
+        "animation": "Write, LaggedStart left to right in step with a coral dot crossing the tiles"
+      },
+      "formula_id": "F03_descent",
+      "seconds": 1.5
+    },
+    {
+      "beat": 31,
+      "act_number": 3,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The staircase shows the order of the basis, not right angles.",
+      "formula_id": "F03_descent",
+      "seconds": 3.0
+    },
+    {
+      "beat": 32,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "F03_descent into F03_shelves",
+      "params": {
+        "why": "The chain of vectors becomes the chain of rooms. Each arrow becomes an inclusion sign.",
+        "animation": "ReplacementTransform",
+        "run_time": 1.6,
+        "added_anims": "Nested olive brackets appear over the tile strip, one per shelf: the tiles from step k to the bottom, for each k."
+      },
+      "formula_id": "F03_shelves",
+      "seconds": 2.0
+    },
+    {
+      "beat": 33,
+      "act_number": 3,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "A block has exactly d plus one rooms, nested like shelves.",
+      "formula_id": "F03_shelves",
+      "seconds": 3.0
+    },
+    {
+      "beat": 34,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "F03_shelves into F03_fact_B",
+      "params": {
+        "why": "From the list of rooms to the reason the list is complete.",
+        "animation": "FadeTransform",
+        "run_time": 1.3,
+        "added_anims": "All brackets fade but one. A coral dot v sits on its first tile."
+      },
+      "formula_id": "F03_fact_B",
+      "seconds": 1.5
+    },
+    {
+      "beat": 35,
+      "act_number": 3,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Any vector, cranked through every recipe, fills one whole shelf.",
+      "formula_id": "F03_fact_B",
+      "seconds": 3.0
+    },
+    {
+      "beat": 36,
+      "act_number": 3,
+      "verb": "TERM_TOUR",
+      "target": "F03_fact_B: the recipes, then the shelf",
+      "params": {
+        "stops": [
+          {
+            "part_index": 0,
+            "zoom": 2.6,
+            "move": 1.4,
+            "hold": 2.1,
+            "glow_color": "#d4a27f"
+          },
+          {
+            "part_index": 3,
+            "zoom": 2.6,
+            "move": 1.4,
+            "hold": 2.1,
+            "glow_color": "#788c5d"
+          }
+        ],
+        "phi": 0,
+        "theta": -90,
+        "side_action": "At the second stop the bracket fills olive from the tile of v to the bottom."
+      },
+      "caption_text": [
+        "All polynomials in t: every recipe made from turns of the crank.",
+        "Only the first non-zero step matters. Size is irrelevant."
+      ],
+      "formula_id": "F03_fact_B",
+      "part_index": [
+        0,
+        3
+      ],
+      "seconds": 7.0
+    },
+    {
+      "beat": 37,
+      "act_number": 3,
+      "verb": "PULL_BACK",
+      "target": "F03_fact_B whole, staircase strip above",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S3",
+        "run_time": 1.5
+      },
+      "formula_id": "F03_fact_B",
+      "seconds": 1.5
+    },
+    {
+      "beat": 38,
+      "act_number": 3,
+      "verb": "BEAT",
+      "target": "one ladder, nothing hidden",
+      "params": {
+        "wait": 0.8
+      },
+      "seconds": 0.8
+    },
+    {
+      "beat": 39,
+      "act_number": 4,
+      "verb": "HEADLINE",
+      "target": "headline_A4",
+      "params": {
+        "text": "Lay many copies side by side.",
+        "font_size": 76,
+        "fade_in": 0.7,
+        "hold": 2.8
+      },
+      "seconds": 3.5
+    },
+    {
+      "beat": 40,
+      "act_number": 4,
+      "verb": "TILT_3D",
+      "target": "set piece: a row of staircases",
+      "params": {
+        "phi": 58,
+        "theta": -65,
+        "zoom": 0.85,
+        "frame_center": "S4+(0,1.2,1.0)",
+        "run_time": 3.0,
+        "added_anims": "FadeOut station 3. LaggedStart of N_DRAWN = 7 staircases along x at S4+(x_j,1.2,0), built by the staircase function of act 3. Small gray right-angle marks sit between neighbours. A coral ring lies under slot 0 and a blue ring under the last slot.",
+        "note": "N_DRAWN is a drawn schematic count of D. The two end rings are persistent markers; reuse the same ring function through act 14."
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 41,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "F04_copies on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "FadeIn"
+      },
+      "formula_id": "F04_copies",
+      "seconds": 1.5
+    },
+    {
+      "beat": 42,
+      "act_number": 4,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "D copies of the old space, side by side and mutually perpendicular.",
+      "formula_id": "F04_copies",
+      "seconds": 3.0
+    },
+    {
+      "beat": 43,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "F04_same_block_everywhere on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "The new card replaces the old one with a FadeTransform of the plate contents."
+      },
+      "formula_id": "F04_same_block_everywhere",
+      "seconds": 1.5
+    },
+    {
+      "beat": 44,
+      "act_number": 4,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "sync": "with_next"
+      },
+      "caption_text": "The same block runs in every slot. Nothing is coupled yet.",
+      "formula_id": "F04_same_block_everywhere",
+      "seconds": 0.5
+    },
+    {
+      "beat": 45,
+      "act_number": 4,
+      "verb": "ORBIT",
+      "target": "row of staircases",
+      "params": {
+        "rate": 0.07,
+        "run_time": 3.5,
+        "action": "A coral token on every staircase steps down in unison, two steps, each slot on its own ladder. No token crosses between slots."
+      },
+      "seconds": 3.5
+    },
+    {
+      "beat": 46,
+      "act_number": 4,
+      "verb": "RETURN_2D",
+      "target": "station 4 floor, row in plan",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S4",
+        "run_time": 2.2,
+        "added_anims": "FadeOut the card. The staircases stay as seven tile strips in plan with the coral and blue rings."
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 47,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "F04_row_vector on the floor apron",
+      "params": {
+        "position": "S4+(0,-2.4,0)",
+        "animation": "Write",
+        "colors": "v and v_0 coral, v_{D-1} blue"
+      },
+      "formula_id": "F04_row_vector",
+      "seconds": 1.5
+    },
+    {
+      "beat": 48,
+      "act_number": 4,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "One vector is a row of pieces, one per slot.",
+      "formula_id": "F04_row_vector",
+      "seconds": 2.5
+    },
+    {
+      "beat": 49,
+      "act_number": 4,
+      "verb": "TERM_TOUR",
+      "target": "F04_row_vector: first piece, then last piece",
+      "params": {
+        "stops": [
+          {
+            "part_index": 3,
+            "zoom": 2.6,
+            "move": 1.3,
+            "hold": 1.7,
+            "glow_color": "#d97757"
+          },
+          {
+            "part_index": 9,
+            "zoom": 2.6,
+            "move": 1.5,
+            "hold": 1.5,
+            "glow_color": "#6a9bcc"
+          }
+        ],
+        "phi": 0,
+        "theta": -90,
+        "side_action": "The matching ring pulses in the row above at each stop. The pan between the stops crosses the whole formula so the viewer feels the two ends."
+      },
+      "caption_text": [
+        "Its piece in the first slot. Coral marks this end.",
+        "Its piece in the last slot. Blue marks that end."
+      ],
+      "formula_id": "F04_row_vector",
+      "part_index": [
+        3,
+        9
+      ],
+      "seconds": 6.0
+    },
+    {
+      "beat": 50,
+      "act_number": 4,
+      "verb": "PULL_BACK",
+      "target": "F04_row_vector whole under the row",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S4",
+        "run_time": 1.5
+      },
+      "formula_id": "F04_row_vector",
+      "seconds": 1.5
+    },
+    {
+      "beat": 51,
+      "act_number": 4,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Each piece is itself a vector: one staircase's worth.",
+      "formula_id": "F04_row_vector",
+      "seconds": 2.5
+    },
+    {
+      "beat": 52,
+      "act_number": 4,
+      "verb": "BEAT",
+      "target": "the two rings glow",
+      "params": {
+        "wait": 0.6
+      },
+      "seconds": 0.6
+    },
+    {
+      "beat": 53,
+      "act_number": 5,
+      "verb": "HEADLINE",
+      "target": "headline_A5",
+      "params": {
+        "text": "Give every copy a weight: two shouts, many whispers.",
+        "font_size": 66,
+        "fade_in": 0.8,
+        "hold": 3.2
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 54,
+      "act_number": 5,
+      "verb": "RETURN_2D",
+      "target": "transit to station 5",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S5",
+        "run_time": 2.5,
+        "added_anims": "FadeOut station 4."
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 55,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "F05_weights on the floor and the weight plane below it",
+      "params": {
+        "position": "formula at S5+(0,2.7,0); complex plane disc centred at S5+(0,-0.7,0), unit circle radius PLANE_R = 2.6",
+        "build": "Small case from file functions: d = 5, tau = 1/2, nu = math.ceil(d*tau**(-d)), D = slot_count(d, nu). Build g with exact Fractions, take numpy.roots, take reciprocals. Plot the coral pole at -1, the blue pole at +1, the gold whisper points at their computed positions, a gray dot at 0 for the padding zeros, and a thin gold dashed circle of radius tau.",
+        "animation": "Write the formula. Poles pop first, then LaggedStart of the whisper points.",
+        "note": "The plane has no text labels. The caption carries multiplicities and radius."
+      },
+      "formula_id": "F05_weights",
+      "seconds": 2.5
+    },
+    {
+      "beat": 56,
+      "act_number": 5,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "format_from": "d of the small case, spelled from the file constant"
+      },
+      "caption_text": "Illustration only: block size five, not a level of the real tower.",
+      "formula_id": "F05_weights",
+      "seconds": 3.0
+    },
+    {
+      "beat": 57,
+      "act_number": 5,
+      "verb": "TERM_TOUR",
+      "target": "F05_weights: loud pole, opposite pole, whispers",
+      "params": {
+        "stops": [
+          {
+            "part_index": 0,
+            "zoom": 2.5,
+            "move": 1.3,
+            "hold": 1.7,
+            "glow_color": "#d97757"
+          },
+          {
+            "part_index": 2,
+            "zoom": 2.5,
+            "move": 1.3,
+            "hold": 1.7,
+            "glow_color": "#6a9bcc"
+          },
+          {
+            "part_index": 4,
+            "zoom": 2.5,
+            "move": 1.3,
+            "hold": 1.7,
+            "glow_color": "#d4a27f"
+          }
+        ],
+        "phi": 0,
+        "theta": -90,
+        "side_action": "The matching plane object pulses at each stop; it is out of frame during the zoom and its glow is still decaying on the pull-back."
+      },
+      "caption_text": [
+        "The first slot gets weight minus one: a loud pole.",
+        "The last slot gets plus one: the opposite pole.",
+        "Every middle slot gets a whisper, no larger than tau."
+      ],
+      "formula_id": "F05_weights",
+      "part_index": [
+        0,
+        2,
+        4
+      ],
+      "seconds": 9.0
+    },
+    {
+      "beat": 58,
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "F05_weights whole above the plane",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S5",
+        "run_time": 1.5
+      },
+      "formula_id": "F05_weights",
+      "seconds": 1.5
+    },
+    {
+      "beat": 59,
+      "act_number": 5,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "template": "{n_points} points, each repeated {nu} times. Radius {radius:.3f}, below tau {tau}.",
+        "format_from": "len of the distinct non-zero lambdas, nu, max(abs(lam)), tau. Cross-check only: 4, 160, 0.237, 0.5.",
+        "side_action": "The whisper points pulse together, then a gold ring of the computed radius flashes inside the tau circle."
+      },
+      "caption_text": "Four points, each repeated 160 times. Radius 0.237, below tau 0.5.",
+      "formula_id": "F05_weights",
+      "seconds": 3.0
+    },
+    {
+      "beat": 60,
+      "act_number": 5,
+      "verb": "TRANSFORM",
+      "target": "F05_weights into F05_slot_count",
+      "params": {
+        "why": "The three kinds of weight become the three terms of the count.",
+        "animation": "ReplacementTransform",
+        "run_time": 1.3
+      },
+      "formula_id": "F05_slot_count",
+      "seconds": 1.5
+    },
+    {
+      "beat": 61,
+      "act_number": 5,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "template": "Whispers, silent zeros, two loud ends: {D} slots in this small case.",
+        "format_from": "slot_count(d, nu). Cross-check only: 651."
+      },
+      "caption_text": "Whispers, silent zeros, two loud ends: 651 slots in this small case.",
+      "formula_id": "F05_slot_count",
+      "seconds": 3.0
+    },
+    {
+      "beat": 62,
+      "act_number": 5,
+      "verb": "TRANSFORM",
+      "target": "F05_slot_count into F05_recipe",
+      "params": {
+        "why": "From how many slots to why these weights were chosen.",
+        "animation": "FadeTransform",
+        "run_time": 1.3
+      },
+      "formula_id": "F05_recipe",
+      "seconds": 1.5
+    },
+    {
+      "beat": 63,
+      "act_number": 5,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The two poles and the whispers cancel, as far as the block sees.",
+      "formula_id": "F05_recipe",
+      "seconds": 3.0
+    },
+    {
+      "beat": 64,
+      "act_number": 5,
+      "verb": "TILT_3D",
+      "target": "set piece: the coefficient skyline and the guillotine",
+      "params": {
+        "phi": 60,
+        "theta": -75,
+        "zoom": 0.9,
+        "frame_center": "S5+(0,-0.7,1.0)",
+        "run_time": 2.8,
+        "added_anims": "FadeOut F05_recipe and the plane. Raise one column per degree 0 to 8 of the multiplied-out product of (1 - u_j z), spaced along x. Degree 0 is an off-white column of height COEF_UNIT. Degrees 1 to d-1 are drawn at their true computed size, which is flat. Higher degrees are gray columns at their true signed heights; the first non-zero chopped term points down.",
+        "note": "Every height comes from the numpy product. Nothing is typed. A thin vertical gray blade waits above the gap between degree d-1 and degree d."
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 65,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "F05_multiplier_identity on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "FadeIn",
+        "readout": "The absolute values of coefficients 1 to d-1 in scientific notation, printed from the file as computed."
+      },
+      "formula_id": "F05_multiplier_identity",
+      "seconds": 1.5
+    },
+    {
+      "beat": 66,
+      "act_number": 5,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Below degree d the product is exactly one. Printed leftovers are rounding error.",
+      "formula_id": "F05_multiplier_identity",
+      "seconds": 3.0
+    },
+    {
+      "beat": 67,
+      "act_number": 5,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "sync": "with_next",
+        "template": "The chopped term is not small: {c:.3f}. The block just cannot see it.",
+        "format_from": "The first non-zero coefficient at degree d or above. Cross-check only: -0.336 at degree 6."
+      },
+      "caption_text": "The chopped term is not small: -0.336. The block just cannot see it.",
+      "formula_id": "F05_multiplier_identity",
+      "seconds": 0.5
+    },
+    {
+      "beat": 68,
+      "act_number": 5,
+      "verb": "ORBIT",
+      "target": "coefficient skyline",
+      "params": {
+        "rate": 0.08,
+        "run_time": 4.5,
+        "action": "The blade falls between degree d-1 and degree d. The columns beyond it stay at full true height but lose colour to 30 percent gray; they are not shrunk. The first non-zero chopped column pulses once to show its size.",
+        "card_readout": "Swap the readout to the computed chopped coefficient."
+      },
+      "seconds": 4.5
+    },
+    {
+      "beat": 69,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "F03_nilpotent recalled on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "The act 3 card returns in its original styling and replaces the identity card."
+      },
+      "formula_id": "F03_nilpotent",
+      "seconds": 1.5
+    },
+    {
+      "beat": 70,
+      "act_number": 5,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Since t to the d is zero, the block is blind beyond it.",
+      "formula_id": "F03_nilpotent",
+      "seconds": 2.5
+    },
+    {
+      "beat": 71,
+      "act_number": 5,
+      "verb": "BEAT",
+      "target": "blade down, skyline drifting",
+      "params": {
+        "wait": 0.8,
+        "note": "The action stills; the ambient drift continues."
+      },
+      "seconds": 0.8
+    },
+    {
+      "beat": 72,
+      "act_number": 6,
+      "verb": "HEADLINE",
+      "target": "headline_A6",
+      "params": {
+        "text": "Now tie the copies together with a whisper-thin thread.",
+        "font_size": 66,
+        "fade_in": 0.8,
+        "hold": 3.2
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 73,
+      "act_number": 6,
+      "verb": "TILT_3D",
+      "target": "set piece: the wired row",
+      "params": {
+        "phi": 60,
+        "theta": -70,
+        "zoom": 0.85,
+        "frame_center": "S6+(0,1.2,1.0)",
+        "run_time": 3.0,
+        "added_anims": "FadeOut station 5. Build N_DRAWN staircases as in act 4, with the coral and blue end rings. A thin gold thread runs from the bottom step of each column to the top step of the next, drawn with LaggedStart Create.",
+        "note": "The columns are the g-basis columns of the dossier, not the slots. The thread stroke is the thinnest line in the film."
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 74,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "F06_S on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "FadeIn",
+        "colors": "S and t tensor 1 olive; epsilon and R gold"
+      },
+      "formula_id": "F06_S",
+      "seconds": 1.5
+    },
+    {
+      "beat": 75,
+      "act_number": 6,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The new operator: the old block everywhere, plus one small link.",
+      "formula_id": "F06_S",
+      "seconds": 3.0
+    },
+    {
+      "beat": 76,
+      "act_number": 6,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "sync": "with_next"
+      },
+      "caption_text": "Schematic: down a column, then across the thread to the next.",
+      "formula_id": "F06_S",
+      "seconds": 0.5
+    },
+    {
+      "beat": 77,
+      "act_number": 6,
+      "verb": "ORBIT",
+      "target": "wired row",
+      "params": {
+        "rate": 0.09,
+        "run_time": 5.5,
+        "action": "One coral token walks down column 0 step by step, rides the gold thread to the top of column 1 and dims slightly at the jump for the factor epsilon, walks down again and jumps again. The threads it has used stay lit."
+      },
+      "seconds": 5.5
+    },
+    {
+      "beat": 78,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "F06_S_power on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "Replaces the F06_S card."
+      },
+      "formula_id": "F06_S_power",
+      "seconds": 1.5
+    },
+    {
+      "beat": 79,
+      "act_number": 6,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Run the new operator d times and you have moved one column over.",
+      "formula_id": "F06_S_power",
+      "seconds": 3.0
+    },
+    {
+      "beat": 80,
+      "act_number": 6,
+      "verb": "RETURN_2D",
+      "target": "station 6 floor, wired row in plan",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S6",
+        "run_time": 2.2,
+        "added_anims": "FadeOut the card and the token. Tile strips and gold threads remain in plan."
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 81,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "F06_y on the floor apron",
+      "params": {
+        "position": "S6+(0,-2.4,0)",
+        "animation": "Write"
+      },
+      "formula_id": "F06_y",
+      "seconds": 1.5
+    },
+    {
+      "beat": 82,
+      "act_number": 6,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The slot-mover y: each slot's weighted block, plus a hand-off.",
+      "formula_id": "F06_y",
+      "seconds": 3.0
+    },
+    {
+      "beat": 83,
+      "act_number": 6,
+      "verb": "TERM_TOUR",
+      "target": "F06_y: the weight, then the thread",
+      "params": {
+        "stops": [
+          {
+            "part_index": 2,
+            "zoom": 2.7,
+            "move": 1.3,
+            "hold": 1.7,
+            "glow_color": "#788c5d"
+          },
+          {
+            "part_index": 5,
+            "zoom": 2.7,
+            "move": 1.3,
+            "hold": 1.7,
+            "glow_color": "#d4a27f"
+          }
+        ],
+        "phi": 0,
+        "theta": -90
+      },
+      "caption_text": [
+        "That slot's own weight from the last act.",
+        "The thread: a hand-off of true size tau."
+      ],
+      "formula_id": "F06_y",
+      "part_index": [
+        2,
+        5
+      ],
+      "seconds": 6.0
+    },
+    {
+      "beat": 84,
+      "act_number": 6,
+      "verb": "PULL_BACK",
+      "target": "F06_y whole under the wired row",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S6",
+        "run_time": 1.5
+      },
+      "formula_id": "F06_y",
+      "seconds": 1.5
+    },
+    {
+      "beat": 85,
+      "act_number": 6,
+      "verb": "TRANSFORM",
+      "target": "F06_y into F06_guarantee_a",
+      "params": {
+        "why": "From how the wiring is built to the one guarantee the film keeps from it.",
+        "animation": "FadeTransform",
+        "run_time": 1.3
+      },
+      "formula_id": "F06_guarantee_a",
+      "seconds": 1.5
+    },
+    {
+      "beat": 86,
+      "act_number": 6,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The wired machine differs from the unwired one by at most tau.",
+      "formula_id": "F06_guarantee_a",
+      "seconds": 3.0
+    },
+    {
+      "beat": 87,
+      "act_number": 6,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "side_action": "In plan the threads light in sequence and the seven strips flash once as a single long ladder."
+      },
+      "caption_text": "Tiny in size. Yet D short ladders become one long ladder.",
+      "formula_id": "F06_guarantee_a",
+      "seconds": 3.0
+    },
+    {
+      "beat": 88,
+      "act_number": 6,
+      "verb": "BEAT",
+      "target": "one ladder",
+      "params": {
+        "wait": 0.8
+      },
+      "seconds": 0.8
+    },
+    {
+      "beat": 89,
+      "act_number": 7,
+      "verb": "HEADLINE",
+      "target": "headline_A7",
+      "params": {
+        "text": "Reach: one tool can always carry the first end to the last.",
+        "font_size": 64,
+        "fade_in": 0.8,
+        "hold": 3.2
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 90,
+      "act_number": 7,
+      "verb": "RETURN_2D",
+      "target": "transit to station 7",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S7",
+        "run_time": 2.5,
+        "added_anims": "FadeOut station 6."
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 91,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "F07_allowed_tools on the floor and the tool shelf below",
+      "params": {
+        "position": "formula at S7+(0,2.5,0); tool shelf at S7+(0,-0.8,0)",
+        "build": "A gold circle is the plan view of the unit sphere of tools. Unlabelled gold dots inside it are allowed tools. Two gray dots outside it are the excluded constant and the first power.",
+        "animation": "Write the formula, Create the circle, LaggedStart the dots.",
+        "note": "The circle is a schematic of the norm condition. The dots carry no labels."
+      },
+      "formula_id": "F07_allowed_tools",
+      "seconds": 2.0
+    },
+    {
+      "beat": 92,
+      "act_number": 7,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Allowed tools: polynomials in S starting at the second power, size at most one.",
+      "formula_id": "F07_allowed_tools",
+      "seconds": 3.0
+    },
+    {
+      "beat": 93,
+      "act_number": 7,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "side_action": "The two gray dots outside the circle pulse; part 3 of the formula takes its gold glow without a camera move."
+      },
+      "caption_text": "No constant term, no first power. The gold sphere is a schematic.",
+      "formula_id": "F07_allowed_tools",
+      "part_index": 3,
+      "seconds": 2.5
+    },
+    {
+      "beat": 94,
+      "act_number": 7,
+      "verb": "TRANSFORM",
+      "target": "F07_allowed_tools into F07_reach",
+      "params": {
+        "why": "From the shelf of tools to what one tool from it can do.",
+        "animation": "FadeTransform",
+        "run_time": 1.6,
+        "added_anims": "The tool shelf slides out. A row of N_DRAWN slot tiles appears at S7+(0,-0.8,0) with the coral and blue end rings. A coral arrow v stands in slot 0, a blue arrow w in the last slot. One gold dot leaves the shelf and stretches into a gold arc from v to w."
+      },
+      "formula_id": "F07_reach",
+      "seconds": 2.0
+    },
+    {
+      "beat": 95,
+      "act_number": 7,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Reach: some allowed tool carries v onto w by a definite amount.",
+      "formula_id": "F07_reach",
+      "seconds": 3.0
+    },
+    {
+      "beat": 96,
+      "act_number": 7,
+      "verb": "TERM_TOUR",
+      "target": "F07_reach: v, w, mu",
+      "params": {
+        "stops": [
+          {
+            "part_index": 3,
+            "zoom": 2.6,
+            "move": 1.3,
+            "hold": 1.7,
+            "glow_color": "#d97757"
+          },
+          {
+            "part_index": 5,
+            "zoom": 2.6,
+            "move": 1.3,
+            "hold": 1.7,
+            "glow_color": "#6a9bcc"
+          },
+          {
+            "part_index": 8,
+            "zoom": 2.8,
+            "move": 1.3,
+            "hold": 1.7,
+            "glow_color": "#d4a27f"
+          }
+        ],
+        "phi": 0,
+        "theta": -90,
+        "side_action": "At the mu stop a gold bar of length MU_LEN draws itself under the slot row. It is the film's unit of income and has no number."
+      },
+      "caption_text": [
+        "A vector with real weight in the first slot.",
+        "A vector with real weight in the last slot.",
+        "A definite positive amount. It exists; it has no formula."
+      ],
+      "formula_id": "F07_reach",
+      "part_index": [
+        3,
+        5,
+        8
+      ],
+      "seconds": 9.0
+    },
+    {
+      "beat": 97,
+      "act_number": 7,
+      "verb": "PULL_BACK",
+      "target": "F07_reach whole, slot row and gold unit bar",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S7",
+        "run_time": 1.5
+      },
+      "formula_id": "F07_reach",
+      "seconds": 1.5
+    },
+    {
+      "beat": 98,
+      "act_number": 7,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "side_action": "The pair v, w is redrawn at two other tilts, and each time a different gold arc joins them."
+      },
+      "caption_text": "The tool depends on the pair. Mu is a length, never a number.",
+      "formula_id": "F07_reach",
+      "seconds": 3.0
+    },
+    {
+      "beat": 99,
+      "act_number": 7,
+      "verb": "BEAT",
+      "target": "the gold unit bar",
+      "params": {
+        "wait": 0.8
+      },
+      "seconds": 0.8
+    },
+    {
+      "beat": 100,
+      "act_number": 8,
+      "verb": "HEADLINE",
+      "target": "headline_A8",
+      "params": {
+        "text": "Split: one tool can work on both ends and nothing between.",
+        "font_size": 64,
+        "fade_in": 0.8,
+        "hold": 3.2
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 101,
+      "act_number": 8,
+      "verb": "RETURN_2D",
+      "target": "transit to station 8",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S8",
+        "run_time": 2.5,
+        "added_anims": "FadeOut station 7."
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 102,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "F08_isolator on the floor and a slot row below",
+      "params": {
+        "position": "formula at S8+(0,2.5,0); slot row of N_DRAWN tiles at S8+(0,-0.8,0) with coral and blue end rings",
+        "animation": "Write"
+      },
+      "formula_id": "F08_isolator",
+      "seconds": 2.0
+    },
+    {
+      "beat": 103,
+      "act_number": 8,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Two tools, built from S alone, each nearly isolates one end.",
+      "formula_id": "F08_isolator",
+      "seconds": 3.0
+    },
+    {
+      "beat": 104,
+      "act_number": 8,
+      "verb": "TERM_TOUR",
+      "target": "F08_isolator: y squared, S y, what survives",
+      "params": {
+        "stops": [
+          {
+            "part_index": 4,
+            "zoom": 2.5,
+            "move": 1.4,
+            "hold": 1.9,
+            "glow_color": "#788c5d"
+          },
+          {
+            "part_index": 6,
+            "zoom": 2.5,
+            "move": 1.4,
+            "hold": 1.9,
+            "glow_color": "#788c5d"
+          },
+          {
+            "part_index": 9,
+            "zoom": 2.5,
+            "move": 1.5,
+            "hold": 1.9,
+            "glow_color": "#d4a27f"
+          }
+        ],
+        "phi": 0,
+        "theta": -90,
+        "side_action": "In the slot row, stop one lights both end tiles gold. Stop two keeps the last tile gold and turns the first tile dark. Stop three shows the sum: the last tile bright, the first tile cancelled, the middle tiles faint but not black."
+      },
+      "caption_text": [
+        "The slot-mover twice: both ends count plus one.",
+        "Once more with S: the ends count plus one and minus one.",
+        "What survives: the old block squared, on one end only."
+      ],
+      "formula_id": "F08_isolator",
+      "part_index": [
+        4,
+        6,
+        9
+      ],
+      "seconds": 10.0
+    },
+    {
+      "beat": 105,
+      "act_number": 8,
+      "verb": "PULL_BACK",
+      "target": "F08_isolator whole above the slot row",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S8",
+        "run_time": 1.5
+      },
+      "formula_id": "F08_isolator",
+      "seconds": 1.5
+    },
+    {
+      "beat": 106,
+      "act_number": 8,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "side_action": "The row alternates once: blue end lit for plus, coral end lit for minus."
+      },
+      "caption_text": "Plus keeps the last slot. Minus keeps the first. Nearly, not exactly.",
+      "formula_id": "F08_isolator",
+      "seconds": 3.0
+    },
+    {
+      "beat": 107,
+      "act_number": 8,
+      "verb": "TRANSFORM",
+      "target": "F08_isolator into F08_L_meaning",
+      "params": {
+        "why": "The word nearly has a price. This formula names what sets the price.",
+        "animation": "FadeTransform",
+        "run_time": 1.3,
+        "added_anims": "A gold tool dot sits on the row. A small olive gear appears beside it."
+      },
+      "formula_id": "F08_L_meaning",
+      "seconds": 1.5
+    },
+    {
+      "beat": 108,
+      "act_number": 8,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "side_action": "The tool dot wobbles with amplitude proportional to a ValueTracker tau times a drawn gear ratio."
+      },
+      "caption_text": "Nudge the operator by tau; a tool wobbles by at most L tau.",
+      "formula_id": "F08_L_meaning",
+      "seconds": 3.0
+    },
+    {
+      "beat": 109,
+      "act_number": 8,
+      "verb": "ZOOM_IN",
+      "target": "the stiffness constant L",
+      "params": {
+        "zoom": 2.8,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "part.get_center()",
+        "run_time": 1.8,
+        "glow_color": "#788c5d",
+        "note": "This is the only zoom on L in the film."
+      },
+      "formula_id": "F08_L_meaning",
+      "part_index": 2,
+      "seconds": 2.0
+    },
+    {
+      "beat": 110,
+      "act_number": 8,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The stiffness of the block. It exists; the film shows no number.",
+      "formula_id": "F08_L_meaning",
+      "seconds": 2.5
+    },
+    {
+      "beat": 111,
+      "act_number": 8,
+      "verb": "PULL_BACK",
+      "target": "F08_L_meaning whole",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S8",
+        "run_time": 1.5
+      },
+      "formula_id": "F08_L_meaning",
+      "seconds": 1.5
+    },
+    {
+      "beat": 112,
+      "act_number": 8,
+      "verb": "TRANSFORM",
+      "target": "F08_L_meaning into F08_split",
+      "params": {
+        "why": "With the price named, the guarantee can be stated.",
+        "animation": "FadeTransform",
+        "run_time": 1.7,
+        "build": "Part 6 of the formula is formatted from the file constant SPLIT_CONST.",
+        "added_anims": "In the slot row a gold tool glyph settles on the first tile and another on the last, with the middle tiles empty. A single gold dot G hovers above the row. An olive halo breathes around G."
+      },
+      "formula_id": "F08_split",
+      "seconds": 2.0
+    },
+    {
+      "beat": 113,
+      "act_number": 8,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Split: one allowed tool nearly equals any chosen pair of end tools.",
+      "formula_id": "F08_split",
+      "seconds": 3.0
+    },
+    {
+      "beat": 114,
+      "act_number": 8,
+      "verb": "ZOOM_IN",
+      "target": "the wish: a tool on each end, zeros between",
+      "params": {
+        "zoom": 2.2,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "part.get_center()",
+        "run_time": 1.8,
+        "glow_color": "#d4a27f"
+      },
+      "formula_id": "F08_split",
+      "part_index": 3,
+      "seconds": 2.0
+    },
+    {
+      "beat": 115,
+      "act_number": 8,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The wish: one chosen tool on each end, nothing between.",
+      "formula_id": "F08_split",
+      "seconds": 2.5
+    },
+    {
+      "beat": 116,
+      "act_number": 8,
+      "verb": "PULL_BACK",
+      "target": "F08_split whole, halo visible",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S8",
+        "run_time": 1.5
+      },
+      "formula_id": "F08_split",
+      "seconds": 1.5
+    },
+    {
+      "beat": 117,
+      "act_number": 8,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "template": "One uniform price for every choice: {SPLIT_CONST} L tau. The olive halo.",
+        "side_action": "The end tools swap for two others and the halo does not change size."
+      },
+      "caption_text": "One uniform price for every choice: 24 L tau. The olive halo.",
+      "formula_id": "F08_split",
+      "seconds": 3.0
+    },
+    {
+      "beat": 118,
+      "act_number": 8,
+      "verb": "BEAT",
+      "target": "the halo",
+      "params": {
+        "wait": 0.8
+      },
+      "seconds": 0.8
+    },
+    {
+      "beat": 119,
+      "act_number": 9,
+      "verb": "HEADLINE",
+      "target": "headline_A9",
+      "params": {
+        "text": "Repeat the step forever and a tower grows.",
+        "font_size": 70,
+        "fade_in": 0.8,
+        "hold": 3.2
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 120,
+      "act_number": 9,
+      "verb": "TILT_3D",
+      "target": "set piece: the tower",
+      "params": {
+        "phi": 65,
+        "theta": -60,
+        "zoom": 0.8,
+        "frame_center": "S9+(0,1.0,2.2)",
+        "run_time": 3.0,
+        "added_anims": "FadeOut station 8. Level 0 is one olive point on the floor at S9+(0,1,0). Level 1 is exactly slot_count(1, any nu) = 3 points at height LEVEL_H: coral-ringed, gray, blue-ringed, for the weights -1, 0, +1. Level 2 at height 2*LEVEL_H is a handful of faint triples trailing off both ways into dotted lines. Thin olive struts join each level to the first and last slot of the next.",
+        "note": "Level 1 is exact. Level 2 is a schematic and its dotted ends say so."
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 121,
+      "act_number": 9,
+      "verb": "SHOW",
+      "target": "F09_tower on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "FadeIn"
+      },
+      "formula_id": "F09_tower",
+      "seconds": 1.5
+    },
+    {
+      "beat": 122,
+      "act_number": 9,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "One point, then exactly three, then a level far too big to draw.",
+      "formula_id": "F09_tower",
+      "seconds": 3.0
+    },
+    {
+      "beat": 123,
+      "act_number": 9,
+      "verb": "SHOW",
+      "target": "F09_embedding on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "Replaces the tower card.",
+        "colors": "b and the slot-0 copy coral; the last-slot copy blue; the root-two factor gray"
+      },
+      "formula_id": "F09_embedding",
+      "seconds": 1.5
+    },
+    {
+      "beat": 124,
+      "act_number": 9,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "sync": "with_next"
+      },
+      "caption_text": "A lower vector splits equally between the first and last slots.",
+      "formula_id": "F09_embedding",
+      "seconds": 0.5
+    },
+    {
+      "beat": 125,
+      "act_number": 9,
+      "verb": "ORBIT",
+      "target": "tower",
+      "params": {
+        "rate": 0.08,
+        "run_time": 5.0,
+        "action": "A coral spark at level 0 rises along the two struts and lands in the first and last points of level 1, each at opacity AMP = 1/math.sqrt(2). The middle point stays dark. The same split then repeats from level 1 into the two end triples of level 2."
+      },
+      "seconds": 5.0
+    },
+    {
+      "beat": 126,
+      "act_number": 9,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Amplitude one over root two in each, so length is kept.",
+      "formula_id": "F09_embedding",
+      "part_index": 2,
+      "seconds": 2.5
+    },
+    {
+      "beat": 127,
+      "act_number": 9,
+      "verb": "SHOW",
+      "target": "F09_scale_counter on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "Replaces the embedding card.",
+        "readout": "One line: tau_2 at most {Fraction(1,192)/2}, so nu at least {3*384**3}. Every digit comes from integer arithmetic in the file."
+      },
+      "formula_id": "F09_scale_counter",
+      "seconds": 1.5
+    },
+    {
+      "beat": 128,
+      "act_number": 9,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "template": "The paper's recipe: level two needs at least {D2:,} copies. Schematic.",
+        "format_from": "slot_count(3, 3*384**3). Cross-check only: 339,738,631.",
+        "side_action": "The dotted ends of level 2 run outward to the edge of visibility and fade."
+      },
+      "caption_text": "The paper's recipe: level two needs at least 339,738,631 copies. Schematic.",
+      "formula_id": "F09_scale_counter",
+      "seconds": 3.5
+    },
+    {
+      "beat": 129,
+      "act_number": 9,
+      "verb": "RETURN_2D",
+      "target": "station 9 floor, level 1 in plan",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S9",
+        "run_time": 2.2,
+        "added_anims": "FadeOut the card, level 2 and the struts. Level 1 descends to the floor as a row of three slot tiles at S9+(0,1,0) with coral and blue rings; the level 0 point sits below them."
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 130,
+      "act_number": 9,
+      "verb": "SHOW",
+      "target": "F09_V_maps on the floor apron",
+      "params": {
+        "position": "S9+(0,-2.3,0)",
+        "animation": "Write",
+        "colors": "part 0 coral, part 2 blue"
+      },
+      "formula_id": "F09_V_maps",
+      "seconds": 1.5
+    },
+    {
+      "beat": 131,
+      "act_number": 9,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Two ways back down: read the first slot, or read the last.",
+      "formula_id": "F09_V_maps",
+      "seconds": 3.0
+    },
+    {
+      "beat": 132,
+      "act_number": 9,
+      "verb": "TERM_TOUR",
+      "target": "F09_V_maps: V minus, then V plus",
+      "params": {
+        "stops": [
+          {
+            "part_index": 0,
+            "zoom": 2.4,
+            "move": 1.4,
+            "hold": 1.8,
+            "glow_color": "#d97757"
+          },
+          {
+            "part_index": 2,
+            "zoom": 2.4,
+            "move": 1.5,
+            "hold": 1.8,
+            "glow_color": "#6a9bcc"
+          }
+        ],
+        "phi": 0,
+        "theta": -90,
+        "side_action": "At each stop the matching end tile sends a spark down to the level 0 point.",
+        "note": "Director correction binds here: first slot and last slot, never sum and difference."
+      },
+      "caption_text": [
+        "V minus reads the first slot, rescaled by root two.",
+        "V plus reads the last slot. Not a sum, not a difference."
+      ],
+      "formula_id": "F09_V_maps",
+      "part_index": [
+        0,
+        2
+      ],
+      "seconds": 6.5
+    },
+    {
+      "beat": 133,
+      "act_number": 9,
+      "verb": "PULL_BACK",
+      "target": "F09_V_maps whole under the three tiles",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S9",
+        "run_time": 1.5
+      },
+      "formula_id": "F09_V_maps",
+      "seconds": 1.5
+    },
+    {
+      "beat": 134,
+      "act_number": 9,
+      "verb": "TRANSFORM",
+      "target": "F09_V_maps into F09_energy",
+      "params": {
+        "why": "From the two readings to the one fact about them that the proof will spend.",
+        "animation": "FadeTransform",
+        "run_time": 1.3,
+        "added_anims": "Under the tiles, an off-white bar for the whole vector's energy appears, with a shorter bar for the end-slot energy beneath it. The shorter bar never exceeds the longer one as a tracker reshuffles the vector."
+      },
+      "formula_id": "F09_energy",
+      "seconds": 1.5
+    },
+    {
+      "beat": 135,
+      "act_number": 9,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "note": "Use this corrected wording. The half-the-energy line from the act narrative is false and banned."
+      },
+      "caption_text": "Averaged over the two branches, energy never grows.",
+      "formula_id": "F09_energy",
+      "seconds": 3.0
+    },
+    {
+      "beat": 136,
+      "act_number": 9,
+      "verb": "BEAT",
+      "target": "two bars, the lower never longer",
+      "params": {
+        "wait": 0.8
+      },
+      "seconds": 0.8
+    },
+    {
+      "beat": 137,
+      "act_number": 10,
+      "verb": "HEADLINE",
+      "target": "headline_A10",
+      "params": {
+        "text": "Every level has a cost. Budget them all in advance.",
+        "font_size": 66,
+        "fade_in": 0.8,
+        "hold": 3.2
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 138,
+      "act_number": 10,
+      "verb": "RETURN_2D",
+      "target": "transit to station 10",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S10",
+        "run_time": 2.5,
+        "added_anims": "FadeOut station 9."
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 139,
+      "act_number": 10,
+      "verb": "SHOW",
+      "target": "F10_halving on the floor and the dial below",
+      "params": {
+        "position": "formula at S10+(0,2.5,0); a gold dial at S10+(-4,-0.8,0)",
+        "build": "The dial needle angle is driven by tau_bound(m) = 2**(-m) through a ValueTracker.",
+        "animation": "Write, then the needle clicks down by half twice."
+      },
+      "formula_id": "F10_halving",
+      "seconds": 1.5
+    },
+    {
+      "beat": 140,
+      "act_number": 10,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Each level's dial is at most half the one below.",
+      "formula_id": "F10_halving",
+      "seconds": 2.5
+    },
+    {
+      "beat": 141,
+      "act_number": 10,
+      "verb": "TRANSFORM",
+      "target": "F10_halving into F10_gamma_schedule",
+      "params": {
+        "why": "Halving is only the ceiling. The real rule ties the dial to the cost.",
+        "animation": "FadeTransform",
+        "run_time": 1.3,
+        "build": "Part 2 is formatted from SPLIT_CONST.",
+        "added_anims": "An olive gear meshes with the dial and an olive slice extends from the gear. Turning the dial changes the slice length in lockstep."
+      },
+      "formula_id": "F10_gamma_schedule",
+      "seconds": 1.5
+    },
+    {
+      "beat": 142,
+      "act_number": 10,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Cost of a level: constant, times stiffness, times the dial.",
+      "formula_id": "F10_gamma_schedule",
+      "seconds": 3.0
+    },
+    {
+      "beat": 143,
+      "act_number": 10,
+      "verb": "TERM_TOUR",
+      "target": "F10_gamma_schedule: the slice, the dial, the weakest reach",
+      "params": {
+        "stops": [
+          {
+            "part_index": 0,
+            "zoom": 2.5,
+            "move": 1.4,
+            "hold": 1.8,
+            "glow_color": "#788c5d"
+          },
+          {
+            "part_index": 4,
+            "zoom": 2.5,
+            "move": 1.4,
+            "hold": 1.8,
+            "glow_color": "#d4a27f"
+          },
+          {
+            "part_index": 7,
+            "zoom": 2.3,
+            "move": 1.4,
+            "hold": 1.7,
+            "glow_color": "#d4a27f"
+          }
+        ],
+        "phi": 0,
+        "theta": -90
+      },
+      "caption_text": [
+        "The cost of the next level: one olive slice.",
+        "The dial. Turn it down and the slice shrinks in lockstep.",
+        "The weakest Reach strength found so far. Already fixed."
+      ],
+      "formula_id": "F10_gamma_schedule",
+      "part_index": [
+        0,
+        4,
+        7
+      ],
+      "seconds": 9.5
+    },
+    {
+      "beat": 144,
+      "act_number": 10,
+      "verb": "PULL_BACK",
+      "target": "F10_gamma_schedule whole above dial, gear and slice",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S10",
+        "run_time": 1.5
+      },
+      "formula_id": "F10_gamma_schedule",
+      "seconds": 1.5
+    },
+    {
+      "beat": 145,
+      "act_number": 10,
+      "verb": "TRANSFORM",
+      "target": "F10_gamma_schedule into F10_cost_sum",
+      "params": {
+        "why": "From one slice to all the slices at once.",
+        "animation": "FadeTransform",
+        "run_time": 1.3,
+        "added_anims": "The dial and gear slide off. A horizontal gold bar of length MU_LEN lies at S10+(0,-0.8,0). A gray ghost bracket marks MU_LEN/4 from its left end. Olive slices of length gamma_bound(m, n)*MU_LEN = 2**(-m-2)*MU_LEN for m = n+1 onward stack end to end from the left with LaggedStart, for the drawn n = 1.",
+        "note": "gamma_bound is the single source of slice lengths for acts 10, 14, 15 and 16. For n = 1 the slices stop visibly short of the bracket."
+      },
+      "formula_id": "F10_cost_sum",
+      "seconds": 1.5
+    },
+    {
+      "beat": 146,
+      "act_number": 10,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "All the costs above a level, added forever, stay under a quarter.",
+      "formula_id": "F10_cost_sum",
+      "seconds": 3.5
+    },
+    {
+      "beat": 147,
+      "act_number": 10,
+      "verb": "ZOOM_IN",
+      "target": "the quarter",
+      "params": {
+        "zoom": 2.6,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "part.get_center()",
+        "run_time": 1.8,
+        "glow_color": "#b0aea5"
+      },
+      "formula_id": "F10_cost_sum",
+      "part_index": 3,
+      "seconds": 2.0
+    },
+    {
+      "beat": 148,
+      "act_number": 10,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The bracket is a fence, not a target. Slices are upper bounds.",
+      "formula_id": "F10_cost_sum",
+      "seconds": 2.5
+    },
+    {
+      "beat": 149,
+      "act_number": 10,
+      "verb": "PULL_BACK",
+      "target": "F10_cost_sum whole above the budget bar",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S10",
+        "run_time": 1.5
+      },
+      "formula_id": "F10_cost_sum",
+      "seconds": 1.5
+    },
+    {
+      "beat": 150,
+      "act_number": 10,
+      "verb": "TRANSFORM",
+      "target": "F10_cost_sum into F10_first_dial",
+      "params": {
+        "why": "The one place where the schedule becomes a number.",
+        "animation": "FadeTransform",
+        "run_time": 1.3,
+        "build": "Parts 0, 3 and 7 are formatted from SPLIT_CONST, Fraction(1, 8) and Fraction(1, 8)/SPLIT_CONST."
+      },
+      "formula_id": "F10_first_dial",
+      "seconds": 1.5
+    },
+    {
+      "beat": 151,
+      "act_number": 10,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "template": "The one dial this film can compute: at most one over {den}.",
+        "format_from": "The denominator of Fraction(1, 8)/SPLIT_CONST. Cross-check only: 192."
+      },
+      "caption_text": "The one dial this film can compute: at most one over 192.",
+      "formula_id": "F10_first_dial",
+      "seconds": 3.0
+    },
+    {
+      "beat": 152,
+      "act_number": 10,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "side_action": "Part 7 takes a gold glow without a camera move."
+      },
+      "caption_text": "Later dials have no formula. Only upper bounds are known.",
+      "formula_id": "F10_first_dial",
+      "part_index": 7,
+      "seconds": 2.5
+    },
+    {
+      "beat": 153,
+      "act_number": 10,
+      "verb": "BEAT",
+      "target": "the budget bar",
+      "params": {
+        "wait": 0.8
+      },
+      "seconds": 0.8
+    },
+    {
+      "beat": 154,
+      "act_number": 11,
+      "verb": "HEADLINE",
+      "target": "headline_A11",
+      "params": {
+        "text": "The corrections shrink so fast that a limit exists.",
+        "font_size": 66,
+        "fade_in": 0.8,
+        "hold": 3.2
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 155,
+      "act_number": 11,
+      "verb": "RETURN_2D",
+      "target": "transit to station 11",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S11",
+        "run_time": 2.5,
+        "added_anims": "FadeOut station 10."
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 156,
+      "act_number": 11,
+      "verb": "SHOW",
+      "target": "F11_limit on the floor and the correction bars below",
+      "params": {
+        "position": "formula at S11+(0,2.5,0); bars at S11+(0,-0.9,0)",
+        "build": "A row of gold bars, one per level, with lengths tau_bound(m)*BAR_SCALE from the dial function of act 10. An olive marker for the operator slides right by each bar in turn and settles.",
+        "animation": "Write, then LaggedStart of the bars."
+      },
+      "formula_id": "F11_limit",
+      "seconds": 1.5
+    },
+    {
+      "beat": 157,
+      "act_number": 11,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Each level changes the operator less; the changes add to a finite gap.",
+      "formula_id": "F11_limit",
+      "seconds": 3.0
+    },
+    {
+      "beat": 158,
+      "act_number": 11,
+      "verb": "TERM_TOUR",
+      "target": "F11_limit: level n, the limit, the gap",
+      "params": {
+        "stops": [
+          {
+            "part_index": 3,
+            "zoom": 2.6,
+            "move": 1.4,
+            "hold": 1.8,
+            "glow_color": "#788c5d"
+          },
+          {
+            "part_index": 1,
+            "zoom": 2.6,
+            "move": 1.3,
+            "hold": 1.8,
+            "glow_color": "#788c5d"
+          },
+          {
+            "part_index": 7,
+            "zoom": 2.6,
+            "move": 1.4,
+            "hold": 1.8,
+            "glow_color": "#d4a27f"
+          }
+        ],
+        "phi": 0,
+        "theta": -90
+      },
+      "caption_text": [
+        "Level n, copied into every slot of every higher level.",
+        "The final operator: the limit of all the levels.",
+        "The gap above level n is at most twice the next dial."
+      ],
+      "formula_id": "F11_limit",
+      "part_index": [
+        3,
+        1,
+        7
+      ],
+      "seconds": 9.5
+    },
+    {
+      "beat": 159,
+      "act_number": 11,
+      "verb": "PULL_BACK",
+      "target": "F11_limit whole above the settled marker",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S11",
+        "run_time": 1.5
+      },
+      "formula_id": "F11_limit",
+      "seconds": 1.5
+    },
+    {
+      "beat": 160,
+      "act_number": 11,
+      "verb": "TRANSFORM",
+      "target": "F11_limit into F11_contraction",
+      "params": {
+        "why": "The long estimate collapses to the one property the limit keeps.",
+        "animation": "TransformMatchingTex, so the bars and the letter T persist",
+        "run_time": 1.3
+      },
+      "formula_id": "F11_contraction",
+      "seconds": 1.5
+    },
+    {
+      "beat": 161,
+      "act_number": 11,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The limit never stretches a vector. The film claims nothing more.",
+      "formula_id": "F11_contraction",
+      "seconds": 3.0
+    },
+    {
+      "beat": 162,
+      "act_number": 11,
+      "verb": "BEAT",
+      "target": "the operator exists",
+      "params": {
+        "wait": 1.0
+      },
+      "seconds": 1.0
+    },
+    {
+      "beat": 163,
+      "act_number": 12,
+      "verb": "HEADLINE",
+      "target": "headline_A12",
+      "params": {
+        "text": "Suppose the limit operator did keep a room.",
+        "font_size": 70,
+        "fade_in": 0.8,
+        "hold": 3.2
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 164,
+      "act_number": 12,
+      "verb": "TILT_3D",
+      "target": "set piece: the room and the two arrows",
+      "params": {
+        "phi": 62,
+        "theta": -55,
+        "zoom": 0.9,
+        "frame_center": "S12+(0,6,1.3)",
+        "run_time": 3.0,
+        "added_anims": "FadeOut station 11. A translucent olive slab, 6 by 4 by 0.15, floats at S12+(0,6,1.3) as the room M. A coral unit arrow xi lies in the slab. A blue unit arrow zeta rises along the slab normal, computed as a cross product. A small off-white right-angle mark sits at its foot.",
+        "note": "The slab is a schematic of M. Both arrows have the same computed length."
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 165,
+      "act_number": 12,
+      "verb": "SHOW",
+      "target": "F12_pair on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "FadeIn",
+        "colors": "xi coral, zeta blue, M olive"
+      },
+      "formula_id": "F12_pair",
+      "seconds": 1.5
+    },
+    {
+      "beat": 166,
+      "act_number": 12,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "A coral arrow inside the room, a blue arrow perpendicular to it.",
+      "formula_id": "F12_pair",
+      "seconds": 3.0
+    },
+    {
+      "beat": 167,
+      "act_number": 12,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "sync": "with_next"
+      },
+      "caption_text": "Only a closed room guarantees the blue arrow. The slab is a schematic.",
+      "formula_id": "F12_pair",
+      "seconds": 0.5
+    },
+    {
+      "beat": 168,
+      "act_number": 12,
+      "verb": "ORBIT",
+      "target": "slab and arrows",
+      "params": {
+        "rate": 0.08,
+        "run_time": 4.0,
+        "action": "The camera sweeps until the slab is seen edge-on for an instant: a thin olive line with coral inside it and blue standing off it at a right angle."
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 169,
+      "act_number": 12,
+      "verb": "SHOW",
+      "target": "F12_poly_stays on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "Replaces the pair card."
+      },
+      "formula_id": "F12_poly_stays",
+      "seconds": 1.5
+    },
+    {
+      "beat": 170,
+      "act_number": 12,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "sync": "with_next"
+      },
+      "caption_text": "If T cannot leave the room, neither can any polynomial in T.",
+      "formula_id": "F12_poly_stays",
+      "seconds": 0.5
+    },
+    {
+      "beat": 171,
+      "act_number": 12,
+      "verb": "ORBIT",
+      "target": "slab with the gold fan",
+      "params": {
+        "rate": 0.09,
+        "run_time": 4.5,
+        "action": "A fan of five gold arrows grows from the foot of xi, LaggedStart, every one lying in the slab plane with coordinates computed in the slab basis. One thicker gold arrow, a finite mix of them, also stays in the plane. None lifts toward blue."
+      },
+      "seconds": 4.5
+    },
+    {
+      "beat": 172,
+      "act_number": 12,
+      "verb": "RETURN_2D",
+      "target": "station 12 floor: the wall",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S12",
+        "run_time": 2.8,
+        "added_anims": "FadeOut the slab, the arrows, the fan and the card."
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 173,
+      "act_number": 12,
+      "verb": "SHOW",
+      "target": "F12_wall on the floor, with the planted zero",
+      "params": {
+        "position": "S12",
+        "build": "Parts 0 to 7 are ordinary MathTex about 0.9 units tall. Part 8 comes from make_zero() at height ZERO_H = 3.0, the same glyph and size as in beat 17, right of the equals sign. Keep parts 7 and 8 addressable for the strike in beat 232. Compute COUNTER_BOX, the inner bounding box of the glyph's counter, from its points.",
+        "animation": "Write the left side, then DrawBorderThenFill the zero over 1.2 s."
+      },
+      "formula_id": "F12_wall",
+      "seconds": 2.0
+    },
+    {
+      "beat": 174,
+      "act_number": 12,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "So no polynomial ever moves coral toward blue. The overlap is zero.",
+      "formula_id": "F12_wall",
+      "seconds": 3.0
+    },
+    {
+      "beat": 175,
+      "act_number": 12,
+      "verb": "TERM_TOUR",
+      "target": "F12_wall: the tool, the inside arrow, the outside arrow",
+      "params": {
+        "stops": [
+          {
+            "part_index": 2,
+            "zoom": 2.6,
+            "move": 1.3,
+            "hold": 1.6,
+            "glow_color": "#d4a27f"
+          },
+          {
+            "part_index": 3,
+            "zoom": 2.8,
+            "move": 1.2,
+            "hold": 1.5,
+            "glow_color": "#d97757"
+          },
+          {
+            "part_index": 5,
+            "zoom": 2.8,
+            "move": 1.3,
+            "hold": 1.6,
+            "glow_color": "#6a9bcc"
+          }
+        ],
+        "phi": 0,
+        "theta": -90
+      },
+      "caption_text": [
+        "Any polynomial in T, the only tool allowed.",
+        "The arrow inside the room.",
+        "The arrow perpendicular to the room."
+      ],
+      "formula_id": "F12_wall",
+      "part_index": [
+        2,
+        3,
+        5
+      ],
+      "seconds": 8.5
+    },
+    {
+      "beat": 176,
+      "act_number": 12,
+      "verb": "PULL_BACK",
+      "target": "F12_wall whole",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S12",
+        "run_time": 1.5
+      },
+      "formula_id": "F12_wall",
+      "seconds": 1.5
+    },
+    {
+      "beat": 177,
+      "act_number": 12,
+      "verb": "ZOOM_IN",
+      "target": "the zero of the wall, in the framing of act 2",
+      "params": {
+        "zoom": 2.4,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "zero.get_center()",
+        "run_time": 2.3,
+        "note": "Reuse ZERO_FRAMING from beat 19 unchanged, so the two shots match frame for frame."
+      },
+      "formula_id": "F12_wall",
+      "part_index": 8,
+      "seconds": 2.5
+    },
+    {
+      "beat": 178,
+      "act_number": 12,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Exactly zero: nothing ever crosses the wall. You have seen this zero.",
+      "formula_id": "F12_wall",
+      "seconds": 3.0
+    },
+    {
+      "beat": 179,
+      "act_number": 12,
+      "verb": "BEAT",
+      "target": "the zero, held",
+      "params": {
+        "wait": 1.2
+      },
+      "seconds": 1.2
+    },
+    {
+      "beat": 180,
+      "act_number": 12,
+      "verb": "PULL_BACK",
+      "target": "F12_wall whole",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S12",
+        "run_time": 2.0
+      },
+      "formula_id": "F12_wall",
+      "seconds": 2.0
+    },
+    {
+      "beat": 181,
+      "act_number": 13,
+      "verb": "HEADLINE",
+      "target": "headline_A13",
+      "params": {
+        "text": "Descend the tower along every path at once.",
+        "font_size": 70,
+        "fade_in": 0.8,
+        "hold": 3.2
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 182,
+      "act_number": 13,
+      "verb": "TILT_3D",
+      "target": "set piece: the sign-path tree",
+      "params": {
+        "phi": 60,
+        "theta": -70,
+        "zoom": 0.85,
+        "frame_center": "S13+(0,0,2.0)",
+        "run_time": 3.0,
+        "added_anims": "Remove F12_wall from the scene but keep the object; beat 220 re-adds it untouched. Build a binary tree of depth TREE_DEPTH = 3: root at S13+(0,0,4), each level LEVEL_H lower, leaves on the floor, positions computed from the path bits. At every fork the first-slot branch is coral and the last-slot branch is blue. The 2**TREE_DEPTH leaves are small gray discs.",
+        "note": "Branch colours carry the labels first slot and last slot. The tree is a schematic; the real N is large."
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 183,
+      "act_number": 13,
+      "verb": "SHOW",
+      "target": "F13_sign_paths on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "FadeIn"
+      },
+      "formula_id": "F13_sign_paths",
+      "seconds": 1.5
+    },
+    {
+      "beat": 184,
+      "act_number": 13,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "At each level choose a branch: first slot or last slot. Schematic tree.",
+      "formula_id": "F13_sign_paths",
+      "seconds": 3.0
+    },
+    {
+      "beat": 185,
+      "act_number": 13,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "sync": "with_next",
+        "template": "Coral branches read the first slot, blue branches the last: {leaves} paths.",
+        "format_from": "2**TREE_DEPTH"
+      },
+      "caption_text": "Coral branches read the first slot, blue branches the last: 8 paths.",
+      "formula_id": "F13_sign_paths",
+      "seconds": 0.5
+    },
+    {
+      "beat": 186,
+      "act_number": 13,
+      "verb": "ORBIT",
+      "target": "tree",
+      "params": {
+        "rate": 0.09,
+        "run_time": 4.5,
+        "action": "A coral pulse and a blue pulse, the projections of xi and zeta, start together at the root and split at every fork, travelling all paths at once and arriving as a coral-blue pair on each leaf."
+      },
+      "seconds": 4.5
+    },
+    {
+      "beat": 187,
+      "act_number": 13,
+      "verb": "SHOW",
+      "target": "F13_chebyshev on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "Replaces the sign-path card.",
+        "build": "Part 3 is formatted from Fraction(1, 8)**2.",
+        "readout": "Good paths: at least {1 - 2*bad}, with bad = Fraction(1, 8)**2 / Fraction(1, 4)**2."
+      },
+      "formula_id": "F13_chebyshev",
+      "seconds": 1.5
+    },
+    {
+      "beat": 188,
+      "act_number": 13,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "A fixed small total of drift cannot overload most paths.",
+      "formula_id": "F13_chebyshev",
+      "seconds": 3.0
+    },
+    {
+      "beat": 189,
+      "act_number": 13,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "side_action": "math.ceil(2**TREE_DEPTH / 2) leaves light gold, LaggedStart. The rest stay gray and contribute exactly nothing."
+      },
+      "caption_text": "At least half the paths are good. A guaranteed bound, not a count.",
+      "formula_id": "F13_chebyshev",
+      "seconds": 3.0
+    },
+    {
+      "beat": 190,
+      "act_number": 13,
+      "verb": "SHOW",
+      "target": "F13_income on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "Replaces the Chebyshev card.",
+        "colors": "A_s and mu gold; the pushed-down xi coral; the pushed-down zeta blue"
+      },
+      "formula_id": "F13_income",
+      "seconds": 1.5
+    },
+    {
+      "beat": 191,
+      "act_number": 13,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "side_action": "A gold arc joins the coral-blue pair on each lit leaf. On the floor in front of the tree a gold segment of length INCOME*MU_LEN grows inside a faint outline of length MU_LEN, with INCOME = 1 - 2*bad."
+      },
+      "caption_text": "On each good path, Reach earns mu. Average income: half of mu.",
+      "formula_id": "F13_income",
+      "seconds": 3.0
+    },
+    {
+      "beat": 192,
+      "act_number": 13,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "side_action": "Each gold arc takes a slightly different shape, so no two leaves share a tool."
+      },
+      "caption_text": "The catch: every path used its own separate tool.",
+      "formula_id": "F13_income",
+      "part_index": 3,
+      "seconds": 3.0
+    },
+    {
+      "beat": 193,
+      "act_number": 13,
+      "verb": "BEAT",
+      "target": "separate gold arcs",
+      "params": {
+        "wait": 0.8,
+        "note": "The action stills; the drift continues."
+      },
+      "seconds": 0.8
+    },
+    {
+      "beat": 194,
+      "act_number": 14,
+      "verb": "HEADLINE",
+      "target": "headline_A14",
+      "params": {
+        "text": "Climb back up, gluing the tools into one.",
+        "font_size": 70,
+        "fade_in": 0.8,
+        "hold": 3.2
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 195,
+      "act_number": 14,
+      "verb": "TILT_3D",
+      "target": "set piece: the same tree, seen for the ascent",
+      "params": {
+        "phi": 58,
+        "theta": -110,
+        "zoom": 0.85,
+        "frame_center": "S14+(0,0,2.0)",
+        "run_time": 3.0,
+        "added_anims": "FadeOut station 13. Rebuild the tree from the same function at S14, branches gray this time, with a gold strand standing on each good leaf. Beside the tree, at S14+(4.5,0,0), an empty vertical cost gauge of height MU_LEN/4 with a gray fence at its top."
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 196,
+      "act_number": 14,
+      "verb": "SHOW",
+      "target": "F14_glued_operator on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "FadeIn"
+      },
+      "formula_id": "F14_glued_operator",
+      "seconds": 1.5
+    },
+    {
+      "beat": 197,
+      "act_number": 14,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The target: all the per-path tools, averaged into one operator.",
+      "formula_id": "F14_glued_operator",
+      "seconds": 3.0
+    },
+    {
+      "beat": 198,
+      "act_number": 14,
+      "verb": "SHOW",
+      "target": "F14_gluing_cost on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "Replaces the target card.",
+        "colors": "A and C gold; rho and gamma olive"
+      },
+      "formula_id": "F14_gluing_cost",
+      "seconds": 1.5
+    },
+    {
+      "beat": 199,
+      "act_number": 14,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "sync": "with_next"
+      },
+      "caption_text": "Split glues each level for one olive slice. One per level, not per path.",
+      "formula_id": "F14_gluing_cost",
+      "seconds": 0.5
+    },
+    {
+      "beat": 200,
+      "act_number": 14,
+      "verb": "ORBIT",
+      "target": "tree, ascending",
+      "params": {
+        "rate": 0.09,
+        "run_time": 5.0,
+        "action": "Level by level from the floor up, the strands at each fork braid into one, with all forks of a level moving together. As each level closes, one olive halo flashes across it and one olive slice of height gamma_bound(m, n)*MU_LEN drops into the gauge: TREE_DEPTH slices in all. A single gold strand reaches the root. The gauge stays below its fence."
+      },
+      "seconds": 5.0
+    },
+    {
+      "beat": 201,
+      "act_number": 14,
+      "verb": "RETURN_2D",
+      "target": "station 14 floor",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S14",
+        "run_time": 2.2,
+        "added_anims": "FadeOut the card and the tree. The single gold strand lies down on the floor as a horizontal gold line at S14+(0,1.2,0). The gauge lies down beside it as a short olive bar."
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 202,
+      "act_number": 14,
+      "verb": "SHOW",
+      "target": "F14_one_polynomial on the floor",
+      "params": {
+        "position": "S14+(0,-1.6,0)",
+        "animation": "Write"
+      },
+      "formula_id": "F14_one_polynomial",
+      "seconds": 1.5
+    },
+    {
+      "beat": 203,
+      "act_number": 14,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "One gold strand: a single polynomial in the level-N operator.",
+      "formula_id": "F14_one_polynomial",
+      "seconds": 3.0
+    },
+    {
+      "beat": 204,
+      "act_number": 14,
+      "verb": "ZOOM_IN",
+      "target": "the polynomial in T_N",
+      "params": {
+        "zoom": 2.6,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "part.get_center()",
+        "run_time": 1.8,
+        "glow_color": "#d4a27f"
+      },
+      "formula_id": "F14_one_polynomial",
+      "part_index": 2,
+      "seconds": 2.0
+    },
+    {
+      "beat": 205,
+      "act_number": 14,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Not yet a polynomial in T itself. One more toll is due.",
+      "formula_id": "F14_one_polynomial",
+      "seconds": 2.5
+    },
+    {
+      "beat": 206,
+      "act_number": 14,
+      "verb": "PULL_BACK",
+      "target": "F14_one_polynomial whole under the gold strand",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S14",
+        "run_time": 1.5
+      },
+      "formula_id": "F14_one_polynomial",
+      "seconds": 1.5
+    },
+    {
+      "beat": 207,
+      "act_number": 14,
+      "verb": "BEAT",
+      "target": "one strand",
+      "params": {
+        "wait": 0.6
+      },
+      "seconds": 0.6
+    },
+    {
+      "beat": 208,
+      "act_number": 15,
+      "verb": "HEADLINE",
+      "target": "headline_A15",
+      "params": {
+        "text": "Two last tolls: the limit, and the tail.",
+        "font_size": 72,
+        "fade_in": 0.7,
+        "hold": 2.8
+      },
+      "seconds": 3.5
+    },
+    {
+      "beat": 209,
+      "act_number": 15,
+      "verb": "RETURN_2D",
+      "target": "transit to station 15",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S15",
+        "run_time": 2.5,
+        "added_anims": "FadeOut station 14."
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 210,
+      "act_number": 15,
+      "verb": "SHOW",
+      "target": "F15_limit_slice on the floor and the budget bar below",
+      "params": {
+        "position": "formula at S15+(0,2.5,0); budget bar at S15+(0,-0.8,0)",
+        "build": "A horizontal gold income segment of length INCOME*MU_LEN. From its right end the olive slices of act 14 eat leftward, with the same gamma_bound lengths. One more olive slice, gamma_bound(N+1, n)*MU_LEN, arrives as the formula is written. The factor 4 is built from 2*2 and the comparison uses SPLIT_CONST.",
+        "animation": "Write, with the new slice sliding in."
+      },
+      "formula_id": "F15_limit_slice",
+      "seconds": 1.5
+    },
+    {
+      "beat": 211,
+      "act_number": 15,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Feeding the polynomial the true operator costs one more olive slice.",
+      "formula_id": "F15_limit_slice",
+      "seconds": 3.0
+    },
+    {
+      "beat": 212,
+      "act_number": 15,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "side_action": "Part 10 takes an olive glow. The ghost bracket at MU_LEN/4 appears on the bar and all the olive together sits inside it."
+      },
+      "caption_text": "Already inside the budget set aside in advance.",
+      "formula_id": "F15_limit_slice",
+      "part_index": 10,
+      "seconds": 2.5
+    },
+    {
+      "beat": 213,
+      "act_number": 15,
+      "verb": "TRANSFORM",
+      "target": "F15_limit_slice into F15_tail",
+      "params": {
+        "why": "The second toll: what a finite level cannot see of the two arrows.",
+        "animation": "FadeTransform",
+        "run_time": 1.3,
+        "added_anims": "A gray sliver joins the bar next to the olive. A gray mist of dots hangs over the bar. Both are driven by one ValueTracker N through one decreasing function tail_schematic(N)."
+      },
+      "formula_id": "F15_tail",
+      "seconds": 1.5
+    },
+    {
+      "beat": 214,
+      "act_number": 15,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The tail: what level N cannot see of the two arrows. Schematic rate.",
+      "formula_id": "F15_tail",
+      "seconds": 3.0
+    },
+    {
+      "beat": 215,
+      "act_number": 15,
+      "verb": "ZOOM_IN",
+      "target": "delta_N",
+      "params": {
+        "zoom": 2.6,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "part.get_center()",
+        "run_time": 1.8,
+        "glow_color": "#b0aea5"
+      },
+      "formula_id": "F15_tail",
+      "part_index": 0,
+      "seconds": 2.0
+    },
+    {
+      "beat": 216,
+      "act_number": 15,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "side_action": "The tracker N climbs by two; the pull-back will show the mist thinner and the sliver shorter but not gone."
+      },
+      "caption_text": "Never claimed to be zero. It only thins as N grows.",
+      "formula_id": "F15_tail",
+      "seconds": 2.5
+    },
+    {
+      "beat": 217,
+      "act_number": 15,
+      "verb": "PULL_BACK",
+      "target": "F15_tail whole above the budget bar",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S15",
+        "run_time": 1.5
+      },
+      "formula_id": "F15_tail",
+      "seconds": 1.5
+    },
+    {
+      "beat": 218,
+      "act_number": 15,
+      "verb": "BEAT",
+      "target": "income, costs, tail: all on one bar",
+      "params": {
+        "wait": 0.8
+      },
+      "seconds": 0.8
+    },
+    {
+      "beat": 219,
+      "act_number": 16,
+      "verb": "HEADLINE",
+      "target": "headline_A16",
+      "params": {
+        "text": "Now go inside the zero.",
+        "font_size": 80,
+        "fade_in": 0.8,
+        "hold": 3.2
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 220,
+      "act_number": 16,
+      "verb": "RETURN_2D",
+      "target": "return to the wall at station 12",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S12",
+        "run_time": 3.5,
+        "added_anims": "FadeOut station 15. Re-add the stored F12_wall object, fading in during the last second.",
+        "note": "The camera arrives fully top-down with no rest tilt. This is the only act that opens flat."
+      },
+      "seconds": 3.5
+    },
+    {
+      "beat": 221,
+      "act_number": 16,
+      "verb": "SHOW",
+      "target": "F12_wall restored on the floor",
+      "params": {
+        "position": "S12",
+        "animation": "Finish the fade to full opacity. Nothing is rewritten: it is the same object as in act 12."
+      },
+      "formula_id": "F12_wall",
+      "seconds": 1.5
+    },
+    {
+      "beat": 222,
+      "act_number": 16,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The room demands this overlap be exactly zero, for every polynomial.",
+      "formula_id": "F12_wall",
+      "seconds": 3.0
+    },
+    {
+      "beat": 223,
+      "act_number": 16,
+      "verb": "BEAT",
+      "target": "the wall, flat and whole",
+      "params": {
+        "wait": 1.5
+      },
+      "seconds": 1.5
+    },
+    {
+      "beat": 224,
+      "act_number": 16,
+      "verb": "ZOOM_IN",
+      "target": "THE BIG ZOOM: into the counter of the planted zero",
+      "params": {
+        "zoom": 3.0,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "COUNTER_BOX.get_center()",
+        "run_time": 9.0,
+        "hold": 3.0,
+        "rate_func": "smooth",
+        "dim_others": 0.2,
+        "glow": "Two off-white stroke copies on the zero only.",
+        "note": "The slowest move of the film: nine seconds of one unbroken fall, then three seconds of nothing. At zoom 3 the frame is about 4.7 by 2.7 units, so the glyph's two side strokes stand in frame like the jambs of a door and its top and bottom arcs leave the frame. The rest of the wall formula is out of frame."
+      },
+      "formula_id": "F12_wall",
+      "part_index": 8,
+      "seconds": 12.0
+    },
+    {
+      "beat": 225,
+      "act_number": 16,
+      "verb": "BEAT",
+      "target": "inside the zero, empty",
+      "params": {
+        "wait": 1.6
+      },
+      "seconds": 1.6
+    },
+    {
+      "beat": 226,
+      "act_number": 16,
+      "verb": "SHOW",
+      "target": "F16_budget written inside the counter, against a vertical budget bar",
+      "params": {
+        "position": "inside COUNTER_BOX",
+        "build": "A vertical bar stands at the left of the counter: a faint outline of height MU_IN, with MU_IN sized so the half-mu income segment takes 75 percent of the counter height. The 13 parts are laid out as six rows right of the bar, each row level with its bar segment: row 1 part 0; row 2 parts 1-2; row 3 parts 3-4; row 4 parts 5-6; row 5 parts 7-10; row 6 parts 11-12. Scale so the widest row is at most 80 percent of the free counter width.",
+        "animation": "Write row by row, LaggedStart, lag 0.4. The bar outline draws first. Its segments wait for the tour.",
+        "note": "The last 0, part 12, is an ordinary off-white zero and not the planted glyph."
+      },
+      "formula_id": "F16_budget",
+      "seconds": 3.0
+    },
+    {
+      "beat": 227,
+      "act_number": 16,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Inside the zero: the proof's whole budget, in units of mu.",
+      "formula_id": "F16_budget",
+      "seconds": 3.5
+    },
+    {
+      "beat": 228,
+      "act_number": 16,
+      "verb": "TERM_TOUR",
+      "target": "F16_budget: income, three expenses, the remainder, the verdict",
+      "params": {
+        "zoom": 3.0,
+        "phi": 0,
+        "theta": -90,
+        "stops": [
+          {
+            "part_index": 0,
+            "move": 1.5,
+            "hold": 4.0,
+            "glow_color": "#d4a27f",
+            "bar": "The gold income segment grows to INCOME*MU_IN."
+          },
+          {
+            "part_index": 2,
+            "move": 1.5,
+            "hold": 4.0,
+            "glow_color": "#788c5d",
+            "bar": "Olive slices eat down from the top of the gold, one per level, with lengths gamma_bound(m, n)*MU_IN."
+          },
+          {
+            "part_index": 4,
+            "move": 1.5,
+            "hold": 4.0,
+            "glow_color": "#788c5d",
+            "bar": "One more olive slice, gamma_bound(N+1, n)*MU_IN. A gray ghost bracket marks MU_IN/4 of cost, and the olive stays inside it."
+          },
+          {
+            "part_index": 6,
+            "move": 1.5,
+            "hold": 4.0,
+            "glow_color": "#b0aea5",
+            "bar": "A gray sliver of length tail_schematic(N)*MU_IN appears below the olive. The ValueTracker N climbs and the sliver shrinks, never to nothing."
+          },
+          {
+            "part_index": 8,
+            "move": 1.5,
+            "hold": 4.0,
+            "glow_color": "#d4a27f",
+            "bar": "The untouched gold below the bracket pulses: a quarter of mu, minus the sliver."
+          },
+          {
+            "part_index": 11,
+            "move": 1.5,
+            "hold": 4.0,
+            "glow_color": "#d4a27f",
+            "bar": "Only once tail_schematic(N) is below one quarter do parts 11 and 12 ignite with a glow layer of three stroke copies."
+          }
+        ],
+        "note": "The zoom never changes. Each stop is a drift of the frame centre along the counter, at most 0.7 units, with the two strokes of the zero always in frame. This is the film's slowest tour."
+      },
+      "caption_text": [
+        "Income: Reach on at least half the paths.",
+        "Expense: gluing the paths back into one.",
+        "Expense: the last slice, for passing to the limit.",
+        "Expense: the tail. Watch it shrink as N grows.",
+        "What is left for certain: a quarter of mu.",
+        "Strictly positive, once N is large."
+      ],
+      "formula_id": "F16_budget",
+      "part_index": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        11
+      ],
+      "seconds": 33.0
+    },
+    {
+      "beat": 229,
+      "act_number": 16,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "side_action": "The frame centre drifts back to the counter centre during the read, so the whole budget is in frame."
+      },
+      "caption_text": "This gap never closes. The zero is beaten, not met.",
+      "formula_id": "F16_budget",
+      "seconds": 3.5
+    },
+    {
+      "beat": 230,
+      "act_number": 16,
+      "verb": "BEAT",
+      "target": "the glowing remainder, held",
+      "params": {
+        "wait": 1.6
+      },
+      "seconds": 1.6
+    },
+    {
+      "beat": 231,
+      "act_number": 16,
+      "verb": "PULL_BACK",
+      "target": "F12_wall whole, with the budget as an ember inside its zero",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "S12",
+        "run_time": 7.0,
+        "hold": 1.0,
+        "rate_func": "smooth",
+        "restore_opacity": true,
+        "note": "The budget stays written inside the counter and shrinks to a gold ember. The viewer must see the positive number sitting inside the zero the room demanded."
+      },
+      "formula_id": "F12_wall",
+      "seconds": 8.0
+    },
+    {
+      "beat": 232,
+      "act_number": 16,
+      "verb": "TRANSFORM",
+      "target": "strike through parts 7 and 8 of F12_wall",
+      "params": {
+        "why": "The equality the room demanded has just been broken from inside.",
+        "animation": "Create one off-white line across the equals sign and the planted zero, run_time 1.2. Both parts dim to 0.45.",
+        "run_time": 1.2
+      },
+      "formula_id": "F12_wall",
+      "part_index": [
+        7,
+        8
+      ],
+      "seconds": 2.0
+    },
+    {
+      "beat": 233,
+      "act_number": 16,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The room demanded zero. The zero cannot hold.",
+      "formula_id": "F12_wall",
+      "seconds": 3.0
+    },
+    {
+      "beat": 234,
+      "act_number": 16,
+      "verb": "TRANSFORM",
+      "target": "F12_wall into F16_contradiction",
+      "params": {
+        "why": "Same left side, new right side: the forced zero is replaced by a positive lower bound.",
+        "animation": "TransformMatchingTex on parts 0 to 6, which keep every glyph in place. The struck equals sign and the planted zero, with its ember and strike line, FadeOut. Parts 7 to 12 of the new line Write in at ordinary size.",
+        "run_time": 2.4,
+        "colors": "q(T) gold, xi coral, zeta blue, quarter mu gold, delta gray"
+      },
+      "formula_id": "F16_contradiction",
+      "seconds": 3.0
+    },
+    {
+      "beat": 235,
+      "act_number": 16,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "We built one polynomial with strictly positive overlap. Contradiction.",
+      "formula_id": "F16_contradiction",
+      "seconds": 4.0
+    },
+    {
+      "beat": 236,
+      "act_number": 16,
+      "verb": "TERM_TOUR",
+      "target": "F16_contradiction: the polynomial, then the bound",
+      "params": {
+        "stops": [
+          {
+            "part_index": 2,
+            "zoom": 2.6,
+            "move": 1.5,
+            "hold": 2.0,
+            "glow_color": "#d4a27f"
+          },
+          {
+            "part_index": 8,
+            "zoom": 2.6,
+            "move": 1.5,
+            "hold": 2.0,
+            "glow_color": "#d4a27f"
+          }
+        ],
+        "phi": 0,
+        "theta": -90
+      },
+      "caption_text": [
+        "The one polynomial we built.",
+        "It moves xi toward zeta: a quarter of mu, minus the tail."
+      ],
+      "formula_id": "F16_contradiction",
+      "part_index": [
+        2,
+        8
+      ],
+      "seconds": 7.0
+    },
+    {
+      "beat": 237,
+      "act_number": 16,
+      "verb": "PULL_BACK",
+      "target": "F16_contradiction whole",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S12",
+        "run_time": 2.0
+      },
+      "formula_id": "F16_contradiction",
+      "seconds": 2.0
+    },
+    {
+      "beat": 238,
+      "act_number": 16,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "So no such room exists.",
+      "formula_id": "F16_contradiction",
+      "seconds": 3.0
+    },
+    {
+      "beat": 239,
+      "act_number": 16,
+      "verb": "BEAT",
+      "target": "the contradiction, whole",
+      "params": {
+        "wait": 1.6
+      },
+      "seconds": 1.6
+    },
+    {
+      "beat": 240,
+      "act_number": 17,
+      "verb": "HEADLINE",
+      "target": "headline_A17",
+      "params": {
+        "text": "Every finite level still has rooms. Only the limit has none.",
+        "font_size": 64,
+        "fade_in": 0.8,
+        "hold": 3.7
+      },
+      "seconds": 4.5
+    },
+    {
+      "beat": 241,
+      "act_number": 17,
+      "verb": "TILT_3D",
+      "target": "set piece: the cracking shelves",
+      "params": {
+        "phi": 60,
+        "theta": -60,
+        "zoom": 0.85,
+        "frame_center": "S17+(0,0,1.0)",
+        "run_time": 3.0,
+        "added_anims": "FadeOut the wall station. Build slot_count(1, any nu) = 3 staircases side by side, each of d_1 = 3 steps, from the act 3 function. On each, the nested shelves are translucent olive boxes: the bottom step, the bottom two, all three.",
+        "note": "These are level 1 sizes and they are exact: three steps, from the file."
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 242,
+      "act_number": 17,
+      "verb": "SHOW",
+      "target": "F17_every_level_nilpotent on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "FadeIn"
+      },
+      "formula_id": "F17_every_level_nilpotent",
+      "seconds": 1.5
+    },
+    {
+      "beat": 243,
+      "act_number": 17,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Every finite level is still a staircase ending in zero, with shelves.",
+      "formula_id": "F17_every_level_nilpotent",
+      "seconds": 3.0
+    },
+    {
+      "beat": 244,
+      "act_number": 17,
+      "verb": "ZOOM_IN",
+      "target": "one olive shelf on the middle staircase",
+      "params": {
+        "zoom": 2.2,
+        "phi": 60,
+        "frame_center": "shelf.get_center()",
+        "run_time": 1.8,
+        "note": "An object zoom inside the set piece. The tilt is kept and the ambient drift keeps running."
+      },
+      "formula_id": "F17_every_level_nilpotent",
+      "part_index": 0,
+      "seconds": 2.0
+    },
+    {
+      "beat": 245,
+      "act_number": 17,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "An old shelf: a room of the level below.",
+      "formula_id": "F17_every_level_nilpotent",
+      "seconds": 2.5
+    },
+    {
+      "beat": 246,
+      "act_number": 17,
+      "verb": "PULL_BACK",
+      "target": "all three staircases",
+      "params": {
+        "zoom": 0.85,
+        "phi": 60,
+        "frame_center": "S17+(0,0,1.0)",
+        "run_time": 1.5,
+        "note": "Zoom 0.85 is this set piece's own 1x."
+      },
+      "seconds": 1.5
+    },
+    {
+      "beat": 247,
+      "act_number": 17,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "sync": "with_next"
+      },
+      "caption_text": "The next coupling cracks every old shelf. Mechanism, not proof.",
+      "formula_id": "F17_every_level_nilpotent",
+      "seconds": 0.5
+    },
+    {
+      "beat": 248,
+      "act_number": 17,
+      "verb": "ORBIT",
+      "target": "cracking shelves",
+      "params": {
+        "rate": 0.09,
+        "run_time": 6.0,
+        "action": "Gold threads snap from each bottom step to the next top step. Each thread crosses a shelf wall and that shelf cracks into shards and dissolves, LaggedStart across the row. A coral token then walks the whole joined ladder, 3 times 3 steps, without stopping."
+      },
+      "seconds": 6.0
+    },
+    {
+      "beat": 249,
+      "act_number": 17,
+      "verb": "SHOW",
+      "target": "F17_ladder_growth on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "Replaces the nilpotent card."
+      },
+      "formula_id": "F17_ladder_growth",
+      "seconds": 1.5
+    },
+    {
+      "beat": 250,
+      "act_number": 17,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "side_action": "New, longer shelves for the joined ladder fade in. They are different boxes from the old ones."
+      },
+      "caption_text": "One longer ladder replaces them: old length times the copies.",
+      "formula_id": "F17_ladder_growth",
+      "seconds": 3.0
+    },
+    {
+      "beat": 251,
+      "act_number": 17,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "template": "Level one has {d1} steps. Level two: at least {d2:,}.",
+        "format_from": "d1 = 1*slot_count(1, 1); d2 = 3*slot_count(3, 3*384**3). Cross-check only: 3 and 1,019,215,893."
+      },
+      "caption_text": "Level one has 3 steps. Level two: at least 1,019,215,893.",
+      "formula_id": "F17_ladder_growth",
+      "seconds": 3.5
+    },
+    {
+      "beat": 252,
+      "act_number": 17,
+      "verb": "BEAT",
+      "target": "one ladder, new shelves",
+      "params": {
+        "wait": 0.8,
+        "note": "The action stills; the drift continues."
+      },
+      "seconds": 0.8
+    },
+    {
+      "beat": 253,
+      "act_number": 18,
+      "verb": "HEADLINE",
+      "target": "headline_A18",
+      "params": {
+        "text": "One operator, built from zero, keeps no room at all.",
+        "font_size": 66,
+        "fade_in": 0.8,
+        "hold": 3.7
+      },
+      "seconds": 4.5
+    },
+    {
+      "beat": 254,
+      "act_number": 18,
+      "verb": "TILT_3D",
+      "target": "set piece: the tower and the candidate rooms",
+      "params": {
+        "phi": 65,
+        "theta": -45,
+        "zoom": 0.8,
+        "frame_center": "S18+(0,0,2.4)",
+        "run_time": 3.5,
+        "added_anims": "FadeOut station 17. Rebuild the tower of act 9 from the same function at S18: the seed point, three exact points, a schematic level 2. Above it a faint olive wireframe sphere of radius 2.2 stands for the limit space. Six translucent olive slabs cut through the sphere at computed orientations, as candidate rooms.",
+        "note": "The sphere and slabs are schematics."
+      },
+      "seconds": 3.5
+    },
+    {
+      "beat": 255,
+      "act_number": 18,
+      "verb": "SHOW",
+      "target": "F18_theorem on the card",
+      "params": {
+        "position": "card_top",
+        "animation": "FadeIn; scale to at most 90 percent of the frame width.",
+        "colors": "T, B(l2) and M olive; relations off-white"
+      },
+      "formula_id": "F18_theorem",
+      "seconds": 2.0
+    },
+    {
+      "beat": 256,
+      "act_number": 18,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "note": "The quantifier lives only in this caption. Do not shorten it."
+      },
+      "caption_text": "For every closed subspace M: if T keeps it, it is trivial.",
+      "formula_id": "F18_theorem",
+      "seconds": 4.0
+    },
+    {
+      "beat": 257,
+      "act_number": 18,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "sync": "with_next"
+      },
+      "caption_text": "Candidate rooms dissolve one by one. Schematic, not a proof by listing.",
+      "formula_id": "F18_theorem",
+      "seconds": 0.5
+    },
+    {
+      "beat": 258,
+      "act_number": 18,
+      "verb": "ORBIT",
+      "target": "tower and sphere",
+      "params": {
+        "rate": 0.1,
+        "run_time": 9.0,
+        "action": "The fastest ambient rate of the film. A gold arrow leaves each slab in turn and tilts out of its plane, and that slab dissolves into dust, LaggedStart with lag 1.2. When the last slab is gone the sphere brightens and a single off-white dot remains at its centre."
+      },
+      "seconds": 9.0
+    },
+    {
+      "beat": 259,
+      "act_number": 18,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Only the origin and the whole space remain.",
+      "formula_id": "F18_theorem",
+      "seconds": 3.5
+    },
+    {
+      "beat": 260,
+      "act_number": 18,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "One such operator is enough. The answer to the problem is no.",
+      "formula_id": "F18_theorem",
+      "seconds": 4.0
+    },
+    {
+      "beat": 261,
+      "act_number": 18,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "template": "The paper's recipe: level two alone needs at least {D2:,} copies.",
+        "format_from": "slot_count(3, 3*384**3)"
+      },
+      "caption_text": "The paper's recipe: level two alone needs at least 339,738,631 copies.",
+      "formula_id": "F18_theorem",
+      "seconds": 3.5
+    },
+    {
+      "beat": 262,
+      "act_number": 18,
+      "verb": "ZOOM_IN",
+      "target": "the seed point at the foot of the tower",
+      "params": {
+        "zoom": 2.5,
+        "phi": 65,
+        "frame_center": "seed_point.get_center()",
+        "run_time": 3.0,
+        "note": "An object zoom down the whole height of the tower to its first point. The drift continues."
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 263,
+      "act_number": 18,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "All of it grew from one point and the zero machine.",
+      "formula_id": "F18_theorem",
+      "seconds": 3.0
+    },
+    {
+      "beat": 264,
+      "act_number": 18,
+      "verb": "PULL_BACK",
+      "target": "tower and sphere whole",
+      "params": {
+        "zoom": 0.8,
+        "phi": 65,
+        "frame_center": "S18+(0,0,2.4)",
+        "run_time": 2.5,
+        "note": "Zoom 0.8 is this set piece's own 1x."
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 265,
+      "act_number": 18,
+      "verb": "BEAT",
+      "target": "the empty sphere over the tower",
+      "params": {
+        "wait": 1.2,
+        "note": "The action stills; the drift continues."
+      },
+      "seconds": 1.2
+    },
+    {
+      "beat": 266,
+      "act_number": 19,
+      "verb": "HEADLINE",
+      "target": "headline_A19",
+      "params": {
+        "text": "A map of the argument, not the proof.",
+        "font_size": 72,
+        "fade_in": 0.8,
+        "hold": 3.2
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 267,
+      "act_number": 19,
+      "verb": "RETURN_2D",
+      "target": "transit to station 19",
+      "params": {
+        "phi": 18,
+        "theta": -90,
+        "zoom": 1.0,
+        "frame_center": "S19",
+        "run_time": 3.0,
+        "added_anims": "FadeOut station 18 and its card."
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 268,
+      "act_number": 19,
+      "verb": "SHOW",
+      "target": "F19_lean on the floor",
+      "params": {
+        "position": "S19",
+        "animation": "AddTextLetterByLetter feel: Write with a linear rate, 1.6 s.",
+        "build": "Monospace rendering. If MathTex is used the underscore stays escaped as in the dossier."
+      },
+      "formula_id": "F19_lean",
+      "seconds": 2.0
+    },
+    {
+      "beat": 269,
+      "act_number": 19,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The paper reports a machine-checked Lean proof.",
+      "formula_id": "F19_lean",
+      "seconds": 3.5
+    },
+    {
+      "beat": 270,
+      "act_number": 19,
+      "verb": "ZOOM_IN",
+      "target": "the negation sign and ISP",
+      "params": {
+        "zoom": 2.2,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "The midpoint of parts 2 and 3.",
+        "run_time": 2.2
+      },
+      "formula_id": "F19_lean",
+      "part_index": [
+        2,
+        3
+      ],
+      "seconds": 2.5
+    },
+    {
+      "beat": 271,
+      "act_number": 19,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Not ISP: the invariant subspace problem, as usually posed, answered no.",
+      "formula_id": "F19_lean",
+      "seconds": 3.5
+    },
+    {
+      "beat": 272,
+      "act_number": 19,
+      "verb": "PULL_BACK",
+      "target": "F19_lean whole",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "frame_center": "S19",
+        "run_time": 2.0
+      },
+      "formula_id": "F19_lean",
+      "seconds": 2.0
+    },
+    {
+      "beat": 273,
+      "act_number": 19,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Reported: Lean 4 with Mathlib, no sorry, two external kernel checkers.",
+      "formula_id": "F19_lean",
+      "seconds": 3.5
+    },
+    {
+      "beat": 274,
+      "act_number": 19,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {
+        "note": "onL2 keeps its lower-case o as a theorem name."
+      },
+      "caption_text": "A second theorem, onL2, states existence on the sequence space.",
+      "formula_id": "F19_lean",
+      "seconds": 3.0
+    },
+    {
+      "beat": 275,
+      "act_number": 19,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "This film verified nothing. Its pictures are schematics.",
+      "formula_id": "F19_lean",
+      "seconds": 3.5
+    },
+    {
+      "beat": 276,
+      "act_number": 19,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "Mu and L were never numbers here. The tail's rate was sketched.",
+      "formula_id": "F19_lean",
+      "seconds": 3.5
+    },
+    {
+      "beat": 277,
+      "act_number": 19,
+      "verb": "CAPTION",
+      "target": "lower_third",
+      "params": {},
+      "caption_text": "The Lean proof differs in details: its limit, its tail, its slot count.",
+      "formula_id": "F19_lean",
+      "seconds": 3.5
+    },
+    {
+      "beat": 278,
+      "act_number": 19,
+      "verb": "HEADLINE",
+      "target": "closing headline",
+      "params": {
+        "text": "The answer is no.",
+        "font_size": 84,
+        "fade_in": 1.0,
+        "hold": 2.5,
+        "fade_out": 1.0,
+        "pre": "FadeOut F19_lean and its caption in 0.6 s before the headline appears, so the headline is alone on screen."
+      },
+      "seconds": 4.5
+    },
+    {
+      "beat": 279,
+      "act_number": 19,
+      "verb": "BEAT",
+      "target": "black",
+      "params": {
+        "wait": 1.6
+      },
+      "seconds": 1.6
+    }
+  ],
+  "camera_score": "Play this as one long walk with a single fall in it. The camera reads formulas from straight above and rests between readings at an 18 degree lean. Every act opens the same way: a headline rides one flight to the next station while the old station dissolves behind it. Acts 1 to 11 keep a steady andante: arrive, tilt into a drifting set piece (bars, staircase, copies, skyline, wired row, tower) with the formula on a card, drop flat, tour two or three terms at 2.4x to 2.8x, pull back, move on. The tempo tightens in acts 13 to 15, the descent, the ascent and the two tolls, flown as a square loop around the wall so the camera can come home. Act 12 plants the monumental zero in the same 2.4x framing as act 2, and nothing else in the film is framed that way. Act 16 is the only act that arrives flat: a nine-second unbroken dive at 3x into the counter of that zero, three seconds of stillness, then a 33-second tour that never changes zoom and only drifts along the budget written inside the glyph, and an eight-second pull-back that leaves the positive remainder glowing inside the zero the room demanded. After the strike-through the camera relaxes: one cracking set piece, the fastest orbit of the film (rate 0.1) while the candidate rooms dissolve, a last look down the tower to its seed, and a flat, quiet reading of the Lean line under five honest captions. Timing as scored: acts 1 to 15 run 570.1 s, act 16 runs 105.3 s, acts 17 to 19 run 121.1 s, total 796.5 s. The headline for the dive lands at 570.1 s (72 percent) and the dive itself starts at 583.6 s, which is later than the brief's two thirds, because every formula keeps a readable caption hold. Scaling all seconds by 675/796.5 restores the brief's running time without changing that ratio; to move the dive earlier, shorten the ORBIT holds of acts 5, 6 and 9 and cut the three-stop tours of acts 8, 10 and 11 to two stops, and never shorten act 16."
+}
