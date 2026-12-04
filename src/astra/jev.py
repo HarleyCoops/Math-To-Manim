@@ -20,6 +20,8 @@ ASTRA_ONLY_POLICY = 'astra-only-v1'
 # Provisional engineering policy, not calibrated accuracy (docs/JEV.md).
 CONFIDENCE_FLOOR = 0.65   # below this an answer requests evidence instead of acting
 SCORE_FLOOR = 3.2         # rubric score (0-4) required to count as supported
+EVIDENCE_FLOOR = 0.8      # Noul evidence-sufficiency probability required
+BLOCKER_CEILING = 0.2     # Noul blocking-defect probability allowed
 STATE_BUDGET_BYTES = 90000
 SCORE_LEVELS = ('0', '1', '2', '3', '4')
 
@@ -127,8 +129,8 @@ def evaluate_response(response, *, stage, audit):
         if score<SCORE_FLOOR or confidence<CONFIDENCE_FLOOR:
             reasons.append(f"{key}: score={score:.3f}/4, confidence={confidence:.3f}; {required[key]['instructions']}")
     enough=parse_noul(answers['evidence_sufficient']);blocked=parse_noul(answers['blocking_defect'])
-    if enough<0.8:reasons.append(f'Insufficient evidence: probability={enough:.3f}; gather concrete checks')
-    if blocked>0.2:reasons.append(f'Blocking defect probability={blocked:.3f}; resolve the evidence audit defects')
+    if enough<EVIDENCE_FLOOR:reasons.append(f'Insufficient evidence: probability={enough:.3f}; gather concrete checks')
+    if blocked>BLOCKER_CEILING:reasons.append(f'Blocking defect probability={blocked:.3f}; resolve the evidence audit defects')
     route,route_confidence,_=parse_choice(answers['repair_target'],required['repair_target']['criteria'])
     # An Astra audit with unresolved blockers cannot be overruled by a probabilistic approval.
     if not audit.verified or audit.defects:reasons.append('Astra evidence audit has unresolved blockers or insufficient verification')
