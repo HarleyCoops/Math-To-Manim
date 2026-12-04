@@ -1,6 +1,6 @@
 """Each provider silo in src/ is an independent implementation.
 
-See docs/*_SILO.md. A silo may not import another silo. There are no
+A silo may not import another silo. There are no
 exceptions: each silo that serves MCP has its own ``mcp_server`` module.
 """
 
