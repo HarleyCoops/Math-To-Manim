@@ -1,0 +1,195 @@
+{
+  "acts": [
+    {
+      "act_number": 1,
+      "title": "Must every operator keep a closed room?",
+      "opening_question": "When a machine stirs a space, does something always stay put?",
+      "teaches": "question",
+      "narrative": "We open in a small warm world: a 3D cloud of arrows is stirred by a matrix, and one line through the origin stays put and glows (finite_eigen, a nod of a few seconds, no derivation). Then the floor falls away: the grid runs to the horizon, the perpendicular axes multiply past counting, and a vector becomes a row of fading bars whose squares have a finite sum (hilbert_basics, backdrop only, carried by captions). A translucent slab hangs in the dark and defines the room with one image: vectors inside it are hit by T and land inside it again, with 'closed' given one caption, 'A room that contains its own limits', and 'nontrivial' given another, 'Not just the origin, not everything'. A constellation of names fades in and out around the slab as texture (history): 'Enflo, Read: counterexamples on Banach spaces', 'Lomonosov: commuting with a compact operator forces a room', with 'Hilbert space' unlit at the centre, and one neutral caption with no adjectives: 'In 2023, preprints by Enflo and by Neville announced the opposite conclusion.' The act ends on the door image from the brief, a locked door everyone assumed opened inward, and on the statement that this film follows a construction answering NO. The camera then drops toward a single dark spot on the floor, planting the question of where one would even begin to build such a thing.",
+      "headline": "Must every operator on Hilbert space keep a closed room?",
+      "payoff": "I can state the invariant subspace problem exactly: a closed subspace M, neither {0} nor everything, with T(M) inside M, and I know it was settled for Banach spaces but not for Hilbert space.",
+      "estimated_seconds": 45
+    },
+    {
+      "act_number": 2,
+      "title": "It starts from zero",
+      "opening_question": "If you wanted to build an operator with no room at all, where would you start?",
+      "teaches": "seed",
+      "narrative": "One point of light on a dark floor, with a large off-white '0' beside it, read from straight above. This is K_0 = \u2102 carrying T_0 = 0: the zero operator on a single point, a staircase with one step (d = 1). The shot holds longer than feels necessary, with the caption 'The whole construction starts here: the zero operator on one point.' The glyph, the off-white colour and the framing of this 0 are a deliberate plant: the same glyph in the same framing is the 0 the camera will dive into at the big zoom, so the composer must reuse one mobject style for both. The point stays lit for the rest of the film as the base of everything. As the camera lifts, a second step ghosts in above the point, asking what the next simplest machine looks like.",
+      "headline": "Start with nothing: zero, on one point.",
+      "payoff": "The construction is an induction, and its base case is the most trivial operator there is.",
+      "estimated_seconds": 15
+    },
+    {
+      "act_number": 3,
+      "title": "A block is a staircase",
+      "opening_question": "What is the simplest machine after zero, and what rooms does it keep?",
+      "teaches": "block",
+      "narrative": "A staircase of d steps rises from the seed, olive for structure, with a glowing vector e on the top step. Applying t drops it one step at a time, e, te, t\u00b2e, and after d moves it falls off the bottom into 0; a card reads t^d = 0. The rooms of this machine are drawn as nested olive shelves, everything from step k downward, and they form one single chain with nothing else. One animation carries key fact (B): pick any nonzero vector, find the first step it sits on, and the polynomials in t applied to it fill exactly the shelf from that step down, caption 'Every vector generates one whole shelf, nothing less.' Polynomials of an operator get their nod here as a crank: one turn is t, two turns t\u00b2, a recipe card mixes the outputs. The act closes on why these atoms were chosen, since a single ladder hides nothing, and then one staircase slides sideways and a second identical one stamps down beside it.",
+      "headline": "The atom is a staircase that ends in zero.",
+      "payoff": "A nilpotent cyclic block has exactly one ladder of invariant subspaces, and I can see all of it.",
+      "estimated_seconds": 32
+    },
+    {
+      "act_number": 4,
+      "title": "Copy it D times",
+      "opening_question": "One staircase has rooms we know completely, so what happens when we lay many side by side?",
+      "teaches": "copies_slots",
+      "narrative": "The copy machine: the staircase is stamped out D times along a line with LaggedStart, slots numbered 0 to D\u22121 underneath, with right-angle marks showing the copies are mutually orthogonal. A vector in the big space is a row (v_0, v_1, \u2026, v_{D\u22121}), one piece per slot, and the same block runs in every slot at once: that is t \u2297 1 on K \u2297 \u2102^D. Slot 0 and slot D\u22121 receive distinct persistent markers that never change for the rest of the film, because the embedding, Reach, Split and V^\u00b1 are all about the two ends. Nothing is coupled yet, so every slot still keeps its own ladder and the big machine has more rooms than before, not fewer. A small empty dial appears under each slot, asking what weight each copy should get before they are wired together.",
+      "headline": "Stamp out D copies. Number the slots.",
+      "payoff": "I picture the next level as D orthogonal copies of the old one, and I know the first and last slots are the ones to watch.",
+      "estimated_seconds": 18
+    },
+    {
+      "act_number": 5,
+      "title": "Weights the staircase cannot see",
+      "opening_question": "Before wiring the copies together, what weight should each slot get?",
+      "teaches": "multipliers",
+      "narrative": "The complex plane lies on the floor with the unit circle drawn, read top-down. Two bright poles sit at \u22121 and +1, the weights of slot 0 and slot D\u22121, and a swarm of dots sits near the origin, the weights of the middle slots. Every point is computed in the scene file for a small case from the actual recipe: (1 + z)(1 \u2212 z) = 1 \u2212 z\u00b2, expand (1 \u2212 z\u00b2)^(\u22121/\u03bd) as a power series, truncate below degree d, take reciprocals of the roots, use \u03bd copies of each, pad with 2d \u2212 1 zeros, for D = \u03bd(d\u22121) + 2d + 1 slots. The file then multiplies out \u220f(1 \u2212 u_j z) and prints the computed coefficients of z\u00b9 \u2026 z^(d\u22121) at machine-precision size beside '\u2261 1 mod z^d', with 'mod z^d' shown as a guillotine chopping every term from z^d upward. The caption gives the reason it matters, 'Since t^d = 0, the block cannot see anything beyond z^(d\u22121)', and an honest caption states the actual computed swarm radius of the small case instead of pretending it is the \u03c4 of the real construction. The two end poles pulse, opposite and at full strength, and a thin gold thread starts to grow between neighbouring slots.",
+      "headline": "Two loud weights at the ends. Whispers between.",
+      "payoff": "The slot weights are \u22121 and +1 at the ends, tiny in between, and their combined effect is invisible to the block.",
+      "estimated_seconds": 28
+    },
+    {
+      "act_number": 6,
+      "title": "One thread between neighbours",
+      "opening_question": "Now that every slot has its weight, how are the copies wired together?",
+      "teaches": "step",
+      "narrative": "The watchmaker beat, Lemma 3.2. D identical staircases stand side by side, x = t \u2297 1, and then a whisper-thin gold thread runs from the bottom of slot j\u22121 into slot j: the coupling, drawn at its true small size \u03c4. The operator y is shown by its formula (y v)_j = u_j\u00b7t\u00b7v_j + \u03c4\u00b7v_{j\u22121}, inside each slot the old block scaled by that slot's multiplier plus a \u03c4-sized hand-off from the previous slot, and the new operator is S = x + \u03b5R. A vector is animated: run S once and it descends one step in its slot, run it d times and it reaches the bottom and reappears one slot over, with the card S^d = \u03b5y and the caption 'Run the old block d times and you have moved one slot over.' Guarantee (a) follows as a caption with the number at true size: 'The new operator differs from the old by at most \u03c4', that is \u2016S \u2212 t \u2297 1\u2016 \u2264 \u03c4. The basis check for the g_ij and the filtration argument for y^D = 0 get one visual beat at most. The act ends with the camera looking down the whole row from slot 0 toward slot D\u22121, far away, asking whether anything can actually make the trip.",
+      "headline": "Wire each copy to the next with one thin thread.",
+      "payoff": "The next level is the old block in every slot plus a coupling of size at most \u03c4, and d turns of it move you one slot along.",
+      "estimated_seconds": 35
+    },
+    {
+      "act_number": 7,
+      "title": "Reach: a guaranteed crossing",
+      "opening_question": "With threads that thin, can anything really get from the first slot to the last?",
+      "teaches": "reach",
+      "narrative": "First the shelf of allowed tools appears as texture (ideal): gold tokens t\u00b2, t\u00b3, t\u00b2 + 5t\u2074 with the forbidden tokens '1' and 't' grayed out and set aside, and a gold sphere of radius 1 enclosing the ones of norm at most 1, caption 'The polynomials we are allowed to use, kept at size at most 1.' Then the claim: a coral vector v with visible weight in slot 0 on the left, a blue vector w with visible weight in slot D\u22121 on the far right, and a gold arc built from the coupling threads carries v across every slot and lands on w, with an overlap meter reading 'at least \u03bc' for Re\u27e8Av, w\u27e9 \u2265 \u03bc. \u03bc is drawn as a gold unit length with no number, and it keeps this identity through the budget bar and the big zoom. Compactness gets one caption over a landscape that never touches the ground: '\u03bc is the lowest point of a landscape that never touches zero. It has no formula.' An empty bar outline in units of \u03bc ghosts onto the floor here for the first time, the film's central device, still holding nothing. The gold arc lands on the far slot, and the question becomes whether a tool can be made to work on the two ends separately.",
+      "headline": "Some allowed tool always crosses, by at least \u03bc.",
+      "payoff": "There is a definite positive amount \u03bc by which a polynomial can carry first-slot weight onto last-slot weight, and it is the only income this proof has.",
+      "estimated_seconds": 32
+    },
+    {
+      "act_number": 8,
+      "title": "Split: work on both ends at once",
+      "opening_question": "Reach crosses the whole row, but can one tool act on the two ends independently?",
+      "teaches": "split_power",
+      "narrative": "The row of D slots is seen from straight above. Two gold spotlights fall on slot 0 and slot D\u22121 only, and the middle slots stay dark: on the left end a chosen operator A_\u2212 acts, on the right end a chosen operator A_+, independently. The reason is one caption, 'W_\u00b1 = \u00bd(y\u00b2 \u00b1 Sy) nearly isolates one end, and it is a polynomial in S', resting on the fact from the multipliers act that the end weights are \u22121 and +1 and the rest are tiny, so combining y\u00b2 with \u00b1Sy cancels one end and keeps the other. A thin olive halo of width 24\u00b7L\u00b7\u03c4 surrounds the picture: the cost of the approximation, \u2016G \u2212 A_\u2212 \u2295 0 \u2295 \u2026 \u2295 0 \u2295 A_+\u2016 \u2264 24L\u03c4, which is the \u03b3 of that level. The one permitted zoom on L happens here: fly into the letter, caption 'L measures how much the tools move when the operator is nudged', and show a nudge of size \u03c4 producing a wobble of at most L\u00b7\u03c4, with no number for L. The detailed arithmetic (6\u03c4, 3\u03c4, 9/2 \u03c4, \u03b2 = 12L\u03c4) stays in the companion paper. The olive halo detaches and hovers as the first 'cost' object, and the camera pulls up and back, asking what happens if this whole step is repeated.",
+      "headline": "One tool can work on both ends, almost exactly.",
+      "payoff": "A single allowed polynomial acts with chosen operators on the two end slots, at a price of 24L\u03c4, and that price is the \u03b3 of the level.",
+      "estimated_seconds": 22
+    },
+    {
+      "act_number": 9,
+      "title": "Repeat forever: the tower",
+      "opening_question": "What do you get if you take this one step again, and again, without end?",
+      "teaches": "tower",
+      "narrative": "FIRST 3D SET PIECE, camera in a continuous theta sweep, never still. A self-similar structure rises from the lit seed point: level 1 is D copies of the point, level 2 is D copies of that whole arrangement, and so on, K_0 = \u2102 \u2282 K_1 \u2282 K_2 \u2282 \u2026, all kept within 20 units of the frame centre along the view axis. The embedding is shown as the lower level reappearing split equally between the FIRST and LAST copies above it, each at amplitude 1/\u221a2 (factor computed in the file): two bright end slots, dim slots between, with V^+ and V^\u2212 reading off the sum and difference of the two ends, the '+' and '\u2212' branches of a tree that returns later. A fixed-in-frame card runs the honest counter (schematic_scale): level 1 has d = 1 so D = \u03bd(d\u22121) + 2d + 1 = 3 whatever \u03bd is and K_1 = \u2102\u00b3 is drawn exactly, while level 2 has d = 3, \u03c4_2 \u2264 1/384, \u03bd \u2265 d\u00b7\u03c4^(\u2212d), D = 2\u03bd + 7, all computed in the file and never typed, and the drawn level 2 shrinks to a dot beside a log-scale bar, caption 'Schematic. The real second level has hundreds of millions of copies.' The secondary zoom follows: dive into the letter T and find it made of D copies of T_n, each made of copies of T_{n\u22121}, down to K_0 carrying T_0 = 0. Estimate (3) is one caption, 'At most half the energy sits in the two end slots', and as the camera sweeps up the tower every level sheds a small olive halo, raising the worry of how the costs can stay under control.",
+      "headline": "Do it again. And again. Forever.",
+      "payoff": "The operator lives on an endless tower where each level is D copies of the one below, and I know the drawing is a schematic of something astronomically larger.",
+      "estimated_seconds": 42
+    },
+    {
+      "act_number": 10,
+      "title": "One dial per level",
+      "opening_question": "Every level adds a cost, so how do the costs not pile up without bound?",
+      "teaches": "constants_schedule",
+      "narrative": "Beside the tower each level gets a single dial, turned down as the tower rises: \u03c4_{n+1} \u2264 \u03c4_n/2. Turning the dial \u03c4_{n+1} down shrinks that level's olive slice in lockstep through a gear labelled 24\u00b7L_n, because \u03b3_{n+1} = 24\u00b7L_n\u00b7\u03c4_{n+1}, so all the nested constants become one linkage. The slices line up end to end as a geometric series (the bar-cut-in-half image, first of its two uses) and fit inside a quarter of the \u03bc bar, with a ghost bracket at \u03bc/4 they approach and never cross: \u03b3_{n+1} \u2264 2^(\u2212n\u22123)\u00b7min(\u03bc_0, \u2026, \u03bc_n), hence \u03a3_{m>n} \u03b3_m \u2264 \u03bc_n/4. Honest captions stay on screen: \u03bc_n and L_n are existence constants with no closed form, so they appear as symbols and units only. The one constraint that can be computed is computed in the file and shown: with L_0 = 1 and \u03bc_0 = 1, \u03b3_1 = 24\u00b7\u03c4_1 \u2264 1/8 forces \u03c4_1 \u2264 1/192. The empty budget bar now carries its ghost bracket at \u03bc/4, and the dials keep turning down toward nothing, asking whether the operators themselves settle.",
+      "headline": "Turn each dial down far enough, and the costs fit.",
+      "payoff": "Every level's perturbation is chosen small enough that all later costs together stay under a quarter of any earlier Reach strength.",
+      "estimated_seconds": 28
+    },
+    {
+      "act_number": 11,
+      "title": "The limit exists",
+      "opening_question": "If each correction is at most half the last, do the operators settle on one final machine?",
+      "teaches": "limit_operator",
+      "narrative": "A column of correction bars stands beside the tower, one per level, each at most half the height of the one below, heights computed in the file from the same schedule function. They stack: the partial sums converge under a ceiling line, and the remaining gap above level n is bracketed as 2\u03c4_{n+1} (the bar-cut-in-half image, second use, so the viewer sees one idea doing two jobs). At the same time the operators T\u0302_n, drawn as progressively finer flow patterns on the tower, settle to a fixed pattern while the camera keeps a slow ambient rotation. A fixed-in-frame card with a dark plate reads \u2016T \u2212 T\u0302_n\u2016 \u2264 2\u03c4_{n+1}, with the caption 'Each correction is at most half the last, so the limit exists', and a second caption gives \u2016T\u2016 \u2264 1. No spectral property of T is claimed. The settled flow T now runs on the whole tower, and a translucent slab drifts into the structure for the first time since the opening, asking what a room would mean for this T.",
+      "headline": "The corrections shrink fast enough. A limit exists.",
+      "payoff": "T is a genuine bounded operator on \u2113\u00b2, the norm limit of the finite levels, and at level n it is within 2\u03c4_{n+1} of what I see.",
+      "estimated_seconds": 22
+    },
+    {
+      "act_number": 12,
+      "title": "Suppose a room exists",
+      "opening_question": "T exists, so what exactly would it mean for T to keep a closed room?",
+      "teaches": "wall",
+      "narrative": "The adversary's move. A translucent slab M stands in the 3D world, labelled schematic, and two unit arrows are introduced with the colours they keep to the end (separating_pair): M \u2260 {0} gives a coral \u03be inside the slab, and M closed and \u2260 \u2113\u00b2 gives a perpendicular direction, hence a blue \u03b6 standing on its face. Then the tools (polys_only): \u03be is hit by T and stays inside, hit again by T\u00b2 and stays inside, then a fan of gold arrows a_0 \u03be + a_1 T\u03be + a_2 T\u00b2\u03be + \u2026 all lies in the slab, caption 'If T cannot leave the room, neither can any polynomial in T.' Gold arcs launch from \u03be, each a polynomial q(T) applied to \u03be, and every one bends back into the slab with zero shadow on \u03b6, while a small readout of the \u03b6-component stays at 0. Now the formula is laid on the floor at z = 0, read top-down, as multi-part MathTex 'Re \u27e8 q(T) \u03be , \u03b6 \u27e9 = 0' with \u03be coral, \u03b6 blue, q(T) gold and the 0 in the same off-white glyph and framing as the seed's zero. The act ends on the tension caption, 'Can any polynomial in T throw \u03be over the wall?', and \u03be and \u03b6 lift off the slab and drift toward the top of the tower.",
+      "headline": "Suppose a closed room exists.",
+      "payoff": "If M were invariant, one specific number, Re\u27e8q(T)\u03be, \u03b6\u27e9, would have to be exactly zero for every polynomial q.",
+      "estimated_seconds": 36
+    },
+    {
+      "act_number": 13,
+      "title": "Down the tower: half the paths are good",
+      "opening_question": "Can any polynomial in T throw \u03be over the wall?",
+      "teaches": "fibers",
+      "narrative": "The descent, first half of one continuous down-and-up camera move. \u03be (coral) and \u03b6 (blue), placed at level N, are projected down a binary tree: at each level a branch '+' or '\u2212' is chosen by the maps V^\u00b1, giving 2^(N\u2212n) sign-paths, each ending in a small pair (\u03be_s, \u03b6_s) at level n, drawn with a few levels and labelled schematic. Leaves where the pair keeps enough weight in the right slots light up as 'good', and a tally computed in the file shows the good fraction is at least one half, with Chebyshev as a one-line caption: 'A fixed total cannot overload most of the paths.' On every good leaf a gold spark of size at least \u03bc appears, Reach from act 7 applied on that fiber, and the average over all leaves is at least \u03bc/2. That half-length gold segment flies to the budget bar as its income, caption 'On at least half the paths, Reach delivers its full strength.' The camera reaches the bottom of the tree and sees the catch: 2^(N\u2212n) separate gold operators, one per leaf, where the wall equation speaks of only one polynomial.",
+      "headline": "Push the pair down every path. Half of them work.",
+      "payoff": "Averaged over all the ways of pushing \u03be and \u03b6 down the tower, Reach pays at least \u03bc/2.",
+      "estimated_seconds": 38
+    },
+    {
+      "act_number": 14,
+      "title": "Back up: glue them into one",
+      "opening_question": "Reach gave a different operator on every path, so how do they become a single polynomial in T?",
+      "teaches": "splitting",
+      "narrative": "The ascent, second half of the same camera move, rising with the merge. From the leaves of the sign-path tree, pairs of gold operators fuse upward level by level: at each junction the two operators acting on the '+' and '\u2212' end slots become one, using the Split tool of that level from act 8. Each junction releases a small olive slice \u03b3_m that flies to the budget bar and bites in from the right, with lengths taken from the same function as the dials in act 10, each half the last. When the tree has collapsed to a single gold strand at level N, the accumulated olive stack is labelled \u03c1_N = \u03a3\u03b3_m and sits visibly inside the ghost bracket at \u03bc/4. The caption reads 'Climb back up, gluing every fiber into one polynomial.' The single gold strand is a polynomial in T_N, the level-N operator, and above it the tower fades into haze: the wall equation is about T, which lives up there.",
+      "headline": "Climb back up. Glue every path into one.",
+      "payoff": "The per-fiber operators reassemble into one polynomial at level N, and the total gluing cost \u03c1_N stays inside a quarter of \u03bc.",
+      "estimated_seconds": 32
+    },
+    {
+      "act_number": 15,
+      "title": "The last toll: passing to the limit",
+      "opening_question": "The polynomial was built at level N, but the room belongs to the limit T, so what does the last step cost?",
+      "teaches": "limit_pass",
+      "narrative": "At the top of the tower the camera rises from level N into a hazy continuation that stands for the limit. Two things fall off the estimate on the way: one more olive slice \u03b3_{N+1}, because T differs from the level-N operator by a controlled amount on the polynomial just built, and a gray mist \u03b4_N, the part of \u03be and \u03b6 that lies outside K_N. A ValueTracker for N advances and the mist thins, driving the gray sliver on the budget bar at the same time. The caption reads 'Moving to the limit costs one more slice, plus a tail that vanishes.' The bar is now complete for the first time: gold income \u03bc/2, olive expenses held under the \u03bc/4 bracket, a gray sliver shrinking, and a glowing gold remainder that never closes. The bar shrinks and slides toward the floor formula from act 12, heading for the counter of its off-white 0.",
+      "headline": "One more slice, and a tail that fades.",
+      "payoff": "Going from level N to the true operator T costs \u03b3_{N+1} plus a tail \u03b4_N that tends to zero as N grows.",
+      "estimated_seconds": 20
+    },
+    {
+      "act_number": 16,
+      "title": "The zero that cannot be zero",
+      "opening_question": "Income \u03bc/2, expenses under \u03bc/4, a vanishing tail: what does that do to the number the room says must be zero?",
+      "teaches": "contradiction",
+      "narrative": "THE BIG ZOOM, starting at about 66% of the running time. The camera returns to the top-down stage (phi = 0, theta = \u221290\u00b0) over 'Re \u27e8 q(T) \u03be , \u03b6 \u27e9 = 0' with the first caption 'If M is invariant, no polynomial in T can move \u03be toward \u03b6.' Everything but the 0 dims to gray, and the camera dives at 3x into the counter of the 0, where the completed budget bar (budget, the film's central device, now read as one object) and the chain '\u03bc/2 \u2212 \u03c1_N \u2212 \u03b3_{N+1} \u2212 \u03b4_N \u2265 \u03bc/4 \u2212 \u03b4_N > 0' are written small in world space and resolve only on arrival. The camera reads the chain term by term against the bar, gold \u03bc/2, olive \u03c1_N and \u03b3_{N+1}, gray \u03b4_N, while the ValueTracker pushes N up and the gray sliver shrinks below the remainder. The '> 0' ignites with a glow layer of stroke copies, the enclosing 0 fractures along its stroke and falls away, and the camera pulls back to zoom = 1 to find the '= 0' struck through. The caption swaps to 'But we built a polynomial that moves it by at least \u03bc/4. Contradiction.' The slab M flickers, and the old staircase from act 3 ghosts back into view with its olive shelves intact, raising the objection every viewer still holds.",
+      "headline": "The room demands zero. The budget says more.",
+      "payoff": "The number invariance forces to be exactly 0 is at least \u03bc/4 \u2212 \u03b4_N, which is positive for N large, so no such room can exist.",
+      "estimated_seconds": 50
+    },
+    {
+      "act_number": 17,
+      "title": "Where finite intuition dies",
+      "opening_question": "But every finite level is a matrix, and every matrix keeps a room, so where did the rooms go?",
+      "teaches": "intuition_dies",
+      "narrative": "The objection is met head on. At level n the block's staircase of invariant subspaces is drawn in olive, solid and reassuring: every T_n is nilpotent and keeps its whole ladder. Add level n+1: the thin gold coupling threads of size \u03c4 run from slot j to slot j+1 and cut across every step of the old staircase, which cracks, and a new, longer staircase forms at level n+1. Repeat once more, faster, then a third time faster still, with the caption 'Every finite level still has rooms. The next level breaks each one.' Then the honest line as its own caption: 'Only the limit has none', and a second honest caption stating that this picture shows the mechanism and is not the proof, which was the job of the descent, the ascent and the limit step. The cracked staircases recede into the full tower, and many translucent slabs begin to appear at different tilts through it.",
+      "headline": "Every level has rooms. The next level breaks them.",
+      "payoff": "There is no conflict with the eigenvector theorem: each finite level keeps invariant subspaces, and each is destroyed by the coupling of the level above.",
+      "estimated_seconds": 55
+    },
+    {
+      "act_number": 18,
+      "title": "No room left standing",
+      "opening_question": "If each level's rooms are broken by the next, is any room at all left in the limit?",
+      "teaches": "target",
+      "narrative": "SECOND 3D SET PIECE, the payoff, camera in slow orbit (ambient rate \u2264 0.16) around the whole tower, never still. Translucent slabs standing for candidate rooms M appear at many tilts through the structure, and each dissolves as a gold thread, a polynomial in T, carries a coral vector out through its face toward a blue witness. A fixed-in-frame card with a dark plate states the claim in plain words and symbols: a bounded operator T on \u2113\u00b2 with \u2016T\u2016 \u2264 1 whose only closed invariant subspaces are {0} and \u2113\u00b2. The fact that makes it land is the true size, recomputed from the file's own functions and never typed: level 1 is exactly \u2102\u00b3, the real second level needs D in the hundreds of millions, and the tower is captioned 'Schematic: true dimensions are astronomically larger.' Nothing is left standing, and the single point K_0 = \u2102 stays lit at the base, so the frame holds the seed and the result together. The orbit slows, and a plain caption asks the last fair question: how much of this has actually been checked?",
+      "headline": "No room left standing.",
+      "payoff": "The invariant subspace problem on Hilbert space has the answer no: this operator, built from zero, keeps no closed room except {0} and everything.",
+      "estimated_seconds": 65
+    },
+    {
+      "act_number": 19,
+      "title": "What was checked, and what this film is",
+      "opening_question": "This is a very large claim, so what has actually been verified, and what did I just watch?",
+      "teaches": "honesty_lean",
+      "narrative": "The camera settles and fixed-in-frame cards replace one another, never stacked. Card 1 shows 'theorem not_ISP : \u00ac ISP' and the name onL2, with the caption phrased as the paper's report and not the film's own verification: the paper reports a Lean 4 + Mathlib formalization with no sorry, axioms propext, Classical.choice and Quot.sound only, and two independent kernel-export checkers. Card 2 is the honesty card: 'This film is a map of the argument, not the proof', 'The pictures are schematics: the true dimensions are astronomically large', '\u03bc and L exist by compactness; they have no formula', with one phrase at most on the Lean deviations (a strong limit of T_n P_n, and 2\u03b4_N in place of \u03b4_N). Card 3 gives the lineage in one sentence: the construction was inspired by shift-like blocks in OpenAI's October 2026 hyperinvariant-subspace work, with commuting projections replaced by small couplings. The cards clear, the camera drifts down to the top-down stage, and the film ends where act 2 began: the lit seed point and its off-white 0, the zero that started everything, after the zero that could not hold.",
+      "headline": "What was checked. What this film is.",
+      "payoff": "I can say what the film showed, what it did not prove, and that the verification claim is the paper's report of a machine-checked Lean proof.",
+      "estimated_seconds": 60
+    }
+  ],
+  "through_line": "The film is one question handed forward nineteen times, and each act ends on an image that asks the next act's question. The opening comfort (every finite machine keeps a line) becomes the dare (must every operator on Hilbert space keep a closed room?), which becomes the builder's question (where would you start?), answered by a zero on one point. The seed asks for the next simplest machine (the staircase block); the block asks what happens with many copies; the copies ask what weight each slot gets (the multipliers); the weights ask how the slots are wired (the step); the wiring asks whether anything crosses from the first slot to the last (Reach, the only income); Reach asks whether a tool can work on both ends separately (Split, the source of every cost). Repeating the step raises the tower in the first 3D set piece, with the true scale stated on a card; the tower's accumulating halos ask how the costs stay bounded (the dials and the geometric series); the dials ask whether the operators settle (the limit T). Only then does the adversary enter: suppose a room exists, which pins Re\u27e8q(T)\u03be, \u03b6\u27e9 to zero and plants the tension question, can any polynomial throw \u03be over the wall? The answer is one continuous descent and ascent: down the sign-path tree, where half the paths are good and Reach pays \u03bc/2; back up, gluing the fibers at cost \u03c1_N; then through the haze to the limit at cost \u03b3_{N+1} + \u03b4_N. The budget bar, empty at Reach, bracketed at the dials, paid at Fibers and charged at Splitting and Limit, arrives complete inside the 0 of the wall equation. The big zoom begins at about second 445 of 675 (roughly 66%, ending near 73%) and breaks that zero, which rhymes with the seed's zero from act 2. The contradiction plants the objection every viewer still holds (but finite matrices keep rooms), answered by the cracking staircases; that asks whether anything is left, answered by the second set piece where no slab survives; and the size of the claim asks what was actually checked, answered by the honest coda and the return to the seed. Five spine nodes are folded into neighbouring acts as texture so that each act keeps one spotlight: finite_eigen opens act 1, ideal (with the single zoom on L split to act 8) sits inside acts 7 and 8, separating_pair and polys_only are the two set-up beats of the wall in act 12, and budget is the recurring bar that pays off inside the big zoom in act 16. The non-spine nodes history, hilbert_basics, poly_of_operator, geometric_series, chebyshev, compactness_nod and schematic_scale appear as single captions or cards in acts 1, 3, 5, 7, 9, 10, 11, 13 and 18. Colour identities never change: coral \u03be and v, blue \u03b6 and w, gold for \u03bc, q(T) and every polynomial, olive for blocks and for every cost \u03b3, gray for the tail \u03b4_N, off-white for both zeros."
+}

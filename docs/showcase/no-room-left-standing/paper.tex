@@ -1,0 +1,1116 @@
+% Companion paper to the film "No Room Left Standing" (Math-To-Manim, Mythos chain).
+% This file adapts text and proofs from:
+%   Claude (Anthropic), "A counterexample to the invariant subspace problem on l^2",
+%   Copyright (c) 2026 Anthropic, PBC, released under the Apache License 2.0.
+% Changes with respect to that source: every proof is expanded, the statements used by the
+% film are numbered, and a worked numerical section, three figures and a scope section are added.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb}
+% amsthm is distributed with the AMS classes; if it is absent, a small substitute is defined.
+\IfFileExists{amsthm.sty}{\usepackage{amsthm}}{%
+  \providecommand{\theoremstyle}[1]{}%
+  \newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\ }{\hfill$\square$\par\medskip}%
+}
+\IfFileExists{geometry.sty}{\usepackage[margin=1.1in]{geometry}}{}
+\usepackage{tikz}
+\IfFileExists{hyperref.sty}{%
+  \usepackage[hidelinks]{hyperref}%
+  \hypersetup{pdftitle={No room left standing: the counterexample to the invariant subspace problem on l2, with every step written out}}%
+}{}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\EE}{\mathbb{E}}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\spn}{span}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+
+\title{No room left standing: the counterexample to the invariant subspace problem on $\ell^2$, with every step written out}
+\author{The Mythos Paper Author\thanks{This is an AI-written exposition (Claude, an Anthropic model, acting as Paper Author of the
+Mythos chain of the Math-To-Manim project). It accompanies the film \emph{No Room Left Standing}.
+The theorem and its proof are due to the source \cite{Src}; this text adapts that source, which is
+released under the Apache License 2.0 (Copyright 2026 Anthropic, PBC).}}
+\date{2 December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The source \cite{Src} constructs a bounded linear operator $T$ on $\ell^2$, with $\norm{T}\le 1$,
+whose only closed invariant subspaces are $\{0\}$ and $\ell^2$; this answers the invariant subspace
+problem on separable Hilbert space in the negative. The present paper is an expanded account of that
+proof for a mathematician outside operator theory. Every step that the source compresses is written
+out: the nilpotent \emph{blocks}, the multipliers, the inductive step with its two properties Reach
+and Split, the tower $K_0=\CC\subset K_1\subset\cdots$, the limit operator, and the contradiction
+argument in three steps (Fibers, Splitting, Limit). The statements are unconditional; the only
+inputs from the literature are standard facts (the fundamental theorem of algebra, the binomial
+series, compactness in finite dimension, the projection theorem and the classification of separable
+Hilbert spaces). We add exact computations at the first two levels of the tower (for instance
+$T_1$ is a multiple of the shift on $\CC^3$, $L_1=\norm{T_1}^{-2}$ and $\mu_1=\tfrac18$), a worked
+numerical section that justifies every number shown in the film, a cross-reference to the names of
+the Lean formalisation reported by the source, and a section that says what is not proved here.
+We have not re-run the Lean development, and this exposition has not been refereed.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The question}
+Let $H$ be a separable infinite-dimensional complex Hilbert space and $T$ a bounded linear operator
+on $H$. A closed linear subspace $M\subseteq H$ is \emph{invariant} under $T$ if $T(M)\subseteq M$.
+The invariant subspace problem asks whether every such $T$ has a closed invariant subspace other
+than $\{0\}$ and $H$. In finite dimension at least $2$ the answer is yes, because an eigenvector
+exists (Proposition~\ref{prop:finite}). On Banach spaces the answer is no: Enflo~\cite{Enf87} and
+Read~\cite{Rea84,Rea85} constructed operators without non-trivial closed invariant subspaces, one of
+Read's examples acting on $\ell^1$; on the space of Argyros and Haydon~\cite{AH11} every bounded
+operator has one. Lomonosov's theorem~\cite{Lom73} gives a non-trivial closed invariant subspace for
+every non-scalar operator that commutes with a non-zero compact operator. For the history and the
+positive results on Hilbert space see~\cite{RR03,CP11}.
+
+\subsection{The answer}
+
+\begin{theorem}[\cite{Src}, Theorem 1.1; Lean: \lean{IspMinimal.exists_no_invariant_subspace}, \lean{onL2}]\label{thm:main}
+There is a bounded linear operator $T$ on $\ell^2=\ell^2(\NN,\CC)$, with $\norm{T}\le 1$, whose
+only closed invariant subspaces are $\{0\}$ and $\ell^2$.
+\end{theorem}
+
+In one paragraph: the operator is built from the zero operator on a point. A \emph{block} is a
+nilpotent operator $t$ with a cyclic vector on a space $K$ of finite dimension; its invariant
+subspaces form one chain. Given a block and a small number $\tau$, the \emph{step}
+(Theorem~\ref{thm:step}) produces a block $S$ on the orthogonal sum $K^D$ of $D$ copies of $K$ with
+$\norm{S-t\otimes 1}\le\tau$ and two further properties. \emph{Reach}: some polynomial in $S$ of norm
+at most $1$ carries any vector with weight in the first copy onto any vector with weight in the last
+copy, with overlap at least a fixed $\mu>0$. \emph{Split}: one polynomial in $S$ of norm at most $1$
+acts, up to an error $24L\tau$, as two prescribed polynomials in $t$ on the first and last copies and
+as zero in between. Iterating with $\tau_{n+1}\le\tau_n/2$ gives spaces $K_0\subset K_1\subset\cdots$,
+operators $T_n$, and a norm limit $T$. If a closed invariant subspace $M$ other than $\{0\}$ and
+$\ell^2$ existed, then $\ip{q(T)\xi}{\zeta}=0$ for unit vectors $\xi\in M$, $\zeta\perp M$ and every
+polynomial $q$. The construction gives a polynomial $q$ with
+\[
+\Rea\ip{q(T)\xi}{\zeta}\ \ge\ \tfrac12\mu-\rho_N-\gamma_{N+1}-\delta_N\ \ge\ \tfrac14\mu-\delta_N\ >\ 0 ,
+\]
+where $\tfrac12\mu$ comes from Reach on at least half of $2^{N-n}$ ``fibers'', $\rho_N$ and
+$\gamma_{N+1}$ are the costs of Split and of passing from $T_N$ to $T$, together at most $\tfrac14\mu$
+by the choice of the $\tau_n$, and $\delta_N\to0$. This is a contradiction.
+
+\subsection{Status and sources}
+The theorem and its proof are those of \cite{Src}. That source states that the argument was read and
+confirmed by researchers at Anthropic and formalised in Lean~4 with Mathlib. We take over its
+objects, symbols and constants, and its proof route, and we adapt its text under its licence
+(Apache 2.0). What we add is detail: every lemma has a complete proof at the level of a first course
+in functional analysis. From the literature we use only the following standard facts, without
+proof: a non-constant complex polynomial has a root and factors into linear factors; the binomial
+series of $(1-w)^{-1/\nu}$ converges on the unit disc; a continuous real function on a compact set
+attains its minimum and maximum; a closed proper subspace of a Hilbert space has a non-zero
+orthogonal vector, and a separable infinite-dimensional Hilbert space is unitarily equivalent to
+$\ell^2$ \cite[Ch.~I]{Con90}. Two preprints of 2023 \cite{Enf23,Nev23} announce a positive solution
+of the problem on Hilbert space, the opposite conclusion; we do not examine them
+(Section~\ref{sec:scope}).
+
+\subsection{Plan}
+The sections carry the station names of the film. Section~\ref{sec:question} fixes conventions and
+states the question. Section~\ref{sec:blocks} (\emph{Blocks}) treats blocks, the ideal
+$I(t)=t^2\CC[t]$ and the estimates~\eqref{eq:one}. Section~\ref{sec:slots} fixes notation on $K^D$.
+Section~\ref{sec:mult} (\emph{Multipliers}) proves Lemma~3.1 of the source.
+Section~\ref{sec:step} (\emph{Step, Reach, Split}) proves Lemma~3.2 of the source.
+Section~\ref{sec:tower} (\emph{Tower}) builds $K_n$, $T_n$ and $T$.
+Section~\ref{sec:proof} (\emph{Fibers, Splitting, Limit}) proves Theorem~\ref{thm:main}.
+Section~\ref{sec:finite} explains why nilpotent finite levels do not contradict the theorem.
+Section~\ref{sec:numbers} is the worked numerical example. Section~\ref{sec:lean} (\emph{Lean})
+gives the Lean names. Section~\ref{sec:scope} states what is not proved.
+
+\section{Conventions and the question}\label{sec:question}
+
+All vector spaces are complex. Inner products $\ip{\cdot}{\cdot}$ are linear in the first variable.
+$B(K)$ is the algebra of bounded linear operators on $K$. For an operator $t$ and a polynomial
+$q=\sum a_iz^i$ we write $q(t)=\sum a_it^i$, and $\CC[t]=\{q(t)\}$. The space $\ell^2$ consists of
+the complex sequences $x=(x_0,x_1,\dots)$ with $\sum_k|x_k|^2<\infty$.
+
+\begin{definition}\label{def:isp}
+Let $T\in B(H)$. A closed subspace $M$ of $H$ is \emph{invariant} under $T$ if $T(M)\subseteq M$,
+and \emph{non-trivial} if $\{0\}\ne M\ne H$. The \emph{invariant subspace problem} for $H$ asks
+whether every $T\in B(H)$ has a non-trivial closed invariant subspace.
+\end{definition}
+
+\begin{proposition}\label{prop:finite}
+Let $B$ be a linear operator on a complex vector space of finite dimension $n\ge 2$. Then there are
+$\varphi\ne0$ and $\lambda\in\CC$ with $B\varphi=\lambda\varphi$, and $\CC\varphi$ is a non-trivial
+invariant subspace.
+\end{proposition}
+\begin{proof}
+The characteristic polynomial $\det(z-B)$ has degree $n\ge1$, so it has a root $\lambda$. Then
+$\lambda-B$ is not injective, which gives $\varphi\ne0$ with $B\varphi=\lambda\varphi$. The line
+$\CC\varphi$ is invariant, non-zero, and proper because $n\ge2$. Subspaces of a finite-dimensional
+space are closed.
+\end{proof}
+
+\begin{remark}\label{rem:l2}
+Membership in $\ell^2$ asks for a finite sum of squares only. The sequence $x_k=1/(k+1)$ used in the
+film lies in $\ell^2$ with $\sum_k|x_k|^2=\pi^2/6$ (Euler), although $\sum_kx_k=\infty$.
+\end{remark}
+
+\section{Blocks}\label{sec:blocks}
+
+\begin{definition}[Lean: \lean{IsBlock}]\label{def:block}
+A \emph{block} $(K,t)$ of dimension $d\ge1$ is a Hilbert space $K$ of dimension $d$ with an operator
+$t\in B(K)$ such that $t^d=0$ and there is a \emph{cyclic vector} $e\in K$, that is, $\CC[t]e=K$.
+\end{definition}
+
+Since $t^d=0$, the $d$ vectors $e,te,\dots,t^{d-1}e$ span $K$, so they form a basis. This basis
+need not be orthogonal.
+
+\begin{example}[the seed]\label{ex:seed}
+$(\CC,0)$ is a block of dimension $1$ with cyclic vector $e=1$.
+\end{example}
+
+\begin{lemma}[the chain; fact (B) of \cite{Src}]\label{lem:B}
+Let $(K,t)$ be a block of dimension $d$ with cyclic vector $e$.
+\begin{enumerate}
+\item For $0\le k\le d$, $\ran t^k=\spn\{t^je: k\le j<d\}$, it has dimension $d-k$, and
+$\ran t^k=\ker t^{d-k}$.
+\item Every $v\ne0$ in $K$ is $v=t^kp(t)e$ with $0\le k<d$ and a polynomial $p$ with $p(0)\ne0$; and
+$p(t)$ has an inverse in $\CC[t]$.
+\item For $v$ and $k$ as in \textup{(2)}: $v\in\ran t^m$ if and only if $m\le k$, and
+$\CC[t]v=\ran t^k$. Consequently $t^2\CC[t]v=\ran t^{k+2}$.
+\item The subspaces of $K$ invariant under $t$ are exactly the $d+1$ subspaces
+\[
+\{0\}=\ran t^{d}\subset\ran t^{d-1}\subset\cdots\subset\ran t\subset\ran t^0=K .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $t^k$ sends the basis vector $t^je$ to $t^{j+k}e$, which is a basis vector if $j+k<d$ and $0$
+otherwise. So $\ran t^k$ is spanned by the basis vectors $t^je$ with $k\le j<d$ and has dimension
+$d-k$. As $t^{d-k}t^k=0$, $\ran t^k\subseteq\ker t^{d-k}$. By the rank theorem and what was just
+proved, $\dim\ker t^{d-k}=d-\dim\ran t^{d-k}=d-k$. So the two spaces are equal.
+
+(2) Write $v=\sum_{j<d}a_jt^je$ and let $k$ be the least $j$ with $a_j\ne0$. Put
+$p(z)=\sum_{k\le j<d}a_jz^{j-k}$; then $v=t^kp(t)e$ and $p(0)=a_k\ne0$. Write $p(t)=a_k(1-Y)$ with
+$Y=-a_k^{-1}\sum_{j>k}a_jt^{j-k}$. Then $Y=tr(t)$ for a polynomial $r$, so $Y^d=t^dr(t)^d=0$, and
+$a_k^{-1}\sum_{i<d}Y^i\in\CC[t]$ is an inverse of $p(t)$.
+
+(3) $v=t^kp(t)e\in\ran t^k\subseteq\ran t^m$ for $m\le k$. If $m>k$ and $v\in\ran t^m$, then by (1)
+the coordinate $a_k$ of $v$ vanishes, a contradiction. Next, $\CC[t]$ is commutative and $p(t)$ is
+invertible in it, so $\CC[t]v=\CC[t]p(t)t^ke=t^k\CC[t]e=t^kK=\ran t^k$. Applying $t^2$ gives the
+last claim.
+
+(4) Each $\ran t^k$ is invariant, and these are $d+1$ different subspaces by (1). Let $N\ne\{0\}$ be
+invariant, and let $k$ be the least of the numbers $k(v)$ attached by (2) to the vectors
+$v\in N\setminus\{0\}$. By (3) every $v\in N$ lies in $\ran t^{k(v)}\subseteq\ran t^k$, so
+$N\subseteq\ran t^k$. For a $v\in N$ with $k(v)=k$, invariance and (3) give
+$\ran t^k=\CC[t]v\subseteq N$.
+\end{proof}
+
+\begin{definition}[Lean: \lean{Alg2}, \lean{I1}]\label{def:ideal}
+For a block $(K,t)$ put $I(t)=t^2\CC[t]$ and $I_1(t)=\{A\in I(t):\norm{A}\le1\}$.
+\end{definition}
+
+$I(t)$ is an ideal of the commutative algebra $\CC[t]$. It is spanned by $t^2,\dots,t^{d-1}$, and
+these operators are linearly independent because the vectors $t^2e,\dots,t^{d-1}e$ are. So each
+$A\in I(t)$ has a unique expression
+\[
+A=p_A(t)\,t^2,\qquad p_A(z)=\sum_{i<d-2}c_iz^i
+\]
+(for $d\le2$, $I(t)=\{0\}$ and $p_A=0$). The map $A\mapsto\sum_i(i+1)|c_i|$ is a norm on the
+finite-dimensional space $I(t)$, hence continuous, and $I_1(t)$ is compact.
+
+\begin{definition}[Lean: \lean{CoeffBound}, \lean{Lconst}]\label{def:L}
+$L(t)$ is the larger of $1$ and $\max\{\sum_i(i+1)|c_i| : A=\sum_ic_it^{i+2}\in I_1(t)\}$.
+\end{definition}
+
+\begin{lemma}[estimates (1) of \cite{Src}; Lean: \lean{norm_aeval_le_of_coeff}, \lean{norm_aeval_sub_le_of_coeff}, \lean{norm_aeval_X2_sub_le_of_coeff}]\label{lem:one}
+Let $(K,t)$ be a block, $L=L(t)$ and $A\in I_1(t)$. Let $X,Y$ be operators of norm at most $1$ on a
+common Hilbert space (which need not be $K$). Then
+\begin{equation}\label{eq:one}\tag{1}
+\norm{p_A(X)}\le L,\qquad \norm{p_A(X)-p_A(Y)}\le L\norm{X-Y},\qquad
+\norm{p_A(X)X^2-p_A(Y)Y^2}\le 2L\norm{X-Y}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $k\ge0$, $X^k-Y^k=\sum_{i<k}X^i(X-Y)Y^{k-1-i}$ (the sum telescopes), so
+$\norm{X^k-Y^k}\le k\norm{X-Y}$. With $p_A=\sum c_iz^i$ and $\sum(i+1)|c_i|\le L$:
+$\norm{p_A(X)}\le\sum|c_i|\le L$;
+$\norm{p_A(X)-p_A(Y)}\le\sum|c_i|\,i\,\norm{X-Y}\le L\norm{X-Y}$; and
+$\norm{p_A(X)X^2-p_A(Y)Y^2}\le\sum|c_i|(i+2)\norm{X-Y}\le2\sum(i+1)|c_i|\norm{X-Y}\le2L\norm{X-Y}$,
+because $i+2\le2(i+1)$.
+\end{proof}
+
+\section{Slots}\label{sec:slots}
+
+\begin{definition}[Lean: \lean{Pw}, \lean{sing}, \lean{lift}, \lean{Vminus}, \lean{Vplus}, \lean{Eminus}, \lean{Eplus}, \lean{Vmap}, \lean{sepOp}]\label{def:slots}
+Let $K$ be a Hilbert space and $D\ge3$. $K^D$ is the orthogonal sum of $D$ copies of $K$; its
+elements are rows $v=(v_0,\dots,v_{D-1})$ with $\norm{v}^2=\sum_j\norm{v_j}^2$. The index $j$ is
+the \emph{slot}. For $b\in K$, $[b]_j$ has $b$ in slot $j$ and $0$ elsewhere. For $A\in B(K)$,
+$A\otimes1$ acts as $A$ in every slot. $E_-$ and $E_+$ are the orthogonal projections onto slot $0$
+and slot $D-1$. The maps $V^\pm:K^D\to K$ and $\iota:K\to K^D$ are
+\[
+V^-v=\sqrt2\,v_0,\qquad V^+v=\sqrt2\,v_{D-1},\qquad \iota b=\tfrac1{\sqrt2}\bigl([b]_0+[b]_{D-1}\bigr).
+\]
+For $A_\pm\in B(K)$, $A_-\oplus0\oplus\dots\oplus0\oplus A_+$ is the operator
+$v\mapsto[A_-v_0]_0+[A_+v_{D-1}]_{D-1}$. The symbol $\sum_\pm$ means the sum of the $+$ term and the
+$-$ term.
+\end{definition}
+
+\begin{lemma}[Lean: \lean{Vminus_Vmap}, \lean{pyth_V}, \lean{inner_sepOp_V}]\label{lem:slots}
+With the notation of Definition~\ref{def:slots}:
+\begin{enumerate}
+\item $A\mapsto A\otimes1$ is a unital algebra homomorphism $B(K)\to B(K^D)$ with
+$\norm{A\otimes1}=\norm{A}$.
+\item $\norm{A_-\oplus0\oplus\dots\oplus0\oplus A_+}=\max(\norm{A_-},\norm{A_+})$.
+\item $\iota$ is isometric, $V^\pm\iota b=b$ and $(A\otimes1)\iota b=\iota Ab$ for $b\in K$;
+$\norm{V^\pm}=\sqrt2$.
+\item For $B\in B(K)$ and $v\in K^D$: $\tfrac12(V^-)^*BV^-v=[Bv_0]_0$ and
+$\tfrac12(V^+)^*BV^+v=[Bv_{D-1}]_{D-1}$. Hence
+$\tfrac12\sum_\pm(V^\pm)^*B_\pm V^\pm=B_-\oplus0\oplus\dots\oplus0\oplus B_+$.
+\item $\tfrac12\sum_\pm\norm{V^\pm v}^2=\norm{v_0}^2+\norm{v_{D-1}}^2\le\norm{v}^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) and (2): the operators act slot by slot, and
+$\norm{((A\otimes 1)v)}^2=\sum_j\norm{Av_j}^2\le\norm A^2\norm v^2$ with equality approached in one
+slot; the same computation with slots $0$ and $D-1$ gives (2). (3):
+$\norm{\iota b}^2=\tfrac12(\norm b^2+\norm b^2)$; $V^-\iota b=\sqrt2\cdot b/\sqrt2=b$, likewise for
+$V^+$; $(A\otimes1)\iota b=([Ab]_0+[Ab]_{D-1})/\sqrt2$; and $\norm{V^-v}=\sqrt2\norm{v_0}\le\sqrt2\norm v$
+with equality for $v=[b]_0$. (4): $\ip{V^-v}{b}=\sqrt2\ip{v_0}{b}=\ip{v}{\sqrt2[b]_0}$, so
+$(V^-)^*b=\sqrt2[b]_0$ and $(V^-)^*BV^-v=2[Bv_0]_0$; the same for $V^+$. (5) is the definition of
+$V^\pm$ and of the norm, the slots $0$ and $D-1$ being different.
+\end{proof}
+
+\begin{remark}\label{rem:corrections}
+Two readings must be avoided. First, $V^+$ and $V^-$ read the last and the first slot; they are not
+a sum and a difference of the two ends. The signs are the signs of the end multipliers
+$u_{D-1}=+1$, $u_0=-1$ of Section~\ref{sec:mult}. Second, (5) does not say that at most half of the
+energy of $v$ lies in the end slots: for $v=[b]_0$ all of it does. It says that the mean of the two
+numbers $\norm{V^\pm v}^2$ is at most $\norm v^2$. A single $V^\pm$ can increase norms, by
+$\sqrt 2$.
+\end{remark}
+
+\section{Multipliers}\label{sec:mult}
+
+\begin{lemma}[\cite{Src}, Lemma 3.1; Lean: \lean{exists_multipliers}]\label{lem:mult}
+Let $d\ge1$ and $\tau\in(0,1]$. There are an integer $D\ge2d+1$ and complex numbers
+$u_0,\dots,u_{D-1}$ with $u_0=-1$, $u_{D-1}=1$, $|u_j|\le\tau$ for $0<j<D-1$, and
+\[
+\prod_{j=0}^{D-1}(1-u_jz)\equiv1\pmod{z^d}.
+\]
+One may take $D=\nu(d-1)+2d+1$ for any integer $\nu\ge d\tau^{-d}$.
+\end{lemma}
+\begin{proof}
+Fix an integer $\nu\ge d\tau^{-d}$; then $\nu\ge1$. For $|w|<1$ the binomial series gives
+\[
+(1-w)^{-1/\nu}=\sum_{k\ge0}h_kw^k,\qquad h_0=1,\quad
+h_k=\frac1{k!}\prod_{j=0}^{k-1}\Bigl(\frac1\nu+j\Bigr)=\frac1\nu\cdot\frac{\prod_{j=1}^{k-1}(j+\frac1\nu)}{k!}\quad(k\ge1).
+\]
+The $\nu$-th power of the left side is $(1-w)^{-1}$, so $(1-w)\bigl(\sum_kh_kw^k\bigr)^\nu=1$ on the
+disc, hence as an identity of formal power series. Since $j+\frac1\nu\le j+1$, the product
+$\prod_{j=1}^{k-1}(j+\frac1\nu)$ is at most $k!$, so
+\[
+0<h_k\le\tfrac1\nu\qquad(k\ge1).
+\]
+Substitute $w=z^2$: with $h(z)=\sum_kh_kz^{2k}$ we have $(1-z^2)h(z)^\nu=1$. Let
+$g=\sum_{m<d}c_mz^m$ be the truncation of $h$ below degree $d$. Then $c_0=1$, $|c_m|\le1/\nu$ for
+$m\ge1$, and $g\equiv h\pmod{z^d}$, so
+\[
+(1-z^2)\,g(z)^\nu\equiv1\pmod{z^d}.
+\]
+Let $r\le d-1$ be the degree of $g$. Since $g(0)=1$, $g$ has $r$ roots $\varrho_1,\dots,\varrho_r$
+(with multiplicity), all non-zero, and $g=\prod_{i\le r}(1-z/\varrho_i)$. Put
+$\lambda_i=1/\varrho_i$ for $i\le r$ and $\lambda_i=0$ for $r<i\le d-1$, so that
+$g=\prod_{i=1}^{d-1}(1-\lambda_iz)$. We claim $|\lambda_i|\le\tau$. If not, then $\lambda_i\ne0$ and
+$|\varrho_i|<\tau^{-1}$, and $g(\varrho_i)=0$ gives
+\[
+1=\Bigl|\sum_{1\le m<d}c_m\varrho_i^m\Bigr|\le\sum_{1\le m<d}\frac{\tau^{-m}}{\nu}\le\frac{(d-1)\tau^{-d}}{\nu}\le\frac{d-1}{d}<1,
+\]
+where we used $\tau\le1$. This is a contradiction. Now list the multipliers: $u_0=-1$; then $\nu$
+copies of each of $\lambda_1,\dots,\lambda_{d-1}$; then $2d-1$ zeros; then $u_{D-1}=1$. Their number
+is $D=\nu(d-1)+(2d-1)+2$, and $\prod_j(1-u_jz)=(1+z)(1-z)g(z)^\nu=(1-z^2)g(z)^\nu$.
+\end{proof}
+
+\begin{remark}\label{rem:mult}
+(a) $g$ contains only even powers, so $r=2\lfloor(d-1)/2\rfloor$; for even $d$ one $\lambda_i$ is
+$0$. (b) The congruence discards terms that are not small: the first discarded coefficient is
+computed in Section~\ref{sec:numbers} and is of order $1$. The terms are discarded because they will
+be multiplied by $x^k$ with $k\ge d$ and $x^d=0$ (Lemma~\ref{lem:yD}), not because of their size.
+(c) The Lean proof uses a smaller threshold for $\nu$ and a different $D$ (Section~\ref{sec:lean}).
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.6]
+\draw[->] (-1.4,0)--(1.45,0);
+\draw[->] (0,-1.2)--(0,1.25);
+\draw (0,0) circle (1);
+\draw[dashed] (0,0) circle (0.5);
+\foreach \a in {46.6,133.4,-46.6,-133.4} {\fill (\a:0.2368) circle (0.022);}
+\fill (-1,0) circle (0.04);
+\fill (1,0) circle (0.04);
+\draw[fill=white] (0,0) circle (0.03);
+\node[below left] at (-1,0) {$u_0=-1$};
+\node[below right] at (1,0) {$u_{D-1}=1$};
+\node[right] at (0.36,0.36) {$|z|=\tau=\tfrac12$};
+\node[above right] at (0.72,0.72) {$|z|=1$};
+\node[right] at (0.2,0.2) {$\lambda_i$};
+\end{tikzpicture}
+\caption{The multipliers of Lemma~\ref{lem:mult} for the illustrative case $d=5$, $\tau=\frac12$,
+$\nu=160$, $D=651$, drawn from the formulas of Section~\ref{sec:numbers}: the two end multipliers
+$\mp1$, four values $\lambda_i=\pm0.2368\,e^{\pm i\,46.6^\circ}$ (each used $160$ times), and the
+value $0$ (open circle, used $9$ times).}\label{fig:mult}
+\end{figure}
+
+\section{The step: Reach and Split}\label{sec:step}
+
+Throughout this section $(K,t)$ is a block of dimension $d$ with cyclic vector $e$, $L=L(t)$, and
+$\tau>0$ satisfies $\norm t+\tau\le1$ (so $\tau\le1$). Take $D\ge2d+1\ge3$ and $u_0,\dots,u_{D-1}$
+from Lemma~\ref{lem:mult}, and put $Q=dD$. On $K^D$ define
+\[
+x=t\otimes1,\qquad (yv)_j=u_j\,t\,v_j+\tau\,v_{j-1}\quad(v_{-1}=0).
+\]
+
+\begin{lemma}[Lean: \lean{yOp}, \lean{yOp_commute}]\label{lem:xy}
+$xy=yx$, $x^d=0$, $\norm x=\norm t\le1$ and $\norm y\le\norm t+\tau\le1$.
+\end{lemma}
+\begin{proof}
+Both $xy$ and $yx$ send $v$ to $(u_jt^2v_j+\tau tv_{j-1})_j$. $x^d=t^d\otimes1=0$ and
+$\norm x=\norm t$ by Lemma~\ref{lem:slots}(1). $y$ is the sum of the slot-wise operator
+$v\mapsto(u_jtv_j)_j$, of norm at most $\max_j|u_j|\norm t=\norm t$, and of $\tau$ times a shift of
+slots, of norm at most $\tau$.
+\end{proof}
+
+Below we use only $\norm y\le2$, as the source does, so that our constants are the source's.
+
+\begin{lemma}[Lean: \lean{homogenise}, \lean{yOp_pow_eq_zero}]\label{lem:yD}
+$y^D=0$.
+\end{lemma}
+\begin{proof}
+For $0\le i\le D$ let $F_i=\{v\in K^D: v_j=0\text{ for }j<i\}$, so $F_0=K^D$ and $F_D=\{0\}$. Slot
+$j$ of $(y-u_ix)v$ is $(u_j-u_i)tv_j+\tau v_{j-1}$. If $v\in F_i$, this vanishes for $j<i$, and for
+$j=i$ it is $0\cdot tv_i+\tau v_{i-1}=0$. So $y-u_ix$ maps $F_i$ into $F_{i+1}$. The factors
+commute, hence $\prod_{i=0}^{D-1}(y-u_ix)$ maps $F_0$ into $F_D$, that is, it is $0$. On the other
+hand, for commuting $x,y$,
+\[
+\prod_{i=0}^{D-1}(y-u_ix)=\sum_{k=0}^Df_k\,x^ky^{D-k},\qquad\text{where }\sum_kf_kz^k=\prod_{i}(1-u_iz).
+\]
+By Lemma~\ref{lem:mult}, $f_0=1$ and $f_k=0$ for $1\le k<d$; and $x^k=0$ for $k\ge d$. So the sum
+is $y^D$.
+\end{proof}
+
+\begin{lemma}[the chain; Lean: \lean{span_lift_yOp}, \lean{exists_chain}, \lean{exists_S}]\label{lem:chain}
+Put $g_{ij}=x^iy^j[e]_0$ for $0\le i<d$, $0\le j<D$, and $g_{ij}=0$ if $i\ge d$ or $j\ge D$.
+\begin{enumerate}
+\item The $Q$ vectors $g_{ij}$ ($i<d$, $j<D$) form a basis of $K^D$.
+\item Let $R$ be the linear map with $Rg_{d-1,j}=g_{0,j+1}$ and $Rg_{ij}=0$ for $i<d-1$. Choose
+$\eps>0$ with $\eps\norm R\le\tau$ and put $S=x+\eps R$. Then $S^{i+dj}[e]_0=\eps^jg_{ij}$ for
+$i<d$, $j<D$; $S^Q=0$; $(K^D,S)$ is a block of dimension $Q$ with cyclic vector $[e]_0$; and
+\[
+S^d=\eps\,y .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Let $G$ be the span of the $g_{ij}$. It is invariant under $x$ and $y$: $xg_{ij}=g_{i+1,j}$,
+which is $0$ for $i=d-1$ since $x^d=0$; $yg_{ij}=g_{i,j+1}$, which is $0$ for $j=D-1$ since
+$y^D=0$. $G$ contains slot $0$, because $g_{i0}=[t^ie]_0$ and the $t^ie$ span $K$. If $G$ contains
+slot $j$ and $j<D-1$, then for $b\in K$ the vector $(y-u_jx)[b]_j\in G$ has slot $j$ equal to
+$(u_j-u_j)tb=0$, slot $j+1$ equal to $\tau b$, and all other slots $0$; as $\tau>0$, $G$ contains
+slot $j+1$. So $G=K^D$. A spanning set with $Q=\dim K^D$ elements is a basis.
+
+(2) $R$ is well defined by (1), and $R\ne0$. The vectors $g_{ij}$ and $R$ do not depend on $\eps$,
+so $\eps$ can be chosen after them. By definition, $Sg_{ij}=g_{i+1,j}$ for $i<d-1$, and
+$Sg_{d-1,j}=xg_{d-1,j}+\eps g_{0,j+1}=\eps g_{0,j+1}$. Starting from $g_{00}=[e]_0$, induction on
+$m=i+dj$ gives $S^{i+dj}[e]_0=\eps^jg_{ij}$ for $m<Q$, and then
+$S^Q[e]_0=S\eps^{D-1}g_{d-1,D-1}=\eps^Dg_{0,D}=0$. So the vectors $S^m[e]_0$, $m<Q$, are non-zero
+multiples of the basis vectors: $[e]_0$ is cyclic for $S$. $S^Q$ kills every $S^m[e]_0$, hence
+$S^Q=0$. Finally, apply $S$ to $g_{ij}$ $d$ times: $d-1-i$ applications lead to $g_{d-1,j}$, one
+more to $\eps g_{0,j+1}$, and $i$ more to $\eps g_{i,j+1}=\eps yg_{ij}$. For $j=D-1$ both
+$\eps g_{i,D}$ and $\eps yg_{i,D-1}$ are $0$. So $S^d$ and $\eps y$ agree on a basis.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth]
+\foreach \j in {0,1,2,3} {
+  \foreach \i in {0,1,2} {
+    \node (g\i\j) at (2.7*\j,-1.15*\i) {$g_{\i\j}$};
+  }
+}
+\foreach \j in {0,1,2,3} {
+  \draw[->] (g0\j) -- (g1\j);
+  \draw[->] (g1\j) -- (g2\j);
+}
+\foreach \j/\k in {0/1,1/2,2/3} {
+  \draw[->,dashed] (g2\j) -- node[above left=-2pt] {$\eps$} (g0\k);
+}
+\node at (9.5,-1.15) {$\cdots$};
+\node at (-1.4,-0.55) {$S=x$};
+\end{tikzpicture}
+\caption{The action of $S$ on the basis $g_{ij}=x^iy^j[e]_0$, drawn for $d=3$
+(Lemma~\ref{lem:chain}). Solid arrows: $S=x$ moves down a column. Dashed arrows: from the bottom of
+column $j$, $S$ jumps to the top of column $j+1$ with the factor $\eps$. After $d$ applications one
+has moved one column to the right: $S^d=\eps y$. The columns are not the slots:
+$g_{0j}=y^j[e]_0$ is spread over the slots $0,\dots,j$.}\label{fig:chain}
+\end{figure}
+
+\begin{lemma}[isolators; Lean: \lean{Zop}, \lean{Wop}, \lean{Z_sq_add_smul_xZ}, \lean{Wop_mem}, \lean{norm_W_sub_le}]\label{lem:W}
+Let $S$ be as in Lemma~\ref{lem:chain} and $W_\pm=\tfrac12(y^2\pm Sy)$. Then $W_\pm\in I(S)$ and
+\[
+\norm{W_\pm-x^2E_\pm}\le\tfrac92\tau .
+\]
+\end{lemma}
+\begin{proof}
+By $S^d=\eps y$, $W_\pm=\tfrac12(\eps^{-2}S^{2d}\pm\eps^{-1}S^{d+1})$, and $2d\ge2$, $d+1\ge2$; so
+$W_\pm\in S^2\CC[S]$. Let $\sigma=E_+-E_-$ and $Z=x\sigma$. The operator $\sigma$ multiplies slot
+$0$ by $-1$, slot $D-1$ by $+1$ and the others by $0$; it commutes with $x$, and
+$\sigma^2\pm\sigma=2E_\pm$. Hence
+\[
+Z^2\pm xZ=x^2(\sigma^2\pm\sigma)=2x^2E_\pm .
+\]
+Slot $j$ of $(y-Z)v$ is $u_jtv_j+\tau v_{j-1}-\sigma_jtv_j$. For $j=0$ this is $(-1+1)tv_0=0$; for
+$j=D-1$ it is $\tau v_{D-2}$; for $0<j<D-1$ it is $u_jtv_j+\tau v_{j-1}$. So $y-Z$ is a slot-wise
+operator of norm at most $\max_{0<j<D-1}|u_j|\,\norm t\le\tau$ plus $\tau$ times a partial shift:
+$\norm{y-Z}\le2\tau$. Also $\norm Z\le\norm x\le1$, $\norm y\le2$, $\norm S\le1$ and
+$\norm{S-x}=\eps\norm R\le\tau$. Therefore
+\begin{align*}
+\norm{y^2-Z^2}&=\norm{y(y-Z)+(y-Z)Z}\le2\cdot2\tau+2\tau\cdot1=6\tau,\\
+\norm{Sy-xZ}&=\norm{S(y-Z)+(S-x)Z}\le1\cdot2\tau+\tau\cdot1=3\tau,
+\end{align*}
+and $W_\pm-x^2E_\pm=\tfrac12\bigl[(y^2-Z^2)\pm(Sy-xZ)\bigr]$ has norm at most
+$\tfrac12(6\tau+3\tau)$.
+\end{proof}
+
+\begin{theorem}[the step; \cite{Src}, Lemma 3.2; Lean: \lean{lemma2}, with \lean{qual_reach}, \lean{reach_of_qual} for \textup{(b)} and \lean{split} for \textup{(c)}]\label{thm:step}
+Let $(K,t)$ be a block of dimension $d$, $L=L(t)$, $\tau>0$, $\norm t+\tau\le1$. There are $D\ge3$,
+a block $(K^D,S)$ of dimension $dD$, and $\mu>0$ such that:
+\begin{itemize}
+\item[(a)] $\norm{S-t\otimes1}\le\tau$, hence $\norm S\le1$.
+\item[(b)] \textbf{Reach.} If $v,w\in K^D$ satisfy $\norm v,\norm w\le2$ and
+$\norm{V^-v},\norm{V^+w}\ge\tfrac12$, then some $A\in I_1(S)$ has $\Rea\ip{Av}{w}\ge\mu$.
+\item[(c)] \textbf{Split.} For all $A_-,A_+\in I_1(t)$ some $G\in I_1(S)$ has
+$\norm{G-A_-\oplus0\oplus\dots\oplus0\oplus A_+}\le24L\tau$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Take $D$, $x$, $y$, $S$, $\eps$ as above.
+
+\emph{(a)} $\norm{S-x}=\eps\norm R\le\tau$ and $\norm S\le\norm t+\tau\le1$.
+
+\emph{(b)} By Lemma~\ref{lem:chain}, $S^{d^2}=\eps^dy^d$. Slot $0$ of $y\eta$ is
+$u_0t\eta_0=-t\eta_0$, so slot $0$ of $y^d\eta$ is $(-t)^d\eta_0=0$: every vector of $\ran S^{d^2}$
+vanishes in slot $0$. Next, $y[b]_{D-1}=[u_{D-1}tb]_{D-1}=[tb]_{D-1}$ (there is no slot $D$), so
+$y^d[b]_{D-1}=[t^db]_{D-1}=0$: slot $D-1$ lies in $\ker S^{d^2}$, which equals $\ran S^{Q-d^2}$ by
+Lemma~\ref{lem:B}(1) for the block $(K^D,S)$.
+
+Let $v,w$ be as in (b). Then $v_0\ne0$ and $w_{D-1}\ne0$. Since $v_0\ne0$, $v\notin\ran S^{d^2}$. By
+Lemma~\ref{lem:B}(2),(3) for $(K^D,S)$, $v=S^kp(S)[e]_0$ with $k<d^2$, and
+$I(S)v=\ran S^{k+2}\supseteq\ran S^{d^2+1}$. Now $Q-d^2\ge d^2+1$, because
+$Q=dD\ge d(2d+1)=2d^2+d$. So $I(S)v\supseteq\ran S^{Q-d^2}\ni[w_{D-1}]_{D-1}$: there is
+$A_0\in I(S)$ with $A_0v=[w_{D-1}]_{D-1}$. Then $\ip{A_0v}{w}=\norm{w_{D-1}}^2>0$, so $A_0\ne0$,
+$A_0/\norm{A_0}\in I_1(S)$, and
+\[
+\varphi(v,w):=\max_{A\in I_1(S)}\Rea\ip{Av}{w}\ \ge\ \norm{w_{D-1}}^2/\norm{A_0}\ >0 .
+\]
+The maximum exists because $I_1(S)$ is compact. For two pairs,
+$|\Rea\ip{Av}{w}-\Rea\ip{Av'}{w'}|\le\norm{v-v'}\norm w+\norm{v'}\norm{w-w'}$ for every
+$A\in I_1(S)$, and therefore the same bound holds for $|\varphi(v,w)-\varphi(v',w')|$; so $\varphi$
+is continuous. The set $\Omega$ of pairs $(v,w)$ allowed in (b) is closed and bounded in the
+finite-dimensional space $K^D\times K^D$, hence compact, and it is not empty (take
+$v=w=\iota b$ with $\norm b=1$). Let $\mu=\min_\Omega\varphi$; it is attained, so $\mu>0$. For
+$(v,w)\in\Omega$, an $A$ attaining $\varphi(v,w)$ has $\Rea\ip{Av}{w}\ge\mu$.
+
+\emph{(c)} Let $A_\pm\in I_1(t)$ and $p_\pm=p_{A_\pm}$. Put
+\[
+G_0=\sum_\pm p_\pm(S)\,W_\pm,\qquad C=\sum_\pm p_\pm(x)\,x^2E_\pm .
+\]
+$G_0\in I(S)$ by Lemma~\ref{lem:W}, since $I(S)$ is an ideal of $\CC[S]$. As
+$p_\pm(x)x^2=(p_\pm(t)t^2)\otimes1=A_\pm\otimes1$, we get
+$Cv=[A_-v_0]_0+[A_+v_{D-1}]_{D-1}$, that is, $C=A_-\oplus0\oplus\dots\oplus0\oplus A_+$, and
+$\norm C\le1$. Now
+\[
+G_0-C=\sum_\pm\Bigl[p_\pm(S)\bigl(W_\pm-x^2E_\pm\bigr)+\bigl(p_\pm(S)-p_\pm(x)\bigr)x^2E_\pm\Bigr].
+\]
+By \eqref{eq:one} for the contractions $S$ and $x$ on $K^D$: $\norm{p_\pm(S)}\le L$ and
+$\norm{p_\pm(S)-p_\pm(x)}\le L\norm{S-x}\le L\tau$. With Lemma~\ref{lem:W} and
+$\norm{x^2E_\pm}\le1$,
+\[
+\norm{G_0-C}\le2\bigl(\tfrac92L\tau+L\tau\bigr)=11L\tau\le\beta:=12L\tau .
+\]
+So $\norm{G_0}\le1+\beta$, and $G=G_0/(1+\beta)\in I_1(S)$. Since $G_0-G=\beta G$,
+$\norm{G-C}\le\beta\norm G+\beta\le2\beta=24L\tau$.
+\end{proof}
+
+\begin{remark}\label{rem:mu}
+The number $\mu$ is a minimum over a compact set. The proof gives no formula for it in general. At
+the first level it can be computed: $\mu_1=\tfrac18$ (Proposition~\ref{prop:level1}). The price
+$24L\tau$ in (c) does not depend on the choice of $A_\pm$.
+\end{remark}
+
+\section{The tower}\label{sec:tower}
+
+\begin{construction}[\cite{Src}, Section 4; Lean: \lean{baseLevel}, \lean{Level.exists_next}, \lean{levelSeq}, \lean{tower}]\label{con:tower}
+Let $K_0=\CC$, $T_0=0$, $\tau_0=\mu_0=1$. Suppose the block $(K_n,T_n)$ and
+$\mu_0,\dots,\mu_n>0$ are given. Choose, in this order: $L_n=L(T_n)$; then $\tau_{n+1}$ with
+$0<\tau_{n+1}\le\tau_n/2$ and
+\[
+\gamma_{n+1}:=24\,L_n\,\tau_{n+1}\ \le\ 2^{-n-3}\min(\mu_0,\dots,\mu_n);
+\]
+then apply Theorem~\ref{thm:step} to $(K_n,T_n)$ with $\tau=\tau_{n+1}$, obtaining $D=D_{n+1}$,
+$S$ and $\mu$, and put $K_{n+1}=K_n^{D_{n+1}}$, $T_{n+1}=S$, $\mu_{n+1}=\mu$. Write
+$\iota_{n+1}:K_n\to K_{n+1}$ and $V_{n+1}^\pm:K_{n+1}\to K_n$ for the maps $\iota$, $V^\pm$ of
+Definition~\ref{def:slots} at this step, and $d_n=\dim K_n$.
+\end{construction}
+
+\begin{lemma}[Lean: \lean{Tower.sum_gam_le} for \eqref{eq:two}]\label{lem:schedule}
+The construction is possible at every step. Moreover $\tau_m\le2^{-m}$,
+$\norm{T_n}\le\sum_{1\le m\le n}\tau_m<1$, $d_{n+1}=d_nD_{n+1}\ge3d_n$, and for every $n\ge0$
+\begin{equation}\label{eq:two}\tag{2}
+\sum_{m>n}\gamma_m\ \le\ 2^{-n-2}\mu_n\ \le\ \tfrac14\mu_n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\tau_m\le2^{-m}$ follows from $\tau_0=1$ and halving. Suppose $(K_n,T_n)$ is built with
+$\norm{T_n}\le\sum_{1\le m\le n}\tau_m$. The numbers $L_n$ and $\mu_0,\dots,\mu_n$ exist before
+$\tau_{n+1}$ is chosen, so a $\tau_{n+1}$ satisfying both conditions exists. The hypothesis of
+Theorem~\ref{thm:step} holds:
+$\norm{T_n}+\tau_{n+1}\le\sum_{1\le m\le n+1}\tau_m\le\sum_{1\le m\le n+1}2^{-m}=1-2^{-n-1}<1$.
+Part (a) gives $\norm{T_{n+1}}\le\norm{T_n}+\tau_{n+1}$, which continues the induction. The
+dimension formula is $Q=dD$ with $D\ge3$. For $m>n$ the schedule at step $m-1\ge n$ gives
+$\gamma_m\le2^{-(m-1)-3}\min(\mu_0,\dots,\mu_{m-1})\le2^{-m-2}\mu_n$, and
+$\sum_{m>n}2^{-m-2}=2^{-n-2}$.
+\end{proof}
+
+We now put the spaces $K_n$ inside one Hilbert space. By Lemma~\ref{lem:slots}(3), $\iota_m$ is an
+isometry; we use it to regard $K_{m-1}$ as a subspace of $K_m$. Then
+$K_0\subset K_1\subset\cdots$ and $K_\infty=\bigcup_mK_m$ is an inner product space. Let $H$ be its
+completion. $H$ is separable, and infinite-dimensional because $d_{m+1}\ge3d_m$. So $H$ is
+unitarily equivalent to $\ell^2$ \cite[Ch.~I]{Con90}. A unitary equivalence carries bounded
+operators to bounded operators of the same norm and closed invariant subspaces to closed invariant
+subspaces. We fix one and write $\ell^2$ for $H$; the coordinates of $\ell^2$ play no role. Let
+$P_m$ be the orthogonal projection of $\ell^2$ onto $K_m$.
+
+\begin{lemma}[Lean: \lean{exists_embed}, \lean{proj}, for the Lean form of the embeddings]\label{lem:hat}
+\begin{enumerate}
+\item With the identifications above, for $v\in K_m$ and $b\in K_{m-1}$:
+\begin{equation}\label{eq:three}\tag{3}
+V_m^\pm b=b,\qquad\tfrac12\sum_\pm\norm{V_m^\pm v}^2\le\norm v^2 .
+\end{equation}
+\item $P_m\xi\to\xi$ for every $\xi\in\ell^2$.
+\item For $n\ge0$ and $A\in B(K_n)$ there is a unique $\hat A\in B(\ell^2)$ such that
+$\hat A$ maps each $K_m$, $m\ge n$, into itself, $\hat A|_{K_n}=A$, and
+$\hat A|_{K_{m+1}}=(\hat A|_{K_m})\otimes1$ for $m\ge n$. The map $A\mapsto\hat A$ is a unital algebra
+homomorphism with $\norm{\hat A}=\norm A$, and $\widehat{A\otimes1}=\hat A$, where
+$A\otimes1\in B(K_{n+1})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) is Lemma~\ref{lem:slots}(3),(5). (2) Given $\eta>0$ pick $m_0$ and $c\in K_{m_0}$ with
+$\norm{\xi-c}<\eta$; for $m\ge m_0$, $c\in K_m$ and $\norm{\xi-P_m\xi}\le\norm{\xi-c}<\eta$.
+(3) Put $A^{(n)}=A$ and $A^{(m+1)}=A^{(m)}\otimes1\in B(K_{m+1})$. By Lemma~\ref{lem:slots}(3),
+$A^{(m+1)}\iota_{m+1}b=\iota_{m+1}A^{(m)}b$, that is, $A^{(m+1)}$ restricted to $K_m$ is $A^{(m)}$.
+So the $A^{(m)}$ define one linear map on $\bigcup_{m\ge n}K_m=K_\infty$. By
+Lemma~\ref{lem:slots}(1), $\norm{A^{(m)}}=\norm A$ for all $m$, so this map has norm $\norm A$ and
+extends uniquely to $\hat A\in B(\ell^2)$ with $\norm{\hat A}=\norm A$. Uniqueness holds because
+the three conditions determine $\hat A$ on the dense subspace $K_\infty$. Each map
+$A^{(m)}\mapsto A^{(m)}\otimes1$ is a unital homomorphism, hence so is $A\mapsto\hat A$ on
+$K_\infty$ and, by continuity, on $\ell^2$. $\widehat{A\otimes1}=\hat A$ because both satisfy the
+conditions that determine $\widehat{A\otimes 1}$.
+\end{proof}
+
+On $K_m$, $m>n$, $\hat A$ acts as $A\otimes1\otimes\dots\otimes1$; it is not the extension of $A$
+by zero.
+
+\begin{proposition}[the limit operator; Lean: \lean{Tower.exists_limit_op}]\label{prop:limit}
+Put $\hat T_n=\widehat{T_n}$. Then $\norm{\hat T_{n+1}-\hat T_n}\le\tau_{n+1}$, the limit
+$T=\lim_n\hat T_n$ exists in operator norm, and
+\begin{equation}\label{eq:four}\tag{4}
+\norm T\le1,\qquad\norm{T-\hat T_n}\le\sum_{m>n}\tau_m\le2\tau_{n+1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:hat}(3), $\hat T_n=\widehat{T_n\otimes1}$ with $T_n\otimes1\in B(K_{n+1})$, so
+$\norm{\hat T_{n+1}-\hat T_n}=\norm{T_{n+1}-T_n\otimes1}\le\tau_{n+1}$ by Theorem~\ref{thm:step}(a).
+As $\tau_m\le\tau_{n+1}2^{-(m-n-1)}$ for $m>n$, $\sum_{m>n}\tau_m\le2\tau_{n+1}\to0$; the sequence
+is Cauchy in the Banach space $B(\ell^2)$, and the tail bound passes to the limit. Finally
+$\norm{\hat T_n}=\norm{T_n}\le1$ gives $\norm T\le1$.
+\end{proof}
+
+\section{Proof of the theorem: Fibers, Splitting, Limit}\label{sec:proof}
+
+\begin{lemma}[the wall]\label{lem:wall}
+Let $T\in B(H)$ and let $M$ be a closed subspace invariant under $T$ with $\{0\}\ne M\ne H$. Then
+there are unit vectors $\xi\in M$ and $\zeta\perp M$, and for every polynomial $q$
+\[
+q(T)\xi\in M,\qquad\ip{q(T)\xi}{\zeta}=0 .
+\]
+\end{lemma}
+\begin{proof}
+$M\ne\{0\}$ gives a unit vector $\xi\in M$. $M$ is closed and proper, so $M^\perp\ne\{0\}$ by the
+projection theorem \cite[Ch.~I]{Con90}; take a unit vector $\zeta\in M^\perp$. By induction
+$T^k\xi\in M$ for all $k$, and $M$ is a linear subspace, so $q(T)\xi\in M$.
+\end{proof}
+
+Closedness of $M$ is used here: a dense proper subspace has no non-zero orthogonal vector.
+
+\medskip
+\noindent\textbf{Standing data.} Let $T$ be the operator of Proposition~\ref{prop:limit}. Suppose,
+for a contradiction, that $M$ is a closed subspace of $\ell^2$, invariant under $T$, with
+$\{0\}\ne M\ne\ell^2$, and take $\xi,\zeta$ from Lemma~\ref{lem:wall}. By
+Lemma~\ref{lem:hat}(2) fix $n\ge1$ such that
+\[
+a=P_{n-1}\xi,\quad b=P_{n-1}\zeta\quad\text{satisfy}\quad\norm{\xi-a}\le\tfrac18,\ \norm{\zeta-b}\le\tfrac18 ;
+\]
+then $\tfrac78\le\norm a,\norm b\le1$. Put $\mu=\mu_n$. For $N\ge n$ let
+\[
+v=P_N\xi,\qquad w=P_N\zeta,\qquad\delta_N=\norm{\xi-v}+\norm{\zeta-w}\ \longrightarrow\ 0 .
+\]
+Since $a,b\in K_{n-1}\subseteq K_N$, $\norm{v-a}=\norm{P_N(\xi-a)}\le\tfrac18$ and
+$\norm{w-b}\le\tfrac18$; also $\norm v,\norm w\le1$. For $s=(s_{n+1},\dots,s_N)\in\{\pm\}^{N-n}$ let
+\[
+V^s=V_{n+1}^{s_{n+1}}\cdots V_N^{s_N}:K_N\to K_n ,
+\]
+and let $\EE_s$ denote the mean over the $2^{N-n}$ strings $s$ (for $N=n$ there is one string and
+$V^s$ is the identity). Put $\rho_N=\sum_{n<m\le N}\gamma_m$.
+
+\begin{lemma}[Fibers; Lean: \lean{Tower.Vs}, \lean{Tower.Cop}, \lean{Tower.inner_Cop}, \lean{Tower.fibers}]\label{lem:fibers}
+There is a family $A_s\in I_1(T_n)$, $s\in\{\pm\}^{N-n}$, such that the operator
+$C=\EE_s(V^s)^*A_sV^s\in B(K_N)$ satisfies
+\[
+\Rea\ip{Cv}{w}=\EE_s\Rea\ip{A_sV^sv}{V^sw}\ \ge\ \tfrac12\mu .
+\]
+\end{lemma}
+\begin{proof}
+\emph{Energy.} For $u\in K_N$, $\EE_s\norm{V^su}^2\le\norm u^2$. This is clear for $N=n$. For $N>n$
+write $s=(s',s_N)$, so $V^su=V^{s'}V_N^{s_N}u$, and use the case $N-1$ and \eqref{eq:three}:
+\[
+\EE_s\norm{V^su}^2=\tfrac12\sum_\pm\EE_{s'}\norm{V^{s'}V_N^\pm u}^2\le\tfrac12\sum_\pm\norm{V_N^\pm u}^2\le\norm u^2 .
+\]
+\emph{Fixed vectors.} If $c\in K_n$ then $V^sc=c$, by \eqref{eq:three} applied at the levels
+$N,N-1,\dots,n+1$. In particular $V^sa=a$, $V^sb=b$.
+
+\emph{Counting.} Hence $\EE_s\norm{V^sv-a}^2=\EE_s\norm{V^s(v-a)}^2\le\norm{v-a}^2\le\tfrac1{64}$.
+By Chebyshev's inequality, the proportion of $s$ with $\norm{V^sv-a}\ge\tfrac14$ is at most
+$\tfrac1{64}/\tfrac1{16}=\tfrac14$. The same holds for $w,b$. Call $s$ \emph{good} if
+$\norm{V^sv-a}<\tfrac14$ and $\norm{V^sw-b}<\tfrac14$; at least half of the $s$ are good.
+
+\emph{Reach.} Let $s$ be good. Then $\norm{V^sv}\le\norm a+\tfrac14\le\tfrac54\le2$. Since
+$a\in K_{n-1}$, $V_n^-a=a$ by \eqref{eq:three}, and $\norm{V_n^-}=\sqrt2$, so
+\[
+\norm{V_n^-V^sv}\ \ge\ \norm a-\sqrt2\,\norm{V^sv-a}\ \ge\ \tfrac78-\tfrac{\sqrt2}4\ >\ \tfrac12 .
+\]
+Likewise $\norm{V^sw}\le2$ and $\norm{V_n^+V^sw}>\tfrac12$. So the pair $(V^sv,V^sw)$ in
+$K_n=K_{n-1}^{D_n}$ satisfies the hypotheses of Reach for the step from level $n-1$ to level $n$
+(this is where $n\ge1$ is used), and Theorem~\ref{thm:step}(b) gives $A_s\in I_1(T_n)$ with
+$\Rea\ip{A_sV^sv}{V^sw}\ge\mu_n=\mu$. For the other $s$ put $A_s=0$.
+
+\emph{Average.} $\ip{Cv}{w}=\EE_s\ip{A_sV^sv}{V^sw}$ by the definition of the adjoint. The good $s$
+contribute at least $\mu$ each, the others $0$, and at least half are good.
+\end{proof}
+
+\begin{lemma}[Splitting; Lean: \lean{Tower.split_op}, \lean{Tower.splitting}]\label{lem:splitting}
+Let $N\ge n$ and let $A_s\in I_1(T_n)$, $s\in\{\pm\}^{N-n}$, be any family. With
+$C=\EE_s(V^s)^*A_sV^s$ there is $A\in I_1(T_N)$ with $\norm{A-C}\le\rho_N$.
+\end{lemma}
+\begin{proof}
+Induction on $N$. For $N=n$, $C$ is the single operator $A_s$ and $\rho_n=0$; take $A=C$. Let
+$N>n$ and write $s=(s',s_N)$. Then $(V^s)^*=(V_N^{s_N})^*(V^{s'})^*$, so
+\[
+C=\tfrac12\sum_\pm(V_N^\pm)^*\,C_\pm\,V_N^\pm,\qquad C_\pm=\EE_{s'}(V^{s'})^*A_{(s',\pm)}V^{s'}\in B(K_{N-1}).
+\]
+By Lemma~\ref{lem:slots}(4), $C=C_-\oplus0\oplus\dots\oplus0\oplus C_+$. The operators $C_\pm$ have
+the form treated at level $N-1$, so the induction hypothesis gives $A_\pm\in I_1(T_{N-1})$ with
+$\norm{A_\pm-C_\pm}\le\rho_{N-1}$. By Lemma~\ref{lem:slots}(2),
+\[
+\norm{A_-\oplus0\oplus\dots\oplus0\oplus A_+\ -\ C}=\max_\pm\norm{A_\pm-C_\pm}\le\rho_{N-1}.
+\]
+Split (Theorem~\ref{thm:step}(c) for the step from level $N-1$ to level $N$, with $L=L_{N-1}$ and
+$\tau=\tau_N$) gives $A=G\in I_1(T_N)$ within $24L_{N-1}\tau_N=\gamma_N$ of
+$A_-\oplus0\oplus\dots\oplus0\oplus A_+$. So $\norm{A-C}\le\rho_{N-1}+\gamma_N=\rho_N$.
+\end{proof}
+
+The cost is one $\gamma_m$ per level, not per fiber, because the error of a direct sum is the
+maximum of the errors of its two ends.
+
+\begin{lemma}[Limit; Lean: \lean{Tower.limit_step}]\label{lem:limit}
+For every $N\ge n$ there is a polynomial $q$, divisible by $z^2$, with
+\[
+\Rea\ip{q(T)\xi}{\zeta}\ \ge\ \tfrac12\mu-\rho_N-\gamma_{N+1}-\delta_N\ \ge\ \tfrac14\mu-\delta_N .
+\]
+\end{lemma}
+\begin{proof}
+Take the family $A_s$ and $C$ of Lemma~\ref{lem:fibers} and then $A\in I_1(T_N)$ from
+Lemma~\ref{lem:splitting}. As $\norm v,\norm w\le1$,
+\[
+\Rea\ip{Av}{w}\ \ge\ \Rea\ip{Cv}{w}-\norm{A-C}\ \ge\ \tfrac12\mu-\rho_N .
+\]
+Write $A=p_A(T_N)T_N^2$ and put $q=z^2p_A$, so $A=q(T_N)$ and, by Lemma~\ref{lem:hat}(3),
+$\hat A=q(\hat T_N)$, $\norm{\hat A}\le1$ and $\hat Av=Av$. The third estimate in \eqref{eq:one},
+for the contractions $T$ and $\hat T_N$ on $\ell^2$ and $L=L(T_N)=L_N$, together with
+\eqref{eq:four}, gives
+\[
+\norm{q(T)-\hat A}\ \le\ 2L_N\norm{T-\hat T_N}\ \le\ 4L_N\tau_{N+1}\ \le\ 24L_N\tau_{N+1}=\gamma_{N+1}.
+\]
+Next, $\ip{\hat A\xi}{\zeta}-\ip{Av}{w}=\ip{\hat A(\xi-v)}{\zeta}+\ip{\hat Av}{\zeta-w}$ has
+modulus at most $\norm{\xi-v}+\norm{\zeta-w}=\delta_N$. Since $\norm\xi=\norm\zeta=1$,
+\[
+\Rea\ip{q(T)\xi}{\zeta}\ \ge\ \Rea\ip{Av}{w}-\delta_N-\gamma_{N+1}\ \ge\ \tfrac12\mu-\rho_N-\gamma_{N+1}-\delta_N .
+\]
+Finally $\rho_N+\gamma_{N+1}=\sum_{n<m\le N+1}\gamma_m\le\tfrac14\mu_n$ by \eqref{eq:two}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} (Lean: \lean{Tower.no_invariant_subspace})]
+Let $T$ be the operator of Proposition~\ref{prop:limit}; $\norm T\le1$. If a closed invariant
+subspace $M$ with $\{0\}\ne M\ne\ell^2$ existed, Lemma~\ref{lem:wall} would give
+$\ip{q(T)\xi}{\zeta}=0$ for all polynomials $q$. Choose $N\ge n$ with $\delta_N<\tfrac14\mu$. The
+polynomial of Lemma~\ref{lem:limit} has $\Rea\ip{q(T)\xi}{\zeta}>0$. This is a contradiction.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=24cm,y=1cm]
+\draw (0,0) rectangle (0.5,0.6);
+\fill[gray!65] (0.4375,0) rectangle (0.5,0.6);
+\fill[gray!65] (0.40625,0) rectangle (0.4375,0.6);
+\fill[gray!65] (0.390625,0) rectangle (0.40625,0.6);
+\fill[gray!65] (0.3828125,0) rectangle (0.390625,0.6);
+\fill[gray!25] (0.3328125,0) rectangle (0.3828125,0.6);
+\draw (0,0) rectangle (0.5,0.6);
+\foreach \x in {0.4375,0.40625,0.390625,0.3828125,0.3328125} {\draw (\x,0)--(\x,0.6);}
+\draw[dashed] (0.25,-0.35)--(0.25,0.95);
+\node[below] at (0.25,-0.35) {$\tfrac14\mu$};
+\node[below] at (0,0) {$0$};
+\node[below] at (0.5,0) {$\tfrac12\mu$};
+\node[above] at (0.46875,0.6) {$\gamma_2$};
+\node[above] at (0.4219,0.6) {$\gamma_3$};
+\node[above] at (0.385,0.6) {$\dots$};
+\node[above] at (0.3578,0.6) {$\delta_N$};
+\node at (0.166,0.3) {remainder $\ge\tfrac14\mu-\delta_N$};
+\end{tikzpicture}
+\caption{The budget of Lemma~\ref{lem:limit} in units of $\mu=\mu_n$, drawn for $n=1$, $N=4$ with
+the upper bounds $\gamma_m\le2^{-m-2}\mu$ of \eqref{eq:two}: income $\tfrac12\mu$; dark slices
+$\gamma_2,\gamma_3,\gamma_4$ (together $\rho_4$) and $\gamma_5$, of lengths at most
+$\tfrac1{16},\tfrac1{32},\tfrac1{64},\tfrac1{128}$; the light slice $\delta_N$, whose drawn length is
+arbitrary. The dark slices never pass the dashed line.}\label{fig:budget}
+\end{figure}
+
+\begin{corollary}\label{cor:cyclic}
+Let $T$ be as in Theorem~\ref{thm:main}. Then $T$ has no eigenvector; every non-zero
+$\xi\in\ell^2$ is cyclic for $T$, that is, $\{q(T)\xi\}$ is dense in $\ell^2$; and $T^*$ also has no
+non-trivial closed invariant subspace.
+\end{corollary}
+\begin{proof}
+The line through an eigenvector would be a non-trivial closed invariant subspace. The closure of
+$\{q(T)\xi\}$ is a closed invariant subspace containing $\xi\ne0$, so it is $\ell^2$. If $M$ is
+closed and invariant under $T^*$, then $M^\perp$ is closed and invariant under $T$, so
+$M^\perp\in\{\{0\},\ell^2\}$ and $M=M^{\perp\perp}\in\{\ell^2,\{0\}\}$.
+\end{proof}
+
+\section{Why the finite levels do not contradict the theorem}\label{sec:finite}
+
+\begin{proposition}\label{prop:levels}
+For every $n$, $(K_n,T_n)$ is a block of dimension $d_n=\prod_{1\le m\le n}D_m$. So
+$T_n^{d_n}=0$, and $T_n$ has exactly $d_n+1$ invariant subspaces, the chain $\ran T_n^k$,
+$0\le k\le d_n$.
+\end{proposition}
+\begin{proof}
+Example~\ref{ex:seed}, Theorem~\ref{thm:step} with $d_{n+1}=d_nD_{n+1}$, and Lemma~\ref{lem:B}(4).
+\end{proof}
+
+Before the coupling, the operator $x=t\otimes1$ on $K^D$ has many invariant subspaces, for example
+all sums of chain subspaces taken slot by slot. The coupling removes the old ones:
+
+\begin{proposition}[the old shelves break]\label{prop:break}
+In the situation of Section~\ref{sec:step} let $d\ge2$ and $0<k<d$. The subspace
+$\ran x^k=(\ran t^k)^D$, which is invariant under $x=t\otimes1$, is not invariant under $S$.
+\end{proposition}
+\begin{proof}
+By $x^kg_{ij}=g_{i+k,j}$, $\ran x^k=\spn\{g_{ij}:i\ge k\}$, of dimension $(d-k)D$. By
+Lemma~\ref{lem:chain}(2) and Lemma~\ref{lem:B}(1), $\ran S^m=\spn\{g_{ij}:i+dj\ge m\}$, of dimension
+$Q-m$. If $\ran x^k$ were invariant under $S$, Lemma~\ref{lem:B}(4) would give
+$\ran x^k=\ran S^{kD}$. But $g_{k0}\in\ran x^k$, while $g_{k0}\notin\ran S^{kD}$: the $g_{ij}$ are a
+basis and $k+d\cdot0=k<kD$.
+\end{proof}
+
+So each $T_n$ has a full ladder of invariant subspaces, and the next coupling replaces that ladder
+by a longer, different one. Invariant subspaces are not preserved by norm limits, and
+Theorem~\ref{thm:main} says that the limit has none. Propositions~\ref{prop:levels}
+and~\ref{prop:break} illustrate the mechanism; the proof of the theorem is Section~\ref{sec:proof}.
+
+\section{Worked numerical example}\label{sec:numbers}
+
+This section justifies every number that the film shows.
+
+\subsection{Levels $0$ and $1$ exactly}
+
+\begin{proposition}\label{prop:level1}
+In Construction~\ref{con:tower}:
+\begin{enumerate}
+\item $L_0=1$, and the schedule at $n=0$ is equivalent to $\tau_1\le\tfrac1{192}$.
+\item $D_1=3$, $K_1=\CC^3$, the multipliers are $(-1,0,1)$, and $T_1=\eps_1\tau_1N$, where
+$N(v_0,v_1,v_2)=(0,v_0,v_1)$ and $0<\eps_1\le1$ is the $\eps$ of the step. The embedding of $K_0$ is
+$1\mapsto(1,0,1)/\sqrt2$.
+\item $L_1=(\eps_1\tau_1)^{-2}\ge192^2=36864$ and $\mu_1=\tfrac18$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $K_0$ has $d=1$, so $I(T_0)=\{0\}$ and $L_0=\max(1,0)=1$. With $\mu_0=1$ the schedule reads
+$24\tau_1\le2^{-3}$, that is $\tau_1\le\tfrac1{8\cdot24}=\tfrac1{192}$; the other condition
+$\tau_1\le\tfrac12$ is weaker.
+
+(2) For $d=1$ the proof of Lemma~\ref{lem:mult} has $g=1$, no $\lambda_i$, and $2d-1=1$ zero, so
+$D=\nu\cdot0+2+1=3$ for every $\nu$, with $(1+z)\cdot1\cdot(1-z)=1-z^2\equiv1\pmod z$. Here $t=0$,
+so $x=0$ and $y=\tau_1N$. With $e=1$, $g_{0j}=y^j[e]_0=\tau_1^j[1]_j$, and
+$Rg_{0j}=g_{0,j+1}$ means $R=\tau_1N=y$, $\norm R=\tau_1$. The condition $\eps\norm R\le\tau_1$ is
+$\eps\le1$, and $S=\eps R=\eps\tau_1N$.
+
+(3) $T_1^3=0$ and $d_1=3$, so $I(T_1)=\CC T_1^2$ and $p_A=c_0$ is a constant. Since
+$N^2(v_0,v_1,v_2)=(0,0,v_0)$ has norm $1$, $\norm{c_0T_1^2}=|c_0|(\eps_1\tau_1)^2$. So $I_1(T_1)$ is
+$|c_0|\le(\eps_1\tau_1)^{-2}$ and $L_1=\max(1,(\eps_1\tau_1)^{-2})=(\eps_1\tau_1)^{-2}$. For
+$A=c_0T_1^2\in I_1(T_1)$, $\ip{Av}{w}=c_0(\eps_1\tau_1)^2v_0\overline{w_2}$, whose real part has
+maximum $|v_0||w_2|$ over $I_1(T_1)$. The conditions $\norm{V^-v},\norm{V^+w}\ge\tfrac12$ are
+$|v_0|,|w_2|\ge\tfrac1{2\sqrt2}$, and the minimum $\tfrac1{2\sqrt2}\cdot\tfrac1{2\sqrt2}=\tfrac18$
+is attained at $v=(\tfrac1{2\sqrt2},0,0)$, $w=(0,0,\tfrac1{2\sqrt2})$.
+\end{proof}
+
+\subsection{The size of level $2$}
+The step to level $2$ starts from a block of dimension $d=d_1=3$, so the recipe of
+Lemma~\ref{lem:mult} gives $D_2=2\nu+7$ with $\nu\ge3\tau_2^{-3}$.
+
+\emph{From halving alone} (the bound shown in the film): $\tau_2\le\tau_1/2\le\tfrac1{384}$, so
+\[
+\nu\ \ge\ 3\cdot384^3=3\cdot56{,}623{,}104=169{,}869{,}312,\qquad D_2\ \ge\ 2\cdot169{,}869{,}312+7=339{,}738{,}631,
+\]
+and $d_2=3D_2\ge1{,}019{,}215{,}893$. (Here $384^2=147{,}456$ and
+$147{,}456\cdot384=56{,}623{,}104$.)
+
+\emph{From the full schedule}: by Proposition~\ref{prop:level1},
+$\min(\mu_0,\mu_1)=\tfrac18$, so $\gamma_2=24L_1\tau_2\le2^{-4}\cdot\tfrac18$, that is
+\[
+\tau_2\ \le\ \frac{(\eps_1\tau_1)^2}{24\cdot128}\ \le\ \frac1{3072\cdot36864}=\frac1{113{,}246{,}208}.
+\]
+Then $\nu\ge3\cdot(1.13246\times10^8)^3>4.35\times10^{24}$ and $D_2>8.7\times10^{24}$. Both
+computations are lower bounds for the recipe of the source; the Lean development uses a different
+recipe (Section~\ref{sec:lean}). The film draws three points at level $1$, which is exact, and a
+handful at level $2$, which is a schematic.
+
+\subsection{An illustrative case of the multipliers}
+This case is not a level of the tower. Take $d=5$, $\tau=\tfrac12$. Then $d\tau^{-d}=5\cdot32=160$,
+so $\nu=160$ and $D=160\cdot4+10+1=651$: $640$ small multipliers, $9$ zeros and two ends. The
+coefficients are $h_1=\tfrac1{160}$ and
+$h_2=\tfrac1{160}\cdot\tfrac{161}{160}\cdot\tfrac12=\tfrac{161}{51200}$, so
+\[
+g(z)=1+\frac{z^2}{160}+\frac{161\,z^4}{51200}.
+\]
+In $w=z^2$ the roots satisfy $161w^2+320w+51200=0$, with discriminant
+$320^2-4\cdot161\cdot51200=-32{,}870{,}400<0$. So the two roots $w$ are complex conjugates with
+$|w|^2=51200/161$, and the four $\lambda_i$, which satisfy $\lambda_i^2=1/w$, are distinct with
+\[
+|\lambda_i|=\Bigl(\frac{161}{51200}\Bigr)^{1/4}=0.2368\ldots ,
+\]
+which rounds to $0.237$ because $0.2365^4<0.0031285<\tfrac{161}{51200}=0.0031445\ldots<0.0031816<0.2375^4$.
+This is below $\tau=0.5$, as Lemma~\ref{lem:mult} requires. Their arguments are
+$\pm46.6^\circ$ and $\pm133.4^\circ$: $w=(-320\pm5733.27\,i)/322$ has argument
+$\pm93.19^\circ$, and $\lambda^2=1/w$.
+
+The coefficients of $z^1,\dots,z^4$ in $(1-z^2)g(z)^{160}$ are exactly $0$; a floating-point
+evaluation shows rounding errors there. Check in $w$: the coefficient of $w$ is
+$\tfrac{160}{160}-1=0$, and that of $w^2$ is
+$\binom{160}2\tfrac1{160^2}+160\cdot\tfrac{161}{51200}-1=0.496875+0.503125-1=0$. The first
+discarded coefficient is that of $z^6$. Since $g=h-h_3z^6-\cdots$ and $(1-z^2)h^\nu=1$,
+\[
+(1-z^2)g^\nu=1-\nu h_3z^6+O(z^8),\qquad\nu h_3=\frac{161}{160}\cdot\frac{321}{160}\cdot\frac16=\frac{51681}{153600}=0.33646\ldots,
+\]
+so the coefficient is $-0.336$ to three decimals. The coefficient of $z^5$ is $0$ because the
+product is even.
+
+A smaller case can be checked by hand: $d=3$, $\tau=\tfrac12$ gives $\nu=24$, $D=55$,
+$g=1+z^2/24$, $\lambda=\pm i/\sqrt{24}$ with $|\lambda|=0.204\ldots$, and
+$(1-z^2)(1+z^2/24)^{24}=1+0\cdot z^2+\bigl(\tfrac{276}{576}-1\bigr)z^4+\cdots=1-\tfrac{25}{48}z^4+\cdots$.
+
+\subsection{The constants of Fibers and of the budget}
+\begin{itemize}
+\item $\norm{v-a}\le\tfrac18$ gives the mean squared drift $\le\tfrac1{64}$; the threshold
+$\tfrac14$ has square $\tfrac1{16}$; $\tfrac1{64}/\tfrac1{16}=\tfrac14$; two vectors give at most
+$\tfrac12$ bad strings, so the income is at least $(1-\tfrac12)\mu=\tfrac12\mu$.
+\item $\tfrac78+\tfrac14=\tfrac98\le\tfrac54\le 2$ and
+$\tfrac78-\tfrac{\sqrt2}4=0.875-0.35355\ldots=0.5214\ldots>\tfrac12$.
+\item $24=2\cdot12$ and $12\ge2(\tfrac92+1)=11$ in Split; $4=2\cdot2\le24$ in Limit.
+\item For $n=1$, $N=4$: $\rho_4\le\tfrac1{16}+\tfrac1{32}+\tfrac1{64}=\tfrac7{64}$,
+$\gamma_5\le\tfrac1{128}$, total $\le\tfrac{15}{128}<\tfrac18=2^{-n-2}$, in units of
+$\mu_1$ (Figure~\ref{fig:budget}). A tree with $N-n=3$ has $2^3=8$ sign strings.
+\item The gap factor $2$ in \eqref{eq:four} is $\sum_{k\ge0}2^{-k}$.
+\item The embedding amplitude is $1/\sqrt2=0.7071\ldots$, forced by
+$\norm{\iota b}^2=2\cdot\tfrac12\norm b^2$.
+\item For $x_k=1/(k+1)$: $\sum_{k\ge1}k^{-2}=\pi^2/6=1.6449\ldots$, and the sum of the first $24$
+squares is $1.604$ to three decimals. Indeed, for $k\ge25$,
+$(1-\tfrac1{2500})\tfrac1{k^2-1/4}\le\tfrac1{k^2}\le\tfrac1{k^2-1/4}$ and
+$\sum_{k\ge25}\tfrac1{k^2-1/4}=\tfrac1{24.5}$, so the tail lies in $[0.04080,0.04082]$ and the
+partial sum in $[1.60411,1.60414]$.
+\end{itemize}
+
+\section{Lean cross-reference}\label{sec:lean}
+
+The source reports a formalisation in Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}: Lean 4.34.1,
+Mathlib at commit \texttt{d13f23b7}, no \lean{sorry}, no declared axioms, and dependence on no
+axioms other than \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The source paper
+names two external checkers of kernel exports, con-leche and con-ron; the README of the repository
+folder describes a check with a tool called Comparator and a second kernel, nanoda. We report both
+descriptions and have run neither. \textbf{We did not compile or check the Lean development.} The
+names below are taken from the README, the file \texttt{DEVIATIONS.md} and the file
+\texttt{Statement.lean} of the source; we did not see the files in \texttt{Minimal/}.
+
+The statement file reads:
+\begin{flushleft}\small\ttfamily\frenchspacing
+abbrev L2 : Type := $\uparrow$(lp (fun \_ : $\mathbb{N}$ => $\mathbb{C}$) 2)\\[3pt]
+def OnL2 : Prop := $\exists$ T : L2 $\to$L[$\mathbb{C}$] L2, $\forall$ M : Submodule $\mathbb{C}$ L2,\\
+\qquad IsClosed (M : Set L2) $\to$ ($\forall$ x $\in$ M, T x $\in$ M) $\to$ M = $\bot$ $\lor$ M = $\top$\\[3pt]
+def ISP : Prop := $\forall$ (H : Type) [NormedAddCommGroup H] [InnerProductSpace $\mathbb{C}$ H]\\
+\qquad [CompleteSpace H] [TopologicalSpace.SeparableSpace H],\\
+\qquad $\neg$ FiniteDimensional $\mathbb{C}$ H $\to$ $\forall$ T : H $\to$L[$\mathbb{C}$] H,\\
+\qquad $\exists$ M : Submodule $\mathbb{C}$ H, IsClosed (M : Set H) $\land$ M $\ne$ $\bot$ $\land$ M $\ne$ $\top$ $\land$ $\forall$ x $\in$ M, T x $\in$ M
+\end{flushleft}
+and the theorems proved are \lean{onL2} (of \lean{OnL2}), \lean{not_ISP} (of $\neg$\,\lean{ISP})
+and \lean{hilbert_space_form}. \lean{OnL2} is Theorem~\ref{thm:main} without the bound
+$\norm T\le1$; \lean{ISP} is the positive form of Definition~\ref{def:isp} for all separable
+infinite-dimensional complex Hilbert spaces.
+
+\medskip
+\begin{center}
+\small
+\begin{tabular}{p{0.34\textwidth}p{0.20\textwidth}p{0.38\textwidth}}
+\hline
+This paper & Lean file & Lean declarations\\
+\hline
+Def.~\ref{def:block}, Lemma~\ref{lem:B} (as used) & \texttt{Blocks} & \lean{IsBlock}, \lean{IsBlock.reach}, \lean{IsBlock.finrank_eq}\\
+Defs.~\ref{def:ideal}, \ref{def:L}, Lemma~\ref{lem:one} & \texttt{Blocks} & \lean{Alg2}, \lean{I1}, \lean{CoeffBound}, \lean{Lconst}, \lean{norm_aeval_le_of_coeff}, \lean{norm_aeval_sub_le_of_coeff}, \lean{norm_aeval_X2_sub_le_of_coeff}\\
+Def.~\ref{def:slots}, Lemma~\ref{lem:slots} & \texttt{Slots} & \lean{Pw}, \lean{sing}, \lean{prj}, \lean{lift}, \lean{Vminus}, \lean{Vplus}, \lean{Eminus}, \lean{Eplus}, \lean{Vmap}, \lean{sepOp}, \lean{Vminus_Vmap}, \lean{pyth_V}, \lean{inner_sepOp_V}\\
+Lemma~\ref{lem:mult} & \texttt{Lemma1} & \lean{exists_multipliers}\\
+Lemmas~\ref{lem:xy}--\ref{lem:chain} & \texttt{Lemma2Setup} & \lean{yOp}, \lean{yOp_commute}, \lean{homogenise}, \lean{yOp_pow_eq_zero}, \lean{span_lift_yOp}, \lean{exists_chain}, \lean{exists_S}\\
+Theorem~\ref{thm:step}(b) & \texttt{Lemma2Reach} & \lean{qual_reach}, \lean{reach_of_qual}\\
+Lemma~\ref{lem:W}, Theorem~\ref{thm:step}(c) & \texttt{Lemma2Split} & \lean{Zop}, \lean{Wop}, \lean{Z_sq_add_smul_xZ}, \lean{Wop_mem}, \lean{norm_W_sub_le}, \lean{split}\\
+Theorem~\ref{thm:step} & \texttt{Lemma2} & \lean{lemma2}\\
+Construction~\ref{con:tower} & \texttt{Construction} & \lean{baseLevel}, \lean{Level.exists_next}, \lean{levelSeq}, \lean{tower}\\
+\eqref{eq:two}, Lemmas~\ref{lem:fibers}, \ref{lem:splitting} & \texttt{Tower} & \lean{Tower}, \lean{Tower.sum_gam_le}, \lean{Tower.Vs}, \lean{Tower.Cop}, \lean{Tower.inner_Cop}, \lean{Tower.split_op}, \lean{Tower.fibers}, \lean{Tower.splitting}\\
+Lemma~\ref{lem:hat}, Prop.~\ref{prop:limit}, Lemma~\ref{lem:limit}, Theorem~\ref{thm:main} & \texttt{Limit} & \lean{exists_embed}, \lean{proj}, \lean{Tower.exists_limit_op}, \lean{Tower.limit_step}, \lean{Tower.no_invariant_subspace}\\
+\hline
+\end{tabular}
+\end{center}
+\medskip
+
+According to \texttt{DEVIATIONS.md}, the Lean proof differs from the text in the following ways,
+among others. (i) Lemma~\ref{lem:B} is not stated as such; the form used is \lean{IsBlock.reach}.
+\lean{Lconst} is some bound $\ge1$, not necessarily the least. (ii) In Lemma~\ref{lem:mult} the
+threshold for $\nu$ is $N'\tau^{-2N'}$ with $N'=\lfloor(d-1)/2\rfloor$, only the non-zero
+$\lambda_i$ are kept, and the resulting $D$ is not $\nu(d-1)+2d+1$; \lean{Pw d K} denotes $K^D$ with
+$D=d+1$ in Lean's indexing. So the numbers of Section~\ref{sec:numbers} for level $2$ belong to the
+recipe of the paper, not to the Lean objects. (iii) In Reach, $\mu$ is obtained from a finite
+subcover of $\Omega$ by the open sets $\{\exists A:\Rea\ip{Av}{w}>1/(k+1)\}$ and not as a minimum
+of $\varphi$. (iv) Fibers is proved as one inequality valid for every $s$,
+$\Rea\ip{A_sV^sv}{V^sw}\ge\mu(1-16\norm{V^sv-a}^2-16\norm{V^sw-b}^2)$, which is then averaged.
+(v) The operators $\hat A$ are not built. The spaces $K_n$ are embedded in $\ell^2$ through nested
+orthonormal bases, $T$ is the strong limit of the operators $T_mP_m$ (extension by zero), the
+second estimate of \eqref{eq:four} is proved on $K_n$ only, and the Limit step has $2\delta_N$ where
+Lemma~\ref{lem:limit} has $\delta_N$. (vi) The proof of the theorem is written for an abstract
+record \lean{Tower}, whose fields the construction then provides. Our Propositions~\ref{prop:finite},
+\ref{prop:levels}, \ref{prop:break}, \ref{prop:level1} and Corollary~\ref{cor:cyclic} have no Lean
+counterpart that we know of.
+
+\section{Scope: what is not proved}\label{sec:scope}
+
+\begin{enumerate}
+\item \textbf{No independent verification.} This paper reproduces and expands the argument of
+\cite{Src}. Its proofs are complete relative to the standard facts listed in the introduction, but
+the paper has not been refereed, and we did not run the Lean development; the statements about Lean
+are the source's report. The preprints \cite{Enf23,Nev23} announce the opposite conclusion. Both
+conclusions cannot hold, and we do not analyse those preprints.
+\item \textbf{No spectral information.} We prove nothing about the spectrum of $T$, about
+quasinilpotence, compactness, or membership of $T$ in any class of operators, beyond
+$\norm T\le1$ and Corollary~\ref{cor:cyclic}.
+\item \textbf{No explicit operator.} The construction involves choices ($\nu$, $\eps$,
+$\tau_{n+1}$) and the constants $\mu_n$, $L_n$. We compute $L_0$, $L_1$, $\mu_1$ and $T_1$
+(Proposition~\ref{prop:level1}); for $n\ge2$ we give no values, and $\mu_n$ is only known to be
+positive. No matrix of $T$ in the standard basis of $\ell^2$ is given.
+\item \textbf{Scale.} The sizes in Section~\ref{sec:numbers} are lower bounds for one recipe. We do
+not claim that such sizes are necessary for a counterexample.
+\item \textbf{Setting.} The result concerns complex separable Hilbert space and closed subspaces.
+We say nothing about real Hilbert spaces, about hyperinvariant subspaces, or about Banach spaces
+beyond the citations in the introduction.
+\item \textbf{The film.} The film illustrates this argument and proves nothing. Its pictures are
+schematics: the drawn numbers of slots, the depth-$3$ tree, the slab that stands for $M$, the six
+dissolving ``rooms'', and the rate at which the drawn $\delta_N$ shrinks are drawing conventions.
+The walk ``down a column, then one column over'' is exact in the basis $g_{ij}$
+(Figure~\ref{fig:chain}) and not in slot coordinates. The film's statement that $\mu$ and $L$ have
+no formula is correct as a statement about what the proof provides for general $n$; at level $1$
+they are computed in Proposition~\ref{prop:level1}. Two sentences of the film's planning documents
+are false and are corrected in Remark~\ref{rem:corrections}.
+\item \textbf{Lineage.} The source states that its construction was inspired by an earlier
+AI-generated construction of an operator from shift-like blocks. We have not read that work and do
+not describe it.
+\end{enumerate}
+
+\begin{thebibliography}{Mathlib}
+
+\bibitem[AH11]{AH11} S.~A. Argyros and R.~G. Haydon, A hereditarily indecomposable
+$\mathcal L_\infty$-space that solves the scalar-plus-compact problem, \emph{Acta Math.}
+\textbf{206} (2011), 1--54.
+
+\bibitem[CP11]{CP11} I.~Chalendar and J.~R. Partington, \emph{Modern approaches to the
+invariant-subspace problem}, Cambridge Tracts in Mathematics 188, Cambridge University Press, 2011.
+
+\bibitem[Con90]{Con90} J.~B. Conway, \emph{A course in functional analysis}, 2nd ed., Graduate
+Texts in Mathematics 96, Springer, New York, 1990.
+
+\bibitem[Enf87]{Enf87} P.~Enflo, On the invariant subspace problem for Banach spaces,
+\emph{Acta Math.} \textbf{158} (1987), 213--313.
+
+\bibitem[Enf23]{Enf23} P.~H. Enflo, On the invariant subspace problem in Hilbert spaces, preprint,
+arXiv:2305.15442, 2023.
+
+\bibitem[Lean]{Lean} L.~de~Moura and S.~Ullrich, The Lean 4 theorem prover and programming
+language, \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer,
+2021, 625--635.
+
+\bibitem[Lom73]{Lom73} V.~I. Lomonosov, Invariant subspaces of the family of operators that commute
+with a completely continuous operator, \emph{Funkcional. Anal. i Prilo\v{z}en.} \textbf{7} (1973),
+no.~3, 55--56.
+
+\bibitem[Mathlib]{Mathlib} The mathlib Community, The Lean mathematical library, \emph{Proceedings
+of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM,
+2020, 367--381.
+
+\bibitem[Nev23]{Nev23} C.~W. Neville, A proof of the invariant subspace conjecture for separable
+Hilbert spaces, preprint, arXiv:2307.08176, 2023.
+
+\bibitem[Rea84]{Rea84} C.~J. Read, A solution to the invariant subspace problem, \emph{Bull. London
+Math. Soc.} \textbf{16} (1984), 337--401.
+
+\bibitem[Rea85]{Rea85} C.~J. Read, A solution to the invariant subspace problem on the space
+$\ell_1$, \emph{Bull. London Math. Soc.} \textbf{17} (1985), 305--317.
+
+\bibitem[RR03]{RR03} H.~Radjavi and P.~Rosenthal, \emph{Invariant subspaces}, 2nd ed., Dover,
+Mineola, NY, 2003.
+
+\bibitem[Src]{Src} Claude (Anthropic), A counterexample to the invariant subspace problem on
+$\ell^2$, with a Lean~4 formalisation, November 2026; repository
+\texttt{github.com/anthropics/formal-math}, commit \texttt{6bb031d7}, folder
+\texttt{isp-hilbert-spaces} (files \texttt{paper.pdf}, \texttt{paper.tex}, \texttt{README.md},
+\texttt{DEVIATIONS.md}, \texttt{Statement.lean}). Copyright 2026 Anthropic, PBC; released under the
+Apache License, Version 2.0.
+
+\end{thebibliography}
+
+\end{document}

@@ -8,6 +8,41 @@
   </picture>
 </a>
 
+## Featured: Exotic Four-Spheres (film, paper and Lean file)
+
+[![Ten scenes from the film, 40 seconds: a round wire sphere and a second sphere with a sheared grid; the torus knot T(2,5) drawn on a torus; six columns of Khovanov homology rising over a grid; a lasagna filling inside a ball; a body with four bars and four torus caps; a loop swept into a torus with a mirror copy; the camera inside the fraction tr(G)² / det G; a box spanned by three arrows that goes flat and opens again; a surface of matches with a gold arc; four beads that pass through two gates.](docs/showcase/assets/exotic-four-spheres.gif)](https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/download/film-2026-12-04/exotic-four-spheres-1080p60.mp4)
+
+> **[Watch the film (1080p60, 7 min 24 s)](https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/download/film-2026-12-04/exotic-four-spheres-1080p60.mp4)** · **[720p copy](https://github.com/HarleyCoops/EXOTICFOURSPHERE/blob/main/film/exotic-four-spheres-720p.mp4)** · **[Companion paper (PDF, 9 pages)](https://github.com/HarleyCoops/EXOTICFOURSPHERE/blob/main/companion/paper.pdf)** · **[Lean file](https://github.com/HarleyCoops/EXOTICFOURSPHERE/blob/main/companion/Companion.lean)** · **[Manim source](https://github.com/HarleyCoops/EXOTICFOURSPHERE/blob/main/production/mythos_scene.py)** · **[Repository with the full record](https://github.com/HarleyCoops/EXOTICFOURSPHERE)**
+
+The smooth four-dimensional Poincaré conjecture says that a closed smooth 4-manifold with the homotopy type of S⁴ is diffeomorphic to S⁴.
+On 4 December 2026 OpenAI released a preprint that says the conjecture is **false**. It builds homotopy 4-spheres from two knots. Inside each one, a single torus gives infinitely many independent classes in an invariant made from Khovanov homology. The standard S⁴ has only one such class.
+This 7-minute film shows that argument in one continuous 3D world with nine stations. The run also wrote a 9-page paper and a Lean file that prove the elementary mathematics on screen. The film was made on the same day as the preprint.
+
+**The result is a claim. It is not confirmed.** The preprint is not refereed, and it has no Lean proof. The film says so in its first act and in its last act. The Lean file here checks elementary algebra only.
+
+**Credit.** All of the mathematics is from [*Exotic four-spheres detected by Khovanov homology*](https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026) by OpenAI, in [openai/math](https://github.com/openai/math) (Apache 2.0). The film, the companion paper and the Lean file only explain that preprint. The film has its own repository, [HarleyCoops/EXOTICFOURSPHERE](https://github.com/HarleyCoops/EXOTICFOURSPHERE), which holds the source paper, the companions and the full run record.
+
+![Contact sheet: twelve frames of the film. The two spheres; the knot T(2,5); the six columns of its Khovanov homology; the Euler characteristic with the cancelling pair in red; the lasagna filling; the construction with four caps; the torus pair; the zoom into tr(G)² / det G; the Vandermonde box; the four polygons with eleven slot tori; the surface of matches with a formal arc; the powers of t₀ after the two injections.](docs/showcase/assets/exotic-four-spheres-contact-sheet.jpg)
+
+---
+
+## Featured: No Room Left Standing (film and paper)
+
+[![Ten scenes from the film, 40 seconds: the question "must every operator keep a closed room?"; a nilpotent staircase e → te → … → 0; D copies of the staircase side by side; the tool set I₁(S) as a disc of points; the estimate ‖p_A(X) − p_A(Y)‖ ≤ L‖X − Y‖ over a row of slots; an invariant room drawn as a slab with an arrow that cannot leave it; Reach paying at least half of μ on each good path; the final inequality stack inside a giant zero; Re⟨q(T)ξ, ζ⟩; the end card ¬ISP.](docs/showcase/assets/no-room-left-standing.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/no-room-left-standing-film-2026-12-03/no-room-left-standing-720p.mp4)
+
+> **[Watch the film (720p, 12 min 55 s)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/no-room-left-standing-film-2026-12-03/no-room-left-standing-720p.mp4)** · **[1080p60 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/no-room-left-standing-film-2026-12-03/no-room-left-standing-1080p60.mp4)** · **[Companion paper (PDF, 18 pages)](docs/showcase/no-room-left-standing/paper.pdf)** · **[Manim source](examples/mythos/no_room_left_standing.py)** · **[Stage artifacts and run record](docs/showcase/no-room-left-standing/README.md)**
+
+Take a bounded operator T on a Hilbert space. A *closed invariant subspace* is a room that T never leaves: if a vector starts in the room, T keeps it there.
+In finite dimensions every operator has such a room, because it has an eigenvector. The invariant subspace problem asks if this is also true on ℓ², the infinite-dimensional space. The question was open for decades.
+In November 2026 an internal Claude research model answered **no**. It built one operator T on ℓ², with ‖T‖ ≤ 1, whose only closed invariant subspaces are {0} and ℓ².
+This 13-minute film explains that construction in one continuous 3D world with 19 acts. The run also wrote an 18-page companion paper that writes out every step of the proof.
+
+**Credit.** The theorem, the proof and the Lean formalization are from [*A counterexample to the invariant subspace problem on ℓ²*](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.pdf) by Claude (Anthropic), in [anthropics/formal-math](https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces) (Apache 2.0). Anthropic researchers read and confirmed its argument. The film and the companion paper here only explain that result.
+
+![Contact sheet: twelve frames of the film, from the opening question to the end card ¬ISP.](docs/showcase/assets/no-room-left-standing-contact-sheet.png)
+
+---
+
 ## Featured: The Mix That Cannot Kill a Pole (film, paper and Lean file)
 
 [![Ten scenes from the film, 40 seconds: two copies slide right by log 2 and log 4; three weighted curves merge into the curve D; a coral spiral grows along its axis; three arrows −1, 3q and −2q² are laid head to tail and do not close; a larger ivory spiral grows around the coral one; the camera dives into 1/2 < |q| < 1; a flat annulus winds up into a three-turn ribbon; two red rods rise through the ribbon and touch only its edges; the surface |m(s)| rises from the floor of the strip; the camera pulls back until five stations stand in one row.](docs/showcase/assets/pole-survives-the-mix.gif)](docs/showcase/assets/pole-survives-the-mix.mp4)
@@ -27,7 +62,7 @@ His result is one step of a conditional criterion. It is not a proof of the Riem
 ## The wall: 20 earlier films
 
 Math-To-Manim turns frontier mathematics into verified 3D Manim and Blender films in a single CLI call.
-The film above is the newest one. These are 20 of the films that came before it.
+The three films above are the newest ones. These are 20 of the films that came before them.
 
 [![Animated wall of 20 earlier films in a grid of 4 columns and 5 rows, each tile an 8-second loop: 01 Chaining Theta Lifts to the Critical Line; 02 Base 12 Computer; 03 From Score SDEs to One-Step Consistency; 04 Every Orbit Is a Great Circle; 05 Morse Theory on a Torus; 06 The Shape and Its Shadow; 07 The Third Side; 08 Every Dial Has a Loose Switch; 09 The Traitor Axis; 10 Exceptional-point monodromy; 11 The Valley; 12 Vortex; 13 The Associate Family; 14 Holonomy; 15 The Last Day; 16 QED in Minkowski Spacetime; 17 Hopf Fibration; 18 Lorenz Attractor; 19 Rhombicosidodecahedron; 20 Area of a Circle.](docs/showcase/assets/gif-wall.gif)](docs/SHOWCASE.md)
 
@@ -48,6 +83,84 @@ To rebuild the wall from the GIFs in the repo, run `python scripts/build_gif_wal
 [![Playable Gallery](https://img.shields.io/badge/Playable%20Gallery-GitHub%20Pages-38bdf8?logo=github)](https://harleycoops.github.io/Math-To-Manim/)
 [![GRH Film Release](https://img.shields.io/badge/MP4%20Release-Nov%202026%20GRH-eab308?logo=github)](https://github.com/HarleyCoops/Math-To-Manim/releases/tag/riemann-hypothesis-film-2026-11-20)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34d399.svg)](LICENSE)
+
+---
+
+## Exotic Four-Spheres: the run, how to change the film, and the RL experiment
+
+### The run
+
+- The input was one prompt and the 177-page preprint. The prompt is in [`production/prompt.txt`](https://github.com/HarleyCoops/EXOTICFOURSPHERE/blob/main/production/prompt.txt), without changes.
+- This repository was cloned at commit `d0ab49f` and not changed. A Claude Fable 5.2 session answered the six Mythos stages and codegen through `scripts/operate_mythos_chain.py`. The harness accepted all seven replies on the first pass.
+- The dossier has 33 formulas. The shot list has 118 shots in 9 acts. Codegen wrote one Manim `ThreeDScene`, `ExoticFourSpheresJourney` (1,144 lines).
+- A 480p test render showed seven layout defects. The operator corrected the scene and rebuilt the stage replies before the recorded run.
+- The harness rendered 327 animations (26,619 frames) at 1920 × 1080, 60 fps, in 1,188 seconds, on a cloud Linux workspace with 2 CPU cores that `scripts/bootstrap-render.sh` set up. The film is 443.65 seconds long.
+- The companion stages built the paper with pdflatex (9 pages) and checked the Lean file with Lean 4.33.1 and Mathlib `0df444a` (no `sorry`, 0 warnings).
+- The run has no token counts and no event trace, because an operator session answered the stages. The first versions of the files are not kept. No independent reviewer checked the film, the paper or the Lean file.
+
+The stage-by-stage table and the timeline are in [The run](https://github.com/HarleyCoops/EXOTICFOURSPHERE#the-run).
+
+### How to change the film
+
+Manim renders `mythos_scene.py`. The six JSON files are the plan that the scene was written from. There are three ways to change the film, and the first two were tested on the files of this run:
+
+1. **A small change by hand.** Change a caption, a colour or a number in the JSON file and in the scene. Then `python scripts/operate_mythos_chain.py <folder> --render -q l` validates the files again and renders a draft.
+2. **Change the plan and let a model write the rest.** Change an early file, delete the later files, and run the operator script. It stops at the first file that is not there and writes the full prompt for that stage to `NEXT_PROMPT.txt`.
+3. **A new run from the prompt.** `math-to-manim-mythos run --brief-file prompt.txt --render -q h --companions paper,lean`.
+
+The table of which field holds what, and the rules that the harness applies, are in [Change the film: edit the agent files](https://github.com/HarleyCoops/EXOTICFOURSPHERE#change-the-film-edit-the-agent-files).
+
+### The RL experiment and Studio
+
+The run is also a data point for the experiment in this repository: can a small open model learn to write and repair Manim scenes from the records of runs?
+
+- Built here: the visual-improvement environment ([`environments/m2m2_visual_improvement/README.md`](environments/m2m2_visual_improvement/README.md)), trace capture (`src/mythos/trace.py`) and the motion profile (`--profile motion`). The experiment ledger in `experiments/prime_rl/` records a capability preflight and no training result.
+- This run adds seven prompt and reply pairs on a hard paper ([`production/prompts/`](https://github.com/HarleyCoops/EXOTICFOURSPHERE/tree/main/production/prompts)), a scene that renders with the harness verdict, a list of seven visual defects with their corrections, and a Lean file as a reward that needs no judge.
+- Its limit: the code before the corrections is not kept. Later runs must keep each code version.
+- Studio (`src/studio/`) is the planned base for RL experiments, because a policy that writes a typed SceneSpec cannot run code, a wrong field is rejected before a render, and one shot renders in seconds. The `train` command is not built.
+
+The full section is [The RL experiment and M2M Studio](https://github.com/HarleyCoops/EXOTICFOURSPHERE#the-rl-experiment-and-m2m-studio).
+
+---
+
+## No Room Left Standing: how it was made and the paper
+
+### How it was made
+
+- The input was one prompt: "Explain this new paper … make it epic", with the source paper's LaTeX attached without changes and the usual art direction (one 3D world, a zoom into every formula). The prompt is in [`docs/showcase/no-room-left-standing/prompt.txt`](docs/showcase/no-room-left-standing/prompt.txt).
+- One CLI call ran the six Mythos stages and codegen on Claude Fable 5.2: `m2m run --brief-file prompt.txt --render -q h --companions paper`. The stages took 39 minutes. The shot list has 279 shots in 19 acts.
+- Codegen wrote one Manim `ThreeDScene`, `NoRoomLeftJourney` (1,788 lines). It passed the static checks on the first attempt.
+- The first render stopped at the 60-minute limit, after 385 animations. A second render with no limit finished all 627 animations at 1920 × 1080, 60 fps, in about 70 minutes. The film is 774.8 seconds long. The GIF at the top of this page is 40 seconds of it.
+- The paper companion did not build at first: MiKTeX had no `amsart.cls`, and the repair stage added a fallback that LaTeX cannot compile. After `amscls` was installed, the repaired `paper.tex` built with pdflatex, unchanged.
+- The film has no narration. No independent reviewer checked the film or the companion paper.
+
+### The construction, in the companion paper
+
+![Three pages of the companion paper. Page 8: the action of S on the basis g_ij, where S moves down a column and jumps across the thread with the factor ε; the isolator lemma W± ≈ x²E±; the step theorem with Reach and Split. Page 13: the budget of the final inequality as a bar, remainder ≥ ¼μ − δ_N; why the finite levels do not contradict the theorem. Page 14: the worked numerical example, τ₁ ≤ 1/192, μ₁ = 1/8, and the size of level 2.](docs/showcase/assets/no-room-left-standing-paper-pages.png)
+
+A **block** is a nilpotent operator t on a space K of dimension d with a cyclic vector e. So e, te, …, t^{d−1}e is a basis, and t^d = 0. The film draws a block as a staircase.
+
+The tower starts from nothing, $K_0 = \mathbb{C}$ and $T_0 = 0$. Each step takes $D$ orthogonal copies of the last level and ties them together with a small perturbation:
+
+$$K_{n+1} = K_n^{D}, \qquad T_{n+1} = S = T_n \otimes 1 + \varepsilon R, \qquad \|T_{n+1} - T_n \otimes 1\| \le \tau_{n+1}$$
+
+The multipliers of Lemma 3.1 are $u_0 = -1$, $u_{D-1} = 1$ and $|u_j| \le \tau$ for the other copies, with $\prod_j (1 - u_j z) \equiv 1 \pmod{z^d}$. These are the film's "two shouts, many whispers".
+
+The step gives two properties. **Reach:** a polynomial tool in $I_1(S)$ carries the first copy to the last copy, with $\mathrm{Re}\langle Av, w\rangle \ge \mu$. **Split:** a tool acts on the first and last copies separately, at a cost of $24L\tau$. The costs are chosen in advance so that all later costs fit in a quarter of the gain:
+
+$$\gamma_{n+1} = 24 L_n \tau_{n+1} \le 2^{-n-3}\min(\mu_0, \dots, \mu_n), \qquad \sum_{m>n}\gamma_m \le \tfrac14 \mu_n$$
+
+The corrections shrink fast, so the limit exists: $T = \lim \hat T_n$ in norm, $\|T\| \le 1$.
+
+Now suppose $T$ keeps a room $M$ with $\{0\} \ne M \ne \ell^2$. Take unit vectors $\xi \in M$ and $\zeta \perp M$. Then $\langle q(T)\xi, \zeta\rangle = 0$ for every polynomial $q$. The proof descends the tower along every path (Fibers), glues the tools into one (Splitting), and pays the last two costs (Limit). It builds one polynomial with
+
+$$\mathrm{Re}\,\langle q(T)\xi, \zeta\rangle \;\ge\; \tfrac12\mu - \rho_N - \gamma_{N+1} - \delta_N \;\ge\; \tfrac14\mu - \delta_N \;>\; 0$$
+
+for large $N$. That is a contradiction, so no such room exists.
+
+The companion paper adds exact numbers for the first levels. At level 1, $\tau_1 \le 1/192$, $T_1$ is a multiple of the shift on $\mathbb{C}^3$, and $\mu_1 = 1/8$. Level 2 already has $D_2 \ge 339{,}738{,}631$ copies and dimension $d_2 \ge 1{,}019{,}215{,}893$. Each finite level still has a full chain of invariant subspaces. Only the limit has none, and the film's last acts say this.
+
+The source proof is formalized in Lean 4 and Mathlib (`IspMinimal.exists_no_invariant_subspace`, `onL2`, `not_ISP` in the source repository). This repository did not run that Lean development again.
 
 ---
 

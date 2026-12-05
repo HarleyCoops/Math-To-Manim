@@ -1,0 +1,2547 @@
+{
+  "formulas": [
+    {
+      "id": "F01_finite_eigen",
+      "act_number": 1,
+      "latex_parts": [
+        "B",
+        "\\phi",
+        "=",
+        "\\lambda",
+        "\\phi"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A matrix: a machine that stirs a finite space.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "One special direction the machine does not turn.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The machine only stretches that direction, by this number.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Over the complex numbers every square matrix has an eigenvector, because its characteristic polynomial has a root. The line through that eigenvector is a closed invariant subspace, so in finite dimension at least 2 the answer to the room question is always yes. This is a nod of a few seconds, with no derivation on screen. The letters B and phi are chosen on purpose so they do not collide with the cast letters A, v, x, e, u used later.",
+      "common_misreading": "A newcomer assumes this comfort survives in infinite dimensions. It does not: an operator on Hilbert space need not have any eigenvector at all. Caption suggestion: 'In a finite space, some line always stays put.'"
+    },
+    {
+      "id": "F01_square_summable",
+      "act_number": 1,
+      "latex_parts": [
+        "\\sum_{k=0}^{\\infty}",
+        "|x_k|^{2}",
+        "<",
+        "\\infty"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Add up over infinitely many perpendicular directions.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The squared length of the vector along direction k.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The total must be finite: that is membership in Hilbert space.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the definition of the space l^2 of square-summable complex sequences, the concrete Hilbert space of the theorem. The fading bars of act 1 are the numbers |x_k|, and the bar heights must be computed from an actual square-summable sequence in the scene file, for example x_k = 1/(k+1), whose squares sum to pi^2/6. Backdrop only, carried by the caption.",
+      "common_misreading": "That the bars themselves must have a finite sum. Only the SQUARES need a finite sum: 1/(k+1) is in the space although the bars themselves add up to infinity."
+    },
+    {
+      "id": "F01_isp_statement",
+      "act_number": 1,
+      "latex_parts": [
+        "\\{0\\}",
+        "\\neq",
+        "M",
+        "\\neq",
+        "\\ell^2",
+        ",\\quad",
+        "T",
+        "(M)",
+        "\\subseteq",
+        "M"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Not just the origin.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The room: a closed subspace that contains its own limits.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Not everything either.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The operator: one bounded linear machine on the whole space.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "Whatever starts inside the room lands inside the room.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the invariant subspace problem as the paper poses it: does every bounded operator on a separable infinite-dimensional complex Hilbert space have a closed invariant subspace other than {0} and the whole space. For Banach spaces Enflo and Read built counterexamples, and Lomonosov's theorem gives a room for every non-scalar operator commuting with a non-zero compact operator. The word 'closed' is not in the symbols, so the caption must carry it.",
+      "common_misreading": "Dropping 'closed'. Without it the problem is easy and different: non-closed invariant linear manifolds always exist. Also 'nontrivial' means both exclusions at once, hence the two inequality signs."
+    },
+    {
+      "id": "F02_seed",
+      "act_number": 2,
+      "latex_parts": [
+        "K_0",
+        "=",
+        "\\mathbb{C}",
+        ",\\quad",
+        "T_0",
+        "=",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Level zero of the tower: a single complex line, one point of light.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The operator at level zero.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Zero: the machine that sends everything to nothing.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The paper's construction starts with K_0 = C, T_0 = 0 and tau_0 = mu_0 = 1. The pair (C, 0) is a block of dimension d = 1: the cyclic vector is 1 and t^1 = 0. PLANT: part 6, the glyph 0, must be produced by one shared factory, e.g. make_zero() returning MathTex('0') in off-white #faf9f5, and the same factory must build the 0 of F12_wall part 8, so the two zeros are the same glyph in the same framing.",
+      "common_misreading": "That starting from zero is a joke or a degenerate case to be skipped. It is the true base case of an induction: every later level is literally built on this one, and the level-1 operator is computed from it exactly."
+    },
+    {
+      "id": "F03_descent",
+      "act_number": 3,
+      "latex_parts": [
+        "e",
+        "\\;\\mapsto\\;",
+        "t e",
+        "\\;\\mapsto\\;",
+        "t^{2} e",
+        "\\;\\mapsto\\;",
+        "\\cdots",
+        "\\;\\mapsto\\;",
+        "t^{d} e",
+        "=",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The cyclic vector: it starts on the top step.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "One turn of the machine: one step down.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "After d turns it has fallen off the bottom.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 10,
+          "plain_words": "Nothing is left.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "A block (K, t) is a Hilbert space of dimension d with t^d = 0 and a cyclic vector e, so e, te, ..., t^(d-1)e is a basis. The staircase is this basis: step i holds t^i e, and t moves each basis vector to the next. Inside the letter e the colour is coral only when it is the moving vector; the operator t and the steps are olive.",
+      "common_misreading": "That the steps are perpendicular to each other. The paper says explicitly the basis e, te, ... is not necessarily orthogonal. The staircase is a picture of the order of the basis, not of angles."
+    },
+    {
+      "id": "F03_nilpotent",
+      "act_number": 3,
+      "latex_parts": [
+        "t^{d}",
+        "=",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Run the block d times in a row.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Everything is gone: the staircase ends in zero.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the card of act 3 and the single fact that later makes the multipliers invisible: any expression in t only matters up to degree d-1. It is also why every finite level keeps rooms (act 17). Keep this card's styling so it can be recalled in act 5 next to the guillotine.",
+      "common_misreading": "That t itself is zero. Only the d-th power vanishes; t, t^2, ..., t^(d-1) are all non-zero and independent."
+    },
+    {
+      "id": "F03_shelves",
+      "act_number": 3,
+      "latex_parts": [
+        "\\{0\\}",
+        "\\subset",
+        "\\operatorname{ran} t^{d-1}",
+        "\\subset",
+        "\\cdots",
+        "\\subset",
+        "\\operatorname{ran} t",
+        "\\subset",
+        "K"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The smallest room: only the bottom step.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Everything from the second step down.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The whole staircase.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "ran t^k is the span of the t^j e with j >= k, it has dimension d-k and equals ker t^(d-k). By fact (B) below, every invariant subspace of a block is one of these, so the invariant subspaces form a single chain of d+1 shelves and nothing else. The shelf from step k downward is ran t^k.",
+      "common_misreading": "That a d-dimensional space must have many invariant subspaces in many directions. A block has exactly d+1 of them, nested like shelves, which is why blocks are the chosen atoms: a single ladder hides nothing."
+    },
+    {
+      "id": "F03_fact_B",
+      "act_number": 3,
+      "latex_parts": [
+        "\\mathbb{C}[t]",
+        "v",
+        "=",
+        "\\operatorname{ran} t^{k}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "All polynomials in t: every recipe made from turns of the crank.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Any non-zero vector, sitting first on step k.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Every vector generates one whole shelf, nothing less.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Key fact (B) of the paper. Write v = t^k p(t) e with p(0) non-zero, where k is the first step on which v has a non-zero coordinate. Then p(t) = p(0)(1 - Y) with Y nilpotent, so p(t) is invertible inside the polynomials in t, and the polynomials applied to v fill exactly ran t^k. The crank image is: one turn is t, two turns t^2, a recipe card a_0 + a_1 t + a_2 t^2 mixes the outputs.",
+      "common_misreading": "That a small or lopsided vector generates only a small piece. Size is irrelevant: only the first step where the vector is non-zero matters, and it always produces the full shelf from there down."
+    },
+    {
+      "id": "F04_copies",
+      "act_number": 4,
+      "latex_parts": [
+        "K^{D}",
+        "=",
+        "K",
+        "\\oplus",
+        "K",
+        "\\oplus",
+        "\\cdots",
+        "\\oplus",
+        "K"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The next space: D copies of the old one.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Side by side and mutually perpendicular.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The paper works on the orthogonal sum K^D of D copies of K, with D at least 3. The slots are numbered 0 to D-1. The right-angle marks in the scene stand for this orthogonality. Slot 0 and slot D-1 receive persistent markers because the embedding, Reach, Split and the maps V^- and V^+ all concern the two ends.",
+      "common_misreading": "That K^D means a power in the sense of multiplying K by itself. It is D separate copies laid side by side, so the dimension is d times D, not d to the power D."
+    },
+    {
+      "id": "F04_row_vector",
+      "act_number": 4,
+      "latex_parts": [
+        "v",
+        "=",
+        "(",
+        "v_0",
+        ",",
+        "v_1",
+        ",",
+        "\\ldots",
+        ",",
+        "v_{D-1}",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "One vector of the big space.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Its piece in the first slot, slot 0.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 9,
+          "plain_words": "Its piece in the last slot, slot D minus 1.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "A vector of K^D is a row of D pieces, one per slot, each piece a vector of the old space K. The paper writes [b]_j for the vector that has b in slot j and zero elsewhere. Colour the slot-0 marker coral and the slot-(D-1) marker blue: later the coral vector must have weight in slot 0 and the blue vector in slot D-1, so the end markers and the two protagonists share colours.",
+      "common_misreading": "That v_0, v_1 are numbers. Each v_j is itself a vector with d coordinates, one staircase's worth."
+    },
+    {
+      "id": "F04_same_block_everywhere",
+      "act_number": 4,
+      "latex_parts": [
+        "(",
+        "t \\otimes 1",
+        ")",
+        "v",
+        "=",
+        "(",
+        "t v_0",
+        ",",
+        "\\ldots",
+        ",",
+        "t v_{D-1}",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "The same block running in every slot at once.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Slot 0 steps down its own staircase.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 10,
+          "plain_words": "The last slot does the same, independently.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The paper writes A tensor 1 for A acting in every slot; from act 6 on it is abbreviated x = t tensor 1. Nothing is coupled yet: every slot keeps its own ladder, and sums of shelves from different slots are also invariant, so the uncoupled machine has more rooms than one block, not fewer.",
+      "common_misreading": "That copying already makes progress toward having no rooms. It goes the wrong way first: D uncoupled copies have many more invariant subspaces. Only the coupling of act 6 removes them."
+    },
+    {
+      "id": "F05_multiplier_identity",
+      "act_number": 5,
+      "latex_parts": [
+        "\\prod_{j=0}^{D-1}",
+        "(1 - u_j z)",
+        "\\equiv",
+        "1",
+        "(\\mathrm{mod}\\ z^{d})"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Multiply one factor per slot, all D of them.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The factor of slot j, built from its weight.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Up to degree d minus 1, the product is just 1.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Chop every term from z to the d upward.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Lemma 3.1 of the paper: for d >= 1 and tau in (0,1] there are D >= 2d+1 and complex weights with u_0 = -1, u_(D-1) = 1, all others of size at most tau, satisfying this identity. It is used in act 6 to prove y^D = 0: the product of the commuting factors (y - u_i x) vanishes, and its expansion equals y^D because x^d = 0 kills every term with x to the power d or more. That is the precise sense of the caption 'Since t^d = 0, the block cannot see anything beyond z^(d-1)'.",
+      "common_misreading": "That the chopped terms are small. They are not: in the small case the first chopped coefficient is of order one (see numbers, first_chopped_coefficient). They are invisible only because t^d = 0, not because they are tiny. The scene must show the true size of the chopped coefficient next to the machine-precision zeros."
+    },
+    {
+      "id": "F05_weights",
+      "act_number": 5,
+      "latex_parts": [
+        "u_0 = -1",
+        ",\\quad",
+        "u_{D-1} = +1",
+        ",\\quad",
+        "|u_j| \\le \\tau",
+        "\\ \\text{otherwise}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The first slot gets weight minus one: a loud pole.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The last slot gets weight plus one: the opposite pole.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Every middle slot gets a whisper, no larger than tau.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "These are the slot weights of Lemma 3.1, placed in the paper's order: u_0 = -1 first, then nu copies of each small lambda_i, then 2d-1 zeros, then u_(D-1) = 1 last. The opposite signs at the ends are what lets Split isolate one end in act 8: sigma^2 plus or minus sigma equals 2 E_plus-or-minus when sigma is +1 on the last slot and -1 on the first.",
+      "common_misreading": "That the middle weights are zero or all equal. Some are exactly zero (the 2d-1 padding slots), the rest are the few distinct complex numbers lambda_i, each repeated nu times, so on screen the swarm is a handful of points with large multiplicity, which the scene should label with a multiplicity counter rather than fake as a cloud."
+    },
+    {
+      "id": "F05_recipe",
+      "act_number": 5,
+      "latex_parts": [
+        "(1+z)(1-z)",
+        "\\cdot",
+        "g(z)^{\\nu}",
+        "\\equiv",
+        "1",
+        "(\\mathrm{mod}\\ z^{d})"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The two end poles together contribute one minus z squared.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The middle slots: a short polynomial g, used nu times over.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Together they cancel to 1, as far as the block can see.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Fix an integer nu >= d * tau^(-d). Expand (1-w)^(-1/nu) = sum of h_k w^k with h_0 = 1 and h_k = (1/nu) * prod_{j=1}^{k-1}(j + 1/nu) / k!, so 0 < h_k <= 1/nu for k >= 1. Let g be the truncation below degree d of the series sum of h_k z^(2k). Then (1 - z^2) g^nu is 1 modulo z^d. Factor g = prod (1 - lambda_i z): the non-zero lambda_i are the reciprocals of the roots of g, and each satisfies |lambda_i| <= tau. SCENE RECIPE: build g with exact Fractions, get roots with numpy.roots, take reciprocals, assemble the list u, multiply out prod(1 - u_j z) and read its coefficients.",
+      "common_misreading": "That g has degree d-1 with d-1 roots. g contains only even powers, so its true degree is 2*floor((d-1)/2); when d is even the remaining lambda is 0 and simply joins the zero slots. The count D = nu(d-1) + 2d + 1 treats all d-1 lambdas, zero or not, as nu copies each."
+    },
+    {
+      "id": "F05_slot_count",
+      "act_number": 5,
+      "latex_parts": [
+        "D",
+        "=",
+        "\\nu(d-1)",
+        "+",
+        "(2d-1)",
+        "+",
+        "2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The number of copies at the next level.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The whisper slots: nu copies of each small weight.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Silent padding slots with weight exactly zero.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The two loud end slots.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the paper's D = nu(d-1) + 2d + 1 written so that each term is one kind of slot. The 2d-1 zeros guarantee D >= 2d+1, which Reach needs (Q - d^2 >= d^2 + d with Q = dD). The scene function slot_count(d, nu) must return nu*(d-1) + 2*d + 1 and be the only source of every D shown in the film.",
+      "common_misreading": "That D is a free design choice. It is forced by d and tau through nu >= d * tau^(-d), which is why the true second level is astronomically large."
+    },
+    {
+      "id": "F06_y",
+      "act_number": 6,
+      "latex_parts": [
+        "(y\\,v)_j",
+        "=",
+        "u_j",
+        "\\, t\\, v_j",
+        "+",
+        "\\tau",
+        "\\, v_{j-1}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "What the operator y puts into slot j.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "That slot's own weight from the last act.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The old block, acting inside the slot.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The thread: a hand-off of true size tau.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Whatever sat in the previous slot.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the paper's definition, with the convention v_(-1) = 0 so slot 0 receives nothing. y commutes with x = t tensor 1, has norm at most 2, and satisfies y^D = 0 by the filtration argument: (y - u_i x) pushes vectors vanishing in slots below i into those vanishing in slots below i+1, and the product of all D such factors equals y^D by the multiplier identity and x^d = 0.",
+      "common_misreading": "That y is the new operator. It is not: y is the auxiliary slot-mover, and the new operator is S of the next formula. The thread of size tau is a term of y; S itself differs from the uncoupled machine by at most tau in norm."
+    },
+    {
+      "id": "F06_S",
+      "act_number": 6,
+      "latex_parts": [
+        "S",
+        "=",
+        "t \\otimes 1",
+        "+",
+        "\\varepsilon",
+        "R"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The new operator: the next level of the tower.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The old block in every slot, unchanged.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "A small positive number, chosen so the correction is at most tau.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The link: bottom of one column to top of the next.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "With g_ij = x^i y^j [e]_0 as a basis of K^D (i < d, j < D), R sends g_(d-1,j) to g_(0,j+1) and every other basis vector to 0. Epsilon > 0 is then chosen with epsilon * ||R|| <= tau. So S walks down a column, S g_ij = g_(i+1,j), and from the bottom jumps to the top of the next column with a factor epsilon. This makes (K^D, S) a single block of dimension Q = dD with cyclic vector [e]_0.",
+      "common_misreading": "That the columns g_(.,j) are the slots. They are not: g_(0,j) = y^j [e]_0 is spread over slots 0 to j. The animation 'descend a step, then reappear one slot over' is exact in the g-basis and a schematic in slot coordinates; label it schematic or draw the columns as the g-basis."
+    },
+    {
+      "id": "F06_S_power",
+      "act_number": 6,
+      "latex_parts": [
+        "S^{d}",
+        "=",
+        "\\varepsilon",
+        "y"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Run the new operator d times.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "A small positive factor picked up at the jump.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The slot-mover: you have gone one column over.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "On the basis, S^d g_ij = epsilon * g_(i,j+1) = epsilon * y g_ij, and both sides vanish for j = D-1, so S^d = epsilon y as operators. Consequently y, and every polynomial in y, is a polynomial in S; this is what makes the Split tool W of act 8 an allowed tool. Card text for act 6.",
+      "common_misreading": "That d turns move you exactly one slot with nothing else happening. y also applies the weighted old block inside each slot, so the hand-off is one term of two. Caption suggestion kept from the act: 'Run the new operator d times and you have moved one column over.'"
+    },
+    {
+      "id": "F06_guarantee_a",
+      "act_number": 6,
+      "latex_parts": [
+        "\\|",
+        "S",
+        "-",
+        "t \\otimes 1",
+        "\\|",
+        "\\le",
+        "\\tau"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "The new, wired operator.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The old operator, copied into every slot.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "They differ by at most tau: one whisper-thin thread.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Guarantee (a) of Lemma 3.2: ||S - x|| = epsilon ||R|| <= tau, hence ||S|| <= ||t|| + tau <= 1 under the lemma's hypothesis ||t|| + tau <= 1. This single inequality, applied at every level with tau halving, is what makes the limit operator exist in act 11.",
+      "common_misreading": "That a tiny change cannot matter. The change is tiny in size but it turns D separate ladders into one single ladder of length dD, which is a complete change of the room structure."
+    },
+    {
+      "id": "F07_allowed_tools",
+      "act_number": 7,
+      "latex_parts": [
+        "I_1(S)",
+        "=",
+        "\\{",
+        "A \\in S^{2}\\,\\mathbb{C}[S]",
+        ":",
+        "\\|A\\| \\le 1",
+        "\\}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The shelf of allowed tools for the operator S.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Polynomials in S with no constant term and no first power.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Kept at size at most 1.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The paper sets I(t) = t^2 C[t] and I_1(t) its unit ball. Each A in I(t) is uniquely p_A(t) t^2. The tokens t^2, t^3, t^2 + 5 t^4 belong to I(t); the tokens 1 and t do not. Only those of operator norm at most 1 lie inside the gold sphere, so a token such as t^2 + 5 t^4 is inside the sphere only if its norm is at most 1, which depends on t; the scene should show the sphere as a schematic of the norm condition.",
+      "common_misreading": "That excluding 1 and t is cosmetic. Starting at the second power is what lets the estimates (1) and the Split tool work, and it guarantees the final polynomial q = z^2 p_A has no constant term."
+    },
+    {
+      "id": "F07_reach",
+      "act_number": 7,
+      "latex_parts": [
+        "\\operatorname{Re}",
+        "\\langle",
+        "A",
+        "v",
+        ",",
+        "w",
+        "\\rangle",
+        "\\ge",
+        "\\mu"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "Some allowed tool, chosen for this pair.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "A vector with real weight in the first slot.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "A vector with real weight in the last slot.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 8,
+          "plain_words": "A definite positive amount. It exists; it has no formula.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Guarantee (b) of Lemma 3.2, Reach: if ||v||, ||w|| <= 2 and ||V^- v||, ||V^+ w|| >= 1/2, some A in I_1(S) has Re<Av, w> >= mu. Algebra (fact (B) for the block S) gives a tool carrying v exactly onto the last-slot part of w, so the best overlap phi(v, w) is positive for every allowed pair; phi is continuous and the set of pairs is compact, so mu is its minimum. The inner product is linear in the first variable.",
+      "common_misreading": "That mu is a number one could compute, or that one tool A works for all pairs. A depends on the pair; mu is a minimum over a compact set and has no closed form, so it is drawn as a gold unit length with no number. The condition ||V^- v|| >= 1/2 means the slot-0 piece of v has length at least 1/(2*sqrt 2)."
+    },
+    {
+      "id": "F08_isolator",
+      "act_number": 8,
+      "latex_parts": [
+        "W_{\\pm}",
+        "=",
+        "\\tfrac{1}{2}",
+        "(",
+        "y^{2}",
+        "\\pm",
+        "S y",
+        ")",
+        "\\approx",
+        "(t \\otimes 1)^{2}\\, E_{\\pm}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Two tools: one for each end of the row.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The slot-mover applied twice: both ends count plus one.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Once more with S: the ends count plus one and minus one.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 9,
+          "plain_words": "What survives: the old block squared, on one end only.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Let sigma be +1 on the last slot, -1 on the first, 0 between, and Z = x sigma. Because the end weights are -1 and +1 and the others are at most tau, ||y - Z|| <= 2 tau. Since sigma^2 +- sigma = 2 E_+-, Z^2 +- xZ = 2 x^2 E_+-, and the paper gets ||W_+- - x^2 E_+-|| <= (9/2) tau. W_+- = (1/2)(eps^-2 S^(2d) +- eps^-1 S^(d+1)) is a polynomial in S divisible by S^2. E_+ projects on slot D-1, E_- on slot 0. The approx sign hides the 9/2 tau, whose arithmetic stays in the companion paper.",
+      "common_misreading": "That W isolates an end exactly. It is an approximation with an explicit error; the caption 'nearly isolates one end' is the honest wording. Also the sign convention: plus keeps the LAST slot (weight +1), minus keeps the FIRST slot (weight -1)."
+    },
+    {
+      "id": "F08_split",
+      "act_number": 8,
+      "latex_parts": [
+        "\\|",
+        "G",
+        "-",
+        "A_{-} \\oplus 0 \\oplus \\cdots \\oplus 0 \\oplus A_{+}",
+        "\\|",
+        "\\le",
+        "24",
+        "L",
+        "\\tau"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "One allowed tool of the new level.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The wish: one chosen tool on each end, nothing between.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "A fixed bookkeeping constant.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 7,
+          "plain_words": "L measures how much the tools move when the operator is nudged.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The size of this level's coupling.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Guarantee (c) of Lemma 3.2, Split: for any A_- and A_+ in I_1(t) there is G in I_1(S) within 24 L tau of the operator that applies A_- in slot 0, A_+ in slot D-1 and zero elsewhere. The construction is G_0 = sum of p_+-(S) W_+-, with ||G_0 - C|| <= 12 L tau = beta, then G = G_0/(1 + beta) to bring the norm back to at most 1. The right side 24 L tau is the gamma of the level: the olive halo. The operator in part 3 has norm max of ||A_-||, ||A_+||.",
+      "common_misreading": "That the price depends on which tools A_- and A_+ were chosen. It does not: 24 L tau is one uniform price for every choice, which is what lets the costs be budgeted in advance. Build the 24 with a file constant, not a typed literal inside a longer string."
+    },
+    {
+      "id": "F08_L_meaning",
+      "act_number": 8,
+      "latex_parts": [
+        "\\| p_A(X) - p_A(Y) \\|",
+        "\\le",
+        "L",
+        "\\| X - Y \\|"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "How far a tool moves when its operator is nudged.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The stiffness constant of the block. It exists; no formula.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The size of the nudge.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Estimate (1) of the paper, for contractions X, Y and A in I_1(t): it follows from ||X^k - Y^k|| <= k ||X - Y|| summed over the coefficients of p_A. L(t) is the larger of 1 and the maximum over the compact set I_1(t) of the norm sum of (i+1)|c_i|. For the wobble animation set ||X - Y|| = tau, so the wobble is at most L tau. This is the one permitted zoom on L; show no number for it.",
+      "common_misreading": "That L is a universal constant. L = L(t) depends on the block and grows with the level, which is exactly why the dial tau must be turned down level by level in act 10."
+    },
+    {
+      "id": "F09_tower",
+      "act_number": 9,
+      "latex_parts": [
+        "K_0 = \\mathbb{C}",
+        "\\subset",
+        "K_1",
+        "\\subset",
+        "K_2",
+        "\\subset",
+        "\\cdots",
+        "\\subset",
+        "\\ell^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The seed: one point.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Level one: exactly three copies of the point.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Level two: a huge number of copies of level one.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The limit space: everything the tower reaches, completed.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "K_(n+1) = K_n^D with the D of that step. The completion of the union of the K_m is separable and infinite-dimensional, hence unitarily equivalent to l^2; the paper fixes one such equivalence and the coordinates of l^2 play no role. Level 1 is exact: d = 1 gives g = 1, no lambdas, one zero slot, weights (-1, 0, +1), D = 3, K_1 = C^3, whatever nu is.",
+      "common_misreading": "That the inclusion K_n inside K_(n+1) puts the old space into one slot. It does not: the old space is spread equally over the first and last slots, see the next formula."
+    },
+    {
+      "id": "F09_embedding",
+      "act_number": 9,
+      "latex_parts": [
+        "b",
+        "\\;\\mapsto\\;",
+        "\\tfrac{1}{\\sqrt{2}}",
+        "\\big(",
+        "[b]_0",
+        "+",
+        "[b]_{D-1}",
+        "\\big)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Any vector of the lower level.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Amplitude one over root two in each, so length is kept.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "A copy in the first slot.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "An equal copy in the last slot.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The paper embeds K_(m-1) into K_m isometrically by this map with the step's own D. The factor is forced: two orthogonal copies each of squared length 1/2 give total squared length 1. The scene must compute the amplitude as 1/math.sqrt(2) and use it for the brightness of the two end slots. Under this embedding A tensor 1 extends A, which is how operators of low levels act on all higher levels.",
+      "common_misreading": "That the middle slots carry some of the old vector. They carry exactly zero of it; 'dim slots between' in the picture must mean empty for the embedded vector."
+    },
+    {
+      "id": "F09_V_maps",
+      "act_number": 9,
+      "latex_parts": [
+        "V^{-} v = \\sqrt{2}\\, v_0",
+        ",\\quad",
+        "V^{+} v = \\sqrt{2}\\, v_{D-1}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "V minus reads the first slot, rescaled by root two.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "V plus reads the last slot, rescaled by root two.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The paper defines V^- v = sqrt2 v_0 and V^+ v = sqrt2 v_(D-1) as maps from the upper level down to the lower. The factor sqrt2 is chosen so that both maps return b when applied to an embedded vector b: V^+- b = b. These are the '+' and '-' branches of the sign-path tree in act 13. DIRECTOR CORRECTION to the act narrative: V^+ and V^- do NOT read off the sum and the difference of the two ends. V^- is the first end and V^+ is the last end, each times sqrt2. The tree branches must be labelled 'first slot' and 'last slot'.",
+      "common_misreading": "Reading plus and minus as sum and difference. The signs are just names inherited from the end weights +1 (last slot) and -1 (first slot)."
+    },
+    {
+      "id": "F09_energy",
+      "act_number": 9,
+      "latex_parts": [
+        "\\tfrac{1}{2}",
+        "\\big(",
+        "\\|V^{+} v\\|^{2}",
+        "+",
+        "\\|V^{-} v\\|^{2}",
+        "\\big)",
+        "=",
+        "\\|v_0\\|^{2} + \\|v_{D-1}\\|^{2}",
+        "\\le",
+        "\\|v\\|^{2}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Average over the two branches.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 7,
+          "plain_words": "The energy sitting in the two end slots.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 9,
+          "plain_words": "It can never exceed the energy of the whole vector.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Estimate (3) of the paper. It says the average of the two branch energies equals the end-slot energy, which is at most the total. Applied level by level it gives E_s ||V^s u||^2 <= ||u||^2, the fixed total that Chebyshev uses in act 13. DIRECTOR CORRECTION to the act narrative: the caption 'At most half the energy sits in the two end slots' is false and must not be used. A correct caption is 'Averaged over the two branches, energy never grows.'",
+      "common_misreading": "That each branch separately cannot increase length. A single branch can: ||V^+-|| = sqrt2. Only the average over both branches is controlled, which is why the proof averages over all sign paths."
+    },
+    {
+      "id": "F09_scale_counter",
+      "act_number": 9,
+      "latex_parts": [
+        "D",
+        "=",
+        "\\nu(d-1) + 2d + 1",
+        ",\\quad",
+        "\\nu",
+        "\\ge",
+        "d\\,\\tau^{-d}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "How many copies the next level needs.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The repetition count of each whisper weight.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "A smaller thread tau forces enormously more copies.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "From Lemma 3.1. Level 1: d = 1 gives D = 3 for every nu. Level 2: d = 3, and tau_2 <= tau_1/2 <= 1/384, so nu >= 3 * 384^3 and D = 2 nu + 7; all values are lower bounds computed in the file (see numbers). The drawn level 2 is therefore a schematic, and the card must say so. The Lean formalization uses a smaller threshold for nu and a different D; the film follows the paper's formula and should say 'the paper's construction'.",
+      "common_misreading": "That the picture with a handful of copies is to scale. Under the paper's recipe the second level already needs at least hundreds of millions of copies, and the true value is larger still because tau_2 must also satisfy the cost constraint."
+    },
+    {
+      "id": "F10_halving",
+      "act_number": 10,
+      "latex_parts": [
+        "\\tau_{n+1}",
+        "\\le",
+        "\\tfrac{1}{2}",
+        "\\tau_n"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The dial of the next level.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "At most half.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The dial of the level below.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The first of the two constraints on tau_(n+1) in the construction, starting from tau_0 = 1. It gives tau_m <= 2^(-m), keeps ||T_n|| + tau_(n+1) below 1 so the step lemma applies, and makes the corrections summable in act 11.",
+      "common_misreading": "That halving is the whole rule. It is only an upper limit; the second constraint, on gamma, usually forces the dial much lower."
+    },
+    {
+      "id": "F10_gamma_schedule",
+      "act_number": 10,
+      "latex_parts": [
+        "\\gamma_{n+1}",
+        "=",
+        "24",
+        "L_n",
+        "\\tau_{n+1}",
+        "\\le",
+        "2^{-n-3}",
+        "\\min(\\mu_0,\\ldots,\\mu_n)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The cost of the next level: one olive slice.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The gear: the stiffness of the level below.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The dial. Turn it down and the slice shrinks in lockstep.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "A share that halves at every level.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 7,
+          "plain_words": "The weakest Reach strength found so far.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The construction chooses, in this order: L_n = L(T_n), then tau_(n+1) with tau_(n+1) <= tau_n/2 and this inequality, then the step lemma produces K_(n+1), T_(n+1) and mu_(n+1). The order matters: mu_0..mu_n and L_n are already fixed when the dial tau_(n+1) is set, so the choice is always possible. L_n and mu_n are existence constants and appear as symbols only.",
+      "common_misreading": "That there is circularity, since mu depends on the operator and the operator depends on tau. There is none: the dial of level n+1 only has to respect the mu's of levels up to n, which already exist."
+    },
+    {
+      "id": "F10_cost_sum",
+      "act_number": 10,
+      "latex_parts": [
+        "\\sum_{m>n}",
+        "\\gamma_m",
+        "\\le",
+        "\\tfrac{1}{4}",
+        "\\mu_n"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Add the costs of every level above n, all infinitely many.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "One olive slice per level.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The ghost bracket: a quarter.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The Reach strength of level n, the bar's unit.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Estimate (2) of the paper. For m > n the schedule gives gamma_m <= 2^(-m-2) mu_n, and the geometric series of 2^(-m-2) over m > n is 2^(-n-2), which is at most 1/4. The slice lengths in the scene come from one function gamma_bound(m, n) = 2**(-m-2) in units of mu_n, and the same function must drive acts 14, 15 and 16.",
+      "common_misreading": "That the slices reach the bracket. For n >= 1 they stay strictly below it, since the sum is at most 2^(-n-2) mu_n; draw the true partial sums from the function and let the bracket be an upper fence, not a target that is hit."
+    },
+    {
+      "id": "F10_first_dial",
+      "act_number": 10,
+      "latex_parts": [
+        "24",
+        "\\tau_1",
+        "\\le",
+        "\\tfrac{1}{8}",
+        "\\;\\Longrightarrow\\;",
+        "\\tau_1",
+        "\\le",
+        "\\tfrac{1}{192}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "The very first dial.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "An eighth of the starting Reach strength, which is 1.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 7,
+          "plain_words": "The one constraint this film can actually compute.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "With n = 0: L_0 = L(T_0) = 1 because the tool shelf of the zero operator on a point is {0}, and mu_0 = 1 by definition, so gamma_1 = 24 tau_1 <= 2^(-3). Parts 3 and 7 must be generated from Fraction(1, 8) and Fraction(1, 8) / 24 in the file, formatted into the LaTeX string, never typed. The other constraint tau_1 <= tau_0/2 = 1/2 is weaker.",
+      "common_misreading": "That the later dials can be computed the same way. They cannot: from level 1 on, mu and L have no closed form, so only upper bounds on the dials are known."
+    },
+    {
+      "id": "F11_limit",
+      "act_number": 11,
+      "latex_parts": [
+        "\\|",
+        "T",
+        "-",
+        "\\widehat{T}_n",
+        "\\|",
+        "\\le",
+        "2",
+        "\\tau_{n+1}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "The final operator: the limit of all the levels.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Level n, copied into every slot of every higher level.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Twice: the sum of a series that halves each time.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 7,
+          "plain_words": "The next dial. The gap above level n is at most twice it.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Estimate (4). The hat extends an operator on K_n to all of l^2 by acting as A tensor 1 tensor ... tensor 1 on each higher level; it is an isometric unital homomorphism. Guarantee (a) gives ||hat T_(n+1) - hat T_n|| <= tau_(n+1), and tau_m <= tau_(n+1) * 2^(-(m-n-1)) sums to 2 tau_(n+1). So the sequence is Cauchy in operator norm and T exists. Correction bar heights in the scene come from the same tau schedule function as the dials.",
+      "common_misreading": "That the hat means extension by zero. It means running the level-n operator in every copy at once. The film claims no spectral property of T. The paper notes the Lean proof uses a strong limit of T_n P_n instead, one phrase on the honesty card."
+    },
+    {
+      "id": "F11_contraction",
+      "act_number": 11,
+      "latex_parts": [
+        "\\|",
+        "T",
+        "\\|",
+        "\\le",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "The limit operator.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "It never stretches any vector.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Each T_n has norm at most 1 by guarantee (a) and the induction ||T_n|| + tau_(n+1) < 1, hats preserve norms, and a norm limit of contractions is a contraction. Second caption of act 11.",
+      "common_misreading": "That T is small or close to zero because it grew from zero. The bound says only that it is a contraction; nothing more is claimed about its size."
+    },
+    {
+      "id": "F12_pair",
+      "act_number": 12,
+      "latex_parts": [
+        "\\xi",
+        "\\in",
+        "M",
+        ",\\quad",
+        "\\zeta",
+        "\\perp",
+        "M",
+        ",\\quad",
+        "\\|\\xi\\| = \\|\\zeta\\| = 1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A unit arrow inside the room. Coral to the end.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The supposed room.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "A unit arrow perpendicular to the room. Blue to the end.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "M not {0} supplies a unit vector xi in M. M closed and not all of l^2 supplies a non-zero vector orthogonal to M, normalised to zeta: this is where closedness is used, via the orthogonal complement of a proper closed subspace being non-zero. The slab is a schematic of M.",
+      "common_misreading": "That zeta exists for any proper subspace. A dense non-closed subspace has no perpendicular direction at all; the wall needs the room to be closed."
+    },
+    {
+      "id": "F12_poly_stays",
+      "act_number": 12,
+      "latex_parts": [
+        "q(T)",
+        "\\xi",
+        "=",
+        "a_0 \\xi + a_1 T\\xi + a_2 T^{2}\\xi + \\cdots",
+        "\\in",
+        "M"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Any polynomial in T: any recipe of repeated turns.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "A finite mix of xi, T xi, T squared xi and so on.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "If T cannot leave the room, neither can any polynomial in T.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "M is a subspace invariant under T, so T xi, T^2 xi and every finite linear combination stay in M. The dots stand for a finite sum: q is a polynomial, not a power series. This is the fan of gold arrows lying in the slab.",
+      "common_misreading": "That the dots mean an infinite series. Only finitely many terms occur, which is essential: the proof ends by exhibiting one specific polynomial."
+    },
+    {
+      "id": "F12_wall",
+      "act_number": 12,
+      "latex_parts": [
+        "\\operatorname{Re}",
+        "\\langle",
+        "q(T)",
+        "\\xi",
+        ",",
+        "\\zeta",
+        "\\rangle",
+        "=",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Take the real part of the overlap.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Any polynomial in T, the only tool allowed.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The arrow inside the room.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The arrow perpendicular to the room.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 8,
+          "plain_words": "Exactly zero: nothing ever crosses the wall.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "q(T) xi lies in M and zeta is orthogonal to M, so the inner product is zero for every polynomial q; the paper states it for the full complex inner product, and its real part is what the final inequality contradicts. Lay this on the floor at z = 0 as world-space MathTex. Part 8 must come from the same make_zero() factory as F02_seed part 6, with a counter large enough to hold F16_budget written small inside it. Parts 7 and 8 are the pieces struck through in act 16, so keep them addressable.",
+      "common_misreading": "That zero overlap for one polynomial is the claim. The room forces it for every polynomial at once, so a single polynomial with positive overlap destroys the room."
+    },
+    {
+      "id": "F13_sign_paths",
+      "act_number": 13,
+      "latex_parts": [
+        "V^{s}",
+        "=",
+        "V_{n+1}^{s_{n+1}}",
+        "\\cdots",
+        "V_{N}^{s_N}",
+        ",\\quad",
+        "s \\in \\{+,-\\}^{N-n}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "One path down the tower, from level N to level n.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "At each level choose a branch: last slot or first slot.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "One sign per level: two to the N minus n paths.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "V^s composes the end-reading maps of each level, mapping K_N down to K_n. The leaf pair is (V^s v, V^s w) with v = P_N xi and w = P_N zeta, the projections of the protagonists to level N. The leaf count 2**(N-n) is computed in the file for the small N - n that is drawn, and the tree is labelled schematic.",
+      "common_misreading": "That the paths split the vector into disjoint pieces that add up to it. Each path reads the vector through one chain of end slots; most of the vector, in the middle slots, is seen by no path."
+    },
+    {
+      "id": "F13_chebyshev",
+      "act_number": 13,
+      "latex_parts": [
+        "\\mathbb{E}_s",
+        "\\|V^{s} v - a\\|^{2}",
+        "\\le",
+        "\\tfrac{1}{64}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Average over all the sign paths.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "How far a leaf has drifted from the low-level picture of xi.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "A fixed small total cannot overload most of the paths.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "a = P_(n-1) xi is within 1/8 of xi by the choice of n, so ||v - a|| <= 1/8 and, since V^s a = a and the average of ||V^s u||^2 is at most ||u||^2, the mean squared drift is at most (1/8)^2. Chebyshev: drift >= 1/4 on at most a quarter of the paths; the same for w and b; so at least half the paths are good for both. On good paths ||V^s v|| <= 5/4 and ||V_n^- V^s v|| >= 7/8 - sqrt2/4 > 1/2, so Reach applies. All these fractions come from file functions (see numbers).",
+      "common_misreading": "That 'half the paths are good' is a count of the drawn leaves. It is a guaranteed lower bound from an averaging argument; the lit leaves in the schematic tree must number at least half and the tally must be the computed bound, not an observed statistic."
+    },
+    {
+      "id": "F13_income",
+      "act_number": 13,
+      "latex_parts": [
+        "\\mathbb{E}_s",
+        "\\operatorname{Re}",
+        "\\langle",
+        "A_s",
+        "V^{s} v",
+        ",",
+        "V^{s} w",
+        "\\rangle",
+        "\\ge",
+        "\\tfrac{1}{2}",
+        "\\mu"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Average over all paths.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "A separate Reach tool for each path. That is the catch.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Xi pushed down this path.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Zeta pushed down the same path.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 9,
+          "plain_words": "Half, because at least half the paths are good.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 10,
+          "plain_words": "Reach at full strength: the proof's only income.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "On each good path Reach, for the step to level n, gives A_s in I_1(T_n) with overlap at least mu = mu_n; on the other paths set A_s = 0, contributing exactly zero. Averaging gives at least mu/2. Equivalently C = E_s (V^s)^* A_s V^s has Re<Cv, w> >= mu/2. The half-length gold segment is this number in units of mu.",
+      "common_misreading": "That this already contradicts the wall. It does not: C is an average of many different operators and is not a polynomial in T. Turning it into one polynomial is the whole job of the ascent."
+    },
+    {
+      "id": "F14_glued_operator",
+      "act_number": 14,
+      "latex_parts": [
+        "C",
+        "=",
+        "\\mathbb{E}_s",
+        "(V^{s})^{*}",
+        "A_s",
+        "V^{s}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The target: all the per-path tools averaged into one operator.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Carry the result back up the same path.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The Reach tool of that path.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Push down the path first.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Sorting the paths by their top sign s_N shows C = C_- direct-sum 0 ... 0 direct-sum C_+, where C_- and C_+ have the same form one level lower, because (1/2)(V^-)^* B V^- v = [B v_0]_0 and (1/2)(V^+)^* B V^+ v = [B v_(D-1)]_(D-1). This two-ends shape is exactly what Split approximates by one allowed tool.",
+      "common_misreading": "That averaging operators is itself an allowed operation on polynomials in T_N. It is not; C is only a target, and Split is what replaces it by a genuine polynomial at a price."
+    },
+    {
+      "id": "F14_gluing_cost",
+      "act_number": 14,
+      "latex_parts": [
+        "\\|",
+        "A",
+        "-",
+        "C",
+        "\\|",
+        "\\le",
+        "\\rho_N",
+        "=",
+        "\\sum_{n<m\\le N}",
+        "\\gamma_m"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "One single allowed tool at level N.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The averaged target from the descent.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The total gluing cost: the stacked olive slices.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 9,
+          "plain_words": "One slice per level climbed.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Induction on N. At N = n take A = C. For N > n, replace C_- and C_+ by tools A_- and A_+ of level N-1 at cost rho_(N-1), then Split at level N, with L = L_(N-1) and tau = tau_N, gives A = G at a further cost gamma_N. So rho_N = rho_(N-1) + gamma_N. Since A is in I_1(T_N), it equals p_A(T_N) T_N^2, a polynomial in T_N. Slice lengths come from the same gamma function as act 10, and rho_N + gamma_(N+1) stays within mu/4 by estimate (2).",
+      "common_misreading": "That costs multiply with the number of paths, 2^(N-n) of them. The cost is one slice per LEVEL, not per junction, because Split's price is a maximum over the two ends, not a sum."
+    },
+    {
+      "id": "F14_one_polynomial",
+      "act_number": 14,
+      "latex_parts": [
+        "A",
+        "=",
+        "p_A(T_N)",
+        "T_N^{2}",
+        "\\in",
+        "I_1(T_N)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The single gold strand.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "A polynomial in the level-N operator.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Always with at least two turns of the crank.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Every element of the tool shelf I(T_N) is uniquely of this form. Setting q = z^2 p_A gives the polynomial that the next act evaluates at the limit operator T instead of T_N. Together with the income this yields Re<Av, w> >= mu/2 - rho_N, since ||v|| and ||w|| are at most 1.",
+      "common_misreading": "That this is already a polynomial in T. It is a polynomial in T_N, the level-N operator; the room belongs to T, so one more toll is due."
+    },
+    {
+      "id": "F15_limit_slice",
+      "act_number": 15,
+      "latex_parts": [
+        "\\|",
+        "q(T)",
+        "-",
+        "\\widehat{A}",
+        "\\|",
+        "\\le",
+        "4",
+        "L_N",
+        "\\tau_{N+1}",
+        "\\le",
+        "\\gamma_{N+1}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "The same polynomial, now fed the true operator T.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The level-N tool, extended to the whole space.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 7,
+          "plain_words": "Stiffness of level N.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The next dial.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 10,
+          "plain_words": "One more olive slice, already inside the budget.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "hat A = q(hat T_N) because the hat is a homomorphism. The third estimate of (1), ||p_A(X) X^2 - p_A(Y) Y^2|| <= 2L ||X - Y||, with X = T, Y = hat T_N and ||T - hat T_N|| <= 2 tau_(N+1) gives 4 L_N tau_(N+1), which is at most 24 L_N tau_(N+1) = gamma_(N+1). The 4 and the final comparison should be built from file constants 2*2 and 24.",
+      "common_misreading": "That replacing T_N by T is free because they are close. Closeness of operators is not closeness of polynomials in them; the constant L_N is exactly the price of that passage, and it was budgeted in advance."
+    },
+    {
+      "id": "F15_tail",
+      "act_number": 15,
+      "latex_parts": [
+        "\\delta_N",
+        "=",
+        "\\|\\xi - P_N \\xi\\|",
+        "+",
+        "\\|\\zeta - P_N \\zeta\\|",
+        "\\longrightarrow",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The tail: the gray mist.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The part of xi that level N cannot see.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The part of zeta that level N cannot see.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "It thins to nothing as N grows.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "P_N is the orthogonal projection onto K_N; because the K_N increase and their union is dense, P_N xi tends to xi for every xi. With v = P_N xi and w = P_N zeta, and ||hat A|| <= 1, the difference between <hat A xi, zeta> and <Av, w> is at most delta_N. Drive the mist and the gray sliver from one ValueTracker for N through one decreasing function, labelled schematic, since the true rate depends on the unknown xi and zeta. The paper notes the Lean proof has 2 delta_N here.",
+      "common_misreading": "That the tail is zero for large N. It is never claimed to be zero, only to tend to zero; the argument needs it merely smaller than mu/4, which happens for N large enough."
+    },
+    {
+      "id": "F16_budget",
+      "act_number": 16,
+      "latex_parts": [
+        "\\tfrac{1}{2}\\mu",
+        "-",
+        "\\rho_N",
+        "-",
+        "\\gamma_{N+1}",
+        "-",
+        "\\delta_N",
+        "\\ge",
+        "\\tfrac{1}{4}\\mu",
+        "-",
+        "\\delta_N",
+        ">",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Income: Reach on at least half the paths.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Expense: gluing the paths back into one.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Expense: the last slice, for passing to the limit.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Expense: the tail, shrinking as N grows.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 8,
+          "plain_words": "What is left for certain: a quarter of mu.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 11,
+          "plain_words": "Strictly positive, once N is large.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 12,
+          "plain_words": "This zero is beaten, not met.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The final display of the paper: Re<q(T) xi, zeta> >= mu/2 - rho_N - gamma_(N+1) - delta_N >= mu/4 - delta_N > 0 for large N. The middle inequality is estimate (2): rho_N + gamma_(N+1) is a partial sum of the gammas above level n, hence at most mu_n/4. Here mu means mu_n for the fixed starting level n. Write this small in world space inside the counter of the 0 of F12_wall, each part positioned against its segment of the budget bar. Parts 11 and 12 get the glow layer of stroke copies. The last 0 is an ordinary off-white zero, but it is not the planted glyph; do not confuse the two.",
+      "common_misreading": "That mu/4 is a typed fraction of a known number. mu has no value; the bar is in units of mu, and the only claim is positivity. Also the strict inequality holds only once delta_N < mu/4, which is why the tracker must push N up before the '> 0' ignites."
+    },
+    {
+      "id": "F16_contradiction",
+      "act_number": 16,
+      "latex_parts": [
+        "\\operatorname{Re}",
+        "\\langle",
+        "q(T)",
+        "\\xi",
+        ",",
+        "\\zeta",
+        "\\rangle",
+        "\\ge",
+        "\\tfrac{1}{4}\\mu",
+        "-",
+        "\\delta_N",
+        ">",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The one polynomial we built.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The arrow inside the room.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The arrow outside it.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "It moves xi toward zeta by at least a quarter of mu.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 12,
+          "plain_words": "So the number the room demands cannot be zero.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "After the pull-back to zoom 1, the struck-through '= 0' of F12_wall can be replaced by this line: same left side, parts 0 to 6 identical to F12_wall so a TransformMatchingTex keeps every glyph in place, with the right side now a positive lower bound. The room forced zero for every polynomial; one polynomial with a positive value is a contradiction, so no such M exists.",
+      "common_misreading": "That the contradiction shows T is strange in some visible way. It shows only that the assumption 'a nontrivial closed invariant M exists' is false. Caption: 'But we built a polynomial that moves it by at least a quarter of mu. Contradiction.'"
+    },
+    {
+      "id": "F17_every_level_nilpotent",
+      "act_number": 17,
+      "latex_parts": [
+        "T_n^{\\,d_n}",
+        "=",
+        "0",
+        ",\\quad",
+        "d_n",
+        "=",
+        "\\dim K_n"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Every finite level is still a staircase ending in zero.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The length of that level's single ladder.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Each (K_n, T_n) is a block, so it is nilpotent with exactly one chain of d_n + 1 invariant subspaces, as in act 3. The dimensions multiply: d_(n+1) = d_n * D_(n+1), so d_0 = 1 and d_1 = 3. The cracking picture shows the mechanism: the old shelves, copied into every slot, are not invariant for the next operator S, which has one longer ladder instead.",
+      "common_misreading": "That a limit of operators with rooms must have rooms. Invariant subspaces are not preserved under limits; each level's rooms are destroyed by the next coupling, and only the limit has none. The picture shows the mechanism and is not the proof."
+    },
+    {
+      "id": "F17_ladder_growth",
+      "act_number": 17,
+      "latex_parts": [
+        "d_{n+1}",
+        "=",
+        "d_n",
+        "\\cdot",
+        "D_{n+1}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The new, longer staircase.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The old staircase length.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Times the number of copies wired together.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The block (K^D, S) has dimension Q = dD: the D short ladders of length d are joined end to end into one ladder. Use the file's slot_count function for any number shown: d_1 = 1 * 3 = 3 exactly, and d_2 is at least 3 times the level-2 lower bound for D.",
+      "common_misreading": "That the new ladder is the old shelves stacked. The new shelves ran S^k are different subspaces; none of the old proper shelves survives as an invariant subspace."
+    },
+    {
+      "id": "F18_theorem",
+      "act_number": 18,
+      "latex_parts": [
+        "T",
+        "\\in",
+        "B(\\ell^2)",
+        ",\\quad",
+        "\\|T\\| \\le 1",
+        ",\\quad",
+        "T(M) \\subseteq M",
+        "\\;\\Longrightarrow\\;",
+        "M = \\{0\\}",
+        "\\ \\text{or}\\ ",
+        "M = \\ell^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The operator built from zero.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "A bounded operator on the space of square-summable sequences.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "It never stretches a vector.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Any closed room it keeps.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "Is only the origin.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 10,
+          "plain_words": "Or the whole space.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Theorem 1.1 of the paper: there is a bounded operator T on l^2 whose only closed invariant subspaces are {0} and l^2, with ||T|| <= 1 from the construction. The implication is quantified over closed subspaces M; the card must say 'for every closed subspace M' in plain words because the symbols do not carry it. This sits on a fixed-in-frame card with a dark plate.",
+      "common_misreading": "That the theorem says every operator lacks rooms. It says one operator exists that lacks them, which is enough to answer the problem with no. The dissolving slabs are schematics of candidate rooms, not a proof by enumeration."
+    },
+    {
+      "id": "F19_lean",
+      "act_number": 19,
+      "latex_parts": [
+        "\\texttt{theorem not\\_ISP}",
+        ":",
+        "\\neg",
+        "\\texttt{ISP}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The name of the machine-checked statement in the paper.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Not.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The invariant subspace problem, as usually posed.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The paper's Lean section displays 'theorem onL2' (the existence statement on l^2(N, C)), 'def ISP' (every bounded operator on every separable infinite-dimensional complex Hilbert space has a closed invariant subspace other than bottom and top) and 'theorem not_ISP : not ISP'. It reports Lean 4 with Mathlib, no sorry, no declared axioms, dependence only on propext, Classical.choice and Quot.sound, and two external kernel-export checkers. The composer may render this line with Text in a monospace font instead of MathTex; if MathTex is used, the underscore must stay escaped as written. The second name on the card is onL2, with lower-case o as a theorem name.",
+      "common_misreading": "That the film verified anything. The caption must be phrased as the paper's report: 'The paper reports a machine-checked Lean proof.' The film is a map of the argument, not the proof, and the pictures are schematics."
+    }
+  ],
+  "color_identity": {
+    "xi": {
+      "identity": "matter",
+      "color_hex": "#d97757",
+      "note": "LaTeX \\xi. The unit vector inside the room M. Coral in every formula and as every 3D arrow, acts 12 to 18."
+    },
+    "v": {
+      "identity": "matter",
+      "color_hex": "#d97757",
+      "note": "Finite-level stand-in for xi: v = P_N xi, and the Reach vector with weight in slot 0. Also v_0, the slot-0 piece. Coral."
+    },
+    "a": {
+      "identity": "matter",
+      "color_hex": "#d97757",
+      "note": "a = P_(n-1) xi, the low-level picture of xi in the Chebyshev step. Coral, dimmer."
+    },
+    "e": {
+      "identity": "matter",
+      "color_hex": "#d97757",
+      "note": "The cyclic vector on the top step of the staircase, act 3. Coral as a moving vector."
+    },
+    "zeta": {
+      "identity": "light",
+      "color_hex": "#6a9bcc",
+      "note": "LaTeX \\zeta. The unit vector perpendicular to M, the witness. Blue everywhere."
+    },
+    "w": {
+      "identity": "light",
+      "color_hex": "#6a9bcc",
+      "note": "Finite-level stand-in for zeta: w = P_N zeta, and the Reach vector with weight in slot D-1. Also v_{D-1} when shown as the last-slot piece. Blue."
+    },
+    "slot_0_marker": {
+      "identity": "matter",
+      "color_hex": "#d97757",
+      "note": "Persistent marker of the FIRST slot, the pole u_0 = -1, the map V^- and the '-' branch. Coral ring, same shape from act 4 to act 14."
+    },
+    "slot_D-1_marker": {
+      "identity": "light",
+      "color_hex": "#6a9bcc",
+      "note": "Persistent marker of the LAST slot, the pole u_{D-1} = +1, the map V^+ and the '+' branch. Blue ring, same shape from act 4 to act 14."
+    },
+    "mu": {
+      "identity": "interaction",
+      "color_hex": "#d4a27f",
+      "note": "LaTeX \\mu, \\mu_n. Reach strength, the only income. Gold unit length with no number, in Reach, the budget bar and the big zoom."
+    },
+    "q(T)": {
+      "identity": "interaction",
+      "color_hex": "#d4a27f",
+      "note": "The polynomial in T, and every polynomial tool: A, A_s, A_-, A_+, G, C, W_pm, p_A, \\widehat{A}, \\mathbb{C}[t], I_1(S). Gold."
+    },
+    "tau": {
+      "identity": "interaction",
+      "color_hex": "#d4a27f",
+      "note": "LaTeX \\tau, \\tau_n. The coupling strength, the thread and the dial. Gold as a thin thread; it never appears as a segment of the budget bar, so it cannot be confused with income."
+    },
+    "epsilon_R": {
+      "identity": "interaction",
+      "color_hex": "#d4a27f",
+      "note": "LaTeX \\varepsilon and R, the link term of S. Gold, thin."
+    },
+    "t": {
+      "identity": "structure",
+      "color_hex": "#788c5d",
+      "note": "The block operator and everything built as structure: t, t \\otimes 1 (also called x), y, S, T_n, \\widehat{T}_n, T, K, K_n, K^D, M, u_j in general, d, D, \\nu. Olive."
+    },
+    "gamma": {
+      "identity": "structure",
+      "color_hex": "#788c5d",
+      "note": "LaTeX \\gamma_m and \\rho_N. Every cost slice and halo. Olive, the same olive as the blocks, because costs are the price of structure."
+    },
+    "L": {
+      "identity": "structure",
+      "color_hex": "#788c5d",
+      "note": "L, L_n. The stiffness constant, the gear between dial and slice. Olive, symbol only, never a number except L_0 = 1."
+    },
+    "delta_N": {
+      "identity": "structure",
+      "color_hex": "#b0aea5",
+      "note": "LaTeX \\delta_N. The tail, gray mist and gray sliver. Secondary gray, outside the four identities by design."
+    },
+    "0": {
+      "identity": "structure",
+      "color_hex": "#faf9f5",
+      "note": "The two rhyming zeros: T_0 = 0 in act 2 and the 0 of the wall equation in acts 12 and 16. Off-white, one shared glyph factory, same font size and framing."
+    },
+    "neutral_symbols": {
+      "identity": "structure",
+      "color_hex": "#faf9f5",
+      "note": "Relations and scaffolding: =, \\le, \\ge, \\subset, \\in, brackets, \\operatorname{Re}, \\|, numerals such as 24, 2, 1/2, 1/4. Off-white, or gray #b0aea5 when dimmed."
+    },
+    "_rules": [
+      "part_index is 0-based and counts the entries of latex_parts in order, so it equals the submobject index of the multi-argument MathTex.",
+      "Every fragment in latex_parts compiles on its own in math mode: braces are balanced inside each fragment, no fragment starts with ^ or _, and no \\left or \\right is used anywhere. Do not merge or re-split fragments without re-checking this.",
+      "Required packages are only amsmath and amssymb (for \\operatorname, \\text, \\tfrac, \\mathbb), which the default Manim TexTemplate loads.",
+      "A symbol keeps its colour in every formula. When one fragment holds two identities, for example \\|\\xi - P_N \\xi\\|, colour the fragment by its listed identity and do not sub-colour, or rebuild it with finer parts using set_color_by_tex.",
+      "Fractions shown as numbers that the file can compute, such as 1/192, must be formatted into the LaTeX string from a fractions.Fraction value. Fractions that are structural, 1/2 and 1/4 in units of mu and 1/sqrt 2, may be typed in LaTeX but their geometric lengths must still come from file constants.",
+      "Three statements of the act narrative are corrected in this dossier and the corrections bind downstream: V^+ and V^- read the last and first slot, not a sum and difference (F09_V_maps); 'at most half the energy sits in the two end slots' is false and is replaced (F09_energy); 'one slot over' is exact only in the g-basis and is a schematic in slot coordinates (F06_S, F06_S_power)."
+    ]
+  },
+  "numbers": [
+    {
+      "name": "embedding_amplitude",
+      "value": "1/sqrt(2) = 0.70710678...",
+      "compute": "1 / math.sqrt(2)",
+      "shown_in_acts": [
+        9
+      ],
+      "why_it_matters": "It is forced by length preservation: two orthogonal copies of squared amplitude 1/2. Show at most three decimals, or keep it symbolic as 1 over root 2; the brightness of the two end slots must use this value."
+    },
+    {
+      "name": "level_1_slot_count",
+      "value": "D_1 = 3 exactly, K_1 = C^3",
+      "compute": "slot_count(d=1, nu=any) = nu*(1-1) + 2*1 + 1",
+      "shown_in_acts": [
+        9,
+        18
+      ],
+      "why_it_matters": "It is the one level drawn exactly. The weights are (-1, 0, +1) because g = 1 has no roots and there is 2d-1 = 1 zero slot. The value does not depend on nu, which the card should say."
+    },
+    {
+      "name": "first_dial_bound",
+      "value": "tau_1 <= 1/192",
+      "compute": "Fraction(1, 2**3) * mu_0 / (24 * L_0) with mu_0 = 1, L_0 = 1",
+      "shown_in_acts": [
+        10
+      ],
+      "why_it_matters": "The only schedule constraint the film can compute. It is an exact fraction; show it as a fraction, not a decimal. L_0 = 1 because the tool shelf of the zero operator on a point is {0}."
+    },
+    {
+      "name": "second_dial_bound",
+      "value": "tau_2 <= 1/384",
+      "compute": "first_dial_bound / 2",
+      "shown_in_acts": [
+        9,
+        18
+      ],
+      "why_it_matters": "From tau_2 <= tau_1 / 2. It is an upper bound only: the cost constraint with the unknown L_1 and mu_1 can force tau_2 lower, which makes the true level 2 even larger. The card must say 'at most'."
+    },
+    {
+      "name": "level_2_block_size",
+      "value": "d = 3",
+      "compute": "dim K_1 = 1 * level_1_slot_count",
+      "shown_in_acts": [
+        9
+      ],
+      "why_it_matters": "The step to level 2 starts from the block (K_1, T_1) of dimension 3; this is the d in nu >= d * tau^(-d)."
+    },
+    {
+      "name": "level_2_nu_lower_bound",
+      "value": "nu >= 3 * 384^3 = 169,869,312",
+      "compute": "d * (1/second_dial_bound)**d with exact integers: 3 * 384**3",
+      "shown_in_acts": [
+        9,
+        18
+      ],
+      "why_it_matters": "Cross-check value for the file's output: 384^3 = 56,623,104. Every digit comes from integer arithmetic, so show the full integer or round to '170 million' in the caption, with 'at least'."
+    },
+    {
+      "name": "level_2_slot_count_lower_bound",
+      "value": "D_2 >= 2 * 169,869,312 + 7 = 339,738,631",
+      "compute": "slot_count(d=3, nu=level_2_nu_lower_bound) = nu*2 + 7",
+      "shown_in_acts": [
+        9,
+        18
+      ],
+      "why_it_matters": "The fact that makes the schematic honest: 'hundreds of millions of copies'. Cross-check only; the file computes it. It is the paper's recipe; the Lean development uses a different, smaller threshold, so attribute the number to the paper's construction."
+    },
+    {
+      "name": "level_2_dimension_lower_bound",
+      "value": "dim K_2 >= 3 * 339,738,631 = 1,019,215,893",
+      "compute": "3 * level_2_slot_count_lower_bound",
+      "shown_in_acts": [
+        9,
+        18
+      ],
+      "why_it_matters": "Optional for the log-scale bar: level 0 is 1, level 1 is 3, level 2 is over a billion. Use math.log10 of these values for the bar positions."
+    },
+    {
+      "name": "split_constant",
+      "value": "24",
+      "compute": "2 * 12, where 12 bounds 2 * (9/2 + 1) = 11",
+      "shown_in_acts": [
+        8,
+        10
+      ],
+      "why_it_matters": "The constant in gamma = 24 L tau. It is exact bookkeeping from the paper, not an approximation; define it once in the file as SPLIT_CONST and build every string from it."
+    },
+    {
+      "name": "income_fraction",
+      "value": "1/2 of mu",
+      "compute": "1 - 2 * chebyshev_bad_fraction",
+      "shown_in_acts": [
+        13,
+        15,
+        16
+      ],
+      "why_it_matters": "Length of the gold income segment in units of mu. It comes from at least half the paths being good and bad paths contributing exactly zero."
+    },
+    {
+      "name": "chebyshev_bad_fraction",
+      "value": "1/4 per vector",
+      "compute": "Fraction(1, 8)**2 / Fraction(1, 4)**2",
+      "shown_in_acts": [
+        13
+      ],
+      "why_it_matters": "Mean squared drift at most 1/64 against threshold 1/16. Two vectors, so at most half the paths are bad and the good tally is at least 1/2. The displayed tally is this bound, not a count of drawn leaves."
+    },
+    {
+      "name": "reach_threshold_check",
+      "value": "7/8 - sqrt(2)/4 = 0.5214... > 1/2",
+      "compute": "7/8 - math.sqrt(2)/4",
+      "shown_in_acts": [
+        13
+      ],
+      "why_it_matters": "Shows that a good leaf really satisfies Reach's hypothesis of weight at least 1/2 in the right end slot. Optional on screen; if shown, two decimals suffice and the comparison with 0.5 is the point."
+    },
+    {
+      "name": "cost_bracket",
+      "value": "1/4 of mu",
+      "compute": "sum over m > n of 2**(-m-2), which is 2**(-n-2), at most Fraction(1, 4)",
+      "shown_in_acts": [
+        10,
+        14,
+        15,
+        16
+      ],
+      "why_it_matters": "Position of the ghost bracket on the budget bar. The olive slices use gamma_bound(m, n) = 2**(-m-2) in units of mu_n as their drawn upper-bound lengths; label them 'at most'."
+    },
+    {
+      "name": "guaranteed_remainder",
+      "value": "1/4 of mu, minus the tail",
+      "compute": "income_fraction - cost_bracket",
+      "shown_in_acts": [
+        16
+      ],
+      "why_it_matters": "The glowing gold remainder that never closes. It is a lower bound in units of an unknown positive mu; no decimal value of mu may be shown."
+    },
+    {
+      "name": "limit_gap_factor",
+      "value": "2",
+      "compute": "sum of 2**(-k) for k >= 0",
+      "shown_in_acts": [
+        11
+      ],
+      "why_it_matters": "Why the gap above level n is 2 * tau_(n+1): the corrections form a series that at least halves. Same geometric-series function as the cost bracket, used a second time."
+    },
+    {
+      "name": "small_case_parameters",
+      "value": "recommended d = 5, tau = 1/2, nu = 160, D = 651; fallback d = 3, tau = 1/2, nu = 24, D = 55",
+      "compute": "nu = math.ceil(d * tau**(-d)); D = slot_count(d, nu)",
+      "shown_in_acts": [
+        5
+      ],
+      "why_it_matters": "The act 5 illustration. With d = 5 the swarm has 4 distinct complex points, each of multiplicity 160, plus 9 zeros and the two poles. Show the multiplicities as counters. State on screen that this small case is an illustration and not a level of the real tower."
+    },
+    {
+      "name": "small_case_swarm_radius",
+      "value": "d = 5: about 0.237; d = 3: 1/sqrt(24), about 0.204",
+      "compute": "max(abs(lam)) over reciprocals of numpy.roots of g",
+      "shown_in_acts": [
+        5
+      ],
+      "why_it_matters": "The honest caption states this computed radius and that it is below tau = 0.5, instead of pretending it is the tau of the real construction. Cross-check values only: for d = 5, |lambda| = (161/51200)**0.25; the file must compute and format it."
+    },
+    {
+      "name": "small_case_low_coefficients",
+      "value": "coefficients of z^1 ... z^(d-1) of the product: zero up to rounding, about 1e-13 or smaller",
+      "compute": "multiply out prod(1 - u_j z) with numpy complex polynomials and print abs of coefficients 1 to d-1 in scientific notation",
+      "shown_in_acts": [
+        5
+      ],
+      "why_it_matters": "These are exact zeros in the mathematics; the tiny printed values are floating-point rounding. Print them at their true computed size with the label 'rounding error' so the picture claims no more than the arithmetic."
+    },
+    {
+      "name": "first_chopped_coefficient",
+      "value": "d = 5: coefficient of z^6 is about -0.336; d = 3: coefficient of z^4 is -25/48, about -0.521",
+      "compute": "the first non-zero coefficient at degree >= d of the same product; exact value is -nu * h_k for the first dropped k",
+      "shown_in_acts": [
+        5
+      ],
+      "why_it_matters": "The guillotine removes terms that are NOT small. Showing this number is what makes 'the block cannot see beyond z^(d-1)' honest. The product is an even function, so the coefficient of z^d itself is zero when d is odd; display the first non-zero chopped term."
+    },
+    {
+      "name": "series_coefficients",
+      "value": "h_0 = 1, h_k = (1/nu) * prod_{j=1}^{k-1} (j + 1/nu) / k!",
+      "compute": "exact Fractions in a loop; g has coefficient h_k at z^(2k) for 2k < d",
+      "shown_in_acts": [
+        5
+      ],
+      "why_it_matters": "The recipe behind every swarm point. For nu = 160: h_1 = 1/160 and h_2 = 161/51200. Each satisfies 0 < h_k <= 1/nu, which is what keeps the weights small."
+    },
+    {
+      "name": "seed_dimension",
+      "value": "d = 1 at level 0",
+      "compute": "dim of K_0 = C",
+      "shown_in_acts": [
+        2
+      ],
+      "why_it_matters": "The staircase with one step. It is the input that makes level 1 exactly computable."
+    },
+    {
+      "name": "good_leaf_count",
+      "value": "2^(N-n) leaves, at least half lit",
+      "compute": "2**(N - n) for the drawn N - n, and math.ceil of half of it",
+      "shown_in_acts": [
+        13,
+        14
+      ],
+      "why_it_matters": "The number of separate per-path tools the descent produces and the ascent must glue. For the schematic tree with N - n = 3 or 4 this is 8 or 16; label the tree schematic since real N is large."
+    },
+    {
+      "name": "big_zoom_timing",
+      "value": "starts near second 445 of 675, about 66 percent",
+      "compute": "sum of estimated_seconds of acts 1 to 15 divided by the total",
+      "shown_in_acts": [
+        16
+      ],
+      "why_it_matters": "Not displayed, but the composer should recompute it from the act durations if any act length changes, to keep the dive near two thirds of the running time."
+    }
+  ]
+}
