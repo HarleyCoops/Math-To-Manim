@@ -8,6 +8,24 @@
   </picture>
 </a>
 
+## Featured: Exotic Four-Spheres (film, paper and Lean file)
+
+[![Ten scenes from the film, 40 seconds: a round wire sphere and a second sphere with a sheared grid; the torus knot T(2,5) drawn on a torus; six columns of Khovanov homology rising over a grid; a lasagna filling inside a ball; a body with four bars and four torus caps; a loop swept into a torus with a mirror copy; the camera inside the fraction tr(G)² / det G; a box spanned by three arrows that goes flat and opens again; a surface of matches with a gold arc; four beads that pass through two gates.](docs/showcase/assets/exotic-four-spheres.gif)](https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/download/film-2026-12-04/exotic-four-spheres-1080p60.mp4)
+
+> **[Watch the film (1080p60, 7 min 24 s)](https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/download/film-2026-12-04/exotic-four-spheres-1080p60.mp4)** · **[720p copy](https://github.com/HarleyCoops/EXOTICFOURSPHERE/blob/main/film/exotic-four-spheres-720p.mp4)** · **[Companion paper (PDF, 9 pages)](https://github.com/HarleyCoops/EXOTICFOURSPHERE/blob/main/companion/paper.pdf)** · **[Lean file](https://github.com/HarleyCoops/EXOTICFOURSPHERE/blob/main/companion/Companion.lean)** · **[Manim source](https://github.com/HarleyCoops/EXOTICFOURSPHERE/blob/main/production/mythos_scene.py)** · **[Repository with the full record](https://github.com/HarleyCoops/EXOTICFOURSPHERE)**
+
+The smooth four-dimensional Poincaré conjecture says that a closed smooth 4-manifold with the homotopy type of S⁴ is diffeomorphic to S⁴.
+On 4 December 2026 OpenAI released a preprint that says the conjecture is **false**. It builds homotopy 4-spheres from two knots. Inside each one, a single torus gives infinitely many independent classes in an invariant made from Khovanov homology. The standard S⁴ has only one such class.
+This 7-minute film shows that argument in one continuous 3D world with nine stations. The run also wrote a 9-page paper and a Lean file that prove the elementary mathematics on screen. The film was made on the same day as the preprint.
+
+**The result is a claim. It is not confirmed.** The preprint is not refereed, and it has no Lean proof. The film says so in its first act and in its last act. The Lean file here checks elementary algebra only.
+
+**Credit.** All of the mathematics is from [*Exotic four-spheres detected by Khovanov homology*](https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026) by OpenAI, in [openai/math](https://github.com/openai/math) (Apache 2.0). The film, the companion paper and the Lean file only explain that preprint. The film has its own repository, [HarleyCoops/EXOTICFOURSPHERE](https://github.com/HarleyCoops/EXOTICFOURSPHERE), which holds the source paper, the companions and the full run record.
+
+![Contact sheet: twelve frames of the film. The two spheres; the knot T(2,5); the six columns of its Khovanov homology; the Euler characteristic with the cancelling pair in red; the lasagna filling; the construction with four caps; the torus pair; the zoom into tr(G)² / det G; the Vandermonde box; the four polygons with eleven slot tori; the surface of matches with a formal arc; the powers of t₀ after the two injections.](docs/showcase/assets/exotic-four-spheres-contact-sheet.jpg)
+
+---
+
 ## Featured: No Room Left Standing (film and paper)
 
 [![Ten scenes from the film, 40 seconds: the question "must every operator keep a closed room?"; a nilpotent staircase e → te → … → 0; D copies of the staircase side by side; the tool set I₁(S) as a disc of points; the estimate ‖p_A(X) − p_A(Y)‖ ≤ L‖X − Y‖ over a row of slots; an invariant room drawn as a slab with an arrow that cannot leave it; Reach paying at least half of μ on each good path; the final inequality stack inside a giant zero; Re⟨q(T)ξ, ζ⟩; the end card ¬ISP.](docs/showcase/assets/no-room-left-standing.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/no-room-left-standing-film-2026-12-03/no-room-left-standing-720p.mp4)
@@ -44,7 +62,7 @@ His result is one step of a conditional criterion. It is not a proof of the Riem
 ## The wall: 20 earlier films
 
 Math-To-Manim turns frontier mathematics into verified 3D Manim and Blender films in a single CLI call.
-The two films above are the newest ones. These are 20 of the films that came before them.
+The three films above are the newest ones. These are 20 of the films that came before them.
 
 [![Animated wall of 20 earlier films in a grid of 4 columns and 5 rows, each tile an 8-second loop: 01 Chaining Theta Lifts to the Critical Line; 02 Base 12 Computer; 03 From Score SDEs to One-Step Consistency; 04 Every Orbit Is a Great Circle; 05 Morse Theory on a Torus; 06 The Shape and Its Shadow; 07 The Third Side; 08 Every Dial Has a Loose Switch; 09 The Traitor Axis; 10 Exceptional-point monodromy; 11 The Valley; 12 Vortex; 13 The Associate Family; 14 Holonomy; 15 The Last Day; 16 QED in Minkowski Spacetime; 17 Hopf Fibration; 18 Lorenz Attractor; 19 Rhombicosidodecahedron; 20 Area of a Circle.](docs/showcase/assets/gif-wall.gif)](docs/SHOWCASE.md)
 
@@ -65,6 +83,43 @@ To rebuild the wall from the GIFs in the repo, run `python scripts/build_gif_wal
 [![Playable Gallery](https://img.shields.io/badge/Playable%20Gallery-GitHub%20Pages-38bdf8?logo=github)](https://harleycoops.github.io/Math-To-Manim/)
 [![GRH Film Release](https://img.shields.io/badge/MP4%20Release-Nov%202026%20GRH-eab308?logo=github)](https://github.com/HarleyCoops/Math-To-Manim/releases/tag/riemann-hypothesis-film-2026-11-20)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34d399.svg)](LICENSE)
+
+---
+
+## Exotic Four-Spheres: the run, how to change the film, and the RL experiment
+
+### The run
+
+- The input was one prompt and the 177-page preprint. The prompt is in [`production/prompt.txt`](https://github.com/HarleyCoops/EXOTICFOURSPHERE/blob/main/production/prompt.txt), without changes.
+- This repository was cloned at commit `d0ab49f` and not changed. A Claude Fable 5.2 session answered the six Mythos stages and codegen through `scripts/operate_mythos_chain.py`. The harness accepted all seven replies on the first pass.
+- The dossier has 33 formulas. The shot list has 118 shots in 9 acts. Codegen wrote one Manim `ThreeDScene`, `ExoticFourSpheresJourney` (1,144 lines).
+- A 480p test render showed seven layout defects. The operator corrected the scene and rebuilt the stage replies before the recorded run.
+- The harness rendered 327 animations (26,619 frames) at 1920 × 1080, 60 fps, in 1,188 seconds, on a cloud Linux workspace with 2 CPU cores that `scripts/bootstrap-render.sh` set up. The film is 443.65 seconds long.
+- The companion stages built the paper with pdflatex (9 pages) and checked the Lean file with Lean 4.33.1 and Mathlib `0df444a` (no `sorry`, 0 warnings).
+- The run has no token counts and no event trace, because an operator session answered the stages. The first versions of the files are not kept. No independent reviewer checked the film, the paper or the Lean file.
+
+The stage-by-stage table and the timeline are in [The run](https://github.com/HarleyCoops/EXOTICFOURSPHERE#the-run).
+
+### How to change the film
+
+Manim renders `mythos_scene.py`. The six JSON files are the plan that the scene was written from. There are three ways to change the film, and the first two were tested on the files of this run:
+
+1. **A small change by hand.** Change a caption, a colour or a number in the JSON file and in the scene. Then `python scripts/operate_mythos_chain.py <folder> --render -q l` validates the files again and renders a draft.
+2. **Change the plan and let a model write the rest.** Change an early file, delete the later files, and run the operator script. It stops at the first file that is not there and writes the full prompt for that stage to `NEXT_PROMPT.txt`.
+3. **A new run from the prompt.** `math-to-manim-mythos run --brief-file prompt.txt --render -q h --companions paper,lean`.
+
+The table of which field holds what, and the rules that the harness applies, are in [Change the film: edit the agent files](https://github.com/HarleyCoops/EXOTICFOURSPHERE#change-the-film-edit-the-agent-files).
+
+### The RL experiment and Studio
+
+The run is also a data point for the experiment in this repository: can a small open model learn to write and repair Manim scenes from the records of runs?
+
+- Built here: the visual-improvement environment ([`environments/m2m2_visual_improvement/README.md`](environments/m2m2_visual_improvement/README.md)), trace capture (`src/mythos/trace.py`) and the motion profile (`--profile motion`). The experiment ledger in `experiments/prime_rl/` records a capability preflight and no training result.
+- This run adds seven prompt and reply pairs on a hard paper ([`production/prompts/`](https://github.com/HarleyCoops/EXOTICFOURSPHERE/tree/main/production/prompts)), a scene that renders with the harness verdict, a list of seven visual defects with their corrections, and a Lean file as a reward that needs no judge.
+- Its limit: the code before the corrections is not kept. Later runs must keep each code version.
+- Studio (`src/studio/`) is the planned base for RL experiments, because a policy that writes a typed SceneSpec cannot run code, a wrong field is rejected before a render, and one shot renders in seconds. The `train` command is not built.
+
+The full section is [The RL experiment and M2M Studio](https://github.com/HarleyCoops/EXOTICFOURSPHERE#the-rl-experiment-and-m2m-studio).
 
 ---
 
