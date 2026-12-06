@@ -1,0 +1,3 @@
+{"pair_id": "cal_01", "base_scene_id": "scene_16_epsilon_limit", "clean_expected": "win", "defect_family": "off_frame_placement"}
+{"pair_id": "cal_02", "base_scene_id": "scene_17_fourier_modes", "clean_expected": "win", "defect_family": "text_formula_crowding"}
+{"pair_id": "cal_03", "base_scene_id": "scene_18_heat_equation", "clean_expected": "win", "defect_family": "absent_or_weak_zoom"}

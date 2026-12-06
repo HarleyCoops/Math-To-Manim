@@ -1,0 +1,6 @@
+{
+  "schema_version": "m2m2.neon_scene_spec.v1",
+  "scene_name": "EulerSphereJourney",
+  "title": "Euler Identity Sphere",
+  "acts": [{"act": 1, "title": "Rotate on the unit circle", "duration_seconds": 8.0}]
+}

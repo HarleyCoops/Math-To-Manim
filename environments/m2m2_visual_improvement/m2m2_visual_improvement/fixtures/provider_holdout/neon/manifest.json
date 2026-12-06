@@ -1,0 +1,9 @@
+{
+  "run_id": "20261206-euler-fixture",
+  "model": "gemini-4-neon",
+  "backend": "genai",
+  "prompt": "Explain Euler's identity on the complex unit circle",
+  "status": {"run": "completed", "stage": "done", "outcome": "scene_ready"},
+  "scene_class": "EulerSphereJourney",
+  "scene_file": "neon_scene.py"
+}

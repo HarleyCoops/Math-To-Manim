@@ -1,7 +1,11 @@
 """Single-CLI Gemini 4 Neon pipeline harness.
 
-Replaces six sequential stage calls with one cohesive Neon reasoning + tool-use
-run: ``plan + verify_math + codegen -> check_scene -> render (+repair) -> publish``.
+Replaces six sequential stage calls with one cohesive Interactions API reasoning +
+tool-use run:
+  ``plan + verify_math + check_scene (Interactions loop)
+    -> 06_scene_spec.json -> validate (+stateful repair)
+    -> render (+stateful repair) -> Decisions API visual audit
+    -> rl_episode.json (+optional Prime/HF export) -> publish``.
 """
 
 from __future__ import annotations
@@ -14,8 +18,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from neon.backends import GenAINeonBackend, NeonBackendError, select_backend
+from neon.backends import NeonBackendError, select_backend
 from neon.models import (
+    AUDIT_FILE,
     MANIFEST_FILE,
     PLAN_FILE,
     SCENE_FILE,
@@ -27,6 +32,7 @@ from neon.models import (
     ToolEvent,
     utc_now,
 )
+from neon.rl_bridge import build_rl_episode, export_hf_dataset, export_prime_tasks, write_scene_spec
 from neon.tools import check_scene, publish_film, render_scene
 
 
@@ -74,6 +80,32 @@ class NeonHarness:
                 fh.write(ev.model_dump_json() + "\n")
         manifest.tool_calls_count += len(events)
 
+    def _maybe_export_rl(self, run_dir: Path, manifest: NeonManifest, request: NeonRequest) -> None:
+        episode = build_rl_episode(run_dir)
+        manifest.rl_episode_path = str(run_dir / "rl_episode.json")
+
+        if request.export_rl == "none":
+            return
+
+        base_out = Path(request.rl_output_dir) if request.rl_output_dir else (self.repo_root / "runs" / "neon_rl_exports")
+        if request.export_rl in ("prime", "both"):
+            prime_out = base_out / "prime" / "neon_tasks.jsonl"
+            res = export_prime_tasks(self.runs_dir, prime_out)
+            manifest.rl_exports["prime"] = res["output_path"]
+        if request.export_rl in ("hf", "both"):
+            hf_dir = base_out / "hf"
+            res = export_hf_dataset(
+                self.runs_dir,
+                hf_dir,
+                repo_id=request.hf_repo_id,
+                push=request.push_hf,
+            )
+            manifest.rl_exports["hf"] = res["tasks_path"]
+            manifest.rl_exports["hf_traces"] = res["traces_path"]
+            if res.get("pushed_url"):
+                manifest.rl_exports["hf_url"] = res["pushed_url"]
+        del episode
+
     def run(self, request: NeonRequest) -> dict[str, Any]:
         ts = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
         slug = _slugify(request.slug or request.prompt)
@@ -86,6 +118,7 @@ class NeonHarness:
             run_id=run_id,
             model=request.model,
             backend=request.backend,
+            thinking_level=request.thinking_level,
             prompt=request.prompt,
         )
         self._write_manifest(run_dir, manifest)
@@ -95,35 +128,57 @@ class NeonHarness:
             backend = select_backend(
                 request.backend,
                 model=request.model,
-                thinking_budget=request.thinking_budget,
+                thinking_level=request.thinking_level,
+                max_output_tokens=request.max_output_tokens,
+                service_tier=request.service_tier,
+                stream=request.stream,
+                background=request.background,
+                server_tools=request.server_tools,
                 workspace=workspace,
+                progress=self.progress,
             )
             manifest.backend = backend.name
             manifest.status.stage = "neon-reason-and-codegen"
             self._write_manifest(run_dir, manifest)
-            self.progress(f"  [neon:{backend.name}] reasoning + tool verification ({request.model})...")
+            self.progress(
+                f"  [neon:{backend.name}] Interactions API reasoning ({request.model}, thinking={request.thinking_level})..."
+            )
 
             gen = backend.generate(request.prompt, slug=slug)
             plan: NeonPlan = gen.plan
             source: str = gen.source
+            if gen.interaction_ids:
+                manifest.interaction_ids.extend(gen.interaction_ids)
+            elif gen.interaction_id:
+                manifest.interaction_ids.append(gen.interaction_id)
+            if gen.usage:
+                manifest.usage = dict(gen.usage)
             self._append_tool_events(run_dir, manifest, gen.tool_events)
 
             (run_dir / PLAN_FILE).write_text(plan.model_dump_json(indent=2), encoding="utf-8")
+            write_scene_spec(run_dir, plan)
             (run_dir / SCENE_FILE).write_text(source, encoding="utf-8")
             manifest.scene_file = str(run_dir / SCENE_FILE)
 
-            # Static validation + optional repair loop
+            # Static validation + stateful repair loop
             manifest.status.stage = "validate"
             self._write_manifest(run_dir, manifest)
             validation = check_scene(source)
             repairs = 0
-            while not validation["passed"] and repairs < request.max_repairs and isinstance(backend, GenAINeonBackend):
+            while not validation["passed"] and repairs < request.max_repairs and hasattr(backend, "repair"):
                 repairs += 1
                 manifest.status.stage = f"repair-{repairs}"
                 manifest.repairs = repairs
                 self._write_manifest(run_dir, manifest)
-                self.progress(f"  [neon] repairing scene (attempt {repairs}/{request.max_repairs})...")
-                source, repair_events = backend.repair(source, validation["errors"])
+                self.progress(f"  [neon] stateful repair (attempt {repairs}/{request.max_repairs})...")
+                prev_id = manifest.interaction_ids[-1] if manifest.interaction_ids else None
+                source, repair_events, repair_iid = backend.repair(
+                    source,
+                    validation["errors"],
+                    previous_interaction_id=prev_id,
+                )
+                if repair_iid:
+                    manifest.interaction_ids.append(repair_iid)
                 self._append_tool_events(run_dir, manifest, repair_events)
                 (run_dir / SCENE_FILE).write_text(source, encoding="utf-8")
                 validation = check_scene(source)
@@ -145,9 +200,11 @@ class NeonHarness:
                 manifest.status.stage = "done"
                 manifest.status.outcome = "scene_ready"
                 self._write_manifest(run_dir, manifest)
+                self._maybe_export_rl(run_dir, manifest, request)
+                self._write_manifest(run_dir, manifest)
                 return json.loads(manifest.model_dump_json())
 
-            # Manim render
+            # Manim render (+ stateful render repair loop when supported)
             manifest.status.stage = "render"
             self._write_manifest(run_dir, manifest)
             self.progress(f"  [neon] rendering {scene_class} with Manim (-q{request.quality})...")
@@ -164,6 +221,47 @@ class NeonHarness:
                     )
                 ],
             )
+            while (
+                not render_res.get("ok")
+                and repairs < request.max_repairs
+                and hasattr(backend, "repair")
+            ):
+                repairs += 1
+                manifest.status.stage = f"render-repair-{repairs}"
+                manifest.repairs = repairs
+                self._write_manifest(run_dir, manifest)
+                self.progress(f"  [neon] repairing render failure (attempt {repairs}/{request.max_repairs})...")
+                prev_id = manifest.interaction_ids[-1] if manifest.interaction_ids else None
+                source, repair_events, repair_iid = backend.repair(
+                    source,
+                    [str(render_res.get("error", "manim render failed"))],
+                    previous_interaction_id=prev_id,
+                    render_log_tail=render_res.get("log_tail"),
+                )
+                if repair_iid:
+                    manifest.interaction_ids.append(repair_iid)
+                self._append_tool_events(run_dir, manifest, repair_events)
+                (run_dir / SCENE_FILE).write_text(source, encoding="utf-8")
+                validation = check_scene(source)
+                (run_dir / VALIDATION_FILE).write_text(json.dumps(validation, indent=2), encoding="utf-8")
+                if not validation["passed"]:
+                    continue
+                scene_class = validation["scene_class"]
+                manifest.scene_class = scene_class
+                render_res = render_scene(run_dir, scene_class, quality=request.quality)
+                self._append_tool_events(
+                    run_dir,
+                    manifest,
+                    [
+                        ToolEvent(
+                            tool="render_scene",
+                            ok=bool(render_res.get("ok")),
+                            input={"scene_class": scene_class, "quality": request.quality, "repair": repairs},
+                            output=render_res,
+                        )
+                    ],
+                )
+
             if not render_res.get("ok"):
                 manifest.status.run = "failed"
                 manifest.status.outcome = "render_failed"
@@ -180,6 +278,32 @@ class NeonHarness:
                 f"  [neon] rendered {manifest.video_path} "
                 f"({manifest.duration_seconds}s, {manifest.resolution})"
             )
+
+            # Optional zero-output-token Decisions API visual audit
+            if (
+                request.audit_visuals
+                and manifest.contact_sheet_path
+                and Path(manifest.contact_sheet_path).is_file()
+                and hasattr(backend, "audit_visuals")
+            ):
+                manifest.status.stage = "visual-audit"
+                self._write_manifest(run_dir, manifest)
+                self.progress("  [neon] running Decisions API visual audit (gemini-decision-1)...")
+                audit_report = backend.audit_visuals(Path(manifest.contact_sheet_path), plan)
+                manifest.visual_audit = audit_report
+                (run_dir / AUDIT_FILE).write_text(audit_report.model_dump_json(indent=2), encoding="utf-8")
+                self._append_tool_events(
+                    run_dir,
+                    manifest,
+                    [
+                        ToolEvent(
+                            tool="audit_visuals",
+                            ok=True,
+                            input={"model": audit_report.model},
+                            output={"composite_score": audit_report.composite_score},
+                        )
+                    ],
+                )
 
             if request.publish:
                 manifest.status.stage = "publish"
@@ -203,12 +327,16 @@ class NeonHarness:
                 manifest.status.stage = "done"
                 manifest.status.outcome = "film_published"
                 self._write_manifest(run_dir, manifest)
+                self._maybe_export_rl(run_dir, manifest, request)
+                self._write_manifest(run_dir, manifest)
                 self.progress(f"  [neon] published showcase assets under docs/assets/{pub_slug}/")
                 return json.loads(manifest.model_dump_json())
 
             manifest.status.run = "completed"
             manifest.status.stage = "done"
             manifest.status.outcome = "film_ready"
+            self._write_manifest(run_dir, manifest)
+            self._maybe_export_rl(run_dir, manifest, request)
             self._write_manifest(run_dir, manifest)
             return json.loads(manifest.model_dump_json())
 

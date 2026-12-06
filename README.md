@@ -325,14 +325,18 @@ Both claims are newly announced and await independent peer and formal-kernel ver
 
 ### How the Gemini 4 Neon-first CLI (`src/neon/`) works
 
-Instead of splitting reasoning across six sequential JSON-handoff stages, `math-to-manim-neon` unifies planning, numerical verification, codegen, static scene checks, Manim rendering, and showcase publishing into **one CLI call**:
+Instead of splitting reasoning across six sequential JSON-handoff stages, `math-to-manim-neon` unifies planning, numerical verification, codegen, static scene checks, Manim rendering, visual auditing, RL export, and showcase publishing into **one CLI call** powered by `google-genai >= 3.5.0`:
 
-- **Pluggable Neon backends (`src/neon/backends.py`):** native `google-genai` SDK (`gemini-4-neon` with `ThinkingConfig` + live function calling), official `gemini-api` CLI, or session-driven `operator` mode.
-- **First-class toolbelt (`src/neon/tools.py`):**
+- **Pluggable Neon backends (`src/neon/backends.py`):** native `google-genai` **Interactions API** (`client.interactions.create` with `gemini-4-neon`, `thinking_level` in `low|medium|high|xhigh`, `thinking_summaries`, stateful `previous_interaction_id` multi-turn tool & render-repair loops, `stream=True`, `background=True` long decode, and `response_format`), **Decisions API** (`v1beta`, `gemini-decision-1` zero-output-token visual audits via `math-to-manim-neon audit`), managed **Antigravity** agent (`antigravity-preview-09-2026`), official `gemini-api` CLI, or session-driven `operator` mode.
+- **First-class toolbelt (`src/neon/tools.py`) & RL bridge (`src/neon/rl_bridge.py`):**
   - `verify_math`: sandboxed real & complex NumPy/AST numerical evaluator.
-  - `check_scene`: AST syntax, `ThreeDScene` camera discipline, and banned-import guard.
+  - `check_scene`: AST syntax, `ThreeDScene` camera discipline (`set_camera_orientation`/`move_camera`, rejecting `self.camera.animate`), and banned-import guard.
   - `render_scene`: secret-scrubbed Manim render + `ffprobe` + 12-frame contact sheet & highlights GIF.
-  - `publish_film`: writes showcase assets and production logs (`01_neon_plan.json`, `tool_calls.jsonl`, `validation.json`, `manifest.json`).
+  - `audit_visuals`: `gemini-decision-1` calibrated framing, legibility, focus, crowding, and math-preservation scoring.
+  - `rl_bridge`: synthesizes `06_scene_spec.json` and `rl_episode.json` and exports completed runs (`math-to-manim-neon rl export`) to **both** RL experiments:
+    - **Prime Intellect RL Gym (`harleycooper/math-to-manim-visual-improvement`):** [`docs/PRIME_INTELLECT_RL.md`](docs/PRIME_INTELLECT_RL.md) · [`environments/m2m2_visual_improvement/README.md`](environments/m2m2_visual_improvement/README.md)
+    - **100% Hugging Face Silo RL (OpenEnv + Datasets + Trackio + TRL GRPO):** [`docs/HUGGINGFACE_RL.md`](docs/HUGGINGFACE_RL.md) · [`environments/hf_manim_openenv/README.md`](environments/hf_manim_openenv/README.md)
+  - `publish_film`: writes showcase assets and production logs (`01_neon_plan.json`, `06_scene_spec.json`, `tool_calls.jsonl`, `validation.json`, `visual_audit.json`, `rl_episode.json`, `manifest.json`).
 - **This film:** `RiemannThetaLiftJourney` (421 lines) passed all 5 `verify_math` checks and `check_scene` with **0 repairs** (`outcome: film_published`).
 
 ![12-frame contact sheet of Chaining Theta Lifts to the Critical Line](docs/assets/riemann-hypothesis-2026/contact-sheet.png)

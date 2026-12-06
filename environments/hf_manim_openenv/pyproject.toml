@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hf-manim-openenv"
+version = "0.1.0"
+description = "100% Hugging Face-silo OpenEnv RL environment for Math-To-Manim visual improvement (Spaces + Datasets + TRL GRPO + Trackio)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Christian H. Cooper" }]
+dependencies = [
+  "datasets>=3.0",
+  "fastapi>=0.110",
+  "httpx>=0.27",
+  "huggingface_hub>=0.25",
+  "pillow>=10",
+  "pydantic>=2,<3",
+  "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+train = [
+  "trackio>=0.29",
+  "trl>=0.23",
+]
+openenv = [
+  "openenv-core>=0.2",
+]
+test = [
+  "pytest>=8",
+]
+
+[tool.setuptools.packages.find]
+include = ["hf_manim_openenv*"]
+
+[tool.setuptools.package-data]
+hf_manim_openenv = ["data/*.jsonl"]

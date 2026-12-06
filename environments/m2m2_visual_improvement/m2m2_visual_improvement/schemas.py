@@ -48,7 +48,7 @@ class EducationalContract(StrictFrozenModel):
     required_narrative_beats: tuple[NonEmpty, ...] = Field(min_length=1)
     min_duration_seconds: float = Field(gt=0)
     max_duration_seconds: float = Field(gt=0)
-    provider: Literal["synthetic", "mythos", "sol"]
+    provider: Literal["synthetic", "mythos", "sol", "neon"]
     source_artifact_hashes: dict[NonEmpty, Sha256] = Field(min_length=1)
 
     @model_validator(mode="after")

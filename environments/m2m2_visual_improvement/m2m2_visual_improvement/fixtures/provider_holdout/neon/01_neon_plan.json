@@ -1,0 +1,13 @@
+{
+  "title": "Euler Identity Sphere",
+  "slug": "euler-identity",
+  "subtitle": "Unit circle rotation",
+  "core_thesis": "Complex exponentials trace the unit circle.",
+  "prerequisites": [{"concept": "complex plane", "why_needed": "host space", "depends_on": []}],
+  "key_formulas": ["e^{i\\pi}+1=0"],
+  "math_checks": [{"label": "euler", "expression": "abs(exp(complex(0, pi)) + 1)", "expected_note": "0"}],
+  "palette": {"bg": "#0b0e14", "accent": "#38bdf8"},
+  "acts": [{"act": 1, "title": "Rotate on the unit circle", "duration_seconds": 8.0, "camera_move": "orbit", "geometry": "Circle", "equations": ["e^{i\\pi}+1=0"], "caption": "Half turn"}],
+  "scene_class": "EulerSphereJourney",
+  "target_duration_seconds": 8.0
+}

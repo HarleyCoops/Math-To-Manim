@@ -1,141 +1,98 @@
 # Prime Intellect RL Integration
 
 Math-To-Manim turns short educational text prompts into rendered Manim
-animations: typed planning artifacts, generated Python scenes, validation
-reports, and MP4/GIF outputs. Prime Intellect RL is the feedback loop that makes
-those already-working outputs better over time.
+animations. The Prime Intellect RL experiment trains a multimodal policy to
+**visually improve** already-valid renders (fixing off-frame placement, text
+crowding, tiny fonts, simultaneous decoy clutter, weak camera focus, and
+temporal stacking) rather than treating syntax retries or prompt loops as RL.
 
-The goal is not to ask RL to invent the whole video pipeline from scratch. M2M2
-already creates run bundles and rendered outputs. Prime receives those bundles as
-verifiable repair tasks, trains on the prompt, scene spec, generated code,
-validation/render evidence, and review signals, then rewards repairs that make
-future generated animations more correct, readable, safe, and visually robust.
+- **Primary environment ID:** `harleycooper/math-to-manim-visual-improvement`
+- **Package path:** [`environments/m2m2_visual_improvement/`](../environments/m2m2_visual_improvement/)
+- **Launcher:** [`scripts/prime_visual_experiment.py`](../scripts/prime_visual_experiment.py)
+- **Design & Plan:** [Design Spec](superpowers/specs/2026-07-24-prime-visual-improvement-rl-design.md) · [Implementation Plan](superpowers/plans/2026-07-24-prime-visual-improvement-rl.md)
 
-```text
-text prompt
-  -> Math-To-Manim pipeline
-  -> generated Manim scene
-  -> MP4/GIF output + validation evidence
-  -> Prime RL repair task
-  -> better generated animation code
-  -> better future MP4/GIF outputs
-```
+> **Deprecated Environment Notice:** The older static code-only environment
+> `harleycooper/math-to-manim` (archived under `archive/codex-pipeline/environments/math_to_manim/`)
+> is deprecated and retained only for historical reproduction. All active Prime
+> RL work targets `harleycooper/math-to-manim-visual-improvement`.
 
-## What Prime Runs
+## Architecture & Typed Action Contract
 
-Prime's RL stack separates the job into three pieces:
+The environment is a one-action `verifiers` (`SingleTurnEnv`) package isolated
+from `src/mythos/`, `src/sol/`, and `src/neon/`:
 
-- **Environment**: a Verifiers package that serves tasks and scores completions.
-- **Orchestrator**: samples rollouts from the model, calls the environment, and
-  turns rewards into training batches.
-- **Trainer/inference**: updates the policy model and serves the latest weights.
+1. **Input state:** immutable `EducationalContract`, editable baseline
+   `scene_spec` + Manim code, baseline contact sheet, and `FocusBeat` targets.
+2. **Policy action:** exactly one tagged JSON block:
+   `<visual_revision>{"schema_version":"m2m2.visual_revision.v1","scope":"spec_and_code",...}</visual_revision>`
+   where `scope` is `code_only` (`scene_spec_patch: null`), `spec_and_code`
+   (RFC 7396 JSON Merge Patch + aligned code), or `no_change`.
+3. **Eligibility & Anti-Reward-Hacking Gates:** AST safety validation,
+   spec-code alignment, bounded sandbox Manim render, and **OCR-grounded**
+   visible-content preservation (comments containing required terms score `0.0`).
+4. **Candidate-vs-Baseline Reward (`RewardLedger`):**
+   - `0.25 * framing_relative` (clipping, overlap, simultaneous density)
+   - `0.25 * legibility_relative` (OCR confidence, height, persistence, no crowding)
+   - `0.20 * focus_relative` (target inside viewport, occupancy, focal distance)
+   - `0.30 * pairwise_visual_preference` (blinded A/B and B/A passes with `gemini-decision-1` at `temperature=0`, neutralizing order disagreement to `0.5`)
+   - Unchanged baselines score neutral `0.5`, never `1.0`.
 
-For M2M2, the environment is `harleycooper/math-to-manim`. The first training
-surface is generated-code repair, because it is fast enough for RL rollouts while
-still targeting the final product: high-quality rendered math animations.
+## Deterministic Dataset & Gemini 4 Neon Bridge
 
-```text
-M2M2 run bundle
-  -> prompt + scene_spec + generated_code + render/validation/review evidence
-  -> model returns GeneratedCode JSON
-  -> fast static reward
-  -> Prime RL update
-```
-
-Full rendering and video review remain the slower audit/eval layer. The RL loop
-uses static code and layout proxies by default so rollouts stay cheap, then the
-normal Math-To-Manim pipeline can render improved code to MP4/GIF.
-
-## Environment Contract
-
-The standalone package lives at `environments/math_to_manim/`.
-
-- Package name: `math-to-manim`
-- Import package: `m2m2_visual_repair`
-- Hub ID: `harleycooper/math-to-manim`
-- Entry point: `from m2m2_visual_repair import load_environment`
-
-Verifiers resolves `math-to-manim` by importing `math_to_manim`, so the
-standalone environment package includes a small `math_to_manim` compatibility
-shim. The main repo package also exposes a lazy `load_environment()` function
-when `m2m2_visual_repair` is installed.
-
-The model must return exactly one tagged JSON block:
-
-```text
-<generated_code>{"scene_name":"...","language":"python","code":"..."}</generated_code>
-```
-
-The reward uses static checks by default:
-
-- output has the required tag;
-- JSON matches the required `GeneratedCode` shape;
-- generated Python parses;
-- expected Manim scene class has a `construct` method;
-- unsafe imports/calls are absent;
-- expected math terms appear in the code;
-- static layout checks estimate text-crowding risk without rendering.
-
-The layout reward is a proxy, not a visual oracle. It inspects returned Manim
-source for long high-font `Text`/`MathTex`, missing `scale_to_fit_width`, dense
-text-group buffers, and too many fixed-frame overlays. This is designed to make
-crowded scripts less likely during RL rollouts while keeping full renders as the
-slower audit step.
-
-Rendering and video review are intentionally not in the default reward loop
-because Manim renders are slow and expensive for RL rollouts.
-
-## Export Tasks
-
-Create a JSONL dataset from existing M2M2 run bundles:
+- **Laboratory dataset (`144` grouped tasks):** 18 clean 6–12s Manim scenes × 8
+  deterministic corruptions across 6 defect families, split `96` train / `24`
+  validation / `24` test with zero base-scene leakage across splits.
+- **Filesystem-only adapters (`mythos`, `sol`, `neon`):** read completed run
+  directories on disk without importing provider orchestration.
+- **Export from Gemini 4 Neon CLI (`src/neon/`):**
 
 ```bash
-python -m math_to_manim.cli pi-export-runs \
-  --runs-dir runs \
-  --output environments/math_to_manim/m2m2_visual_repair/data/repair_tasks.jsonl
+math-to-manim-neon run "Explain Euler's identity" --render -q m --audit --export-rl prime
+# or export all completed Neon runs:
+math-to-manim-neon rl export --target prime --output runs/neon_rl_exports/prime/tasks.jsonl
 ```
 
-The exporter skips incomplete run bundles and writes only text artifacts. It does
-not copy videos, media folders, credentials, or `.env` files.
+## 2x2 Experiment Matrix & Predeclared Success Criteria
 
-## Local Verification
+| Arm | Policy Weights | Scope | Config |
+|---|---|---|---|
+| A | Untuned | `code_only` | `configs/eval/m2m2-visual-code-only.toml` |
+| B | Untuned | `spec_and_code` | `configs/eval/m2m2-visual-hierarchical.toml` |
+| C | RL-trained | `code_only` | `configs/rl/m2m2-visual-code-only.toml` |
+| D | RL-trained | `spec_and_code` | `configs/rl/m2m2-visual-hierarchical.toml` |
+
+Smoke configs (`configs/rl/m2m2-visual-*-smoke.toml`) run `5` steps (`batch_size=8`, `rollouts_per_example=2`) before launching the `50`-step full matrix.
+
+Predeclared success requires: Arm D beats A by `>= +15` percentage points in blinded held-out win rate, D beats both B and C, educational content preservation regresses by `<= 2` percentage points, and pairwise judge order consistency is `>= 90%`.
+
+## Commands (Prepare -> Validate -> Publish -> Train -> Compare)
+
+Prime Hosted Training performs the actual optimizer weight updates externally;
+this repository owns the environment, configs, launcher, and immutable ledgers
+under `experiments/prime_rl/runs/<run-id>/manifest.json`.
 
 ```bash
-uv pip install -e environments/math_to_manim
-uv run python -c "from verifiers import load_environment; env = load_environment('math-to-manim'); print(len(env.dataset))"
-uv run vf-eval math-to-manim -n 2
+# 1. Local unit & anti-reward-hacking suite
+uv run --project environments/m2m2_visual_improvement --extra test pytest environments/m2m2_visual_improvement/tests -m "not render" -q
+
+# 2. Prepare & validate experiment ledger (omit --allow-dirty for publishable runs)
+python scripts/prime_visual_experiment.py prepare --run-id 20261206T120000Z-prime-smoke --allow-dirty
+python scripts/prime_visual_experiment.py validate --run-id 20261206T120000Z-prime-smoke --allow-dirty
+
+# 3. Publish pinned Manim runtime image & Verifiers environment (requires `prime login`)
+python scripts/prime_visual_experiment.py publish-image --run-id 20261206T120000Z-prime-smoke
+python scripts/prime_visual_experiment.py publish-environment --visibility PUBLIC --run-id 20261206T120000Z-prime-smoke
+
+# 4. Capture untuned A/B baselines, run C/D smoke training, collect, and compare
+python scripts/prime_visual_experiment.py baseline --run-id 20261206T120000Z-prime-smoke
+python scripts/prime_visual_experiment.py train --config configs/rl/m2m2-visual-code-only-smoke.toml --run-id 20261206T120000Z-prime-smoke
+python scripts/prime_visual_experiment.py train --config configs/rl/m2m2-visual-hierarchical-smoke.toml --run-id 20261206T120000Z-prime-smoke
+python scripts/prime_visual_experiment.py collect --run-id 20261206T120000Z-prime-smoke
+python scripts/prime_visual_experiment.py compare --run-id 20261206T120000Z-prime-smoke
 ```
 
-For the current text-crowding target, the bundled default dataset includes a
-layout-repair task built from the QED/Minkowski README GIF run. It asks the model
-to preserve the QED educational arc while making captions and formulas sparse,
-staged, scaled, and readable.
+## Limitations
 
-## Publish to Prime
-
-Run from an authenticated Prime environment:
-
-```bash
-prime env push --path environments/math_to_manim --name math-to-manim --visibility PUBLIC
-```
-
-Inside Codex's workspace sandbox, use the writable-home wrapper so the Prime CLI
-can update its temporary config/cache without writing to the real `~/.prime`:
-
-```bash
-prime-codex env push --path environments/math_to_manim --name math-to-manim --visibility PUBLIC
-```
-
-## Training Templates
-
-Bundled templates live in
-`environments/math_to_manim/m2m2_visual_repair/configs/`.
-
-- Smoke: `Qwen/Qwen3.5-0.8B`
-- Practical repair: `Qwen/Qwen3-30B-A3B-Instruct-2507`
-- Follow-up: `Qwen/Qwen3.5-397B-A17B`
-
-Use the smoke model to verify the environment and reward wiring. Use the
-practical repair model for the first serious Manim-code repair run. Use the
-follow-up model only after reward curves are stable and the environment has a
-clean eval signal.
+- **External optimizer:** weight updates happen on Prime Hosted Training, not inside this repo.
+- **Judge dependence:** `gemini-decision-1` pairwise scores depend on contact-sheet quality and calibration consistency (`>= 90%`).
+- **Ordinary retries are not RL:** Neon's stateful `previous_interaction_id` repair loop fixes syntax/render bugs at inference time and does not update model weights.

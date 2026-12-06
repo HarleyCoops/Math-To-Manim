@@ -1,0 +1,7 @@
+# Pinned runtime dependencies for m2m2-visual-runtime:0.1.0
+manim==0.19.2
+pillow==12.3.0
+pydantic==2.13.4
+datasets==5.0.1
+pytesseract==0.3.13
+verifiers==0.2.1

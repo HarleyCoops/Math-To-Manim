@@ -1,0 +1,10 @@
+model = "Qwen/Qwen3-VL-4B-Instruct"
+seed = 20260724
+max_steps = 5
+batch_size = 8
+rollouts_per_example = 2
+eval_interval = 5
+
+[[env]]
+id = "harleycooper/math-to-manim-visual-improvement"
+args = { split = "train", scope = "code_only", judge_model = "gemini-decision-1" }

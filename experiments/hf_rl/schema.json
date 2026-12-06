@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HFVisualExperimentManifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "created_utc",
+    "git_sha",
+    "dirty",
+    "publishable",
+    "openenv_space_id",
+    "trace_dataset_repo",
+    "trackio_space_id",
+    "dataset_sha256",
+    "model_id",
+    "seed",
+    "status"
+  ],
+  "properties": {
+    "schema_version": { "const": "m2m2.hf_experiment_ledger.v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "created_utc": { "type": "string" },
+    "git_sha": { "type": "string" },
+    "dirty": { "type": "boolean" },
+    "publishable": { "type": "boolean" },
+    "openenv_space_id": { "type": "string" },
+    "trace_dataset_repo": { "type": "string" },
+    "trackio_space_id": { "type": "string" },
+    "dataset_sha256": { "type": "string" },
+    "model_id": { "type": "string" },
+    "seed": { "type": "integer" },
+    "arms": { "type": "object" },
+    "comparison": { "type": ["object", "null"] },
+    "status": { "type": "string" }
+  }
+}

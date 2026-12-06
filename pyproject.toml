@@ -54,6 +54,11 @@ argon = [
   "google-genai>=2.0",
   "numpy>=1.26",
 ]
+neon = [
+  "google-genai>=3.5.0",
+  "numpy>=1.26",
+  "pillow>=10",
+]
 
 [project.scripts]
 math-to-manim = "astra.cli:main"

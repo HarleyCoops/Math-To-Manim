@@ -14,6 +14,7 @@ from m2m2_visual_improvement.adapters import (
     AdapterError,
     detect_provider,
     export_mythos_run,
+    export_neon_run,
     export_run,
     export_sol_run,
 )
@@ -44,6 +45,17 @@ def file_sha256(path: Path) -> str:
 def test_detects_provider_from_required_scene_filename() -> None:
     assert detect_provider(FIXTURES / "mythos") == "mythos"
     assert detect_provider(FIXTURES / "sol") == "sol"
+    assert detect_provider(FIXTURES / "neon") == "neon"
+
+
+def test_neon_adapter_normalizes_a_complete_bundle() -> None:
+    run_dir = FIXTURES / "neon"
+    bundle = export_neon_run(run_dir)
+    assert bundle.provider == "neon"
+    assert bundle.contract.provider == "neon"
+    assert bundle.scene_spec["scene_name"] == "EulerSphereJourney"
+    assert "class EulerSphereJourney" in bundle.code
+    assert "06_scene_spec.json" in bundle.source_artifact_hashes
 
 
 def test_mythos_adapter_normalizes_a_complete_bundle() -> None:
@@ -130,7 +142,7 @@ from pathlib import Path
 
 real_import = builtins.__import__
 def guarded_import(name, globals=None, locals=None, fromlist=(), level=0):
-    if level == 0 and name.split('.')[0] in {{'mythos', 'sol'}}:
+    if level == 0 and name.split('.')[0] in {{'mythos', 'sol', 'neon'}}:
         raise AssertionError('provider orchestration import: ' + name)
     return real_import(name, globals, locals, fromlist, level)
 
@@ -138,6 +150,7 @@ builtins.__import__ = guarded_import
 from m2m2_visual_improvement.adapters import export_run
 assert export_run(Path({str(FIXTURES / "mythos")!r})).provider == 'mythos'
 assert export_run(Path({str(FIXTURES / "sol")!r})).provider == 'sol'
+assert export_run(Path({str(FIXTURES / "neon")!r})).provider == 'neon'
 """
     outcome = subprocess.run(
         [sys.executable, "-c", script],

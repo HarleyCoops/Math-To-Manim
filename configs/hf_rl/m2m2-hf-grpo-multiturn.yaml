@@ -1,0 +1,14 @@
+experiment_name: m2m2-hf-grpo-multiturn
+model_name_or_path: Qwen/Qwen3-VL-4B-Instruct
+seed: 20261206
+scope: spec_and_code
+max_turns: 3
+max_steps: 50
+per_device_train_batch_size: 4
+num_generations: 4
+learning_rate: 1.0e-6
+openenv_space_url: https://harleycooper-math-to-manim-openenv.hf.space
+trace_dataset_repo: HarleyCooper/math-to-manim-rl-traces
+trackio_project: math-to-manim-hf-rl
+trackio_space_id: HarleyCooper/math-to-manim-trackio
+hf_jobs_flavor: a100-large

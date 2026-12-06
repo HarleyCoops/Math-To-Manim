@@ -183,6 +183,9 @@ def check_scene(source: str) -> dict[str, Any]:
     if "set_camera_orientation" not in text and "move_camera" not in text:
         errors.append("ThreeDScene must configure 3D camera via set_camera_orientation or move_camera")
 
+    if "self.camera.animate" in text:
+        errors.append("ThreeDScene cannot use self.camera.animate; use move_camera or set_camera_orientation")
+
     if ("MathTex(" in text or "Tex(" in text) and "add_fixed_in_frame_mobjects" not in text:
         warnings.append("HUD text detected without add_fixed_in_frame_mobjects")
 
