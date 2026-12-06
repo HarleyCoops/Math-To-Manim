@@ -151,7 +151,8 @@ def _validate_spec_and_code_alignment(
         if not isinstance(obj, dict):
             continue
         text = str(obj.get("text", "")).strip()
-        if text and text not in revision.code:
+        escaped = repr(text)[1:-1]
+        if text and text not in revision.code and escaped not in revision.code:
             return f"candidate code contradicts patched scene_spec: missing {text!r}"
     return None
 

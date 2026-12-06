@@ -1,0 +1,165 @@
+{
+  "title": "The Exact Yamabe Invariant of an Exotic Four-Sphere",
+  "slug": "yamabe-exotic-four-sphere",
+  "subtitle": "How Y(X) = -8*sqrt(2)*pi Separates an Exotic 4-Sphere from Round S^4 in Lean 4",
+  "core_thesis": "OpenAI's December 4-5, 2026 Family 381 preprint and Lean 4 formalization construct a closed smooth homotopy 4-sphere X (homeomorphic to S^4 by Freedman) whose exact Yamabe invariant is Y(X) = -8*sqrt(2)*pi (~ -35.543), strictly unattained by every smooth metric g on X, whereas standard round S^4 has Y(S^4) = +8*sqrt(6)*pi (~ +61.562). Exhausting the complete Kahler-Einstein metric (R = -4, Vol = 8*pi^2) on an 8-curve log del Pezzo complement S \\ D capped by four torus fillings gives Y(X) >= -8*sqrt(2)*pi, while a mod-3 calibrated nonabelian monopole of degree 2 != 0 (mod 3), a six-term Lichnerowicz-Chern-Weil square completion, and a 3 <= 2 SU(2)^4 Schur/Holder holonomy contradiction force Y(X, [g]) < -8*sqrt(2)*pi for every metric g — disproving both the 4D Smooth Poincare Conjecture (smooth_dimension_four_false) and Rosenberg's Conjecture at b_2 = 0.",
+  "verification_status": "Preprint released December 4-5, 2026 in openai/math (commit 14ea6ca, Apache 2.0) alongside Lean 4 modules OAI.Yamabe.ExoticSphere, OAI.Yamabe.CountTransfer.Calibration, and OAI.Geometry.SmoothPoincare (smooth_dimension_four_false). The topological construction, Chern-Weil defect algebra, Schur/Holder holonomy contradiction, and deduction of smooth_dimension_four_false are formalized in Lean 4 on top of stated analytical axioms (such as Freedman's homeomorphism classification and complete Kahler-Einstein existence); independent external peer review of the preprint and axiom boundary is ongoing.",
+  "prerequisites": [
+    {
+      "concept": "Conformal Yamabe constant Y(M, [g]) and smooth invariant Y(M)",
+      "why_needed": "Defines Y(M) = sup_{[g]} inf_{g' in [g]} Vol(g')^(-1/2) * int R_{g'} dV_{g'}, a smooth-diffeomorphism invariant on closed 4-manifolds.",
+      "depends_on": []
+    },
+    {
+      "concept": "Log del Pezzo Kahler-Einstein core S \\ D and DoubleFilling torus caps",
+      "why_needed": "Blowing up M_{0,5}-bar produces an orbifold pair (S, D) with 8 boundary curves, (K_S + D)^2 = 4, R = -4, and Vol = 8*pi^2; capping 4 base-circle meridians yields a simply connected spin homotopy 4-sphere X.",
+      "depends_on": [
+        "Conformal Yamabe constant Y(M, [g]) and smooth invariant Y(M)"
+      ]
+    },
+    {
+      "concept": "Calibrated nonabelian monopole count (2 != 0 mod 3) and Lichnerowicz defect",
+      "why_needed": "Guarantees a monopole solution (A, psi) for every metric g on X, forcing (3/32)*int (R_g^-)^2 dV_g >= 12*pi^2, i.e. int (R_g^-)^2 dV_g >= 128*pi^2.",
+      "depends_on": [
+        "Log del Pezzo Kahler-Einstein core S \\ D and DoubleFilling torus caps"
+      ]
+    },
+    {
+      "concept": "SU(2)^4 Schur orthogonality and Holder inequality (3 <= 2 contradiction)",
+      "why_needed": "Rules out equality int (R_g^-)^2 dV_g = 128*pi^2 by showing a parallel triplet spinor would create 3 independent parallel sections where SU(2)^4 character moments allow at most 2.",
+      "depends_on": [
+        "Calibrated nonabelian monopole count (2 != 0 mod 3) and Lichnerowicz defect"
+      ]
+    }
+  ],
+  "key_formulas": [
+    "Y(S^4) = +8\\sqrt{6}\\,\\pi \\approx +61.562, \\qquad Y(X) = -8\\sqrt{2}\\,\\pi \\approx -35.543",
+    "(K_S + D)^2 = 4, \\qquad R_{KE} = -4, \\qquad \\mathrm{Vol}(S \\setminus D) = 8\\pi^2 \\approx 78.957",
+    "\\int_{K_j} (R_g^-)^2\\,dV_g \\longrightarrow (-4)^2 \\cdot 8\\pi^2 = 128\\pi^2 \\implies Y(X) \\ge -8\\sqrt{2}\\,\\pi",
+    "\\frac{3}{32}\\int_X (R_g^-)^2\\,dV_g - 12\\pi^2 = \\|F^-\\|_2^2 + \\frac{1}{2}\\|\\nabla_A\\psi\\|_2^2 + \\int_X\\!\\left(|\\mu(\\psi)|^2 - \\frac{u^2}{24}\\right) + \\frac{1}{8}\\int_X R_g^+ u + \\frac{1}{24}\\int_X\\!\\left(u - \\frac{3}{2}R_g^-\\right)^2 \\ge 0",
+    "3 \\le \\int_H \\prod_{i=1}^4 \\chi_i \\le \\prod_{i=1}^4 \\left(\\int_{SU(2)} |\\chi_i|^4\\right)^{1/4} = (2^4)^{1/4} = 2 \\quad (\\text{contradiction})"
+  ],
+  "math_checks": [
+    {
+      "label": "yamabe_round_s4",
+      "expression": "round(8 * sqrt(6) * pi, 5)",
+      "expected_note": "Y(S^4) = +8*sqrt(6)*pi ~= 61.56239"
+    },
+    {
+      "label": "yamabe_exotic_x",
+      "expression": "round(-8 * sqrt(2) * pi, 5)",
+      "expected_note": "Y(X) = -8*sqrt(2)*pi ~= -35.54306"
+    },
+    {
+      "label": "lebrun_degree_4_formula",
+      "expression": "round(-4 * pi * sqrt(2 * 4), 5)",
+      "expected_note": "-4*pi*sqrt(2*d) at d = (K_S + D)^2 = 4 matches -8*sqrt(2)*pi"
+    },
+    {
+      "label": "kahler_einstein_volume",
+      "expression": "round(8 * pi**2, 5)",
+      "expected_note": "Vol(S \\ D, g_KE) = 8*pi^2 ~= 78.95684"
+    },
+    {
+      "label": "curvature_l2_floor",
+      "expression": "round((-4)**2 * 8 * pi**2, 5)",
+      "expected_note": "(-4)^2 * 8*pi^2 = 128*pi^2 ~= 1263.30936"
+    },
+    {
+      "label": "negative_l2_norm_ceiling",
+      "expression": "round(-sqrt(128 * pi**2), 5)",
+      "expected_note": "-sqrt(128*pi^2) = -8*sqrt(2)*pi ~= -35.54306"
+    },
+    {
+      "label": "lichnerowicz_defect_threshold",
+      "expression": "round(12 * pi**2 / (3 / 32), 5)",
+      "expected_note": "(3/32)*I - 12*pi^2 >= 0 implies I >= 128*pi^2 ~= 1263.30936"
+    },
+    {
+      "label": "su2_holder_fourth_moment_bound",
+      "expression": "round((2**4)**0.25, 5)",
+      "expected_note": "Product of four (int_{SU(2)} |chi|^4)^(1/4) factors equals 2 < 3"
+    }
+  ],
+  "palette": {
+    "background": "#0b0e14",
+    "card": "#0f172a",
+    "ink": "#faf9f5",
+    "cyan": "#38bdf8",
+    "coral": "#f97316",
+    "gold": "#eab308",
+    "emerald": "#34d399",
+    "violet": "#a78bfa",
+    "slate": "#94a3b8"
+  },
+  "acts": [
+    {
+      "act": 1,
+      "title": "Two Smooth Worlds on S^4",
+      "duration_seconds": 12.0,
+      "camera_move": "set_camera_orientation(phi=62*DEGREES, theta=-52*DEGREES) + ambient orbit",
+      "geometry": "Round cyan wireframe sphere S^4 at +61.56 above zero plane vs sheared coral-gold exotic sphere X pinned below -35.54 on a 3D Yamabe axis",
+      "equations": [
+        "Y(S^4) = +8\\sqrt{6}\\,\\pi \\approx +61.56, \\quad Y(X) = -8\\sqrt{2}\\,\\pi \\approx -35.54"
+      ],
+      "caption": "Homeomorphic to S^4, yet separated by a 97-unit gap in smooth Yamabe invariant."
+    },
+    {
+      "act": 2,
+      "title": "Kahler-Einstein Core and Four Torus Caps",
+      "duration_seconds": 12.5,
+      "camera_move": "move_camera(phi=58*DEGREES, theta=-36*DEGREES, zoom=0.92)",
+      "geometry": "Octagonal 3D hyperbolic core S \\ D ((K_S+D)^2 = 4, R = -4, Vol = 8*pi^2) sealed along 4 meridian necks by glowing emerald and gold Torus fillings",
+      "equations": [
+        "(K_S + D)^2 = 4, \\quad R_{\\mathrm{KE}} = -4, \\quad \\mathrm{Vol}(S \\setminus D) = 8\\pi^2"
+      ],
+      "caption": "Truncating 8 log-del-Pezzo ends and gluing 4 torus caps closes X into a homotopy 4-sphere."
+    },
+    {
+      "act": 3,
+      "title": "Exhaustion from Below: Supremum Unattained",
+      "duration_seconds": 11.5,
+      "camera_move": "move_camera(phi=64*DEGREES, theta=-60*DEGREES, zoom=0.90)",
+      "geometry": "Expanding Kahler-Einstein shells K_1, K_2, K_3 and a 3D trajectory Y(X, [g_j]) climbing asymptotically toward the coral ceiling -8*sqrt(2)*pi",
+      "equations": [
+        "\\int_{K_j} (R_g^-)^2\\,dV_g \\to 128\\pi^2 \\implies Y(X,[g_j]) \\nearrow -8\\sqrt{2}\\,\\pi"
+      ],
+      "caption": "Shrinking cap errors push Y(X, [g_j]) arbitrarily close to -8*sqrt(2)*pi from below."
+    },
+    {
+      "act": 4,
+      "title": "Degree-2 Monopole and the Six-Term Defect",
+      "duration_seconds": 12.5,
+      "camera_move": "move_camera(phi=60*DEGREES, theta=-44*DEGREES, zoom=0.90)",
+      "geometry": "Three coupled SU(2) bundle rings (count = 2 != 0 mod 3) beside six nonnegative 3D Lichnerowicz-Chern-Weil defect bars locking in 128*pi^2",
+      "equations": [
+        "\\frac{3}{32}\\int_X (R_g^-)^2\\,dV_g - 12\\pi^2 = \\sum_{k=1}^{6} T_k(A,\\psi) \\ge 0"
+      ],
+      "caption": "Mod-3 calibrated degree 2 forces a monopole on every metric g, proving Y(X) <= -8*sqrt(2)*pi."
+    },
+    {
+      "act": 5,
+      "title": "The 3 <= 2 Holonomy Contradiction",
+      "duration_seconds": 11.5,
+      "camera_move": "move_camera(phi=56*DEGREES, theta=-50*DEGREES, zoom=0.92)",
+      "geometry": "Three orthogonal parallel triplet arrows (I_3/3 -> dim 3) colliding against four linked SU(2) character rings whose Holder fourth-moment cap is 2",
+      "equations": [
+        "3 \\le \\int_H \\prod_{i=1}^4 \\chi_i \\le \\prod_{i=1}^4 \\left(\\int_{SU(2)}|\\chi_i|^4\\right)^{1/4} = 2"
+      ],
+      "caption": "Equality would force 3 parallel sections where SU(2)^4 holonomy permits at most 2."
+    },
+    {
+      "act": 6,
+      "title": "Lean 4 Verdict: Twin Conjectures Disproved",
+      "duration_seconds": 12.0,
+      "camera_move": "move_camera(phi=60*DEGREES, theta=-48*DEGREES, zoom=0.88)",
+      "geometry": "Twin 3D theorem pillars linking OAI.Yamabe.ExoticSphere to smooth_dimension_four_false and the b_2 = 0 Rosenberg counterexample",
+      "equations": [
+        "Y(X) = -8\\sqrt{2}\\,\\pi < 0 < +8\\sqrt{6}\\,\\pi = Y(S^4) \\implies \\neg\\,\\mathrm{SPC}_4"
+      ],
+      "caption": "Lean 4 derives smooth_dimension_four_false and refutes Rosenberg's Conjecture at b_2 = 0."
+    }
+  ],
+  "scene_class": "YamabeExoticSphereJourney",
+  "target_duration_seconds": 72.0
+}

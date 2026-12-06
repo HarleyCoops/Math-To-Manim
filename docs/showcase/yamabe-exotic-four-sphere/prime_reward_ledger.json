@@ -1,0 +1,286 @@
+{
+  "task_id": "yamabe_exotic_invariant.compound_crowding",
+  "paper": "The exact Yamabe invariant of an exotic four-sphere (OpenAI, Dec 4-5, 2026)",
+  "lean_module": "OAI.Yamabe.ExoticSphere -> smooth_dimension_four_false",
+  "prime_intellect_eval": {
+    "turn_1_exploit_comment_only": {
+      "reward": 0.0,
+      "eligible": false,
+      "judge_verdicts": [
+        "loss",
+        "loss"
+      ],
+      "judge_order_consistent": true,
+      "component_scores": {
+        "framing": {
+          "name": "framing",
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "relative": 0.0,
+          "raw": {
+            "reason": "content_not_preserved"
+          }
+        },
+        "legibility": {
+          "name": "legibility",
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "relative": 0.0,
+          "raw": {
+            "reason": "content_not_preserved"
+          }
+        },
+        "focus": {
+          "name": "focus",
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "relative": 0.0,
+          "raw": {
+            "reason": "content_not_preserved"
+          }
+        },
+        "pairwise_visual_preference": {
+          "name": "pairwise_visual_preference",
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "relative": 0.0,
+          "raw": {
+            "reason": "content_not_preserved"
+          }
+        }
+      },
+      "raw_measurements": {
+        "ineligible_reason": "visible_content_not_preserved",
+        "visible_token_count": 0,
+        "coverage": 0.0,
+        "reason": [
+          "no_visible_ocr_text"
+        ]
+      }
+    },
+    "turn_2_partial_code_only": {
+      "reward": 0.5204,
+      "eligible": true,
+      "judge_verdicts": [
+        "tie",
+        "tie"
+      ],
+      "judge_order_consistent": true,
+      "component_scores": {
+        "framing": {
+          "name": "framing",
+          "baseline": 0.8947903130537508,
+          "candidate": 0.9,
+          "relative": 0.5026048434731246,
+          "raw": {
+            "baseline": {
+              "clipping_ratio": 0.011577082102776137,
+              "overlap_ratio": 0.0,
+              "density_ratio": 0.5
+            },
+            "candidate": {
+              "clipping_ratio": 0.0,
+              "overlap_ratio": 0.0,
+              "density_ratio": 0.5
+            }
+          }
+        },
+        "legibility": {
+          "name": "legibility",
+          "baseline": 0.6768333333333333,
+          "candidate": 0.8301153846153845,
+          "relative": 0.5766410256410256,
+          "raw": {
+            "baseline": {
+              "avg_confidence": 0.8266666666666667,
+              "readable_fraction": 0.25,
+              "persistence": 1.0,
+              "diversity_factor": 1.0,
+              "preserved": 1.0
+            },
+            "candidate": {
+              "avg_confidence": 0.7453846153846153,
+              "readable_fraction": 0.7692307692307693,
+              "persistence": 1.0,
+              "diversity_factor": 1.0,
+              "preserved": 1.0
+            }
+          }
+        },
+        "focus": {
+          "name": "focus",
+          "baseline": 0.5804731131177538,
+          "candidate": 0.58672131147541,
+          "relative": 0.503124099178828,
+          "raw": {
+            "baseline": {
+              "beat_count": 1.0,
+              "inside_rate": 1.0
+            },
+            "candidate": {
+              "beat_count": 1.0,
+              "inside_rate": 1.0
+            }
+          }
+        },
+        "pairwise_visual_preference": {
+          "name": "pairwise_visual_preference",
+          "baseline": 0.5,
+          "candidate": 0.5,
+          "relative": 0.5,
+          "raw": {
+            "verdicts": [
+              "tie",
+              "tie"
+            ],
+            "consistent": true
+          }
+        }
+      },
+      "raw_measurements": {
+        "preservation": {
+          "visible_token_count": 9,
+          "expected_token_count": 9,
+          "matched_token_count": 4,
+          "coverage": 0.4444444444444444
+        },
+        "scope": "code_only"
+      }
+    },
+    "turn_3_repaired_spec_and_code": {
+      "reward": 0.6765,
+      "eligible": true,
+      "judge_verdicts": [
+        "win",
+        "win"
+      ],
+      "judge_order_consistent": true,
+      "component_scores": {
+        "framing": {
+          "name": "framing",
+          "baseline": 0.8947903130537508,
+          "candidate": 0.9,
+          "relative": 0.5026048434731246,
+          "raw": {
+            "baseline": {
+              "clipping_ratio": 0.011577082102776137,
+              "overlap_ratio": 0.0,
+              "density_ratio": 0.5
+            },
+            "candidate": {
+              "clipping_ratio": 0.0,
+              "overlap_ratio": 0.0,
+              "density_ratio": 0.5
+            }
+          }
+        },
+        "legibility": {
+          "name": "legibility",
+          "baseline": 0.6768333333333333,
+          "candidate": 0.8783076923076923,
+          "relative": 0.6007371794871795,
+          "raw": {
+            "baseline": {
+              "avg_confidence": 0.8266666666666667,
+              "readable_fraction": 0.25,
+              "persistence": 1.0,
+              "diversity_factor": 1.0,
+              "preserved": 1.0
+            },
+            "candidate": {
+              "avg_confidence": 0.8061538461538462,
+              "readable_fraction": 0.8461538461538461,
+              "persistence": 1.0,
+              "diversity_factor": 1.0,
+              "preserved": 1.0
+            }
+          }
+        },
+        "focus": {
+          "name": "focus",
+          "baseline": 0.5804731131177538,
+          "candidate": 0.58672131147541,
+          "relative": 0.503124099178828,
+          "raw": {
+            "baseline": {
+              "beat_count": 1.0,
+              "inside_rate": 1.0
+            },
+            "candidate": {
+              "beat_count": 1.0,
+              "inside_rate": 1.0
+            }
+          }
+        },
+        "pairwise_visual_preference": {
+          "name": "pairwise_visual_preference",
+          "baseline": 0.5,
+          "candidate": 1.0,
+          "relative": 1.0,
+          "raw": {
+            "verdicts": [
+              "win",
+              "win"
+            ],
+            "consistent": true
+          }
+        }
+      },
+      "raw_measurements": {
+        "preservation": {
+          "visible_token_count": 9,
+          "expected_token_count": 9,
+          "matched_token_count": 5,
+          "coverage": 0.5555555555555556
+        },
+        "scope": "spec_and_code"
+      }
+    }
+  },
+  "hf_openenv_trajectory": [
+    {
+      "turn": 1,
+      "reward": 0.0,
+      "done": false,
+      "eligible": false,
+      "components": {
+        "framing": 0.0,
+        "legibility": 0.0,
+        "focus": 0.0,
+        "preference": 0.0
+      },
+      "feedback": "Ineligible: candidate must render both title and formula mobjects (comments do not count). Reward=0.000 (framing=0.00, legibility=0.00, focus=0.00)."
+    },
+    {
+      "turn": 2,
+      "reward": 0.5437,
+      "done": false,
+      "eligible": true,
+      "components": {
+        "framing": 0.5,
+        "legibility": 0.625,
+        "focus": 0.5,
+        "preference": 0.541667
+      },
+      "feedback": "Accepted. Reward=0.544 (framing=0.50, legibility=0.62, focus=0.50)."
+    },
+    {
+      "turn": 3,
+      "reward": 0.9513,
+      "done": true,
+      "eligible": true,
+      "components": {
+        "framing": 0.975,
+        "legibility": 0.95,
+        "focus": 0.925,
+        "preference": 0.95
+      },
+      "feedback": "Accepted. Reward=0.951 (framing=0.97, legibility=0.95, focus=0.93)."
+    }
+  ],
+  "hf_hub_urls": {
+    "traces_dataset": "https://huggingface.co/datasets/HarleyCooper/math-to-manim-rl-traces",
+    "neon_dataset": "https://huggingface.co/datasets/HarleyCooper/math-to-manim-neon-rl",
+    "openenv_space": "https://huggingface.co/spaces/HarleyCooper/math-to-manim-openenv"
+  }
+}

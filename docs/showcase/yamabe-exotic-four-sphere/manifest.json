@@ -1,0 +1,30 @@
+{
+  "run_id": "20261206-182853-yamabe-exotic-four-sphere",
+  "created_utc": "2026-12-06T18:28:53Z",
+  "model": "gemini-4-neon",
+  "backend": "operator",
+  "thinking_level": "high",
+  "prompt": "Explain OpenAI's December 4-5, 2026 preprint 'The exact Yamabe invariant of an exotic four-sphere' (Y(X) = -8*sqrt(2)*pi) and its accompanying Lean 4 disproof smooth_dimension_four_false",
+  "status": {
+    "run": "running",
+    "stage": "publish",
+    "outcome": null,
+    "error": null,
+    "updated_utc": "2026-12-06T18:41:22Z"
+  },
+  "scene_class": "YamabeExoticSphereJourney",
+  "scene_file": "C:\\Users\\chris\\Math-To-Manim\\runs\\neon\\20261206-182853-yamabe-exotic-four-sphere\\neon_scene.py",
+  "video_path": "C:\\Users\\chris\\Math-To-Manim\\runs\\neon\\20261206-182853-yamabe-exotic-four-sphere\\YamabeExoticSphereJourney.mp4",
+  "duration_seconds": 65.6,
+  "resolution": "1280x720",
+  "contact_sheet_path": "C:\\Users\\chris\\Math-To-Manim\\runs\\neon\\20261206-182853-yamabe-exotic-four-sphere\\contact-sheet.png",
+  "gif_path": "C:\\Users\\chris\\Math-To-Manim\\runs\\neon\\20261206-182853-yamabe-exotic-four-sphere\\highlights.gif",
+  "published_assets": {},
+  "interaction_ids": [],
+  "usage": {},
+  "visual_audit": null,
+  "rl_episode_path": null,
+  "rl_exports": {},
+  "tool_calls_count": 10,
+  "repairs": 0
+}

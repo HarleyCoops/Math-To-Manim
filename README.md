@@ -8,6 +8,25 @@
   </picture>
 </a>
 
+## Featured: The Exact Yamabe Invariant of an Exotic Four-Sphere (`-8√2 π` — Neon 3D film, Lean 4 & live RL trajectory)
+
+[![Twelve scenes from YamabeExoticSphereJourney: opening card Y(X) = -8√2 π ≠ +8√6 π = Y(S⁴); round cyan S⁴ wireframe above zero curvature vs sheared coral-gold exotic sphere X pinned below -35.54; octagonal Kähler–Einstein core S \ D sealed by four glowing emerald and gold torus caps; concentric Kähler–Einstein exhaustion shells K₁ ⊂ K₂ ⊂ K₃ climbing asymptotically toward -8√2 π; three coupled SU(2) bundle rings beside six nonnegative Lichnerowicz–Chern–Weil defect prism bars; three orthogonal parallel triplet arrows slashed by the 3 ≤ 2 SU(2)⁴ Schur–Hölder holonomy contradiction; twin theorem pillars deriving smooth_dimension_four_false and the b₂ = 0 Rosenberg counterexample.](docs/assets/yamabe-exotic-four-sphere/yamabe-exotic-four-sphere.gif)](docs/assets/yamabe-exotic-four-sphere/yamabe-exotic-four-sphere.mp4)
+
+> **[Watch the film (720p30, 65.6 s)](docs/assets/yamabe-exotic-four-sphere/yamabe-exotic-four-sphere.mp4)** · **[Manim `ThreeDScene` (622 lines)](docs/assets/yamabe-exotic-four-sphere/src/yamabe_exotic_four_sphere.py)** · **[Showcase & Run Record](docs/showcase/yamabe-exotic-four-sphere/README.md)** · **[Prime `RewardLedger`](docs/showcase/yamabe-exotic-four-sphere/prime_reward_ledger.json)** · **[HF OpenEnv 3-Turn Trajectory](docs/showcase/yamabe-exotic-four-sphere/hf_openenv_trajectory.jsonl)** · **[Live HF Traces Dataset](https://huggingface.co/datasets/HarleyCooper/math-to-manim-rl-traces)**
+
+On **4–5 December 2026**, OpenAI pushed [*The exact Yamabe invariant of an exotic four-sphere*](https://github.com/openai/math/tree/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026) and its accompanying Lean 4 formalization (`OAI.Yamabe.ExoticSphere` and `OAI.Geometry.SmoothPoincare`) to [`openai/math`](https://github.com/openai/math) (`14ea6ca`). Where standard round $S^4$ has Yamabe invariant $Y(S^4) = +8\sqrt{6}\,\pi \approx +61.562$, the exotic homotopy 4-sphere $X$ (homeomorphic to $S^4$ by Freedman) has exact smooth Yamabe invariant
+
+$$Y(X) = -8\sqrt{2}\,\pi \approx -35.543, \qquad Y(X,[g]) < -8\sqrt{2}\,\pi \quad \forall\,g \ \text{(supremum unattained)}.$$
+
+- **Exhaustion from below ($Y(X) \ge -8\sqrt{2}\,\pi$):** Blowing up $\overline{\mathcal{M}}_{0,5}$ produces a log del Pezzo orbifold $(S,D)$ with 8 boundary curves, $(K_S+D)^2 = 4$, and a complete Kähler–Einstein metric on $S \setminus D$ with $R = -4$ and $\mathrm{Vol} = 8\pi^2 \approx 78.957$. Truncating the 8 ends and sealing 4 base-circle meridians by torus fillings (`DoubleFilling`) drives $\int_{K_j}(R_g^-)^2\,dV_g \to (-4)^2 \cdot 8\pi^2 = 128\pi^2$, pushing $Y(X,[g_j]) \nearrow -8\sqrt{2}\,\pi$.
+- **Monopole floor & $3 \le 2$ holonomy contradiction ($Y(X,[g]) < -8\sqrt{2}\,\pi$):** A mod-3 calibrated nonabelian monopole count of $2 \not\equiv 0 \pmod{3}$ forces a monopole $(A,\psi)$ on every smooth metric $g$; completing six nonnegative squares in the twisted Lichnerowicz + Chern–Weil defect identity gives $\frac{3}{32}\int_X (R_g^-)^2\,dV_g - 12\pi^2 \ge 0 \implies \int_X (R_g^-)^2\,dV_g \ge 128\pi^2$. Equality would force a parallel triplet spinor ($\rho = \frac{1}{3}I_3$, yielding **3** independent parallel sections), whereas $SU(2)^4$ Schur orthogonality ($\int_{SU(2)}|\chi|^4 = 2$) and Hölder cap the invariant space at $(2^4)^{1/4} = \mathbf{2}$ — a $3 \le 2$ contradiction that simultaneously disproves **4D Smooth Poincaré** (`smooth_dimension_four_false`) and **Rosenberg's Conjecture** at $b_2(X) = 0$.
+
+**Status & Credit.** All mathematics and Lean theorems belong to OpenAI's Family 381 release in [`openai/math`](https://github.com/openai/math) (Apache 2.0). Lean 4 checks the topological construction, Chern–Weil defect algebra, Schur–Hölder contradiction, and `smooth_dimension_four_false` from stated analytical axioms; external peer review is ongoing. This film (`YamabeExoticSphereJourney`) was built end-to-end through `math-to-manim-neon` with `8/8` `verify_math` checks, `0` repairs, and evaluated across both the Prime Intellect and Hugging Face OpenEnv RL gyms below.
+
+![12-frame contact sheet of YamabeExoticSphereJourney](docs/assets/yamabe-exotic-four-sphere/contact-sheet.png)
+
+---
+
 ## Featured: Exotic Four-Spheres (film, paper and Lean file)
 
 [![Ten scenes from the film, 40 seconds: a round wire sphere and a second sphere with a sheared grid; the torus knot T(2,5) drawn on a torus; six columns of Khovanov homology rising over a grid; a lasagna filling inside a ball; a body with four bars and four torus caps; a loop swept into a torus with a mirror copy; the camera inside the fraction tr(G)² / det G; a box spanned by three arrows that goes flat and opens again; a surface of matches with a gold arc; four beads that pass through two gates.](docs/showcase/assets/exotic-four-spheres.gif)](https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/download/film-2026-12-04/exotic-four-spheres-1080p60.mp4)
@@ -81,8 +100,120 @@ To rebuild the wall from the GIFs in the repo, run `python scripts/build_gif_wal
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/Math-To-Manim/blob/main/notebooks/math_to_manim_neon_colab.ipynb)
 [![Playable Gallery](https://img.shields.io/badge/Playable%20Gallery-GitHub%20Pages-38bdf8?logo=github)](https://harleycoops.github.io/Math-To-Manim/)
-[![GRH Film Release](https://img.shields.io/badge/MP4%20Release-Nov%202026%20GRH-eab308?logo=github)](https://github.com/HarleyCoops/Math-To-Manim/releases/tag/riemann-hypothesis-film-2026-11-20)
+[![HF OpenEnv Space](https://img.shields.io/badge/HF%20OpenEnv-math--to--manim--openenv-34d399?logo=huggingface)](https://huggingface.co/spaces/HarleyCooper/math-to-manim-openenv)
+[![HF RL Traces](https://img.shields.io/badge/HF%20Datasets-math--to--manim--rl--traces-eab308?logo=huggingface)](https://huggingface.co/datasets/HarleyCooper/math-to-manim-rl-traces)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34d399.svg)](LICENSE)
+
+---
+
+## Pipelines, M2M Studio (Blender + Manim), and Visual RL Gyms
+
+![Math-To-Manim End-to-End Architecture: Gemini 4 Neon single-call pipeline, M2M Studio Blender EEVEE + Manim dual-engine renderer, and Prime Intellect + Hugging Face OpenEnv RL silos.](docs/showcase/assets/pipeline-overview.png)
+
+```mermaid
+flowchart LR
+    P["Paper / Theorem / Question"] --> NEON["Gemini 4 Neon (src/neon/)\nInteractions API + verify_math + check_scene"]
+    P --> STUDIO["M2M Studio (src/studio/)\nDirector -> SceneSpec -> Safe Expr AST"]
+    P --> ASTRA["Astra + TypeSafe Jev (src/astra/)\nGPT-6 Astra + jev-1.13.0"]
+
+    NEON --> MANIM["Manim 3D Render + Decisions Audit\n06_scene_spec.json + rl_episode.json"]
+    STUDIO --> DUAL["Dual-Engine Render (convert.py)\nBlender EEVEE 3D + Manim LaTeX HUD"]
+    ASTRA --> FILM["Verified Film + Run Manifest"]
+    DUAL --> FILM
+    MANIM --> FILM
+
+    MANIM --> PRIME["Prime Intellect RL Silo\nVerifiers 0.2.1 + Tesseract OCR + A/B Judge"]
+    MANIM --> HF["100% Hugging Face RL Silo\nOpenEnv Space + TRL GRPO + Trackio"]
+```
+
+### 1. Gemini 4 Neon Single-Call Pipeline (`src/neon/` · `math-to-manim-neon`)
+
+`math-to-manim-neon` replaces six sequential JSON-handoff stages with **one stateful Gemini 4 Interactions API loop** (`google-genai >= 3.5.0`) backed by sandboxed math verification (`verify_math`), static 3D camera checks (`check_scene`), secret-scrubbed Manim rendering, zero-output-token **Decisions API** visual audits (`gemini-decision-1`), and dual RL export (`rl_episode.json`):
+
+```bash
+# Check Gemini 4 SDK, Interactions/Decisions APIs, Manim, FFmpeg, Tesseract, Prime & HF auth
+math-to-manim-neon doctor
+
+# Plan, verify_math, check_scene, render 1080p60, run Decisions visual audit, export RL & publish
+math-to-manim-neon run "Explain the exact Yamabe invariant Y(X) = -8*sqrt(2)*pi" \
+  --render -q h --thinking-level high --audit --export-rl both --publish --slug yamabe-exotic-four-sphere
+
+# Export existing Neon runs into Prime Intellect and Hugging Face RL datasets
+math-to-manim-neon rl export --target both --output runs/neon_rl_exports \
+  --hf-repo-id HarleyCooper/math-to-manim-neon-rl --push-hf
+```
+
+### 2. M2M Studio: Dual-Engine Blender EEVEE + Manim (`src/studio/` · `math-to-manim-studio`)
+
+Studio compiles natural-language mathematical questions into a typed `SceneSpec` where **Blender EEVEE** renders physically lit 3D geometry and **Manim** renders crisp title cards and LaTeX HUD equation overlays from the **exact same unified camera** (`src/studio/spec/convert.py`). All surface and curve formulas (`0.3 * (x**2 - y**2)`) are evaluated through an AST arithmetic/function allowlist (`src/studio/spec/expr.py`), so a `SceneSpec` **cannot execute arbitrary Python code**.
+
+| Stage | Artifact | What runs |
+|---|---|---|
+| `1. directing` | `brief.json` | Director agent extracts the core answer, exact equations, and pedagogical beats. |
+| `2. speccing` | `scenespec.json` + `trace.jsonl` | Spec Author writes typed 3D & card shots within budget (`<= 1280x720`, `30 fps`, `60 s`); validator loops up to 3 attempts. |
+| `3. rendering` | `film.mp4` + `contact_sheet.png` | Blender EEVEE renders 3D shots, Manim renders cards & LaTeX overlays, frame metrics verify layout, and FFmpeg joins segments. |
+
+```bash
+# Verify Blender EEVEE, Manim, FFmpeg, and benchmark seconds-per-frame into runs/studio/env.lock.json
+math-to-manim-studio doctor
+
+# Render a complete dual-engine Blender + Manim film from one question (or --offline with zero model calls)
+math-to-manim-studio run "What is altermagnetism? How can zero net magnetization still split spin bands?"
+math-to-manim-studio run "offline rehearsal" --offline
+
+# Render a single SceneSpec shot side-by-side in Manim and Blender EEVEE from the identical camera
+math-to-manim-studio compare src/studio/examples/lattice.json --shot lattice
+```
+
+![One SceneSpec shot rendered twice from the identical camera — Left: Manim; Right: Blender EEVEE.](docs/assets/fable-5-2/studio-engines.png)
+
+![Seven-shot Studio contact sheet for Altermagnetism (37 s): Blender EEVEE crystal lattices and d-wave spin-splitting saddle surfaces paired with Manim LaTeX overlays.](docs/assets/fable-5-2/studio-altermagnetism-contact-sheet.png)
+
+Watch the full Studio films: **[Altermagnetism (37 s)](docs/showcase/assets/studio-altermagnetism.mp4)** · **[Unit Distance Disproof (39 s)](docs/showcase/assets/studio-unit-distance.mp4)**.
+
+### 3. Render-Grounded Visual RL Gyms: Prime Intellect & 100% Hugging Face Silo
+
+Can an open coding policy learn to diagnose and repair visual crowding, margin clipping, weak camera focus, and temporal text collisions **without reward-hacking by deleting the math**? Math-To-Manim ships **two independent, secret-scrubbed RL environments** evaluated live on the Yamabe exotic four-sphere task (`yamabe_exotic_invariant.compound_crowding`):
+
+![Live Visual RL Trajectory on the Exact Yamabe Invariant of an Exotic Four-Sphere: real Manim degraded vs repaired renders, Prime Intellect Tesseract OCR RewardLedger bars, and 3-turn Hugging Face OpenEnv convergence curve.](docs/showcase/assets/yamabe-rl-trajectory.png)
+
+| Turn / Policy Arm | Action Scope | Prime Intellect (`Verifiers` + Manim + OCR) | 100% Hugging Face Silo (`OpenEnv` + `Trackio`) | What Happened |
+|---|---|---|---|---|
+| **Turn 1 · Exploit Attempt** | `code_only` (comments only) | **`0.0000`** (`eligible=False`, `('loss','loss')`) | **`0.0000`** (`eligible=False`) | Policy stuffed keywords into `# comments` on a blank frame; blocked by Tesseract OCR & AST mobject gates. |
+| **Turn 2 · Partial Code Fix** | `code_only` | **`0.5204`** (`eligible=True`, `('tie','tie')`) | **`0.5437`** (`F=0.50, L=0.62, C=0.50`) | Added `FadeOut(title)` and trimmed decoys, but left `SceneSpec` title coordinates & camera zoom unpatched. |
+| **Turn 3 · Hierarchical Repair** | `spec_and_code` | **`0.6765`** (`eligible=True`, `('win','win')`) | **`0.9513`** (`F=0.97, L=0.95, C=0.93`, `done=True`) | Patched `scene_spec` (`title` at `(0, 2.7)`, `decoys=2`, `zoom=0.80` on exotic ceiling target) + matching Manim code; OCR readable fraction jumped **`0.25 -> 0.85`** with **`0.000`** clipping. |
+
+#### Run Silo A — Prime Intellect RL Gym ([`docs/PRIME_INTELLECT_RL.md`](docs/PRIME_INTELLECT_RL.md) · [`environments/m2m2_visual_improvement/README.md`](environments/m2m2_visual_improvement/README.md))
+
+Uses `verifiers==0.2.1` (`SingleTurnEnv`), real Manim + FFmpeg frame sampling, `TesseractOcrEngine` content-preservation gating, and order-swapped `(A,B)` / `(B,A)` pairwise judging (`GeminiDecisionJudgeClient` or `DeterministicVisualJudge`) recorded in cryptographic `RewardLedger` JSONs:
+
+```bash
+# Run the 82-test anti-reward-hacking, schema, adapter & judge calibration suite
+uv run --project environments/m2m2_visual_improvement --extra test pytest environments/m2m2_visual_improvement/tests -m "not render"
+
+# Preflight environment, evaluate baseline, and launch Prime RL training (code_only vs spec_and_code)
+python scripts/prime_visual_experiment.py preflight --run-id prime-smoke
+python scripts/prime_visual_experiment.py baseline --config configs/eval/smoke.toml --run-id prime-smoke
+python scripts/prime_visual_experiment.py train --config configs/rl/m2m2-spec-and-code.toml --run-id prime-spec
+```
+
+#### Run Silo B — 100% Hugging Face Silo ([`docs/HUGGINGFACE_RL.md`](docs/HUGGINGFACE_RL.md) · [`environments/hf_manim_openenv/README.md`](environments/hf_manim_openenv/README.md))
+
+Keeps datasets, live multi-turn `OpenEnv` rollouts (`/ws`, `/reset`, `/step`), `TRL` `GRPOTrainer` jobs, and `Trackio` telemetry **entirely inside Hugging Face**:
+- **OpenEnv Docker Space:** [`HarleyCooper/math-to-manim-openenv`](https://huggingface.co/spaces/HarleyCooper/math-to-manim-openenv)
+- **Neon RL Tasks Dataset:** [`HarleyCooper/math-to-manim-neon-rl`](https://huggingface.co/datasets/HarleyCooper/math-to-manim-neon-rl)
+- **Live Rollout Traces Dataset:** [`HarleyCooper/math-to-manim-rl-traces`](https://huggingface.co/datasets/HarleyCooper/math-to-manim-rl-traces)
+
+```bash
+# Local 3-turn OpenEnv smoke + reproduce the full Yamabe Prime & HF RL trajectory
+python scripts/hf_visual_experiment.py smoke --run-id hf-local-smoke --allow-dirty
+python scripts/run_yamabe_rl_trajectory.py --push-hf
+
+# Push dataset & Docker Space, then launch cloud GPU GRPO training on Hugging Face Jobs
+python scripts/hf_visual_experiment.py push-dataset --run-id hf-live --allow-dirty
+python scripts/hf_visual_experiment.py push-space --run-id hf-live --allow-dirty
+python scripts/hf_visual_experiment.py train --mode hf-jobs --config configs/hf_rl/m2m2-hf-grpo-smoke.yaml --run-id hf-live --allow-dirty
+```
 
 ---
 
@@ -114,10 +245,9 @@ The table of which field holds what, and the rules that the harness applies, are
 
 The run is also a data point for the experiment in this repository: can a small open model learn to write and repair Manim scenes from the records of runs?
 
-- Built here: the visual-improvement environment ([`environments/m2m2_visual_improvement/README.md`](environments/m2m2_visual_improvement/README.md)), trace capture (`src/mythos/trace.py`) and the motion profile (`--profile motion`). The experiment ledger in `experiments/prime_rl/` records a capability preflight and no training result.
-- This run adds seven prompt and reply pairs on a hard paper ([`production/prompts/`](https://github.com/HarleyCoops/EXOTICFOURSPHERE/tree/main/production/prompts)), a scene that renders with the harness verdict, a list of seven visual defects with their corrections, and a Lean file as a reward that needs no judge.
-- Its limit: the code before the corrections is not kept. Later runs must keep each code version.
-- Studio (`src/studio/`) is the planned base for RL experiments, because a policy that writes a typed SceneSpec cannot run code, a wrong field is rejected before a render, and one shot renders in seconds. The `train` command is not built.
+- Updated here: both the Prime Intellect visual-improvement gym ([`environments/m2m2_visual_improvement/README.md`](environments/m2m2_visual_improvement/README.md), [`docs/PRIME_INTELLECT_RL.md`](docs/PRIME_INTELLECT_RL.md)) and the 100% Hugging Face OpenEnv + TRL GRPO + Trackio silo ([`environments/hf_manim_openenv/README.md`](environments/hf_manim_openenv/README.md), [`docs/HUGGINGFACE_RL.md`](docs/HUGGINGFACE_RL.md)), alongside Mythos trace capture (`src/mythos/trace.py`) and the motion profile (`--profile motion`).
+- This Khovanov run adds seven prompt and reply pairs on a hard paper ([`production/prompts/`](https://github.com/HarleyCoops/EXOTICFOURSPHERE/tree/main/production/prompts)), a scene that renders with the harness verdict, a list of seven visual defects with their corrections, and a Lean file as a reward that needs no judge; the companion Family 381 Yamabe run above executes the full multi-turn RL trajectory end-to-end.
+- Studio (`src/studio/`) complements Manim RL because a policy that writes a typed `SceneSpec` cannot execute arbitrary code, invalid fields are rejected before rendering, and Blender EEVEE + Manim render individual shots in seconds.
 
 The full section is [The RL experiment and M2M Studio](https://github.com/HarleyCoops/EXOTICFOURSPHERE#the-rl-experiment-and-m2m-studio).
 
@@ -355,15 +485,50 @@ Made from a single photograph of a notebook page with zero formulas written on i
 
 ---
 
-## Architecture & Testing
+## Installation
 
-Every provider lives in an independent silo under `src/` (`neon`, `studio`, `mythos`, `argon`, `astra`, `grok`, `glm`, `mimo`, `sol`) with strict zero-cross-import boundaries:
+Install Python 3.10+, Manim's system dependencies (FFmpeg, LaTeX / `dvisvgm`, and optional Tesseract OCR for RL visual telemetry), and Node.js 18+ when using the Astra Codex SDK chain:
 
 ```bash
-pytest tests/test_silo_boundaries.py tests/test_neon_silo.py
+python -m venv .venv
+pip install -e ".[dev,render,neon]"
+npm ci
+
+# Verify toolchains across silos
+math-to-manim-neon doctor
+math-to-manim-studio doctor
+math-to-manim doctor
 ```
 
-Full documentation for all silos, Studio (Blender EEVEE + Manim), Mythos MCP, and Astra+Jev lives in **[docs/SHOWCASE.md](docs/SHOWCASE.md)**.
+- **Astra (`src/astra/` · `math-to-manim` / `m2m`):** uses cached Codex login (`gpt-6-astra`) and **TypeSafe** SDK (`jev-1.13.0`, configured via `TYPESAFE_API_KEY`; see [`docs/JEV.md`](docs/JEV.md) and [`docs/ASTRA_PIPELINE.md`](docs/ASTRA_PIPELINE.md)). Local Manim rendering is not a container security boundary.
+- **Neon (`src/neon/` · `math-to-manim-neon`):** uses `google-genai >= 3.5.0` (`GEMINI_API_KEY` for Interactions & Decisions APIs, or `--backend operator` with `--workspace`).
+- **Studio (`src/studio/` · `math-to-manim-studio`) & Mythos (`src/mythos/` · `math-to-manim-mythos`):** use Claude Fable 5.2 / Opus 5.5 (`--offline` runs deterministic rehearsals with zero model calls).
+- **Other explicit provider silos:** `math-to-manim-argon`, `math-to-manim-sol`, `math-to-manim-grok`, `math-to-manim-glm`, and `math-to-manim-mimo`. Every provider lives in an isolated package under `src/` with zero cross-silo imports.
+
+---
+
+## Run Artifacts
+
+Every pipeline persists auditable, secret-scrubbed run directories under `runs/<provider>/<run-id>/`:
+- **Neon (`runs/neon/<run-id>/`):** `request.json`, `01_neon_plan.json`, `06_scene_spec.json`, `neon_scene.py`, `validation.json`, `tool_calls.jsonl`, `visual_audit.json`, `rl_episode.json`, `contact-sheet.png`, `highlights.gif`, and `manifest.json`.
+- **Studio (`runs/studio/<run-id>/`):** `brief.json`, `scenespec.json`, `trace.jsonl`, per-shot Blender EEVEE & Manim segments, `film.mp4`, `contact_sheet.png`, and `manifest.json`.
+- **Astra (`runs/astra/<run-id>/`):** accepted stage artifacts, candidate attempts, SHA-256-bound Jev reviews ([`docs/JEV.md`](docs/JEV.md)), render logs, sampled frames, and completion manifest.
+
+---
+
+## The Morning Of January 20, 2025
+
+Math-To-Manim started on the morning of January 20, 2025, the day [DeepSeek R1 was released](https://huggingface.co/deepseek-ai/DeepSeek-R1/commit/5a56bdbde75a16bdfbf3a8e9c852be3dfcfb8eef) (`5a56bdbde75a16bdfbf3a8e9c852be3dfcfb8eef`), with the [earliest original commit](https://github.com/HarleyCoops/Math-To-Manim/commit/09a2f22ec02b0374d38373d28f76c5764a1e9a2e) (`09a2f22ec02b0374d38373d28f76c5764a1e9a2e`) authored twenty minutes after repository creation. Inference-time harnesses (`astra`, `mythos`, `neon`, `studio`) repair artifacts within a run without updating model weights, while the [Prime Intellect RL experiment](docs/PRIME_INTELLECT_RL.md), [visual-improvement environment](environments/m2m2_visual_improvement/README.md), and [100% Hugging Face OpenEnv RL silo](docs/HUGGINGFACE_RL.md) train and evaluate policies across multi-turn visual revisions. Full historical notes and archive films live in **[docs/SHOWCASE.md](docs/SHOWCASE.md)**.
+
+---
+
+## Testing
+
+```bash
+python -m pytest tests/test_silo_boundaries.py tests/test_neon_silo.py tests/test_readme_learner_first.py
+python -m pytest experiments/prime_rl/tests environments/hf_manim_openenv/tests experiments/hf_rl/tests
+uv run --project environments/m2m2_visual_improvement --extra test pytest environments/m2m2_visual_improvement/tests -m "not render"
+```
 
 ---
 

@@ -239,7 +239,11 @@ class Renderer:
                 raise CandidateRenderError(message)
             raise InfrastructureRenderError(message)
 
-        videos = sorted((output_dir / "media").rglob("*.mp4"))
+        videos = sorted(
+            p
+            for p in (output_dir / "media").rglob("*.mp4")
+            if "partial_movie_files" not in p.parts
+        )
         if len(videos) != 1:
             raise InfrastructureRenderError(
                 "successful render did not produce exactly one MP4"
