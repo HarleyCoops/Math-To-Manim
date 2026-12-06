@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Literal, Mapping
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from prime import DEFAULT_ENVIRONMENT_ID, DEFAULT_EVAL_MODEL, DEFAULT_MODEL
 
@@ -39,31 +39,38 @@ def utc_now() -> str:
 
 class PrerequisiteNode(BaseModel):
     concept: str
-    why_needed: str
+    why_needed: str = ""
     depends_on: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _coerce_str(cls, val: Any) -> Any:
+        if isinstance(val, str):
+            return {"concept": val, "why_needed": ""}
+        return val
 
 
 class MathCheck(BaseModel):
-    label: str
-    expression: str
+    label: str = "check"
+    expression: str = ""
     expected_note: str = ""
 
 
 class VisualAct(BaseModel):
-    act: int
-    title: str
-    duration_seconds: float
-    camera_move: str
-    geometry: str
+    act: int = 1
+    title: str = "Act"
+    duration_seconds: float = 8.0
+    camera_move: str = "set_camera_orientation"
+    geometry: str = "ThreeDScene geometry"
     equations: list[str] = Field(default_factory=list)
-    caption: str
+    caption: str = ""
 
 
 class PrimePlan(BaseModel):
-    title: str
-    slug: str
-    subtitle: str
-    core_thesis: str
+    title: str = "Prime Mathematical Film"
+    slug: str = "prime-math-film"
+    subtitle: str = ""
+    core_thesis: str = ""
     verification_status: str = ""
     prerequisites: list[PrerequisiteNode] = Field(default_factory=list)
     key_formulas: list[str] = Field(default_factory=list)
@@ -116,24 +123,24 @@ class PrimeEvalReport(BaseModel):
 
 
 class PrimeTraceDocument(BaseModel):
-    """Secret-free trace document satisfying `prime_traces.SupportsToRecord`."""
+    """Secret-free `verifiers.v1.Trace` wire document accepted by `prime traces upload`."""
 
-    schema_version: int = 1
-    trace_id: str
-    episode_id: str
-    run_id: str
-    environment_id: str = DEFAULT_ENVIRONMENT_ID
-    task_id: str
-    agent_name: str = "math-to-manim-prime"
-    created_at: str = Field(default_factory=utc_now)
-    model: dict[str, str | None] = Field(default_factory=lambda: {"provider": "prime-inference", "id": DEFAULT_MODEL})
-    score: dict[str, float | str | None] = Field(default_factory=lambda: {"reward": None, "outcome": None})
-    execution: dict[str, bool] = Field(default_factory=lambda: {"has_error": False, "is_truncated": False})
-    duration_ms: int = 0
-    total_tokens: int = 0
+    version: int = 1
+    id: str
+    attempt: int = 1
+    verifiers: dict[str, str | None] = Field(default_factory=lambda: {"version": "0.5.0", "commit": None})
+    task: dict[str, Any]
+    run: dict[str, Any]
+    agent: dict[str, Any]
+    tools: list[dict[str, Any]] = Field(default_factory=list)
     nodes: list[dict[str, Any]] = Field(default_factory=list)
     calls: list[dict[str, Any]] = Field(default_factory=list)
-    context: dict[str, str] = Field(default_factory=dict)
+    rewards: dict[str, dict[str, float] | None] = Field(default_factory=dict)
+    metrics: dict[str, float | None] = Field(default_factory=dict)
+    info: dict[str, Any] = Field(default_factory=dict)
+    is_completed: bool = True
+    ok: bool = True
+    timing: dict[str, Any] = Field(default_factory=dict)
 
     def to_record(self) -> Mapping[str, Any]:
         return self.model_dump(mode="json")

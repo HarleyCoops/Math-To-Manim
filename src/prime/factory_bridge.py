@@ -144,7 +144,10 @@ def write_factory_artifacts(
     ep_path = run_dir / RL_EPISODE_FILE
     ep_path.write_text(json.dumps(episode_payload, indent=2), encoding="utf-8")
 
-    # Build Prime Traces JSONL document (`prime traces upload` compatible)
+    import time
+
+    now_ts = time.time()
+    dur_s = max(0.01, float(duration_ms) / 1000.0)
     nodes: list[dict[str, Any]] = []
     raw_msgs = messages or [
         {"role": "user", "content": _redact(manifest.prompt)},
@@ -153,36 +156,65 @@ def write_factory_artifacts(
     for idx, msg in enumerate(raw_msgs):
         nodes.append(
             {
-                "node_idx": idx,
-                "parent_idx": idx - 1 if idx > 0 else None,
-                "sampled": msg.get("role") == "assistant",
+                "parent": idx - 1 if idx > 0 else None,
                 "message": {
-                    "role": msg.get("role"),
+                    "role": msg.get("role", "assistant"),
                     "content": _redact(str(msg.get("content") or "")),
-                    "tool_calls": msg.get("tool_calls"),
-                    "tool_call_id": msg.get("tool_call_id"),
-                    "name": msg.get("name"),
                 },
+                "token_ids": [],
+                "mask": [],
             }
         )
 
+    wire_calls = [
+        {
+            "node": c.get("node_idx", 1),
+            "model": c.get("model", manifest.model),
+            "endpoint": "/chat/completions",
+            "finish_reason": c.get("finish_reason") or "stop",
+            "time": {
+                "start": float(c.get("time_start", now_ts - dur_s)),
+                "end": float(c.get("time_end", now_ts)),
+            },
+        }
+        for c in (calls or [{"node_idx": len(nodes) - 1, "model": manifest.model, "finish_reason": "stop"}])
+    ]
+
     trace_doc = PrimeTraceDocument(
-        trace_id=f"tr-{_sha256_text(manifest.run_id)[:24]}",
-        episode_id=f"ep-{_sha256_text(manifest.run_id + ':ep')[:20]}",
-        run_id=manifest.run_id,
-        environment_id=DEFAULT_ENVIRONMENT_ID,
-        task_id=plan.slug,
-        model={"provider": "prime-inference", "id": manifest.model},
-        score={"reward": reward_est, "outcome": manifest.status.outcome},
-        execution={"has_error": manifest.status.run == "failed", "is_truncated": False},
-        duration_ms=max(0, int(duration_ms)),
-        total_tokens=int((manifest.usage or {}).get("total_tokens", 0) or 0),
+        version=1,
+        id=_sha256_text(manifest.run_id)[:32],
+        attempt=1,
+        task={
+            "type": "VisualTask",
+            "data": {"prompt": _redact(manifest.prompt), "slug": plan.slug},
+            "key": plan.slug,
+        },
+        run={"type": "eval", "id": manifest.run_id, "name": f"math-to-manim-prime:{plan.slug}"},
+        agent={
+            "config": {"model": manifest.model},
+            "name": "math-to-manim-prime",
+            "trainable": True,
+        },
         nodes=nodes,
-        calls=calls or [],
-        context={
-            "silo": "prime",
-            "backend": manifest.backend,
-            "render_runtime": manifest.render_runtime,
+        calls=wire_calls,
+        rewards={"visual_improvement": {"score": float(reward_est), "weight": 1.0}} if reward_est is not None else {},
+        metrics={"duration_seconds": manifest.duration_seconds},
+        info={"environment_id": DEFAULT_ENVIRONMENT_ID, "backend": manifest.backend, "runtime": manifest.render_runtime},
+        is_completed=manifest.status.run == "completed",
+        ok=manifest.status.run == "completed",
+        timing={
+            "start": now_ts - dur_s,
+            "boot": {"start": 0.0, "end": 0.0},
+            "setup": {"start": 0.0, "end": 0.0},
+            "agent": {
+                "start": now_ts - dur_s,
+                "end": now_ts,
+                "model": {"duration": dur_s * 0.5},
+                "harness": {"duration": dur_s * 0.5},
+                "checkpoint": {"duration": 0.0},
+            },
+            "finalize": {"start": 0.0, "end": 0.0},
+            "scoring": {"start": 0.0, "end": 0.0},
         },
     )
     traces_path = run_dir / PRIME_TRACES_FILE

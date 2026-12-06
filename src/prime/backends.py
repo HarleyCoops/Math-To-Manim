@@ -329,24 +329,21 @@ class PrimeInferenceBackend:
         payload = {
             "model": eval_model,
             "state": telemetry_text,
-            "questions": [
-                {
-                    "id": "math_verified",
+            "questions": {
+                "math_verified": {
                     "type": "boolean",
                     "instructions": "Do all verify_math numerical checks and core formulas pass without contradiction?",
                 },
-                {
-                    "id": "camera_discipline",
+                "camera_discipline": {
                     "type": "boolean",
                     "instructions": "Does the ThreeDScene pass static camera and fixed-in-frame HUD checks with zero errors?",
                 },
-                {
-                    "id": "pedagogical_clarity",
+                "pedagogical_clarity": {
                     "type": "score",
                     "instructions": "Rate the pedagogical structure and act progression described in the text state.",
-                    "labels": ["Poor", "Fair", "Good", "Excellent"],
+                    "criteria": ["Poor", "Fair", "Good", "Excellent"],
                 },
-            ],
+            },
         }
         url = f"{self.inference_url}/evaluations"
         resp = self._client.post(url, json=payload)

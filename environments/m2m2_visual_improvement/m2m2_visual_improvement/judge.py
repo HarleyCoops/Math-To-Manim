@@ -182,14 +182,13 @@ class PrimeEvaluationJudgeClient:
         payload = {
             "model": self.model,
             "state": state_text,
-            "questions": [
-                {
-                    "id": "preferred",
+            "questions": {
+                "preferred": {
                     "type": "choice",
                     "instructions": "Based strictly on the text telemetry summary, which sheet shows stronger visual contrast and clarity?",
-                    "options": {"A": "Sheet A", "B": "Sheet B", "tie": "Equivalent"},
+                    "criteria": {"A": "Sheet A", "B": "Sheet B", "tie": "Equivalent"},
                 }
-            ],
+            },
         }
         try:
             client = self._http_client or httpx.Client(
