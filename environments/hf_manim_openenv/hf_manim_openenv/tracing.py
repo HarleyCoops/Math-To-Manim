@@ -103,16 +103,17 @@ class HFTraceSink:
                 rows.append(TraceRecord.model_validate_json(line))
         return rows
 
-    def push_to_hub(self, *, private: bool = False) -> str:
+    def push_to_hub(self, *, private: bool = False, run_id: str | None = None) -> str:
         from huggingface_hub import HfApi
 
+        rid = run_id or self.output_dir.name or "latest"
         api = HfApi()
         api.create_repo(repo_id=self.dataset_repo_id, repo_type="dataset", private=private, exist_ok=True)
         api.upload_file(
             path_or_fileobj=str(self.jsonl_path),
-            path_in_repo="traces.jsonl",
+            path_in_repo=f"runs/{rid}/traces.jsonl",
             repo_id=self.dataset_repo_id,
             repo_type="dataset",
-            commit_message="Append Math-To-Manim OpenEnv RL traces",
+            commit_message=f"Upload Math-To-Manim OpenEnv RL traces ({rid})",
         )
         return f"https://huggingface.co/datasets/{self.dataset_repo_id}"

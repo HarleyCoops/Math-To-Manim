@@ -295,32 +295,14 @@ def main() -> int:
     summary_dst.write_text(json.dumps(summary_payload, indent=2), encoding="utf-8")
 
     if args.push_hf:
+        try:
+            import publish_hf_dataset_cards
+        except ImportError:
+            from scripts import publish_hf_dataset_cards  # type: ignore[no-redef]
+
         api = HfApi()
-        repo_id = "HarleyCooper/math-to-manim-rl-traces"
-        api.create_repo(repo_id=repo_id, repo_type="dataset", private=False, exist_ok=True)
-        api.upload_file(
-            path_or_fileobj=str(qwen_traces_dst),
-            path_in_repo="qwen_live_traces.jsonl",
-            repo_id=repo_id,
-            repo_type="dataset",
-            commit_message="Add live Qwen3-Coder-Next and Qwen4-35B-A3B multi-turn OpenEnv rollout traces",
-        )
-        api.upload_file(
-            path_or_fileobj=str(summary_dst),
-            path_in_repo="qwen_live_rollouts_summary.json",
-            repo_id=repo_id,
-            repo_type="dataset",
-            commit_message="Add Manim + Tesseract OCR + OpenEnv evaluation summary for live Qwen rollouts",
-        )
-        # Also update canonical traces.jsonl with the real live Qwen traces!
-        api.upload_file(
-            path_or_fileobj=str(qwen_traces_dst),
-            path_in_repo="traces.jsonl",
-            repo_id=repo_id,
-            repo_type="dataset",
-            commit_message="Promote live Qwen3-Coder-Next & Qwen4-35B-A3B rollouts to canonical traces.jsonl",
-        )
-        print(f"\n[hf-hub] Pushed live Qwen traces to https://huggingface.co/datasets/{repo_id}")
+        publish_hf_dataset_cards.publish_traces_repo(api, dry_run=False)
+        print("\n[hf-hub] Pushed clean Parquet + Dataset Card to https://huggingface.co/datasets/HarleyCooper/math-to-manim-rl-traces")
 
     return 0
 

@@ -90,3 +90,23 @@ def test_hf_launcher_dry_run_and_hf_jobs_commands(tmp_path: Path) -> None:
         }
     )
     assert comp["best_arm"] == "smoke"
+
+
+def test_hf_dataset_card_and_uniform_parquet_schemas() -> None:
+    from scripts.publish_hf_dataset_cards import (
+        TRACE_FEATURES,
+        _build_unified_trace_rows,
+        publish_tasks_repo,
+        publish_traces_repo,
+    )
+
+    rows = _build_unified_trace_rows()
+    assert len(rows) >= 11
+    expected_cols = set(TRACE_FEATURES.keys())
+    for row in rows:
+        assert set(row.keys()) == expected_cols
+        assert row["schema_version"] == "m2m2.hf_rl_trace.v2"
+        assert isinstance(row["metadata_json"], str)
+
+    assert publish_traces_repo(None, dry_run=True) == len(rows)  # type: ignore[arg-type]
+    assert publish_tasks_repo(None, dry_run=True) == 144  # type: ignore[arg-type]
