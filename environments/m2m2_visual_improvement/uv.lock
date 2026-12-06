@@ -593,6 +593,10 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+sandbox = [
+    { name = "httpx" },
+    { name = "prime-sandboxes" },
+]
 test = [
     { name = "pytest" },
 ]
@@ -600,10 +604,12 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "datasets", specifier = "==5.0.1" },
+    { name = "httpx", marker = "extra == 'sandbox'", specifier = ">=0.27" },
     { name = "pillow", specifier = ">=10,<13" },
+    { name = "prime-sandboxes", marker = "extra == 'sandbox'", specifier = ">=0.2.26" },
     { name = "pydantic", specifier = "==2.13.4" },
     { name = "pytest", marker = "extra == 'test'", specifier = "==9.1.1" },
-    { name = "verifiers", specifier = "==0.2.1" },
+    { name = "verifiers", specifier = ">=0.2.1" },
 ]
 
 [[package]]

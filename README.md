@@ -113,16 +113,19 @@ To rebuild the wall from the GIFs in the repo, run `python scripts/build_gif_wal
 ```mermaid
 flowchart LR
     P["Paper / Theorem / Question"] --> NEON["Gemini 4 Neon (src/neon/)\nInteractions API + verify_math + check_scene"]
+    P --> PRIME_GEN["Prime Silo (src/prime/)\napi.pinference.ai + Prime Sandboxes"]
     P --> STUDIO["M2M Studio (src/studio/)\nDirector -> SceneSpec -> Safe Expr AST"]
     P --> ASTRA["Astra + TypeSafe Jev (src/astra/)\nGPT-6 Astra + jev-1.13.0"]
 
-    NEON --> MANIM["Manim 3D Render + Decisions Audit\n06_scene_spec.json + rl_episode.json"]
+    NEON --> MANIM["Manim 3D Render + Episode Export\n06_scene_spec.json + rl_episode.json"]
+    PRIME_GEN --> MANIM
     STUDIO --> DUAL["Dual-Engine Render (convert.py)\nBlender EEVEE 3D + Manim LaTeX HUD"]
     ASTRA --> FILM["Verified Film + Run Manifest"]
     DUAL --> FILM
     MANIM --> FILM
 
-    MANIM --> PRIME["Prime Intellect RL Silo\nVerifiers 0.2.1 + Tesseract OCR + A/B Judge"]
+    MANIM --> PRIME["Prime Model Factory (prime >= 0.32.0)\nVisualImprovementEnv + Sandboxes + train deploy"]
+    PRIME --> PRIME_GEN
     MANIM --> HF["100% Hugging Face RL Silo\nOpenEnv Space + TRL GRPO + Trackio"]
 ```
 
@@ -183,18 +186,23 @@ Can an open coding policy learn to diagnose and repair visual crowding, margin c
 | **Turn 2 · Partial Code Fix** | `code_only` | **`0.5204`** (`eligible=True`, `('tie','tie')`) | **`0.5437`** (`F=0.50, L=0.62, C=0.50`) | Added `FadeOut(title)` and trimmed decoys, but left `SceneSpec` title coordinates & camera zoom unpatched. |
 | **Turn 3 · Hierarchical Repair** | `spec_and_code` | **`0.6765`** (`eligible=True`, `('win','win')`) | **`0.9513`** (`F=0.97, L=0.95, C=0.93`, `done=True`) | Patched `scene_spec` (`title` at `(0, 2.7)`, `decoys=2`, `zoom=0.80` on exotic ceiling target) + matching Manim code; OCR readable fraction jumped **`0.25 -> 0.85`** with **`0.000`** clipping. |
 
-#### Run Silo A — Prime Intellect RL Gym ([`docs/PRIME_INTELLECT_RL.md`](docs/PRIME_INTELLECT_RL.md) · [`environments/m2m2_visual_improvement/README.md`](environments/m2m2_visual_improvement/README.md))
+#### Run Silo A — Prime Intellect Model Factory (`src/prime/` · [`docs/PRIME_INTELLECT_RL.md`](docs/PRIME_INTELLECT_RL.md) · [`environments/m2m2_visual_improvement/README.md`](environments/m2m2_visual_improvement/README.md))
 
-Uses `verifiers==0.2.1` (`SingleTurnEnv`), real Manim + FFmpeg frame sampling, `TesseractOcrEngine` content-preservation gating, and order-swapped `(A,B)` / `(B,A)` pairwise judging (`GeminiDecisionJudgeClient` or `DeterministicVisualJudge`) recorded in cryptographic `RewardLedger` JSONs:
+Runs a closed-loop **Model Factory** (`prime >= 0.32.0`) flywheel: `math-to-manim-prime` (`src/prime/`) generates films via **Prime Inference** (`https://api.pinference.ai/api/v1`) and ephemeral **Prime Sandboxes** microVMs (`prime-sandboxes`), exports native **Prime Traces** (`prime traces upload`), trains policies on `VisualImprovementEnv` (`verifiers` v1 Hub component with `TesseractOcrEngine` + `typesafe-ai/jev` text-telemetry `/v1/evaluations`), and deploys RL checkpoints straight back to Prime Inference (`prime train deploy`):
 
 ```bash
-# Run the 82-test anti-reward-hacking, schema, adapter & judge calibration suite
-uv run --project environments/m2m2_visual_improvement --extra test pytest environments/m2m2_visual_improvement/tests -m "not render"
+# 1. Authenticate Prime CLI (>= 0.32.0) and run the Prime generation silo
+prime login
+math-to-manim-prime doctor
+math-to-manim-prime run "Explain Hopf linked tori" --backend offline --render -q l
+math-to-manim-prime run "Explain Y(X) = -8*sqrt(2)*pi" --model deepseek/deepseek-v4-pro --render --runtime sandbox --eval
 
-# Preflight environment, evaluate baseline, and launch Prime RL training (code_only vs spec_and_code)
-python scripts/prime_visual_experiment.py preflight --run-id prime-smoke
-python scripts/prime_visual_experiment.py baseline --config configs/eval/smoke.toml --run-id prime-smoke
-python scripts/prime_visual_experiment.py train --config configs/rl/m2m2-spec-and-code.toml --run-id prime-spec
+# 2. Model Factory closed loop: preflight -> push v1 Hub env -> hosted sandbox eval -> RL train -> deploy checkpoint
+python scripts/prime_factory_pipeline.py preflight --run-id prime-factory --allow-dirty
+python scripts/prime_factory_pipeline.py push-env --run-id prime-factory --allow-dirty
+python scripts/prime_factory_pipeline.py eval-hosted --run-id prime-factory --allow-dirty
+python scripts/prime_factory_pipeline.py train --config configs/prime_factory/m2m2-factory-rl-smoke.toml --run-id prime-factory --allow-dirty
+python scripts/prime_factory_pipeline.py deploy-checkpoint --train-run-id <RUN_ID> --step 5 --run-id prime-factory --allow-dirty
 ```
 
 #### Run Silo B — 100% Hugging Face Silo ([`docs/HUGGINGFACE_RL.md`](docs/HUGGINGFACE_RL.md) · [`environments/hf_manim_openenv/README.md`](environments/hf_manim_openenv/README.md))
@@ -491,17 +499,19 @@ Install Python 3.10+, Manim's system dependencies (FFmpeg, LaTeX / `dvisvgm`, an
 
 ```bash
 python -m venv .venv
-pip install -e ".[dev,render,neon]"
+pip install -e ".[dev,render,neon,prime]"
 npm ci
 
 # Verify toolchains across silos
 math-to-manim-neon doctor
+math-to-manim-prime doctor
 math-to-manim-studio doctor
 math-to-manim doctor
 ```
 
 - **Astra (`src/astra/` · `math-to-manim` / `m2m`):** uses cached Codex login (`gpt-6-astra`) and **TypeSafe** SDK (`jev-1.13.0`, configured via `TYPESAFE_API_KEY`; see [`docs/JEV.md`](docs/JEV.md) and [`docs/ASTRA_PIPELINE.md`](docs/ASTRA_PIPELINE.md)). Local Manim rendering is not a container security boundary.
 - **Neon (`src/neon/` · `math-to-manim-neon`):** uses `google-genai >= 3.5.0` (`GEMINI_API_KEY` for Interactions & Decisions APIs, or `--backend operator` with `--workspace`).
+- **Prime Model Factory (`src/prime/` · `math-to-manim-prime`):** uses `prime >= 0.32.0` (`PRIME_API_KEY` / `prime login`), Prime Inference (`api.pinference.ai`), Prime Sandboxes microVMs (`--runtime sandbox`), and Prime Traces (`--upload-traces`).
 - **Studio (`src/studio/` · `math-to-manim-studio`) & Mythos (`src/mythos/` · `math-to-manim-mythos`):** use Claude Fable 5.2 / Opus 5.5 (`--offline` runs deterministic rehearsals with zero model calls).
 - **Other explicit provider silos:** `math-to-manim-argon`, `math-to-manim-sol`, `math-to-manim-grok`, `math-to-manim-glm`, and `math-to-manim-mimo`. Every provider lives in an isolated package under `src/` with zero cross-silo imports.
 

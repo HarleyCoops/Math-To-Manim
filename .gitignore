@@ -16,6 +16,7 @@ build/
 dist/
 *.egg-info/
 runs/
+experiments/prime_rl/factory_runs/
 .tmp-runs/
 # Local-only experiment graveyard (never tracked).
 archive/local/

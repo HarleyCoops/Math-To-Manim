@@ -1,98 +1,92 @@
-# Prime Intellect RL Integration
+# Prime Intellect Model Factory & RL Integration (`prime >= 0.32.0`)
 
-Math-To-Manim turns short educational text prompts into rendered Manim
-animations. The Prime Intellect RL experiment trains a multimodal policy to
-**visually improve** already-valid renders (fixing off-frame placement, text
-crowding, tiny fonts, simultaneous decoy clutter, weak camera focus, and
-temporal stacking) rather than treating syntax retries or prompt loops as RL.
+Math-To-Manim ships a complete **Prime Intellect Model Factory** closed loop spanning film generation (`src/prime/`), microVM sandbox execution (`prime-sandboxes`), trace ingestion (`prime-traces`), hosted `verifiers` evaluations, hosted RL post-training (`prime train`), and one-command checkpoint deployment back to Prime Inference (`prime train deploy`).
 
-- **Primary environment ID:** `harleycooper/math-to-manim-visual-improvement`
-- **Package path:** [`environments/m2m2_visual_improvement/`](../environments/m2m2_visual_improvement/)
-- **Launcher:** [`scripts/prime_visual_experiment.py`](../scripts/prime_visual_experiment.py)
-- **Design & Plan:** [Design Spec](superpowers/specs/2026-07-24-prime-visual-improvement-rl-design.md) · [Implementation Plan](superpowers/plans/2026-07-24-prime-visual-improvement-rl.md)
+- **Generation Silo (`math-to-manim-prime` / `m2m-prime`):** [`src/prime/`](../src/prime/)
+- **Verifiers v1 Environment Package (`VisualImprovementEnv`):** [`environments/m2m2_visual_improvement/`](../environments/m2m2_visual_improvement/) (`harleycooper/m2m2-visual-improvement`)
+- **Model Factory Orchestrator (`prime >= 0.32.0`):** [`scripts/prime_factory_pipeline.py`](../scripts/prime_factory_pipeline.py)
+- **Model Factory Configs:** [`configs/prime_factory/m2m2-factory-rl-smoke.toml`](../configs/prime_factory/m2m2-factory-rl-smoke.toml) · [`configs/prime_factory/m2m2-factory-rl-full.toml`](../configs/prime_factory/m2m2-factory-rl-full.toml)
+- **Legacy 4-Arm Experiment Launcher:** [`scripts/prime_visual_experiment.py`](../scripts/prime_visual_experiment.py)
 
-> **Deprecated Environment Notice:** The older static code-only environment
-> `harleycooper/math-to-manim` (archived under `archive/codex-pipeline/environments/math_to_manim/`)
-> is deprecated and retained only for historical reproduction. All active Prime
-> RL work targets `harleycooper/math-to-manim-visual-improvement`.
+---
 
-## Architecture & Typed Action Contract
+## 1. Closed-Loop Model Factory Flywheel
 
-The environment is a one-action `verifiers` (`SingleTurnEnv`) package isolated
-from `src/mythos/`, `src/sol/`, and `src/neon/`:
-
-1. **Input state:** immutable `EducationalContract`, editable baseline
-   `scene_spec` + Manim code, baseline contact sheet, and `FocusBeat` targets.
-2. **Policy action:** exactly one tagged JSON block:
-   `<visual_revision>{"schema_version":"m2m2.visual_revision.v1","scope":"spec_and_code",...}</visual_revision>`
-   where `scope` is `code_only` (`scene_spec_patch: null`), `spec_and_code`
-   (RFC 7396 JSON Merge Patch + aligned code), or `no_change`.
-3. **Eligibility & Anti-Reward-Hacking Gates:** AST safety validation,
-   spec-code alignment, bounded sandbox Manim render, and **OCR-grounded**
-   visible-content preservation (comments containing required terms score `0.0`).
-4. **Candidate-vs-Baseline Reward (`RewardLedger`):**
-   - `0.25 * framing_relative` (clipping, overlap, simultaneous density)
-   - `0.25 * legibility_relative` (OCR confidence, height, persistence, no crowding)
-   - `0.20 * focus_relative` (target inside viewport, occupancy, focal distance)
-   - `0.30 * pairwise_visual_preference` (blinded A/B and B/A passes with `gemini-decision-1` at `temperature=0`, neutralizing order disagreement to `0.5`)
-   - Unchanged baselines score neutral `0.5`, never `1.0`.
-
-## Deterministic Dataset & Gemini 4 Neon Bridge
-
-- **Laboratory dataset (`144` grouped tasks):** 18 clean 6–12s Manim scenes × 8
-  deterministic corruptions across 6 defect families, split `96` train / `24`
-  validation / `24` test with zero base-scene leakage across splits.
-- **Filesystem-only adapters (`mythos`, `sol`, `neon`):** read completed run
-  directories on disk without importing provider orchestration.
-- **Export from Gemini 4 Neon CLI (`src/neon/`):**
-
-```bash
-math-to-manim-neon run "Explain Euler's identity" --render -q m --audit --export-rl prime
-# or export all completed Neon runs:
-math-to-manim-neon rl export --target prime --output runs/neon_rl_exports/prime/tasks.jsonl
+```mermaid
+flowchart LR
+    GEN["1. Generate Film\nmath-to-manim-prime (src/prime/)\napi.pinference.ai + Prime Sandboxes"] --> TR["2. Prime Traces\nprime traces upload\nprime_traces.jsonl"]
+    GEN --> ENV["3. Verifiers v1 Hub Env\nprime env push\nVisualImprovementEnv"]
+    ENV --> EVAL["4. Hosted Eval + Sandboxes\nprime eval run --hosted\ntypesafe-ai/jev (/v1/evaluations)"]
+    ENV --> RL["5. Hosted RL Post-Training\nprime train m2m2-factory-rl-full.toml\nQwen3-VL-4B-Instruct"]
+    RL --> DEP["6. Deploy Checkpoint\nprime train deploy <run_id> --step 50\nOpenAI-compatible endpoint"]
+    DEP --> GEN
 ```
 
-## 2x2 Experiment Matrix & Predeclared Success Criteria
+1. **Generate (`src/prime/` · `math-to-manim-prime`):** Calls Prime Inference (`https://api.pinference.ai/api/v1/chat/completions`) using any catalog model (`deepseek/deepseek-v4-pro`, `Qwen/Qwen3-235B-A22B-Instruct-2507`, `anthropic/claude-fable-5.2`) **or** a deployed Model Factory RL checkpoint (`<servedModelAlias>` or `<base_model>:<adapter_id>`), verifies constants with `verify_math` and `check_scene`, renders locally or inside an ephemeral **Prime Sandboxes** microVM (`--runtime sandbox`), optionally runs structured text-telemetry evaluation via `/v1/evaluations` (`typesafe-ai/jev`, strictly text-only observations), and emits `prime_traces.jsonl`.
+2. **Environment & Sandbox Runtime (`environments/m2m2_visual_improvement/`):** Exports `VisualImprovementEnv` (automatically indexed as a `v1` `env` component on `prime env push`), `PrimeSandboxRunner` (`prime-sandboxes>=0.5.0`), `PrimeEvaluationJudgeClient` (`/v1/evaluations`), `TesseractOcrEngine` anti-reward-hacking gates, and filesystem-only adapters for `prime`, `neon`, `mythos`, and `sol`.
+3. **Train & Redeploy (`scripts/prime_factory_pipeline.py`):** Pushes the environment to Prime Environments Hub, runs hosted sandbox evaluations, launches `prime train`, and deploys checkpoints (`prime train deploy`) straight back to Prime Inference.
 
-| Arm | Policy Weights | Scope | Config |
-|---|---|---|---|
-| A | Untuned | `code_only` | `configs/eval/m2m2-visual-code-only.toml` |
-| B | Untuned | `spec_and_code` | `configs/eval/m2m2-visual-hierarchical.toml` |
-| C | RL-trained | `code_only` | `configs/rl/m2m2-visual-code-only.toml` |
-| D | RL-trained | `spec_and_code` | `configs/rl/m2m2-visual-hierarchical.toml` |
+---
 
-Smoke configs (`configs/rl/m2m2-visual-*-smoke.toml`) run `5` steps (`batch_size=8`, `rollouts_per_example=2`) before launching the `50`-step full matrix.
+## 2. Quickstart: Authenticate & Run `math-to-manim-prime`
 
-Predeclared success requires: Arm D beats A by `>= +15` percentage points in blinded held-out win rate, D beats both B and C, educational content preservation regresses by `<= 2` percentage points, and pairwise judge order consistency is `>= 90%`.
-
-## Commands (Prepare -> Validate -> Publish -> Train -> Compare)
-
-Prime Hosted Training performs the actual optimizer weight updates externally;
-this repository owns the environment, configs, launcher, and immutable ledgers
-under `experiments/prime_rl/runs/<run-id>/manifest.json`.
+Upgrade to `prime >= 0.32.0` (works natively on Windows PowerShell and Ubuntu WSL) and authenticate once:
 
 ```bash
-# 1. Local unit & anti-reward-hacking suite
-uv run --project environments/m2m2_visual_improvement --extra test pytest environments/m2m2_visual_improvement/tests -m "not render" -q
-
-# 2. Prepare & validate experiment ledger (omit --allow-dirty for publishable runs)
-python scripts/prime_visual_experiment.py prepare --run-id 20261206T120000Z-prime-smoke --allow-dirty
-python scripts/prime_visual_experiment.py validate --run-id 20261206T120000Z-prime-smoke --allow-dirty
-
-# 3. Publish pinned Manim runtime image & Verifiers environment (requires `prime login`)
-python scripts/prime_visual_experiment.py publish-image --run-id 20261206T120000Z-prime-smoke
-python scripts/prime_visual_experiment.py publish-environment --visibility PUBLIC --run-id 20261206T120000Z-prime-smoke
-
-# 4. Capture untuned A/B baselines, run C/D smoke training, collect, and compare
-python scripts/prime_visual_experiment.py baseline --run-id 20261206T120000Z-prime-smoke
-python scripts/prime_visual_experiment.py train --config configs/rl/m2m2-visual-code-only-smoke.toml --run-id 20261206T120000Z-prime-smoke
-python scripts/prime_visual_experiment.py train --config configs/rl/m2m2-visual-hierarchical-smoke.toml --run-id 20261206T120000Z-prime-smoke
-python scripts/prime_visual_experiment.py collect --run-id 20261206T120000Z-prime-smoke
-python scripts/prime_visual_experiment.py compare --run-id 20261206T120000Z-prime-smoke
+uv tool install --force "prime>=0.32.0"
+prime login
+prime --plain whoami
 ```
 
-## Limitations
+Check the Prime silo toolchain and generate a 3D film:
 
-- **External optimizer:** weight updates happen on Prime Hosted Training, not inside this repo.
-- **Judge dependence:** `gemini-decision-1` pairwise scores depend on contact-sheet quality and calibration consistency (`>= 90%`).
-- **Ordinary retries are not RL:** Neon's stateful `previous_interaction_id` repair loop fixes syntax/render bugs at inference time and does not update model weights.
+```bash
+# Check Prime CLI 0.32+, auth validity, Manim, FFmpeg, and Tesseract
+math-to-manim-prime doctor
+
+# List live Prime Inference models
+math-to-manim-prime models
+
+# Deterministic offline 3D rehearsal (zero API calls, exports Prime Traces + RL bundle)
+math-to-manim-prime run "Explain Hopf linked tori" --backend offline --render -q l
+
+# Live Prime Inference + Prime Sandboxes microVM render + /v1/evaluations review + trace upload
+math-to-manim-prime run "Explain the exact Yamabe invariant Y(X) = -8*sqrt(2)*pi" \
+  --model deepseek/deepseek-v4-pro --render --runtime sandbox -q m --eval --upload-traces --publish
+```
+
+---
+
+## 3. Model Factory End-to-End Commands (`scripts/prime_factory_pipeline.py`)
+
+```bash
+# 1. Local preflight (86 unit, anti-reward-hacking, sandbox & v1 component tests)
+python scripts/prime_factory_pipeline.py preflight --run-id factory-20261206 --allow-dirty
+
+# 2. Push VisualImprovementEnv to Prime Environments Hub (harleycooper/m2m2-visual-improvement)
+python scripts/prime_factory_pipeline.py push-env --run-id factory-20261206 --allow-dirty
+
+# 3. Run hosted evaluation with Prime Sandboxes access & typesafe-ai/jev text-telemetry judge
+python scripts/prime_factory_pipeline.py eval-hosted --run-id factory-20261206 --allow-dirty
+
+# 4. Validate RL config and launch Model Factory Hosted Training
+python scripts/prime_factory_pipeline.py validate-config --config configs/prime_factory/m2m2-factory-rl-smoke.toml --run-id factory-20261206 --allow-dirty
+python scripts/prime_factory_pipeline.py train --config configs/prime_factory/m2m2-factory-rl-smoke.toml --run-id factory-20261206 --allow-dirty
+
+# 5. Deploy a trained checkpoint step to Prime Inference & re-run math-to-manim-prime on it
+python scripts/prime_factory_pipeline.py deploy-checkpoint --train-run-id <RUN_ID> --step 5 --run-id factory-20261206 --allow-dirty
+math-to-manim-prime run "Explain the Yamabe invariant" --model <SERVED_MODEL_ALIAS> --render -q m
+
+# 6. Upload local generation/RL rollouts to Prime Traces & inspect dedicated cluster status
+python scripts/prime_factory_pipeline.py upload-traces --traces-file runs/prime_factory_exports/prime_traces.jsonl --run-id factory-20261206 --allow-dirty
+python scripts/prime_factory_pipeline.py factory-status --run-id factory-20261206 --allow-dirty
+```
+
+---
+
+## 4. Typed Action & Anti-Reward-Hacking Contract
+
+- **Policy output:** `<visual_revision>{"schema_version":"m2m2.visual_revision.v1","scope":"spec_and_code",...}</visual_revision>`.
+- **OCR-grounded preservation:** Comments containing required keywords score `0.0` (`visible_content_not_preserved`).
+- **Text-only Jev modality:** Whenever `typesafe-ai/jev` is invoked via `/v1/evaluations`, it receives structured text telemetry observations only — never raw images.
+- **Reward composition (`RewardLedger`):** `0.25 * framing + 0.25 * legibility + 0.20 * focus + 0.30 * pairwise_preference` (order-swapped `(A,B)` and `(B,A)`).

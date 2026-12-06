@@ -34,6 +34,119 @@ class ProcessRunner(Protocol):
     ) -> ProcessResult: ...
 
 
+class PrimeSandboxRunner:
+    """Ephemeral Prime Sandboxes microVM process runner (`prime-sandboxes>=0.5.0`)."""
+
+    def __init__(
+        self,
+        *,
+        docker_image: str = "manimcommunity/manim:v0.19.0",
+        api_key: str | None = None,
+        sandbox_client: object | None = None,
+    ):
+        self.docker_image = docker_image
+        self._api_key = api_key
+        self._sandbox_client = sandbox_client
+
+    def _get_client(self) -> tuple[object, object | None]:
+        if self._sandbox_client is not None:
+            return self._sandbox_client, None
+        try:
+            from prime_sandboxes import APIClient, CreateSandboxRequest, SandboxClient  # type: ignore[import-not-found]
+        except ImportError as exc:
+            raise InfrastructureRenderError("prime-sandboxes>=0.5.0 is required for PrimeSandboxRunner") from exc
+        key = self._api_key or os.environ.get("PRIME_API_KEY", "").strip()
+        if not key:
+            raise InfrastructureRenderError("PRIME_API_KEY is required for PrimeSandboxRunner")
+        return SandboxClient(APIClient(api_key=key)), CreateSandboxRequest
+
+    def run(
+        self,
+        args: tuple[str, ...],
+        *,
+        cwd: Path,
+        timeout_seconds: float,
+        env: dict[str, str],
+    ) -> ProcessResult:
+        client, req_cls = self._get_client()
+        sandbox_id: str | None = None
+        try:
+            if req_cls is not None:
+                sb = client.create(  # type: ignore[attr-defined]
+                    req_cls(
+                        name="m2m2-rl-rollout",
+                        docker_image=self.docker_image,
+                        cpu_cores=2,
+                        memory_gb=4,
+                        timeout_minutes=15,
+                    )
+                )
+            else:
+                sb = client.create({"name": "m2m2-rl-rollout", "docker_image": self.docker_image})  # type: ignore[attr-defined]
+            sandbox_id = str(getattr(sb, "id", None) or sb["id"])  # type: ignore[index]
+            client.wait_for_creation(sandbox_id)  # type: ignore[attr-defined]
+            client.execute_command(sandbox_id, command="mkdir -p /workspace/media /workspace/frames")  # type: ignore[attr-defined]
+
+            # Sync local source/video inputs in cwd to /workspace
+            for local_f in Path(cwd).glob("*"):
+                if local_f.is_file():
+                    client.upload_file(  # type: ignore[attr-defined]
+                        sandbox_id,
+                        file_path=f"/workspace/{local_f.name}",
+                        local_file_path=str(local_f),
+                    )
+
+            # Rewrite host cwd references in args to /workspace
+            cwd_str = str(Path(cwd).resolve())
+            mapped_args = [
+                a.replace(cwd_str, "/workspace").replace(str(cwd), "/workspace").replace("\\", "/")
+                for a in args
+            ]
+            cmd_line = " ".join(
+                f"'{a}'" if (" " in a or "(" in a or ")" in a) else a for a in mapped_args
+            )
+            res = client.execute_command(  # type: ignore[attr-defined]
+                sandbox_id,
+                command=cmd_line,
+                working_dir="/workspace",
+                env=env,
+                timeout=int(max(10.0, timeout_seconds)),
+            )
+            rc = getattr(res, "exit_code", getattr(res, "returncode", 0))
+            out = str(getattr(res, "stdout", "") or "")
+            err = str(getattr(res, "stderr", "") or "")
+
+            # If a render or frame extraction succeeded, pull generated output back to host cwd
+            if rc == 0:
+                if "manim" in cmd_line:
+                    scene_name = args[-1]
+                    find_r = client.execute_command(  # type: ignore[attr-defined]
+                        sandbox_id,
+                        command=f"find /workspace/media -name '{scene_name}.mp4' -not -path '*/partial_movie_files/*' | head -n 1",
+                        working_dir="/workspace",
+                    )
+                    remote_mp4 = str(getattr(find_r, "stdout", "") or "").strip()
+                    if remote_mp4:
+                        dst = Path(cwd) / "media" / "videos" / "scene" / "480p15" / f"{scene_name}.mp4"
+                        dst.parent.mkdir(parents=True, exist_ok=True)
+                        client.download_file(sandbox_id, file_path=remote_mp4, local_file_path=str(dst))  # type: ignore[attr-defined]
+                elif args and args[-1].endswith(".png"):
+                    out_png = Path(args[-1])
+                    out_png.parent.mkdir(parents=True, exist_ok=True)
+                    client.download_file(  # type: ignore[attr-defined]
+                        sandbox_id,
+                        file_path=f"/workspace/{out_png.name}",
+                        local_file_path=str(out_png),
+                    )
+            return ProcessResult(returncode=int(rc), stdout=out, stderr=err, timed_out=False)
+        finally:
+            if sandbox_id is not None:
+                try:
+                    client.delete(sandbox_id)  # type: ignore[attr-defined]
+                except Exception:
+                    pass
+
+
 class SubprocessRunner:
     """Production process boundary; tests replace only this external edge."""
 
@@ -266,6 +379,7 @@ class Renderer:
 __all__ = [
     "CandidateRenderError",
     "InfrastructureRenderError",
+    "PrimeSandboxRunner",
     "ProcessResult",
     "RenderOutcome",
     "RenderRequest",

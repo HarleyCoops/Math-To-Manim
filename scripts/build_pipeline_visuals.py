@@ -235,35 +235,36 @@ def build_pipeline_overview() -> Path:
     l3_y1, l3_y2 = 778, 1094
     half_w = (W - 44 * 2 - 28) // 2
 
-    # Left Box: Prime Intellect RL Gym
+    # Left Box: Prime Intellect Model Factory Silo
     p_x1, p_x2 = 44, 44 + half_w
     draw.rounded_rectangle([p_x1, l3_y1, p_x2, l3_y2], radius=18, fill=PANEL_BG, outline=CORAL, width=2)
-    _pill(draw, p_x1 + 24, l3_y1 + 18, "3A · PRIME INTELLECT RL SILO", font=f_pill, fg=CORAL, bg=(46, 22, 14))
-    draw.text((p_x1 + 286, l3_y1 + 20), "Verifiers 0.2.1 + Render & OCR Judge", font=f_lane, fill=INK)
+    _pill(draw, p_x1 + 24, l3_y1 + 18, "3A · PRIME MODEL FACTORY", font=f_pill, fg=CORAL, bg=(46, 22, 14))
+    draw.text((p_x1 + 262, l3_y1 + 20), "src/prime/ + Sandboxes + Verifiers v1", font=f_lane, fill=INK)
 
     prime_bullets = [
-        ("Environment:", "environments/m2m2_visual_improvement (144 grouped tasks + Neon bridge)"),
-        ("Anti-Hacking:", "Tesseract OCR content gate + AST safety + spec/code alignment check"),
-        ("RewardLedger:", "0.25 Framing + 0.25 Legibility + 0.20 Focus + 0.30 A/B & B/A Judge"),
+        ("Prime Silo:", "math-to-manim-prime (pinference.ai + Prime Sandboxes + Prime Traces)"),
+        ("Verifiers v1:", "VisualImprovementEnv + Tesseract OCR + typesafe-ai/jev (/v1/evaluations)"),
+        ("Closed Loop:", "prime env push -> eval --hosted -> prime train -> prime train deploy"),
     ]
     by = l3_y1 + 66
     for label, text in prime_bullets:
         draw.text((p_x1 + 26, by), label, font=f_card_t, fill=CORAL)
-        draw.text((p_x1 + 162, by + 1), text, font=f_body, fill=INK)
+        draw.text((p_x1 + 154, by + 1), text, font=f_body, fill=INK)
         by += 34
 
+    f_mono_p = _load_font(12, mono=True)
     cp_y = l3_y2 - 108
     draw.rounded_rectangle([p_x1 + 24, cp_y, p_x2 - 24, l3_y2 - 20], radius=10, fill=CODE_BG, outline=BORDER, width=1)
     draw.text(
-        (p_x1 + 40, cp_y + 14),
-        "$ python scripts/prime_visual_experiment.py baseline --config configs/eval/smoke.toml",
-        font=f_mono,
+        (p_x1 + 36, cp_y + 15),
+        '$ math-to-manim-prime run "Explain Y(X) = -8*sqrt(2)*pi" --runtime sandbox --eval',
+        font=f_mono_p,
         fill=CORAL,
     )
     draw.text(
-        (p_x1 + 40, cp_y + 46),
-        "$ python scripts/prime_visual_experiment.py train --config configs/rl/m2m2-code-only.toml",
-        font=f_mono,
+        (p_x1 + 36, cp_y + 47),
+        "$ python scripts/prime_factory_pipeline.py push-env   # -> eval-hosted -> train -> deploy",
+        font=f_mono_p,
         fill=MUTED,
     )
 

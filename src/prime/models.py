@@ -1,0 +1,186 @@
+"""Typed contracts for the Prime Intellect Model Factory pipeline (`src/prime/`)."""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from typing import Any, Literal, Mapping
+
+from pydantic import BaseModel, Field
+
+from prime import DEFAULT_ENVIRONMENT_ID, DEFAULT_EVAL_MODEL, DEFAULT_MODEL
+
+SCENE_FILE = "prime_scene.py"
+PLAN_FILE = "01_prime_plan.json"
+SCENE_SPEC_FILE = "06_scene_spec.json"
+MANIFEST_FILE = "manifest.json"
+VALIDATION_FILE = "validation.json"
+TOOL_LOG_FILE = "tool_calls.jsonl"
+EVAL_FILE = "prime_eval.json"
+RL_EPISODE_FILE = "rl_episode.json"
+PRIME_TRACES_FILE = "prime_traces.jsonl"
+
+Quality = Literal["l", "m", "h", "p", "k"]
+BackendName = Literal["auto", "pinference", "prime-cli", "operator", "offline"]
+RenderRuntime = Literal["local", "sandbox"]
+RunState = Literal["running", "completed", "failed"]
+OutcomeState = Literal[
+    "film_published",
+    "film_ready",
+    "scene_ready",
+    "validation_failed",
+    "render_failed",
+    "pipeline_failed",
+]
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+class PrerequisiteNode(BaseModel):
+    concept: str
+    why_needed: str
+    depends_on: list[str] = Field(default_factory=list)
+
+
+class MathCheck(BaseModel):
+    label: str
+    expression: str
+    expected_note: str = ""
+
+
+class VisualAct(BaseModel):
+    act: int
+    title: str
+    duration_seconds: float
+    camera_move: str
+    geometry: str
+    equations: list[str] = Field(default_factory=list)
+    caption: str
+
+
+class PrimePlan(BaseModel):
+    title: str
+    slug: str
+    subtitle: str
+    core_thesis: str
+    verification_status: str = ""
+    prerequisites: list[PrerequisiteNode] = Field(default_factory=list)
+    key_formulas: list[str] = Field(default_factory=list)
+    math_checks: list[MathCheck] = Field(default_factory=list)
+    palette: dict[str, str] = Field(default_factory=dict)
+    acts: list[VisualAct] = Field(default_factory=list)
+    scene_class: str = "PrimeMathJourney"
+    target_duration_seconds: float = 60.0
+
+
+class ToolEvent(BaseModel):
+    timestamp_utc: str = Field(default_factory=utc_now)
+    tool: str
+    ok: bool
+    input: dict[str, Any] = Field(default_factory=dict)
+    output: dict[str, Any] = Field(default_factory=dict)
+
+
+class RunStatus(BaseModel):
+    run: RunState = "running"
+    stage: str = "init"
+    outcome: OutcomeState | None = None
+    error: str | None = None
+    updated_utc: str = Field(default_factory=utc_now)
+
+
+class PrimeEvalAnswer(BaseModel):
+    question_id: str
+    kind: Literal["boolean", "choice", "score"]
+    score: float = Field(ge=0.0, le=1.0)
+    raw: dict[str, Any] = Field(default_factory=dict)
+
+
+class PrimeEvalReport(BaseModel):
+    """Structured text-observation evaluation via Prime Inference `/v1/evaluations`.
+
+    Note: Evaluation models on `/v1/evaluations` (such as `typesafe-ai/jev`) evaluate
+    shared text state and telemetry observations, never raw images.
+    """
+
+    model: str = DEFAULT_EVAL_MODEL
+    observation_modality: Literal["text_telemetry_only"] = "text_telemetry_only"
+    state_sha256: str
+    math_verified_probability: float = Field(ge=0.0, le=1.0)
+    camera_discipline_probability: float = Field(ge=0.0, le=1.0)
+    pedagogical_clarity_score: float = Field(ge=0.0, le=1.0)
+    composite_score: float = Field(ge=0.0, le=1.0)
+    answers: list[PrimeEvalAnswer] = Field(default_factory=list)
+    created_utc: str = Field(default_factory=utc_now)
+
+
+class PrimeTraceDocument(BaseModel):
+    """Secret-free trace document satisfying `prime_traces.SupportsToRecord`."""
+
+    schema_version: int = 1
+    trace_id: str
+    episode_id: str
+    run_id: str
+    environment_id: str = DEFAULT_ENVIRONMENT_ID
+    task_id: str
+    agent_name: str = "math-to-manim-prime"
+    created_at: str = Field(default_factory=utc_now)
+    model: dict[str, str | None] = Field(default_factory=lambda: {"provider": "prime-inference", "id": DEFAULT_MODEL})
+    score: dict[str, float | str | None] = Field(default_factory=lambda: {"reward": None, "outcome": None})
+    execution: dict[str, bool] = Field(default_factory=lambda: {"has_error": False, "is_truncated": False})
+    duration_ms: int = 0
+    total_tokens: int = 0
+    nodes: list[dict[str, Any]] = Field(default_factory=list)
+    calls: list[dict[str, Any]] = Field(default_factory=list)
+    context: dict[str, str] = Field(default_factory=dict)
+
+    def to_record(self) -> Mapping[str, Any]:
+        return self.model_dump(mode="json")
+
+
+class PrimeRequest(BaseModel):
+    prompt: str
+    model: str = DEFAULT_MODEL
+    backend: BackendName = "auto"
+    render: bool = False
+    render_runtime: RenderRuntime = "local"
+    sandbox_image: str | None = None
+    quality: Quality = "m"
+    max_repairs: int = Field(default=3, ge=0, le=5)
+    temperature: float = Field(default=0.2, ge=0.0, le=2.0)
+    max_tokens: int = Field(default=16384, ge=1024, le=131072)
+    evaluate: bool = False
+    eval_model: str = DEFAULT_EVAL_MODEL
+    export_factory: bool = True
+    factory_output_dir: str | None = None
+    upload_traces: bool = False
+    publish: bool = False
+    slug: str | None = None
+    workspace: str | None = None
+
+
+class PrimeManifest(BaseModel):
+    run_id: str
+    created_utc: str = Field(default_factory=utc_now)
+    model: str = DEFAULT_MODEL
+    backend: str = "operator"
+    render_runtime: RenderRuntime = "local"
+    prompt: str
+    status: RunStatus = Field(default_factory=RunStatus)
+    scene_class: str | None = None
+    scene_file: str | None = None
+    video_path: str | None = None
+    duration_seconds: float | None = None
+    resolution: str | None = None
+    contact_sheet_path: str | None = None
+    gif_path: str | None = None
+    sandbox_id: str | None = None
+    published_assets: dict[str, str] = Field(default_factory=dict)
+    usage: dict[str, Any] = Field(default_factory=dict)
+    prime_eval: PrimeEvalReport | None = None
+    rl_episode_path: str | None = None
+    prime_traces_path: str | None = None
+    factory_exports: dict[str, str] = Field(default_factory=dict)
+    tool_calls_count: int = 0
+    repairs: int = 0

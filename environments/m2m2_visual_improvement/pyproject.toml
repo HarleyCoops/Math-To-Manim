@@ -14,12 +14,16 @@ dependencies = [
   "datasets==5.0.1",
   "pillow>=10,<13",
   "pydantic==2.13.4",
-  "verifiers==0.2.1",
+  "verifiers>=0.2.1",
 ]
 
 [project.optional-dependencies]
 test = [
   "pytest==9.1.1",
+]
+sandbox = [
+  "httpx>=0.27",
+  "prime-sandboxes>=0.2.26",
 ]
 
 [tool.setuptools.packages.find]

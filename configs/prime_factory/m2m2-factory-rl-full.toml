@@ -1,0 +1,16 @@
+# Prime Intellect Model Factory Full Hierarchical RL Config (`prime >= 0.32.0`)
+# Launch on-demand or on a dedicated Model Factory cluster (--gpu-type H200_141GB):
+#   prime --plain train configs/prime_factory/m2m2-factory-rl-full.toml --yes --output json
+# Deploy checkpoint back to Prime Inference:
+#   prime --plain train deploy <RUN_ID> --step 50 --wait --output json
+
+model = "Qwen/Qwen3-VL-4B-Instruct"
+seed = 20261206
+max_steps = 50
+batch_size = 16
+rollouts_per_example = 4
+eval_interval = 10
+
+[[env]]
+id = "harleycooper/m2m2-visual-improvement"
+args = { split = "train", scope = "spec_and_code", render_backend = "prime_sandbox", judge_model = "typesafe-ai/jev" }

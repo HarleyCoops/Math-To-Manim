@@ -124,6 +124,94 @@ class GeminiDecisionJudgeClient:
             raise InfrastructureJudgeError(f"gemini-decision-1 judge failed: {exc}") from exc
 
 
+class PrimeEvaluationJudgeClient:
+    """Text-telemetry pairwise judge via Prime Inference `/v1/evaluations` (`typesafe-ai/jev`).
+
+    Important: Evaluation models on `/v1/evaluations` receive structured text telemetry
+    only (never raw images).
+    """
+
+    def __init__(
+        self,
+        *,
+        model: str = "typesafe-ai/jev",
+        api_key: str | None = None,
+        inference_url: str = "https://api.pinference.ai/api/v1",
+        http_client: object | None = None,
+    ):
+        self.model = model
+        self._api_key = api_key
+        self._inference_url = inference_url.rstrip("/")
+        self._http_client = http_client
+
+    def compare(self, request: JudgeRequest) -> JudgeVote:
+        import os
+
+        from PIL import Image, ImageStat
+
+        def _text_telemetry(path: Path) -> dict[str, float]:
+            img = Image.open(path).convert("L")
+            st = ImageStat.Stat(img)
+            return {
+                "width": float(img.width),
+                "height": float(img.height),
+                "contrast_stddev": round(float(st.stddev[0]), 4),
+                "luminance_mean": round(float(st.mean[0]), 4),
+            }
+
+        try:
+            import httpx
+        except ImportError as exc:
+            raise InfrastructureJudgeError("httpx is required for PrimeEvaluationJudgeClient") from exc
+
+        key = self._api_key or os.environ.get("PRIME_API_KEY", "").strip()
+        if not key and self._http_client is None:
+            raise InfrastructureJudgeError("PRIME_API_KEY is required for PrimeEvaluationJudgeClient")
+
+        state_text = json.dumps(
+            {
+                "modality": "text_telemetry_only",
+                "task_id": request.task_id,
+                "original_request": request.original_request,
+                "required_concepts": list(request.required_concepts),
+                "sheet_A_telemetry": _text_telemetry(request.image_a_path),
+                "sheet_B_telemetry": _text_telemetry(request.image_b_path),
+            },
+            indent=2,
+        )
+        payload = {
+            "model": self.model,
+            "state": state_text,
+            "questions": [
+                {
+                    "id": "preferred",
+                    "type": "choice",
+                    "instructions": "Based strictly on the text telemetry summary, which sheet shows stronger visual contrast and clarity?",
+                    "options": {"A": "Sheet A", "B": "Sheet B", "tie": "Equivalent"},
+                }
+            ],
+        }
+        try:
+            client = self._http_client or httpx.Client(
+                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                timeout=30.0,
+            )
+            resp = client.post(f"{self._inference_url}/evaluations", json=payload)  # type: ignore[attr-defined]
+            if resp.status_code >= 400:
+                raise InfrastructureJudgeError(f"Prime /v1/evaluations failed ({resp.status_code}): {resp.text[:200]}")
+            ans = (resp.json().get("answers") or {}).get("preferred") or {}
+            choice = str(ans.get("choice", ans.get("value", "tie")))
+            if choice not in ("A", "B", "tie"):
+                raise InfrastructureJudgeError(f"unexpected /v1/evaluations choice: {choice!r}")
+            probs = ans.get("probabilities") or {}
+            conf = float(probs.get(choice, 1.0)) if isinstance(probs, dict) else 1.0
+            return JudgeVote(winner=choice, confidence=max(0.0, min(1.0, conf)))  # type: ignore[arg-type]
+        except InfrastructureJudgeError:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            raise InfrastructureJudgeError(f"Prime /v1/evaluations judge failed: {exc}") from exc
+
+
 class DeterministicVisualJudge:
     """Offline/dry-run blinded judge using symmetrical contact-sheet sharpness & contrast heuristics."""
 
@@ -253,6 +341,7 @@ __all__ = [
     "JudgeVote",
     "PairwiseJudgeClient",
     "PairwiseJudgment",
+    "PrimeEvaluationJudgeClient",
     "Verdict",
     "evaluate_pairwise",
     "judge_prompt_sha256",

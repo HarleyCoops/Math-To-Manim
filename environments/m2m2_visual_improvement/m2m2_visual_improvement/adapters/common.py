@@ -16,7 +16,7 @@ from ..schemas import (
     StrictFrozenModel,
 )
 
-Provider = Literal["mythos", "sol", "neon"]
+Provider = Literal["mythos", "sol", "neon", "prime"]
 MAX_ARTIFACT_BYTES = 2_000_000
 REASONING_ARTIFACTS = (
     "01_intent.json",

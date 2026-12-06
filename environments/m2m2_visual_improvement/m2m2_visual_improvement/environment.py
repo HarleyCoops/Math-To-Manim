@@ -17,6 +17,7 @@ from .judge import (
     GeminiDecisionJudgeClient,
     InfrastructureJudgeError,
     PairwiseJudgeClient,
+    PrimeEvaluationJudgeClient,
     evaluate_pairwise,
     judge_prompt_sha256,
 )
@@ -25,6 +26,7 @@ from .parsing import VisualRevisionParseError, parse_visual_revision
 from .renderer import (
     CandidateRenderError,
     InfrastructureRenderError,
+    PrimeSandboxRunner,
     RenderRequest,
     RenderSettings,
     Renderer,
@@ -46,7 +48,7 @@ from .scoring import (
     compute_deterministic_components,
 )
 from .telemetry import OcrEngine, TesseractOcrEngine, extract_visual_evidence, sample_video_frames
-from .verifiers_compat import build_single_turn_environment
+from .verifiers_compat import VisualImprovementEnv, build_single_turn_environment
 
 SYSTEM_PROMPT = (
     "You are a mathematical animation visual director. Given an immutable EducationalContract, "
@@ -493,10 +495,17 @@ def load_environment(
     train_ds = Dataset.from_list([_format_task_row(t, scope) for t in train_tasks])
     eval_ds = Dataset.from_list([_format_task_row(t, scope) for t in eval_tasks]) if eval_tasks else None
 
-    judge_client: PairwiseJudgeClient = (
-        GeminiDecisionJudgeClient(model=judge_model)
-        if judge_model and "gemini-decision" in judge_model
-        else DeterministicVisualJudge()
+    if judge_model and "gemini-decision" in judge_model:
+        judge_client: PairwiseJudgeClient = GeminiDecisionJudgeClient(model=judge_model)
+    elif judge_model and ("jev" in judge_model or "typesafe" in judge_model):
+        judge_client = PrimeEvaluationJudgeClient(model=judge_model)
+    else:
+        judge_client = DeterministicVisualJudge()
+
+    active_renderer = (
+        Renderer(runner=PrimeSandboxRunner(), settings=RenderSettings())
+        if render_backend == "prime_sandbox"
+        else None
     )
 
     def visual_improvement_reward(completion: Any, answer: str, **kwargs: Any) -> float:
@@ -507,6 +516,7 @@ def load_environment(
             task,
             text,
             allowed_scope=scope,
+            renderer=active_renderer,
             judge_client=judge_client,
             judge_model_id=judge_model or "deterministic",
         )
@@ -529,6 +539,7 @@ def load_environment(
 
 __all__ = [
     "SYSTEM_PROMPT",
+    "VisualImprovementEnv",
     "evaluate_visual_revision",
     "load_environment",
 ]

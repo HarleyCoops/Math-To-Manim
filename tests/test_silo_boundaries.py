@@ -25,7 +25,7 @@ def _imported_tops(tree: ast.AST) -> set[str]:
 
 
 def test_every_silo_is_found():
-    assert set(SILOS) >= {"argon", "astra", "glm", "grok", "mimo", "mythos", "sol"}
+    assert set(SILOS) >= {"argon", "astra", "glm", "grok", "mimo", "mythos", "neon", "prime", "sol"}
 
 
 def test_no_silo_imports_another_silo():
