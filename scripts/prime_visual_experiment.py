@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from collections.abc import Sequence
@@ -59,7 +60,17 @@ class CommandRunner(Protocol):
 
 class SubprocessCommandRunner:
     def run(self, args: list[str], *, cwd: Path) -> tuple[int, str, str]:
-        proc = subprocess.run(args, cwd=str(cwd), capture_output=True, text=True, check=False)
+        env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+        proc = subprocess.run(
+            args,
+            cwd=str(cwd),
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+        )
         return proc.returncode, proc.stdout, proc.stderr
 
 

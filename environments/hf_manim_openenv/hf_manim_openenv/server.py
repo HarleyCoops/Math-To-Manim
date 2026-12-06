@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -30,7 +31,8 @@ def create_app(
     enable_trackio: bool = False,
 ) -> FastAPI:
     app = FastAPI(title="Math-To-Manim Visual RL OpenEnv", version="0.1.0")
-    sink = HFTraceSink(trace_dir or Path(os.getenv("M2M_HF_TRACE_DIR", "runs/hf_openenv_traces")))
+    default_trace = Path(os.getenv("M2M_HF_TRACE_DIR", str(Path(tempfile.gettempdir()) / "hf_openenv_traces")))
+    sink = HFTraceSink(trace_dir or default_trace)
     tracker = TrackioLogger(enabled=enable_trackio)
     env = ManimVisualOpenEnv(dataset_path=dataset_path, trace_sink=sink, trackio_logger=tracker)
 

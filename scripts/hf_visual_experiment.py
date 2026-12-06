@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from collections.abc import Sequence
@@ -51,7 +52,17 @@ class CommandRunner(Protocol):
 
 class SubprocessCommandRunner:
     def run(self, args: list[str], *, cwd: Path) -> tuple[int, str, str]:
-        proc = subprocess.run(args, cwd=str(cwd), capture_output=True, text=True, check=False)
+        env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+        proc = subprocess.run(
+            args,
+            cwd=str(cwd),
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+        )
         return proc.returncode, proc.stdout, proc.stderr
 
 
@@ -181,6 +192,10 @@ def execute_command(
             "environments/hf_manim_openenv",
             "--repo-type",
             "space",
+            "--exclude",
+            "**/__pycache__/**",
+            "--exclude",
+            "**/.pytest_cache/**",
         ]
         _exec(cmd, runner=active_runner, cwd=repo_root, dry_run=dry_run, manifest=manifest)
         manifest.status = "space_pushed"
@@ -227,12 +242,37 @@ def execute_command(
                 "run",
                 "--flavor",
                 flavor,
+                "--secrets",
+                "HF_TOKEN",
                 "experiments/hf_rl/trainer.py",
-                "--config",
-                config_path,
+                "--model",
+                str(cfg.get("model_name_or_path", "Qwen/Qwen2.5-1.5B-Instruct")),
+                "--scope",
+                str(cfg.get("scope", "spec_and_code")),
+                "--max-turns",
+                str(cfg.get("max_turns", 1)),
+                "--max-steps",
+                str(cfg.get("max_steps", 5)),
+                "--batch-size",
+                str(cfg.get("per_device_train_batch_size", 2)),
+                "--num-generations",
+                str(cfg.get("num_generations", 2)),
+                "--lr",
+                str(cfg.get("learning_rate", 1e-6)),
+                "--seed",
+                str(cfg.get("seed", 20261206)),
+                "--dataset-repo",
+                f"{namespace}/math-to-manim-neon-rl",
+                "--trace-repo",
+                str(cfg.get("trace_dataset_repo", f"{namespace}/math-to-manim-rl-traces")),
+                "--trackio-space",
+                str(cfg.get("trackio_space_id", f"{namespace}/math-to-manim-trackio")),
                 "--run-id",
                 rid,
             ]
+            openenv_url = str(cfg.get("openenv_space_url", "")).strip()
+            if openenv_url:
+                cmd.extend(["--openenv-url", openenv_url])
             _, out, _ = _exec(cmd, runner=active_runner, cwd=repo_root, dry_run=dry_run, manifest=manifest)
             manifest.arms[arm_name] = HFArmRecord(
                 arm=arm_name,
