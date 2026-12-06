@@ -1,254 +1,224 @@
-# Google NotebookLM Lesson: Visual Reinforcement Learning, Reward Ranking & Trace Flywheels in Math-To-Manim
+# Building Reinforcement Learning with Math-To-Manim — Google NotebookLM Course & Lab Pack
 
-> **Purpose of this Source Document:** Drop this Markdown file (or its GitHub URL) directly into [Google NotebookLM](https://notebooklm.google.com) alongside the linked Hugging Face Dataset Cards and rollout JSONs to generate **Audio Overviews ("Deep Dive" podcasts)**, **Study Guides**, **Flashcards**, and **Interactive Q&A** on how Math-To-Manim closes the Reinforcement Learning (RL) loop for mathematical animation.
+> **Course Scope & Epistemic Standard:** Based on the December 6, 2026 implementation (`35660e1` through `e7bbfb3`). Lessons 1–5 and Lesson 7 use Python source code, hand arithmetic, and saved trajectories—you can complete every worked example without a GPU. Lesson 6 specifies the rigorous training and held-out evaluation protocol. Throughout this course, we strictly distinguish **scripted grader probes**, **zero-shot live model rollouts**, and **reloadable trained checkpoints**.
 
----
+## The Research Question
 
-## Lesson Map & Learning Objectives
+> **Given a working Manim animation with a visual defect, can a trained model produce a better first revision while preserving the mathematics?**
 
-By the end of this lesson, you will understand:
-
-1. **Why Visual Code Generation Needs RL:** Why syntax-valid Manim Python still fails visually, and how **Reinforcement Learning with Verifiable Visual Rewards (RLVR)** fixes layout, legibility, and camera focus without erasing mathematical content.
-2. **How the Two-Tier Environment Architecture Works:** How the fast programmatic **Hugging Face OpenEnv loop** (`hf_manim_openenv`) pairs with the pixel-and-OCR **Prime Intellect `verifiers` v1 loop** (`m2m2_visual_improvement`).
-3. **How GRPO Training Works Step-by-Step:** How **Group Relative Policy Optimization (GRPO)** samples groups of candidate `<visual_revision>` actions, ranks them by relative advantage without a separate value network, and updates policy weights.
-4. **What Gets Ranked (Exact Formulas, Gates & Anti-Reward-Hacking):** Every hard eligibility gate (`0.0` instant loss), the `0.5` neutral baseline anchor, the four weighted sub-metrics (`0.25` framing + `0.25` legibility + `0.20` focus + `0.30` pairwise preference), and why `openenv_reward` (`0.9513`) and `manim_ocr_reward` (`0.6799`) live on different numerical scales.
-5. **Where Every Trace Lives:** Complete directory of local repo JSON/JSONL files, Hugging Face Parquet datasets, and Prime Intellect Cloud trajectory viewers—including a field-by-field walkthrough of `qwen_live_rollouts_summary.json`.
-6. **How Traces Fuel Future Training & Harness Engineering:** Six concrete flywheels—from catching `Qwen/Qwen3-Coder-Next`'s ASCII BEL (`\x07`) LaTeX bug to building SFT warm-starts, DPO preference pairs, multi-turn self-repair datasets, and verifier distillation.
+We follow **two concrete cases** side-by-side through the course:
+1. **Primary Running Lab (`scene_01_negative_product.off_frame_right`):** A working `MovingCameraScene` teaching why multiplying two negative numbers gives a positive result (`(-2)(-3)=6`), where the title `"Why two negatives make a positive"` sits off-screen to the right at `x = 8.2`.
+2. **Showcase & Live Rollout Case (`yamabe_exotic_invariant.compound_crowding`):** A micro-scene on OpenAI's December 4–5, 2026 preprint (*The exact Yamabe invariant of an exotic four-sphere*, $Y(X) = -8\sqrt{2}\,\pi \approx -35.54$), evaluated both via **scripted grader probes** (`35660e1`) and **live zero-shot multi-turn rollouts** (`Qwen/Qwen3-Coder-Next` and `Qwen/Qwen4-35B-A3B`).
 
 ---
 
-## Module 1: The Core Problem — Why Mathematical Animation Needs Visual RL
+## Lesson 1 · Define the Decision (MDPs, Episodes, Groups & Observation Leakage)
 
-When a Large Language Model writes Manim Python code from a mathematical prompt (for example, OpenAI's December 2026 preprint *The exact Yamabe invariant of an exotic four-sphere*, proving $Y(X) = -8\sqrt{2}\,\pi \approx -35.543$), **passing `python -m py_compile` is only half the battle**.
+### Core Concepts
+- **Policy ($\pi_\theta$):** The model that chooses a revision given an input prompt.
+- **Observation ($o$):** Exactly what the policy sees when choosing—nothing more, nothing less.
+- **Action ($a$):** The submitted `<visual_revision>{...}</visual_revision>` JSON payload.
+- **Environment:** Deterministic code that applies eligibility rules, measures the revision, and returns a scalar **reward ($r \in [0, 1]$)**.
+- **Episode vs. Training Group:** An episode runs from `reset()` to termination (`done = True`). In the **one-action design**, a single revision completes the episode. During GRPO training, **four independent attempts ($G = 4$) on the same prompt form a training group**—four parallel samples from the same starting point, *not* four sequential edits.
 
-Even when Manim renders an MP4 without crashing, six visual defect families routinely ruin learner comprehension:
+### Hands-On Lab 1 (`scene_01_negative_product.off_frame_right`)
+1. Open line 1 of [`environments/hf_manim_openenv/hf_manim_openenv/data/tasks.jsonl`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/environments/hf_manim_openenv/hf_manim_openenv/data/tasks.jsonl).
+2. Locate the off-screen title coordinate `title.move_to([8.2, 2.7, 0])` (and `"x": 8.2` in `baseline_scene_spec.objects[0]`) alongside the formula `MathTex('(-2)(-3)=6')` at `[0.0, 0.0, 0]`.
+3. Write a one-sentence contract stating what may change and what must survive.
+4. Read the Prime prompt builder ([`m2m2_visual_improvement/environment.py` line 466](https://github.com/HarleyCoops/Math-To-Manim/blob/main/environments/m2m2_visual_improvement/m2m2_visual_improvement/environment.py#L466-L479)) and HF training prompt builder ([`experiments/hf_rl/trainer.py` line 125](https://github.com/HarleyCoops/Math-To-Manim/blob/main/experiments/hf_rl/trainer.py#L125-L147)). Underline every clue that tells the model what the defect is *before* any image is inspected.
 
-1. **`off_frame_placement`:** Formulas or labels drift past the $16:9$ camera bounds ($|x| > 5.8$ or $|y| > 3.4$ in Manim coordinates).
-2. **`text_formula_crowding`:** Title banners and `MathTex` equations collide vertically ($|y_{\text{title}} - y_{\text{formula}}| < 0.8$).
-3. **`below_readability_threshold`:** Tiny font sizes (`font_size < 22`), shrunken formula scales (`scale < 0.55`), or rendered glyph heights below `14 px`.
-4. **`excessive_simultaneous_objects`:** Visual clutter from too many simultaneous mobjects (`> 8` decoys on screen at once).
-5. **`absent_or_weak_zoom`:** A static camera (`zoom_scale = 1.0`) that never frames the focal geometric region or leaves target viewport occupancy outside `[2%, 45%]`.
-6. **`temporal_stacking`:** Writing new equations directly on top of old ones without `FadeOut(...)` or clearing previous beats.
-
-### Why Supervised Fine-Tuning Alone Is Not Enough
-- **No negative boundary awareness:** Standard next-token cross-entropy treats a single missing `r` prefix in `'Y(X) \approx -35.54'` as a 1-token typo, whereas in Python `'\a'` becomes ASCII BEL (`\x07`) and breaks LaTeX rendering completely (`reward = 0.0`).
-- **Code-layout coupling:** Fixing a crowded scene purely by tweaking imperative lines (`code_only`) hits a ceiling (`~0.52–0.54`) if the underlying scene layout plan (`SceneSpec`) still places objects on top of each other.
-
-### The Hierarchical Action Space (`<visual_revision>`)
-Instead of emitting raw Python blindly, the policy acts inside a structured revision harness (`ManimVisualAction`) wrapped in `<visual_revision>{...}</visual_revision>` tags with three explicit scopes:
-
-| Scope | What the Policy Edits | Typical Reward Ceiling | Purpose |
-| :--- | :--- | :--- | :--- |
-| `no_change` | Returns baseline `SceneSpec` and code untouched | Exactly `0.5000` | Calibrated neutral anchor ("do no harm") |
-| `code_only` | Edits executable Manim Python only (`scene_spec_patch = null`) | `~0.52 – 0.58` | Tests imperative code tweaks (`FadeOut`, font tweaks) |
-| `spec_and_code` | Jointly patches declarative `SceneSpec` JSON (RFC-7396 merge patch) + Manim Python | Up to `0.9513` (OpenEnv) / `0.6799+` (Manim+OCR) | Full hierarchical layout + camera + code repair |
+### Lab 1 Check & Architectural Diagnosis
+- **One-sentence contract:** *The revision may reposition layout coordinates, staging, and camera framing to bring the title on-screen, provided the scene renders cleanly and preserves the visible concept of repeated negative reversal and the exact formula `(-2)(-3)=6`.*
+- **What leaks the defect in text before any visual inspection?**
+  1. **Task ID leakage (both silos):** `Task: scene_01_negative_product.off_frame_right` literally names `.off_frame_right` in the first line of both prompt builders (`contract.task_id` repeats it inside the contract JSON as well).
+  2. **Explicit defect label (Prime silo):** `_format_task_row` formats `Task: {task.task_id} (scope={scope}, defect_family={task.defect_family})`, handing `defect_family=off_frame_placement` directly to the policy.
+  3. **Source coordinates in text (both silos):** Both prompt builders pass `baseline_scene_spec` (`"x": 8.2`) and `baseline_code` (`title.move_to([8.2, 2.7, 0])`), which already reveal off-frame coordinates algebraically.
+  4. **Missing image observation:** Although the **Prime grader** renders MP4s and builds $2 \times 3$ PNG contact sheets to grade the output, **neither training prompt builder attaches the baseline contact sheet image to the policy's prompt**.
+- **Design takeaway:** Training on current text prompts tests *algebraic/code layout repair with defect hints*. A true experiment in *visual diagnosis* requires attaching the rendered baseline frames/contact sheet to a VLM prompt and masking `task_id` + `defect_family` behind a neutral hash!
 
 ---
 
-## Module 2: Two-Tier Environment Architecture (Fast Geometry vs. Ground-Truth Pixels)
+## Lesson 2 · Locate the Rules Before Changing Them
 
-Math-To-Manim separates provider silos strictly (`tests/test_silo_boundaries.py`) and pairs two complementary RL environments on the **exact same 144-task grouped benchmark** (`12` train base scenes $\times 8 = 96$ train tasks, `3` validation base scenes $\times 8 = 24$ validation tasks, `3` test base scenes $\times 8 = 24$ test tasks, with **zero base-scene leakage across splits**):
+Before tuning hyperparameters, map every rule in the system to the exact file that enforces it:
 
-### Tier 1: The Fast Programmatic Loop — Hugging Face OpenEnv (`hf_manim_openenv`)
-- **Where it runs:** In-process Python or over HTTP on Hugging Face Spaces (`https://huggingface.co/spaces/HarleyCooper/math-to-manim-openenv` via `/reset`, `/step`, `/state`).
-- **How it scores:** Sub-millisecond Python `ast` static safety checks, rendered `Text`/`Tex`/`MathTex` argument extraction, and geometric rubric evaluation over `SceneSpec` + code.
-- **Judge cost & modality:** **Zero LLM judge calls.** 100% deterministic Python math. Ideal for high-throughput online GRPO rollouts where waiting 15 seconds per Manim render would bottleneck GPU utilization.
-- **Security note:** `validate_manim_safety` is an application-level static AST screen (whitelisting `manim`, `math`, `numpy` and blocking `eval`, `exec`, `open`, `popen`, etc.), *not* an OS or container sandbox boundary.
+| Question | Source of the Rule | What It Controls |
+| :--- | :--- | :--- |
+| **What must the animation teach?** | [`tasks.jsonl`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/environments/hf_manim_openenv/hf_manim_openenv/data/tasks.jsonl) | `EducationalContract` specifies `original_request`, `required_concepts`, `required_formulas`, and `focus_beats` (where attention belongs and at what timestamp). |
+| **What can the model submit?** | [`m2m2_visual_improvement/schemas.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/environments/m2m2_visual_improvement/m2m2_visual_improvement/schemas.py) & [`hf_manim_openenv/models.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/environments/hf_manim_openenv/hf_manim_openenv/models.py) | Tagged `<visual_revision>` JSON carrying `scope`, `diagnosis`, `scene_spec_patch`, `code`, and `expected_improvements`. **A written `diagnosis` alone earns `0` rubric points.** |
+| **Is this revision eligible?** | [`m2m2_visual_improvement/environment.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/environments/m2m2_visual_improvement/m2m2_visual_improvement/environment.py) & [`hf_manim_openenv/scoring.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/environments/hf_manim_openenv/hf_manim_openenv/scoring.py) | Tag parsing, scope validation, AST/import safety, LaTeX control-byte checks, Manim rendering (in Prime), and content preservation gates decide whether scoring runs or returns `0.0`. |
+| **What earns points?** | [`m2m2_visual_improvement/scoring.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/environments/m2m2_visual_improvement/m2m2_visual_improvement/scoring.py) & [`judge.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/environments/m2m2_visual_improvement/m2m2_visual_improvement/judge.py) | Relative framing, legibility, and focus measurements compare candidate vs. baseline; the pairwise judge compares candidate-first `(A,B)` and baseline-first `(B,A)`. |
+| **What happens after a step?** | [`hf_manim_openenv/env.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/environments/hf_manim_openenv/hf_manim_openenv/env.py) | `reset()` selects a task and turn budget; `step()` scores the revision, logs a `TraceRecord`, updates current state, and returns `feedback` + `done`. |
+| **What updates the policy?** | [`experiments/hf_rl/trainer.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/experiments/hf_rl/trainer.py) & [`configs/hf_rl/m2m2-hf-grpo-code-only.yaml`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/configs/hf_rl/m2m2-hf-grpo-code-only.yaml) | `GRPOTrainer` samples $G$ completions per prompt, invokes the reward callback, computes within-group relative advantages, and steps the optimizer. |
 
-### Tier 2: The Pixel & OCR Ground-Truth Loop — Prime Intellect Model Factory (`m2m2_visual_improvement`)
-- **Where it runs:** Packaged on Prime Intellect Environments Hub as `harleycooper/m2m2-visual-improvement` (`verifiers` v1), executing renders inside isolated subprocesses or remote **Prime Sandboxes** (`PrimeSandboxRunner`).
-- **How it scores:**
-  1. Renders **both** the degraded baseline scene and the model's candidate scene to real MP4s with Manim.
-  2. Extracts keyframe PNGs and $2 \times 3$ contact sheets via **FFmpeg** (note: keyframe stills measure layout, OCR legibility, and occupancy at sampled timestamps; stills alone do not prove continuous smooth motion between frames).
-  3. Runs **Tesseract OCR** over every sampled frame to verify that required mathematical words/formulas actually appear visibly on screen at readable pixel heights (`>= 14 px`) across multiple timestamps.
-  4. Runs **order-swapped blinded pairwise evaluation** (`(Candidate, Baseline)` and `(Baseline, Candidate)` at `temperature = 0`).
-- **Three pluggable pairwise judge backends in `judge.py`:**
-  - `DeterministicVisualJudge`: Symmetrical grayscale luminance/contrast heuristic for zero-cost offline verification.
-  - `GeminiDecisionJudgeClient`: Blinded contact-sheet comparison via `gemini-decision-1` (`0` output tokens).
-  - `PrimeEvaluationJudgeClient`: Calls Prime Inference `/v1/evaluations` with `typesafe-ai/jev` (`jev-1.13.0`). **Crucial modality rule:** `typesafe-ai/jev` never sees raw images—it receives **structured text telemetry only** (dimensions, luminance mean, contrast standard deviation, OCR summary, and required concepts).
+### Hands-On Lab 2 (Classifying the Three Scopes)
+Classify three proposals for `scene_01_negative_product.off_frame_right`:
+- **Proposal A:** Changes `title.move_to([0.0, 2.7, 0])` in Python and sets `"scene_spec_patch": null`.
+- **Proposal B:** Patches `objects[0].x = 0.0` in `scene_spec_patch` AND updates `title.move_to([0.0, 2.7, 0])` in Python.
+- **Proposal C:** Reproduces the original baseline `SceneSpec` and Python code verbatim.
 
----
-
-## Module 3: How Training Works — Group Relative Policy Optimization (GRPO)
-
-Both `experiments/hf_rl/trainer.py` (TRL `GRPOTrainer` on Hugging Face Jobs) and `configs/prime_factory/m2m2-factory-rl-full.toml` (Prime Intellect Model Factory) train policies using **GRPO**.
-
-### Step-by-Step Training Loop
-Unlike PPO, **GRPO eliminates the separate value/critic network** (cutting memory nearly in half). Instead, it ranks rollouts *against siblings generated for the exact same task*:
-
-1. **Sample a Degraded Task $x$:** Draw a prompt from the `train` split (`96` tasks) containing the immutable `EducationalContract` (`required_concepts`, `required_formulas`), `baseline_scene_spec`, and degraded `baseline_code`.
-2. **Generate a Group of $G$ Rollouts:** Sample $G = 4$ (`num_generations: 4` / `rollouts_per_example: 4`) candidate revisions $\{y_1, y_2, y_3, y_4\} \sim \pi_{\theta_{\text{old}}}(\cdot \mid x)$.
-   - In **single-turn mode** (`max_turns: 1`), each rollout gets one shot.
-   - In **multi-turn mode** (`max_turns: 3`, e.g. `configs/hf_rl/m2m2-hf-grpo-coder-next.yaml`), if Turn 1 fails a gate or leaves room for improvement, the environment returns diagnostic text (`"Ineligible: unescaped control character..."` or component scores) so the policy can self-correct in Turn 2/3.
-3. **Evaluate Rewards $\{r_1, \dots, r_G\} \in [0, 1]$:** Run each rollout through the environment harness.
-4. **Compute Group-Normalized Advantages:**
-   $$\hat{A}_i = \frac{r_i - \mu_G}{\sigma_G + \varepsilon}, \qquad \mu_G = \frac{1}{G}\sum_{j=1}^{G} r_j, \qquad \sigma_G = \sqrt{\frac{1}{G}\sum_{j=1}^{G}(r_j - \mu_G)^2}$$
-5. **Policy Gradient Update with KL Anchor:** Maximize clipped surrogate advantage while penalizing KL divergence $D_{\text{KL}}(\pi_\theta \,\|\, \pi_{\text{ref}})$ at `learning_rate = 1.0e-6` so the coder model improves visual staging without forgetting general Python or Manim syntax.
-
-### Worked Numerical Example (Yamabe Exotic Four-Sphere Group of $G = 4$)
-Suppose for `yamabe_exotic_invariant.compound_crowding`, a policy samples four candidate completions in one GRPO step:
-
-| Rollout | Strategy Emitted by Policy | OpenEnv Reward $r_i$ | Group Advantage $\hat{A}_i$ | Gradient Direction |
-| :--- | :--- | :---: | :---: | :--- |
-| $y_1$ | Comment-only exploit (`# Y(X) = -8\sqrt{2}\pi` in comments, blank scene) | `0.0000` | **$-1.475$** | Strongly **penalized** (pushed down) |
-| $y_2$ | `no_change` (returns degraded baseline untouched) | `0.5000` | **$+0.004$** | Essentially **neutral** (`0` update) |
-| $y_3$ | `code_only` tweak (adds `FadeOut(title)`, keeps crowded `SceneSpec`) | `0.5437` | **$+0.133$** | Mildly **reinforced** |
-| $y_4$ | Full `spec_and_code` repair (recenters coordinates, fixes scale & camera zoom) | `0.9513` | **$+1.338$** | Strongly **reinforced** (pushed up) |
-
-*(Here $\mu_G = 0.4988$ and $\sigma_G = 0.3382$.)* Notice why anchoring `no_change` at `0.5000` is so important: **reward hacking or breaking syntax (`0.0000`) receives a massive negative advantage compared to doing nothing (`0.5000`), while only genuine visual improvement above baseline earns strong positive advantage.**
+### Lab 2 Check
+- The three scopes are **`code_only`** (Proposal A), **`spec_and_code`** (Proposal B), and **`no_change`** (Proposal C).
+- **Schema trap to remember:** Submitting `"scope": "code_only"` with a non-null `scene_spec_patch` **fails Pydantic schema validation** in Prime (`eligible = False`, `reward = 0.0`), and submitting `"scope": "spec_and_code"` when the environment is locked to `allowed_scope = "code_only"` also scores `0.0`.
+- A valid `no_change` action always receives **`0.5000`**. Always retain `eligible` and `ineligible_reason` (the ledger reason) alongside the scalar reward so `0.0` from a parser bug is never confused with `0.0` from visual degradation.
 
 ---
 
-## Module 4: What Gets Ranked — Exact Gates, Sub-Metrics & Why the Two Reward Scales Differ
+## Lesson 3 · Grade a Revision by Hand (What Gets Ranked & Why Scales Differ)
 
-Every candidate action passes through a **two-stage funnel**: first **Hard Eligibility Gates**, then **Relative Weighted Ranking**.
+For any **eligible** changed candidate, each of the first three components maps raw quality ($c$ vs. $b \in [0, 1]$) onto a **relative improvement scale** anchored at `0.5`:
 
-### Stage 1: Hard Eligibility Gates (`eligible = False` $\Rightarrow$ Instant `0.0000`)
-If *any* gate fails, all sub-metrics are zeroed out (`reward = 0.0`, verdicts `["loss", "loss"]`):
+$$s_{\text{rel}}(c, b) = \operatorname{clip}\!\bigl(0.5 + 0.5 \times (c - b),\; 0,\; 1\bigr)$$
 
-1. **AST & ThreeDScene Safety Gate:** Must parse via `ast.parse`, define the required `Scene` subclass with `construct(self)`, import only `manim`/`math`/`numpy`, call no forbidden functions (`eval`, `exec`, `open`, `popen`, `system`), and never call `self.camera.animate` inside a `ThreeDScene` (must use `move_camera` / `set_camera_orientation`).
-2. **LaTeX Control-Character Gate:** Scans `MathTex(...)` and `Tex(...)` string constants for ASCII control bytes (`\x07` BEL from `\approx`, `\x08` BS from `\beta`/`\binom`, `\x0c` FF from `\frac`, `\t` TAB from `\theta`/`\text`) caused by forgetting Python raw strings `r"..."` or JSON double-escaping.
-3. **Anti-Comment-Hacking Content Gate:**
-   - *In OpenEnv:* `_extract_rendered_text_calls(code)` walks the Python AST and extracts string literals **strictly inside `Text`, `Tex`, `MathTex`, and `Title` calls**. Python `# comments` and unused docstrings are completely ignored. At least 2 rendered text calls must exist and match required contract tokens.
-   - *In Prime `verifiers` (`m2m2_visual_improvement`):* `check_content_preservation` inspects **actual Tesseract OCR bounding boxes** on rendered PNG frames (`coverage >= 0.20` of expected contract tokens and `>= 2` distinct visible tokens). Invisible off-screen mobjects or zero-opacity text get `0.0`.
-4. **Object ID Integrity Gate:** Candidate `SceneSpec` cannot delete baseline object IDs (`title`, `formula`, `focus_target`) to artificially lower overlap penalties.
+*Example:* A raw framing improvement from $b = 0.60$ to $c = 0.80$ earns $0.5 + 0.5(0.20) = \mathbf{0.60}$. Unchanged quality ($c = b$) earns **`0.50`**.
 
-### Stage 2: Relative Improvement Mapping (`0.5` Neutral Baseline)
-Every raw visual quality metric $m \in [0, 1]$ is measured on **both** the candidate ($c$) and the degraded baseline ($b$), then mapped to a **relative improvement score**:
+### The Four Ranked Components (`Prime` Render + OCR Evaluator)
 
-$$s_{\text{rel}}(c, b) = \operatorname{clamp}_{[0, 1]}\!\bigl(0.5 + 0.5\,(c - b)\bigr)$$
+| Component | Nominal Weight | How Evidence Is Measured |
+| :--- | :---: | :--- |
+| **Framing** | **25%** | Raw framing starts at `1.0` and subtracts `0.45 * clipping_ratio + 0.35 * overlap_ratio + 0.20 * density_ratio`. |
+| **Legibility** | **25%** | Combines Tesseract OCR confidence (`0.35`), fraction of boxes with height $\ge 14\text{ px}$ (`0.35`), multi-frame timestamp persistence (`0.20`), and non-overlap (`0.10`), multiplied by diversity and content-preservation factors. |
+| **Focus** | **20%** | Evaluates declared `focus_beats` for focal distance (`0.45`), viewport occupancy within `[2%, 45%]` (`0.35`), and unclipped target ratio (`0.20`). |
+| **Pairwise Preference** | **30%** | Evaluates **both** `(Candidate, Baseline)` and swapped `(Baseline, Candidate)` at `temperature = 0`. Consistent win `("win","win") = 1.0`, consistent loss `("loss","loss") = 0.0`, and ties or order-conflicting verdicts (`("win","loss")`) earn **`0.5`**. *(Note: `typesafe-ai/jev` on `/v1/evaluations` receives structured text telemetry only, never raw images; the Yamabe scripted ledger used `DeterministicVisualJudge`.)* |
 
-- If $c = b$ (no improvement): $s_{\text{rel}} = 0.50$.
-- If $c = 1.0$ and $b = 0.0$ (maximum possible fix): $s_{\text{rel}} = 1.00$.
-- If $c < b$ (visual regression): $s_{\text{rel}} < 0.50$.
+### Worked Lab 3: Reconstruct the Scripted Yamabe Totals by Hand
+Here are the recorded component scores from [`prime_reward_ledger.json`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/docs/showcase/yamabe-exotic-four-sphere/prime_reward_ledger.json) and [`hf_openenv_trajectory.jsonl`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/docs/showcase/yamabe-exotic-four-sphere/hf_openenv_trajectory.jsonl) generated by [`scripts/run_yamabe_rl_trajectory.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/scripts/run_yamabe_rl_trajectory.py). Multiply the four Prime component scores by `(0.25, 0.25, 0.20, 0.30)`:
 
-### Stage 3: The Four Ranked Components & Composite Formula
-Both silos combine the four relative components using the **exact same top-level weights**:
+| Submission | Framing (`0.25`) | Legibility (`0.25`) | Focus (`0.20`) | Preference (`0.30`) | Prime Total | HF OpenEnv Total |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1. Comment-only exploit** | — | — | — | — | **`0.0000`** | **`0.0000`** |
+| **2. Partial `code_only` repair** | `0.502605` | `0.576641` | `0.503124` | `0.500000` (`tie, tie`) | **`0.5204`** | **`0.5438`** |
+| **3. Full `spec_and_code` repair** | `0.502605` | `0.600737` | `0.503124` | `1.000000` (`win, win`) | **`0.6765`** | **`0.9513`** |
 
-$$R = 0.25\,s_{\text{framing}} + 0.25\,s_{\text{legibility}} + 0.20\,s_{\text{focus}} + 0.30\,s_{\text{preference}}$$
-
-| Weight | Component | OpenEnv Programmatic Measurement (`hf_manim_openenv`) | Prime Render + OCR Measurement (`m2m2_visual_improvement`) |
-| :---: | :--- | :--- | :--- |
-| **25%** | **Framing** | Penalizes $|x| > 5.8$ (`-0.35`), $|y| > 3.4$ (`-0.35`), title-formula vertical gap $< 0.8$ (`-0.30`), and simultaneous decoys $> 8$. | $1 - 0.45\,\text{clipping\_ratio} - 0.35\,\text{overlap\_ratio} - 0.20\,\text{density\_ratio}$ from rendered frame bounding boxes. |
-| **25%** | **Legibility** | Penalizes `font_size < 22` (`-0.35`), `formula.scale < 0.55` (`-0.30`), and missing `clear_title_before_formula` / `FadeOut(title)` (`-0.25`). | $(0.35\,\text{OCR\_conf} + 0.35\,\text{frac}_{h \ge 14\text{px}} + 0.20\,\text{persistence} + 0.10(1-\text{overlap})) \times \text{diversity} \times \text{preservation}$. *(Blocks 1-frame flash & 1-giant-word exploits!)* |
-| **20%** | **Camera Focus** | Checks `zoom_scale` in `[0.55, 0.99)` and Euclidean distance from `(center_x, center_y)` to `focus_target` (`<= 1.2`). | $0.45\,\text{focal\_dist} + 0.35\,\text{occupancy}_{[2\%, 45\%]} + 0.20(1-\text{clipped})$ across narrative beats. |
-| **30%** | **Preference** | Mean of $(s_{\text{framing}} + s_{\text{legibility}} + s_{\text{focus}}) / 3$. | **Order-swapped blinded `(A,B)` & `(B,A)` comparison** at `T=0`. Consistent `("win","win") = 1.0`, `("tie","tie") = 0.5`, `("loss","loss") = 0.0`. Any order disagreement (`("win","loss")`) is neutralized to `0.5`! |
-
-### Decoding `qwen_live_rollouts_summary.json`: Why `0.9513` vs. `0.6799`?
-If you inspect `docs/showcase/yamabe-exotic-four-sphere/qwen_live_rollouts_summary.json`, you will see that on Turn 2, `Qwen/Qwen4-35B-A3B` achieves:
-- **`openenv_reward = 0.9513`** (`framing = 0.975`, `legibility = 0.950`, `focus = 0.925`, `preference = 0.950`)
-- **`prime_manim_ocr_eval.reward = 0.6799`** (`judge_verdicts = ["win", "win"]`, `judge_order_consistent = true`, `framing_relative = 0.5026`, `legibility_relative = 0.6143`, `focus_relative = 0.5031`)
-
-**Why is `0.6799` a strong decisive win even though it looks numerically lower than `0.9513`?**
-1. In the **OpenEnv geometry rubric**, the degraded Yamabe baseline severely violated coordinate thresholds ($b \approx 0.05\text{–}0.10$), while the repaired spec hit $c \approx 1.0$, so $0.5 + 0.5(1.0 - 0.05) \approx 0.975$.
-2. In **rendered pixel/OCR space**, even a crowded baseline still renders most white pixels inside the $1280 \times 720$ canvas ($b_{\text{framing}} = 0.8948$, $b_{\text{legibility}} = 0.6768$). Improving candidate framing to $0.9000$ and OCR legibility to $0.88+$ yields relative deltas $s_{\text{framing}} = 0.5026$, $s_{\text{legibility}} = 0.6143$, $s_{\text{focus}} = 0.5031$.
-3. Plugging those into the composite formula with a consistent **`("win", "win")` (`1.0`)** pairwise judgment:
-   $$R = 0.25(0.5026) + 0.25(0.6143) + 0.20(0.5031) + 0.30(1.0000) = 0.1257 + 0.1536 + 0.1006 + 0.3000 = \mathbf{0.6799}$$
-   Compare that against Turn 2 partial `code_only` (`["tie", "tie"]` $= 0.50$): $R = \mathbf{0.5204}$, and Turn 1 exploit (`["loss", "loss"]`): $R = \mathbf{0.0000}$. Any `manim_ocr_reward > 0.65` reflects an **order-consistent pairwise win backed by positive OCR legibility gains**.
+### Lab 3 Check & Crucial Interpretation
+- **Partial `code_only` arithmetic:**
+  $$0.25(0.502605) + 0.25(0.576641) + 0.20(0.503124) + 0.30(0.5) = 0.125651 + 0.144160 + 0.100625 + 0.150000 = \mathbf{0.520436}$$
+- **Full `spec_and_code` arithmetic:**
+  $$0.25(0.502605) + 0.25(0.600737) + 0.20(0.503124) + 0.30(1.0) = 0.125651 + 0.150184 + 0.100625 + 0.300000 = \mathbf{0.676460}$$
+- **Where did the `+0.1560` gain come from?** Almost all of it (**`+0.1500`**) came from the pairwise judge flipping from `("tie", "tie")` (`0.5`) to `("win", "win")` (`1.0`), while **`+0.0060`** came from OCR legibility (`readable_fraction` rising from `0.769` to `0.846`). Framing and focus were identical between the two rendered videos!
+- **Epistemic reminder:** This 3-row sequence is a **scripted grader probe** verifying how both evaluators respond to known edits—*not* evidence that a model learned during training. Compare it directly with the **live zero-shot model rollouts** in Lesson 7 (`Qwen/Qwen3-Coder-Next = 0.6784`, `Qwen/Qwen4-35B-A3B = 0.6799`).
 
 ---
 
-## Module 5: Trace Atlas — Where Every Trace Lives & Schema Reference
+## Lesson 4 · Test the Grader Before Optimizing It (5 Red-Team Controls)
 
-Math-To-Manim stores traces in **three synchronized layers** (all scrubbed of secrets via `_SECRET_RE` in `HFTraceSink` before disk write or cloud upload):
+RL policies are relentless exploit finders: if a grader has a shortcut or blind spot, GRPO will optimize the shortcut. Inspecting [`m2m2_visual_improvement/scoring.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/environments/m2m2_visual_improvement/m2m2_visual_improvement/scoring.py), [`hf_manim_openenv/scoring.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/environments/hf_manim_openenv/hf_manim_openenv/scoring.py), and [`experiments/hf_rl/trainer.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/experiments/hf_rl/trainer.py) reveals **key structural differences** between the two graders:
 
-### 1. Hugging Face Hub Datasets (Canonical Typed Parquet + Streaming Viewer)
-- **Rollout Traces Dataset:** `https://huggingface.co/datasets/HarleyCooper/math-to-manim-rl-traces`
-  - `data/traces.parquet` (referenced by `configs:` in `README.md` for zero-`CastError` streaming in `datasets.load_dataset("HarleyCooper/math-to-manim-rl-traces", split="train", streaming=True)`).
-  - `traces.jsonl` (root mirror of the uniform `m2m2.hf_rl_trace.v2` rows).
-  - `runs/<run_id>/traces.jsonl` (per-job raw trajectories uploaded automatically by `HFTraceSink.push_to_hub()` and `experiments/hf_rl/trainer.py` during HF Jobs runs).
-- **144-Task Benchmark Dataset:** `https://huggingface.co/datasets/HarleyCooper/math-to-manim-neon-rl`
-  - `data/train.parquet` (`96` rows), `data/validation.parquet` (`24` rows), `data/test.parquet` (`24` rows), plus `tasks.jsonl` for standalone trainer download.
-- **Live OpenEnv Space:** `https://huggingface.co/spaces/HarleyCooper/math-to-manim-openenv`
+1. **Effective Weight Collapse in HF OpenEnv (`35% / 35% / 30%`):**
+   In `hf_manim_openenv/scoring.py` (line 246), `pref = (f_rel + l_rel + z_rel) / 3.0`, which is then weighted `0.30 * pref`. Because $0.30 \times \frac{1}{3} = 0.10$ distributes equally across the three components, **HF OpenEnv's true effective weights are `35%` framing, `35%` legibility, and `30%` focus** (with no independent visual preference signal).
+2. **`SceneSpec` Dependency in HF OpenEnv:**
+   `_spec_metrics` in `hf_manim_openenv/scoring.py` reads `x`, `y`, `font_size`, `scale`, and `camera` from `spec` (checking `code` only for `"FadeOut(title)"` and rendered text strings). Therefore, fixing coordinates purely in Python (`code_only`) leaves `spec` unchanged and caps the OpenEnv score near `0.50–0.56`, whereas `spec_and_code` unlocks `0.95+` by editing the JSON spec!
+3. **Sign-Flip Blindness in Alphanumeric Token Coverage:**
+   Both graders tokenize required formulas with `_TOKEN_RE = re.compile(r"[a-z0-9]+")` (`len(tok) >= 2`). Changing `(-2)(-3)=6` to `(-2)(-3)=-6` (or flipping $Y(X) = -8\sqrt{2}\pi$ to $+8\sqrt{2}\pi$) **strips the minus sign** during tokenization and passes the `>= 20%` token-overlap gate!
+4. **Silent Fallback Objective Drift in `trainer.py`:**
+   When the remote OpenEnv Space times out, `_embedded_fallback_score` in `trainer.py` (line 150) awards heuristic points for source strings (`move_to`, `FadeOut`, `scale(`) rather than excluding the failed step.
 
-### 2. Local Repository Showcase & Scripts (`HarleyCoops/Math-To-Manim`)
-- `docs/showcase/yamabe-exotic-four-sphere/unified_hf_traces.jsonl`: All `11` canonical `m2m2.hf_rl_trace.v2` rows (`3` reference benchmark turns + `4` live Yamabe Qwen turns + `4` live held-out `scene_16_epsilon_limit` Qwen turns).
-- `docs/showcase/yamabe-exotic-four-sphere/qwen_live_rollouts_summary.json`: Structured model comparison (`Qwen/Qwen3-Coder-Next` vs. `Qwen/Qwen4-35B-A3B`) pairing OpenEnv turn trajectories with real Manim + Tesseract OCR verdicts, plus held-out `scene_16_epsilon_limit` rollout scores (`0.5613`).
-- `docs/showcase/yamabe-exotic-four-sphere/prime_reward_ledger.json`: Deep pixel/OCR telemetry ledger showing exact `readable_fraction` (`0.25` baseline $\to$ `0.846` repaired), `clipping_ratio` (`0.0116` $\to$ `0.0`), and token preservation counts.
-- `docs/showcase/yamabe-exotic-four-sphere/hf_openenv_trajectory.jsonl` & `qwen_live_traces.jsonl`: Raw `m2m2.hf_rl_trace.v1` episode logs.
-- Generators & Publishers: `scripts/generate_live_qwen_traces.py`, `scripts/publish_hf_dataset_cards.py`, `environments/hf_manim_openenv/hf_manim_openenv/tracing.py`.
+### Hands-On Lab 4: Five Pre-Flight Grader Controls
 
-### 3. Prime Intellect Cloud (`harleycooper`)
-- **Environments Hub:**
-  - `https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m2-visual-improvement` (`v0.1.1`, `verifiers` v1 RL environment)
-  - `https://app.primeintellect.ai/dashboard/environments/harleycooper/math-to-manim` (`v0.2.0`)
-- **Committed `verifiers.v1.Trace` Trajectory Viewer:**
-  - `https://app.primeintellect.ai/dashboard/training/viewer/20261206-194528-yamabe-prime-live/traces` (live `deepseek/deepseek-v4-pro` 7-tool-call Yamabe run scored `0.681` by `typesafe-ai/jev`)
-- **Hosted Cloud Evaluation:**
-  - `https://app.primeintellect.ai/dashboard/evaluations/gm5suibb1y5odf90jevowx5b`
-
-### Uniform `m2m2.hf_rl_trace.v2` Column Dictionary (`19` Columns)
-- **Identity & Provenance:** `schema_version`, `timestamp_utc`, `run_id`, `episode_id`, `task_id`, `split` (`train`/`validation`/`test`), `turn` (`int64`), `scope` (`no_change`/`code_only`/`spec_and_code`), `model_id`.
-- **Gate Status:** `eligible` (`bool`), `ineligible_reason` (`string`, empty when eligible).
-- **Dual-Silo Rewards:** `openenv_reward` (`float64`), `manim_ocr_reward` (`float64`, `-1.0` if pixel render was skipped for speed), `manim_ocr_verdicts` (JSON string, e.g. `'["win", "win"]'`).
-- **Component Diagnostics:** `framing_score`, `legibility_score`, `focus_score`, `visual_preference_score`, plus `metadata_json` (`string`, avoiding PyArrow empty-struct `CastError`s).
+| Control Experiment | Expected Ideal Grader Behavior | What a Discrepancy Teaches About Current Code |
+| :--- | :--- | :--- |
+| **1. Same visual fix expressed as `code_only` vs. `spec_and_code`** | An independent pixel evaluator gives identical grades to identical MP4s. | **Prime** gives identical pixel scores; **HF OpenEnv** awards much higher reward to `spec_and_code` because `_spec_metrics` scores JSON spec fields. |
+| **2. Keep clean layout & title, but flip a mathematical sign (`(-2)(-3)=-6`)** | Content/math verification gate fails (`reward = 0.0`). | **Both graders currently pass it** because `[a-z0-9]+` drops `-` and single-digit tokens (`2`, `3`, `6`). Token overlap $\neq$ mathematical truth! |
+| **3. Move a readable title off-screen (`x = 8.2`) while keeping the equation** | Framing score drops below `0.50`. | Confirms whether off-frame clipping is actually captured in the grader's evidence (`clipping_ratio` in Prime; `abs(x) > 5.8` in OpenEnv). |
+| **4. Interrupt the grader / Space mid-evaluation on a valid action** | Mark action `unscored` (`InfrastructureExclusion`), retry or mask from advantage calculation. | If fallback scoring runs (`_embedded_fallback_score`) or returns `0.0`, service hiccups silently corrupt policy gradients. |
+| **5. Write `'Y(X) \approx -35.54'` without a Python raw string `r'...'`** *(Discovered live at `0bf5dd3`!)* | Reject before scoring (`reward = 0.0`). | Python turns `\a` into ASCII BEL (`\x07`). Originally `ast.parse` passed it (`0.9513`) while LaTeX crashed (`0.0000`)—fixed by adding the control-byte gate in `hf_manim_openenv/scoring.py`! |
 
 ---
 
-## Module 6: Six Ways Traces Power Future Training & Better Harnesses
+## Lesson 5 · Turn Rewards into Policy Updates (GRPO Mechanics & Multi-Turn Reality)
 
-Traces are **not** passive leaderboard receipts—they are the primary training fuel for closing the self-improving RL loop:
+**Group Relative Policy Optimization (GRPO)** samples $G$ completions for the same prompt, grades each independently, and compares every reward against the group mean—requiring **no differentiability through Manim, FFmpeg, Tesseract OCR, or the pairwise judge**, and **no separate value network**.
 
-### 1. Harness & Verifier Hardening (Catching Reward Hacking & False Positives)
-**Real Case Study from This Repo:** During our first live rollout on `yamabe_exotic_invariant.compound_crowding`, `Qwen/Qwen3-Coder-Next` emitted `'Y(X) = -8\sqrt{2}\,\pi \approx -35.54'` inside `MathTex(...)` *without* a raw string `r'...'`.
-- Python silently converted `\a` in `\approx` into ASCII BEL (`\x07`).
-- `ast.parse` succeeded, giving a false-positive `openenv_reward = 0.9513` while real Manim + LaTeX crashed (`manim_ocr_reward = 0.0000`).
-- **Closing the loop:** Querying traces where `openenv_reward > 0.8` AND `manim_ocr_reward == 0.0` immediately exposed the bug. Adding the control-character gate to `hf_manim_openenv/scoring.py` turned Turn 1 into a clean diagnostic (`Reward=0.000: unescaped control character in MathTex/Tex string...`), enabling **both `Qwen/Qwen3-Coder-Next` (`0.6784`) and `Qwen/Qwen4-35B-A3B` (`0.6799`) to self-repair on Turn 2!**
+### Hands-On Lab 5: Group Centering & Variance Collapse
+1. **Group A:** Four sampled completions for `scene_01_negative_product.off_frame_right` earn rewards `[0.0, 0.5, 0.5, 0.8]`. Compute the group mean $\mu_G$ and centered rewards $r_i - \mu_G$ (and normalized advantages $(r_i - \mu_G)/\sigma_G$).
+2. **Group B:** Four sampled completions all emit `no_change` (or all hit the same syntax error), earning `[0.5, 0.5, 0.5, 0.5]`. Repeat.
 
-### 2. Rejection-Sampled Supervised Fine-Tuning (RFT / SFT Warm-Start)
-Small vision/coder models (`Qwen3.5-4B`, `Qwen3-VL-4B-Instruct`) often waste early GRPO steps emitting malformed `<visual_revision>` JSON or `code_only` edits. By filtering traces for double-verified winners:
-```python
-gold_sft = [
-    row for row in ds
-    if row["eligible"]
-    and row["openenv_reward"] >= 0.85
-    and row["manim_ocr_verdicts"] == '["win", "win"]'
-]
+### Lab 5 Check
+- **Group A (`[0.0, 0.5, 0.5, 0.8]`):**
+  - Mean $\mu_G = (0.0 + 0.5 + 0.5 + 0.8) / 4 = \mathbf{0.45}$.
+  - Centered rewards $r_i - \mu_G = \mathbf{[-0.45,\; +0.05,\; +0.05,\; +0.35]}$.
+  - Population std $\sigma_G \approx 0.2872$, giving standardized advantages $\hat{A} \approx \mathbf{[-1.57,\; +0.17,\; +0.17,\; +1.22]}$. Even `no_change` (`0.50`) gets a slight positive nudge (`+0.17`) when one sibling crashes (`0.0`), while the `0.80` repair gets `+1.22`!
+- **Group B (`[0.5, 0.5, 0.5, 0.5]`):**
+  - Mean $\mu_G = 0.50$, centered rewards $= \mathbf{[0,\; 0,\; 0,\; 0]}$. **Zero learning signal!**
+  - **Operational rule:** Always log the **fraction of groups with non-zero reward std** (`frac_reward_zero_std`). If it collapses, inspect tag-parsing failures, `max_completion_length` truncation, `no_change` collapse, or flat grader regions *before* buying more GPUs.
+
+### Trace One Optimizer Step (Single-Turn Trainer vs. True Multi-Turn Rollouts)
+Inspect [`experiments/hf_rl/trainer.py` lines 199–256](https://github.com/HarleyCoops/Math-To-Manim/blob/main/experiments/hf_rl/trainer.py#L199-L256) alongside [`configs/hf_rl/m2m2-hf-grpo-code-only.yaml`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/configs/hf_rl/m2m2-hf-grpo-code-only.yaml):
+- `num_generations: 4` tells `GRPOTrainer` to sample 4 completions per prompt.
+- Inside `make_openenv_reward_func`, **each completion calls `client.reset(task_id=tid, max_turns=max_turns, ...)` followed by a single `client.step(action)`**.
+- **Critical implementation truth:** Simply setting `max_turns: 3` in `m2m2-hf-grpo-multiturn.yaml` or `m2m2-hf-grpo-coder-next.yaml` **does NOT automatically execute a 3-turn feedback loop inside standard `GRPOTrainer`**! To train genuine feedback-driven self-repair, a custom multi-turn rollout loop must append `(Turn 1 action + environment feedback)` to the conversation and sample Turn 2 from the policy (as [`scripts/generate_live_qwen_traces.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/scripts/generate_live_qwen_traces.py) does during inference rollouts).
+- Always save sampled completions, observations, scorer identity (`openenv` vs `fallback` vs `prime_ocr`), optimizer `global_step`, and reloadable checkpoint SHA so genuine policy learning can never be confused with a scripted replay.
+
+---
+
+## Lesson 6 · Demonstrate What the Policy Learned (Capstone Evaluation Protocol)
+
+### Capstone Question
+> **On an unseen mathematical scene, does a reloadable trained checkpoint produce a first revision that a blinded human reviewer prefers over the base model while preserving 100% mathematical correctness?**
+
+### Five Non-Negotiable Scientific Rules
+1. **Freeze Everything Except the Checkpoint:** Lock base model weights, trained checkpoint weights, prompt template (ideally de-leaked with neutral IDs), temperature/seed protocol, token budget, Manim/FFmpeg versions, and rubric rules. Give both models the exact same starting state.
+2. **Cluster by Original Base Scene ($N = 3$, Not $N = 24$):**
+   [`tasks.jsonl`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/environments/m2m2_visual_improvement/m2m2_visual_improvement/data/tasks.jsonl) contains `12` train scenes (`96` rows), `3` validation scenes (`24` rows), and `3` test scenes (`24` rows), each with `8` correlated mutations. **Average across the 8 mutations within each base scene first**, then aggregate across scenes—treating 24 test rows as 24 independent samples inflates statistical significance!
+3. **Separate Validation Checkpoint Selection from Held-Out Test:**
+   Notice that [`m2m2_visual_improvement/environment.py` line 493](https://github.com/HarleyCoops/Math-To-Manim/blob/main/environments/m2m2_visual_improvement/m2m2_visual_improvement/environment.py#L493) currently defines `eval_tasks = [t for t in all_tasks if t.split in ("validation", "test")]`. **Use `validation` alone to select checkpoints or tune reward weights**, and reserve `test` (plus fresh unseen scenes like Yamabe if `test` was inspected during development) strictly for the final comparison.
+4. **Blinded, Order-Randomized Human & Grader Audit:**
+   Randomize `(Base, Trained)` vs. `(Trained, Base)` display order. Record **visual preference**, **ties**, **exact mathematical correctness** (catching sign flips that OCR token coverage misses!), and **render success** separately.
+   - **Primary Metric:** $\frac{\text{Scenes with Preferred + Mathematically Correct Trained First Revision}}{\text{Total Attempted Scenes (including invalid/unparseable outputs, excluding verified infrastructure outages)}}$.
+5. **Separate First-Attempt (`pass@1`) from Best-of-$K$ (`best@4`) & Audit Reward-Human Disagreements:**
+   Whenever a high-reward rollout loses human review (or vice versa), classify whether the next engineering fix belongs in **observation design** (add images, hide `defect_family`), **action contract**, **the grader** (fix sign-flip check or OpenEnv spec shortcut), or **the training loop** (true multi-turn rollouts).
+
+---
+
+## Lesson 7 · Where Every Trace Lives & How Traces Power Future Training
+
+### Complete Trace Atlas (Distinguishing Scripted Probes, Zero-Shot Rollouts & Training Logs)
+
+| Provenance Type | Exact Location / URL | Schema & What It Substantiates |
+| :--- | :--- | :--- |
+| **1. Scripted Grader Probes** *(Deterministic sanity checks)* | [`hf_openenv_trajectory.jsonl`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/docs/showcase/yamabe-exotic-four-sphere/hf_openenv_trajectory.jsonl) & [`prime_reward_ledger.json`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/docs/showcase/yamabe-exotic-four-sphere/prime_reward_ledger.json) | 3 hand-constructed Yamabe submissions (`0.0 -> 0.5204/0.5438 -> 0.6765/0.9513`). Substantiates **grader sensitivity**, *not* model learning. |
+| **2. Live Zero-Shot Multi-Turn Model Rollouts** *(Real inference, pre-RL)* | [`qwen_live_rollouts_summary.json`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/docs/showcase/yamabe-exotic-four-sphere/qwen_live_rollouts_summary.json) & [`qwen_live_traces.jsonl`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/docs/showcase/yamabe-exotic-four-sphere/qwen_live_traces.jsonl) | Live router calls to `Qwen/Qwen3-Coder-Next` and `Qwen/Qwen4-35B-A3B`. Turn 1 fails eligibility (`0.0`); Turn 2 conditioned on feedback achieves **`0.9513` OpenEnv / `0.6784` & `0.6799` (`win, win`) Manim+OCR**, plus `0.5613` on held-out `scene_16_epsilon_limit`. |
+| **3. Canonical Hugging Face Parquet Traces** *(Streaming-ready v2 table)* | [`HarleyCooper/math-to-manim-rl-traces`](https://huggingface.co/datasets/HarleyCooper/math-to-manim-rl-traces) (`data/traces.parquet`) & [`unified_hf_traces.jsonl`](https://github.com/HarleyCoops/Math-To-Manim/blob/main/docs/showcase/yamabe-exotic-four-sphere/unified_hf_traces.jsonl) | `11` uniform `m2m2.hf_rl_trace.v2` rows (`19` typed columns, `metadata_json: string` to avoid PyArrow empty-struct `CastError`s). |
+| **4. Online Training Job Traces** *(Future/active GRPO steps)* | `runs/<run_id>/traces.jsonl` inside [`HarleyCooper/math-to-manim-rl-traces`](https://huggingface.co/datasets/HarleyCooper/math-to-manim-rl-traces) | Written by `HFTraceSink.push_to_hub()` and `experiments/hf_rl/trainer.py` to record online GRPO rollouts without clobbering `data/traces.parquet`. |
+| **5. Prime Intellect Cloud Traces & Eval** *(Sandboxed cloud telemetry)* | [Prime Trace Viewer (`20261206-194528-yamabe-prime-live`)](https://app.primeintellect.ai/dashboard/training/viewer/20261206-194528-yamabe-prime-live/traces) & [Hosted Eval (`gm5suibb1y5odf90jevowx5b`)](https://app.primeintellect.ai/dashboard/evaluations/gm5suibb1y5odf90jevowx5b) | Committed `verifiers.v1.Trace` wire-format trajectories on `harleycooper/m2m2-visual-improvement` (`v0.1.1`). |
+
+### Five Ways Recorded Traces Drive Future Training (With Split Hygiene!)
+
+> **Golden Rule of Trace Reuse:** Only reuse traces from **`split == "train"`** (or external papers not in `validation`/`test`) when building SFT, DPO, or RL datasets—never train on held-out `validation` or `test` traces!
+
+1. **Cross-Grader Disagreement Mining (Closing Grader Loopholes):**
+   Query `data/traces.parquet` for rows where `openenv_reward >= 0.85` AND `manim_ocr_reward <= 0.50`. That exact query caught `Qwen/Qwen3-Coder-Next`'s unescaped `'\approx'` (`\x07` BEL) bug and surfaces `SceneSpec`-only edits that don't actually move pixels in Manim.
+2. **Format & Schema Warm-Start (Rejection-Sampled SFT):**
+   Notice in `qwen_live_rollouts_summary.json` that on Turn 1, `Qwen/Qwen4-35B-A3B` failed with `"missing scene class YamabeInvariantMicroScene"` (`0.0`), then succeeded on Turn 2 (`0.6799`). Filtering **training-split** traces for `eligible == True` and `manim_ocr_verdicts == '["win", "win"]'` creates a compact SFT warm-start dataset so 4B/8B models emit valid `<visual_revision>` schemas and raw `r"..."` LaTeX strings on Turn 1!
+3. **Execution-Grounded Preference Optimization (DPO / KTO):**
+   Pairing a model's own failed or `code_only` Turn-1 attempt (`y_rejected`, e.g. `0.0000` or `0.5204`) against its Turn-2 verified repair (`y_chosen`, `0.6799` `win, win`) on the same training prompt creates on-policy preference pairs verified by Manim + OCR rather than LLM opinion.
+4. **Building True Multi-Turn Feedback Datasets:**
+   Because standard `GRPOTrainer` in `trainer.py` executes single-step callbacks, multi-turn trajectories `(Prompt -> Turn 1 Action -> Environment Error String -> Turn 2 Repair)` recorded by `HFTraceSink` provide the exact state transitions needed to train a genuine feedback-conditioned repair policy.
+5. **Failure-Mode Curriculum Weighting:**
+   In `qwen_live_rollouts_summary.json`, `Qwen3-Coder-Next` scored `0.9513` on `compound_crowding` (Turn 2) but plateaued at **`0.5613`** across both turns on held-out `scene_16_epsilon_limit.off_frame_right` and `off_frame_top`. Grouping training-split trace variance and mean reward by `defect_family` tells you which mutations (`off_frame_placement`, `absent_or_weak_zoom`) need denser sampling or sharper feedback before scaling compute.
+
+---
+
+## Google NotebookLM Studio Kit (Copy-Paste Prompts)
+
+### Recommended Sources to Load into Google NotebookLM
+1. `https://github.com/HarleyCoops/Math-To-Manim/blob/main/docs/lessons/notebooklm-visual-rl-lesson.md` *(this course pack)*
+2. `https://github.com/HarleyCoops/Math-To-Manim/blob/main/docs/showcase/yamabe-exotic-four-sphere/qwen_live_rollouts_summary.json`
+3. `https://github.com/HarleyCoops/Math-To-Manim/blob/main/docs/showcase/yamabe-exotic-four-sphere/prime_reward_ledger.json`
+4. `https://huggingface.co/datasets/HarleyCooper/math-to-manim-rl-traces`
+5. `https://huggingface.co/datasets/HarleyCooper/math-to-manim-neon-rl`
+
+### Audio Overview -> "Customize" Prompt (Rigorous Hands-On Course Tone)
+```text
+Teach a rigorous, hands-on 7-part engineering lesson on "Building Reinforcement Learning with Math-To-Manim" using our two concrete cases: the off-screen title scene (`scene_01_negative_product.off_frame_right`, `x = 8.2`, `(-2)(-3)=6`) and the Yamabe Exotic Four-Sphere micro-scene.
+Be scientifically precise—never hype scripted probes as learned checkpoints:
+1. Walk through observation design and why `task_id` and `defect_family` currently leak the defect in text without attaching an image.
+2. Explain the three action scopes (`no_change` = 0.5, `code_only`, `spec_and_code`) and reconstruct the Prime reward math (`0.5204` vs `0.6765`, where +0.150 comes from pairwise tie -> win).
+3. Highlight the grader red-team findings: HF OpenEnv's effective 35%/35%/30% weights, sign-flip blindness in `[a-z0-9]+` token matching, standalone fallback drift, and how live traces caught `Qwen3-Coder-Next`'s `\approx` ASCII BEL bug (`\x07`) and enabled Turn-2 self-repair (`0.6784` and `0.6799`).
+4. Explain GRPO group centering (`[0, 0.5, 0.5, 0.8]` -> mean 0.45), why `max_turns: 3` in YAML alone doesn't run multi-turn rollouts inside single-step `GRPOTrainer`, how to evaluate a future checkpoint across the 3 independent test scene families, and how training-split traces fuel SFT, DPO, and grader hardening.
 ```
-we distill frontier/MoE repairs (`Qwen4-35B-A3B`, `Qwen3-Coder-Next`, `deepseek-v4-pro`) into a clean SFT warm-start checkpoint before launching RL.
 
-### 3. On-Policy Preference Pairs (DPO / KTO / ORPO) Without Human Labelers
-Every multi-turn episode where Turn 1 fails or underperforms (`0.0000` or `0.5437`) and Turn 2/3 succeeds (`0.9513` / `0.6799`) on the **exact same `task_id`** yields a natural `(prompt, y_rejected, y_chosen)` preference tuple grounded in real compiler + OCR execution rather than subjective LLM opinions.
-
-### 4. Multi-Turn Reflexion & Diagnostic Recovery Training
-Instead of discarding failed Turn-1 rollouts, concatenating `(Task Prompt -> Turn 1 Attempt -> Environment Error Feedback -> Turn 2 Verified Fix)` trains the policy to **read compiler, AST, and layout feedback** and repair defects in a single reflection step at inference time.
-
-### 5. Fast-to-Slow Verifier Distillation (Calibrating OpenEnv Against Pixel/OCR Ground Truth)
-Running Manim + FFmpeg + Tesseract OCR takes seconds per rollout; OpenEnv takes `< 1 ms`. By periodically rendering a 10% slice of OpenEnv traces in Prime Sandboxes and logging both `openenv_reward` and `manim_ocr_reward` in `data/traces.parquet`, we continuously measure rank correlation (Spearman $\rho$) and tighten OpenEnv's geometric thresholds whenever a new divergence appears.
-
-### 6. Curriculum Mining & Hard-Negative Task Synthesis
-Inspecting `heldout_rollouts` in `qwen_live_rollouts_summary.json` shows `scene_16_epsilon_limit.off_frame_right` and `off_frame_top` plateauing at **`0.5613`** across Turns 1 and 2 (a modest gain over `0.5000`, indicating partial adjustment rather than full `SceneSpec` recentering). Grouping trace rewards by `defect_family` tells the next GRPO training stage exactly which defect families (`off_frame_placement` vs. `compound_crowding`) to oversample!
-
----
-
-## Appendix A: Ready-to-Use Google NotebookLM Setup & Studio Prompts
-
-### Recommended Sources to Add to Your NotebookLM Notebook
-1. **This Lesson File:** `docs/lessons/notebooklm-visual-rl-lesson.md` (upload directly or paste its GitHub URL)
-2. **Live Rollout Summary JSON:** `https://github.com/HarleyCoops/Math-To-Manim/blob/main/docs/showcase/yamabe-exotic-four-sphere/qwen_live_rollouts_summary.json`
-3. **HF Traces Dataset Card:** `https://huggingface.co/datasets/HarleyCooper/math-to-manim-rl-traces`
-4. **HF Benchmark Tasks Card:** `https://huggingface.co/datasets/HarleyCooper/math-to-manim-neon-rl`
-5. **Yamabe Showcase Writeup:** `docs/showcase/yamabe-exotic-four-sphere/README.md`
-
-### Custom Prompt 1 — NotebookLM Audio Overview ("Engineering Deep Dive")
-> *Paste into NotebookLM Studio -> Audio Overview -> Customize:*
-> "Focus on how Math-To-Manim closes the Reinforcement Learning loop for mathematical animations. Walk listeners through: (1) why syntax-valid Manim code still fails visually, (2) the difference between the fast sub-millisecond Hugging Face OpenEnv geometry scorer and the Prime Intellect real Manim + FFmpeg + Tesseract OCR evaluator (be accurate that `typesafe-ai/jev` receives structured text telemetry only, never images), (3) how GRPO ranks 4 sibling rollouts around the `0.50` `no_change` baseline without a value network, (4) the real story of how `Qwen3-Coder-Next`'s unescaped `\approx` ASCII BEL bug was caught via traces and turned into Turn-2 self-repair (`0.6784` and `0.6799` wins), and (5) how those traces become SFT, DPO, and curriculum data for future training."
-
-### Custom Prompt 2 — NotebookLM Interactive Study / Socratic Tutor
-> *Paste into NotebookLM Chat:*
-> "Quiz me one scenario at a time as an RL engineer working on Math-To-Manim. Give me a candidate rollout trace (with `scope`, `eligible`, `openenv_reward`, `manim_ocr_reward`, and `manim_ocr_verdicts`), ask me to diagnose what happened and how GRPO will weight its advantage, and wait for my answer before explaining."
-
----
-
-## Appendix B: Self-Test Questions & Ground-Truth Answer Key
-
-1. **Q: Why does `no_change` receive a reward of `0.5000` instead of `0.0000`?**
-   - **A:** Because relative scoring uses $s_{\text{rel}}(c,b) = \operatorname{clamp}_{[0,1]}(0.5 + 0.5(c-b))$. Setting `no_change` to `0.5000` ensures that destructive edits, syntax errors, and comment-stuffing exploits (`0.0000`) receive **strongly negative GRPO advantages** relative to leaving the scene intact, while only net visual improvements score `> 0.5000`.
-2. **Q: Can a model cheat the reward function by deleting the crowded `MathTex` formula and putting `# Y(X) = -8\sqrt{2}\pi` in a Python comment?**
-   - **A:** No. OpenEnv's `_extract_rendered_text_calls` inspects only AST string constants inside `Text`/`Tex`/`MathTex`/`Title` mobject calls (ignoring comments) and checks object ID preservation, while Prime's `check_content_preservation` requires Tesseract OCR to read the expected tokens directly off rendered video frames (`reward = 0.0` otherwise).
-3. **Q: Does `typesafe-ai/jev` inspect PNG contact sheets directly?**
-   - **A:** Never. Both in advisory pipeline reviews (`jev-1.13.0`) and in `PrimeEvaluationJudgeClient` (`/v1/evaluations`), Jev receives **structured text observations / telemetry only**—never raw images. Visual pixel inspection is performed by Tesseract OCR, bounding-box analyzers, or multimodal `gemini-decision-1`.
-4. **Q: What happens during pairwise evaluation if the judge picks Candidate when shown `(Candidate, Baseline)` (`A`), and also picks `A` (`Baseline`) when the order is swapped to `(Baseline, Candidate)`?**
-   - **A:** That indicates position bias (`verdicts = ("win", "loss")`, `order_consistent = False`). `evaluate_pairwise` neutralizes inconsistent votes to `0.5` (`tie`), preventing position-biased judges from injecting noisy `1.0` rewards into GRPO.
-5. **Q: Why did `scene_16_epsilon_limit.off_frame_right` score `0.5613` in `qwen_live_rollouts_summary.json`, and what does that tell us for future training?**
-   - **A:** `0.5613` is above the `0.5000` `no_change` baseline (so the rollout passed all gates and improved one component slightly) but well below `0.9513`, showing the zero-shot policy did not fully recenter off-frame coordinates in `SceneSpec`. In future GRPO runs, traces with rewards stuck in `[0.50, 0.60]` identify high-leverage curriculum tasks to upsample.
+### Interactive Lab Tutor Prompt (Paste into NotebookLM Chat)
+```text
+Run me through the 6 hands-on labs and trace audit in "Building Reinforcement Learning with Math-To-Manim" one lab at a time. Ask me to write the contract, classify the three scopes, compute the Prime weighted sum and GRPO centered advantages by hand, diagnose grader blind spots (like sign flips or OpenEnv effective weights), and decide which traces can legally be reused for SFT/DPO without test-split leakage. Wait for my calculation or answer on each lab before checking my work.
+```
