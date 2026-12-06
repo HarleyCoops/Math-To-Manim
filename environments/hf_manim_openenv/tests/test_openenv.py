@@ -122,3 +122,22 @@ def test_trace_sink_redacts_secrets(tmp_path: Path) -> None:
     raw = sink.jsonl_path.read_text(encoding="utf-8")
     assert "hf_supersecret_value" not in raw
     assert "[REDACTED]" in raw
+
+
+def test_unescaped_latex_control_chars_rejected_by_harness() -> None:
+    env = ManimVisualOpenEnv()
+    obs = env.reset(split="test", seed=1, max_turns=2, scope="code_only")
+    t_info = next(t for t in env.tasks if t["task_id"] == obs.task_id)
+    # Unescaped \approx -> \x07 (ASCII BEL) discovered from live Qwen3-Coder-Next rollout trace
+    bad_latex = (
+        "from manim import *\n"
+        f"class {t_info['scene_name']}(MovingCameraScene):\n"
+        "    def construct(self):\n"
+        "        title = Text('Yamabe invariant')\n"
+        "        formula = MathTex('Y(X) = \x07pprox -35.54')\n"
+        "        self.play(Write(title), Write(formula))\n"
+    )
+    step = env.step(ManimVisualAction(scope="code_only", code=bad_latex))
+    assert step.reward == 0.0
+    assert step.observation.eligible is False
+    assert "unescaped control character" in step.observation.feedback

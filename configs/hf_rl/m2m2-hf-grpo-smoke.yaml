@@ -1,5 +1,5 @@
 experiment_name: m2m2-hf-grpo-smoke
-model_name_or_path: Qwen/Qwen2.5-1.5B-Instruct
+model_name_or_path: Qwen/Qwen3.5-4B
 seed: 20261206
 scope: spec_and_code
 max_turns: 1
@@ -11,4 +11,4 @@ openenv_space_url: ""
 trace_dataset_repo: HarleyCooper/math-to-manim-rl-traces
 trackio_project: math-to-manim-hf-rl
 trackio_space_id: HarleyCooper/math-to-manim-trackio
-hf_jobs_flavor: a10g-small
+hf_jobs_flavor: a10g-large

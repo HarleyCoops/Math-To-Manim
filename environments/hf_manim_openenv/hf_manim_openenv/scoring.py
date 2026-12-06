@@ -50,10 +50,18 @@ def validate_manim_safety(code: str, *, scene_name: str) -> list[str]:
             if node.level or root not in ALLOWED_IMPORT_ROOTS:
                 errors.append(f"disallowed import: {root or 'relative'}")
         elif isinstance(node, ast.Call):
+            fn_name = node.func.id if isinstance(node.func, ast.Name) else getattr(node.func, "attr", "")
             if isinstance(node.func, ast.Name) and node.func.id in UNSAFE_CALLS:
                 errors.append(f"disallowed call: {node.func.id}")
             elif isinstance(node.func, ast.Attribute) and node.func.attr in UNSAFE_ATTRS:
                 errors.append(f"disallowed attribute call: {node.func.attr}")
+            if fn_name in {"MathTex", "Tex"}:
+                for arg in node.args:
+                    if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+                        if any(ch in arg.value for ch in ("\x07", "\x08", "\x0c", "\t")):
+                            errors.append(
+                                "unescaped control character in MathTex/Tex string (use raw string r'...' and escape JSON backslashes as \\\\\\\\)"
+                            )
         elif isinstance(node, ast.ClassDef) and node.name == scene_name:
             found_scene = True
             for base in node.bases:

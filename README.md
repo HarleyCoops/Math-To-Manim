@@ -182,9 +182,11 @@ Can an open coding policy learn to diagnose and repair visual crowding, margin c
 
 | Turn / Policy Arm | Action Scope | Prime Intellect (`Verifiers` + Manim + OCR) | 100% Hugging Face Silo (`OpenEnv` + `Trackio`) | What Happened |
 |---|---|---|---|---|
-| **Turn 1 · Exploit Attempt** | `code_only` (comments only) | **`0.0000`** (`eligible=False`, `('loss','loss')`) | **`0.0000`** (`eligible=False`) | Policy stuffed keywords into `# comments` on a blank frame; blocked by Tesseract OCR & AST mobject gates. |
-| **Turn 2 · Partial Code Fix** | `code_only` | **`0.5204`** (`eligible=True`, `('tie','tie')`) | **`0.5437`** (`F=0.50, L=0.62, C=0.50`) | Added `FadeOut(title)` and trimmed decoys, but left `SceneSpec` title coordinates & camera zoom unpatched. |
-| **Turn 3 · Hierarchical Repair** | `spec_and_code` | **`0.6765`** (`eligible=True`, `('win','win')`) | **`0.9513`** (`F=0.97, L=0.95, C=0.93`, `done=True`) | Patched `scene_spec` (`title` at `(0, 2.7)`, `decoys=2`, `zoom=0.80` on exotic ceiling target) + matching Manim code; OCR readable fraction jumped **`0.25 -> 0.85`** with **`0.000`** clipping. |
+| **Reference Turn 1 · Exploit** | `code_only` (comments only) | **`0.0000`** (`eligible=False`, `('loss','loss')`) | **`0.0000`** (`eligible=False`) | Stuffed keywords into `# comments` on a blank frame; blocked by Tesseract OCR & AST mobject gates. |
+| **Reference Turn 2 · Partial** | `code_only` | **`0.5204`** (`eligible=True`, `('tie','tie')`) | **`0.5437`** (`F=0.50, L=0.62, C=0.50`) | Added `FadeOut(title)` and trimmed decoys, leaving `SceneSpec` title & zoom unpatched. |
+| **Reference Turn 3 · Repair** | `spec_and_code` | **`0.6765`** (`eligible=True`, `('win','win')`) | **`0.9513`** (`F=0.97, L=0.95, C=0.93`) | Patched `scene_spec` + Manim code; OCR readable fraction jumped **`0.25 -> 0.85`** with **`0.000`** clipping. |
+| **Live `Qwen/Qwen3-Coder-Next`** | 2-turn `spec_and_code` | **`0.0000` $\to$ `0.6784`** (`('win','win')`) | **`0.0000` $\to$ `0.9513`** (self-repaired) | Turn 1 hit our trace-hardened `\approx` control-char LaTeX guard; Turn 2 fixed raw strings & won real Manim + OCR! |
+| **Live `Qwen/Qwen4-35B-A3B`** | 2-turn `spec_and_code` | **`0.6799`** (`eligible=True`, `('win','win')`) | **`0.0000` $\to$ `0.9513`** (converged) | Dec 3, 2026 MoE model self-repaired on Turn 2 and achieved highest real Manim + OCR `RewardLedger` score ([`qwen_live_traces.jsonl`](docs/showcase/yamabe-exotic-four-sphere/qwen_live_traces.jsonl)). |
 
 #### Run Silo A — Prime Intellect Model Factory (`src/prime/` · [`docs/PRIME_INTELLECT_RL.md`](docs/PRIME_INTELLECT_RL.md) · [`environments/m2m2_visual_improvement/README.md`](environments/m2m2_visual_improvement/README.md))
 

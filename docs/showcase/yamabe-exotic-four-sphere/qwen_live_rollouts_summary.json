@@ -1,0 +1,122 @@
+{
+  "schema_version": "m2m2.live_qwen_rollouts.v1",
+  "models_evaluated": [
+    "Qwen/Qwen3-Coder-Next",
+    "Qwen/Qwen4-35B-A3B"
+  ],
+  "judge_architecture": {
+    "hf_openenv": "100% programmatic AST + rendered mobject + SceneSpec geometry rubric (no LLM judge)",
+    "prime_verifiers": "70% real Manim render + FFmpeg + Tesseract OCR + 30% calibrated pairwise visual judge"
+  },
+  "yamabe_rollouts": {
+    "Qwen/Qwen3-Coder-Next": {
+      "openenv_turns": [
+        {
+          "turn": 1,
+          "openenv_reward": 0.0,
+          "eligible": false,
+          "components": {
+            "framing": 0.0,
+            "legibility": 0.0,
+            "focus": 0.0,
+            "preference": 0.0
+          },
+          "feedback": "Ineligible: unescaped control character in MathTex/Tex string (use raw string r'...' and escape JSON backslashes as \\\\\\\\). Reward=0.000 (framing=0.00, legibility=0.00, focus=0.00).",
+          "reasoning_excerpt": ""
+        },
+        {
+          "turn": 2,
+          "openenv_reward": 0.9513,
+          "eligible": true,
+          "components": {
+            "framing": 0.975,
+            "legibility": 0.95,
+            "focus": 0.925,
+            "preference": 0.95
+          },
+          "feedback": "Accepted. Reward=0.951 (framing=0.97, legibility=0.95, focus=0.93).",
+          "reasoning_excerpt": ""
+        }
+      ],
+      "prime_manim_ocr_eval": {
+        "reward": 0.6784,
+        "eligible": true,
+        "judge_verdicts": [
+          "win",
+          "win"
+        ],
+        "judge_order_consistent": true,
+        "framing_relative": 0.5026,
+        "legibility_relative": 0.6091,
+        "focus_relative": 0.5023,
+        "ineligible_reason": null
+      }
+    },
+    "Qwen/Qwen4-35B-A3B": {
+      "openenv_turns": [
+        {
+          "turn": 1,
+          "openenv_reward": 0.0,
+          "eligible": false,
+          "components": {
+            "framing": 0.0,
+            "legibility": 0.0,
+            "focus": 0.0,
+            "preference": 0.0
+          },
+          "feedback": "Ineligible: missing scene class YamabeInvariantMicroScene. Reward=0.000 (framing=0.00, legibility=0.00, focus=0.00).",
+          "reasoning_excerpt": ""
+        },
+        {
+          "turn": 2,
+          "openenv_reward": 0.9513,
+          "eligible": true,
+          "components": {
+            "framing": 0.975,
+            "legibility": 0.95,
+            "focus": 0.925,
+            "preference": 0.95
+          },
+          "feedback": "Accepted. Reward=0.951 (framing=0.97, legibility=0.95, focus=0.93).",
+          "reasoning_excerpt": ""
+        }
+      ],
+      "prime_manim_ocr_eval": {
+        "reward": 0.6799,
+        "eligible": true,
+        "judge_verdicts": [
+          "win",
+          "win"
+        ],
+        "judge_order_consistent": true,
+        "framing_relative": 0.5026,
+        "legibility_relative": 0.6143,
+        "focus_relative": 0.5031,
+        "ineligible_reason": null
+      }
+    }
+  },
+  "heldout_rollouts": [
+    {
+      "task_id": "scene_16_epsilon_limit.off_frame_right",
+      "turn": 1,
+      "reward": 0.5613
+    },
+    {
+      "task_id": "scene_16_epsilon_limit.off_frame_right",
+      "turn": 2,
+      "reward": 0.5613
+    },
+    {
+      "task_id": "scene_16_epsilon_limit.off_frame_top",
+      "turn": 1,
+      "reward": 0.5613
+    },
+    {
+      "task_id": "scene_16_epsilon_limit.off_frame_top",
+      "turn": 2,
+      "reward": 0.5613
+    }
+  ],
+  "total_trace_rows": 8
+}

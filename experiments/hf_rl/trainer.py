@@ -273,7 +273,7 @@ def run_trl_grpo(
     dataset_repo = str(cfg.get("dataset_repo", "HarleyCooper/math-to-manim-neon-rl"))
     trace_repo = str(cfg.get("trace_dataset_repo", "HarleyCooper/math-to-manim-rl-traces"))
     space_url = str(cfg.get("openenv_space_url") or "").strip()
-    model_id = str(cfg.get("model_name_or_path", "Qwen/Qwen2.5-1.5B-Instruct"))
+    model_id = str(cfg.get("model_name_or_path", "Qwen/Qwen3.5-4B"))
 
     Path(output_dir).mkdir(parents=True, exist_ok=True)
     trace_rows: list[dict[str, Any]] = []

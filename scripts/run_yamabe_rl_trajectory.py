@@ -352,7 +352,7 @@ def run_hf_openenv_trajectory(
         trace_sink=trace_sink,
         trackio_logger=trackio_logger,
         run_id="20261206-yamabe-exotic-sphere-trajectory",
-        model_id="Qwen/Qwen2.5-Coder-3B-Instruct+GRPO",
+        model_id="reference-benchmark-policy",
     )
     obs = env.reset(task_id=task.task_id, max_turns=3, scope="spec_and_code")
 
