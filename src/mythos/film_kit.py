@@ -315,7 +315,10 @@ class MythosKit:
             if old is not None:
                 self.remove(old)
         else:
+            # The first act has no flight. The act clock still starts at
+            # FLY_TIME, so every act function sees the same clock.
             self.play(FadeIn(here), run_time=0.5)
+            self._t0 = self.renderer.time - FLY_TIME
         self._deck_now = here
         self.deck = here
 
@@ -349,7 +352,7 @@ class MythosKit:
 
     # ------------------------------------------------------------ clock
     def now(self):
-        """Seconds since this act started (the flight to the station included)."""
+        """The act clock in seconds. It shows FLY_TIME when the act function starts."""
         return self.renderer.time - self._t0
 
     def until(self, t):

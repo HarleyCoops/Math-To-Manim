@@ -43,7 +43,8 @@ the camera back in that pose. Do not do those things yourself.
 - `self.S` — centre of your station (a numpy point). Stations are 18 units
   apart on the x axis. Build EVERYTHING at your station.
 - `self.at(x, y, z=0)` — a point relative to `self.S`. Use it for every position.
-- `self.now()` — seconds of the act that are used (the flight in is included).
+- `self.now()` — the act clock. It shows 2.0 when your function starts (the
+  flight in), in every act.
 - `self.until(t)` — wait until the act clock shows `t`. Use it at the end of
   each beat so that the act keeps its timing.
 - `self.headline(text, hold=1.6)` — full-screen plain statement (rule 2).
