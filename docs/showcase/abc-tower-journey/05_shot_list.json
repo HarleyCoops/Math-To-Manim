@@ -1,0 +1,3869 @@
+{
+  "shots": [
+    {
+      "beat": 1,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline over the empty dark world",
+      "params": {
+        "text": "Three whole numbers. One sum.",
+        "font_size": 72,
+        "hold": 1.6,
+        "fade": 0.8,
+        "world_map": {
+          "spacing": 18,
+          "S01": [
+            0,
+            0,
+            0
+          ],
+          "S02": [
+            18,
+            0,
+            0
+          ],
+          "S03": [
+            36,
+            0,
+            0
+          ],
+          "S04": [
+            54,
+            0,
+            0
+          ],
+          "S05": [
+            72,
+            0,
+            0
+          ],
+          "S06": [
+            72,
+            -18,
+            0
+          ],
+          "S07": [
+            54,
+            -18,
+            0
+          ],
+          "S08": [
+            36,
+            -18,
+            0
+          ],
+          "S09": [
+            18,
+            -18,
+            0
+          ],
+          "S10": [
+            0,
+            -18,
+            0
+          ],
+          "S11": [
+            0,
+            -36,
+            0
+          ],
+          "S12": [
+            18,
+            -36,
+            0
+          ],
+          "S13": [
+            36,
+            -36,
+            0
+          ],
+          "S14": [
+            54,
+            -36,
+            0
+          ],
+          "S15": [
+            72,
+            -36,
+            0
+          ],
+          "S16": [
+            72,
+            -54,
+            0
+          ],
+          "S17": [
+            54,
+            -54,
+            0
+          ],
+          "S18": [
+            36,
+            -54,
+            0
+          ]
+        },
+        "conventions": [
+          "Every station is a floor deck at z=0, at most 12 units wide, built only when the camera is about to arrive and removed in the same move_camera call that leaves it (pass the FadeOuts as added_anims).",
+          "A flight between stations is ONE self.move_camera(frame_center, phi, theta, zoom, run_time) call. In this shot list a flight is written as RETURN_2D (arriving at a flat stage) or TILT_3D (arriving at a set piece) with a frame_center param.",
+          "Captions and headlines are fixed-in-frame Text. Formulas that get zoomed are world-space on the floor and read at phi=0, theta=-90. Rest tilt between zooms is phi=15.",
+          "A caption_text on a SHOW, ZOOM_IN, PULL_BACK or TRANSFORM shot means: replace the live caption (FadeOut old, FadeIn new) concurrently with that shot. Never stack captions.",
+          "Every headline first fades the live caption and any card, so the headline is alone on a dark plate (#0c0c0b, opacity 0.92).",
+          "During a 3D set piece ambient rotation runs. Stop it (stop_ambient_camera_rotation) immediately before any move_camera and restart it immediately after, so theta is never fought over.",
+          "Every numeral inside a caption is formatted from the helper functions (factorise, radical, quality, eps, top, h, Decimal digit count), never typed."
+        ]
+      },
+      "seconds": 3.2
+    },
+    {
+      "beat": 2,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "F01 a + b = c, world-space on the floor at S01 centre",
+      "params": {
+        "position": [
+          0,
+          0.6,
+          0
+        ],
+        "font_size": 96,
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "animation": "Write, 1.6s",
+        "colours": "a, b, c coral; + and = off-white"
+      },
+      "caption_text": "a + b = c, with no prime in common.",
+      "formula_id": "F01_abc_generic",
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 3,
+      "act_number": 1,
+      "verb": "ZOOM_IN",
+      "target": "the letter c",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "dim_rest_to": 0.25,
+        "glow": "two coral stroke copies behind c (width 6 and 12, opacity 0.25 and 0.1)"
+      },
+      "caption_text": "c: the sum, and the number this whole film is about.",
+      "formula_id": "F01_abc_generic",
+      "part_index": 4,
+      "seconds": 2.8
+    },
+    {
+      "beat": 4,
+      "act_number": 1,
+      "verb": "BEAT",
+      "target": "hold on c",
+      "params": {},
+      "seconds": 1.0
+    },
+    {
+      "beat": 5,
+      "act_number": 1,
+      "verb": "PULL_BACK",
+      "target": "F01 whole, station S01",
+      "params": {
+        "zoom": 1,
+        "phi": 15,
+        "theta": -90,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "run_time": 2.0,
+        "restore_opacity": 1
+      },
+      "seconds": 2.2
+    },
+    {
+      "beat": 6,
+      "act_number": 1,
+      "verb": "TRANSFORM",
+      "target": "F01 morphs into F02 (1 + 8 = 9) and rises to the upper island row",
+      "params": {
+        "why": "The letters become a real triple: same positions, same coral.",
+        "position": [
+          -2.5,
+          2.2,
+          0
+        ],
+        "font_size": 72,
+        "then": "under 8 and 9, LaggedStart olive prime discs WITH multiplicity from factorise(): three 2-discs, two 3-discs. Nothing under 1. Each number sits on a faint island outline.",
+        "run_time": 2.4
+      },
+      "caption_text": "Under each number, its primes. 8 is three 2s, 9 is two 3s.",
+      "formula_id": "F02_triple_1_8_9",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 7,
+      "act_number": 1,
+      "verb": "CAPTION",
+      "target": "the empty island under 1 pulses once (gray outline)",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "1 has no primes: its island stays empty.",
+      "formula_id": "F02_triple_1_8_9",
+      "part_index": 0,
+      "seconds": 2.2
+    },
+    {
+      "beat": 8,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "F03 3 + 125 = 128 with its islands, lower row",
+      "params": {
+        "position": [
+          -2.5,
+          -1.4,
+          0
+        ],
+        "font_size": 72,
+        "discs": "one 3-disc, three 5-discs, seven 2-discs (small radius so seven fit under 128)",
+        "animation": "Write then LaggedStart discs, lag_ratio 0.12"
+      },
+      "caption_text": "128 is large, yet it holds only one prime: 2.",
+      "formula_id": "F03_triple_3_125_128",
+      "part_index": 4,
+      "seconds": 3.4
+    },
+    {
+      "beat": 9,
+      "act_number": 1,
+      "verb": "BEAT",
+      "target": "two triples with six islands",
+      "params": {},
+      "seconds": 1.0
+    },
+    {
+      "beat": 10,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline; the islands stay faintly visible behind the plate",
+      "params": {
+        "text": "The two numbers may share no prime.",
+        "font_size": 66,
+        "hold": 1.4,
+        "fade": 0.7
+      },
+      "seconds": 2.8
+    },
+    {
+      "beat": 11,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "F04 gcd(a,b) = 1, small olive label in the gap between the islands of a and b",
+      "params": {
+        "position": [
+          -2.5,
+          0.4,
+          0
+        ],
+        "font_size": 30,
+        "colour": "olive #788c5d",
+        "animation": "FadeIn with a thin olive gap-line drawn between the islands"
+      },
+      "caption_text": "gcd = 1 means a and b share no prime.",
+      "formula_id": "F04_coprime",
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 12,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "F05 2 + 2 = 4 on the right of the deck, a 2-disc under each of its three numbers",
+      "params": {
+        "position": [
+          4.2,
+          0.4,
+          0
+        ],
+        "font_size": 60,
+        "then": "three olive links join the shared 2-discs. A gray 'not allowed' strike is drawn iff math.gcd(a,b) != 1. The formula then turns gray.",
+        "run_time": 2.4
+      },
+      "caption_text": "2 + 2 = 4 shares the prime 2. Not allowed.",
+      "formula_id": "F05_forbidden_2_2_4",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 13,
+      "act_number": 1,
+      "verb": "CAPTION",
+      "target": "F05 is swept off the deck to the right (FadeOut with shift)",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "Without this rule the question would be easy.",
+      "formula_id": "F05_forbidden_2_2_4",
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 14,
+      "act_number": 1,
+      "verb": "BEAT",
+      "target": "the two legal triples remain",
+      "params": {},
+      "seconds": 0.8
+    },
+    {
+      "beat": 15,
+      "act_number": 2,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline",
+      "params": {
+        "text": "Keep one copy of each prime.\nThrow the powers away.",
+        "font_size": 66,
+        "hold": 1.6,
+        "fade": 0.7
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 16,
+      "act_number": 2,
+      "verb": "RETURN_2D",
+      "target": "flight S01 to S02",
+      "params": {
+        "frame_center": [
+          18,
+          0,
+          0
+        ],
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 3.0,
+        "added_anims": "FadeOut all of S01",
+        "note": "S02 is built from the same token factory, so the discs are the same objects by construction."
+      },
+      "seconds": 3.2
+    },
+    {
+      "beat": 17,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "F06 product line, with two disc columns under it (height 3 of 2-discs, height 2 of 3-discs)",
+      "params": {
+        "position": [
+          18,
+          2.2,
+          0
+        ],
+        "font_size": 64,
+        "columns_at": [
+          18,
+          -0.4,
+          0
+        ],
+        "animation": "Write, then discs LaggedStart rising into columns"
+      },
+      "caption_text": "Multiply the triple together: 72 is three 2s and two 3s.",
+      "formula_id": "F06_product_72",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 18,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "a blade of light (thin off-white line with a glow copy) sweeps left to right across the columns and across F06",
+      "params": {
+        "why": "The blade IS the radical: it removes multiplicity.",
+        "effect": "The superscript glyphs of parts 4 and 6 fade to opacity 0. Every disc above the bottom one fades as dust drifting up. One 2-disc and one 3-disc remain.",
+        "run_time": 2.6
+      },
+      "caption_text": "The blade removes the powers. One 2 and one 3 survive.",
+      "formula_id": "F06_product_72",
+      "part_index": [
+        4,
+        6
+      ],
+      "seconds": 3.4
+    },
+    {
+      "beat": 19,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "F07 rad definition, olive, left of the surviving discs",
+      "params": {
+        "position": [
+          14.2,
+          -2.2,
+          0
+        ],
+        "font_size": 52,
+        "animation": "Write 1.4s"
+      },
+      "caption_text": "rad: keep one copy of each prime, multiply.",
+      "formula_id": "F07_rad_definition",
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 20,
+      "act_number": 2,
+      "verb": "ZOOM_IN",
+      "target": "rad(m)",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0,
+        "dim_rest_to": 0.25
+      },
+      "caption_text": "rad of m: not a square root. One copy of each prime.",
+      "formula_id": "F07_rad_definition",
+      "part_index": 0,
+      "seconds": 3.0
+    },
+    {
+      "beat": 21,
+      "act_number": 2,
+      "verb": "PULL_BACK",
+      "target": "S02 whole",
+      "params": {
+        "zoom": 1,
+        "phi": 10,
+        "theta": -90,
+        "frame_center": [
+          18,
+          0,
+          0
+        ],
+        "run_time": 1.8
+      },
+      "seconds": 2.0
+    },
+    {
+      "beat": 22,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "the two surviving discs fly into parts 2 and 4 of F08 and fuse into part 6. F06 fades.",
+      "params": {
+        "why": "The picture becomes the arithmetic: the survivors ARE the factors.",
+        "position": [
+          20.5,
+          -2.2,
+          0
+        ],
+        "font_size": 60,
+        "run_time": 2.2
+      },
+      "caption_text": "rad of 72 is 6: far smaller than 72.",
+      "formula_id": "F08_rad_72",
+      "part_index": [
+        2,
+        4,
+        6
+      ],
+      "seconds": 3.2
+    },
+    {
+      "beat": 23,
+      "act_number": 2,
+      "verb": "BEAT",
+      "target": "6 beside the ghost of 72",
+      "params": {},
+      "seconds": 1.0
+    },
+    {
+      "beat": 24,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "F09 second product with three columns (heights from factorise: 7, 1, 3). F07 fades. F08 shrinks to the left margin.",
+      "params": {
+        "position": [
+          18,
+          2.2,
+          0
+        ],
+        "font_size": 56,
+        "columns_at": [
+          18,
+          -0.2,
+          0
+        ],
+        "F08_parked_at": [
+          13,
+          -3,
+          0
+        ],
+        "F08_scale": 0.6,
+        "animation": "columns grow with LaggedStart, tallest last"
+      },
+      "caption_text": "Columns of height 7, 1 and 3: seven 2s, one 3, three 5s.",
+      "formula_id": "F09_product_48000",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 25,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "the blade sweeps again. The columns flatten to height one, and the three survivors become F10.",
+      "params": {
+        "why": "Footprint, not height: each prime gives one factor.",
+        "position": [
+          18,
+          -2.4,
+          0
+        ],
+        "font_size": 56,
+        "run_time": 2.8
+      },
+      "caption_text": "rad sees the footprint, not the height: 2 times 3 times 5 is 30.",
+      "formula_id": "F10_rad_48000",
+      "part_index": [
+        2,
+        4
+      ],
+      "seconds": 3.8
+    },
+    {
+      "beat": 26,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "F11 the symbol rad(abc), centre deck, all olive. Everything else dims to 0.2.",
+      "params": {
+        "position": [
+          18,
+          0.2,
+          0
+        ],
+        "font_size": 96,
+        "animation": "FadeIn with scale from 0.8"
+      },
+      "caption_text": "From now on, one symbol carries all of this.",
+      "formula_id": "F11_rad_abc_symbol",
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 27,
+      "act_number": 2,
+      "verb": "ZOOM_IN",
+      "target": "the word rad",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "glow": "two olive stroke copies (width 6 and 12, opacity 0.25 and 0.1)"
+      },
+      "caption_text": "rad: strip the powers, keep one copy of each prime.",
+      "formula_id": "F11_rad_abc_symbol",
+      "part_index": 0,
+      "seconds": 3.0
+    },
+    {
+      "beat": 28,
+      "act_number": 2,
+      "verb": "BEAT",
+      "target": "olive glow breathing once",
+      "params": {},
+      "seconds": 1.4
+    },
+    {
+      "beat": 29,
+      "act_number": 2,
+      "verb": "PULL_BACK",
+      "target": "S02 whole",
+      "params": {
+        "zoom": 1,
+        "phi": 15,
+        "theta": -90,
+        "frame_center": [
+          18,
+          0,
+          0
+        ],
+        "run_time": 2.0
+      },
+      "caption_text": "One radical of one product: this olive symbol stays all film.",
+      "formula_id": "F11_rad_abc_symbol",
+      "part_index": 2,
+      "seconds": 2.8
+    },
+    {
+      "beat": 30,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "closing tableau: F08 and F10 side by side at full opacity under F11, each labelled by its own product",
+      "params": {
+        "positions": {
+          "F08": [
+            14.5,
+            -2.4,
+            0
+          ],
+          "F10": [
+            21.5,
+            -2.4,
+            0
+          ]
+        },
+        "honesty": "Label them as rad(1\u00b78\u00b79) = 6 and rad(3\u00b7125\u00b7128) = 30. Do NOT claim both belong to the sum 9."
+      },
+      "caption_text": "Two triples, two radicals: 6 and 30.",
+      "formula_id": "F10_rad_48000",
+      "part_index": 4,
+      "seconds": 2.8
+    },
+    {
+      "beat": 31,
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline",
+      "params": {
+        "text": "Usually the primes win.\nSometimes the sum does.",
+        "font_size": 68,
+        "hold": 1.6,
+        "fade": 0.7
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 32,
+      "act_number": 3,
+      "verb": "RETURN_2D",
+      "target": "flight S02 to S03",
+      "params": {
+        "frame_center": [
+          36,
+          0,
+          0
+        ],
+        "phi": 10,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 3.0,
+        "added_anims": "FadeOut all of S02"
+      },
+      "seconds": 3.2
+    },
+    {
+      "beat": 33,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "left tile: 4 + 5 = 9 with its discs (2, 5, 3 after the blade), a small balance scale, and F12 beneath",
+      "params": {
+        "tile_center": [
+          32.6,
+          0.8,
+          0
+        ],
+        "F12_position": [
+          32.6,
+          -2.3,
+          0
+        ],
+        "font_size": 40,
+        "tag": "gray word 'typical' engraved on the tile edge. No percentage.",
+        "scale_rule": "The scale tilts toward the olive pan iff radical(a*b*c) > c. The comparison glyph in part 5 comes from the same boolean."
+      },
+      "caption_text": "4 + 5 = 9: three primes multiply to 30. The primes win.",
+      "formula_id": "F12_typical_4_5_9",
+      "part_index": null,
+      "seconds": 3.8
+    },
+    {
+      "beat": 34,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "right tile: 1 + 8 = 9 with discs (2 and 3), its scale, and F13 beneath",
+      "params": {
+        "tile_center": [
+          39.4,
+          0.8,
+          0
+        ],
+        "F13_position": [
+          39.4,
+          -2.3,
+          0
+        ],
+        "font_size": 40,
+        "scale_rule": "Same boolean. Here the coral pan drops."
+      },
+      "caption_text": "1 + 8 = 9: only two primes, and they multiply to 6.",
+      "formula_id": "F13_hit_1_8_9",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 35,
+      "act_number": 3,
+      "verb": "CAPTION",
+      "target": "both coral 9s pulse together. A thin coral line links them across the gap.",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "Same sum, 9. Different primes underneath.",
+      "formula_id": "F13_hit_1_8_9",
+      "part_index": 6,
+      "seconds": 2.6
+    },
+    {
+      "beat": 36,
+      "act_number": 3,
+      "verb": "ZOOM_IN",
+      "target": "the coral 9 at the end of F13, with '6 <' beside it in frame",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "glow": "coral stroke copies at low opacity around the right tile",
+        "dim_left_tile_to": 0.2
+      },
+      "caption_text": "The sum, 9, beats its own primes. That is a hit.",
+      "formula_id": "F13_hit_1_8_9",
+      "part_index": 6,
+      "seconds": 3.0
+    },
+    {
+      "beat": 37,
+      "act_number": 3,
+      "verb": "BEAT",
+      "target": "6 < 9",
+      "params": {},
+      "seconds": 1.2
+    },
+    {
+      "beat": 38,
+      "act_number": 3,
+      "verb": "PULL_BACK",
+      "target": "both tiles",
+      "params": {
+        "zoom": 1,
+        "phi": 15,
+        "theta": -90,
+        "frame_center": [
+          36,
+          0,
+          0
+        ],
+        "run_time": 2.0
+      },
+      "caption_text": "One example each: an illustration, not a statistic.",
+      "seconds": 2.8
+    },
+    {
+      "beat": 39,
+      "act_number": 3,
+      "verb": "BEAT",
+      "target": "two tiles, one glowing",
+      "params": {},
+      "seconds": 0.8
+    },
+    {
+      "beat": 40,
+      "act_number": 4,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline",
+      "params": {
+        "text": "How far can a sum beat its primes?",
+        "font_size": 68,
+        "hold": 1.5,
+        "fade": 0.7
+      },
+      "seconds": 2.9
+    },
+    {
+      "beat": 41,
+      "act_number": 4,
+      "verb": "RETURN_2D",
+      "target": "flight S03 to S04",
+      "params": {
+        "frame_center": [
+          54,
+          0,
+          0
+        ],
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 3.0,
+        "added_anims": "FadeOut all of S03"
+      },
+      "seconds": 3.2
+    },
+    {
+      "beat": 42,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "F18 digit ruler as two MathTex (parts 0-2, then parts 4-7), over a gold ruler strip with ten doubling ticks and a bracket reading the computed digit count",
+      "params": {
+        "position": [
+          54,
+          1.0,
+          0
+        ],
+        "font_size": 54,
+        "ruler_at": [
+          54,
+          -1.2,
+          0
+        ],
+        "bracket_text": "f'{len(str(2**10))} digits'",
+        "colours": "the 2 of 2^10 gold; 1024 coral; 0.3 blue, from round(math.log10(2),1)"
+      },
+      "caption_text": "Ten doublings make 1024: four digits. Each doubling adds about 0.3.",
+      "formula_id": "F18_digits_ruler",
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 43,
+      "act_number": 4,
+      "verb": "CAPTION",
+      "target": "the ruler strip flashes",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "So read 'log' as length: roughly, how many digits.",
+      "formula_id": "F18_digits_ruler",
+      "part_index": 6,
+      "seconds": 2.6
+    },
+    {
+      "beat": 44,
+      "act_number": 4,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline. Behind it F18 and the ruler fade out.",
+      "params": {
+        "text": "Quality: the sum's length\nover its primes' length.",
+        "font_size": 64,
+        "hold": 1.6,
+        "fade": 0.7
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 45,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "F14 built as a stacked fraction: gold q, off-white =, then VGroup(coral log c, Line, off-white log + olive rad(abc)). Beneath it, two bars for 1 + 8 = 9.",
+      "params": {
+        "position": [
+          54,
+          1.2,
+          0
+        ],
+        "font_size": 72,
+        "bars_at": [
+          54,
+          -1.8,
+          0
+        ],
+        "bar_rule": "coral length = k*log(c), olive length = k*log(radical(abc)), one shared k for the whole act"
+      },
+      "caption_text": "q compares two lengths: the sum's and the radical's.",
+      "formula_id": "F14_quality",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 46,
+      "act_number": 4,
+      "verb": "TERM_TOUR",
+      "target": "F14: q, then log c, then rad(abc)",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "stops": [
+          {
+            "part_index": 0,
+            "zoom": 2.5,
+            "run_time": 1.8,
+            "hold": 1.4,
+            "caption": "q, the quality: how far the sum beats its primes."
+          },
+          {
+            "part_index": 2,
+            "zoom": 2.5,
+            "run_time": 1.6,
+            "hold": 1.4,
+            "caption": "log c: the length of the sum, roughly its digit count.",
+            "extra": "the coral bar pulses"
+          },
+          {
+            "part_index": 5,
+            "zoom": 2.5,
+            "run_time": 1.6,
+            "hold": 1.4,
+            "caption": "log rad: the length of the radical.",
+            "extra": "the olive bar pulses"
+          }
+        ],
+        "dim_rest_to": 0.25
+      },
+      "caption_text": "q, the quality: how far the sum beats its primes. / log c: the length of the sum, roughly its digit count. / log rad: the length of the radical.",
+      "formula_id": "F14_quality",
+      "part_index": [
+        0,
+        2,
+        5
+      ],
+      "seconds": 9.6
+    },
+    {
+      "beat": 47,
+      "act_number": 4,
+      "verb": "PULL_BACK",
+      "target": "F14 whole with its bars",
+      "params": {
+        "zoom": 1,
+        "phi": 10,
+        "theta": -90,
+        "frame_center": [
+          54,
+          0,
+          0
+        ],
+        "run_time": 2.0
+      },
+      "caption_text": "q is a power, not a multiple.",
+      "formula_id": "F14_quality",
+      "part_index": 0,
+      "seconds": 2.8
+    },
+    {
+      "beat": 48,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "F15 small, under the bars",
+      "params": {
+        "position": [
+          54,
+          -3.0,
+          0
+        ],
+        "font_size": 40
+      },
+      "caption_text": "A hit is exactly a triple with quality above 1.",
+      "formula_id": "F15_hit_condition",
+      "part_index": 4,
+      "seconds": 2.8
+    },
+    {
+      "beat": 49,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "five hit tiles in a row, sorted by quality(a,b,c). Each has a coral bar, an olive bar and a gold DecimalNumber q to 2 places. F14 shrinks to the top edge. F15 and the demo bars fade.",
+      "params": {
+        "row_center": [
+          54,
+          -0.4,
+          0
+        ],
+        "tile_pitch": 2.6,
+        "F14_parked_at": [
+          54,
+          3.0,
+          0
+        ],
+        "F14_scale": 0.55,
+        "animation": "LaggedStart lag_ratio 0.2",
+        "order": "sorted(hits, key=quality): 5+27=32, 1+8=9, 3+125=128, 1+2400=2401, 2+6436341=6436343",
+        "bars": "log 32 at least 5 units long on a per-tile inset ruler with the shared k. No exaggeration."
+      },
+      "caption_text": "Five hits, sorted by us. Coral bar: sum. Olive bar: radical.",
+      "seconds": 4.2
+    },
+    {
+      "beat": 50,
+      "act_number": 4,
+      "verb": "ZOOM_IN",
+      "target": "the bar ends of the 5 + 27 = 32 tile, where coral pokes past olive by under 2 percent",
+      "params": {
+        "zoom": 3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0
+      },
+      "caption_text": "5 + 27 = 32 barely qualifies: quality 1.02, drawn true.",
+      "seconds": 3.0
+    },
+    {
+      "beat": 51,
+      "act_number": 4,
+      "verb": "PULL_BACK",
+      "target": "the row of five",
+      "params": {
+        "zoom": 1,
+        "phi": 10,
+        "theta": -90,
+        "frame_center": [
+          54,
+          0,
+          0
+        ],
+        "run_time": 1.8
+      },
+      "seconds": 2.0
+    },
+    {
+      "beat": 52,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "F16 Reyssat's triple rises from the fifth tile to centre stage. The other four tiles dim to 0.25. F14 fades.",
+      "params": {
+        "position": [
+          54,
+          1.4,
+          0
+        ],
+        "font_size": 60,
+        "assert": "2 + 3**10 * 109 == 23**5",
+        "attribution": "none on screen here; see flag in camera_score"
+      },
+      "caption_text": "2 plus ten 3s times 109 equals five 23s.",
+      "formula_id": "F16_reyssat",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 53,
+      "act_number": 4,
+      "verb": "ZOOM_IN",
+      "target": "23^5",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0,
+        "dim_rest_to": 0.25
+      },
+      "caption_text": "c is five 23s: a pure fifth power.",
+      "formula_id": "F16_reyssat",
+      "part_index": 4,
+      "seconds": 2.8
+    },
+    {
+      "beat": 54,
+      "act_number": 4,
+      "verb": "PULL_BACK",
+      "target": "F16 whole. F17 writes itself underneath as the camera opens.",
+      "params": {
+        "zoom": 1,
+        "phi": 10,
+        "theta": -90,
+        "frame_center": [
+          54,
+          0.4,
+          0
+        ],
+        "run_time": 2.0,
+        "F17_position": [
+          54,
+          -0.6,
+          0
+        ],
+        "F17_font_size": 52
+      },
+      "caption_text": "Only four primes survive: a seven-digit sum over a five-digit radical.",
+      "formula_id": "F17_reyssat_rad",
+      "part_index": [
+        2,
+        4
+      ],
+      "seconds": 3.4
+    },
+    {
+      "beat": 55,
+      "act_number": 4,
+      "verb": "CAPTION",
+      "target": "a gold DecimalNumber q counts up to quality(2, 6436341, 6436343) beside F17",
+      "params": {
+        "replace": true,
+        "numeral_source": "quality(), 2 decimals"
+      },
+      "caption_text": "Quality 1.63: the highest known. No limit is proven.",
+      "formula_id": "F17_reyssat_rad",
+      "part_index": 4,
+      "seconds": 3.0
+    },
+    {
+      "beat": 56,
+      "act_number": 4,
+      "verb": "CAPTION",
+      "target": "the coral and olive bars of the Reyssat tile brighten",
+      "params": {
+        "replace": true,
+        "numeral_source": "round(c / radical(a*b*c))"
+      },
+      "caption_text": "A power, not a multiple: here c is about 428 times rad.",
+      "seconds": 3.0
+    },
+    {
+      "beat": 57,
+      "act_number": 4,
+      "verb": "BEAT",
+      "target": "record triple and its q",
+      "params": {},
+      "seconds": 1.0
+    },
+    {
+      "beat": 58,
+      "act_number": 5,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline",
+      "params": {
+        "text": "Is there a ceiling?",
+        "font_size": 80,
+        "hold": 1.5,
+        "fade": 0.7
+      },
+      "seconds": 2.9
+    },
+    {
+      "beat": 59,
+      "act_number": 5,
+      "verb": "TILT_3D",
+      "target": "flight S04 to S05: first 3D set piece, the quality ruler",
+      "params": {
+        "frame_center": [
+          72,
+          0,
+          1.6
+        ],
+        "phi": 65,
+        "theta": -60,
+        "zoom": 0.9,
+        "run_time": 3.6,
+        "added_anims": "FadeOut all of S04",
+        "deck": "a dark floor disc of radius 5 with five small tile footprints, and a vertical gold ruler at the back whose ticks are computed from the same s as the sparks (z = s*q, s about 2.4)"
+      },
+      "seconds": 3.8
+    },
+    {
+      "beat": 60,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "F19 on a fixed-in-frame card at the top of the frame, dark plate behind",
+      "params": {
+        "position": "top edge, to_edge(UP, buff=0.35)",
+        "font_size": 38,
+        "plate": "#0c0c0b at opacity 0.85 with a thin gray border",
+        "fixed_in_frame": true
+      },
+      "caption_text": "Each spark's height is its quality, on one ruler.",
+      "formula_id": "F19_quality_card",
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 61,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "five coral sparks with thin stems, appearing together at z = s*quality(a,b,c)",
+      "params": {
+        "animation": "LaggedStart FadeIn in place, lag_ratio 0.1. They do NOT rise or climb over time.",
+        "labels": "gold DecimalNumber beside each, 2 decimals, billboarded"
+      },
+      "seconds": 2.6
+    },
+    {
+      "beat": 62,
+      "act_number": 5,
+      "verb": "ORBIT",
+      "target": "ambient rotation around the ruler",
+      "params": {
+        "rate": 0.08,
+        "start": true,
+        "runs_through_beat": 68
+      },
+      "caption_text": "The tick at 1: sum equals primes. Hits sit above it.",
+      "formula_id": "F19_quality_card",
+      "part_index": 0,
+      "seconds": 3.4
+    },
+    {
+      "beat": 63,
+      "act_number": 5,
+      "verb": "CAPTION",
+      "target": "the five sparks pulse in turn",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "We sorted these five. Quality does not rise with size in general.",
+      "seconds": 3.4
+    },
+    {
+      "beat": 64,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "a dashed gray plane with a '?' above the highest spark. The word 'schematic' is engraved on its edge. NO ruler tick for it.",
+      "params": {
+        "z": "about s*1.9, a free schematic choice, deliberately unticked",
+        "opacity": 0.35,
+        "colour": "#b0aea5"
+      },
+      "caption_text": "Schematic: nobody has seen a ceiling from below.",
+      "seconds": 3.2
+    },
+    {
+      "beat": 65,
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "the Reyssat spark at the top of its stem",
+      "params": {
+        "zoom": 2,
+        "phi": 65,
+        "theta": "current",
+        "run_time": 2.0,
+        "frame_center": "spark position",
+        "note": "stop ambient rotation, move, restart"
+      },
+      "caption_text": "The record: 1.63. Simply the largest anyone has found.",
+      "seconds": 3.0
+    },
+    {
+      "beat": 66,
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "the whole ruler",
+      "params": {
+        "zoom": 0.9,
+        "phi": 65,
+        "frame_center": [
+          72,
+          0,
+          1.6
+        ],
+        "run_time": 2.0,
+        "note": "restart the orbit at 0.08"
+      },
+      "seconds": 2.2
+    },
+    {
+      "beat": 67,
+      "act_number": 5,
+      "verb": "CAPTION",
+      "target": "whole set piece",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "Five examples show no trend and no wall.",
+      "seconds": 2.8
+    },
+    {
+      "beat": 68,
+      "act_number": 5,
+      "verb": "BEAT",
+      "target": "content holds still. The orbit keeps drifting.",
+      "params": {},
+      "seconds": 1.2
+    },
+    {
+      "beat": 69,
+      "act_number": 6,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline. The card is removed first.",
+      "params": {
+        "text": "The conjecture: a sum cannot\noutrun its primes by much.",
+        "font_size": 64,
+        "hold": 1.6,
+        "fade": 0.7
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 70,
+      "act_number": 6,
+      "verb": "RETURN_2D",
+      "target": "flight S05 to S06",
+      "params": {
+        "frame_center": [
+          72,
+          -18,
+          0
+        ],
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 3.4,
+        "added_anims": "FadeOut all of S05",
+        "note": "stop the orbit first"
+      },
+      "seconds": 3.6
+    },
+    {
+      "beat": 71,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "F20 on the floor, centre deck",
+      "params": {
+        "position": [
+          72,
+          -17.2,
+          0
+        ],
+        "font_size": 84,
+        "colours": "c coral, K gold, rad(abc) olive, exponent blue, the rest off-white",
+        "animation": "Write 2.0s"
+      },
+      "caption_text": "The sum is at most a constant times a power of rad.",
+      "formula_id": "F20_inequality_shape",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 72,
+      "act_number": 6,
+      "verb": "TERM_TOUR",
+      "target": "F20: c, then rad(abc), then the exponent. K is deliberately skipped.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "stops": [
+          {
+            "part_index": 0,
+            "zoom": 2.5,
+            "run_time": 1.8,
+            "hold": 1.2,
+            "caption": "c: the sum."
+          },
+          {
+            "part_index": 4,
+            "zoom": 2.5,
+            "run_time": 1.8,
+            "hold": 1.4,
+            "caption": "rad(abc): one copy of each prime, multiplied."
+          },
+          {
+            "part_index": 5,
+            "zoom": 3,
+            "run_time": 2.2,
+            "hold": 1.6,
+            "caption": "A little more than the first power: never exactly the first.",
+            "extra": "blue glow copies behind the three glyphs"
+          }
+        ],
+        "dim_rest_to": 0.25
+      },
+      "caption_text": "c: the sum. / rad(abc): one copy of each prime, multiplied. / A little more than the first power: never exactly the first.",
+      "formula_id": "F20_inequality_shape",
+      "part_index": [
+        0,
+        4,
+        5
+      ],
+      "seconds": 10.2
+    },
+    {
+      "beat": 73,
+      "act_number": 6,
+      "verb": "PULL_BACK",
+      "target": "F20 whole. The gold K glints once without a zoom.",
+      "params": {
+        "zoom": 1,
+        "phi": 15,
+        "theta": -90,
+        "frame_center": [
+          72,
+          -18,
+          0
+        ],
+        "run_time": 2.2
+      },
+      "caption_text": "K: a fixed number that sets how much slack is allowed.",
+      "formula_id": "F20_inequality_shape",
+      "part_index": 2,
+      "seconds": 3.2
+    },
+    {
+      "beat": 74,
+      "act_number": 6,
+      "verb": "CAPTION",
+      "target": "the blue epsilon pulses",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "Epsilon cannot be zero: every fixed multiple of rad gets beaten.",
+      "formula_id": "F20_inequality_shape",
+      "part_index": 5,
+      "seconds": 3.2
+    },
+    {
+      "beat": 75,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "tether schematic below the formula: a coral balloon (c) on an olive tether, paid out from a gold winch (K)",
+      "params": {
+        "position": [
+          72,
+          -20.6,
+          0
+        ],
+        "tether_length": "s*(1+EPS_DEMO)*log(rad), with EPS_DEMO a named constant",
+        "label": "'schematic' in gray on the deck edge",
+        "phi": 20
+      },
+      "caption_text": "Schematic: the sum is a balloon on a tether of primes.",
+      "seconds": 3.4
+    },
+    {
+      "beat": 76,
+      "act_number": 6,
+      "verb": "CAPTION",
+      "target": "the tether tightens and the balloon stops",
+      "params": {
+        "replace": true,
+        "numeral_source": "EPS_DEMO formatted from the constant"
+      },
+      "caption_text": "Demo tether: power 1 + 0.1. The gold winch K adds fixed slack.",
+      "seconds": 3.2
+    },
+    {
+      "beat": 77,
+      "act_number": 6,
+      "verb": "BEAT",
+      "target": "balloon at the end of its tether",
+      "params": {},
+      "seconds": 1.0
+    },
+    {
+      "beat": 78,
+      "act_number": 7,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline",
+      "params": {
+        "text": "1985: the ceiling is conjectured.\nIts constant is never named.",
+        "font_size": 64,
+        "hold": 1.7,
+        "fade": 0.7
+      },
+      "seconds": 3.1
+    },
+    {
+      "beat": 79,
+      "act_number": 7,
+      "verb": "RETURN_2D",
+      "target": "flight S06 to S07",
+      "params": {
+        "frame_center": [
+          54,
+          -18,
+          0
+        ],
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 3.0,
+        "added_anims": "FadeOut all of S06"
+      },
+      "seconds": 3.2
+    },
+    {
+      "beat": 80,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "F21: parts 3-8 in exactly F20's layout on the floor, with the quantifier prefix (parts 0-2) small above. K is still gold for one beat.",
+      "params": {
+        "position": [
+          54,
+          -17.4,
+          0
+        ],
+        "font_size": 84,
+        "prefix_font_size": 44,
+        "prefix_position": [
+          54,
+          -15.6,
+          0
+        ]
+      },
+      "caption_text": "For each epsilon, a constant exists. That is all it says.",
+      "formula_id": "F21_classical_abc",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 81,
+      "act_number": 7,
+      "verb": "ZOOM_IN",
+      "target": "the 'there exists K epsilon' fragment of the prefix",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0,
+        "dim_rest_to": 0.25
+      },
+      "caption_text": "Some constant exists. Nobody is told what it is.",
+      "formula_id": "F21_classical_abc",
+      "part_index": 1,
+      "seconds": 3.0
+    },
+    {
+      "beat": 82,
+      "act_number": 7,
+      "verb": "PULL_BACK",
+      "target": "F21 whole",
+      "params": {
+        "zoom": 1,
+        "phi": 12,
+        "theta": -90,
+        "frame_center": [
+          54,
+          -18,
+          0
+        ],
+        "run_time": 1.8
+      },
+      "seconds": 2.0
+    },
+    {
+      "beat": 83,
+      "act_number": 7,
+      "verb": "TRANSFORM",
+      "target": "the K in the line loses its gold and becomes gray, with soft blurred stroke copies that pulse slowly",
+      "params": {
+        "why": "The film's one deliberate colour event begins: unnamed means gray.",
+        "colour": "#b0aea5",
+        "blur": "three stroke copies (width 8, 14, 20; opacity 0.18, 0.1, 0.05) with a slow opacity updater",
+        "run_time": 2.0
+      },
+      "caption_text": "K epsilon: unnamed, and allowed to depend on epsilon.",
+      "formula_id": "F21_classical_abc",
+      "part_index": 5,
+      "seconds": 3.2
+    },
+    {
+      "beat": 84,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "a timeline on the floor under the formula, with decade ticks from [1985 + 10*i for i in range(4)], drawn left to right. The gray K keeps pulsing above it.",
+      "params": {
+        "position": [
+          54,
+          -20.6,
+          0
+        ],
+        "length": 10,
+        "run_time": 3.0,
+        "tick_font_size": 28
+      },
+      "caption_text": "Masser and Oesterl\u00e9, 1985. Forty years of an unnamed constant.",
+      "seconds": 4.0
+    },
+    {
+      "beat": 85,
+      "act_number": 7,
+      "verb": "CAPTION",
+      "target": "gray K",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "Existence is not knowledge: one constant per epsilon, none written down.",
+      "formula_id": "F21_classical_abc",
+      "part_index": 5,
+      "seconds": 3.2
+    },
+    {
+      "beat": 86,
+      "act_number": 7,
+      "verb": "BEAT",
+      "target": "gray pulse",
+      "params": {},
+      "seconds": 1.2
+    },
+    {
+      "beat": 87,
+      "act_number": 8,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline",
+      "params": {
+        "text": "Now one Lean file states it.\nAbout fifty lines.",
+        "font_size": 66,
+        "hold": 1.6,
+        "fade": 0.7,
+        "note": "'fifty' is justified by len(lean_lines) == 51"
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 88,
+      "act_number": 8,
+      "verb": "RETURN_2D",
+      "target": "flight S07 to S08",
+      "params": {
+        "frame_center": [
+          36,
+          -17,
+          0
+        ],
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 3.0,
+        "added_anims": "FadeOut all of S07"
+      },
+      "seconds": 3.2
+    },
+    {
+      "beat": 89,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "the Lean tablet: a dark slab on the floor carrying lines 1 to 40 in monospace, with line numbers. Lines after 40 are NOT drawn in this act.",
+      "params": {
+        "position": [
+          33.5,
+          -18,
+          0
+        ],
+        "width": 7.5,
+        "line_height": 0.2,
+        "font_size": 16,
+        "font": "a verified monospace with the Unicode glyphs; line 18 wrapped before '(c : \u211d)'",
+        "scaffolding_opacity": 0.35,
+        "right_half": "the deck right of the tablet (x from 37.5 to 42) is kept empty for the LaTeX twins",
+        "animation": "lines FadeIn with LaggedStart from the top, lag_ratio 0.03"
+      },
+      "caption_text": "Scaffolding in gray: the statement never uses it.",
+      "seconds": 4.0
+    },
+    {
+      "beat": 90,
+      "act_number": 8,
+      "verb": "ZOOM_IN",
+      "target": "line 15, the token 'naturalRadical', which turns olive",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "frame_center": "between line 15 and the twin slot at its right"
+      },
+      "caption_text": "Line 15 defines naturalRadical: a product over the primes of m.",
+      "seconds": 3.2
+    },
+    {
+      "beat": 91,
+      "act_number": 8,
+      "verb": "TRANSFORM",
+      "target": "an olive translation ribbon flies from 'naturalRadical' to the twin slot and becomes F22",
+      "params": {
+        "why": "Same olive, same object: the Lean name is the rad of Act 2.",
+        "F22_position": "right of line 15, inside the zoomed frame",
+        "font_size": 30,
+        "run_time": 1.8
+      },
+      "caption_text": "m.primeFactors is a set: each prime once. This is rad.",
+      "formula_id": "F22_lean_rad_twin",
+      "part_index": [
+        0,
+        2
+      ],
+      "seconds": 3.4
+    },
+    {
+      "beat": 92,
+      "act_number": 8,
+      "verb": "PULL_BACK",
+      "target": "tablet and twin column",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": [
+          36,
+          -17,
+          0
+        ],
+        "run_time": 1.8,
+        "F22": "shrinks to a small olive tag pinned beside line 15"
+      },
+      "seconds": 2.0
+    },
+    {
+      "beat": 93,
+      "act_number": 8,
+      "verb": "TERM_TOUR",
+      "target": "line 18, hypothesis by hypothesis. As each Lean token lights, its twin in F23 ticks on in the right half.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom_all_stops": 2.3,
+        "frame_centers": "each stop frames the lit Lean token and the growing F23 row beneath it",
+        "F23_font_size": 30,
+        "stops": [
+          {
+            "lean_token": "\u2200 a b c : \u2115",
+            "part_index": null,
+            "hold": 1.2,
+            "caption": "The upside-down A reads: for every a, b and c."
+          },
+          {
+            "lean_token": "0 < a",
+            "part_index": 0,
+            "hold": 1.0,
+            "caption": "a is a positive whole number."
+          },
+          {
+            "lean_token": "0 < b",
+            "part_index": 2,
+            "hold": 0.8,
+            "caption": "So is b."
+          },
+          {
+            "lean_token": "a.Coprime b (olive flash)",
+            "part_index": 4,
+            "hold": 1.4,
+            "caption": "a.Coprime b: no prime in common. The olive rule again."
+          },
+          {
+            "lean_token": "a + b = c",
+            "part_index": 6,
+            "hold": 1.0,
+            "caption": "And they add up to c."
+          },
+          {
+            "lean_token": "the four arrows",
+            "part_index": [
+              1,
+              3,
+              5
+            ],
+            "hold": 1.2,
+            "caption": "Each arrow reads 'if... then'. If all four hold, then..."
+          }
+        ]
+      },
+      "caption_text": "The upside-down A reads: for every a, b and c. / a is a positive whole number. / So is b. / a.Coprime b: no prime in common. The olive rule again. / And they add up to c. / Each arrow reads 'if... then'. If all four hold, then...",
+      "formula_id": "F23_lean_hypotheses_twin",
+      "part_index": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "seconds": 15.0
+    },
+    {
+      "beat": 94,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "still inside the tour's last frame: the wrapped conclusion of line 18 lights (c coral, K gold, naturalRadical olive, 1 + \u03b5 blue), and F24 writes itself under F23",
+      "params": {
+        "font_size": 34,
+        "layout": "glyph layout identical to F20",
+        "zoom": 2.3
+      },
+      "caption_text": "The inequality, for one epsilon and one K.",
+      "formula_id": "F24_lean_inequality_twin",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 95,
+      "act_number": 8,
+      "verb": "CAPTION",
+      "target": "the word 'Prop' on line 17 lights off-white",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "A Prop is a statement. It may be true or false.",
+      "formula_id": "F24_lean_inequality_twin",
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 96,
+      "act_number": 8,
+      "verb": "PULL_BACK",
+      "target": "whole tablet. The twins F23 and F24 fade. Lines 28 to 30 glint gold as the frame settles.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": [
+          36,
+          -18,
+          0
+        ],
+        "run_time": 2.2
+      },
+      "caption_text": "Lines 28 to 30 define 'tower'. Hold that thought.",
+      "seconds": 3.2
+    },
+    {
+      "beat": 97,
+      "act_number": 8,
+      "verb": "ZOOM_IN",
+      "target": "line 40, the substring 'tower 3 (12 * n + 90)', with gold glow copies. THE CAMERA STOPS HERE.",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.0,
+        "frame_center": "centre of the gold substring, shifted so the twin slot beneath is in frame"
+      },
+      "caption_text": "Line 40 stops us: where K belongs, something explicit is written.",
+      "seconds": 4.2
+    },
+    {
+      "beat": 98,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "F25 twin written directly under line 40 inside the zoomed frame (the lines below 40 do not exist on the tablet, so the space is free)",
+      "params": {
+        "font_size": 26,
+        "colours": "n, \u03b5 and 1/(n+1) blue; part 8 uniformly gold"
+      },
+      "caption_text": "The same line in ordinary notation.",
+      "formula_id": "F25_lean_abc_inequality_twin",
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 99,
+      "act_number": 8,
+      "verb": "TERM_TOUR",
+      "target": "F25 parts 0, 4, 8, by small lateral moves at constant zoom",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "stops": [
+          {
+            "part_index": 0,
+            "zoom": 2.8,
+            "hold": 1.2,
+            "caption": "For every whole number n: 0, 1, 2, and so on."
+          },
+          {
+            "part_index": 4,
+            "zoom": 2.8,
+            "hold": 1.4,
+            "caption": "Epsilon is one over n plus one: 1, a half, a third."
+          },
+          {
+            "part_index": 8,
+            "zoom": 3,
+            "hold": 1.6,
+            "caption": "Where K belongs, the file writes: tower 3 of 12n + 90."
+          }
+        ]
+      },
+      "caption_text": "For every whole number n: 0, 1, 2, and so on. / Epsilon is one over n plus one: 1, a half, a third. / Where K belongs, the file writes: tower 3 of 12n + 90.",
+      "formula_id": "F25_lean_abc_inequality_twin",
+      "part_index": [
+        0,
+        4,
+        8
+      ],
+      "seconds": 9.4
+    },
+    {
+      "beat": 100,
+      "act_number": 8,
+      "verb": "PULL_BACK",
+      "target": "tablet whole, line 40 and its gold glow still bright",
+      "params": {
+        "zoom": 1,
+        "phi": 12,
+        "theta": -90,
+        "frame_center": [
+          36,
+          -18,
+          0
+        ],
+        "run_time": 2.4
+      },
+      "caption_text": "A def defines the claim. It does not prove it.",
+      "seconds": 3.4
+    },
+    {
+      "beat": 101,
+      "act_number": 8,
+      "verb": "BEAT",
+      "target": "gold phrase glowing on the tablet",
+      "params": {},
+      "seconds": 1.0
+    },
+    {
+      "beat": 102,
+      "act_number": 9,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline",
+      "params": {
+        "text": "What is a tower?",
+        "font_size": 84,
+        "hold": 1.4,
+        "fade": 0.7
+      },
+      "seconds": 2.8
+    },
+    {
+      "beat": 103,
+      "act_number": 9,
+      "verb": "RETURN_2D",
+      "target": "flight S08 to S09",
+      "params": {
+        "frame_center": [
+          18,
+          -18,
+          0
+        ],
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 3.0,
+        "added_anims": "FadeOut all of S08"
+      },
+      "seconds": 3.2
+    },
+    {
+      "beat": 104,
+      "act_number": 9,
+      "verb": "SHOW",
+      "target": "a three-line mini tablet (lines 28-30, 'tower' gold) at the top of the deck, and F26 on the floor beneath",
+      "params": {
+        "tablet_position": [
+          18,
+          -15.4,
+          0
+        ],
+        "tablet_font_size": 24,
+        "F26_position": [
+          18,
+          -17.2,
+          0
+        ],
+        "font_size": 64,
+        "colours": "tower gold, x blue"
+      },
+      "caption_text": "A tower of height zero is just x.",
+      "formula_id": "F26_tower_base",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 105,
+      "act_number": 9,
+      "verb": "SHOW",
+      "target": "F27 under F26",
+      "params": {
+        "position": [
+          18,
+          -19.4,
+          0
+        ],
+        "font_size": 64
+      },
+      "caption_text": "One storey taller: 2 to the power of the tower so far.",
+      "formula_id": "F27_tower_step",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 106,
+      "act_number": 9,
+      "verb": "ZOOM_IN",
+      "target": "the right-hand side of F27",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "dim_rest_to": 0.25
+      },
+      "caption_text": "The whole previous tower sits in the exponent of a new 2.",
+      "formula_id": "F27_tower_step",
+      "part_index": 2,
+      "seconds": 3.4
+    },
+    {
+      "beat": 107,
+      "act_number": 9,
+      "verb": "PULL_BACK",
+      "target": "S09 whole",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": [
+          18,
+          -18,
+          0
+        ],
+        "run_time": 1.8
+      },
+      "seconds": 2.0
+    },
+    {
+      "beat": 108,
+      "act_number": 9,
+      "verb": "TILT_3D",
+      "target": "same station, second set piece: the recursion built as slabs. The floor formulas and mini tablet fade. A blue x block sits alone at deck centre.",
+      "params": {
+        "frame_center": [
+          18,
+          -18,
+          1.8
+        ],
+        "phi": 62,
+        "theta": -50,
+        "zoom": 0.95,
+        "run_time": 3.0,
+        "card": "F27 on the fixed-in-frame top card with dark plate, font_size 34",
+        "counter": "world-space gold MathTex 'h = 0' beside the block, billboarded"
+      },
+      "caption_text": "Height zero: only the blue x.",
+      "formula_id": "F27_tower_step",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 109,
+      "act_number": 9,
+      "verb": "ORBIT",
+      "target": "ambient rotation around the growing tower",
+      "params": {
+        "rate": 0.09,
+        "start": true,
+        "runs_through_beat": 112
+      },
+      "seconds": 0.6
+    },
+    {
+      "beat": 110,
+      "act_number": 9,
+      "verb": "TRANSFORM",
+      "target": "three times: a gold slab slides in UNDER the stack and lifts it. The counter steps through range(4). The storey value beside the stack morphs x, 2^x, 2^2^x, 2^2^2^x.",
+      "params": {
+        "why": "Each step puts the whole previous value in the exponent, so the new 2 goes underneath.",
+        "slab_height": 1.1,
+        "per_step_run_time": 1.6,
+        "per_step_wait": 0.9,
+        "total_height": "about 4.2 units"
+      },
+      "caption_text": "Each new 2 slides underneath and lifts everything above.",
+      "formula_id": "F27_tower_step",
+      "part_index": 2,
+      "seconds": 8.0
+    },
+    {
+      "beat": 111,
+      "act_number": 9,
+      "verb": "CAPTION",
+      "target": "finished three-slab tower",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "Not doubling: each storey is an exponential of the last.",
+      "seconds": 3.0
+    },
+    {
+      "beat": 112,
+      "act_number": 9,
+      "verb": "SHOW",
+      "target": "the card F28 replaces the card F27",
+      "params": {
+        "fixed_in_frame": true,
+        "font_size": 36,
+        "plate": true
+      },
+      "caption_text": "tower 3: three twos, stacked, with x on top.",
+      "formula_id": "F28_tower_three",
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 113,
+      "act_number": 9,
+      "verb": "RETURN_2D",
+      "target": "back to top-down. The slabs sink and fade, the card is removed, and F28 is written large on the floor.",
+      "params": {
+        "frame_center": [
+          18,
+          -18,
+          0
+        ],
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.8,
+        "F28_position": [
+          18,
+          -18,
+          0
+        ],
+        "font_size": 88,
+        "assert": "len(part2) == 4",
+        "note": "stop the orbit first"
+      },
+      "caption_text": "The same tower, written flat.",
+      "formula_id": "F28_tower_three",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 114,
+      "act_number": 9,
+      "verb": "TERM_TOUR",
+      "target": "F28 part 2 by glyph, in evaluation order: top first",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom_all_stops": 3,
+        "stops": [
+          {
+            "glyphs": "part2[2] and part2[3] (top 2 and x)",
+            "hold": 1.4,
+            "caption": "Start at the top: 2 to the x."
+          },
+          {
+            "glyphs": "part2[1]",
+            "hold": 1.2,
+            "caption": "Then 2 to that."
+          },
+          {
+            "glyphs": "part2[0]",
+            "hold": 1.4,
+            "caption": "Then 2 to that. A tower is read from the top down."
+          }
+        ],
+        "highlight": "the glyphs already evaluated stay bright; the others sit at 0.3"
+      },
+      "caption_text": "Start at the top: 2 to the x. / Then 2 to that. / Then 2 to that. A tower is read from the top down.",
+      "formula_id": "F28_tower_three",
+      "part_index": 2,
+      "seconds": 8.6
+    },
+    {
+      "beat": 115,
+      "act_number": 9,
+      "verb": "PULL_BACK",
+      "target": "F28 whole",
+      "params": {
+        "zoom": 1,
+        "phi": 12,
+        "theta": -90,
+        "frame_center": [
+          18,
+          -18,
+          0
+        ],
+        "run_time": 2.0
+      },
+      "caption_text": "Not 16 to the x. Far, far larger.",
+      "formula_id": "F28_tower_three",
+      "part_index": 2,
+      "seconds": 3.0
+    },
+    {
+      "beat": 116,
+      "act_number": 9,
+      "verb": "BEAT",
+      "target": "F28",
+      "params": {},
+      "seconds": 0.8
+    },
+    {
+      "beat": 117,
+      "act_number": 10,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline",
+      "params": {
+        "text": "The new thing:\nthe constant is written down.",
+        "font_size": 68,
+        "hold": 1.7,
+        "fade": 0.7
+      },
+      "seconds": 3.1
+    },
+    {
+      "beat": 118,
+      "act_number": 10,
+      "verb": "RETURN_2D",
+      "target": "flight S09 to S10",
+      "params": {
+        "frame_center": [
+          0,
+          -18,
+          0
+        ],
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 3.0,
+        "added_anims": "FadeOut all of S09"
+      },
+      "seconds": 3.2
+    },
+    {
+      "beat": 119,
+      "act_number": 10,
+      "verb": "SHOW",
+      "target": "the classical line again (F21 parts 3-8) with the gray pulsing K epsilon, exactly as it was left in Act 7",
+      "params": {
+        "position": [
+          0,
+          -16.6,
+          0
+        ],
+        "font_size": 84
+      },
+      "caption_text": "Until now: some constant, gray and unnamed.",
+      "formula_id": "F21_classical_abc",
+      "part_index": 5,
+      "seconds": 3.0
+    },
+    {
+      "beat": 120,
+      "act_number": 10,
+      "verb": "TRANSFORM",
+      "target": "F21 becomes F29: the gray blur condenses into a sharp gold K sub n with two glow copies, and the exponent re-forms as 1 + 1/(n+1), all blue",
+      "params": {
+        "why": "The colour change IS the story: gray (unknown) becomes gold (named).",
+        "run_time": 3.0,
+        "method": "TransformMatchingTex for the unchanged parts; ReplacementTransform for parts 2 and 5"
+      },
+      "caption_text": "The gray K condenses into gold: K sub n has a formula.",
+      "formula_id": "F29_inequality_named",
+      "part_index": [
+        2,
+        5
+      ],
+      "seconds": 4.2
+    },
+    {
+      "beat": 121,
+      "act_number": 10,
+      "verb": "ZOOM_IN",
+      "target": "K sub n",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0,
+        "dim_rest_to": 0.25
+      },
+      "caption_text": "K sub n: no longer 'some constant'. It has a formula.",
+      "formula_id": "F29_inequality_named",
+      "part_index": 2,
+      "seconds": 3.2
+    },
+    {
+      "beat": 122,
+      "act_number": 10,
+      "verb": "PULL_BACK",
+      "target": "F29 whole",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": [
+          0,
+          -17.4,
+          0
+        ],
+        "run_time": 1.6
+      },
+      "seconds": 1.8
+    },
+    {
+      "beat": 123,
+      "act_number": 10,
+      "verb": "ZOOM_IN",
+      "target": "the blue exponent, coloured whole and not addressed inside",
+      "params": {
+        "zoom": 3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0,
+        "dim_rest_to": 0.25
+      },
+      "caption_text": "The power is now 1 plus one over n plus one.",
+      "formula_id": "F29_inequality_named",
+      "part_index": 5,
+      "seconds": 3.2
+    },
+    {
+      "beat": 124,
+      "act_number": 10,
+      "verb": "PULL_BACK",
+      "target": "F29 with room below it",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": [
+          0,
+          -18,
+          0
+        ],
+        "run_time": 1.8
+      },
+      "seconds": 2.0
+    },
+    {
+      "beat": 125,
+      "act_number": 10,
+      "verb": "SHOW",
+      "target": "F30 below F29, joined to the K sub n above by a thin gold line",
+      "params": {
+        "position": [
+          0,
+          -19.6,
+          0
+        ],
+        "font_size": 84,
+        "assert": "len(part2) == 9",
+        "colours": "three 2s gold; the whole summit 12n+90 blue"
+      },
+      "caption_text": "Three stacked twos, with 12n + 90 on top.",
+      "formula_id": "F30_K_n_definition",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 126,
+      "act_number": 10,
+      "verb": "TERM_TOUR",
+      "target": "F30 part 2: the twos, then the summit",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "stops": [
+          {
+            "glyphs": "part2[0:3]",
+            "zoom": 2.5,
+            "run_time": 2.2,
+            "hold": 1.4,
+            "caption": "Three twos: a tower of height 3."
+          },
+          {
+            "glyphs": "part2[3:9]",
+            "zoom": 3,
+            "run_time": 1.6,
+            "hold": 1.6,
+            "caption": "12n + 90 is only the summit, not the constant."
+          }
+        ],
+        "dim_rest_to": 0.25
+      },
+      "caption_text": "Three twos: a tower of height 3. / 12n + 90 is only the summit, not the constant.",
+      "formula_id": "F30_K_n_definition",
+      "part_index": 2,
+      "seconds": 7.0
+    },
+    {
+      "beat": 127,
+      "act_number": 10,
+      "verb": "PULL_BACK",
+      "target": "F29 and F30 with the gold line",
+      "params": {
+        "zoom": 1,
+        "phi": 15,
+        "theta": -90,
+        "frame_center": [
+          0,
+          -18,
+          0
+        ],
+        "run_time": 2.2
+      },
+      "caption_text": "The file gives no reason for the 12 or the 90.",
+      "formula_id": "F30_K_n_definition",
+      "part_index": 2,
+      "seconds": 3.2
+    },
+    {
+      "beat": 128,
+      "act_number": 10,
+      "verb": "CAPTION",
+      "target": "both lines",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "This is the claim. Not yet the proof.",
+      "formula_id": "F29_inequality_named",
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 129,
+      "act_number": 10,
+      "verb": "BEAT",
+      "target": "gold K sub n and its definition",
+      "params": {},
+      "seconds": 1.0
+    },
+    {
+      "beat": 130,
+      "act_number": 11,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline",
+      "params": {
+        "text": "One dial, n, sets both\nthe power and the tower.",
+        "font_size": 66,
+        "hold": 1.6,
+        "fade": 0.7
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 131,
+      "act_number": 11,
+      "verb": "RETURN_2D",
+      "target": "flight S10 to S11",
+      "params": {
+        "frame_center": [
+          0,
+          -36,
+          0
+        ],
+        "phi": 20,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 3.0,
+        "added_anims": "FadeOut all of S10"
+      },
+      "seconds": 3.2
+    },
+    {
+      "beat": 132,
+      "act_number": 11,
+      "verb": "SHOW",
+      "target": "a blue dial with detents n in range(3) at the left, F31 as two MathTex at the top, and a small gold schematic tower with a blue summit numeral at the right",
+      "params": {
+        "dial_position": [
+          -3.6,
+          -36.6,
+          0
+        ],
+        "F31_position": [
+          0,
+          -33.6,
+          0
+        ],
+        "F31_font_size": 44,
+        "tower_position": [
+          3.8,
+          -36.8,
+          0
+        ],
+        "readouts": "blue exponent via frac_tex(1 + eps(n)); blue summit via top(n)",
+        "schematic_label": "'schematic' engraved in gray at the tower's base"
+      },
+      "caption_text": "Turn n up: the power tightens, the summit climbs.",
+      "formula_id": "F31_dial_epsilon",
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 133,
+      "act_number": 11,
+      "verb": "TRANSFORM",
+      "target": "the dial clicks 0, 1, 2. At each click the exponent readout morphs (2, 3/2, 4/3 as exact fractions), the summit numeral morphs (90, 102, 114), and the schematic tower grows visibly.",
+      "params": {
+        "why": "Both readouts are functions of the same n; the viewer sees one cause and two effects.",
+        "steps": [
+          {
+            "n": 0,
+            "caption": "n = 0: power 2, summit 90."
+          },
+          {
+            "n": 1,
+            "caption": "n = 1: power three halves, summit 102."
+          },
+          {
+            "n": 2,
+            "caption": "n = 2: power four thirds, summit 114."
+          }
+        ],
+        "per_step_run_time": 1.4,
+        "per_step_wait": 1.2,
+        "numeral_source": "eps(n), top(n)"
+      },
+      "caption_text": "n = 0: power 2, summit 90. / n = 1: power three halves, summit 102. / n = 2: power four thirds, summit 114.",
+      "formula_id": "F31_dial_epsilon",
+      "part_index": [
+        2,
+        6
+      ],
+      "seconds": 8.4
+    },
+    {
+      "beat": 134,
+      "act_number": 11,
+      "verb": "CAPTION",
+      "target": "dial and tower",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "A trade: a tighter power, paid for with a far larger constant.",
+      "formula_id": "F31_dial_epsilon",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 135,
+      "act_number": 11,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline. Behind it the dial, F31 and the schematic tower fade.",
+      "params": {
+        "text": "Every epsilon above zero is covered.",
+        "font_size": 64,
+        "hold": 1.5,
+        "fade": 0.7
+      },
+      "seconds": 2.9
+    },
+    {
+      "beat": 136,
+      "act_number": 11,
+      "verb": "SHOW",
+      "target": "the epsilon line on the floor: a blue number line from 0 to 1 with marks at x = L/(n+1) for n in range(12), crowding toward 0, with an ellipsis near 0",
+      "params": {
+        "position": [
+          0,
+          -36,
+          0
+        ],
+        "L": 10,
+        "phi": 0,
+        "labels": "only 1, 1/2, 1/3, 1/4 labelled (Fraction via frac_tex)",
+        "note": "F32 is NOT shown; it only drives the picture."
+      },
+      "caption_text": "Any epsilon > 0 is covered: pick n with 1/(n+1) below it.",
+      "formula_id": "F32_epsilon_coverage",
+      "part_index": null,
+      "seconds": 3.8
+    },
+    {
+      "beat": 137,
+      "act_number": 11,
+      "verb": "TRANSFORM",
+      "target": "an off-white arrow drops at epsilon = 0.4. The nearest mark at or to its left, Fraction(1, n_for(0.4)+1), lights up, and a short blue bracket joins arrow to mark.",
+      "params": {
+        "why": "Shows that the gaps between marks are covered.",
+        "run_time": 2.2,
+        "numeral_source": "n_for(eps) = math.ceil(1/eps) - 1"
+      },
+      "caption_text": "Epsilon 0.4 is covered by the mark at one third.",
+      "formula_id": "F32_epsilon_coverage",
+      "part_index": 6,
+      "seconds": 3.4
+    },
+    {
+      "beat": 138,
+      "act_number": 11,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline. Behind it the epsilon line fades.",
+      "params": {
+        "text": "Take the simplest case: n = 0.",
+        "font_size": 68,
+        "hold": 1.4,
+        "fade": 0.7
+      },
+      "seconds": 2.8
+    },
+    {
+      "beat": 139,
+      "act_number": 11,
+      "verb": "SHOW",
+      "target": "F33 on the floor, centre deck",
+      "params": {
+        "position": [
+          0,
+          -35,
+          0
+        ],
+        "font_size": 84,
+        "colours": "K zero gold with glow; the exponent 2 blue, computed as 1 + Fraction(1, 0+1)"
+      },
+      "caption_text": "At n = 0 the power is exactly 2: the radical squared.",
+      "formula_id": "F33_showcase_n0",
+      "part_index": 5,
+      "seconds": 3.4
+    },
+    {
+      "beat": 140,
+      "act_number": 11,
+      "verb": "ZOOM_IN",
+      "target": "K zero",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0,
+        "dim_rest_to": 0.25
+      },
+      "caption_text": "K zero: the constant when the dial sits at 0.",
+      "formula_id": "F33_showcase_n0",
+      "part_index": 2,
+      "seconds": 3.0
+    },
+    {
+      "beat": 141,
+      "act_number": 11,
+      "verb": "PULL_BACK",
+      "target": "F33 with room below",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": [
+          0,
+          -36,
+          0
+        ],
+        "run_time": 1.8
+      },
+      "seconds": 2.0
+    },
+    {
+      "beat": 142,
+      "act_number": 11,
+      "verb": "SHOW",
+      "target": "F34 below F33, with a thin gold line from K zero above",
+      "params": {
+        "position": [
+          0,
+          -37.6,
+          0
+        ],
+        "font_size": 96,
+        "assert": "len(part2) == 5",
+        "colours": "twos gold; 90 blue, from str(top(0))"
+      },
+      "caption_text": "Three twos, and on top of them, 90.",
+      "formula_id": "F34_K0_definition",
+      "part_index": 2,
+      "seconds": 3.2
+    },
+    {
+      "beat": 143,
+      "act_number": 11,
+      "verb": "CAPTION",
+      "target": "F33",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "Even this n = 0 case has no public proof.",
+      "formula_id": "F33_showcase_n0",
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 144,
+      "act_number": 11,
+      "verb": "BEAT",
+      "target": "F33 above F34",
+      "params": {},
+      "seconds": 1.0
+    },
+    {
+      "beat": 145,
+      "act_number": 12,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline",
+      "params": {
+        "text": "Step inside the constant.",
+        "font_size": 80,
+        "hold": 1.6,
+        "fade": 0.8
+      },
+      "seconds": 3.2
+    },
+    {
+      "beat": 146,
+      "act_number": 12,
+      "verb": "RETURN_2D",
+      "target": "flight S11 to S12. F34 is the one object that travels: it rides with the camera and lands at S12 centre as F35.",
+      "params": {
+        "frame_center": [
+          18,
+          -36,
+          0
+        ],
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 3.4,
+        "added_anims": "FadeOut the rest of S11; F34.animate.move_to([18,-36,0]).scale to font_size 110 equivalent",
+        "note": "S12 is otherwise an empty dark deck: nothing competes with the formula."
+      },
+      "seconds": 3.6
+    },
+    {
+      "beat": 147,
+      "act_number": 12,
+      "verb": "TRANSFORM",
+      "target": "the gold K zero swings like a door about its left edge (a rotation about the UP axis through the glyph's left side, 0 to 70 degrees and back to 20), letting light fall onto the right-hand side",
+      "params": {
+        "why": "The letter is a door onto its definition; the camera is about to walk through.",
+        "run_time": 2.2
+      },
+      "caption_text": "K zero opens like a door onto its definition.",
+      "formula_id": "F35_summit_90",
+      "part_index": 0,
+      "seconds": 3.2
+    },
+    {
+      "beat": 148,
+      "act_number": 12,
+      "verb": "ZOOM_IN",
+      "target": "THE BIG ZOOM: the tower 2^2^2^90, centred on its bottom 2",
+      "params": {
+        "zoom": 3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 6.5,
+        "rate_func": "smooth, long ease-out",
+        "frame_center": "part2[0].get_center()",
+        "dim_rest_to": 0.15,
+        "glow": "gold stroke copies on the three 2s",
+        "note": "the slowest move of the film; no caption change during the move"
+      },
+      "caption_text": "Three twos, and on top of them, 90.",
+      "formula_id": "F35_summit_90",
+      "part_index": 2,
+      "seconds": 6.8
+    },
+    {
+      "beat": 149,
+      "act_number": 12,
+      "verb": "BEAT",
+      "target": "hold inside the formula at the bottom 2",
+      "params": {},
+      "seconds": 1.6
+    },
+    {
+      "beat": 150,
+      "act_number": 12,
+      "verb": "TERM_TOUR",
+      "target": "the climb: glyph [0], [1], [2], then the 90, at constant zoom 3. A small gold world-space counter beside the glyphs steps h = 1, 2, 3.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom_all_stops": 3,
+        "stops": [
+          {
+            "glyphs": "part2[0]",
+            "run_time": 1.2,
+            "hold": 1.2,
+            "caption": "One two passed: h = 1."
+          },
+          {
+            "glyphs": "part2[1]",
+            "run_time": 2.2,
+            "hold": 1.2,
+            "caption": "Two twos: h = 2."
+          },
+          {
+            "glyphs": "part2[2]",
+            "run_time": 2.2,
+            "hold": 1.4,
+            "caption": "Three twos: h = 3. The same counter as before."
+          },
+          {
+            "glyphs": "part2[3:5]",
+            "run_time": 2.6,
+            "hold": 1.6,
+            "caption": "It all rests on 90.",
+            "extra": "blue glow copy on the 90; the counter fades"
+          }
+        ]
+      },
+      "caption_text": "One two passed: h = 1. / Two twos: h = 2. / Three twos: h = 3. The same counter as before. / It all rests on 90.",
+      "formula_id": "F35_summit_90",
+      "part_index": 2,
+      "seconds": 13.6
+    },
+    {
+      "beat": 151,
+      "act_number": 12,
+      "verb": "BEAT",
+      "target": "the blue 90 fills the frame",
+      "params": {},
+      "seconds": 1.6
+    },
+    {
+      "beat": 152,
+      "act_number": 12,
+      "verb": "CAPTION",
+      "target": "the 90",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "The file does not tell us why 90.",
+      "formula_id": "F35_summit_90",
+      "part_index": 2,
+      "seconds": 3.0
+    },
+    {
+      "beat": 153,
+      "act_number": 12,
+      "verb": "BEAT",
+      "target": "the 90, breathing",
+      "params": {},
+      "seconds": 1.4
+    },
+    {
+      "beat": 154,
+      "act_number": 12,
+      "verb": "PULL_BACK",
+      "target": "F35 whole: the 90 is seen as a speck on top of three twos",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": [
+          18,
+          -36,
+          0
+        ],
+        "run_time": 5.0,
+        "rate_func": "smooth",
+        "restore_opacity": 1
+      },
+      "caption_text": "The camera climbed up. The arithmetic runs down, from the 90.",
+      "formula_id": "F35_summit_90",
+      "part_index": 2,
+      "seconds": 5.4
+    },
+    {
+      "beat": 155,
+      "act_number": 12,
+      "verb": "TILT_3D",
+      "target": "third set piece: the floor formula extrudes. Each gold 2 becomes a gold slab stacked upward, and the 90 becomes a small blue block on the summit.",
+      "params": {
+        "frame_center": [
+          18,
+          -36,
+          3.2
+        ],
+        "phi": 65,
+        "theta": -55,
+        "zoom": 0.8,
+        "run_time": 4.0,
+        "added_anims": "ReplacementTransform of part2 glyphs into Prisms: three gold slabs each about 2.2 high (total about 6.6, under 8) and a blue block about 0.5 high; K zero and = fade",
+        "schematic_label": "gray world-space billboard at the base: 'schematic: not to scale, nothing could be'"
+      },
+      "seconds": 4.4
+    },
+    {
+      "beat": 156,
+      "act_number": 12,
+      "verb": "SHOW",
+      "target": "F35 on the fixed-in-frame top card, dark plate",
+      "params": {
+        "fixed_in_frame": true,
+        "font_size": 38,
+        "plate": true
+      },
+      "caption_text": "Three storeys of twos, and a small blue 90 on the summit.",
+      "formula_id": "F35_summit_90",
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 157,
+      "act_number": 12,
+      "verb": "ORBIT",
+      "target": "ambient rotation around the tower",
+      "params": {
+        "rate": 0.08,
+        "start": true,
+        "runs_through_beat": 159
+      },
+      "caption_text": "Storeys are numbered from the top: storey one is 2 to the 90.",
+      "formula_id": "F35_summit_90",
+      "part_index": 2,
+      "seconds": 4.0
+    },
+    {
+      "beat": 158,
+      "act_number": 12,
+      "verb": "CAPTION",
+      "target": "the tower; the gray schematic label pulses once",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "Schematic: not to scale. Nothing could be.",
+      "seconds": 3.0
+    },
+    {
+      "beat": 159,
+      "act_number": 12,
+      "verb": "BEAT",
+      "target": "content still, orbit drifting",
+      "params": {},
+      "seconds": 1.4
+    },
+    {
+      "beat": 160,
+      "act_number": 13,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline. The card is removed first. The orbit continues behind the plate.",
+      "params": {
+        "text": "Storey one: the last number\nwe can still write.",
+        "font_size": 66,
+        "hold": 1.6,
+        "fade": 0.7
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 161,
+      "act_number": 13,
+      "verb": "TILT_3D",
+      "target": "flight S12 to S13, staying in 3D: the storey-one deck",
+      "params": {
+        "frame_center": [
+          36,
+          -36,
+          0.8
+        ],
+        "phi": 60,
+        "theta": -70,
+        "zoom": 0.9,
+        "run_time": 3.6,
+        "added_anims": "FadeOut all of S12",
+        "deck": "at the left end, one gold slab with the blue 90 block on it (the top 2 and the 90 are storey one); a long dark runway strip runs from it along +x at y = -37",
+        "note": "stop the orbit before the move"
+      },
+      "seconds": 3.8
+    },
+    {
+      "beat": 162,
+      "act_number": 13,
+      "verb": "SHOW",
+      "target": "card: F36 part 0 only, built as MathTex('2', '^{90}') with the 2 gold and the 90 blue",
+      "params": {
+        "fixed_in_frame": true,
+        "font_size": 44,
+        "plate": true
+      },
+      "caption_text": "Storey one: 2 multiplied by itself 90 times.",
+      "formula_id": "F36_storey_one",
+      "part_index": 0,
+      "seconds": 2.6
+    },
+    {
+      "beat": 163,
+      "act_number": 13,
+      "verb": "SHOW",
+      "target": "the digits of str(2**90) laid on the runway, one mobject per character, LaggedStart from the slab outward",
+      "params": {
+        "row_center": [
+          36,
+          -37,
+          0
+        ],
+        "row_width": "about 11.5 units (28 characters at pitch about 0.41)",
+        "font_size": 44,
+        "colour": "off-white with a faint gold tint",
+        "lag_ratio": 0.08,
+        "run_time": 3.4
+      },
+      "seconds": 3.6
+    },
+    {
+      "beat": 164,
+      "act_number": 13,
+      "verb": "ORBIT",
+      "target": "a slow theta sweep along the runway while the last digits land",
+      "params": {
+        "rate": 0.1,
+        "start": true,
+        "runs_through_beat": 164
+      },
+      "caption_text": "Every digit comes from exact whole-number arithmetic.",
+      "formula_id": "F36_storey_one",
+      "part_index": 2,
+      "seconds": 3.6
+    },
+    {
+      "beat": 165,
+      "act_number": 13,
+      "verb": "RETURN_2D",
+      "target": "rise to straight above the runway so the number can be read. The card is removed.",
+      "params": {
+        "frame_center": [
+          36,
+          -37,
+          0
+        ],
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.8,
+        "note": "stop the orbit first; the slab is seen from above as a gold square with a blue dot at the row's left"
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 166,
+      "act_number": 13,
+      "verb": "TERM_TOUR",
+      "target": "the digit row, in three stops left to right",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom_all_stops": 2,
+        "stops": [
+          {
+            "digits": "indices 0-9",
+            "hold": 1.4,
+            "caption": "Read it from the left: about 1.2 octillion."
+          },
+          {
+            "digits": "indices 9-18",
+            "hold": 1.2,
+            "caption": "No rounding anywhere along this row."
+          },
+          {
+            "digits": "indices 18-27",
+            "hold": 1.4,
+            "caption": "The last level of K zero that can be written out."
+          }
+        ],
+        "run_time_between": 2.0
+      },
+      "caption_text": "Read it from the left: about 1.2 octillion. / No rounding anywhere along this row. / The last level of K zero that can be written out.",
+      "formula_id": "F36_storey_one",
+      "part_index": 2,
+      "seconds": 10.0
+    },
+    {
+      "beat": 167,
+      "act_number": 13,
+      "verb": "PULL_BACK",
+      "target": "the whole row. A bracket is drawn under it with the label f'{len(str(2**90))} digits'.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": [
+          36,
+          -37,
+          0
+        ],
+        "run_time": 2.0
+      },
+      "caption_text": "A 28-digit number you can still read.",
+      "formula_id": "F36_storey_one",
+      "part_index": 2,
+      "seconds": 3.0
+    },
+    {
+      "beat": 168,
+      "act_number": 13,
+      "verb": "SHOW",
+      "target": "the ruler check line under the bracket, a small MathTex built from computed values (0.3 \u00d7 90 \u2248 27, so 28 digits), next to a miniature of the Act 4 gold ruler",
+      "params": {
+        "position": [
+          36,
+          -39.2,
+          0
+        ],
+        "font_size": 36,
+        "numeral_source": "round(math.log10(2),1), round(0.3*90), len(str(2**90))"
+      },
+      "caption_text": "Ruler check: 0.3 times 90 is about 27, so 28 digits.",
+      "formula_id": "F36_storey_one",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 169,
+      "act_number": 13,
+      "verb": "CAPTION",
+      "target": "the row lifts slightly and tilts toward the slab",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "And this is only the exponent of the next storey.",
+      "formula_id": "F36_storey_one",
+      "part_index": 2,
+      "seconds": 3.0
+    },
+    {
+      "beat": 170,
+      "act_number": 13,
+      "verb": "BEAT",
+      "target": "28 digits",
+      "params": {},
+      "seconds": 1.0
+    },
+    {
+      "beat": 171,
+      "act_number": 14,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline",
+      "params": {
+        "text": "Storey two cannot be written.\nOnly its length can.",
+        "font_size": 66,
+        "hold": 1.6,
+        "fade": 0.7
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 172,
+      "act_number": 14,
+      "verb": "TILT_3D",
+      "target": "flight S13 to S14: the storey-two deck",
+      "params": {
+        "frame_center": [
+          54,
+          -36,
+          1.6
+        ],
+        "phi": 62,
+        "theta": -110,
+        "zoom": 0.85,
+        "run_time": 3.6,
+        "added_anims": "FadeOut all of S13",
+        "deck": "two gold slabs with the blue 90 block on top; from the lower slab a ribbon of tiny gray digit-ticks unrolls along the floor and fades to nothing within 12 units (opacity gradient); 'schematic' engraved on the ribbon's edge"
+      },
+      "seconds": 3.8
+    },
+    {
+      "beat": 173,
+      "act_number": 14,
+      "verb": "SHOW",
+      "target": "card F37; part 2 is the generated string from the Decimal computation",
+      "params": {
+        "fixed_in_frame": true,
+        "font_size": 36,
+        "plate": true,
+        "numeral_source": "D1 = int(Decimal(2**90) * Decimal(2).log10()) + 1, mantissa and exponent sliced from str(D1)"
+      },
+      "caption_text": "Storey two: 2 raised to that 28-digit number.",
+      "formula_id": "F37_storey_two_digits",
+      "part_index": 0,
+      "seconds": 3.0
+    },
+    {
+      "beat": 174,
+      "act_number": 14,
+      "verb": "ORBIT",
+      "target": "ambient rotation; the ribbon keeps unrolling and fading",
+      "params": {
+        "rate": 0.08,
+        "start": true,
+        "runs_through_beat": 182
+      },
+      "caption_text": "Just writing it would take about 3.7 \u00d7 10^26 digits.",
+      "formula_id": "F37_storey_two_digits",
+      "part_index": 2,
+      "seconds": 3.6
+    },
+    {
+      "beat": 175,
+      "act_number": 14,
+      "verb": "CAPTION",
+      "target": "part 2 on the card pulses",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "That is its length, not the number itself.",
+      "formula_id": "F37_storey_two_digits",
+      "part_index": 2,
+      "seconds": 3.0
+    },
+    {
+      "beat": 176,
+      "act_number": 14,
+      "verb": "CAPTION",
+      "target": "a faint field of gray points fades in above the deck and is outrun by the ribbon",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "More digits than the estimated stars in the observable universe.",
+      "formula_id": "F37_storey_two_digits",
+      "part_index": 2,
+      "seconds": 3.4
+    },
+    {
+      "beat": 177,
+      "act_number": 14,
+      "verb": "BEAT",
+      "target": "content still, orbit drifting",
+      "params": {},
+      "seconds": 1.0
+    },
+    {
+      "beat": 178,
+      "act_number": 14,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline; the card is removed first; the orbit continues behind the plate",
+      "params": {
+        "text": "One storey higher: K itself.",
+        "font_size": 70,
+        "hold": 1.4,
+        "fade": 0.7
+      },
+      "seconds": 2.8
+    },
+    {
+      "beat": 179,
+      "act_number": 14,
+      "verb": "TRANSFORM",
+      "target": "a third gold slab slides UNDER the two and lifts them (the same move as Act 9). The ribbon dissolves, because nothing can be unrolled now.",
+      "params": {
+        "why": "K zero is one more exponential above storey two; the recursion picture returns.",
+        "run_time": 2.4,
+        "total_height": "about 6.6 units"
+      },
+      "caption_text": "We cannot write K zero.",
+      "formula_id": "F38_K0_digit_count",
+      "part_index": 0,
+      "seconds": 3.4
+    },
+    {
+      "beat": 180,
+      "act_number": 14,
+      "verb": "SHOW",
+      "target": "card F38 on two lines in one plate (parts 0-3, then parts 4-6). Part 5 reuses the SAME computed string variable as F37.",
+      "params": {
+        "fixed_in_frame": true,
+        "font_size": 32,
+        "plate": true
+      },
+      "caption_text": "Even its digit count cannot be written: that count has 3.7 \u00d7 10^26 digits.",
+      "formula_id": "F38_K0_digit_count",
+      "part_index": 5,
+      "seconds": 4.4
+    },
+    {
+      "beat": 181,
+      "act_number": 14,
+      "verb": "CAPTION",
+      "target": "the tower",
+      "params": {
+        "replace": true,
+        "numeral_source": "ATOMS_EXP is a named estimate constant, labelled as an estimate",
+        "rule": "the atoms comparison is ONLY against the digits of K zero itself"
+      },
+      "caption_text": "Atoms in the universe: about 10^80. Far too few to write K zero's digits.",
+      "formula_id": "F38_K0_digit_count",
+      "part_index": 0,
+      "seconds": 4.0
+    },
+    {
+      "beat": 182,
+      "act_number": 14,
+      "verb": "BEAT",
+      "target": "content still, orbit drifting",
+      "params": {},
+      "seconds": 1.4
+    },
+    {
+      "beat": 183,
+      "act_number": 15,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline; the card is removed first",
+      "params": {
+        "text": "Where do real triples\nsit beside K?",
+        "font_size": 68,
+        "hold": 1.6,
+        "fade": 0.7
+      },
+      "seconds": 3.0
+    },
+    {
+      "beat": 184,
+      "act_number": 15,
+      "verb": "TILT_3D",
+      "target": "flight S14 to S15: the triple-log deck",
+      "params": {
+        "frame_center": [
+          72,
+          -36,
+          3.6
+        ],
+        "phi": 70,
+        "theta": -60,
+        "zoom": 0.75,
+        "run_time": 3.8,
+        "added_anims": "FadeOut all of S14",
+        "deck": "a vertical gray axis labelled 'log2 log2 log2 scale' with ticks every 10 up to top(0); a translucent gold plane at z = s*top(0) (s = 0.08 gives 7.2) with a blue '90' on its edge; five coral sparks at z = s*h(c) for c in [9, 32, 128, 2401, 6436343]",
+        "note": "stop the orbit before the move"
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 185,
+      "act_number": 15,
+      "verb": "SHOW",
+      "target": "card F39",
+      "params": {
+        "fixed_in_frame": true,
+        "font_size": 36,
+        "plate": true,
+        "colours": "h and the three logs gold; x coral"
+      },
+      "caption_text": "On a log-log-log scale, K zero sits at height 90 exactly.",
+      "formula_id": "F39_triple_log_scale",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 186,
+      "act_number": 15,
+      "verb": "ORBIT",
+      "target": "ambient rotation around the axis",
+      "params": {
+        "rate": 0.07,
+        "start": true,
+        "runs_through_beat": 194
+      },
+      "caption_text": "Each log undoes one storey of the tower.",
+      "formula_id": "F39_triple_log_scale",
+      "part_index": 2,
+      "seconds": 3.2
+    },
+    {
+      "beat": 187,
+      "act_number": 15,
+      "verb": "ZOOM_IN",
+      "target": "the foot of the axis: five coral sparks at their true heights (0.06 to 0.17 units)",
+      "params": {
+        "zoom": 3,
+        "phi": 70,
+        "theta": "current",
+        "frame_center": [
+          72,
+          -36,
+          0.15
+        ],
+        "run_time": 3.0,
+        "labels": "one-decimal h values beside the lowest and highest spark, from h()",
+        "note": "stop the orbit, move, restart at 0.05"
+      },
+      "caption_text": "Small but not zero: their true heights on this scale.",
+      "formula_id": "F39_triple_log_scale",
+      "part_index": 5,
+      "seconds": 4.0
+    },
+    {
+      "beat": 188,
+      "act_number": 15,
+      "verb": "BEAT",
+      "target": "sparks near the floor",
+      "params": {},
+      "seconds": 1.2
+    },
+    {
+      "beat": 189,
+      "act_number": 15,
+      "verb": "PULL_BACK",
+      "target": "a long rise from the sparks up to the gold plane, ending with the foot and the plane both in frame",
+      "params": {
+        "zoom": 0.75,
+        "phi": 70,
+        "frame_center": [
+          72,
+          -36,
+          3.6
+        ],
+        "run_time": 5.0,
+        "rate_func": "smooth",
+        "numeral_source": "round(100 * h(23**5) / top(0))",
+        "note": "restart the orbit at 0.07"
+      },
+      "caption_text": "On a log-log-log scale, the record triple reaches about 2 percent up.",
+      "formula_id": "F39_triple_log_scale",
+      "part_index": null,
+      "seconds": 5.4
+    },
+    {
+      "beat": 190,
+      "act_number": 15,
+      "verb": "CAPTION",
+      "target": "a thin coral band at the foot is bracketed; the empty column above it is left dark",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "Every triple ever computed lives down here. The claim is about everything above.",
+      "seconds": 4.0
+    },
+    {
+      "beat": 191,
+      "act_number": 15,
+      "verb": "SHOW",
+      "target": "card F40 replaces card F39 (small font; part 0 split as c, \u2264, K for exact colours)",
+      "params": {
+        "fixed_in_frame": true,
+        "font_size": 28,
+        "plate": true
+      },
+      "caption_text": "Below K the inequality is automatic. No computer check can confirm or refute it.",
+      "formula_id": "F40_automatic_below_K",
+      "part_index": 3,
+      "seconds": 4.4
+    },
+    {
+      "beat": 192,
+      "act_number": 15,
+      "verb": "CAPTION",
+      "target": "gold plane glints",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "Evidence here can only be a proof.",
+      "formula_id": "F40_automatic_below_K",
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 193,
+      "act_number": 15,
+      "verb": "CAPTION",
+      "target": "sparks",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "Among known examples, none has q of 2 or more.",
+      "seconds": 3.0
+    },
+    {
+      "beat": 194,
+      "act_number": 15,
+      "verb": "BEAT",
+      "target": "content still, orbit drifting",
+      "params": {},
+      "seconds": 1.2
+    },
+    {
+      "beat": 195,
+      "act_number": 16,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline; the card is removed first",
+      "params": {
+        "text": "The theorem ends\nwith one word: sorry.",
+        "font_size": 70,
+        "hold": 1.7,
+        "fade": 0.8
+      },
+      "seconds": 3.3
+    },
+    {
+      "beat": 196,
+      "act_number": 16,
+      "verb": "RETURN_2D",
+      "target": "flight S15 to S16",
+      "params": {
+        "frame_center": [
+          72,
+          -54,
+          0
+        ],
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 3.4,
+        "added_anims": "FadeOut all of S15",
+        "note": "stop the orbit first"
+      },
+      "seconds": 3.6
+    },
+    {
+      "beat": 197,
+      "act_number": 16,
+      "verb": "SHOW",
+      "target": "the tablet again, now complete: all len(lean_lines) lines, positioned so lines 40 to 51 fill the frame. Line 40 keeps its gold phrase. Line 51 'end AbcInequalityRationals' is dim scaffolding gray.",
+      "params": {
+        "position": "tablet shifted so that line 46 sits at [72,-54,0]",
+        "font_size": 22,
+        "line_height": 0.42,
+        "animation": "FadeIn 1.2s, then lines 46-47 and 49 brighten in order"
+      },
+      "caption_text": "Line 49: theorem, then the claim, then the proof slot.",
+      "formula_id": "F41_sorry_line",
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 198,
+      "act_number": 16,
+      "verb": "ZOOM_IN",
+      "target": "the word 'sorry' at the end of line 49, sober gray brightening to off-white. No coral, no red.",
+      "params": {
+        "zoom": 3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 4.0,
+        "rate_func": "smooth",
+        "dim_rest_to": 0.25
+      },
+      "caption_text": "sorry: Lean's word for a proof not supplied.",
+      "formula_id": "F41_sorry_line",
+      "part_index": 4,
+      "seconds": 4.4
+    },
+    {
+      "beat": 199,
+      "act_number": 16,
+      "verb": "BEAT",
+      "target": "the word alone",
+      "params": {},
+      "seconds": 1.5
+    },
+    {
+      "beat": 200,
+      "act_number": 16,
+      "verb": "CAPTION",
+      "target": "the word",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "Not an apology, not an error: a marked gap.",
+      "formula_id": "F41_sorry_line",
+      "part_index": 4,
+      "seconds": 3.0
+    },
+    {
+      "beat": 201,
+      "act_number": 16,
+      "verb": "PULL_BACK",
+      "target": "lines 40 to 51",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": [
+          72,
+          -54,
+          0
+        ],
+        "run_time": 2.6
+      },
+      "caption_text": "The last word of the theorem. Lean checked the grammar, not the truth.",
+      "formula_id": "F41_sorry_line",
+      "part_index": null,
+      "seconds": 3.8
+    },
+    {
+      "beat": 202,
+      "act_number": 16,
+      "verb": "SHOW",
+      "target": "to the right of line 49, a thin gray empty rectangle with the engraved label 'proof goes here', linked to 'sorry' by a gray line. It never fills.",
+      "params": {
+        "position": [
+          76,
+          -55,
+          0
+        ],
+        "size": [
+          4,
+          2.4
+        ],
+        "colour": "#b0aea5",
+        "phi": 12
+      },
+      "caption_text": "The proof goes here. In this file, the frame stays empty.",
+      "formula_id": "F41_sorry_line",
+      "part_index": 4,
+      "seconds": 3.6
+    },
+    {
+      "beat": 203,
+      "act_number": 16,
+      "verb": "BEAT",
+      "target": "empty rectangle",
+      "params": {},
+      "seconds": 1.4
+    },
+    {
+      "beat": 204,
+      "act_number": 17,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline",
+      "params": {
+        "text": "Stated is not proved.\nProved is not verified.",
+        "font_size": 70,
+        "hold": 1.7,
+        "fade": 0.7
+      },
+      "seconds": 3.1
+    },
+    {
+      "beat": 205,
+      "act_number": 17,
+      "verb": "TILT_3D",
+      "target": "flight S16 to S17: the amphitheatre",
+      "params": {
+        "frame_center": [
+          54,
+          -54,
+          0.8
+        ],
+        "phi": 58,
+        "theta": -90,
+        "zoom": 0.8,
+        "run_time": 3.8,
+        "added_anims": "FadeOut all of S16",
+        "deck": "tablets = a list of 41 small upright slabs on three concentric arcs (radii about 4, 5.5, 7; angles computed), every one dim gray except the single lit tablet at front centre (gold edge, a miniature of the Lean tablet)"
+      },
+      "seconds": 4.0
+    },
+    {
+      "beat": 206,
+      "act_number": 17,
+      "verb": "SHOW",
+      "target": "the tablets LaggedStart, the lit one last; F42 as a tiny label by the lit tablet",
+      "params": {
+        "lag_ratio": 0.04,
+        "run_time": 3.0,
+        "F42_font_size": 30,
+        "numeral_source": "len(tablets), len(tablets) - 1"
+      },
+      "caption_text": "One file of 41 was read here. Forty stay closed.",
+      "formula_id": "F42_status_count",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 207,
+      "act_number": 17,
+      "verb": "ORBIT",
+      "target": "ambient rotation around the amphitheatre",
+      "params": {
+        "rate": 0.08,
+        "start": true,
+        "runs_through_beat": 212
+      },
+      "seconds": 0.6
+    },
+    {
+      "beat": 208,
+      "act_number": 17,
+      "verb": "SHOW",
+      "target": "fixed-in-frame provenance card (plain Text, two lines, dark plate), worded as reported",
+      "params": {
+        "fixed_in_frame": true,
+        "font_size": 24,
+        "plate": true,
+        "text": "As reported: 41 statement files (statements_only.tar.gz), posted Dec 7 2026 by Levent Alpoge with an unnamed colleague; heavy use of Claude; proofs announced, not public.",
+        "forbidden_words": [
+          "solved",
+          "verified theorem",
+          "Lean-checked proof"
+        ]
+      },
+      "caption_text": "Reported, not checked by this film: where the files came from.",
+      "seconds": 5.0
+    },
+    {
+      "beat": 209,
+      "act_number": 17,
+      "verb": "SHOW",
+      "target": "a new card replaces the provenance card: one plate carrying a three-rung ladder, STATED (lit off-white), PROVED (gray), VERIFIED (gray), with gaps between the rungs",
+      "params": {
+        "fixed_in_frame": true,
+        "font_size": 30,
+        "plate": true,
+        "note": "one card is one text block; the rungs never light beyond STATED"
+      },
+      "caption_text": "Stated: lit. Proved and verified: dark, until proofs are public and checked.",
+      "seconds": 4.4
+    },
+    {
+      "beat": 210,
+      "act_number": 17,
+      "verb": "CAPTION",
+      "target": "the lit tablet",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "Lean checked the grammar of the claim. Not its truth.",
+      "formula_id": "F42_status_count",
+      "part_index": 0,
+      "seconds": 3.2
+    },
+    {
+      "beat": 211,
+      "act_number": 17,
+      "verb": "CAPTION",
+      "target": "the forty dim tablets",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "Written in Lean does not mean verified by Lean.",
+      "seconds": 3.0
+    },
+    {
+      "beat": 212,
+      "act_number": 17,
+      "verb": "BEAT",
+      "target": "content still, orbit drifting",
+      "params": {},
+      "seconds": 1.2
+    },
+    {
+      "beat": 213,
+      "act_number": 18,
+      "verb": "HEADLINE",
+      "target": "fixed-in-frame headline; the card is removed first",
+      "params": {
+        "text": "What is claimed, in one line.",
+        "font_size": 72,
+        "hold": 1.5,
+        "fade": 0.7
+      },
+      "seconds": 2.9
+    },
+    {
+      "beat": 214,
+      "act_number": 18,
+      "verb": "RETURN_2D",
+      "target": "flight S17 to S18, the last station",
+      "params": {
+        "frame_center": [
+          36,
+          -54,
+          0
+        ],
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 3.4,
+        "added_anims": "FadeOut all of S17",
+        "note": "stop the orbit first"
+      },
+      "seconds": 3.6
+    },
+    {
+      "beat": 215,
+      "act_number": 18,
+      "verb": "SHOW",
+      "target": "F43 at headline scale on the floor, and under it ONE plain Text block of two lines: 'Stated in Lean.' / 'Announced, not yet public.'",
+      "params": {
+        "position": [
+          36,
+          -53.2,
+          0
+        ],
+        "font_size": 104,
+        "status_position": [
+          36,
+          -55.6,
+          0
+        ],
+        "status_font_size": 34,
+        "status_colour": "#b0aea5",
+        "assert": "len(part2) == 5",
+        "colours": "c coral; the three 2s gold; 90 blue with one glow copy; rad(abc) olive; exponent 2 blue",
+        "animation": "Write 2.6s, then status FadeIn"
+      },
+      "caption_text": "The shape: the sum cannot outrun its primes by much.",
+      "formula_id": "F43_final_card",
+      "part_index": null,
+      "seconds": 5.0
+    },
+    {
+      "beat": 216,
+      "act_number": 18,
+      "verb": "CAPTION",
+      "target": "the gold tower in part 2 pulses with its glow copies",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "The new thing: the constant is written down.",
+      "formula_id": "F43_final_card",
+      "part_index": 2,
+      "seconds": 3.4
+    },
+    {
+      "beat": 217,
+      "act_number": 18,
+      "verb": "CAPTION",
+      "target": "the gray status block brightens briefly",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "The status: stated in Lean, not yet proved in public.",
+      "formula_id": "F43_final_card",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 218,
+      "act_number": 18,
+      "verb": "ZOOM_IN",
+      "target": "the blue 90 at the top of the gold tower",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.6,
+        "frame_center": "part2[3:5].get_center()",
+        "dim_rest_to": 0.3
+      },
+      "caption_text": "It still rests on 90, and nobody has said why.",
+      "formula_id": "F43_final_card",
+      "part_index": 2,
+      "seconds": 3.6
+    },
+    {
+      "beat": 219,
+      "act_number": 18,
+      "verb": "PULL_BACK",
+      "target": "F43 whole with its status block",
+      "params": {
+        "zoom": 1,
+        "phi": 10,
+        "theta": -90,
+        "frame_center": [
+          36,
+          -54,
+          0
+        ],
+        "run_time": 3.0,
+        "restore_opacity": 1
+      },
+      "caption_text": "One member of a family over n, not the whole claim.",
+      "formula_id": "F43_final_card",
+      "part_index": 5,
+      "seconds": 4.0
+    },
+    {
+      "beat": 220,
+      "act_number": 18,
+      "verb": "CAPTION",
+      "target": "final frame: coral c, gold tower, blue 90, olive rad, gray status",
+      "params": {
+        "replace": true
+      },
+      "caption_text": "This film shows what is claimed. It does not show that it holds.",
+      "formula_id": "F43_final_card",
+      "part_index": null,
+      "seconds": 4.4
+    },
+    {
+      "beat": 221,
+      "act_number": 18,
+      "verb": "BEAT",
+      "target": "final hold, then everything fades to the background colour",
+      "params": {
+        "fade_out": 1.6
+      },
+      "seconds": 1.6
+    }
+  ],
+  "camera_score": "Play this as one long breath in three movements, across eighteen stations laid 18 units apart on a serpentine floor grid (map in beat 1). Every station is entered by a single move_camera and the one behind is erased inside that same move. Movement one (Acts 1-5, allegretto): the camera is a patient reader, flat and top-down, with short 2.5x visits to single symbols (c, rad, the coral 9, q) and an immediate pull-back each time; it first leaves the floor in Act 5, tilting to 65 degrees over the quality ruler and drifting at 0.08 so the five sparks are seen as a hand-picked handful, not a trend. Movement two (Acts 6-11, andante): back on the floor and stricter. The tours of the inequality and of the Lean tablet are slow lateral steps at constant zoom, one caption per stop. The camera deliberately refuses to zoom on K in Act 6, lets it go gray in Act 7, stops dead on line 40 in Act 8, takes one small 3D excursion in Act 9 to watch slabs slide underneath, and gives K back its gold in Act 10. Movement three (Acts 12-15, adagio then largo) is the heart. Act 12 holds the slowest and deepest move of the film: a 6.5-second glide to 3x into the tower, a full 1.6-second stillness, a glyph-by-glyph climb to the blue 90, another 1.6 seconds of nothing, and a 5-second pull-back before the formula extrudes into three gold storeys. From there the camera stays mostly airborne and never stops turning (rates 0.07 to 0.10, always paused around each move_camera and restarted). It comes down only once, to read the 28 digits from straight above, then lifts again for the unrolling ribbon and for the long 5-second rise from the true-height sparks to the gold plane at 90. The coda (Acts 16-18) decelerates: one 4-second 3x approach to the word sorry with no alarm in it, one quiet orbit of the 41 tablets, and a final flat card where the camera makes a last gentle visit to the 90 and withdraws. Accelerate only in flights between stations (3 to 3.8 seconds, always behind a just-faded headline). Hold still only inside formulas. Never be still in 3D. Never leave a viewer inside a zoom: every approach in this score is paid back with a pull-back to zoom 1. Flags for the Scene Composer: the input carried formulas but no act list or intent brief, so headlines, act boundaries and the choice of Act 12 as the big zoom are inferred from the dossier's staging notes. Acts 12, 13 and 14 each get their own station (the tower is rebuilt per storey), and F34 is the single object that travels between stations. The 'Reyssat, 1987' attribution is omitted so that no more than two text blocks are ever visible; add it as an engraved gray tile label if wanted. Caption numerals (1.63, 428, 28, 3.7 \u00d7 10^26, 2 percent, 41) are written here as expected values and must be formatted from the helper functions."
+}

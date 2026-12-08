@@ -8,6 +8,232 @@
   </picture>
 </a>
 
+## Featured: The abc Tower (film of the abc statement that Levent Alpöge posted in Lean)
+
+[![Twelve scenes from the film, 41 seconds: 1 + 8 = 9 beats its radical 6; five abc hits as sparks whose height is their quality; the Lean file beside its LaTeX twin; the three lines that define tower; a blue x lifted by one block marked 2^x; three blocks stacked under x; the camera inside 2^2^2^90; the 28 digits of 2^90; the tower with the digit count 3.7 × 10^26; the known triples near the floor of a log-log-log scale; the word sorry in the last line of the file; the end card "Stated in Lean. Announced, not yet public."](docs/showcase/assets/abc-tower-journey.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-720p.mp4)
+
+> **[Watch the film (720p, 11 min 54 s)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-720p.mp4)** · **[1080p60 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-1080p60.mp4)** · **[The Lean statement file (926 bytes)](papers/abc-rationals/AbcInequalityRationals.lean)** · **[Manim source](examples/mythos/abc_tower_journey.py)** · **[Stage artifacts and run record](docs/showcase/abc-tower-journey/README.md)** · **[Production prompt](papers/abc-rationals/prompt_mythos.txt)**
+
+Take positive whole numbers with $a + b = c$ and no prime in common. The *radical* $\operatorname{rad}(abc)$ is the product of the different primes that divide $a$, $b$ and $c$: each prime one time, with the powers thrown away.
+Usually the radical is larger than the sum: $4 + 5 = 9$ has radical $2 \cdot 3 \cdot 5 = 30$. Sometimes the sum is larger: $1 + 8 = 9$ has radical $2 \cdot 3 = 6$.
+The abc conjecture of Masser and Oesterlé (1985) says that the sum cannot be much larger than the radical: for each $\varepsilon > 0$ there is a constant $K_\varepsilon$ with $c \le K_\varepsilon \cdot \operatorname{rad}(abc)^{1+\varepsilon}$. For forty years the conjecture said only that a constant exists.
+
+On 7 December 2026 Levent Alpöge posted 41 Lean statement files. One of them, 926 bytes long, states abc over ℚ **with the constant written down**. For every natural number $n$:
+
+$$a, b \ge 1,\quad \gcd(a,b) = 1,\quad a + b = c \quad\Longrightarrow\quad c \;\le\; 2^{2^{2^{\,12n+90}}} \cdot \operatorname{rad}(abc)^{\,1+\frac{1}{n+1}}$$
+
+The constant is a tower of three twos with $12n + 90$ on top. For $n = 0$ it is $K_0 = 2^{2^{2^{90}}}$:
+
+- $2^{90}$ has 28 digits. It is the last storey that you can write down.
+- $2^{2^{90}}$ has about $3.7 \times 10^{26}$ digits.
+- $K_0$ itself: the *count* of its digits is a number with about $3.7 \times 10^{26}$ digits.
+- On a scale that takes $\log_2$ three times, $K_0$ sits at height 90. The record abc triple, $2 + 3^{10} \cdot 109 = 23^5$ (quality 1.63), sits at height 2.17.
+
+This 12-minute film goes from the first triple to that tower in one continuous 3D world with 18 acts. It reads the Lean file line by line, builds the tower one storey at a time, and ends on the last word of the file.
+
+**The result is a claim. It is not confirmed.** The Lean file ends with `theorem statement : Statement := sorry`. In Lean, `sorry` marks a proof that is not there. The file gives the statement only. The proofs are announced and are not public. The film says so in its last three acts, and its end card reads "Stated in Lean. Announced, not yet public."
+
+**Credit and citations.**
+
+- **The statement and all of the mathematics** are by **Levent Alpöge** (Anthropic) and a colleague who is not named yet. Alpöge announced the results in a post on X ([@\_\_alpoge\_\_](https://x.com/__alpoge__)) on 7 December 2026 at 23:21 UTC. He wrote that the work was done with heavy use of Claude and that it will be out soon.
+- **The Lean file** is from the archive `statements_only.tar.gz` on the author's site: <http://alpo.ge/statements_only.tar.gz>. It holds 41 Lean 4 files that use Mathlib. We keep one of them here, [`AbcInequalityRationals.lean`](papers/abc-rationals/AbcInequalityRationals.lean), without changes, so that you can compare it with the film. The archive has no license file. The file belongs to its authors, and we will remove it if they ask.
+- **The abc conjecture** is by D. W. Masser and J. Oesterlé (1985). The record triple $2 + 3^{10} \cdot 109 = 23^5$ was found by E. Reyssat.
+- **Reports that we used** for the time of the post and the description of the release: [alphaXiv summary](https://www.alphaxiv.org/abs/2612.abc-vojta-announced-results), [i10x](https://i10x.ai/news/abc-conjecture-proof-claim-claude-levent-alpoge-what-is-out). We did not read the post on X ourselves.
+- The film only explains the statement. If the proofs come out and say something different from what is written here, the proofs are correct and this section is wrong.
+
+![Contact sheet: twelve frames of the film. 1 + 8 = 9 against its radical; the five sparks on the quality ruler; the Lean file with its LaTeX twin; the definition of tower; one block under the blue x; three blocks under the blue x; the zoom into 2^2^2^90; the tower of three storeys with 90 on the summit; the digit count 3.7 × 10^26; the triple-log scale; the last line of the file with the word sorry; the end card.](docs/showcase/assets/abc-tower-journey-contact-sheet.jpg)
+
+<details>
+<summary><b>The announcement, the 41 statement files, the Lean line by line, and how the film was made</b></summary>
+
+### The timeline
+
+| Time (UTC) | Time (America/Edmonton, UTC−06:00) | Event |
+|---|---|---|
+| 2026-12-07 18:35 | 2026-12-07 12:35 | Timestamp on every entry of the archive `statements_only.tar.gz`. This is archive metadata only. |
+| 2026-12-07 23:21 | 2026-12-07 17:21 | The post on X by Levent Alpöge, as reported by the press page below. We did not read the post ourselves. |
+| 2026-12-08 01:51 | 2026-12-07 19:51 | This section first written. |
+| 2026-12-08 02:45 | 2026-12-07 20:45 | The Mythos run started. |
+| 2026-12-08 13:05 | 2026-12-08 07:05 | The 1080p60 film complete (714.5 s). |
+
+### The announcement
+
+Levent Alpöge, a mathematician at Anthropic, posted a list of results in number theory. He says that he and a colleague, who is not named for now, got them with heavy use of Claude. The list, as reported:
+
+- **abc**, over number fields, uniform, with the correct first-order exponent, and **Szpiro**
+- **effective Roth**, with Ridout and the Subspace theorem
+- **effective Mordell** and **Shafarevich**
+- **Vojta** and **Bombieri–Lang**
+- **effective Zilber–Pink** for mixed Shimura varieties
+- more results that follow from these. The archive also has files on the torsion conjecture, Serre uniformity, Lang–Silverman, Skolem, Erdős–Szemerédi, Artin holomorphy, Dedekind's conjecture and ERH
+
+Sources:
+
+- The archive on the author's site: <http://alpo.ge/statements_only.tar.gz>
+- A summary page on alphaXiv, written by alphaXiv and not by the authors: <https://www.alphaxiv.org/abs/2612.abc-vojta-announced-results>
+- A press page that lists what is public and what is not: <https://i10x.ai/news/abc-conjecture-proof-claim-claude-levent-alpoge-what-is-out>
+
+### Status: announced, not verified
+
+- **The proofs are not public.** There is no paper and no proof code. The author says that the work will come out soon.
+- **The archive holds statements only.** Each of the 41 files ends with `theorem statement : Statement := sorry`. In Lean, `sorry` marks a proof that is not there.
+- The author wrote that the posted material still has rough parts.
+- The verification log by Andrew Sutherland that some reports mention is about the November 2026 work on the Riemann hypothesis. It is **not** about abc.
+- We did **not** compile these 41 files. We read them.
+
+So this repository treats abc as a **claim**. The film says "announced". It does not say "proved" or "checked".
+
+### What we think he released
+
+Our copy of `statements_only.tar.gz` is 69,913 bytes. It unpacks to one folder with **41 Lean 4 files** that use Mathlib, 314,896 bytes in total. There is no README, no license file and no proof.
+
+Each file has the same shape: definitions, then `def Statement : Prop := …`, then `theorem statement : Statement := sorry`.
+
+**The notable thing is that the constants are explicit.** The usual abc conjecture says "for each ε there is some constant". These files write the constant down. Three kinds of constant appear:
+
+| Kind | In Lean | Where |
+|---|---|---|
+| A tower of powers of 2 | `tower h x`: `tower 0 x = x`, `tower (h+1) x = 2 ^ tower h x` | abc over ℚ (`tower 3`), class groups and fields (`tower 5`, `tower 6`), Erdős–Szemerédi (`tower 9`) |
+| The map 2^x applied several times | `(fun x => 2 ^ x)^[6] 421`, `…^[7] …` | Fueter–Pólya explicit, Skolem positivity |
+| The Ackermann function | `ack 6 …` up to `ack 28 …` | torsion (`ack 6`), uniform Mordell count (`ack 11`), Faltings (`ack 17`), Zilber–Pink (`ack 26`), Shafarevich and heights (`ack 28`) |
+
+<details>
+<summary><b>All 41 files</b> (file, size, what the statement is about)</summary>
+
+| File | Bytes | What the statement is about |
+|---|---:|---|
+| `AbcInequalityRationals.lean` | 926 | **abc over ℚ**: c ≤ 2^2^2^(12n+90) · rad(abc)^(1+1/(n+1)). The statement we film. |
+| `AbcInequalityFields.lean` | 2,266 | abc over number fields: the height of x is at most (1+ε) · (log radical of x and x − 1, plus log of the discriminant over the degree) + C, with C written as a tower of powers of 2 |
+| `AbcInequalityRelative.lean` | 2,624 | abc for an extension F/k, and forms that hold for all degrees at once |
+| `SzpiroConjecture.lean` | 7,103 | Szpiro over number fields: minimal discriminant against conductor, factor 6 + ε, with a computable constant; a form over ℚ for c₄, c₆ and Δ |
+| `SzpiroConjectureSharp.lean` | 9,400 | Szpiro with the constant written out; bounds for the j-invariant height, the Faltings height and the Tamagawa product |
+| `EffectiveRoth.lean` | 951 | Roth with an explicit threshold: the distance from α to x/y is more than y^(−2−1/(n+1)) when log y is above the threshold |
+| `EffectiveRidout.lean` | 1,483 | Ridout (Roth with p-adic factors), with an explicit threshold |
+| `EffectiveSubspace.lean` | 2,929 | Subspace theorem: a solution of large height lies in a hyperplane of small height, with an explicit bound |
+| `EffectiveMordell.lean` | 4,884 | Mordell with heights: points on a plane curve of genus ≥ 2 over a number field have height below an explicit bound |
+| `EffectiveMordellSharp.lean` | 5,485 | Mordell and Siegel (S-integral points) with a bound of the shape δ^(2^420) · (height + field term) |
+| `MordellPlaneCurves.lean` | 2,276 | the plane-curve height bound again, with the genus defined inside the function field |
+| `SharpMordellConjecture.lean` | 38,340 | the largest file: sharp height inequalities for curves with 2g + n > 2, comparisons between heights, and bounds with `ack 19` |
+| `UniformMordellCount.lean` | 2,343 | the number of rational points on a curve of genus ≥ 2 is at most G(genus + degree of the field) |
+| `UniformMordellCountSharp.lean` | 3,685 | the same count with G(b) = `ack 11 (b + 5)`, and a second form with a model of small height |
+| `EffectiveFaltings.lean` | 5,371 | points on a subvariety of an abelian variety: in a coset of an infinite subgroup inside it, or of bounded height |
+| `EffectiveFaltingsCosets.lean` | 21,168 | the same, with the cosets described and listed; bounds with `ack 17` and `ack 18` |
+| `EffectiveShafarevich.lean` | 3,507 | a curve of genus ≥ 2 with good reduction outside S has a plane model of degree ≤ 8g − 8 and bounded height |
+| `ShafarevichVarieties.lean` | 10,646 | Shafarevich-type counts for smooth hypersurfaces and for more general projective varieties with good reduction outside S |
+| `VojtaConjecture.lean` | 14,333 | Vojta's inequality with explicit constants |
+| `BombieriLangConjecture.lean` | 9,752 | Bombieri–Lang and Lang–Vojta finiteness statements, with a bound that uses `ack 17` |
+| `BombieriLangHeights.lean` | 19,290 | height bounds for the points in the Bombieri–Lang setting, and a search procedure in the hyperbolic case |
+| `BombieriLangHypersurface.lean` | 8,910 | Bombieri–Lang in the form "the points lie on one hypersurface", with `ack 17` and `ack 19` |
+| `UniformBombieriLang.lean` | 3,785 | uniform forms of Bombieri–Lang with the bound `ack 23 (σ + 1)` |
+| `ZilberPinkConjecture.lean` | 16,798 | Zilber–Pink for pure and mixed Shimura varieties; the count of optimal subvarieties uses `ack 26` |
+| `ZilberPinkHeights.lean` | 21,842 | models and height bounds for the same Zilber–Pink setting |
+| `BogomolovMiyaokaYau.lean` | 15,849 | bounds for curves of genus ≥ 2 with a computable constant; by its name, an arithmetic Bogomolov–Miyaoka–Yau inequality |
+| `HeightConjecture.lean` | 14,124 | bounds for the stable height of abelian varieties with `ack 28`, and a statement that the slope is sharp |
+| `LangSilvermanConjecture.lean` | 16,864 | Lang–Silverman: a lower bound for the canonical height of non-torsion points on abelian varieties, and point counts |
+| `TorsionConjecture.lean` | 2,824 | torsion points on an abelian variety of dimension ≤ g over a field of degree ≤ d: at most (`ack 6 (g+9)` · d)^`ack 6 (g+9)` |
+| `SerreUniformityQuestion.lean` | 4,877 | Serre uniformity: for an elliptic curve over ℚ without CM, the mod p Galois image is all of GL₂ for p > 2^2^161; a form over number fields |
+| `ArtinHolomorphy.lean` | 2,507 | Artin's conjecture: the L-series of a non-trivial irreducible Galois representation extends to an entire function |
+| `DedekindConjecture.lean` | 848 | Dedekind's conjecture: ζ_K / ζ_k is entire for an extension K/k; a form for composita |
+| `ExtendedRiemannHypothesis.lean` | 452 | the smallest file: for each number field F, (s − 1) · ζ_F(s) extends to an entire function, and its zeros with Re s > 0 have Re s = 1/2 |
+| `SkolemProblem.lean` | 5,713 | Skolem's problem: it is decidable if an integer linear recurrence has a zero; explicit bounds and the periodic structure of the zeros |
+| `SkolemPositivity.lean` | 9,236 | positivity and ultimate positivity of integer linear recurrences, in several cases |
+| `ErdosSzemeredi.lean` | 2,022 | sum-product over number fields: a three-set form and an h-fold form, with `tower 9` constants |
+| `ClassGroupsAndFields.lean` | 5,171 | counts of number fields by discriminant, and a bound for ℓ-torsion in class groups, with `tower 5` and `tower 6` constants |
+| `FourTermEquation.lean` | 1,347 | a height bound for solutions of c₁x₁^N + c₂x₂^N + c₃x₃^N + c₄x₄^N = 0, for N ≥ 7 and N ≠ 8, when no two terms cancel |
+| `FueterPolyaConjecture.lean` | 10,254 | Fueter–Pólya: a polynomial that maps ℕ × ℕ one-to-one onto ℕ is one of the two Cantor pairing polynomials; forms for ℤ and ℚ |
+| `FueterPolyaExplicit.lean` | 548 | x^n + 3y^n is one-to-one on ℚ × ℚ for all odd n above 2^x applied six times to 421 |
+| `PolynomialValues.lean` | 2,163 | values of polynomials in two variables: a count of values when the polynomial is bounded below, and "packing" polynomials on sectors have degree 2 |
+
+The last column is our reading of each file. For the long files we read the final `Statement` and the definitions next to it, and we say only what we could see there.
+
+</details>
+
+### The one statement in the film: abc over ℚ
+
+For a positive integer $m$, let $\operatorname{rad}(m)$ be the product of the different primes that divide $m$. The file [`AbcInequalityRationals.lean`](papers/abc-rationals/AbcInequalityRationals.lean) says this, for every natural number $n$:
+
+$$a, b \ge 1,\quad \gcd(a,b) = 1,\quad a + b = c \quad\Longrightarrow\quad c \;\le\; 2^{2^{2^{\,12n+90}}} \cdot \operatorname{rad}(abc)^{\,1+\frac{1}{n+1}}$$
+
+So $\varepsilon = \frac{1}{n+1}$ and the constant is $K_n = 2^{2^{2^{12n+90}}}$. For $n = 0$:
+
+$$c \;\le\; 2^{2^{2^{90}}} \cdot \operatorname{rad}(abc)^{2}$$
+
+The file, without its options and namespaces:
+
+```lean
+def naturalRadical (m : ℕ) : ℕ := ∏ p ∈ m.primeFactors, p
+
+def NaturalInequalityAt (ε K : ℝ) : Prop :=
+  ∀ a b c : ℕ, 0 < a → 0 < b → a.Coprime b → a + b = c →
+    (c : ℝ) ≤ K * (naturalRadical (a * b * c) : ℝ) ^ (1 + ε)
+
+def tower : ℕ → ℕ → ℕ
+  | 0, x => x
+  | h + 1, x => 2 ^ tower h x
+
+def AbcInequality : Prop :=
+  ∀ n : ℕ, NaturalInequalityAt (1 / (n + 1)) (tower 3 (12 * n + 90) : ℕ)
+
+def Statement : Prop := AbcInequality
+
+theorem statement : Statement := sorry
+```
+
+**How to read the Lean.**
+
+- `naturalRadical m` is $\operatorname{rad}(m)$.
+- `NaturalInequalityAt ε K` is the inequality $c \le K \cdot \operatorname{rad}(abc)^{1+\varepsilon}$ for all coprime positive $a$, $b$ with $a + b = c$.
+- `tower 3 x` is $2^{2^{2^{x}}}$. In Lean, `^` groups to the right.
+- `AbcInequality` gives one inequality for each $n$. A larger $n$ gives a smaller $\varepsilon$ and a larger constant.
+- `sorry` is where the proof would be.
+
+An example to hold on to: $1 + 8 = 9$ has $\operatorname{rad}(1 \cdot 8 \cdot 9) = 6$, and $9 > 6$. Triples with $c > \operatorname{rad}(abc)$ exist, and there are infinitely many of them. The statement says how far above the radical $c$ can go.
+
+### How the film was made
+
+- **The input was one prompt**: the request as it was typed, a short list of facts about the source, the usual art direction (one 3D world, a zoom into every formula), and the Lean file without changes. It is in [`papers/abc-rationals/prompt_mythos.txt`](papers/abc-rationals/prompt_mythos.txt).
+- **The six Mythos stages** ran on Claude Fable 5.2 in 29 minutes: `math-to-manim-mythos run --brief-file prompt_mythos.txt --render -q h --companions paper`. The dossier has 43 formulas. The shot list has 221 shots in 18 acts.
+- **Codegen** wrote one Manim `ThreeDScene`, `AbcTowerJourney` (1,695 lines). The first attempt stopped at the 900-second model timeout. The second reply was longer than one CLI message, and the harness kept only its last part. The two parts were joined from the session transcript, with no text changed ([`recover_codegen.py`](papers/abc-rationals/recover_codegen.py)). The run was continued from its six stage files ([`resume_mythos.py`](papers/abc-rationals/resume_mythos.py)).
+- **The scene passed the static checks** on the first attempt. The operator then made two corrections, and the run manifest records them:
+  1. An assert compared the digit count of $2^{2^{90}}$ (about $3.7 \times 10^{26}$) with $10^{80}$ atoms and stopped the render. The caption is about the digits of $K_0$ itself, which is correct, so the check was changed to that.
+  2. The monospace fonts on the PC have no glyph for ℕ, ℝ, ∈ and ∀. The Lean card showed hex boxes. Those four symbols are now drawn in a math font on the same character grid.
+- **The render**: 480 animations at 1920 × 1080, 60 fps. The film is 714.5 seconds long. The last pass took about 90 minutes on one PC. The render was started three times (a Windows restart, then the font correction).
+- The film has no narration. No independent reviewer checked it.
+- **Known defects**: one card spells the name "Alpoge" without the ö (the prompt was typed in ASCII); the quality labels overlap on the 3D sparks set piece; the line numbers are cut at the left edge in one zoom of the Lean card.
+
+### Experiment on your own
+
+The other 40 statements have no film. Take the archive from the author's site, pick a file, and make your own.
+
+```bash
+git clone https://github.com/HarleyCoops/Math-To-Manim.git
+cd Math-To-Manim
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -e ".[dev,render]"
+
+# Check the claude CLI, Manim, LaTeX and FFmpeg
+math-to-manim-mythos doctor
+
+# The run of this section, as a low-quality draft first
+export M2M_TIMEOUT=3600            # Windows: set M2M_TIMEOUT=3600
+math-to-manim-mythos run --brief-file papers/abc-rationals/prompt_mythos.txt --render -q l
+
+# Your own film: put your request and the text of one Lean file in a prompt file
+math-to-manim-mythos run --brief-file my_prompt.txt --render -q h --companions paper
+```
+
+What you need:
+
+- **A Claude login** for the `claude` CLI on your machine. The default model is `claude-fable-5-2`; `--model` changes it.
+- **Time for long scenes.** Set `M2M_TIMEOUT` (seconds for one model call; the default is 900) and `--render-timeout` (the default is 1800 seconds). This run needed more than both defaults.
+- **A font with the Lean symbols**, if your film shows Lean source. See correction 2 above.
+- To change this film and not make a new one, edit the files in [`docs/showcase/abc-tower-journey/`](docs/showcase/abc-tower-journey/README.md) and run `python scripts/operate_mythos_chain.py <folder> --render -q l`.
+
+</details>
+
+---
+
 ## Featured: The Exact Yamabe Invariant of an Exotic Four-Sphere (`-8√2 π` — Neon 3D film, Lean 4 & live RL trajectory)
 
 [![Twelve scenes from YamabeExoticSphereJourney: opening card Y(X) = -8√2 π ≠ +8√6 π = Y(S⁴); round cyan S⁴ wireframe above zero curvature vs sheared coral-gold exotic sphere X pinned below -35.54; octagonal Kähler–Einstein core S \ D sealed by four glowing emerald and gold torus caps; concentric Kähler–Einstein exhaustion shells K₁ ⊂ K₂ ⊂ K₃ climbing asymptotically toward -8√2 π; three coupled SU(2) bundle rings beside six nonnegative Lichnerowicz–Chern–Weil defect prism bars; three orthogonal parallel triplet arrows slashed by the 3 ≤ 2 SU(2)⁴ Schur–Hölder holonomy contradiction; twin theorem pillars deriving smooth_dimension_four_false and the b₂ = 0 Rosenberg counterexample.](docs/assets/yamabe-exotic-four-sphere/yamabe-exotic-four-sphere.gif)](docs/assets/yamabe-exotic-four-sphere/yamabe-exotic-four-sphere.mp4)
