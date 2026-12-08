@@ -23,7 +23,7 @@ def test_health(client):
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert body["version"].startswith("1.1")
+    assert body["version"].startswith("1.2")
 
 
 def _wait_for_job(client, job_id, timeout=15.0):

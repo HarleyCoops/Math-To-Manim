@@ -110,6 +110,15 @@ def run_doctor(command: str = DEFAULT_COMMAND, model: str = DEFAULT_MODEL,
             print(f"{_INFO}auth not verified (rerun with --ping to walk the "
                   "model chain with 1-line calls)")
 
+    if is_claude_cli_command(command):
+        import importlib.util
+
+        if importlib.util.find_spec("claude_agent_sdk") is not None:
+            print(f"{_OK}act coders: agent sessions with tools (claude-agent-sdk found)")
+        else:
+            print(f"{_INFO}act coders: text calls (install claude-agent-sdk for agent "
+                  "sessions that render and look at their own drafts)")
+
     print("render toolchain:")
     manim_cmd = resolve_manim()
     label = " ".join(manim_cmd)

@@ -74,9 +74,12 @@ def test_doctor_complete_toolchain_passes(doctor_tools, capsys):
 
 @pytest.fixture
 def harness(tmp_path, monkeypatch):
-    harness = MythosHarness(runs_dir=tmp_path, offline=False,
+    # The one-file film path: its render, repair and environment rules are
+    # the subject here. The act-by-act path has its own tests (test_acts.py).
+    harness = MythosHarness(runs_dir=tmp_path, offline=False, codegen="single",
                             run_model=Mock(side_effect=AssertionError("model call")))
-    monkeypatch.setattr(harness, "_run_stage", lambda *args: ({"mocked": True}, False))
+    monkeypatch.setattr(harness, "_run_stage",
+                        lambda *args, **kwargs: ({"mocked": True}, False))
 
     def codegen(run_dir, prompt, scene_spec, manifest):
         code_path = run_dir / "mythos_scene.py"

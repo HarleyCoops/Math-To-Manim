@@ -9,15 +9,22 @@ calls ``os.getenv``.
     M2M_COMMAND               backend: claude | codex | fugu-api | <cli path>
                                                            default claude
     M2M_TIMEOUT               seconds per model call       default 900
+    M2M_CODEGEN_TIMEOUT       seconds for one act coder (agent session or text call)
+                                                           default 2400
+    M2M_WORKERS               acts written and rendered at the same time   default 3
+    M2M_FILM_SECONDS          film budget: most seconds of film            default 240
+    M2M_FILM_ACTS             film budget: most acts                       default 8
+    M2M_CLAUDE_ISOLATE        0/false: do not isolate `claude -p` stage calls
+                              (default: tools, MCP servers, skills and settings off)
     M2M_MODEL_FALLBACKS       comma-separated Anthropic models tried, in order,
                               when the primary fails on the Claude CLI
-                              (''= disabled)                default claude-opus-4-8,claude-sonnet-5
-    M2M_RENDER_TIMEOUT        render wall-clock seconds    default 1800
+                              (''= disabled)                default claude-opus-5-5,claude-sonnet-5-5
+    M2M_RENDER_TIMEOUT        render wall-clock seconds (for one act)   default 1800
     M2M_RUNS_DIR              parent of the run ledger     default <checkout>/runs, or ./runs for a wheel install  (runs land in <dir>/mythos)
     M2M_MANIM                 manim launcher override      default: active interpreter's manim
     M2M_PREREQ_CACHE_TTL_DAYS prerequisite cache TTL       default 30
     M2M_LATEX_DEEP_CHECK      1/true/yes/on: also compile MathTex fragments with lualatex
-    M2M_CLAUDE_CONFIG_DIR     Claude login folder for Agent SDK sessions (motion profile)
+    M2M_CLAUDE_CONFIG_DIR     Claude login folder for Agent SDK sessions (act coders, motion profile)
                               default: CLAUDE_CONFIG_DIR, else the CLI's default login
     M2M_TRACE_SCRUB_NAMES     comma-separated extra names removed from run traces
     M2M_LEAN_PROJECT          Lake project (requires Mathlib) that checks Companion.lean
@@ -68,13 +75,18 @@ SETTING_SOURCES = {
 }
 DEFAULT_TIMEOUT = float(os.getenv("M2M_TIMEOUT", "900"))
 DEFAULT_RENDER_TIMEOUT = float(os.getenv("M2M_RENDER_TIMEOUT", "1800"))
+#: One act coder: an agent session that writes, renders and looks, or a text call.
+DEFAULT_CODEGEN_TIMEOUT = float(os.getenv("M2M_CODEGEN_TIMEOUT", "2400"))
+DEFAULT_WORKERS = max(1, int(os.getenv("M2M_WORKERS", "3")))
+DEFAULT_FILM_SECONDS = float(os.getenv("M2M_FILM_SECONDS", "240"))
+DEFAULT_FILM_ACTS = max(1, int(os.getenv("M2M_FILM_ACTS", "8")))
 MANIM_COMMAND_OVERRIDE = os.getenv("M2M_MANIM") or None
 
 #: Anthropic models tried, in order, when the primary fails for a
 #: model-specific reason (overload, not-found, 5xx). All of them run through
 #: the same Claude CLI subscription login — no API key involved. Haiku is
 #: deliberately absent: it is below the quality bar for reasoning stages.
-_FALLBACKS_DEFAULT = "claude-opus-4-8,claude-sonnet-5"
+_FALLBACKS_DEFAULT = "claude-opus-5-5,claude-sonnet-5-5"
 
 FUGU_DEFAULT_BASE_URL = "https://api.sakana.ai/v1"
 FUGU_API_KEY_ENV_CANDIDATES = ("FUGU_API_KEY", "SAKANA_API_KEY", "SAKAA_API_KEY")
@@ -89,6 +101,11 @@ def model_fallbacks_from_env() -> tuple[str, ...]:
     if raw is None:
         raw = _FALLBACKS_DEFAULT
     return tuple(m.strip() for m in raw.split(",") if m.strip())
+
+
+def claude_isolation_enabled() -> bool:
+    """Stage calls run `claude -p` with tools, MCP servers and settings off."""
+    return os.getenv("M2M_CLAUDE_ISOLATE", "1").strip().lower() not in {"0", "false", "no", "off"}
 
 
 def fugu_api_key_from_env() -> tuple[str | None, str | None]:

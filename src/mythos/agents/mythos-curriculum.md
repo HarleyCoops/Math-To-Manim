@@ -28,7 +28,8 @@ Produce:
   - `narrative`: 3-6 sentences of what happens, written like a treatment
   - `headline`: the full-screen plain-language statement that opens the act
   - `payoff`: the sentence the viewer can now say that they couldn't before
-  - `estimated_seconds`
+  - `estimated_seconds` (15-45; the sum over all acts stays inside the
+    FILM BUDGET that comes with this prompt, and so does the number of acts)
 - **through_line**: one paragraph: how the acts hand the question forward.
 
 OUTPUT: one JSON object with exactly those keys.
