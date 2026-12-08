@@ -21,6 +21,7 @@ The MP4 files are too large for the repository, so they are assets of the GitHub
 [Preview GIF](../assets/abc-tower-journey.gif) ·
 [Contact sheet](../assets/abc-tower-journey-contact-sheet.jpg) ·
 [Manim source](../../../examples/mythos/abc_tower_journey.py) ·
+[Companion paper (PDF)](paper.pdf) · [Companion paper (LaTeX)](paper.tex) ·
 [The Lean statement file](../../../papers/abc-rationals/AbcInequalityRationals.lean) ·
 [Production prompt](prompt.txt)
 
@@ -89,9 +90,14 @@ Each act opens with a headline. These are the 18 act titles of the curriculum, i
 - **Render.** 480 animations, 1920 × 1080, 60 fps, 714.5 seconds of film. The render was started
   three times: a Windows restart stopped the first pass, and the font correction needed a new pass.
   A low-quality preview of the late acts ran beside the last pass to find defects early.
+- **Paper.** The paper companion (`--companions paper`) took 436 seconds. It passed the static
+  checks and built with pdflatex on the first attempt: 16 pages, no undefined references. It
+  proves the elementary facts that the film shows (the tower identity, the coverage of every
+  $\varepsilon$, the digit counts) and has a section on what is not proved. The copy here
+  corrects the spelling of the author's name, which the prompt gave in ASCII.
 - **Review.** The operator checked frames across the film against the dossier: the 28 digits of
   $2^{90}$, the digit count $3.7 \times 10^{26}$, $\operatorname{rad} = 2 \cdot 3 \cdot 23 \cdot 109 = 15042$
-  for the record triple, and $h(K_0) = 90$. No independent reviewer checked the film.
+  for the record triple, and $h(K_0) = 90$. No independent reviewer checked the film or the paper.
 - **Known defects.** One card spells the name "Alpoge" without the ö (the prompt was typed in
   ASCII). The quality labels overlap on the 3D sparks set piece. The line numbers are cut at the
   left edge in one zoom of the Lean card.
@@ -103,6 +109,8 @@ Each act opens with a headline. These are the 18 act titles of the curriculum, i
 | `prompt.txt` | the production prompt, with the Lean file attached |
 | `01_intent.json` … `06_scene_spec.json` | the six stage artifacts, as the harness accepted them |
 | `mythos_scene.py` | the scene that was rendered (the same file as `examples/mythos/abc_tower_journey.py`) |
+| `paper.tex`, `paper.pdf` | the companion paper, 16 pages |
+| `manifest.json` | the run manifest, with the operator corrections and a note on the stage timings |
 
 To change the film, edit these files and run
 `python scripts/operate_mythos_chain.py docs/showcase/abc-tower-journey --render -q l`.

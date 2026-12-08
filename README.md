@@ -12,7 +12,7 @@
 
 [![Twelve scenes from the film, 41 seconds: 1 + 8 = 9 beats its radical 6; five abc hits as sparks whose height is their quality; the Lean file beside its LaTeX twin; the three lines that define tower; a blue x lifted by one block marked 2^x; three blocks stacked under x; the camera inside 2^2^2^90; the 28 digits of 2^90; the tower with the digit count 3.7 × 10^26; the known triples near the floor of a log-log-log scale; the word sorry in the last line of the file; the end card "Stated in Lean. Announced, not yet public."](docs/showcase/assets/abc-tower-journey.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-720p.mp4)
 
-> **[Watch the film (720p, 11 min 54 s)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-720p.mp4)** · **[1080p60 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-1080p60.mp4)** · **[The Lean statement file (926 bytes)](papers/abc-rationals/AbcInequalityRationals.lean)** · **[Manim source](examples/mythos/abc_tower_journey.py)** · **[Stage artifacts and run record](docs/showcase/abc-tower-journey/README.md)** · **[Production prompt](papers/abc-rationals/prompt_mythos.txt)**
+> **[Watch the film (720p, 11 min 54 s)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-720p.mp4)** · **[1080p60 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-1080p60.mp4)** · **[Companion paper (PDF, 16 pages)](docs/showcase/abc-tower-journey/paper.pdf)** · **[The Lean statement file (926 bytes)](papers/abc-rationals/AbcInequalityRationals.lean)** · **[Manim source](examples/mythos/abc_tower_journey.py)** · **[Stage artifacts and run record](docs/showcase/abc-tower-journey/README.md)** · **[Production prompt](papers/abc-rationals/prompt_mythos.txt)**
 
 Take positive whole numbers with $a + b = c$ and no prime in common. The *radical* $\operatorname{rad}(abc)$ is the product of the different primes that divide $a$, $b$ and $c$: each prime one time, with the powers thrown away.
 Usually the radical is larger than the sum: $4 + 5 = 9$ has radical $2 \cdot 3 \cdot 5 = 30$. Sometimes the sum is larger: $1 + 8 = 9$ has radical $2 \cdot 3 = 6$.
@@ -29,7 +29,7 @@ The constant is a tower of three twos with $12n + 90$ on top. For $n = 0$ it is 
 - $K_0$ itself: the *count* of its digits is a number with about $3.7 \times 10^{26}$ digits.
 - On a scale that takes $\log_2$ three times, $K_0$ sits at height 90. The record abc triple, $2 + 3^{10} \cdot 109 = 23^5$ (quality 1.63), sits at height 2.17.
 
-This 12-minute film goes from the first triple to that tower in one continuous 3D world with 18 acts. It reads the Lean file line by line, builds the tower one storey at a time, and ends on the last word of the file.
+This 12-minute film goes from the first triple to that tower in one continuous 3D world with 18 acts. It reads the Lean file line by line, builds the tower one storey at a time, and ends on the last word of the file. The run also wrote a 16-page companion paper. The paper proves the elementary facts that the film shows, and it lists what is not proved.
 
 **The result is a claim. It is not confirmed.** The Lean file ends with `theorem statement : Statement := sorry`. In Lean, `sorry` marks a proof that is not there. The file gives the statement only. The proofs are announced and are not public. The film says so in its last three acts, and its end card reads "Stated in Lean. Announced, not yet public."
 
@@ -198,7 +198,8 @@ An example to hold on to: $1 + 8 = 9$ has $\operatorname{rad}(1 \cdot 8 \cdot 9)
   1. An assert compared the digit count of $2^{2^{90}}$ (about $3.7 \times 10^{26}$) with $10^{80}$ atoms and stopped the render. The caption is about the digits of $K_0$ itself, which is correct, so the check was changed to that.
   2. The monospace fonts on the PC have no glyph for ℕ, ℝ, ∈ and ∀. The Lean card showed hex boxes. Those four symbols are now drawn in a math font on the same character grid.
 - **The render**: 480 animations at 1920 × 1080, 60 fps. The film is 714.5 seconds long. The last pass took about 90 minutes on one PC. The render was started three times (a Windows restart, then the font correction).
-- The film has no narration. No independent reviewer checked it.
+- **The paper companion** passed its static checks and built with pdflatex on the first attempt (16 pages). The published copy corrects the spelling of the author's name, which the prompt gave in ASCII.
+- The film has no narration. No independent reviewer checked the film or the paper.
 - **Known defects**: one card spells the name "Alpoge" without the ö (the prompt was typed in ASCII); the quality labels overlap on the 3D sparks set piece; the line numbers are cut at the left edge in one zoom of the Lean card.
 
 ### Experiment on your own
