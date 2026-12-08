@@ -1,0 +1,73 @@
+Use the Fable pipeline.
+
+We got a five alarm fire. We have major math discoveries.
+
+The files cover abc (over Q, number fields, and relative), Szpiro, effective Roth, Ridout and Subspace, effective Mordell, Faltings and Shafarevich, Vojta, several Bombieri-Lang variants, Zilber-Pink, Bogomolov-Miyaoka-Yau, Lang-Silverman, the torsion conjecture, Serre uniformity, Artin holomorphy, Dedekind, ERH, Skolem, and Erdos-Szemeredi. The biggest is SharpMordellConjecture.lean at 38 KB, and ERH is just 452 bytes.
+
+This is just released just now, let's pick one and explain with the full studio pipeline.
+
+Only animate one of them. Think about what would be most interesting to see.
+
+The one picked: the abc inequality over the rational numbers, file AbcInequalityRationals.lean, attached below in full. Animate this statement only.
+
+Facts about the source, so the film is accurate:
+- Release: statements_only.tar.gz, 41 Lean 4 + Mathlib statement files, posted by Levent Alpoge on December 7, 2026 (work with an unnamed colleague, done with heavy use of Claude).
+- Each file ends with "theorem statement : Statement := sorry". The files give statements only. The proofs are announced and are not public. The film must say "announced", not "proved and checked".
+- How to read the attached file: naturalRadical m is rad(m), the product of the different primes that divide m. tower 3 x = 2^(2^(2^x)). For each natural number n, with epsilon = 1/(n+1) and K_n = 2^(2^(2^(12n+90))): for all positive integers a, b with gcd(a,b) = 1 and a + b = c, the statement is c <= K_n * rad(abc)^(1+epsilon). The constant is explicit. For n = 0 it reads c <= 2^(2^(2^90)) * rad(abc)^2.
+
+Art direction: maximize art, explanation, space and zooming into formulas. One continuous 3D world on the dark Mythos stage; the camera flies between stations; every formula gets a zoom. Always 3D, with full LaTeX. Show the tower 2^(2^(2^90)) and the real abc triples.
+
+Beyond the film, the run also produces a PhD-level LaTeX explanation of the mathematics for publication (companions: paper).
+
+--- ATTACHED: AbcInequalityRationals.lean ---
+import Mathlib
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace AbcInequalityRationals
+
+section
+
+namespace AbcStatement
+
+open NumberField Height IsDedekindDomain Real Module
+
+def naturalRadical (m : ℕ) : ℕ := ∏ p ∈ m.primeFactors, p
+
+def NaturalInequalityAt (ε K : ℝ) : Prop :=
+  ∀ a b c : ℕ, 0 < a → 0 < b → a.Coprime b → a + b = c → (c : ℝ) ≤ K * (naturalRadical (a * b * c) : ℝ) ^ (1 + ε)
+
+end AbcStatement
+
+end
+
+section
+
+namespace AbcStatement
+
+def tower : ℕ → ℕ → ℕ
+  | 0, x => x
+  | h + 1, x => 2 ^ tower h x
+
+end AbcStatement
+
+end
+
+section
+
+namespace AbcStatement
+
+def AbcInequality : Prop := ∀ n : ℕ, NaturalInequalityAt (1 / (n + 1)) (tower 3 (12 * n + 90) : ℕ)
+
+end AbcStatement
+
+end
+
+def Statement : Prop :=
+  AbcStatement.AbcInequality
+
+theorem statement : Statement := sorry
+
+end AbcInequalityRationals
