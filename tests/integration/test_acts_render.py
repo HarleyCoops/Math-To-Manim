@@ -82,3 +82,50 @@ def test_two_acts_are_drafted_rendered_alone_and_joined(tmp_path):
     # The film has a picture: the middle frame of each act is not a flat background.
     frames = film_render.extract_frames(film, [4.0, 13.0], tmp_path / "frames")
     assert len(frames) == 2 and film_render.blank_share(frames) == 0.0
+
+
+TEX_ACT = '''from mythos_kit import *
+
+
+def act_01(self):
+    formula = MathTex(r"a", r"+", r"b", r"=", r"c", font_size=56, color=INK)
+    formula.move_to(self.at(0, 2.2))
+    formula[4].set_color(CORAL)
+    lean = lean_block(["theorem statement : \\u2200 n : \\u2115, n \\u2264 2 ^ n := sorry",
+                       "  -- announced, not proved here"], cw=0.2)
+    lean.move_to(self.at(0, -0.6))
+    self.play(Write(formula), FadeIn(lean), run_time=0.8)
+    self.caption("A statement with sorry is announced, not proved.")
+    halo = glow(lean.rows[0].span("sorry"), GOLD)
+    self.add(halo)
+    self.zoom_to(lean.rows[0].span("sorry"), zoom=2.4, run_time=0.8,
+                 added=[dim(formula, 0.25)])
+    self.pull_back(run_time=0.6, added=[dim(formula, 1.0), FadeOut(halo)])
+    self.cam(phi=60, theta=-70, run_time=0.8)
+    self.card(r"n", r"\\le", r"2^{n}")
+    self.wait(0.4)
+    self.card(None)
+'''
+
+
+@pytest.mark.skipif(shutil.which("latex") is None or shutil.which("dvisvgm") is None,
+                    reason="latex and dvisvgm are needed for the formula and Lean grid test")
+def test_formula_card_and_lean_grid_render_in_a_draft(tmp_path):
+    spec = dict(SPEC, scene_name="LeanGridJourney", acts=[dict(SPEC["acts"][0], seconds=10.0)])
+
+    def model(prompt, **kw):
+        if "act_01.py" in prompt[:400]:
+            return "```python\n" + TEX_ACT + "```"
+        if "Scene Composer of the Mythos chain" in prompt:
+            return json.dumps(spec)
+        return fake_model(prompt, **kw)
+
+    harness = MythosHarness(runs_dir=tmp_path, run_model=model, model_fallbacks=(),
+                            log=lambda _m: None)
+    manifest = harness.run("a lean statement", max_repairs=0)
+    run_dir = tmp_path / manifest["run_id"]
+    act = manifest["acts"][0]
+    assert act["ok"] and "fallback" not in act, (
+        run_dir / "acts" / "act_01" / "state.json").read_text()
+    row = (run_dir / "acts" / "act_01" / "verify_frames")
+    assert len(list(row.glob("*.png"))) == 6
