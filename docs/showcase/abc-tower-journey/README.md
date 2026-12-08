@@ -2,13 +2,13 @@
 
 Take positive whole numbers with $a + b = c$ and no prime in common. The abc conjecture
 (Masser and Oesterlé, 1985) says that the sum $c$ cannot be much larger than the radical
-$\operatorname{rad}(abc)$, the product of the different primes that divide $a$, $b$ and $c$.
+$\mathrm{rad}(abc)$, the product of the different primes that divide $a$, $b$ and $c$.
 
 On 7 December 2026 Levent Alpöge posted 41 Lean statement files. One of them states abc over ℚ
 with the constant written down:
 
 > For every natural number $n$ and all coprime positive integers with $a + b = c$:
-> $c \le 2^{2^{2^{12n+90}}} \cdot \operatorname{rad}(abc)^{1+\frac{1}{n+1}}$.
+> $c \le 2^{2^{2^{12n+90}}} \cdot \mathrm{rad}(abc)^{1+\frac{1}{n+1}}$.
 
 This film explains that one statement, in one continuous 3D world with 18 acts.
 
@@ -47,17 +47,17 @@ Each act opens with a headline. These are the 18 act titles of the curriculum, i
 | Act | Title | What it shows |
 |---|---|---|
 | 1 | Three Numbers, No Prime in Common | the triples $1 + 8 = 9$ and $3 + 125 = 128$; why $2 + 2 = 4$ is not allowed |
-| 2 | Strip the Powers, Keep the Primes | the radical: $\operatorname{rad}(72) = 6$, $\operatorname{rad}(48000) = 30$ |
+| 2 | Strip the Powers, Keep the Primes | the radical: $\mathrm{rad}(72) = 6$, $\mathrm{rad}(48000) = 30$ |
 | 3 | Usually the Primes Win | $4 + 5 = 9$ against its radical 30, on a balance |
-| 4 | The Rare Sums That Beat Their Primes | hits; the digit ruler ($2^{10} = 1024$); the quality $q = \log c / \log \operatorname{rad}(abc)$ |
+| 4 | The Rare Sums That Beat Their Primes | hits; the digit ruler ($2^{10} = 1024$); the quality $q = \log c / \log \mathrm{rad}(abc)$ |
 | 5 | How Far Can the Sum Escape? | five hits as sparks; the record $2 + 3^{10} \cdot 109 = 23^5$, quality 1.63 |
-| 6 | The Sum Is Tethered to Its Primes | the shape $c \le K \cdot \operatorname{rad}(abc)^{1+\varepsilon}$ |
+| 6 | The Sum Is Tethered to Its Primes | the shape $c \le K \cdot \mathrm{rad}(abc)^{1+\varepsilon}$ |
 | 7 | Forty Years of 'Some Constant' | the classical form: for each $\varepsilon$ a constant exists, and none is written down |
 | 8 | The Claim, Carved in Lean | the Lean file, line by line, beside its LaTeX twin |
 | 9 | Three Twos, Stacked | `tower h x`, built one block at a time; $\text{tower } 3\, x = 2^{2^{2^x}}$ |
 | 10 | The Constant Has a Name | $K_n = 2^{2^{2^{12n+90}}}$ |
 | 11 | Tighter Exponent, Taller Tower | $\varepsilon = 1/(n+1)$: every $\varepsilon > 0$ is covered, and the summit climbs by 12 for each step of $n$ |
-| 12 | The Dive into K | the case $n = 0$: $c \le 2^{2^{2^{90}}} \cdot \operatorname{rad}(abc)^2$ |
+| 12 | The Dive into K | the case $n = 0$: $c \le 2^{2^{2^{90}}} \cdot \mathrm{rad}(abc)^2$ |
 | 13 | Storey One: A Number You Can Still Read | $2^{90} = 1237940039285380274899124224$, 28 digits |
 | 14 | The Storeys Nobody Can Write | $2^{2^{90}}$ has about $3.7 \times 10^{26}$ digits; the digit count of $K_0$ has that many digits |
 | 15 | Every Known Triple Lives at the Bottom | the scale $h(x) = \log_2 \log_2 \log_2 x$: $h(K_0) = 90$, the record triple at 2.17 |
@@ -96,7 +96,7 @@ Each act opens with a headline. These are the 18 act titles of the curriculum, i
   $\varepsilon$, the digit counts) and has a section on what is not proved. The copy here
   corrects the spelling of the author's name, which the prompt gave in ASCII.
 - **Review.** The operator checked frames across the film against the dossier: the 28 digits of
-  $2^{90}$, the digit count $3.7 \times 10^{26}$, $\operatorname{rad} = 2 \cdot 3 \cdot 23 \cdot 109 = 15042$
+  $2^{90}$, the digit count $3.7 \times 10^{26}$, $\mathrm{rad} = 2 \cdot 3 \cdot 23 \cdot 109 = 15042$
   for the record triple, and $h(K_0) = 90$. No independent reviewer checked the film or the paper.
 - **Known defects.** One card spells the name "Alpoge" without the ö (the prompt was typed in
   ASCII). The quality labels overlap on the 3D sparks set piece. The line numbers are cut at the

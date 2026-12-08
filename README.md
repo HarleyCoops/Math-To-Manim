@@ -14,13 +14,13 @@
 
 > **[Watch the film (720p, 11 min 54 s)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-720p.mp4)** · **[1080p60 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-1080p60.mp4)** · **[Companion paper (PDF, 16 pages)](docs/showcase/abc-tower-journey/paper.pdf)** · **[The Lean statement file (926 bytes)](papers/abc-rationals/AbcInequalityRationals.lean)** · **[Manim source](examples/mythos/abc_tower_journey.py)** · **[Stage artifacts and run record](docs/showcase/abc-tower-journey/README.md)** · **[Production prompt](papers/abc-rationals/prompt_mythos.txt)**
 
-Take positive whole numbers with $a + b = c$ and no prime in common. The *radical* $\operatorname{rad}(abc)$ is the product of the different primes that divide $a$, $b$ and $c$: each prime one time, with the powers thrown away.
+Take positive whole numbers with $a + b = c$ and no prime in common. The *radical* $\mathrm{rad}(abc)$ is the product of the different primes that divide $a$, $b$ and $c$: each prime one time, with the powers thrown away.
 Usually the radical is larger than the sum: $4 + 5 = 9$ has radical $2 \cdot 3 \cdot 5 = 30$. Sometimes the sum is larger: $1 + 8 = 9$ has radical $2 \cdot 3 = 6$.
-The abc conjecture of Masser and Oesterlé (1985) says that the sum cannot be much larger than the radical: for each $\varepsilon > 0$ there is a constant $K_\varepsilon$ with $c \le K_\varepsilon \cdot \operatorname{rad}(abc)^{1+\varepsilon}$. For forty years the conjecture said only that a constant exists.
+The abc conjecture of Masser and Oesterlé (1985) says that the sum cannot be much larger than the radical: for each $\varepsilon > 0$ there is a constant $K_\varepsilon$ with $c \le K_\varepsilon \cdot \mathrm{rad}(abc)^{1+\varepsilon}$. For forty years the conjecture said only that a constant exists.
 
 On 7 December 2026 Levent Alpöge posted 41 Lean statement files. One of them, 926 bytes long, states abc over ℚ **with the constant written down**. For every natural number $n$:
 
-$$a, b \ge 1,\quad \gcd(a,b) = 1,\quad a + b = c \quad\Longrightarrow\quad c \;\le\; 2^{2^{2^{\,12n+90}}} \cdot \operatorname{rad}(abc)^{\,1+\frac{1}{n+1}}$$
+$$a, b \ge 1,\quad \gcd(a,b) = 1,\quad a + b = c \quad\Longrightarrow\quad c \;\le\; 2^{2^{2^{\,12n+90}}} \cdot \mathrm{rad}(abc)^{\,1+\frac{1}{n+1}}$$
 
 The constant is a tower of three twos with $12n + 90$ on top. For $n = 0$ it is $K_0 = 2^{2^{2^{90}}}$:
 
@@ -150,13 +150,13 @@ The last column is our reading of each file. For the long files we read the fina
 
 ### The one statement in the film: abc over ℚ
 
-For a positive integer $m$, let $\operatorname{rad}(m)$ be the product of the different primes that divide $m$. The file [`AbcInequalityRationals.lean`](papers/abc-rationals/AbcInequalityRationals.lean) says this, for every natural number $n$:
+For a positive integer $m$, let $\mathrm{rad}(m)$ be the product of the different primes that divide $m$. The file [`AbcInequalityRationals.lean`](papers/abc-rationals/AbcInequalityRationals.lean) says this, for every natural number $n$:
 
-$$a, b \ge 1,\quad \gcd(a,b) = 1,\quad a + b = c \quad\Longrightarrow\quad c \;\le\; 2^{2^{2^{\,12n+90}}} \cdot \operatorname{rad}(abc)^{\,1+\frac{1}{n+1}}$$
+$$a, b \ge 1,\quad \gcd(a,b) = 1,\quad a + b = c \quad\Longrightarrow\quad c \;\le\; 2^{2^{2^{\,12n+90}}} \cdot \mathrm{rad}(abc)^{\,1+\frac{1}{n+1}}$$
 
 So $\varepsilon = \frac{1}{n+1}$ and the constant is $K_n = 2^{2^{2^{12n+90}}}$. For $n = 0$:
 
-$$c \;\le\; 2^{2^{2^{90}}} \cdot \operatorname{rad}(abc)^{2}$$
+$$c \;\le\; 2^{2^{2^{90}}} \cdot \mathrm{rad}(abc)^{2}$$
 
 The file, without its options and namespaces:
 
@@ -181,13 +181,13 @@ theorem statement : Statement := sorry
 
 **How to read the Lean.**
 
-- `naturalRadical m` is $\operatorname{rad}(m)$.
-- `NaturalInequalityAt ε K` is the inequality $c \le K \cdot \operatorname{rad}(abc)^{1+\varepsilon}$ for all coprime positive $a$, $b$ with $a + b = c$.
+- `naturalRadical m` is $\mathrm{rad}(m)$.
+- `NaturalInequalityAt ε K` is the inequality $c \le K \cdot \mathrm{rad}(abc)^{1+\varepsilon}$ for all coprime positive $a$, $b$ with $a + b = c$.
 - `tower 3 x` is $2^{2^{2^{x}}}$. In Lean, `^` groups to the right.
 - `AbcInequality` gives one inequality for each $n$. A larger $n$ gives a smaller $\varepsilon$ and a larger constant.
 - `sorry` is where the proof would be.
 
-An example to hold on to: $1 + 8 = 9$ has $\operatorname{rad}(1 \cdot 8 \cdot 9) = 6$, and $9 > 6$. Triples with $c > \operatorname{rad}(abc)$ exist, and there are infinitely many of them. The statement says how far above the radical $c$ can go.
+An example to hold on to: $1 + 8 = 9$ has $\mathrm{rad}(1 \cdot 8 \cdot 9) = 6$, and $9 > 6$. Triples with $c > \mathrm{rad}(abc)$ exist, and there are infinitely many of them. The statement says how far above the radical $c$ can go.
 
 ### How the film was made
 
