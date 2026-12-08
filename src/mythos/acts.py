@@ -549,8 +549,11 @@ def verify_act(work: Path, act: Act, *, draft_timeout: float, render: bool = Tru
         return Verdict(False, f"The act lasts {duration:.1f} s; its budget is {act.seconds:g} s "
                        "(the kit pads a short act, so only cut: shorten waits and "
                        "run_times, or drop a beat).", duration)
-    body = act.seconds - CLEAR_TIME - FLY_TIME
-    times = [FLY_TIME + 0.4 + body * k / 5.0 for k in range(6)]
+    # Six frames of the act's own part: after the set-up and the flight in
+    # (the first act has no flight), before the clear-out.
+    first = min(1.0, duration / 4.0)
+    last = max(first, duration - CLEAR_TIME - 0.3)
+    times = [first + (last - first) * k / 5.0 for k in range(6)]
     frames = film_render.extract_frames(run.video, times, work / "verify_frames")
     if frames and film_render.blank_share(frames) >= 0.99:
         return Verdict(False, "Every sampled frame of the draft is empty (only the "
