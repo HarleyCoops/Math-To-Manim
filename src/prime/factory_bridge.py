@@ -267,6 +267,86 @@ def export_factory_dataset(runs_dir: Path, output_dir: Path) -> dict[str, Any]:
     }
 
 
+def mine_traces_to_repair_tasks(
+    runs_dir: Path,
+    output_jsonl: Path,
+    *,
+    max_reward_threshold: float = 0.80,
+    split: str = "train",
+) -> dict[str, Any]:
+    """Harvest low-scoring or failed `runs/prime/` episodes into `m2m-openai-math` repair tasks.
+
+    Closes the Model Factory flywheel: weak production renders automatically become
+    verifiable `<visual_revision>` repair tasks for the next `prime env push` + RL cycle.
+    """
+    output_jsonl = Path(output_jsonl)
+    output_jsonl.parent.mkdir(parents=True, exist_ok=True)
+    mined = 0
+    scanned = 0
+
+    with output_jsonl.open("w", encoding="utf-8") as fh:
+        if Path(runs_dir).is_dir():
+            for child in sorted(Path(runs_dir).iterdir()):
+                ep_f = child / RL_EPISODE_FILE
+                if not ep_f.is_file():
+                    continue
+                scanned += 1
+                ep = json.loads(ep_f.read_text(encoding="utf-8"))
+                code = str(ep.get("code") or "").strip()
+                if not code:
+                    continue
+                val = ep.get("validation") or {}
+                prime_eval = ep.get("prime_eval") or {}
+                score = prime_eval.get("composite_score")
+                needs_repair = (not val.get("passed")) or (
+                    isinstance(score, (int, float)) and float(score) < max_reward_threshold
+                )
+                if not needs_repair:
+                    continue
+
+                err_list = val.get("errors") or []
+                defect_desc = (
+                    "; ".join(str(e) for e in err_list)
+                    if err_list
+                    else f"Production trace scored {score} < {max_reward_threshold}; improve 3D HUD framing, transitions, and mathematical clarity."
+                )
+                spec = ep.get("scene_spec") or {}
+                formulas = [
+                    str(o.get("text"))
+                    for o in (spec.get("objects") or [])
+                    if isinstance(o, dict) and o.get("kind") == "math" and o.get("text")
+                ]
+                row = {
+                    "schema_version": "m2m.openai_math_benchmark.v1",
+                    "task_id": f"openai_math.repair.trace.{ep['run_id']}",
+                    "task_mode": "repair",
+                    "family_id": "trace",
+                    "discipline": "Production Trace Flywheel",
+                    "split": split,
+                    "title": str(ep.get("prompt") or ep["run_id"])[:96],
+                    "summary": _redact(str(ep.get("prompt") or "")),
+                    "lean_formalized": False,
+                    "required_concepts": [w.lower() for w in re.findall(r"[A-Za-z]{4,}", str(ep.get("prompt") or ""))[:6]],
+                    "required_formulas": formulas,
+                    "scene_class": str(ep.get("scene_class") or "PrimeScene"),
+                    "defect_family": "production_trace_failure" if err_list else "production_visual_polish",
+                    "mutation_id": "trace_mined",
+                    "defect_description": _redact(defect_desc),
+                    "baseline_scene_spec": spec,
+                    "baseline_code": _redact(code),
+                    "source_commit": "production_trace",
+                }
+                fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+                mined += 1
+
+    return {
+        "output_jsonl": str(output_jsonl),
+        "runs_scanned": scanned,
+        "repair_tasks_mined": mined,
+        "threshold": max_reward_threshold,
+    }
+
+
 def upload_prime_traces(traces_jsonl: Path, *, context_tags: dict[str, str] | None = None) -> dict[str, Any]:
     """Upload a JSONL file of traces to Prime Traces via `prime --plain traces upload`."""
     cmd = ["prime", "--plain", "traces", "upload", str(traces_jsonl), "--output", "json"]

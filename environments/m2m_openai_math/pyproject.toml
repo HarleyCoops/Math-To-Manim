@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "m2m-openai-math"
+version = "0.2.2"
+description = "Unified verifiers.v1 Prime Model Factory benchmark & RL environment for Math-To-Manim over the 376-family openai/math research catalog."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Christian Harley Cooper", email = "christian.cooper.us@gmail.com" }]
+keywords = ["reinforcement-learning", "verifiers", "manim", "openai-math", "grpo", "prime-intellect", "model-factory"]
+dependencies = [
+    "verifiers>=0.5.0",
+    "pydantic>=2.7.0",
+    "prime-sandboxes>=0.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["m2m_openai_math"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

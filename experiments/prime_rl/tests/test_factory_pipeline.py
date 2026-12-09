@@ -41,3 +41,47 @@ def test_model_factory_closed_loop_commands(tmp_path: Path) -> None:
     assert runner.calls[3][:5] == ["prime", "--plain", "train", "deploy", "rft_abc123"]
     assert runner.calls[4][:4] == ["prime", "--plain", "traces", "upload"]
     assert res["status"] == "traces_uploaded"
+
+
+def test_model_factory_openai_math_commands(tmp_path: Path) -> None:
+    runner = FakeRunner()
+    r_cmp = execute_factory_command(
+        "compile-benchmark",
+        run_id="f2",
+        allow_dirty=True,
+        env_name="m2m-openai-math",
+        env_path="environments/m2m_openai_math",
+        runner=runner,
+        runs_dir=tmp_path,
+    )
+    r_ev = execute_factory_command(
+        "eval-hosted",
+        run_id="f2",
+        allow_dirty=True,
+        env_name="m2m-openai-math",
+        env_path="environments/m2m_openai_math",
+        model="qwen/qwen3.6-35b-a3b",
+        runner=runner,
+        runs_dir=tmp_path,
+    )
+    r_tr = execute_factory_command(
+        "train-recipe",
+        run_id="f2",
+        allow_dirty=True,
+        env_name="m2m-openai-math",
+        env_path="environments/m2m_openai_math",
+        recipe="recipe:qwen3.6-35b-a3b",
+        runner=runner,
+        runs_dir=tmp_path,
+    )
+    assert r_cmp["status"] == "benchmark_compiled"
+    assert r_ev["status"] == "hosted_eval_submitted"
+    assert r_tr["status"] == "training_submitted"
+    assert "harleycooper/m2m-openai-math" in runner.calls[1]
+    assert runner.calls[2][:5] == [
+        "prime",
+        "--plain",
+        "train",
+        "recipe:qwen3.6-35b-a3b",
+        "configs/prime_factory/m2m-openai-math-rl-smoke.toml",
+    ]
