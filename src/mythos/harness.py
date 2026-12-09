@@ -41,7 +41,7 @@ from typing import Any, Callable
 from mythos import acts as acts_mod
 from mythos import backends
 from mythos import film_render
-from mythos.backends import BackendAuthError, is_claude_cli_command
+from mythos.backends import BackendAuthError, BackendLimitError, is_claude_cli_command
 from mythos import companions as companions_mod
 from mythos.charter import CINEMATIC_CHARTER, JSON_CONTRACT, extract_json_object, extract_python_block
 from mythos.companions import Companion
@@ -300,7 +300,7 @@ class MythosHarness:
         """
         try:
             return self._call(prompt, system_extra, self.model, timeout)
-        except BackendAuthError:
+        except (BackendAuthError, BackendLimitError):
             raise
         except RuntimeError as primary_exc:
             if not is_claude_cli_command(self.command):
@@ -315,7 +315,7 @@ class MythosHarness:
                 self.log(f"model {failed!r} failed ({reason}); falling back to {fallback!r}")
                 try:
                     output = self._call(prompt, system_extra, fallback, timeout)
-                except BackendAuthError:
+                except (BackendAuthError, BackendLimitError):
                     raise
                 except RuntimeError as exc:
                     last_exc = exc
@@ -369,7 +369,7 @@ class MythosHarness:
                 raise FileNotFoundError(f"no run directory to resume: {run_dir}")
             manifest = migrate_manifest(read_manifest(run_dir))
             prompt = prompt or manifest.get("prompt") or ""
-            for stale in ("completed_utc", "render_error", "render_timed_out"):
+            for stale in ("completed_utc", "render_error", "render_timed_out", "stopped"):
                 manifest.pop(stale, None)
             manifest.setdefault("resumes", []).append(datetime.now(timezone.utc).isoformat())
         elif not prompt:
@@ -391,6 +391,11 @@ class MythosHarness:
             # Without this record a crashed run is the same on disk as a run
             # in progress. status.stage keeps the step that failed.
             mark_run_failed(manifest, exc)
+            if isinstance(exc, (BackendLimitError, acts_mod.CoderUnavailable)):
+                manifest["stopped"] = {"reason": str(exc)[:500],
+                                       "resume": f"run --resume {run_dir.name}"}
+                self.log(f"stopped, nothing is lost: {str(exc)[:300]}")
+                self.log(f"continue with: math-to-manim-mythos run --resume {run_dir.name}")
             try:
                 self._save(run_dir, manifest)
             except Exception:  # noqa: BLE001 - never mask the original error

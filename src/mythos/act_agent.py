@@ -41,6 +41,7 @@ from mythos.acts import (
     check_act_source,
     coder_system,
 )
+from mythos.backends import BackendLimitError, limit_message
 from mythos.render import RenderEnvironmentError
 
 TOOL_SERVER = "film"
@@ -235,6 +236,11 @@ class _ActSession:
                 self.log("turn", turns=received.num_turns, cost_usd=received.total_cost_usd,
                          is_error=received.is_error, subtype=received.subtype,
                          result=received.result or "", usage=received.usage or {})
+                # "You've hit your 5-hour limit": the session can do nothing more.
+                # Do not send repair turns into it, and do not let a stand-in
+                # act hide the stop: the run stops and is resumed after the reset.
+                if received.is_error and limit_message(received.result):
+                    raise BackendLimitError(limit_message(received.result))
 
     async def run(self, config: AgentConfig, prompt: str) -> ActRecord:
         from claude_agent_sdk import ClaudeSDKClient
