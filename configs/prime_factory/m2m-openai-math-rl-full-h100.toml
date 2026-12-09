@@ -1,0 +1,90 @@
+# Prime Intellect Model Factory — Full 376-Family H100 LoRA GRPO RL
+# Environment: harleycooper/m2m-openai-math@0.2.2 (live Manim VM: prime/harleycooper/m2m-manim:v0.19.0)
+# Hardware: 2x H100_80GB single-node (1 infer GPU + 1 train GPU)
+# Trains over all 256 train families across 17 disciplines + 24 repair tasks (280 total tasks)
+# Launch: prime --plain train configs/prime_factory/m2m-openai-math-rl-full-h100.toml -e PRIME_API_KEY --yes --output json
+
+mode = "rl"
+name = "m2m-openai-math-v022-qwen3-4b-h100-full376"
+gpu_type = "H100_80GB"
+seq_len = 16384
+max_steps = 45
+
+[model]
+name = "Qwen/Qwen3-4B-Instruct-2507"
+
+[deployment]
+type = "single_node"
+num_infer_gpus = 1
+num_train_gpus = 1
+
+[ckpt]
+interval = 15
+keep_last = 3
+
+[trainer.model.lora]
+rank = 32
+dropout = 0.0
+target_modules = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+[trainer.optim]
+lr = 1e-5
+weight_decay = 0.0
+
+[inference.vllm]
+enable_lora = true
+max_model_len = 16384
+enable_prefix_caching = true
+gpu_memory_utilization = 0.85
+
+[orchestrator]
+batch_size = 32
+max_staleness = 4
+
+[orchestrator.concurrency]
+max_inflight = 24
+
+[orchestrator.train]
+group_size = 8
+
+[orchestrator.train.algo]
+type = "grpo"
+
+[orchestrator.train.select]
+seed = 20261209
+shuffle = true
+
+[orchestrator.train.sampling]
+max_completion_tokens = 6144
+temperature = 0.85
+top_p = 0.95
+
+[[orchestrator.train.source]]
+name = "m2m-openai-math-all376-train"
+env.taskset.id = "harleycooper/m2m-openai-math@0.2.2"
+env.taskset.mode = "unified"
+env.taskset.split = "train"
+env.taskset.benchmark_tier = "all_376"
+env.taskset.enable_sandbox_render = true
+env.taskset.sandbox_image = "prime/harleycooper/m2m-manim:v0.19.0"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+env.agent.scoring.skip.truncated = 0.0
+
+[orchestrator.train.source.curriculum.gates.zero_advantage]
+type = "advantage_range"
+
+[orchestrator.eval]
+interval = 15
+
+[[orchestrator.eval.source]]
+name = "m2m-openai-math-core60-val"
+env.taskset.id = "harleycooper/m2m-openai-math@0.2.2"
+env.taskset.mode = "unified"
+env.taskset.split = "val"
+env.taskset.benchmark_tier = "core_60"
+env.taskset.enable_sandbox_render = true
+env.taskset.sandbox_image = "prime/harleycooper/m2m-manim:v0.19.0"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+group_size = 2
