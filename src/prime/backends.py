@@ -98,6 +98,12 @@ def _tool_schemas() -> list[dict[str, Any]]:
     ]
 
 
+def _strip_code_fence(text: str) -> str:
+    raw = str(text or "").strip()
+    m = re.match(r"^```[a-zA-Z0-9_-]*\s*\n(.*?)\n?```\s*$", raw, flags=re.DOTALL)
+    return m.group(1).strip() if m else raw
+
+
 def _extract_json_block(text: str) -> dict[str, Any]:
     raw = str(text or "").strip()
     fenced = re.search(r"```(?:json)?\s*(\{.*\})\s*```", raw, flags=re.DOTALL)
@@ -106,11 +112,43 @@ def _extract_json_block(text: str) -> dict[str, Any]:
     end = candidate.rfind("}")
     if start == -1 or end == -1 or end <= start:
         raise PrimeBackendError("model response did not contain a JSON object with {plan, source}")
-    return json.loads(candidate[start : end + 1])
+    try:
+        return json.loads(candidate[start : end + 1])
+    except json.JSONDecodeError as exc:
+        raise PrimeBackendError(f"invalid JSON object in model response: {exc}") from exc
+
+
+def _extract_plan_and_source(text: str) -> dict[str, Any]:
+    """Parse either dual-tag `<plan>...</plan><manim_code>...</manim_code>` or legacy `{plan, source}` JSON."""
+    raw = str(text or "").strip()
+    plan_match = re.search(r"<plan>\s*(.*?)\s*</plan>", raw, flags=re.DOTALL | re.IGNORECASE)
+    code_match = re.search(r"<manim_code>\s*(.*?)\s*</manim_code>", raw, flags=re.DOTALL | re.IGNORECASE)
+
+    if plan_match:
+        plan_obj = _extract_json_block(plan_match.group(1))
+        if code_match:
+            source = _strip_code_fence(code_match.group(1))
+        else:
+            after_plan = raw[plan_match.end() :]
+            py_block = re.search(r"```(?:python)?\s*(.*?)```", after_plan, flags=re.DOTALL | re.IGNORECASE)
+            if not py_block:
+                raise PrimeBackendError("model response contained <plan> without <manim_code> or ```python block")
+            source = py_block.group(1).strip()
+        if isinstance(plan_obj, dict) and "plan" in plan_obj and isinstance(plan_obj["plan"], dict):
+            plan_obj = plan_obj["plan"]
+        return {"plan": plan_obj, "source": source}
+
+    parsed = _extract_json_block(raw)
+    if "plan" in parsed and "source" in parsed:
+        return parsed
+    raise PrimeBackendError("model response did not contain <plan>/<manim_code> or JSON {plan, source}")
 
 
 def _extract_python_block(text: str) -> str:
     raw = str(text or "").strip()
+    tagged = re.search(r"<manim_code>\s*(.*?)\s*</manim_code>", raw, flags=re.DOTALL | re.IGNORECASE)
+    if tagged:
+        return _strip_code_fence(tagged.group(1))
     fenced = re.search(r"```(?:python)?\s*(.*?)```", raw, flags=re.DOTALL)
     return fenced.group(1).strip() if fenced else raw
 
@@ -210,7 +248,8 @@ class PrimeInferenceBackend:
         user_msg = (
             f"Create a complete 3D Manim film (`ThreeDScene`) for:\n{prompt}\n\n"
             f"Use slug `{slug or 'prime-math-film'}`. Call `verify_math` and `check_scene` "
-            "if tools are supported, then return ONLY a JSON object with keys `plan` and `source`."
+            "if tools are supported, then return ONLY `<plan>{...}</plan>` followed by "
+            "`<manim_code>...</manim_code>`."
         )
         messages: list[dict[str, Any]] = [
             {"role": "system", "content": PRIME_SYSTEM_CHARTER},
@@ -220,15 +259,32 @@ class PrimeInferenceBackend:
         calls: list[dict[str, Any]] = []
         usage_totals = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
 
+        use_tools = True
         for round_idx in range(_MAX_TOOL_ROUNDS):
             payload: dict[str, Any] = {
                 "model": self.model,
                 "messages": messages,
                 "temperature": self.temperature,
                 "max_tokens": self.max_tokens,
-                "tools": _tool_schemas(),
             }
-            data, t0, t1 = self._post_chat(payload)
+            if use_tools and round_idx < _MAX_TOOL_ROUNDS - 1:
+                payload["tools"] = _tool_schemas()
+            elif use_tools and round_idx == _MAX_TOOL_ROUNDS - 1:
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": "You have finished tool checks. Output ONLY `<plan>{...}</plan>` followed by `<manim_code>...</manim_code>` now.",
+                    }
+                )
+            try:
+                data, t0, t1 = self._post_chat(payload)
+            except PrimeBackendError as exc:
+                if use_tools and "(400)" in str(exc):
+                    # Retry cleanly without OpenAI tool schemas (matches RL single-turn protocol).
+                    use_tools = False
+                    messages = messages[:2]
+                    continue
+                raise
             usage = data.get("usage") or {}
             for k in usage_totals:
                 usage_totals[k] += int(usage.get(k, 0) or 0)
@@ -247,11 +303,13 @@ class PrimeInferenceBackend:
                     "finish_reason": finish_reason,
                 }
             )
-            messages.append(msg)
-
             tool_calls = msg.get("tool_calls") or []
+            clean_assistant: dict[str, Any] = {"role": "assistant", "content": msg.get("content") or ""}
+            if tool_calls:
+                clean_assistant["tool_calls"] = tool_calls
+            messages.append(clean_assistant)
             if not tool_calls:
-                parsed = _extract_json_block(str(msg.get("content") or ""))
+                parsed = _extract_plan_and_source(str(msg.get("content") or ""))
                 plan = PrimePlan.model_validate(parsed["plan"])
                 source = str(parsed["source"])
                 if not events:
@@ -270,8 +328,19 @@ class PrimeInferenceBackend:
                 fn = tc.get("function") or {}
                 name = str(fn.get("name", ""))
                 raw_args = fn.get("arguments") or "{}"
-                args = json.loads(raw_args) if isinstance(raw_args, str) else dict(raw_args)
-                result_obj, ev = _execute_tool(name, args)
+                try:
+                    args = json.loads(raw_args) if isinstance(raw_args, str) else dict(raw_args)
+                except json.JSONDecodeError as exc:
+                    result_obj = {
+                        "ok": False,
+                        "error": (
+                            f"malformed JSON arguments for {name}: {exc}. "
+                            "Avoid huge source blobs in tool JSON; output <plan>{...}</plan> and <manim_code>...</manim_code> directly."
+                        ),
+                    }
+                    ev = ToolEvent(tool=name or "tool", ok=False, input={"raw_len": len(str(raw_args))}, output=result_obj)
+                else:
+                    result_obj, ev = _execute_tool(name, args)
                 events.append(ev)
                 messages.append(
                     {
@@ -387,7 +456,8 @@ class PrimeCliBackend:
             raise PrimeBackendError("`prime` CLI not found on PATH")
         user_msg = (
             f"Create a complete 3D Manim film (`ThreeDScene`) for:\n{prompt}\n\n"
-            f"Use slug `{slug or 'prime-math-film'}`. Return ONLY a JSON object with keys `plan` and `source`."
+            f"Use slug `{slug or 'prime-math-film'}`. Return ONLY `<plan>{...}</plan>` followed by "
+            "`<manim_code>...</manim_code>`."
         )
         proc = subprocess.run(
             [
@@ -414,7 +484,7 @@ class PrimeCliBackend:
             raise PrimeBackendError(f"`prime inference chat` failed ({proc.returncode}): {proc.stderr[:300]}")
         data = json.loads(proc.stdout.lstrip("\ufeff"))
         content = str(((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "")
-        parsed = _extract_json_block(content)
+        parsed = _extract_plan_and_source(content)
         plan = PrimePlan.model_validate(parsed["plan"])
         source = str(parsed["source"])
         events = _replay_tools(plan, source)

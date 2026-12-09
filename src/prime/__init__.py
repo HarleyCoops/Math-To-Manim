@@ -14,8 +14,8 @@ DEFAULT_MODEL = "deepseek/deepseek-v4-pro"
 DEFAULT_EVAL_MODEL = "typesafe-ai/jev"
 DEFAULT_INFERENCE_URL = "https://api.pinference.ai/api/v1"
 DEFAULT_API_URL = "https://api.primeintellect.ai/api/v1"
-DEFAULT_ENVIRONMENT_ID = "harleycooper/math-to-manim-visual-improvement"
-DEFAULT_SANDBOX_IMAGE = "manimcommunity/manim:v0.19.0"
+DEFAULT_ENVIRONMENT_ID = "harleycooper/m2m-openai-math@0.2.2"
+DEFAULT_SANDBOX_IMAGE = "prime/harleycooper/m2m-manim:v0.19.0"
 
 __all__ = [
     "DEFAULT_API_URL",

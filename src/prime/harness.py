@@ -237,21 +237,21 @@ class PrimeHarness:
                 self._write_manifest(run_dir, manifest)
                 return json.loads(manifest.model_dump_json())
 
-            # Render via local Manim or Prime Sandboxes microVM
+            # Render via local Manim or Prime Sandboxes microVM (with runtime render-repair loop)
+            def _do_render() -> dict[str, Any]:
+                if request.render_runtime == "sandbox":
+                    return render_scene_sandbox(
+                        run_dir,
+                        scene_class,
+                        quality=request.quality,
+                        docker_image=request.sandbox_image,
+                    )
+                return render_scene_local(run_dir, scene_class, quality=request.quality)
+
             manifest.status.stage = f"render-{request.render_runtime}"
             self._write_manifest(run_dir, manifest)
             self.progress(f"  [prime] rendering {scene_class} (-q{request.quality}, runtime={request.render_runtime})...")
-
-            if request.render_runtime == "sandbox":
-                render_res = render_scene_sandbox(
-                    run_dir,
-                    scene_class,
-                    quality=request.quality,
-                    docker_image=request.sandbox_image,
-                )
-            else:
-                render_res = render_scene_local(run_dir, scene_class, quality=request.quality)
-
+            render_res = _do_render()
             self._append_tool_events(
                 run_dir,
                 manifest,
@@ -266,6 +266,41 @@ class PrimeHarness:
             )
             if render_res.get("sandbox_id"):
                 manifest.sandbox_id = str(render_res["sandbox_id"])
+
+            while not render_res.get("ok") and repairs < request.max_repairs and hasattr(backend, "repair"):
+                repairs += 1
+                manifest.status.stage = f"render-repair-{repairs}"
+                manifest.repairs = repairs
+                self._write_manifest(run_dir, manifest)
+                self.progress(f"  [prime] render failed ({render_res.get('error')}); running repair {repairs}/{request.max_repairs}...")
+                source, repair_events = backend.repair(
+                    source,
+                    [str(render_res.get("error", "manim render failed"))],
+                    render_log_tail=str(render_res.get("log_tail") or ""),
+                )
+                self._append_tool_events(run_dir, manifest, repair_events)
+                (run_dir / SCENE_FILE).write_text(source, encoding="utf-8")
+                validation = check_scene(source)
+                (run_dir / VALIDATION_FILE).write_text(json.dumps(validation, indent=2), encoding="utf-8")
+                if not validation["passed"]:
+                    continue
+                scene_class = validation["scene_class"]
+                manifest.scene_class = scene_class
+                render_res = _do_render()
+                self._append_tool_events(
+                    run_dir,
+                    manifest,
+                    [
+                        ToolEvent(
+                            tool=f"render_scene_{request.render_runtime}",
+                            ok=bool(render_res.get("ok")),
+                            input={"scene_class": scene_class, "quality": request.quality, "repair": repairs},
+                            output=render_res,
+                        )
+                    ],
+                )
+                if render_res.get("sandbox_id"):
+                    manifest.sandbox_id = str(render_res["sandbox_id"])
 
             if not render_res.get("ok"):
                 manifest.status.run = "failed"

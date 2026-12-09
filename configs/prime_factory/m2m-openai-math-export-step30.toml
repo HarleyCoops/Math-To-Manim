@@ -1,0 +1,86 @@
+# Prime Intellect Model Factory — Materialize Step 30 Checkpoint to Volume + Held-Out Test Eval
+# Usage:
+#   prime --plain train configs/prime_factory/m2m-openai-math-export-step30.toml \
+#     --resume-from nca2rrivarmgivr9nf76wvwq --resume-step 30 --volume m2m-ckpts --yes --output json
+
+mode = "rl"
+name = "m2m-openai-math-v022-qwen3-4b-step30-test-export"
+gpu_type = "H100_80GB"
+seq_len = 16384
+max_steps = 31
+
+[model]
+name = "Qwen/Qwen3-4B-Instruct-2507"
+
+[deployment]
+type = "single_node"
+num_infer_gpus = 1
+num_train_gpus = 1
+
+[ckpt]
+interval = 1
+keep_last = 1
+
+[trainer.model.lora]
+rank = 32
+dropout = 0.0
+target_modules = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+[trainer.optim]
+lr = 1e-10
+weight_decay = 0.0
+
+[inference.vllm]
+enable_lora = true
+max_model_len = 16384
+enable_prefix_caching = true
+gpu_memory_utilization = 0.85
+
+[orchestrator]
+batch_size = 8
+max_staleness = 4
+
+[orchestrator.concurrency]
+max_inflight = 16
+
+[orchestrator.train]
+group_size = 4
+
+[orchestrator.train.algo]
+type = "grpo"
+
+[orchestrator.train.select]
+seed = 20261209
+shuffle = false
+
+[orchestrator.train.sampling]
+max_completion_tokens = 6144
+temperature = 0.7
+top_p = 0.95
+
+[[orchestrator.train.source]]
+name = "m2m-openai-math-core60-train"
+env.taskset.id = "harleycooper/m2m-openai-math@0.2.2"
+env.taskset.mode = "unified"
+env.taskset.split = "train"
+env.taskset.benchmark_tier = "core_60"
+env.taskset.enable_sandbox_render = true
+env.taskset.sandbox_image = "prime/harleycooper/m2m-manim:v0.19.0"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+env.agent.scoring.skip.truncated = 0.0
+
+[orchestrator.eval]
+interval = 1
+
+[[orchestrator.eval.source]]
+name = "m2m-openai-math-core60-test"
+env.taskset.id = "harleycooper/m2m-openai-math@0.2.2"
+env.taskset.mode = "unified"
+env.taskset.split = "test"
+env.taskset.benchmark_tier = "core_60"
+env.taskset.enable_sandbox_render = true
+env.taskset.sandbox_image = "prime/harleycooper/m2m-manim:v0.19.0"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+group_size = 2
