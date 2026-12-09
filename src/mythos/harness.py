@@ -391,7 +391,8 @@ class MythosHarness:
             # Without this record a crashed run is the same on disk as a run
             # in progress. status.stage keeps the step that failed.
             mark_run_failed(manifest, exc)
-            if isinstance(exc, (BackendLimitError, acts_mod.CoderUnavailable)):
+            if isinstance(exc, (BackendAuthError, BackendLimitError,
+                                acts_mod.CoderUnavailable)):
                 manifest["stopped"] = {"reason": str(exc)[:500],
                                        "resume": f"run --resume {run_dir.name}"}
                 self.log(f"stopped, nothing is lost: {str(exc)[:300]}")

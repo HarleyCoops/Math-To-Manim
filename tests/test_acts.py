@@ -385,6 +385,24 @@ def test_usage_limit_stops_the_run_with_no_fallback_act_and_resume_finishes_it(t
     assert by_act[1]["reused"] is True and "fallback" not in by_act[2]
 
 
+def test_a_login_failure_is_a_recorded_stop_and_exit_code_3(tmp_path, monkeypatch, capsys):
+    from mythos import cli
+    from mythos.backends import BackendAuthError
+
+    def act_code(n, attempt):
+        raise BackendAuthError("The 'claude' backend is not logged in.")
+
+    model = FakeModel(act_code=act_code)
+    chain = harness(tmp_path, model)
+    monkeypatch.setattr("mythos.harness.MythosHarness", lambda **kwargs: chain)
+    code = cli.main(["run", "explain abc", "--out", str(tmp_path)])
+    assert code == 3 and "not logged in" in capsys.readouterr().err
+    run_id = next(p.name for p in tmp_path.iterdir() if p.is_dir() and not p.name.startswith("_"))
+    stopped = json.loads((tmp_path / run_id / "manifest.json").read_text(encoding="utf-8"))
+    assert "not logged in" in stopped["stopped"]["reason"]
+    assert stopped["stopped"]["resume"] == f"run --resume {run_id}"
+
+
 def test_a_fallback_act_is_tried_again_when_the_run_is_resumed(tmp_path):
     broken = {"on": True}
 

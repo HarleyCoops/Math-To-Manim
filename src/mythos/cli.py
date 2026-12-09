@@ -83,13 +83,13 @@ def _cmd_run(args: argparse.Namespace) -> int:
         budget=FilmBudget(seconds=args.seconds, acts=args.acts))
     max_repairs = 3 if args.max_repairs is None else args.max_repairs
     from mythos.acts import CoderUnavailable
-    from mythos.backends import BackendLimitError
+    from mythos.backends import BackendAuthError, BackendLimitError
 
     try:
         manifest = harness.run(prompt or None, render=args.render, quality=args.quality,
                                max_repairs=max_repairs, companions=companions,
                                resume=args.resume)
-    except (BackendLimitError, CoderUnavailable) as exc:
+    except (BackendAuthError, BackendLimitError, CoderUnavailable) as exc:
         # The harness has logged the reason and the resume command.
         print(f"stopped: {exc}", file=sys.stderr)
         return 3
