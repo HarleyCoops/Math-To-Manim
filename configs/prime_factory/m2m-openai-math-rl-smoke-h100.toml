@@ -1,7 +1,8 @@
 # Prime Intellect Model Factory — 10-Step H100 LoRA GRPO Smoke RL
 # Environment: harleycooper/m2m-openai-math@0.2.2 (live Manim VM: prime/harleycooper/m2m-manim:v0.19.0)
 # Hardware: 2x H100_80GB single-node (1 infer GPU + 1 train GPU)
-# Launch: prime --plain train configs/prime_factory/m2m-openai-math-rl-smoke-h100.toml -e PRIME_API_KEY --yes --output json
+# Launch (Linux/WSL; switch to a Prime Team context first if you plan to deploy checkpoints):
+#   prime --plain train configs/prime_factory/m2m-openai-math-rl-smoke-h100.toml --yes --output json
 
 mode = "rl"
 name = "m2m-openai-math-v022-qwen3-4b-h100-smoke"
