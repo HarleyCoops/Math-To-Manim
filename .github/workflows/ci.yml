@@ -145,5 +145,5 @@ jobs:
       - name: Offline chain with a real low-quality render
         run: .venv/bin/math-to-manim-mythos run "Explain why derivatives are slopes" --offline --render -q l
 
-      - name: Init-to-render pytest smoke
-        run: .venv/bin/python -m pytest -q tests/integration/test_e2e_smoke.py
+      - name: Render pytest smoke (single scene, and two acts rendered alone and joined)
+        run: .venv/bin/python -m pytest -q tests/integration

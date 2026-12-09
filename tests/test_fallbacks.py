@@ -24,7 +24,7 @@ from mythos.settings import model_fallbacks_from_env
 def test_default_fallback_chain_is_anthropic_no_haiku(monkeypatch):
     monkeypatch.delenv("M2M_MODEL_FALLBACKS", raising=False)
     chain = model_fallbacks_from_env()
-    assert chain == ("claude-opus-4-8", "claude-sonnet-5")
+    assert chain == ("claude-opus-5-5", "claude-sonnet-5-5")
     assert not any("haiku" in m for m in chain)
 
 
@@ -34,8 +34,8 @@ def test_fallbacks_disabled_by_empty_string(monkeypatch):
 
 
 def test_fallbacks_custom_list(monkeypatch):
-    monkeypatch.setenv("M2M_MODEL_FALLBACKS", " claude-sonnet-5 , claude-opus-4-8 ")
-    assert model_fallbacks_from_env() == ("claude-sonnet-5", "claude-opus-4-8")
+    monkeypatch.setenv("M2M_MODEL_FALLBACKS", " claude-sonnet-5-5 , claude-opus-5-5 ")
+    assert model_fallbacks_from_env() == ("claude-sonnet-5-5", "claude-opus-5-5")
 
 
 def test_claude_cli_detection():
@@ -51,9 +51,9 @@ def test_claude_cli_detection():
 
 def _harness(tmp_path, run_model, **kwargs):
     return MythosHarness(runs_dir=tmp_path, command="claude",
-                         model="claude-fable-5",
-                         model_fallbacks=("claude-opus-4-8",
-                                          "claude-sonnet-5"),
+                         model="claude-fable-5-2",
+                         model_fallbacks=("claude-opus-5-5",
+                                          "claude-sonnet-5-5"),
                          run_model=run_model, **kwargs)
 
 
@@ -62,20 +62,20 @@ def test_fallback_walks_ladder_and_sticks(tmp_path):
 
     def fake_run_model(prompt, *, system_extra=None, command, model, timeout):
         calls.append(model)
-        if model == "claude-fable-5":
+        if model == "claude-fable-5-2":
             raise RuntimeError("Mythos model command failed (exit 1)\n529 overloaded")
         return f"answer from {model}"
 
     harness = _harness(tmp_path, fake_run_model)
     out = harness._model("hello")
-    assert out == "answer from claude-opus-4-8"
-    assert harness.model == "claude-opus-4-8"          # sticky
-    assert harness.fallbacks_used[0]["from"] == "claude-fable-5"
-    assert harness.fallbacks_used[0]["to"] == "claude-opus-4-8"
+    assert out == "answer from claude-opus-5-5"
+    assert harness.model == "claude-opus-5-5"          # sticky
+    assert harness.fallbacks_used[0]["from"] == "claude-fable-5-2"
+    assert harness.fallbacks_used[0]["to"] == "claude-opus-5-5"
 
     # the next call goes straight to the survivor — no wasted primary call
     harness._model("again")
-    assert calls == ["claude-fable-5", "claude-opus-4-8", "claude-opus-4-8"]
+    assert calls == ["claude-fable-5-2", "claude-opus-5-5", "claude-opus-5-5"]
 
 
 def test_fallback_exhaustion_reports_every_model_tried(tmp_path):
@@ -86,7 +86,7 @@ def test_fallback_exhaustion_reports_every_model_tried(tmp_path):
     with pytest.raises(RuntimeError) as excinfo:
         harness._model("hello")
     message = str(excinfo.value)
-    for model in ("claude-fable-5", "claude-opus-4-8", "claude-sonnet-5"):
+    for model in ("claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5"):
         assert model in message
 
 
@@ -100,7 +100,7 @@ def test_auth_error_never_falls_back(tmp_path):
     harness = _harness(tmp_path, auth_fail)
     with pytest.raises(BackendAuthError):
         harness._model("hello")
-    assert calls == ["claude-fable-5"]                 # exactly one attempt
+    assert calls == ["claude-fable-5-2"]                 # exactly one attempt
     assert harness.fallbacks_used == []
 
 
@@ -113,7 +113,7 @@ def test_codex_backend_never_falls_back(tmp_path):
 
     harness = MythosHarness(runs_dir=tmp_path, command="codex",
                             model="gpt-5.5",
-                            model_fallbacks=("claude-opus-4-8",),
+                            model_fallbacks=("claude-opus-5-5",),
                             run_model=fail)
     with pytest.raises(RuntimeError, match="codex exploded"):
         harness._model("hello")
@@ -122,7 +122,7 @@ def test_codex_backend_never_falls_back(tmp_path):
 
 def test_manifest_records_fallback(tmp_path, monkeypatch):
     def flaky(prompt, *, system_extra=None, command, model, timeout):
-        if model == "claude-fable-5":
+        if model == "claude-fable-5-2":
             raise RuntimeError("529 overloaded")
         return '{"stage": "x", "content": "' + "y" * 400 + '"}'
 
@@ -138,5 +138,5 @@ def test_manifest_records_fallback(tmp_path, monkeypatch):
     monkeypatch.setattr(harness_mod, "validate_stage_artifact",
                         lambda slug, artifact: None)
     manifest = harness.run("test the ladder")
-    assert manifest["model"] == "claude-opus-4-8"
-    assert manifest["model_fallbacks"][0]["from"] == "claude-fable-5"
+    assert manifest["model"] == "claude-opus-5-5"
+    assert manifest["model_fallbacks"][0]["from"] == "claude-fable-5-2"

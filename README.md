@@ -454,6 +454,32 @@ python scripts/hf_visual_experiment.py train --mode hf-jobs --config configs/hf_
 
 ---
 
+### 4. The Mythos chain on Claude Fable 5.2, act by act (`src/mythos/` · `math-to-manim-mythos`)
+
+One prompt in, one 3D film out. Six reasoning stages write the plan. Then each act of the film has its own coder: an agent session that writes the act, renders a draft, looks at the frames and corrects the act. The acts render in parallel and ffmpeg joins them. Full description: **[docs/MYTHOS_PIPELINE.md](docs/MYTHOS_PIPELINE.md)**.
+
+```
+intent → cartographer → curriculum → math-director → cinematographer → scene-composer
+       → act coders (Read, Write, Edit, render_draft, extract_frames) → assemble → verify
+       → render each act → join → [paper] → [lean]
+```
+
+```bash
+# Preflight: Claude CLI login, Manim, TeX, ffmpeg
+math-to-manim-mythos doctor --ping
+
+# Prompt in, film out (1080p, 30 fps; budget: 240 s and 8 acts unless you change it)
+math-to-manim-mythos run --brief-file prompt.txt --render -q h --fps 30
+
+# Continue a run that stopped: finished stages, acts and rendered acts are reused
+math-to-manim-mythos run --resume <run id> --render -q h --fps 30
+```
+
+- **Model:** `claude-fable-5-2` for each stage and each act coder; fallbacks `claude-opus-5-5`, `claude-sonnet-5-5`.
+- **Stages:** each stage gets the prompt, all earlier artifacts and the film budget. Stage calls have no tools.
+- **Tool calling:** the act coders have five tools and work in their act folder only. The harness checks each act again itself (contract, LaTeX, a fresh draft, duration, non-empty frames).
+- **Repair:** one act at a time. An act that no coder can finish becomes a marked fallback act, so the film is always complete.
+
 ## Exotic Four-Spheres: the run, how to change the film, and the RL experiment
 
 ### The run

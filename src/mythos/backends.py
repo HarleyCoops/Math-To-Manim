@@ -30,6 +30,7 @@ from mythos.settings import (
     DEFAULT_MODEL,
     DEFAULT_TIMEOUT,
     FUGU_API_KEY_ENV_CANDIDATES,
+    claude_isolation_enabled,
     fugu_api_key_from_env,
     fugu_base_url_from_env,
 )
@@ -127,6 +128,26 @@ def command_line_limit(executable: str) -> int:
     return _CREATE_PROCESS_LINE_LIMIT
 
 
+def isolation_flags(executable: str) -> list[str]:
+    """Flags that make ``claude -p`` answer from the prompt alone.
+
+    A plain ``claude -p`` is a full Claude Code session: every built-in tool,
+    every MCP server of the user, the skills, and the ``CLAUDE.md`` of the
+    working directory. That put about 25,000 tokens of unrelated context into
+    each stage call and let a stage use tools that the chain did not give it.
+    A reasoning stage is a function from its prompt to one JSON object: no
+    tools, no MCP servers, no settings files, no session on disk. The login is
+    not a setting and stays in force.
+
+    ``--tools ""`` and ``--setting-sources ""`` need an empty argument, which
+    a Windows ``.cmd`` shim does not pass on; a shim gets ``--safe-mode``.
+    """
+    common = ["--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"]
+    if _is_cmd_shim(executable):
+        return ["--safe-mode"] + common
+    return ["--tools", "", "--setting-sources", ""] + common
+
+
 def claude_cli_command(
     executable: str,
     *,
@@ -135,6 +156,7 @@ def claude_cli_command(
     prompt: str,
     os_name: str = os.name,
     output_format: str = "text",
+    isolate: bool = False,
 ) -> tuple[list[str], str | None]:
     """Build the ``claude -p`` argv and decide how the prompt travels.
 
@@ -142,8 +164,13 @@ def claude_cli_command(
     piped stdin, so on Windows the prompt rides in argv whenever the whole
     command line fits the limit of the resolved executable; otherwise (and
     always off Windows) it goes through stdin.
+
+    ``isolate`` makes the call a pure function of the prompt (see
+    :func:`isolation_flags`).
     """
     cmd = [executable, "-p", "--output-format", output_format, "--model", model]
+    if isolate:
+        cmd += isolation_flags(executable)
     if system_extra:
         cmd += ["--append-system-prompt", system_extra]
     if os_name != "nt":
@@ -258,7 +285,8 @@ def _run_claude(executable: str, prompt: str, *, system_extra: str | None,
     # which carries token counts; the text reply is its ``result`` field.
     cmd, stdin_prompt = claude_cli_command(
         executable, model=model, system_extra=system_extra, prompt=prompt,
-        output_format="json" if usage is not None else "text")
+        output_format="json" if usage is not None else "text",
+        isolate=claude_isolation_enabled())
     # This repo runs the chain on the Claude CLI's subscription login.
     # A stray ANTHROPIC_API_KEY in the environment would silently
     # override that login (and 401 if stale), so scrub it.
