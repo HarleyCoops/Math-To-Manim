@@ -403,6 +403,19 @@ def test_a_login_failure_is_a_recorded_stop_and_exit_code_3(tmp_path, monkeypatc
     assert stopped["stopped"]["resume"] == f"run --resume {run_id}"
 
 
+def test_an_act_file_left_by_an_interrupted_coder_is_checked_not_written_again(tmp_path):
+    model = FakeModel()
+    first = harness(tmp_path, model).run("explain abc")
+    run_dir = tmp_path / first["run_id"]
+    # The process died after the coder wrote act 2 and before its verdict was recorded.
+    (run_dir / "acts" / "act_02" / "state.json").unlink()
+    before = len(model.prompts)
+    second = harness(tmp_path, model).run(resume=first["run_id"])
+    by_act = {a["act"]: a for a in second["acts"]}
+    assert len(model.prompts) == before  # no model call at all
+    assert by_act[2]["ok"] and by_act[2]["driver"] == "recovered"
+
+
 def test_a_fallback_act_is_tried_again_when_the_run_is_resumed(tmp_path):
     broken = {"on": True}
 

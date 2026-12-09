@@ -689,6 +689,17 @@ class ActBuilder:
             (work / f"{act.name}.py").unlink()
             self._state_path(act).unlink()
         record = ActRecord(act.n, act.title, act.seconds)
+        if self.source_path(act).is_file():
+            # A coder wrote the act and the run was interrupted before the
+            # harness recorded its verdict. Check that file before any coder
+            # writes the act again.
+            verdict = self.verify(act)
+            if verdict.ok:
+                record.ok, record.driver, record.draft_seconds = (
+                    True, "recovered", verdict.duration_s)
+                record.build_seconds = round(time.time() - started, 1)
+                self.log(f"{act.name}: ok (file of an interrupted coder, checked again)")
+                return self._save(act, record)
         if self.agent_runner is not None:
             try:
                 record = self.agent_runner(
