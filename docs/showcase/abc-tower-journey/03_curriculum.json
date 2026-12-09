@@ -1,0 +1,185 @@
+{
+  "acts": [
+    {
+      "act_number": 1,
+      "title": "Three Numbers, No Prime in Common",
+      "opening_question": "What could possibly be hard about a + b = c? (The film's cold-open question; no previous act exists, so the title card plants it.)",
+      "teaches": "abc_triple",
+      "narrative": "Cold open at Station 1, the triples deck, read top-down. After the headline fades, 1 + 8 = 9 appears in large warm type on the floor, then 3 + 125 = 128. Under each number a faint constellation of prime tokens settles (texture from primes_factorisation: each number splits into discs in under two seconds, each prime with a fixed disc size reused for the whole film): 8 sits on 2,2,2; 9 on 3,3; 125 on 5,5,5; 128 on seven 2s. The three constellations are three islands with no bridge: no prime appears under two numbers. A nod to coprime_gcd: the empty overlap region gets the small label 'gcd = 1' in the colour that will later flash on the Lean token 'a.Coprime b'. Then the forbidden example 2 + 2 = 4: the same prime sits under all three numbers, the islands merge, a small 'not allowed' mark appears, and it is swept away. Caption: 'a + b = c, with no prime in common.' The 'five alarm' energy lives only here. The act ends with the camera drifting down from the numbers to the tokens beneath them, so the eye is left on the primes.",
+      "headline": "The simplest sum hides a hard question.",
+      "payoff": "An abc triple is a + b = c where a and b share no prime factor, so the primes under a, b and c are three separate islands.",
+      "estimated_seconds": 20
+    },
+    {
+      "act_number": 2,
+      "title": "Strip the Powers, Keep the Primes",
+      "opening_question": "What are those primes underneath doing? What happens if we look only at them?",
+      "teaches": "radical",
+      "narrative": "Same deck, new objects. The product 1 * 8 * 9 = 72 cracks open into 2^3 * 3^2, drawn as stacks of identical discs: three '2' discs, two '3' discs. A horizontal blade of light sweeps across and shears each stack down to one disc while the exponents fall away as dust. The surviving discs slide together and fuse into 6. Repeat faster for 3 * 125 * 128 = 3 * 5^3 * 2^7, which gives 30. Then a short tilt (phi up to about 25 degrees, or a brief fuller tilt): the stacks are columns of different heights and they flatten to height one, so rad sees the footprint and ignores the height. Every number comes from an in-file radical(m) that multiplies the keys of a trial-division factorisation, mirroring Lean's product over m.primeFactors. Caption: 'rad: keep one copy of each prime, multiply.' Zoom into the symbol rad(abc) once, in olive, so its colour identity is fixed for the film. The act ends with 9 and its two different radicals, 6 and 30, side by side on the floor.",
+      "headline": "Strip the powers. Keep the primes.",
+      "payoff": "rad(m) is the product of the distinct primes of m: rad(72) = 6, and rad(3 * 125 * 128) = 30.",
+      "estimated_seconds": 26
+    },
+    {
+      "act_number": 3,
+      "title": "Usually the Primes Win",
+      "opening_question": "Which is bigger: the sum c, or the radical of abc?",
+      "teaches": "typical_vs_hit",
+      "narrative": "Two tiles side by side, top-down. Left: 4 + 5 = 9, primes 2, 3, 5 drop out as three tokens that multiply to 30, and a small balance scale tips toward rad because 30 > 9. Right: 1 + 8 = 9, tokens 2 and 3 multiply to 6, and the scale tips the other way because 9 > 6. The comparisons are evaluated in code and choose the tilt direction. The left tile is tagged 'typical', the right tile glows faintly. Caption: 'Same sum, 9. Different primes underneath.' Hold on the right tile: the sum has beaten its own primes. The act ends on that glow, which asks whether it was a fluke.",
+      "headline": "Usually the primes are bigger than the sum.",
+      "payoff": "For most triples rad(abc) exceeds c; 4 + 5 = 9 has rad 30. But 1 + 8 = 9 has rad 6, and the sum wins.",
+      "estimated_seconds": 18
+    },
+    {
+      "act_number": 4,
+      "title": "The Rare Sums That Beat Their Primes",
+      "opening_question": "Was 1 + 8 = 9 a fluke? How often does the sum win, and by how much?",
+      "teaches": "abc_hits_quality",
+      "narrative": "A row of floor tiles, one per triple, each with a + b = c on top, rad(abc) below, and two bars: coral of length log c, olive of length log rad. Where the coral bar pokes past the olive bar the tile lights up: a hit. The measure q = log c / log rad(abc) is introduced with one zoom into the fraction, then shown as DecimalNumber text computed by quality(a, b, c): 5 + 27 = 32 (rad 30, q about 1.02), 1 + 8 = 9 (rad 6, q about 1.23), 3 + 125 = 128 (rad 30, q about 1.43), 1 + 2400 = 2401 (rad 210, q about 1.46). Reyssat's 2 + 3^10 * 109 = 23^5 = 6436343 arrives last with a glow and a 'record' tag: rad = 2 * 3 * 23 * 109 = 15042, q about 1.63. The scene asserts 2 + 3**10*109 == 23**5 and all numerals come from the factorisation function. Texture from exponents_logs: one beat, 2^10 = 1024 with a bracket '4 digits' and 'digits of 2^k: about 0.3 * k' (0.3 from log10(2)), which makes log readable as length and is reused on the tower. Caption: 'Rare sums beat their own primes. These are the abc hits.' The q values are left hanging in a rising order, pointing up.",
+      "headline": "Sometimes the sum beats its own primes.",
+      "payoff": "An abc hit is a triple with c > rad(abc); its quality is q = log c / log rad, and the record shown, Reyssat's triple, has q about 1.63.",
+      "estimated_seconds": 26
+    },
+    {
+      "act_number": 5,
+      "title": "How Far Can the Sum Escape?",
+      "opening_question": "The q values keep climbing: 1.02, 1.23, 1.43, 1.46, 1.63. Does it ever stop?",
+      "teaches": "ceiling_question",
+      "narrative": "First 3D set piece, at Station 2, flown to with one move_camera. A vertical ruler of quality q rises from the floor. The five hits from Act 4 lift off their tiles and become sparks at their computed q heights. The camera sweeps theta slowly around the ruler and is never still. Above hovers a dashed translucent plane with a question mark, labelled 'schematic', deliberately not placed at any specific height and never at q = 2. A fixed-in-frame card carries q = log c / log rad(abc). Caption: 'Is there a ceiling? Nobody has seen one from below.' No claim is made that the sparks are evidence. The act ends with the camera looking up at the question mark.",
+      "headline": "How far can the sum escape?",
+      "payoff": "The real question about abc triples is whether c can outrun rad(abc) without limit, or whether there is a ceiling.",
+      "estimated_seconds": 18
+    },
+    {
+      "act_number": 6,
+      "title": "The Sum Is Tethered to Its Primes",
+      "opening_question": "If there is a ceiling, what would it look like written down as one line?",
+      "teaches": "inequality_shape",
+      "narrative": "Station 3, the inequality deck, read from straight above. The line c <= K * rad(abc)^(1+epsilon) is laid on the floor from separately addressable parts: c coral, K gold, rad(abc) olive, the exponent blue. Three zooms, each dimming the rest and pulling back to zoom 1: into c, 'the sum'; into rad(abc), 'one copy of each prime'; into the exponent, 'a little more than the first power'. Then a small-tilt metaphor: c is a balloon on a tether, the tether length is rad^(1+epsilon), and K is a fixed gold winch that sets how much slack is allowed. Caption: 'The sum is tethered to its primes.' K is the only term that has not been zoomed. The camera returns top-down and rests on the gold K, still just a letter.",
+      "headline": "A ceiling is a leash: the sum tied to its primes.",
+      "payoff": "The conjectured ceiling has one shape: c <= K * rad(abc)^(1+epsilon), where K is a fixed constant that sets the slack.",
+      "estimated_seconds": 26
+    },
+    {
+      "act_number": 7,
+      "title": "Forty Years of 'Some Constant'",
+      "opening_question": "We read every term except one. How big is K?",
+      "teaches": "classical_abc",
+      "narrative": "On the same deck the gold K dissolves into a gray, softly pulsing blur with a question mark and the words 'some constant', written K_epsilon. A floor marker '1985' appears with one line of attribution, 'Masser and Oesterle, 1985'. The camera drifts slowly past four dim decade ticks, 1985, 1995, 2005, 2015, and the blur is unchanged at each. Caption: 'For forty years: some constant. Nobody could say which.' The statement is read once in plain words on a replaced caption: 'For each epsilon, a constant exists. That is all it says.' No history of claimed proofs, no elliptic curves, no consequences. The act ends on the blur, still pulsing.",
+      "headline": "For forty years, the constant had no name.",
+      "payoff": "The classical abc conjecture says only that for each epsilon > 0 some constant K_epsilon exists; it never says what the constant is.",
+      "estimated_seconds": 18
+    },
+    {
+      "act_number": 8,
+      "title": "The Claim, Carved in Lean",
+      "opening_question": "Has anyone ever written the constant down?",
+      "teaches": "lean_reading",
+      "narrative": "One move_camera to Station 4: a stone-dark tablet on the floor with about forty monospace lines, the file AbcInequalityRationals.lean, read top-down. The preamble gets one glance in dim gray, caption 'scaffolding: the statement never uses it'. Four definitions light in turn, each with a zoom and a translation ribbon flying from the Lean token to its LaTeX twin beside the tablet. (1) naturalRadical m, the product over m.primeFactors, in olive: 'this is rad'. (2) NaturalInequalityAt epsilon K: '0 < a', '0 < b', 'a.Coprime b' (flashing in the gcd = 1 colour from Act 1) and 'a + b = c' tick on as hypotheses the viewer already owns, then '(c : R) <= K * rad(a*b*c)^(1+epsilon)'; caption 'the inequality, for one epsilon and one K'. (3) tower, in gold, lights but is not explained. (4) AbcInequality: for all n, NaturalInequalityAt (1/(n+1)) (tower 3 (12*n+90)); the camera slows and 'tower 3 (12 * n + 90)' takes a gold glow in the slot where K belongs. Lean's forall-arrows are captioned 'for every...' and 'if... then...'. IMPORTANT STAGING: the camera stops at the AbcInequality line and does NOT travel to the last line of the file; the final line stays dim and unread until Act 16. The act ends zoomed on the glowing phrase 'tower 3'.",
+      "headline": "Someone wrote it down, in a language a machine can read.",
+      "payoff": "Every line of the Lean file is an idea I already know: rad, the coprime triple, the inequality. The only new word sits where K should be: tower 3 (12n + 90).",
+      "estimated_seconds": 32
+    },
+    {
+      "act_number": 9,
+      "title": "Three Twos, Stacked",
+      "opening_question": "Where K should be, the file says 'tower 3 (12n + 90)'. What is a tower?",
+      "teaches": "tower_def",
+      "narrative": "Beside the tablet, the two recursion lines are lifted out as LaTeX: tower 0 x = x and tower (h+1) x = 2^(tower h x). The recursion is animated as building storeys at a small tilt: a small block labelled x sits on the floor (h = 0). A gold '2' slab slides underneath and lifts it (h = 1, 2^x), then a second, then a third, with a counter h = 0, 1, 2, 3 ticking. Top-down again, the result is written as a typographic tower 2^(2^(2^x)) from multi-argument MathTex, each 2 and the top exponent separately addressable. Texture from exponents_logs: one caption reminds the viewer that a tower is read from the top down. Caption: 'tower 3: three twos, stacked.' This is only the skeleton; the camera does not climb it yet. The act ends with x still a placeholder at the summit and the gold K slot on the inequality waiting.",
+      "headline": "A tower is a power of a power of a power.",
+      "payoff": "tower 3 x means 2^(2^(2^x)): three twos stacked, with x on top.",
+      "estimated_seconds": 20
+    },
+    {
+      "act_number": 10,
+      "title": "The Constant Has a Name",
+      "opening_question": "So if tower 3 is three stacked twos, what exactly is K?",
+      "teaches": "explicit_constant",
+      "narrative": "One move_camera back to the inequality deck (rebuilt as Station 5 if distance requires). The classical line is on the floor with the foggy gray K_epsilon and 'some constant'. The fog condenses, like a lens coming into focus, into a sharp gold K_n with gold glow copies behind it. A thin gold line runs from K_n to its definition K_n = 2^(2^(2^(12n+90))), set as the typographic tower from Act 9 with x replaced by 12n+90. Zoom 2.5x into the definition, pull back so it is seen inside the whole inequality. The contrast is stated in two replaced captions: 'Before: a constant exists.' then 'Now: here it is.' The film says this is what the file claims, in plain words: 'This is the claim. Not yet the proof.' The act ends with the eye on the small n inside the tower and on the exponent, which now reads 1 + 1/(n+1).",
+      "headline": "The constant has a name.",
+      "payoff": "The file's news is that K is explicit: K_n = 2^(2^(2^(12n+90))), where the 1985 conjecture said only 'there exists'.",
+      "estimated_seconds": 18
+    },
+    {
+      "act_number": 11,
+      "title": "Tighter Exponent, Taller Tower",
+      "opening_question": "There is an n inside the constant, and an n in the exponent. What does n control?",
+      "teaches": "quantifier_tradeoff",
+      "narrative": "A single dial labelled n with detents 0, 1, 2 appears beside the inequality. Turning it does two linked things, both computed from eps(n) = Fraction(1, n+1) and top(n) = 12*n + 90. The blue exponent changes from 2 (n = 0) to 3/2 (n = 1) to 4/3 (n = 2), and the tether from Act 6 visibly tightens toward the first power. The summit of the schematic tower changes from 90 to 102 to 114 and the tower grows. It is a seesaw: exponent down, constant up. Caption: 'Tighter exponent, taller tower.' Texture from all_epsilon_coverage, one beat only: a blue line for epsilon from 0 to 1 with marks at 1/(n+1) crowding toward 0; an arbitrary arrow drops and the nearest mark at or to its left lights. Caption: 'Any epsilon > 0 is covered: pick n with 1/(n+1) below it.' No derivation on screen. The dial returns to n = 0 and the line settles into the showcase form c <= K_0 * rad(abc)^2 with K_0 = 2^(2^(2^90)), the 90 in its single identity colour. The act ends with everything dimming except the gold K.",
+      "headline": "One claim for every n: a tighter leash costs a bigger constant.",
+      "payoff": "For every n the exponent is 1 + 1/(n+1) and the tower's top is 12n + 90; at n = 0 the claim reads c <= 2^(2^(2^90)) * rad(abc)^2.",
+      "estimated_seconds": 20
+    },
+    {
+      "act_number": 12,
+      "title": "The Dive into K",
+      "opening_question": "At n = 0 the constant is three twos and a 90. How big is that, really?",
+      "teaches": "big_zoom_K",
+      "narrative": "THE BIG ZOOM begins here, at about 62 percent of the running time, and Acts 12 to 14 are ONE unbroken camera move with no cut and no station change. Top-down on the inequality, everything dims except the gold K_0. The camera drops in at 3x and the letter opens like a door onto its definition, the typographic tower on the floor. The camera tilts from phi = 0 into full 3D as the typographic tower extrudes into three gold storeys, and it climbs past the first 2, the second 2, the third 2, with the h counter from Act 9 ticking as a quiet echo. At the summit sits a small, ordinary 90 in its identity colour. Gasp caption: 'It all rests on 90.' Hold one breath (this summit lands at roughly 68 percent of the film, the revelation). One small replaced caption: 'The file does not tell us why 90.' The tower carries the label 'schematic: not to scale, nothing could be'. The drawn height is modest so every object stays within 20 units of the frame centre along the view axis. The camera then begins to turn to look back down, which is the handoff to Act 13.",
+      "headline": "Now go inside the constant.",
+      "payoff": "K_0 is a three-storey tower of twos, and the whole thing rests on one ordinary number at the top: 90.",
+      "estimated_seconds": 24
+    },
+    {
+      "act_number": 13,
+      "title": "Storey One: A Number You Can Still Read",
+      "opening_question": "A 90 at the very top. What does the first storey, 2^90, actually look like?",
+      "teaches": "storey_one",
+      "narrative": "Continuous with Act 12; the camera keeps moving (slow theta sweep, ambient rotation at or below 0.16). STAGING NOTE: to protect the unbroken dive, this act's headline is a short fixed-in-frame headline held over the moving set piece and then faded before the card appears, not a cut to a blank screen. At the base of the tower the full integer str(2**90) = 1237940039285380274899124224 is laid on the floor in world space as a single line, digits arriving with LaggedStart, and the camera passes low over them like a runway. A bracket computed by len(str(2**90)) reads '28 digits'. The fixed-in-frame card with dark plate at the top shows 2^90; the lower-third caption reads 'Storey one: a number you can still read.' The digits-of-2^k ruler from Act 4 returns as a one-line check: about 0.3 * 90 is about 27, so 28 digits. The runway of digits points toward the horizon, which is the handoff.",
+      "headline": "The first storey fits on one line.",
+      "payoff": "2^90 is a 28-digit number, 1237940039285380274899124224, and it is the last storey of K that can be written in full.",
+      "estimated_seconds": 14
+    },
+    {
+      "act_number": 14,
+      "title": "The Storeys Nobody Can Write",
+      "opening_question": "That was only the first storey. What happens when 2 is raised to that 28-digit number?",
+      "teaches": "digit_counts",
+      "narrative": "Still the same camera move, sweeping theta and looking back down the tower. The headline is again a brief fixed-in-frame overlay. The card is replaced twice. Card 2: '2^(2^90): about 3.7 * 10^26 digits', with the mantissa and exponent formatted in-file from exact or high-precision arithmetic (never a float product past 16 digits). The 28-digit runway continues as a ribbon of digits that shoots toward the horizon and fades, labelled 'schematic'; optional comparison caption 'more digits than stars in the observable universe'. Card 3: 'K_0 = 2^(2^(2^90)): its digit count is itself a number with about 3.7 * 10^26 digits'. The lower-third captions, replaced in turn: 'We cannot write K_0.' then 'We cannot even write how many digits it has: that count has 3.7 * 10^26 digits.' The phrase 'every atom in the universe' may be used only for K_0's own digits, never for the digit count. The tower rises out of frame under its 'schematic: not to scale' label. The act ends as the camera starts to pull back and down toward the foot of the tower.",
+      "headline": "After that, we can only count digits. Then not even that.",
+      "payoff": "2^(2^90) has about 3.7 * 10^26 digits, and K_0 is so large that the number of its digits is itself a number with about 3.7 * 10^26 digits.",
+      "estimated_seconds": 22
+    },
+    {
+      "act_number": 15,
+      "title": "Every Known Triple Lives at the Bottom",
+      "opening_question": "Next to a number like that, where are the triples we met at the start?",
+      "teaches": "below_tower_trivial",
+      "narrative": "The pull-back to zoom = 1 completes the dive. At the foot of the tower the triples from Acts 1 to 4 reappear as faint coral sparks, c = 9, 32, 128, 2401, 6436343, at heights computed by one stated scale function. RECOMMENDED SCALE: the triple-log axis log2 log2 log2, on which K_0 sits at exactly 90, Reyssat's c at about 2.2 (about 2 percent of the height) and 9 at about 0.7; the axis is labelled with its name and the caption states the number: 'On a log-log-log scale: the record triple reaches about 2 percent of the way up.' The word 'vanishing' is not used over this drawing. A gold plane marks K_0 above, with an arrow and label. Caption: 'Every triple ever computed lives down here. The claim is about everything above.' Replaced by: 'Below K the inequality is automatic. No computer check can confirm or refute it.' The logic is exact: rad >= 1, so c <= K_n already gives c <= K_n * rad^(1+epsilon). Optional aside, worded only as 'known examples': no known triple has q >= 2. The camera, still drifting, tilts back toward the tablet in the distance, where one line was never read.",
+      "headline": "Every triple anyone has computed sits at the foot of the tower.",
+      "payoff": "Below K the inequality is true for free, so examples cannot test this claim. Only a proof can settle it.",
+      "estimated_seconds": 20
+    },
+    {
+      "act_number": 16,
+      "title": "The Last Word of the File",
+      "opening_question": "If no computation can test it, what backs the claim? Where is the proof?",
+      "teaches": "sorry_keyword",
+      "narrative": "One move_camera back to the tablet station, top-down. The camera glides down the forty lines, past the four definitions already read, to the line Act 8 left dim: 'theorem statement : Statement := sorry'. Zoom 2.5x into the word 'sorry' in a sober colour while the rest of the file dims. Beside it sits an empty outlined rectangle the size of a page, labelled 'proof goes here', which never fills. Caption: 'sorry: Lean's word for a proof not supplied.' Pull back so 'sorry' is seen as the last word of the forty lines. The tone is neutral and factual: neither mockery nor apology, simply what the file contains. The act ends on the empty rectangle.",
+      "headline": "The file ends with one word: sorry.",
+      "payoff": "In Lean, 'sorry' is the placeholder for a missing proof, and this file's theorem ends in 'sorry'.",
+      "estimated_seconds": 18
+    },
+    {
+      "act_number": 17,
+      "title": "Stated. Not Proved. Not Verified.",
+      "opening_question": "So what, exactly, has been checked, and what do we call a claim like this?",
+      "teaches": "status_announced",
+      "narrative": "A three-rung ladder of words lies on the floor beside the tablet, read from above: STATED (lit, with a check mark, because Lean accepts the statement as well-formed), PROVED (dark and empty), VERIFIED (dark and empty). A marker labelled 'announced' sits on the first rung only. Nothing animates onto the upper rungs, and the camera holds on their emptiness. Caption: 'Lean checked the grammar of the claim. Not its truth.' Texture from provenance, one wide shot: the camera rises to show a shallow amphitheatre of 41 thin tablets, 40 dim gray and unlabelled, one lit, the count taken as len() of a list. A small fixed-in-frame card reads: 'statements_only.tar.gz * 41 Lean 4 + Mathlib statement files * posted by Levent Alpoge, Dec 7 2026 * with an unnamed colleague * heavy use of Claude * proofs announced, not public'. No other tablet is named, lit or zoomed. The words 'solved', 'verified theorem' and 'Lean-checked proof' never appear. The act ends with the camera continuing to rise.",
+      "headline": "Stated is not proved. Proved is not verified.",
+      "payoff": "The status is 'announced': Lean has checked that the statement is well-formed, the proofs are not public, and nothing has been verified.",
+      "estimated_seconds": 24
+    },
+    {
+      "act_number": 18,
+      "title": "abc, with the Constant Written Down",
+      "opening_question": "Then what can we honestly say we have seen?",
+      "teaches": "target",
+      "narrative": "Payoff. The camera settles high and tilted over a final wide shot. STAGING NOTE: because stations are removed as the camera leaves them and must stay within 20 units, this is a compact recap diorama rebuilt around the tablet station, labelled as a recap if needed: a small glowing triples patch, the radical discs beside it, the inequality on the floor with its gold K, the three-storey tower rising out of frame with the identity-coloured 90, and in front the lit tablet whose last word 'sorry' is picked out, with forty dim tablets behind. A slow ambient rotation keeps the camera alive. The three parts are said once each as replaced captions: 'The shape: the sum cannot outrun its primes by much.' 'The new thing: the constant is written down.' 'The status: stated in Lean, not yet proved in public.' Then the final card as the headline, held on a long breath: 'abc, with the constant written down: c <= 2^(2^(2^90)) * rad(abc)^2. Stated in Lean. Announced, not yet public.' The real-world fact that makes it land: a statement open in this form since 1985 now fits in about forty lines a machine can parse, one of 41 files posted on December 7, 2026. Last caption: 'This film shows what is claimed. It does not show that it holds.' Gold K and the 90 are still findable in the last frame.",
+      "headline": "abc, with the constant written down: c <= 2^(2^(2^90)) * rad(abc)^2. Stated in Lean. Announced, not yet public.",
+      "payoff": "The abc conjecture has been stated with every constant filled in, c <= 2^(2^(2^90)) * rad(abc)^2 for n = 0, in forty lines of Lean; it is announced, and its proof is not yet public.",
+      "estimated_seconds": 26
+    }
+  ],
+  "through_line": "Each act ends on the object that asks the next act's question. The cold open leaves the eye on the primes under a + b = c, which asks what happens if only the primes are kept (the radical). Two radicals for the same sum, 30 and 6, ask which side wins; the glowing tile 1 + 8 = 9 asks whether that was a fluke; the rising q values ask whether the climb ever stops; the question-mark ceiling asks what a ceiling would look like written down. The inequality answers, but leaves one unread letter, K, and 1985 can only answer 'some constant'. That blur asks whether anyone has ever written it down, which opens the Lean tablet; the tablet translates everything into ideas already owned except one phrase, 'tower 3 (12n + 90)', which asks what a tower is; the tower asks what K therefore is; the named K_n asks what n does; the dial settles at n = 0 and asks how big 2^(2^(2^90)) really is. That question is the big zoom, starting near 62 percent and reaching its revelation, the ordinary 90 at the summit, near 68 percent: the 90 asks what 2^90 looks like, the 28-digit runway asks what the next storey is, and the unwritable digit counts ask where the film's own triples sit. They sit at the foot, where the inequality is automatic, so examples cannot test the claim, which asks the only question left: where is the proof? The answer is the one line the camera skipped in Act 8, ending in 'sorry'; that word asks what the status is (stated, not proved, not verified: announced), and the status asks what can honestly be said, which is the final card. Total running time is about 390 seconds. Three staging decisions are flagged for the Cinematographer: Acts 12 to 14 are one unbroken camera move, so the headlines of Acts 13 and 14 are fixed-in-frame overlays and not cuts; the last line of the Lean file must stay unread until Act 16; and the final wide shot is a rebuilt recap diorama so that it obeys the 20-unit rule."
+}

@@ -1,0 +1,1041 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{alltt}
+\usepackage{tikz}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{announced}[theorem]{Announced statement}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\tower}{tower}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title[The abc inequality with an explicit tower constant]{The abc inequality over the rationals\\ with an explicit tower constant:\\ a reading of an announced Lean~4 statement}
+
+\author{Math-To-Manim (Mythos pipeline)}
+\address{Companion paper to the film \emph{AbcTowerJourney}}
+\date{December 8, 2026}
+
+\subjclass[2020]{Primary 11D75; Secondary 11J25, 68V20}
+\keywords{abc conjecture, radical, explicit constants, Lean, Mathlib}
+
+\begin{abstract}
+On December 7, 2026 a collection of Lean~4 statement files was released, as
+reported to us, by L.~Alp\"oge. One of them, \lean{AbcInequalityRationals.lean},
+states the $abc$ inequality with an explicit constant: for every natural
+number $n$ and all coprime positive integers $a,b$ with $a+b=c$,
+\[
+  c\;\le\;2^{2^{2^{12n+90}}}\cdot\rad(abc)^{\,1+\frac{1}{n+1}} .
+\]
+The file ends with \lean{theorem statement : Statement := sorry}. The statement
+is \emph{announced}; no proof is public and nothing has been verified, by us or
+by Lean. This paper does not prove the statement. It fixes its exact meaning,
+and it proves the elementary facts needed to read it: the statement covers
+every real $\eps>0$ and so implies the conjecture of Masser and Oesterl\'e
+(a \emph{conditional} result, Theorem~\ref{thm:coverage}); the exponent cannot
+be lowered to~$1$; every triple with $c\le K_n$ satisfies the $n$-th inequality
+for a trivial reason, so that no feasible computation can confirm or refute
+the claim; and the constant $K_0=2^{2^{2^{90}}}$ has a number of decimal
+digits which is itself an integer with about $3.7\times10^{26}$ digits. A
+worked example treats six explicit triples, among them Reyssat's
+$2+3^{10}\cdot109=23^5$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $a,b,c$ be positive integers with $a+b=c$ and $\gcd(a,b)=1$. The
+\emph{radical} $\rad(abc)$ is the product of the distinct primes that divide
+$abc$. For most triples $\rad(abc)>c$; for example $4+5=9$ has
+$\rad(4\cdot5\cdot9)=30$. For some triples the sum is larger than the radical:
+$1+8=9$ has $\rad(1\cdot8\cdot9)=6$. The question is how much larger than
+$\rad(abc)$ the sum $c$ can be.
+
+Masser and Oesterl\'e conjectured in 1985 that $c$ is not much larger
+\cite{Masser,Oesterle}: for every $\eps>0$ there is a constant $K_\eps$ with
+\begin{equation}\label{eq:classical}
+  c\;\le\;K_\eps\cdot\rad(abc)^{1+\eps}
+  \qquad\text{for all such triples.}
+\end{equation}
+The conjecture asserts that $K_\eps$ exists. It gives no value for it.
+
+\subsection{The answer that has been announced}
+The file \lean{AbcInequalityRationals.lean} from the release \cite{Release}
+states \eqref{eq:classical} for $\eps=1/(n+1)$, $n=0,1,2,\dots$, with the
+explicit constant
+\[
+  K_n \;=\; 2^{2^{2^{12n+90}}} .
+\]
+For $n=0$ it reads $c\le 2^{2^{2^{90}}}\rad(abc)^2$. We call the whole family
+the \emph{announced statement} (Announced statement~\ref{ann:main}). Three
+points fix its status.
+\begin{enumerate}
+\item The form of the inequality is the classical one. The new element is that
+  the constant is written down, for every member of a family of exponents
+  that tends to $1$, in a statement that its authors announce as a theorem.
+\item The file contains the statement only. Its last declaration is
+  \lean{theorem statement : Statement := sorry}, and \lean{sorry} is the Lean
+  placeholder for a proof that is not supplied. If Lean accepts the file, it
+  has checked that the statement is well formed. It has not checked that it
+  is true.
+\item Explicit forms of the $abc$ conjecture have been \emph{proposed} before,
+  for example by Baker \cite{Baker}, and explicit inequalities of $abc$ type
+  are claimed in \cite{MFHMP} on the basis of \cite{Mochizuki}. We take no
+  position on those works. The present paper concerns one file and its exact
+  content.
+\end{enumerate}
+
+\subsection{What this paper does}
+We prove nothing about the truth of the announced statement. We prove the
+following.
+\begin{itemize}
+\item \emph{Basic facts} (Section~\ref{sec:radical}): $a,b,c$ are pairwise
+  coprime; $\rad(abc)\ge2$; the hypothesis $\gcd(a,b)=1$ cannot be dropped;
+  the exponent $1+\eps$ cannot be replaced by $1$ for any constant
+  (Proposition~\ref{prop:epszero}).
+\item \emph{Meaning of the file} (Section~\ref{sec:statement}): the function
+  \lean{tower} satisfies $\tower(3,x)=2^{2^{2^x}}$, and the Lean proposition
+  is the family of inequalities above.
+\item \emph{Conditional consequences} (Section~\ref{sec:consequences}): if the
+  announced statement holds, then \eqref{eq:classical} holds for every real
+  $\eps>0$ with $K_\eps=2^{2^{2^{12\lceil1/\eps\rceil+78}}}$
+  (Theorem~\ref{thm:coverage}), and for every $\eta>0$ only finitely many
+  triples have quality greater than $1+\eta$
+  (Corollary~\ref{cor:finitely}).
+\item \emph{Unconditional limits of testing} (Section~\ref{sec:vacuous}):
+  each triple with $c\le K_n$ satisfies the $n$-th inequality trivially, so a
+  counterexample to it must have more than $2^{2^{12n+90}}$ binary digits.
+\item \emph{The size of $K_0$} (Section~\ref{sec:size}), with all digit counts
+  derived.
+\item \emph{A worked example} (Section~\ref{sec:example}) with every decimal
+  justified.
+\end{itemize}
+Section~\ref{sec:scope} lists what is not proved.
+
+\subsection{Relation to the film}
+This paper accompanies the film \emph{AbcTowerJourney}. Every number that the
+film shows appears here with its calculation. The symbols are the same:
+$\rad$, $q$, $K_n$, $\eps$, $\tower$, and the triple logarithm $h$.
+
+\section{Notation and conventions}\label{sec:notation}
+
+$\N=\{0,1,2,\dots\}$, as in Lean. The letters $a,b,c,m,k$ denote integers and
+$p$ always denotes a prime. We write $\log$ for the natural logarithm,
+$\log_2$ and $\log_{10}$ for the logarithms to base $2$ and $10$, and
+\[
+  \lambda=\log_{10}2 .
+\]
+For real $x>0$ and real $y$, $x^y=\exp(y\log x)$. A tower of exponents is read
+from the top: $2^{2^{2^x}}=2^{\left(2^{\left(2^x\right)}\right)}$. The symbols
+$\lfloor x\rfloor$ and $\lceil x\rceil$ denote the floor and the ceiling of
+$x$.
+
+\emph{Lean names.} The file opens the namespaces
+\lean{AbcInequalityRationals} and \lean{AbcStatement}. We give the short Lean
+name next to each definition that the file contains; the full name of, say,
+the radical is \lean{AbcInequalityRationals.AbcStatement.naturalRadical}. The
+lemmas, propositions and theorems of this paper are \emph{not} in the file and
+have no Lean name; they are proved here on paper only. We did not run Lean on
+the file.
+
+\section{The radical, abc triples and quality}\label{sec:radical}
+
+\begin{definition}[Radical; Lean: \lean{naturalRadical}]\label{def:rad}
+For an integer $m\ge1$,
+\[
+  \rad(m)=\prod_{p\mid m}p ,
+\]
+the product over the distinct primes dividing $m$. The empty product is $1$,
+so $\rad(1)=1$.
+\end{definition}
+
+The Lean definition is
+$\lean{naturalRadical}\ m=\prod_{p\in m.\mathtt{primeFactors}}p$, where
+\lean{m.primeFactors} is the finite \emph{set} of primes dividing $m$. Each
+prime therefore occurs once, and the two definitions agree for $m\ge1$.
+
+\begin{lemma}\label{lem:radbasic}
+Let $m,m'\ge1$ be integers.
+\begin{enumerate}
+\item $1\le\rad(m)\le m$, and $\rad(m)=1$ if and only if $m=1$.
+\item If $\gcd(m,m')=1$ then $\rad(mm')=\rad(m)\rad(m')$.
+\item If $m=2^v m_1$ with $v\ge1$ and $m_1$ odd, then $\rad(m)\le 2m_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\rad(m)$ is a product of primes, so it is at least $1$, and it equals $1$
+exactly when no prime divides $m$, that is, when $m=1$. Write
+$m=\prod_{p\mid m}p^{e_p}$ with all $e_p\ge1$. Then
+$\rad(m)=\prod_{p\mid m}p\le\prod_{p\mid m}p^{e_p}=m$.
+
+(2) A prime divides $mm'$ if and only if it divides $m$ or $m'$, and if
+$\gcd(m,m')=1$ no prime divides both. The set of primes dividing $mm'$ is thus
+the disjoint union of the two sets of primes, and the product splits.
+
+(3) By (2) and (1), $\rad(m)=\rad(2^v)\rad(m_1)=2\rad(m_1)\le2m_1$.
+\end{proof}
+
+\begin{definition}[abc triple]\label{def:triple}
+An \emph{abc triple} is a triple $(a,b,c)$ of integers with
+\[
+  a>0,\qquad b>0,\qquad \gcd(a,b)=1,\qquad a+b=c .
+\]
+\end{definition}
+
+These are the four hypotheses \lean{0 < a}, \lean{0 < b}, \lean{a.Coprime b},
+\lean{a + b = c} of the Lean file; \lean{a.Coprime b} is by definition
+$\gcd(a,b)=1$.
+
+\begin{lemma}\label{lem:pairwise}
+Let $(a,b,c)$ be an abc triple. Then
+\begin{enumerate}
+\item $c\ge2$, and $a,b,c$ are pairwise coprime;
+\item $\rad(abc)=\rad(a)\rad(b)\rad(c)$;
+\item $\rad(abc)$ is even, so $\rad(abc)\ge2$, with equality only for
+  $(1,1,2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $c=a+b\ge2$. Let a prime $p$ divide two of $a,b,c$. Since $c=a+b$, the
+third is a sum or a difference of the two, so $p$ divides all three, in
+particular $a$ and $b$. This contradicts $\gcd(a,b)=1$.
+
+(2) By (1), $\gcd(a,b)=1$ and $\gcd(ab,c)=1$. Apply
+Lemma~\ref{lem:radbasic}(2) twice.
+
+(3) If $a$ and $b$ are both odd then $c$ is even. Otherwise one of $a,b$ is
+even. In each case $2\mid abc$, so $2\mid\rad(abc)$. If $\rad(abc)=2$ then
+$a,b,c$ are powers of $2$. They are pairwise coprime, so at most one of them
+is greater than $1$. As $c\ge2$, we get $a=b=1$ and $c=2$.
+\end{proof}
+
+The hypothesis $\gcd(a,b)=1$ is essential.
+
+\begin{proposition}\label{prop:coprime-needed}
+For $k\ge0$ put $a=b=2^k$ and $c=2^{k+1}$. Then $a+b=c$ and $\rad(abc)=2$.
+Consequently, for all real $\eps$ and $K$ there is $k$ with
+$c>K\cdot\rad(abc)^{1+\eps}$.
+\end{proposition}
+
+\begin{proof}
+$abc=2^{3k+1}$ has the single prime divisor $2$. The right-hand side
+$K\cdot2^{1+\eps}$ does not depend on $k$, and $c=2^{k+1}\to\infty$.
+\end{proof}
+
+\begin{definition}[Quality and hits]\label{def:quality}
+The \emph{quality} of an abc triple is
+\[
+  q(a,b,c)=\frac{\log c}{\log\rad(abc)} .
+\]
+It is well defined because $\rad(abc)\ge2$ (Lemma~\ref{lem:pairwise}(3)), and
+it does not depend on the base of the logarithm. An \emph{abc hit} is an abc
+triple with $c>\rad(abc)$.
+\end{definition}
+
+\begin{lemma}\label{lem:quality}
+For an abc triple, $c=\rad(abc)^{q}$ with $q=q(a,b,c)$, and the triple is a
+hit if and only if $q>1$. For real $\eps$ and $K>0$, the inequality
+$c\le K\rad(abc)^{1+\eps}$ is equivalent to
+\begin{equation}\label{eq:qform}
+  q(a,b,c)\;\le\;1+\eps+\frac{\log K}{\log\rad(abc)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $r=\rad(abc)\ge2$, so $\log r>0$. Then
+$r^{q}=\exp(q\log r)=\exp(\log c)=c$. Since $\log r>0$, $c>r$ holds if and
+only if $\log c>\log r$, that is, $q>1$. Finally, taking logarithms in
+$c\le Kr^{1+\eps}$ gives $\log c\le\log K+(1+\eps)\log r$; dividing by
+$\log r>0$ gives \eqref{eq:qform}, and each step can be reversed.
+\end{proof}
+
+Thus $q$ is an exponent and not a ratio: $q=1.63$ means $c=\rad(abc)^{1.63}$.
+
+The next result is classical. It shows that hits never stop and that
+\eqref{eq:classical} is false for $\eps=0$. Much stronger lower bounds are due
+to Stewart and Tijdeman \cite{StewartTijdeman}.
+
+\begin{proposition}\label{prop:epszero}
+For $k\ge1$ put $a=1$, $b=3^{2^k}-1$, $c=3^{2^k}$. Then $(a,b,c)$ is an abc
+triple and
+\[
+  c\;>\;\frac{2^{k+1}}{3}\,\rad(abc) .
+\]
+Hence there are infinitely many abc hits, and for no real $K$ does
+$c\le K\cdot\rad(abc)$ hold for all abc triples.
+\end{proposition}
+
+\begin{proof}
+We first show by induction that $2^{k+2}\mid 3^{2^k}-1$ for $k\ge1$. For
+$k=1$, $3^2-1=8=2^3$. If $2^{k+2}\mid3^{2^k}-1$, then
+\[
+  3^{2^{k+1}}-1=\bigl(3^{2^k}-1\bigr)\bigl(3^{2^k}+1\bigr),
+\]
+and the second factor is even, so $2^{k+3}$ divides the product.
+
+Now $\gcd(1,b)=1$ and $b\ge8>0$, so $(1,b,c)$ is an abc triple. Write
+$b=2^vm_1$ with $m_1$ odd; then $v\ge k+2$. By Lemma~\ref{lem:radbasic}(3),
+$\rad(b)\le2m_1=2b/2^v\le b/2^{k+1}$. By Lemma~\ref{lem:pairwise}(2),
+\[
+  \rad(abc)=\rad(1)\rad(b)\rad(c)=3\rad(b)\le\frac{3b}{2^{k+1}}
+  <\frac{3c}{2^{k+1}} .
+\]
+This is the displayed inequality. Since $2^{k+1}/3>1$ for $k\ge1$, every such
+triple is a hit, and the triples are distinct for distinct $k$. Given real
+$K$, choose $k$ with $2^{k+1}/3>K$; then $c>K\rad(abc)$.
+\end{proof}
+
+For $k=1$ the triple of Proposition~\ref{prop:epszero} is $1+8=9$, the first
+hit of the film.
+
+\section{The statement in the Lean file}\label{sec:statement}
+
+\subsection{The text}
+The file has $51$ lines, of which $29$ are not blank. The lines that carry the
+statement are the following. The numbers on the left are line numbers in the
+file. Lines 18 and 40 are broken here to fit the page; in the file each is one
+line.
+
+{\footnotesize
+\begin{alltt}
+15  def naturalRadical (m : \(\mathbb{N}\)) : \(\mathbb{N}\) := \(\prod\) p \(\in\) m.primeFactors, p
+17  def NaturalInequalityAt (\(\varepsilon\) K : \(\mathbb{R}\)) : Prop :=
+18    \(\forall\) a b c : \(\mathbb{N}\), 0 < a \(\to\) 0 < b \(\to\) a.Coprime b \(\to\) a + b = c \(\to\)
+        (c : \(\mathbb{R}\)) \(\le\) K * (naturalRadical (a * b * c) : \(\mathbb{R}\)) ^ (1 + \(\varepsilon\))
+28  def tower : \(\mathbb{N}\) \(\to\) \(\mathbb{N}\) \(\to\) \(\mathbb{N}\)
+29    | 0, x => x
+30    | h + 1, x => 2 ^ tower h x
+40  def AbcInequality : Prop :=
+        \(\forall\) n : \(\mathbb{N}\), NaturalInequalityAt (1 / (n + 1)) (tower 3 (12 * n + 90) : \(\mathbb{N}\))
+46  def Statement : Prop :=
+47    AbcStatement.AbcInequality
+49  theorem statement : Statement := sorry
+\end{alltt}
+}
+
+The other lines are \lean{import Mathlib}, three \lean{set\_option} lines,
+\lean{namespace}, \lean{section} and \lean{end} lines, and the line
+\lean{open NumberField Height IsDedekindDomain Real Module}. The statement
+uses no height and no number field. The library is Mathlib \cite{Mathlib} for
+Lean~4 \cite{Lean4}.
+
+\subsection{The definitions}
+
+\begin{definition}[Lean: \lean{NaturalInequalityAt}]\label{def:P}
+For real numbers $\eps$ and $K$, let $P(\eps,K)$ be the proposition
+\[
+  \text{for every abc triple }(a,b,c):\qquad
+  c\;\le\;K\cdot\rad(abc)^{1+\eps}.
+\]
+\end{definition}
+
+\begin{definition}[Lean: \lean{tower}]\label{def:tower}
+The function $\tower\colon\N\times\N\to\N$ is defined by recursion on the
+first argument:
+\[
+  \tower(0,x)=x,\qquad \tower(h+1,x)=2^{\tower(h,x)} .
+\]
+\end{definition}
+
+In Lean, function application binds more tightly than \lean{\^{}}, so line~30
+means $2^{(\tower(h,x))}$, as in Definition~\ref{def:tower}.
+
+\begin{lemma}\label{lem:tower3}
+For every $x\in\N$,
+\[
+  \tower(1,x)=2^x,\qquad\tower(2,x)=2^{2^x},\qquad\tower(3,x)=2^{2^{2^x}} .
+\]
+For each fixed $h$ the function $x\mapsto\tower(h,x)$ is strictly increasing.
+\end{lemma}
+
+\begin{proof}
+$\tower(1,x)=2^{\tower(0,x)}=2^x$,
+$\tower(2,x)=2^{\tower(1,x)}=2^{2^x}$ and
+$\tower(3,x)=2^{\tower(2,x)}=2^{2^{2^x}}$. Monotonicity follows by induction
+on $h$: the identity is strictly increasing, and if $x\mapsto\tower(h,x)$ is
+strictly increasing then so is $x\mapsto2^{\tower(h,x)}$.
+\end{proof}
+
+\begin{definition}[The constants; Lean: \lean{tower 3 (12 * n + 90)}]
+\label{def:Kn}
+For $n\in\N$ put
+\[
+  \eps_n=\frac{1}{n+1},\qquad
+  K_n=\tower(3,12n+90)=2^{2^{2^{12n+90}}} .
+\]
+\end{definition}
+
+\begin{announced}[Lean: \lean{AbcInequality}, \lean{Statement};
+\textbf{no public proof}]\label{ann:main}
+For every $n\in\N$ the proposition $P(\eps_n,K_n)$ holds. That is, for every
+$n\in\N$ and every abc triple $(a,b,c)$,
+\begin{equation}\label{eq:main}
+  c\;\le\;2^{2^{2^{12n+90}}}\cdot\rad(abc)^{\,1+\frac{1}{n+1}} .
+\end{equation}
+\end{announced}
+
+We write $A_n$ for the proposition $P(\eps_n,K_n)$ and $A$ for
+``$A_n$ for all $n\in\N$''. For $n=0$,
+\begin{equation}\label{eq:n0}
+  A_0:\qquad c\;\le\;2^{2^{2^{90}}}\cdot\rad(abc)^{2} .
+\end{equation}
+Table~\ref{tab:dial} gives the first members of the family.
+
+\begin{table}[h]
+\begin{tabular}{c|c|c|c|c}
+$n$ & $\eps_n$ & exponent $1+\eps_n$ & $12n+90$ & $K_n$\\\hline
+$0$ & $1$ & $2$ & $90$ & $2^{2^{2^{90}}}$\\
+$1$ & $1/2$ & $3/2$ & $102$ & $2^{2^{2^{102}}}$\\
+$2$ & $1/3$ & $4/3$ & $114$ & $2^{2^{2^{114}}}$
+\end{tabular}
+\medskip
+\caption{The first three members of the family $A_n$.}\label{tab:dial}
+\end{table}
+
+\begin{remark}[How the Lean text is read]\label{rem:reading}
+We record the points on which the translation from Lean to
+\eqref{eq:main} depends.
+\begin{enumerate}
+\item A chain \lean{h1 $\to$ h2 $\to$ \dots $\to$ concl} is a list of
+  hypotheses followed by a conclusion. The quantifier
+  \lean{$\forall$ a b c : $\N$} ranges over natural numbers; the hypotheses
+  \lean{0 < a}, \lean{0 < b} remove zero. The variable $c$ is determined by
+  \lean{a + b = c}.
+\item \lean{NaturalInequalityAt} takes two real arguments. The expression
+  \lean{1 / (n + 1)} is therefore elaborated in $\R$, with $n$ coerced to a
+  real number: it is the real number $1/(n+1)$ and not a truncated division
+  of natural numbers.
+\item \lean{(tower 3 (12 * n + 90) : $\N$)} is a natural number, coerced to
+  $\R$. The casts \lean{(c : $\R$)} and
+  \lean{(naturalRadical (a * b * c) : $\R$)} are the same kind of coercion.
+\item The power with real exponent \lean{(1 + $\eps$)} is the real power
+  function of Mathlib. Its base here is $\rad(abc)\ge2>0$, for which it
+  equals $\exp((1+\eps)\log\rad(abc))$.
+\item \lean{def \dots : Prop} defines a proposition. It asserts nothing. The
+  only assertion in the file is \lean{theorem statement}, and its proof term
+  is \lean{sorry}.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}
+The file gives no reason for the numbers $12$ and $90$, and we do not guess
+one.
+\end{remark}
+
+\section{What the statement implies}\label{sec:consequences}
+
+The results of this section that carry the word ``conditional'' assume the
+announced statement $A$, or one $A_n$. The lemmas are unconditional.
+
+\begin{lemma}[Monotonicity]\label{lem:mono}
+Let $\eps\le\eps'$ and $0\le K\le K'$ be real numbers. Then $P(\eps,K)$
+implies $P(\eps',K')$.
+\end{lemma}
+
+\begin{proof}
+Let $(a,b,c)$ be an abc triple and $r=\rad(abc)$. Since $r\ge1$, we have
+$\log r\ge0$ and so $r^{1+\eps}\le r^{1+\eps'}$. Both powers are positive and
+$0\le K\le K'$, hence $Kr^{1+\eps}\le K'r^{1+\eps'}$. If $P(\eps,K)$ holds
+then $c\le Kr^{1+\eps}\le K'r^{1+\eps'}$.
+\end{proof}
+
+\begin{lemma}[Growth of the constants]\label{lem:growth}
+For every $n\in\N$,
+\[
+  \log_2\log_2\log_2K_n=12n+90,\qquad
+  \log_2K_{n+1}=\bigl(\log_2K_n\bigr)^{4096},\qquad K_n<K_{n+1} .
+\]
+\end{lemma}
+
+\begin{proof}
+The first identity is Lemma~\ref{lem:tower3} with three logarithms applied.
+For the second, $2^{12(n+1)+90}=2^{12}\cdot2^{12n+90}=4096\cdot2^{12n+90}$,
+so
+\[
+  \log_2K_{n+1}=2^{4096\cdot2^{12n+90}}
+  =\bigl(2^{2^{12n+90}}\bigr)^{4096}=\bigl(\log_2K_n\bigr)^{4096}.
+\]
+Since $\log_2K_n>1$, this gives $\log_2K_{n+1}>\log_2K_n$.
+\end{proof}
+
+So a smaller exponent is paid for with a larger constant: from $n$ to $n+1$
+the exponent falls from $1+\frac1{n+1}$ to $1+\frac1{n+2}$ and the binary
+length of the constant is raised to the power $4096$. By
+Lemma~\ref{lem:mono}, $A_n$ implies $P(\eps_m,K_n)$ for $m<n$, which is weaker
+than $A_m$ because $K_n>K_m$. We know of no implication between $A_m$ and
+$A_n$ for $m\ne n$.
+
+\begin{theorem}[Conditional: coverage of every $\eps$]\label{thm:coverage}
+Assume the announced statement $A$. Let $\eps>0$ be real and put
+\[
+  n(\eps)=\Bigl\lceil\frac1\eps\Bigr\rceil-1 .
+\]
+Then $n(\eps)$ is the least $n\in\N$ with $\frac1{n+1}\le\eps$, and for every
+abc triple
+\[
+  c\;\le\;K_{n(\eps)}\cdot\rad(abc)^{1+\eps},
+  \qquad K_{n(\eps)}=2^{2^{2^{12\lceil1/\eps\rceil+78}}} .
+\]
+In particular $A$ implies the conjecture \eqref{eq:classical} of Masser and
+Oesterl\'e, with an explicit admissible constant for each $\eps$.
+\end{theorem}
+
+\begin{proof}
+Since $1/\eps>0$, $\lceil1/\eps\rceil\ge1$ and $n(\eps)\in\N$. For $n\in\N$,
+$\frac1{n+1}\le\eps$ is equivalent to $n+1\ge1/\eps$, and, $n+1$ being an
+integer, to $n+1\ge\lceil1/\eps\rceil$. The least such $n$ is $n(\eps)$. By
+assumption $P(\eps_{n(\eps)},K_{n(\eps)})$ holds, and
+$\eps_{n(\eps)}\le\eps$, so Lemma~\ref{lem:mono} with $K=K'=K_{n(\eps)}$ gives
+$P(\eps,K_{n(\eps)})$. Finally
+$12\,n(\eps)+90=12\lceil1/\eps\rceil+78$.
+\end{proof}
+
+\begin{example}
+For $\eps=0.4$: $1/\eps=2.5$, $\lceil2.5\rceil=3$, $n(\eps)=2$, and
+$\eps_2=\frac13\le0.4$, while $\eps_1=\frac12>0.4$. The inequality for
+$\eps=0.4$ follows from $A_2$, with constant $K_2=2^{2^{2^{114}}}$. See
+Figure~\ref{fig:eps}.
+\end{example}
+
+\begin{figure}[h]
+\begin{tikzpicture}[x=10cm,y=1cm]
+  \draw (0,0) -- (1,0);
+  \foreach \n in {0,...,11} {
+    \pgfmathsetmacro{\x}{1/(\n+1)}
+    \draw (\x,0.1) -- (\x,-0.1);
+  }
+  \foreach \n/\l in {0/1,1/\tfrac12,2/\tfrac13,3/\tfrac14} {
+    \pgfmathsetmacro{\x}{1/(\n+1)}
+    \node[below] at (\x,-0.1) {\footnotesize $\l$};
+  }
+  \draw (0,0.1) -- (0,-0.1);
+  \node[below] at (0,-0.1) {\footnotesize $0$};
+  \node[below] at (0.12,-0.14) {\footnotesize $\cdots$};
+  \draw[->] (0.4,0.75) node[above] {\footnotesize $\varepsilon=0.4$} -- (0.4,0.06);
+  \pgfmathsetmacro{\m}{1/(ceil(1/0.4))}
+  \fill (\m,0) circle (2pt);
+\end{tikzpicture}
+\caption{The marks $\eps_n=1/(n+1)$ for $n=0,\dots,11$, drawn at their
+values. The arrow is at $\eps=0.4$; the filled mark is
+$\eps_{n(0.4)}=1/\lceil1/0.4\rceil=1/3$, the nearest mark at or to the left
+of the arrow.}\label{fig:eps}
+\end{figure}
+
+\begin{remark}
+The converse of Theorem~\ref{thm:coverage} is not available:
+\eqref{eq:classical} asserts that constants exist and says nothing about the
+particular numbers $K_n$.
+\end{remark}
+
+\begin{corollary}[Conditional: bounded quality]\label{cor:finitely}
+Assume $A_n$ for one $n\in\N$. Then every abc triple satisfies
+\begin{equation}\label{eq:qcond}
+  q(a,b,c)\;\le\;1+\frac1{n+1}+\frac{2^{2^{12n+90}}\log2}{\log\rad(abc)} .
+\end{equation}
+Assume $A$. Then for every real $\eta>0$ only finitely many abc triples have
+$q(a,b,c)>1+\eta$.
+\end{corollary}
+
+\begin{proof}
+Inequality \eqref{eq:qcond} is \eqref{eq:qform} with $\eps=\eps_n$ and
+$K=K_n$, because $\log K_n=2^{2^{12n+90}}\log2$.
+
+Now assume $A$ and let $\eta>0$. Choose $n$ with $\frac1{n+1}\le\eta/2$. Let
+$(a,b,c)$ be an abc triple with $q>1+\eta$, and put $r=\rad(abc)$. By
+\eqref{eq:qcond}, $1+\eta<1+\eta/2+\log K_n/\log r$, hence
+$\log r<2\log K_n/\eta$. So $r$ is bounded by a number that depends only on
+$\eta$. By $A_n$ and $\eps_n\le1$, $c\le K_nr^{2}$ is bounded as well. There
+are finitely many triples of positive integers $a,b$ with $a+b=c$ below a
+given bound.
+\end{proof}
+
+\section{Why examples cannot test the statement}\label{sec:vacuous}
+
+\begin{proposition}[The inequality is automatic below $K$]
+\label{prop:vacuous}
+Let $\eps\ge0$ and $K$ be real. Every abc triple with $c\le K$ satisfies
+$c\le K\cdot\rad(abc)^{1+\eps}$. Consequently $P(\eps,K)$ is equivalent to its
+restriction to the abc triples with $c>K$.
+\end{proposition}
+
+\begin{proof}
+Let $r=\rad(abc)\ge1$. Since $1+\eps>0$, $r^{1+\eps}\ge1$. From $c\le K$ we
+get $K\ge c>0$, and therefore $Kr^{1+\eps}\ge K\ge c$.
+\end{proof}
+
+\begin{corollary}\label{cor:bits}
+Let $n\in\N$. An abc triple that violates \eqref{eq:main} has
+$c>K_n=2^{2^{2^{12n+90}}}$, so the binary expansion of $c$ has more than
+$2^{2^{12n+90}}$ digits. For $n=0$ this is more than $2^{2^{90}}$ binary
+digits.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:vacuous} a violating triple has $c>K_n$. An integer
+$c>2^N$ has at least $N+1$ binary digits; take $N=2^{2^{12n+90}}$.
+\end{proof}
+
+\begin{remark}\label{rem:nocheck}
+Corollary~\ref{cor:bits} is the precise form of the sentence ``no computer
+check can confirm or refute the statement''. A search through triples of any
+size that can be stored finds only triples for which \eqref{eq:main} holds by
+Proposition~\ref{prop:vacuous}, whether or not the announced statement is
+true. The explicit triples of Section~\ref{sec:example} illustrate the
+quantities $c$, $\rad(abc)$ and $q$. They are not evidence for
+\eqref{eq:main}.
+\end{remark}
+
+\begin{remark}
+If the frequently quoted conjecture ``$c<\rad(abc)^2$ for every abc triple''
+holds, then $A_0$ follows by Lemma~\ref{lem:mono}, since $K_0\ge1$. That
+conjecture is open as well.
+\end{remark}
+
+\section{The size of $K_0$}\label{sec:size}
+
+\begin{lemma}[Digit count]\label{lem:digits}
+An integer $m\ge1$ has exactly $\lfloor\log_{10}m\rfloor+1$ decimal digits.
+For $N\ge1$, the number $2^N$ has $\lfloor N\lambda\rfloor+1$ decimal digits,
+and $N\lambda$ is not an integer.
+\end{lemma}
+
+\begin{proof}
+$m$ has $d$ digits if and only if $10^{d-1}\le m<10^d$, that is,
+$d-1\le\log_{10}m<d$, that is, $d-1=\lfloor\log_{10}m\rfloor$. For $m=2^N$,
+$\log_{10}m=N\lambda$. If $N\lambda$ were an integer $j$, then $2^N=10^j$
+with $j\ge1$, and $5$ would divide $2^N$.
+\end{proof}
+
+For example $2^{10}=1024$ has $\lfloor10\lambda\rfloor+1=\lfloor3.01\ldots
+\rfloor+1=4$ digits. This is the film's rule ``about $0.3$ digits for each
+doubling''.
+
+\begin{lemma}[Elementary bounds for $\lambda$]\label{lem:lambda}
+$\;0.3<\lambda<\dfrac{28}{93}<0.30108$.
+\end{lemma}
+
+\begin{proof}
+$2^{10}=1024>10^3$ gives $10\lambda>3$. By
+Proposition~\ref{prop:size}(1) below, whose proof does not use the present
+lemma, $2^{93}=8\cdot2^{90}=9903520314283042199192993792$, a number with
+$28$ digits, so $2^{93}<10^{28}$ and $93\lambda<28$. Finally
+$28/93=0.30107\ldots$\,.
+\end{proof}
+
+\begin{proposition}[The three storeys of $K_0$]\label{prop:size}
+Write $K_0=2^{2^{2^{90}}}$ and $x=2^{90}\lambda$.
+\begin{enumerate}
+\item \emph{Storey one.}
+  $2^{90}=1237940039285380274899124224$. It has $28$ digits.
+\item \emph{Storey two.} The number $D_1$ of decimal digits of $2^{2^{90}}$
+  is $D_1=\lfloor x\rfloor+1$, and
+  \[
+    3.713\times10^{26}<D_1<3.728\times10^{26}.
+  \]
+  In particular $D_1$ is an integer with $27$ digits, and
+  $D_1=3.7\times10^{26}$ to two significant figures. With the tabulated value
+  $0.30102999<\lambda<0.30103$ one has the sharper bounds
+  $3.72657\times10^{26}<D_1<3.72658\times10^{26}$.
+\item \emph{Storey three.} The number $D_2$ of decimal digits of $K_0$
+  satisfies
+  \[
+    10^{D_1-2}<D_2<10^{D_1} .
+  \]
+  Hence $D_2$ is an integer with $D_1-1$ or $D_1$ digits: the digit count of
+  $K_0$ is itself a number with about $3.7\times10^{26}$ digits.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $2^{30}=1024^3=1073741824$, $2^{60}=(2^{30})^2=1152921504606846976$ and
+$2^{90}=2^{60}\cdot2^{30}$, which gives the displayed integer by exact integer
+multiplication. The displayed integer has $28$ digits by inspection, in
+agreement with Lemma~\ref{lem:digits}:
+$\lfloor90\lambda\rfloor+1=\lfloor27.09\ldots\rfloor+1=28$. (A check that a
+reader can do by hand: the digit sum of the displayed integer is $118\equiv1
+\pmod 9$, and $2^{90}=(2^6)^{15}\equiv1\pmod9$.)
+
+(2) $D_1=\lfloor x\rfloor+1$ by Lemma~\ref{lem:digits} with $N=2^{90}$. From
+(1), $1.23794\times10^{27}<2^{90}<1.237941\times10^{27}$. With
+Lemma~\ref{lem:lambda},
+\[
+  x>0.3\times1.23794\times10^{27}=3.71382\times10^{26},\qquad
+  x<0.30108\times1.237941\times10^{27}<3.7272\times10^{26}.
+\]
+Since $x<D_1<x+1$, the stated bounds for $D_1$ follow, and
+$10^{26}<D_1<10^{27}$ shows that $D_1$ has $27$ digits. For the sharper
+bounds, $1.23794003\times10^{27}<2^{90}<1.23794004\times10^{27}$ and
+\begin{align*}
+  1.23794003\times0.30102999&=0.372657074\ldots,\\
+  1.23794004\times0.30103&=0.372657090\ldots,
+\end{align*}
+so $3.7265707\times10^{26}<x<3.7265710\times10^{26}$.
+
+(3) Put $M=2^{2^{90}}$, so that $K_0=2^M$ and, by Lemma~\ref{lem:digits},
+$D_2=\lfloor M\lambda\rfloor+1$. Hence $M\lambda<D_2\le M\lambda+1$. By
+Lemma~\ref{lem:lambda}, $M\lambda>0.3M>M/10$ and
+$M\lambda+1<0.302M+1<M$. Therefore
+\[
+  \frac{M}{10}<D_2<M,\qquad\text{that is,}\qquad x-1<\log_{10}D_2<x,
+\]
+because $\log_{10}M=2^{90}\lambda=x$. By Lemma~\ref{lem:digits}, $x$ is not
+an integer, so $\lfloor x\rfloor<x<\lfloor x\rfloor+1$ and
+\[
+  D_1-2=\lfloor x\rfloor-1<\log_{10}D_2<\lfloor x\rfloor+1=D_1 .
+\]
+This is $10^{D_1-2}<D_2<10^{D_1}$. It gives
+$\lfloor\log_{10}D_2\rfloor\in\{D_1-2,D_1-1\}$, and by
+Lemma~\ref{lem:digits} the number of digits of $D_2$ is $D_1-1$ or $D_1$.
+\end{proof}
+
+\begin{remark}
+Which of the two values in (3) occurs depends on whether the fractional part
+of $x$ exceeds $-\log_{10}\lambda=0.5213\ldots$\,. We have not determined
+this, and the word ``about'' in the film covers both cases. Note the
+difference between the levels: $2^{2^{90}}$ has $D_1\approx3.7\times10^{26}$
+digits; $K_0$ has $D_2>10^{D_1-2}$ digits. Comparisons with physical
+quantities are order-of-magnitude remarks and enter no proof: common
+estimates put the number of stars in the observable universe at
+$10^{22}$ to $10^{24}$, which is less than $D_1$, and the number of atoms
+near $10^{80}$, which is less than $D_2$.
+\end{remark}
+
+\begin{definition}[Triple logarithm]\label{def:h}
+For real $x>2$ put $h(x)=\log_2\log_2\log_2x$.
+\end{definition}
+
+\begin{lemma}\label{lem:h}
+The function $h$ is strictly increasing on $(2,\infty)$, and
+$h(K_n)=12n+90$ for every $n\in\N$. In particular an integer $c>2$ satisfies
+$c\le K_0$ if and only if $h(c)\le90$. If $c<2^{2^{80}}$, then
+$h(c)<\log_280<7$.
+\end{lemma}
+
+\begin{proof}
+For $x>2$, $\log_2x>1$ and $\log_2\log_2x>0$, so $h$ is defined, and it is a
+composition of strictly increasing functions. $h(K_n)=12n+90$ is
+Lemma~\ref{lem:growth}. If $c<2^{2^{80}}$ then $\log_2\log_2c<80$ and
+$h(c)<\log_280<\log_2128=7$.
+\end{proof}
+
+On the scale of $h$ the constant $K_0$ sits at height exactly $90$, while
+every integer with fewer than $2^{80}$ binary digits sits below height $7$.
+
+\section{Worked numerical example}\label{sec:example}
+
+\subsection{Six triples}
+Table~\ref{tab:triples} lists the triples shown in the film. In each row
+$\gcd(a,b)=1$ is clear from the factorisations, and $\rad(abc)$ is the
+product of the primes in the factorisation of $abc$.
+
+\begin{table}[h]
+\begin{tabular}{l|l|r|c}
+$a+b=c$ & $abc$ & $\rad(abc)$ & hit\\\hline
+$4+5=9$ & $2^2\cdot3^2\cdot5$ & $2\cdot3\cdot5=30$ & no ($30>9$)\\
+$5+27=32$ & $2^5\cdot3^3\cdot5$ & $2\cdot3\cdot5=30$ & yes ($32>30$)\\
+$1+8=9$ & $2^3\cdot3^2$ & $2\cdot3=6$ & yes ($9>6$)\\
+$3+125=128$ & $2^7\cdot3\cdot5^3$ & $2\cdot3\cdot5=30$ & yes ($128>30$)\\
+$1+2400=2401$ & $2^5\cdot3\cdot5^2\cdot7^4$ & $2\cdot3\cdot5\cdot7=210$
+  & yes ($2401>210$)\\
+$2+3^{10}\cdot109=23^5$ & $2\cdot3^{10}\cdot23^5\cdot109$
+  & $2\cdot3\cdot23\cdot109=15042$ & yes
+\end{tabular}
+\medskip
+\caption{The triples of the film. Here $8=2^3$, $9=3^2$, $27=3^3$,
+$32=2^5$, $125=5^3$, $128=2^7$, $2400=2^5\cdot3\cdot5^2$ and
+$2401=7^4$.}\label{tab:triples}
+\end{table}
+
+Three rows have radical $30$. This is correct: each of them involves exactly
+the primes $2,3,5$.
+
+\subsection{Reyssat's triple}
+The last row is the triple attributed to E.~Reyssat; it has the highest
+quality among the triples known to us from the literature. The arithmetic is
+\[
+  3^{10}=59049,\qquad 59049\cdot109=5904900+531441=6436341,
+\]
+\[
+  23^2=529,\quad23^3=12167,\quad23^4=279841,\quad23^5=6436343,
+\]
+so $2+3^{10}\cdot109=6436343=23^5$. Further $\gcd(2,3^{10}\cdot109)=1$, and
+\[
+  \rad(abc)=2\cdot3\cdot23\cdot109=6\cdot2507=15042 .
+\]
+The ratio is $c/\rad(abc)=6436343/15042$. Since $15042\cdot427=6422934$ and
+$15042\cdot428=6437976$, it lies between $427$ and $428$, and
+$6436343-6422934=13409$ gives $c/\rad(abc)=427.89\ldots\approx428$. The
+quality, computed below, is $1.63$: the sum is the radical to the power
+$1.63$, which here is $428$ times the radical.
+
+\subsection{The qualities, with error control}
+We use the natural logarithms of six primes, each rounded to six decimals, so
+each with an error of at most $5\times10^{-7}$:
+\[
+\begin{array}{lll}
+\log2=0.693147, & \log3=1.098612, & \log5=1.609438,\\
+\log7=1.945910, & \log23=3.135494, & \log109=4.691348 .
+\end{array}
+\]
+The logarithms of $c$ and of $\rad(abc)$ are integer combinations of these,
+for instance $\log128=7\log2$ and
+$\log15042=\log2+\log3+\log23+\log109$. Table~\ref{tab:q} gives the sums and
+the quotients.
+
+\begin{table}[h]
+\begin{tabular}{l|l|l|c|c}
+$c$, $\rad$ & $\log c$ & $\log\rad(abc)$ & $q$ (4 dec.) & $q$ (2 dec.)\\\hline
+$9$, $30$ & $2\log3=2.197224$ & $3.401197$ & $0.6460$ & $0.65$\\
+$32$, $30$ & $5\log2=3.465735$ & $3.401197$ & $1.0190$ & $1.02$\\
+$9$, $6$ & $2\log3=2.197224$ & $1.791759$ & $1.2263$ & $1.23$\\
+$128$, $30$ & $7\log2=4.852029$ & $3.401197$ & $1.4266$ & $1.43$\\
+$2401$, $210$ & $4\log7=7.783640$ & $5.347107$ & $1.4557$ & $1.46$\\
+$23^5$, $15042$ & $5\log23=15.677470$ & $9.618601$ & $1.6299$ & $1.63$
+\end{tabular}
+\medskip
+\caption{Qualities $q=\log c/\log\rad(abc)$.}\label{tab:q}
+\end{table}
+
+\emph{Justification of the decimals.} Each numerator and each denominator is
+a sum of at most seven tabulated logarithms, so its error is at most
+$\delta=3.5\times10^{-6}$. If $N,D$ are the true values and $q=N/D$, the
+computed quotient differs from $q$ by at most
+$\delta(1+q)/(D-\delta)$. Here $D\ge1.79$ and $q<1.64$, so the error is
+below $3.5\times10^{-6}\times2.64/1.79<10^{-5}$. The six quotients are
+\[
+  0.64601,\quad1.01897,\quad1.22629,\quad1.42656,\quad1.45567,\quad1.62991
+\]
+to five decimals, each at a distance of more than $1.5\times10^{-5}$ from
+the nearest number of the form $(j+\tfrac12)10^{-4}$. Hence the four-decimal
+values in Table~\ref{tab:q} are correctly rounded, and so are the two-decimal
+values that the film shows. The five hits have distinct two-decimal values
+$1.02<1.23<1.43<1.46<1.63$; with one decimal, $1.43$ and $1.46$ would no
+longer be told apart correctly. The order by quality differs from the order
+by $c$: the film sorted the triples, and quality does not increase with $c$
+in general. Figure~\ref{fig:q} shows the six values.
+
+\begin{figure}[h]
+\begin{tikzpicture}[x=4cm,y=0.6cm]
+  \draw[->] (0,0) -- (2.15,0) node[right] {$q$};
+  \foreach \t in {0,0.5,1,1.5,2}
+    \draw (\t,0.12) -- (\t,-0.12) node[below] {\footnotesize $\t$};
+  \draw[densely dashed] (1,0) -- (1,6.7) node[above] {\footnotesize $q=1$};
+  \foreach \lab/\num/\den [count=\i] in {
+    $4+5=9$/{2*ln(3)}/{ln(2)+ln(3)+ln(5)},
+    $5+27=32$/{5*ln(2)}/{ln(2)+ln(3)+ln(5)},
+    $1+8=9$/{2*ln(3)}/{ln(2)+ln(3)},
+    $3+125=128$/{7*ln(2)}/{ln(2)+ln(3)+ln(5)},
+    $1+2400=2401$/{4*ln(7)}/{ln(2)+ln(3)+ln(5)+ln(7)},
+    $2+3^{10}\cdot109=23^{5}$/{5*ln(23)}/{ln(2)+ln(3)+ln(23)+ln(109)}}
+  {
+    \pgfmathsetmacro{\q}{(\num)/(\den)}
+    \draw[gray] (0,\i) -- (\q,\i);
+    \fill (\q,\i) circle (1.6pt);
+    \node[right] at (\q,\i) {\footnotesize \lab,\quad
+      $q\approx\pgfmathprintnumber[fixed,fixed zerofill,precision=2]{\q}$};
+  }
+\end{tikzpicture}
+\caption{The qualities of the six triples, each dot placed at
+$q=\log c/\log\rad(abc)$ computed from the prime factorisations. Dots to the
+right of the dashed line $q=1$ are hits. Six chosen examples show neither a
+trend nor a bound.}\label{fig:q}
+\end{figure}
+
+\subsection{The inequality $A_0$ for these triples}
+For each row, $c<\rad(abc)^2$:
+\[
+  9<900,\quad32<900,\quad9<36,\quad128<900,\quad2401<44100,\quad
+  6436343<15042^2=226261764 ,
+\]
+where $15042^2=15000^2+2\cdot15000\cdot42+42^2=225000000+1260000+1764$.
+So \eqref{eq:n0} holds for these triples even with the constant $1$ in place
+of $K_0$. By Remark~\ref{rem:nocheck} this was certain in advance, since each
+$c$ is below $K_0$, and it is no evidence for $A_0$.
+
+\subsection{Heights on the triple-logarithmic scale}
+Table~\ref{tab:h} gives $h(c)=\log_2\log_2\log_2c$ for the five hits, in the
+order of $c$. We use $\log_2x=\log x/\log2$, and
+$\log_23=1.584963$, $\log_25=2.321928$, $\log_27=2.807355$,
+$\log_223=4.523562$, each correct to six decimals.
+
+\begin{table}[h]
+\begin{tabular}{r|l|l|c}
+$c$ & $\log_2c$ & $\log_2\log_2c$ & $h(c)$\\\hline
+$9$ & $2\log_23=3.1699$ & $1.6644$ & $0.735$\\
+$32$ & $5$ & $\log_25=2.3219$ & $1.215$\\
+$128$ & $7$ & $\log_27=2.8074$ & $1.489$\\
+$2401$ & $4\log_27=11.2294$ & $3.4892$ & $1.803$\\
+$6436343$ & $5\log_223=22.6178$ & $4.4994$ & $2.170$
+\end{tabular}
+\medskip
+\caption{Triple-logarithmic heights. For comparison,
+$h(K_0)=90$ exactly.}\label{tab:h}
+\end{table}
+
+The unrounded values of $h$ are $0.73504$, $1.21532$, $1.48921$, $1.80290$
+and $2.16973$; the errors of the computation are below $10^{-4}$ and each
+value is more than $2\times10^{-4}$ away from a rounding boundary, so the
+three decimals of the table are correct.
+
+For the record triple there is also a bound that needs no table. From
+$2^{22}=4194304<6436343<8388608=2^{23}$ we get $22<\log_2c<23$, hence
+$4=\log_216<\log_2\log_2c<\log_232=5$, hence $2<h(c)<\log_25<2.33$. So
+\[
+  \frac{2}{90}<\frac{h(c)}{h(K_0)}<\frac{2.33}{90},\qquad\text{that is,}\qquad
+  2.2\%<\frac{h(c)}{h(K_0)}<2.6\% ,
+\]
+and the table gives $2.170/90=2.4\%$. This is the film's ``about $2$ percent
+of the way up, on a log-log-log scale''. The scale must be named: on it,
+$2.4\%$ of the height corresponds to the gap between a number with $7$
+decimal digits and a number whose digit count has about $3.7\times10^{26}$
+digits (Proposition~\ref{prop:size}). Figure~\ref{fig:h} draws the axis.
+
+\begin{figure}[h]
+\begin{tikzpicture}[x=1cm,y=0.07cm]
+  \draw[->] (0,0) -- (0,97) node[above]
+    {\footnotesize $h(x)=\log_2\log_2\log_2x$};
+  \foreach \t in {0,10,...,90}
+    \draw (0.08,\t) -- (-0.08,\t) node[left] {\footnotesize $\t$};
+  \draw[thick] (-0.3,90) -- (3,90) node[right] {\footnotesize $h(K_0)=90$};
+  \foreach \L [count=\i] in {2*log2(3),5,7,4*log2(7),5*log2(23)} {
+    \pgfmathsetmacro{\h}{log2(log2(\L))}
+    \fill (0.5*\i,\h) circle (1.2pt);
+  }
+  \node[right] at (2.7,6) {\footnotesize the five sums $c$};
+  \begin{scope}[shift={(6.2cm,0.8cm)},y=1.5cm]
+    \draw[->] (0,0) -- (0,2.7);
+    \draw (0,0) -- (5,0);
+    \foreach \t in {0,1,2}
+      \draw (0.08,\t) -- (-0.08,\t) node[left] {\footnotesize $\t$};
+    \foreach \L/\lab [count=\i] in
+      {{2*log2(3)}/9,5/32,7/128,{4*log2(7)}/2401,{5*log2(23)}/6436343} {
+      \pgfmathsetmacro{\h}{log2(log2(\L))}
+      \draw[gray] (0.9*\i,0) -- (0.9*\i,\h);
+      \fill (0.9*\i,\h) circle (1.4pt);
+      \node[above] at (0.9*\i,\h) {\tiny $\lab$};
+    }
+    \node[below] at (2.5,-0.05) {\footnotesize inset: the foot of the axis,
+      enlarged};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the axis of $h$ from $0$ to the height $h(K_0)=90$, with the
+five hits at their true heights $h(c)$, computed from the factorisations.
+Right: the same five points on an enlarged vertical scale. Every abc triple
+below the horizontal line satisfies $A_0$ trivially
+(Proposition~\ref{prop:vacuous}); the announced statement concerns the
+region above it.}\label{fig:h}
+\end{figure}
+
+\section{Scope: what is not proved}\label{sec:scope}
+
+\begin{enumerate}
+\item \emph{The announced statement itself.} We do not prove $A_n$ for any
+  $n$, and we know of no public proof. The file's proof term is
+  \lean{sorry}. Even $A_0$, with exponent $2$, is open as far as public
+  proofs go. Theorem~\ref{thm:coverage} and
+  Corollary~\ref{cor:finitely} are conditional on it.
+\item \emph{Formal verification.} Nothing in this paper is formalised. We did
+  not run Lean on the file. The translation of the Lean text into
+  \eqref{eq:main} rests on the reading conventions listed in
+  Remark~\ref{rem:reading}.
+\item \emph{Provenance.} The facts about the release (a file
+  \lean{statements\_only.tar.gz} with $41$ Lean~4 and Mathlib statement
+  files, posted on December 7, 2026 by L.~Alp\"oge, joint work with an unnamed
+  colleague, with heavy use of the language model Claude, proofs announced
+  and not public) are reported to us and were not verified independently.
+  The other $40$ files are not discussed.
+\item \emph{Method.} We say nothing about how the announced statement might
+  be proved, about why $12$ and $90$ occur, or about whether the constants
+  are optimal.
+\item \emph{Statistics of triples.} The film says that ``usually'' the
+  radical exceeds the sum. We show one example ($4+5=9$) and prove no
+  density statement. We do not prove that Reyssat's triple has the largest
+  quality of all triples, nor that no triple has $q\ge2$; these are
+  statements about known examples.
+\item \emph{What is known unconditionally.} The best known unconditional
+  upper bounds for $c$ in terms of $\rad(abc)$ are exponential, for instance
+  that of Stewart and Yu \cite{StewartYu}; we do not use or reprove them.
+  We also do not treat consequences of the $abc$ conjecture, the
+  function-field analogue, or the versions over number fields.
+\item \emph{Other claims of proof.} We do not assess \cite{Mochizuki} or
+  \cite{MFHMP}, nor the explicit conjecture of \cite{Baker}.
+\end{enumerate}
+
+\subsection*{Source and licence}
+The only source for the statement is the file
+\lean{AbcInequalityRationals.lean} of \cite{Release}, of which the
+statement-bearing lines are quoted in Section~\ref{sec:statement} for the
+purpose of commentary. The material available to us did not state a licence
+for the release; readers who wish to reuse the Lean text should consult the
+release itself. No proof in this paper is adapted from another text.
+
+\begin{thebibliography}{9}
+
+\bibitem{Baker}
+A.~Baker, \emph{Experiments on the $abc$-conjecture}, Publ. Math. Debrecen
+\textbf{65} (2004), 253--260.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming
+language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci.
+12699, Springer, 2021, pp.~625--635.
+
+\bibitem{Masser}
+D.~W.~Masser, \emph{Open problems}, in: Proceedings of the Symposium on
+Analytic Number Theory (W.~W.~L.~Chen, ed.), Imperial College, London, 1985.
+
+\bibitem{Mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings
+of the 9th ACM SIGPLAN International Conference on Certified Programs and
+Proofs (CPP 2020), ACM, 2020, pp.~367--381.
+
+\bibitem{Mochizuki}
+S.~Mochizuki, \emph{Inter-universal Teichm\"uller theory IV: Log-volume
+computations and set-theoretic foundations}, Publ. Res. Inst. Math. Sci.
+\textbf{57} (2021), 627--723.
+
+\bibitem{MFHMP}
+S.~Mochizuki, I.~Fesenko, Y.~Hoshi, A.~Minamide and W.~Porowski,
+\emph{Explicit estimates in inter-universal Teichm\"uller theory}, Kodai
+Math. J. \textbf{45} (2022), 175--236.
+
+\bibitem{Oesterle}
+J.~Oesterl\'e, \emph{Nouvelles approches du ``th\'eor\`eme'' de Fermat},
+S\'eminaire Bourbaki, Vol.~1987/88, Exp.~No.~694, Ast\'erisque
+\textbf{161--162} (1988), 165--186.
+
+\bibitem{Release}
+L.~Alp\"oge (with an unnamed colleague), \emph{statements\_only.tar.gz},
+a collection of $41$ Lean~4 and Mathlib statement files, including
+\texttt{AbcInequalityRationals.lean}; released December 7, 2026, as reported
+to the authors of this paper. Statements only; proofs announced, not public.
+
+\bibitem{StewartTijdeman}
+C.~L.~Stewart and R.~Tijdeman, \emph{On the Oesterl\'e--Masser conjecture},
+Monatsh. Math. \textbf{102} (1986), 251--257.
+
+\bibitem{StewartYu}
+C.~L.~Stewart and K.~Yu, \emph{On the $abc$ conjecture, II}, Duke Math. J.
+\textbf{108} (2001), 169--181.
+
+\end{thebibliography}
+
+\end{document}

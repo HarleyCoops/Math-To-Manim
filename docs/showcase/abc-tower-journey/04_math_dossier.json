@@ -1,0 +1,1776 @@
+{
+  "formulas": [
+    {
+      "id": "F01_abc_generic",
+      "act_number": 1,
+      "latex_parts": [
+        "a",
+        "+",
+        "b",
+        "=",
+        "c"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "a: the first whole number, at least 1.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "b: the second whole number, sharing no prime with a.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "c: the sum, and the number the whole film is about.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the entire raw material of the abc conjecture: three positive whole numbers with a + b = c. The Lean file states it as the hypothesis 'a + b = c' with '0 < a' and '0 < b'. Everything hard comes from asking how the primes of a, b and c relate to the size of c.",
+      "common_misreading": "A newcomer assumes a, b, c are any numbers. They are positive whole numbers, and a and b must share no prime factor. Caption it at once: 'a + b = c, with no prime in common.'",
+      "staging_notes": "World-space, floor, top-down. Colour a, b, c all coral: they are the 'matter' of the film. Operators + and = stay off-white #faf9f5."
+    },
+    {
+      "id": "F02_triple_1_8_9",
+      "act_number": 1,
+      "latex_parts": [
+        "1",
+        "+",
+        "8",
+        "=",
+        "9"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "1 has no primes at all: its island is empty.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "8 is 2 times 2 times 2: only the prime 2.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "9 is 3 times 3: only the prime 3.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The smallest interesting abc triple. 8 = 2^3 and 9 = 3^2 are consecutive prime powers, so the three numbers use only the primes 2 and 3. It returns in Acts 3, 4, 5 and 15, so its tokens must be reusable objects.",
+      "common_misreading": "That 1 needs a prime token. It has none: factorise(1) returns an empty dict, so its island is drawn empty. Do not place a '1' disc under it.",
+      "staging_notes": "Prime tokens under each number come from factorise(m): {8: {2:3}, 9: {3:2}}. Draw one olive disc per prime WITH multiplicity here (three 2-discs, two 3-discs). Act 2 shears them to one each."
+    },
+    {
+      "id": "F03_triple_3_125_128",
+      "act_number": 1,
+      "latex_parts": [
+        "3",
+        "+",
+        "125",
+        "=",
+        "128"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "3 is prime: one token.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "125 is 5 times 5 times 5.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "128 is seven 2s multiplied together.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "3 + 5^3 = 2^7. Three numbers, three different primes, one prime per number. It is a high-quality hit (q about 1.43) that returns in Act 4.",
+      "common_misreading": "That big numbers must have many primes. 128 is large but has only one distinct prime, 2. That is exactly what makes it interesting later.",
+      "staging_notes": "factorise gives {3: {3:1}, 125: {5:3}, 128: {2:7}}. Seven 2-discs under 128: keep the disc radius small enough that seven fit under the numeral."
+    },
+    {
+      "id": "F04_coprime",
+      "act_number": 1,
+      "latex_parts": [
+        "\\gcd(a,b)",
+        "=",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "gcd: the biggest number dividing both a and b.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Equal to 1 means: no prime in common.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The Lean file writes this as 'a.Coprime b', which unfolds to Nat.gcd a b = 1. Because a + b = c, any prime dividing two of a, b, c divides the third, so gcd(a,b) = 1 forces all three to be pairwise coprime. That is why three separate islands is an honest picture.",
+      "common_misreading": "That the rule is about c too and must be stated three times. One condition on a and b is enough; the sum carries it to c.",
+      "staging_notes": "Small label (font_size about 30) in olive #788c5d, placed in the empty gap between islands. The SAME olive flashes on the Lean token 'a.Coprime b' in Act 8."
+    },
+    {
+      "id": "F05_forbidden_2_2_4",
+      "act_number": 1,
+      "latex_parts": [
+        "2",
+        "+",
+        "2",
+        "=",
+        "4"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The prime 2 sits under this number.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "And under this one: a shared prime.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "And under the sum. Not allowed.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "gcd(2,2) = 2, so this is not an abc triple. Without the coprime rule the question is trivial: 2^k + 2^k = 2^(k+1) has rad = 2 for every k, so c would outrun rad without limit.",
+      "common_misreading": "That the coprime rule is a technicality. It is the rule that makes the question hard; without it the answer is an easy 'no ceiling'.",
+      "staging_notes": "Decide the 'not allowed' mark in code: show it iff math.gcd(a, b) != 1. Render in gray #b0aea5 after the mark appears, then sweep away."
+    },
+    {
+      "id": "F06_product_72",
+      "act_number": 2,
+      "latex_parts": [
+        "1 \\cdot 8 \\cdot 9",
+        "=",
+        "72",
+        "=",
+        "2^{3}",
+        "\\cdot",
+        "3^{2}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Multiply all three numbers of the triple together.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Three copies of the prime 2.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Two copies of the prime 3.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The radical is taken of the product abc, so the film first forms the product and factorises it. The Lean statement does exactly this: naturalRadical (a * b * c). The exponents 3 and 2 are what the blade of light removes.",
+      "common_misreading": "That the product 72 itself matters. It is only a container: its size is thrown away and only the list of primes {2, 3} survives.",
+      "staging_notes": "Numbers 72, exponents and bases all from factorise(1*8*9) == {2: 3, 3: 2}. The exponents (the glyphs '3' and '2' in the superscripts) are the 'dust': fade them to opacity 0 as the blade passes."
+    },
+    {
+      "id": "F07_rad_definition",
+      "act_number": 2,
+      "latex_parts": [
+        "\\operatorname{rad}(m)",
+        "=",
+        "\\prod_{p \\,\\mid\\, m}",
+        "p"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "rad of m: the radical of the number m.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Run over every prime p that divides m, once each.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Multiply those primes together. No powers.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the textbook radical: the product of the distinct primes dividing m. The Lean file's version is 'def naturalRadical (m : \u2115) : \u2115 := \u220f p \u2208 m.primeFactors, p', where m.primeFactors is the finite SET of primes of m, so each prime is counted once. The in-file Python must mirror it: radical(m) = product of the KEYS of factorise(m).",
+      "common_misreading": "That 'radical' means a square root. It does not. It means 'keep one copy of each prime'. Caption: 'rad: keep one copy of each prime, multiply.' Also: rad(1) = 1 (empty product), not 0.",
+      "staging_notes": "The whole formula in olive except '=' (off-white). p under the product sign is implicitly prime; if a subtitle is wanted use 'p prime, p divides m'. This formula is optional on screen; the disc animation carries the idea. If shown, it is the LaTeX twin of the Lean line in Act 8."
+    },
+    {
+      "id": "F08_rad_72",
+      "act_number": 2,
+      "latex_parts": [
+        "\\operatorname{rad}(72)",
+        "=",
+        "2",
+        "\\cdot",
+        "3",
+        "=",
+        "6"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The radical of 72.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "One copy of 2, however many there were.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "One copy of 3.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Multiply the survivors: 6.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "72 = 2^3 * 3^2, so its distinct primes are 2 and 3 and rad(72) = 6. The surviving discs after the blade are exactly parts 2 and 4; they fuse into part 6.",
+      "common_misreading": "That rad(72) should be close to 72. It is 6: the radical can be far smaller than the number, and that gap is the whole story.",
+      "staging_notes": "All numerals from radical(72) and sorted(factorise(72)). Olive throughout."
+    },
+    {
+      "id": "F09_product_48000",
+      "act_number": 2,
+      "latex_parts": [
+        "3 \\cdot 125 \\cdot 128",
+        "=",
+        "3",
+        "\\cdot",
+        "5^{3}",
+        "\\cdot",
+        "2^{7}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The second triple, multiplied together: 48000.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Three 5s: a column of height three.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Seven 2s: the tallest column.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "3 * 125 * 128 = 48000 = 2^7 * 3 * 5^3. Columns of heights 7, 1, 3 flatten to height one each. This is the 'footprint, not height' picture: rad sees which primes are present, not how many times.",
+      "common_misreading": "That the tall column of seven 2s contributes more to rad than the single 3. Each contributes exactly one factor.",
+      "staging_notes": "Column heights = exponents from factorise(3*125*128) == {2: 7, 3: 1, 5: 3}. The value 48000 need not be shown; if shown, compute it."
+    },
+    {
+      "id": "F10_rad_48000",
+      "act_number": 2,
+      "latex_parts": [
+        "\\operatorname{rad}(3 \\cdot 125 \\cdot 128)",
+        "=",
+        "2 \\cdot 3 \\cdot 5",
+        "=",
+        "30"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The radical of the second product.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "One 2, one 3, one 5.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Their product: 30.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Distinct primes of 48000 are 2, 3, 5, so the radical is 30. A product of 48000 collapses to 30; compare 72 collapsing to 6.",
+      "common_misreading": "That a bigger product has a bigger radical in proportion. 48000 is 667 times 72 but its radical is only 5 times larger.",
+      "staging_notes": "End-of-act tableau: the numeral 9 (coral) with 6 and 30 (olive) side by side. Note the 30 next to 9 belongs to 4 + 5 = 9 in Act 3 (rad(4*5*9) = 30 as well, since 180 = 2^2 * 3^2 * 5); the Act 2 '30' comes from 3 + 125 = 128. Both are 30 by coincidence of primes {2,3,5}. If the closing tableau says 'two radicals for the same sum 9', it must use 4+5=9 for the 30, which is Act 3's job; in Act 2 label the pair honestly as rad(1*8*9) = 6 and rad(3*125*128) = 30."
+    },
+    {
+      "id": "F11_rad_abc_symbol",
+      "act_number": 2,
+      "latex_parts": [
+        "\\operatorname{rad}",
+        "(",
+        "a",
+        "b",
+        "c",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "rad: strip the powers, keep one copy of each prime.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Applied to the product of all three numbers.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This exact symbol is the olive cast member for the rest of the film: it appears in the quality fraction, in the inequality, and as the twin of 'naturalRadical (a * b * c)'. One zoom here fixes the identity.",
+      "common_misreading": "That rad(abc) is three separate radicals. It is one radical of one product; because a, b, c are coprime it happens to equal rad(a) * rad(b) * rad(c), but the film need not say so.",
+      "staging_notes": "Entire symbol olive, including a, b, c INSIDE rad (inside the radical they are 'primes of', not 'the sum'). Zoom 2.5x, glow layer = two stroke copies (stroke_width 6 and 12, opacity 0.25 and 0.1)."
+    },
+    {
+      "id": "F12_typical_4_5_9",
+      "act_number": 3,
+      "latex_parts": [
+        "\\operatorname{rad}(4 \\cdot 5 \\cdot 9)",
+        "=",
+        "2 \\cdot 3 \\cdot 5",
+        "=",
+        "30",
+        ">",
+        "9"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The primes under 4 + 5 = 9.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Three different primes multiply to 30.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The sum is only 9. The primes win.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "4 * 5 * 9 = 180 = 2^2 * 3^2 * 5, so rad = 30 > 9. This is the typical case: it is a theorem that for any fixed bound the triples with c > rad are a vanishing proportion, though the film only shows one example and says 'usually'.",
+      "common_misreading": "That 'usually' is being proved here. One tile is an illustration, not a statistic. Keep the tag 'typical' and do not show a percentage.",
+      "staging_notes": "The comparison glyph (part 5) is chosen in code: '>' if radical(a*b*c) > c else '<'. The scale tilts by the same boolean. Part 6 (the 9) is coral."
+    },
+    {
+      "id": "F13_hit_1_8_9",
+      "act_number": 3,
+      "latex_parts": [
+        "\\operatorname{rad}(1 \\cdot 8 \\cdot 9)",
+        "=",
+        "2 \\cdot 3",
+        "=",
+        "6",
+        "<",
+        "9"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The primes under 1 + 8 = 9.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Only two primes: they multiply to 6.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The sum, 9, beats its own primes.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Same sum c = 9 as the left tile, different a and b. Here rad(72) = 6 < 9. The sum winning is the rare event the conjecture is about.",
+      "common_misreading": "That the sum 9 determines the radical. The radical depends on a and b as well: the same c gives 30 on one tile and 6 on the other.",
+      "staging_notes": "Caption for both tiles together: 'Same sum, 9. Different primes underneath.' Glow on the right tile = coral stroke copies at low opacity."
+    },
+    {
+      "id": "F14_quality",
+      "act_number": 4,
+      "latex_parts": [
+        "q",
+        "=",
+        "\\log c",
+        "\\big/",
+        "\\log",
+        "\\operatorname{rad}(abc)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "q, the quality: how far the sum beats its primes.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "log c: the length of the sum, roughly its digit count.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "log rad: the length of the radical.",
+          "identity": "structure",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "c > rad(abc) is the same as log c > log rad, i.e. q > 1. Taking logs turns 'how many times bigger' into 'what power': q is the exponent with c = rad^q. This is why the conjecture is phrased with an exponent 1 + epsilon: it says q rarely exceeds 1 + epsilon. The base of the logarithm cancels in the ratio.",
+      "common_misreading": "That q = 1.63 means 'c is 1.63 times rad'. It means c = rad to the POWER 1.63. For Reyssat, c is about 428 times rad. Caption on the zoom: 'q is a power, not a multiple.'",
+      "staging_notes": "LAYOUT: these parts are written inline (slash form) so every piece is a balanced, separately compilable fragment. If a stacked fraction is wanted (recommended for the zoom and for the Act 5 card), build it as VGroup(MathTex('\\\\log c'), Line, MathTex('\\\\log', '\\\\operatorname{rad}(abc)')) arranged DOWN; do NOT rely on glyph order inside \\frac. Colours: 'q' gold, '\\log c' coral, '\\log' off-white, 'rad(abc)' olive. The bars on the tiles are the same two quantities: coral length = k*math.log(c), olive length = k*math.log(radical(a*b*c)) with ONE shared scale k for all tiles."
+    },
+    {
+      "id": "F15_hit_condition",
+      "act_number": 4,
+      "latex_parts": [
+        "c",
+        ">",
+        "\\operatorname{rad}(abc)",
+        "\\iff",
+        "q",
+        ">",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The sum.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Its primes, one copy each, multiplied.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "A hit is exactly a triple with quality above 1.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Definition of an abc hit. Since rad(abc) >= 2 for any triple with c >= 2 (wait: rad >= 2 because abc is even or has some prime), log rad > 0 and dividing is safe. It is known that infinitely many hits exist, so hits are rare but never run out.",
+      "common_misreading": "That hits are counterexamples to something. They are not: hits are allowed. The conjecture only limits how big q can get, and how often.",
+      "staging_notes": "Optional small formula; a tile 'lights up' iff c > radical(a*b*c), evaluated in code. Minor correction to the motivation text for the composer: for every abc triple, abc >= 2 (since c >= 2), so rad(abc) >= 2 and log rad > 0."
+    },
+    {
+      "id": "F16_reyssat",
+      "act_number": 4,
+      "latex_parts": [
+        "2",
+        "+",
+        "3^{10} \\cdot 109",
+        "=",
+        "23^{5}",
+        "=",
+        "6436343"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "a is just 2.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "b is ten 3s times 109: that is 6436341.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "c is five 23s: a pure fifth power.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Found by Eric Reyssat in 1987; it is the highest-quality abc triple known. 3^10 = 59049, 59049 * 109 = 6436341, plus 2 is 6436343 = 23^5. The scene must assert 2 + 3**10 * 109 == 23**5 before drawing it.",
+      "common_misreading": "That 'record' means 'largest numbers'. It means largest q. Far larger triples are known with smaller q. Tag wording: 'highest quality known', not 'biggest'.",
+      "staging_notes": "Numerals 6436341 and 6436343 from Python ints. 'record' tag in gold. Attribution 'Reyssat, 1987' in gray, font_size 24, if space allows."
+    },
+    {
+      "id": "F17_reyssat_rad",
+      "act_number": 4,
+      "latex_parts": [
+        "\\operatorname{rad}",
+        "=",
+        "2 \\cdot 3 \\cdot 23 \\cdot 109",
+        "=",
+        "15042"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The radical of Reyssat's triple.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Only four primes survive the blade.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "A seven-digit sum over a five-digit radical.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "abc = 2 * 3^10 * 109 * 23^5, so the distinct primes are 2, 3, 23, 109 and rad = 15042. Then q = log 6436343 / log 15042 = 1.62991..., shown as 1.63.",
+      "common_misreading": "That q = 1.63 is close to a proven limit. No limit is proven. 1.63 is simply the largest value anyone has found.",
+      "staging_notes": "Primes list from sorted(factorise(2 * 3**10 * 109 * 23**5)); 15042 from radical(...). Build the '2 \\cdot 3 \\cdot 23 \\cdot 109' string with ' \\\\cdot '.join(map(str, primes))."
+    },
+    {
+      "id": "F18_digits_ruler",
+      "act_number": 4,
+      "latex_parts": [
+        "2^{10}",
+        "=",
+        "1024",
+        "\\qquad",
+        "\\text{digits of } 2^{k}",
+        "\\approx",
+        "0.3",
+        "\\, k"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Ten 2s multiplied together.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "1024: a four-digit number.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Each doubling adds about 0.3 of a digit.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The exact rule is digits(2^k) = floor(k * log10(2)) + 1, with log10(2) = 0.30103. So every ten doublings add about three digits. This makes 'log' readable as 'length in digits' and is the ruler reused on the tower in Acts 13 and 14.",
+      "common_misreading": "That 0.3 * 10 = 3 contradicts '4 digits'. The rule is floor(0.3 * k) + 1: three and a bit, rounded down, plus one. Say 'about' in the caption.",
+      "staging_notes": "0.3 must be produced as round(math.log10(2), 1); the bracket text '4 digits' from len(str(2**10)). The 2 in 2^10 is gold: it is the same 2 the tower is built from. If the '\\qquad' part gives trouble, split into two MathTex objects (parts 0-2 and parts 4-7)."
+    },
+    {
+      "id": "F19_quality_card",
+      "act_number": 5,
+      "latex_parts": [
+        "q",
+        "=",
+        "\\log c",
+        "\\big/",
+        "\\log",
+        "\\operatorname{rad}(abc)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The height of each spark on the ruler.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Length of the sum.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Length of its radical.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Same formula as F14, now on a fixed-in-frame card with a dark plate over the first 3D set piece. The spark heights are z = s * quality(a, b, c) for one scale s; the ruler ticks are computed from the same s.",
+      "common_misreading": "That five rising sparks show a trend toward infinity or toward a wall. Five hand-picked examples show neither. The film says so: 'Nobody has seen a ceiling from below.'",
+      "staging_notes": "Card only (add_fixed_in_frame_mobjects is allowed here because nothing zooms into it). The dashed plane with '?' carries the word 'schematic' and has NO tick on the ruler. HONESTY NOTE for the composer: the sparks were introduced in rising order because the film sorted them, not because q rises with c in general; do not animate them 'climbing over time'. A ruler tick at q = 1 labelled 'sum = primes' is honest and useful."
+    },
+    {
+      "id": "F20_inequality_shape",
+      "act_number": 6,
+      "latex_parts": [
+        "c",
+        "\\le",
+        "K",
+        "\\cdot",
+        "\\operatorname{rad}(abc)",
+        "^{1+\\varepsilon}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "c: the sum.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Is at most: this is the ceiling.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "K: a fixed number that sets how much slack is allowed.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "rad(abc): one copy of each prime, multiplied.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The power: a little more than the first power.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "A ceiling on q cannot be 'q <= 1' (hits exist) and the film does not claim 'q < 2'. The standard shape allows the power 1 + epsilon for a small epsilon, and a constant K to absorb the finitely many worst offenders. In log form it reads log c <= log K + (1 + epsilon) * log rad, so q <= (1 + epsilon) + log K / log rad: the slack from K fades as rad grows.",
+      "common_misreading": "That epsilon can be set to 0. It cannot: c <= K * rad(abc) is known to be FALSE for every K (there are triples that beat any fixed multiple). The 'little more' is essential. Caption on the exponent zoom: 'a little more than the first power: never exactly the first.'",
+      "staging_notes": "World-space on the floor, top-down. Colours: c coral, K gold, rad(abc) olive, exponent blue; '\\le' and '\\cdot' off-white. Part 5 is a bare superscript fragment '^{1+\\varepsilon}': it is balanced and Manim compiles it; it has 3 glyphs (1, +, epsilon). K is deliberately NOT zoomed in this act. Tether metaphor: tether length drawn = s * (1 + eps_demo) * log(rad) with a stated demo epsilon; label the balloon picture 'schematic'."
+    },
+    {
+      "id": "F21_classical_abc",
+      "act_number": 7,
+      "latex_parts": [
+        "\\forall\\, \\varepsilon > 0",
+        "\\;\\; \\exists\\, K_{\\varepsilon}",
+        "\\;:\\;",
+        "c",
+        "\\le",
+        "K_{\\varepsilon}",
+        "\\cdot",
+        "\\operatorname{rad}(abc)",
+        "^{1+\\varepsilon}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "For every epsilon above zero, however small.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Some constant exists. That is all it says.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "K epsilon: unnamed, and allowed to depend on epsilon.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the abc conjecture of Masser and Oesterle (1985): for each epsilon > 0 there is a constant K_epsilon with c <= K_epsilon * rad(abc)^(1+epsilon) for all coprime triples. It is a pure existence statement; it gives no formula, no bound and no algorithm for K_epsilon.",
+      "common_misreading": "That 'a constant exists' means someone knows it. Existence and knowledge are different: the conjecture would be true even if nobody could ever write K down. Second misreading: that there is one K for all epsilon. There is one per epsilon, and it must grow as epsilon shrinks.",
+      "staging_notes": "The on-floor line keeps F20's layout; only K changes to K_epsilon rendered in GRAY #b0aea5 with a soft pulsing blur (the letter loses its gold while it is unknown, and regains gold in Act 10: that colour change IS the story). The quantifier prefix (parts 0-2) may be shown small above the line or left to the caption 'For each epsilon, a constant exists. That is all it says.' Attribution text: 'Masser and Oesterl\u00e9, 1985' (use the accented \u00e9 in Text if the font has it). Decade ticks 1985, 1995, 2005, 2015 computed as [1985 + 10*i for i in range(4)]. 'Forty years' = 2026 - 1985 = 41; say 'forty'."
+    },
+    {
+      "id": "F22_lean_rad_twin",
+      "act_number": 8,
+      "latex_parts": [
+        "\\operatorname{rad}(m)",
+        "=",
+        "\\prod_{p \\,\\mid\\, m}",
+        "p"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "naturalRadical m is our rad of m.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "m.primeFactors: the set of primes of m, each once.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "LaTeX twin of line 15 of the file: 'def naturalRadical (m : \u2115) : \u2115 := \u220f p \u2208 m.primeFactors, p'. Nat.primeFactors is a Finset, so there are no repeats: this is exactly the radical of Act 2.",
+      "common_misreading": "That the Lean symbol \u220f over 'primeFactors' multiplies primes with multiplicity and gives back m. It does not: primeFactors is a set.",
+      "staging_notes": "Translation ribbon flies from the Lean token 'naturalRadical' (olive) to this formula (olive). Caption: 'this is rad'."
+    },
+    {
+      "id": "F23_lean_hypotheses_twin",
+      "act_number": 8,
+      "latex_parts": [
+        "0 < a",
+        ",\\;\\;",
+        "0 < b",
+        ",\\;\\;",
+        "\\gcd(a,b) = 1",
+        ",\\;\\;",
+        "a + b = c"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "a is a positive whole number.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "So is b.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "a.Coprime b: no prime in common. We saw this in Act 1.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "And they add up to c.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Twins of the four hypotheses on line 18: '0 < a \u2192 0 < b \u2192 a.Coprime b \u2192 a + b = c \u2192 ...'. In Lean each arrow reads 'if ... then'; a chain of arrows is a list of assumptions followed by one conclusion. The leading '\u2200 a b c : \u2115' reads 'for every a, b, c'.",
+      "common_misreading": "That the arrows are steps of a proof or 'implies, implies, implies' in sequence. They are a list of assumptions. Caption: 'if all four hold, then...'.",
+      "staging_notes": "Each twin ticks on as its Lean token lights: '0 < a' and '0 < b' coral, 'a.Coprime b' flashes OLIVE (same olive as the 'gcd = 1' label of Act 1), 'a + b = c' coral. Separator parts (1, 3, 5) off-white."
+    },
+    {
+      "id": "F24_lean_inequality_twin",
+      "act_number": 8,
+      "latex_parts": [
+        "c",
+        "\\le",
+        "K",
+        "\\cdot",
+        "\\operatorname{rad}(abc)",
+        "^{1+\\varepsilon}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "(c : \u211d): the sum, read as a real number.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "K: one fixed constant, an input of the definition.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "naturalRadical (a * b * c): rad of abc.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "^ (1 + \u03b5): the power, a little above one.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Twin of the conclusion on line 18: '(c : \u211d) \u2264 K * (naturalRadical (a * b * c) : \u211d) ^ (1 + \u03b5)'. The definition 'NaturalInequalityAt (\u03b5 K : \u211d) : Prop' packages 'the inequality holds for ALL coprime triples, for this one \u03b5 and this one K'. The casts ': \u211d' only say 'treat this whole number as a real number' so that a fractional power makes sense.",
+      "common_misreading": "That NaturalInequalityAt asserts the inequality is true. It is a 'Prop': a statement that may be true or false depending on \u03b5 and K. For example NaturalInequalityAt 0 1 is false.",
+      "staging_notes": "Identical glyph layout to F20 so the viewer recognises it instantly. Caption: 'the inequality, for one epsilon and one K'."
+    },
+    {
+      "id": "F25_lean_abc_inequality_twin",
+      "act_number": 8,
+      "latex_parts": [
+        "\\forall\\, n \\in \\mathbb{N}",
+        "\\;:\\;",
+        "\\varepsilon",
+        "=",
+        "\\tfrac{1}{n+1}",
+        ",\\quad",
+        "K",
+        "=",
+        "\\operatorname{tower}(3,\\; 12n+90)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "For every whole number n: 0, 1, 2, and so on.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Epsilon is one over n plus one: 1, a half, a third...",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "Where K belongs, the file writes: tower 3 of 12n + 90.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Twin of line 40: 'def AbcInequality : Prop := \u2200 n : \u2115, NaturalInequalityAt (1 / (n + 1)) (tower 3 (12 * n + 90) : \u2115)'. It plugs a specific \u03b5 and a specific K into the definition above, once for every n. The slot where the classical statement says 'some K' is filled by an explicit expression.",
+      "common_misreading": "That '1 / (n + 1)' is whole-number division (which would be 0 for n >= 1). The slot expects a real number, so Lean reads it as the real fraction 1/(n+1). Also: 'def ... : Prop' DEFINES the claim; it does not prove it.",
+      "staging_notes": "The camera STOPS at line 40. Gold glow on the Lean substring 'tower 3 (12 * n + 90)'. The film must not scroll to line 49 in this act. In the twin, part 8 is gold; inside it the summit '12n+90' may be tinted blue only from Act 10 on (when the tower is typeset); here keep part 8 uniformly gold because it is 'not yet explained'."
+    },
+    {
+      "id": "F26_tower_base",
+      "act_number": 9,
+      "latex_parts": [
+        "\\operatorname{tower}(0,\\, x)",
+        "=",
+        "x"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A tower of height zero.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Is just x itself: nothing stacked yet.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Twin of line 29: '| 0, x => x'. The base case of the recursion on the height h.",
+      "common_misreading": "That height zero means the value is 0 or 1. It means 'no twos yet': the value is x.",
+      "staging_notes": "x is blue (it is the top exponent, the slot that 12n+90 will fill). 'tower' gold. Counter text 'h = 0'."
+    },
+    {
+      "id": "F27_tower_step",
+      "act_number": 9,
+      "latex_parts": [
+        "\\operatorname{tower}(h+1,\\, x)",
+        "=",
+        "2^{\\operatorname{tower}(h,\\, x)}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "One storey taller.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Means: 2 to the power of the tower so far.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Twin of line 30: '| h + 1, x => 2 ^ tower h x'. In Lean, function application binds tighter than ^, so this is 2 ^ (tower h x). Each step slides a new 2 UNDER the existing tower, which is why the film's slab slides underneath and lifts.",
+      "common_misreading": "That each step multiplies by 2 or squares. Each step puts the whole previous value in the EXPONENT of a new 2. Growth per storey is exponential, not doubling.",
+      "staging_notes": "Storey values as separate MathTex, all balanced: 'x', '2^{x}', '2^{2^{x}}', '2^{2^{2^{x}}}'. Counter h from range(4). Slabs gold, the x block blue."
+    },
+    {
+      "id": "F28_tower_three",
+      "act_number": 9,
+      "latex_parts": [
+        "\\operatorname{tower}(3,\\, x)",
+        "=",
+        "2^{2^{2^{x}}}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "tower 3: three twos, stacked.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Read from the top down: 2 to the x first, then up through each 2.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Unfold the recursion three times: tower 3 x = 2^(tower 2 x) = 2^(2^(tower 1 x)) = 2^(2^(2^(tower 0 x))) = 2^(2^(2^x)). A stack of exponents is always evaluated from the top: first 2^x, then 2 to that, then 2 to that.",
+      "common_misreading": "That 2^2^2^x means ((2^2)^2)^x = 16^x. It does not. Evaluated bottom-up it would be tiny by comparison. Caption: 'A tower is read from the top down.'",
+      "staging_notes": "GLYPH ADDRESSES inside part 2 (a nested tower cannot be split into balanced fragments, so address it by glyph): part2[0] = bottom 2, part2[1] = middle 2, part2[2] = top 2, part2[3] = x. Assert len(part2) == 4 in the scene. Colours: three 2s gold, x blue. Do NOT split as '2^{', '2^{', ... : unbalanced fragments are fragile."
+    },
+    {
+      "id": "F29_inequality_named",
+      "act_number": 10,
+      "latex_parts": [
+        "c",
+        "\\le",
+        "K_{n}",
+        "\\cdot",
+        "\\operatorname{rad}(abc)",
+        "^{1+\\frac{1}{n+1}}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The sum.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "K sub n: no longer 'some constant'. It has a formula.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The radical, as before.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The power is now 1 plus one over n plus one.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Substituting \u03b5 = 1/(n+1) and K = tower 3 (12n+90) into the definition gives this line, one for every n. Compared with the classical statement, 'there exists K_\u03b5' has been replaced by a written-out value. That replacement is the entire news of the file.",
+      "common_misreading": "That naming the constant proves the inequality. It only makes the claim sharper and, in principle, checkable. Caption: 'This is the claim. Not yet the proof.'",
+      "staging_notes": "The gray blurred K_epsilon of Act 7 condenses into gold K_n (two glow stroke copies behind). Part 5 has glyphs: 1, +, 1 (numerator), fraction bar, n, +, 1 in an order that is NOT guaranteed; colour the whole part blue and do not address inside it. If n must be individually highlighted in the exponent, build the exponent as its own small MathTex('1+', '\\\\tfrac{1}{n+1}') positioned at the superscript location."
+    },
+    {
+      "id": "F30_K_n_definition",
+      "act_number": 10,
+      "latex_parts": [
+        "K_{n}",
+        "=",
+        "2^{2^{2^{12n+90}}}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The constant, for the n-th version of the claim.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Three stacked twos with 12n + 90 on top.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "tower 3 (12n + 90) unfolded with F28, x replaced by 12n + 90. The file casts it from \u2115 to \u211d; it is an ordinary (astronomically large) whole number. The file offers no explanation for the 12 or the 90; presumably they fall out of the unpublished proof.",
+      "common_misreading": "That 12n + 90 is the constant. It is only the number at the very top of the tower; the constant is three exponentials above it.",
+      "staging_notes": "GLYPH ADDRESSES inside part 2: [0] bottom 2, [1] middle 2, [2] top 2, [3:5] = '12', [5] = 'n', [6] = '+', [7:9] = '90'. Assert len(part2) == 9. Colours: 2s gold; the whole summit '12n+90' blue (see color_identity: everything the dial n controls is blue). Zoom 2.5x into part 2, then pull back to zoom 1. Thin gold line from K_n in F29 to this definition."
+    },
+    {
+      "id": "F31_dial_epsilon",
+      "act_number": 11,
+      "latex_parts": [
+        "\\varepsilon_{n}",
+        "=",
+        "\\frac{1}{n+1}",
+        "\\qquad",
+        "\\text{top}(n)",
+        "=",
+        "12n+90"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The slack in the power, for dial setting n.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "1, then a half, then a third: shrinking toward zero.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The number on top of the tower: 90, 102, 114...",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Both come straight from line 40 of the file. In code: eps(n) = Fraction(1, n + 1), top(n) = 12 * n + 90. As n rises the exponent 1 + eps(n) falls toward 1 (2, 3/2, 4/3, ...) while the tower's summit rises by 12 each step, which multiplies the HEIGHT of an already unwritable number.",
+      "common_misreading": "That a bigger n gives a 'better' or 'stronger' claim outright. It is a trade: a tighter power, paid for with a vastly larger constant. No single n makes the others redundant in an obvious way.",
+      "staging_notes": "Dial detents n in range(3). Exponent display: 1 + Fraction(1, n+1) gives Fraction(2,1), Fraction(3,2), Fraction(4,3); render as '2', '\\\\tfrac{3}{2}', '\\\\tfrac{4}{3}' via a small helper frac_tex(Fraction). Summit display from top(n): 90, 102, 114. Both blue. If '\\qquad' is awkward, split into two MathTex."
+    },
+    {
+      "id": "F32_epsilon_coverage",
+      "act_number": 11,
+      "latex_parts": [
+        "\\text{given } \\varepsilon > 0",
+        ":\\quad",
+        "n",
+        "=",
+        "\\left\\lceil \\tfrac{1}{\\varepsilon} \\right\\rceil - 1",
+        "\\;\\Rightarrow\\;",
+        "\\tfrac{1}{n+1}",
+        "\\le",
+        "\\varepsilon"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Pick any epsilon you like, however small.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Some mark one over n plus one sits at or below it.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The file only states the inequality for \u03b5 = 1, 1/2, 1/3, ... but that covers every \u03b5 > 0: choose n with 1/(n+1) <= \u03b5. Because rad >= 1, rad^(1 + 1/(n+1)) <= rad^(1+\u03b5), so the n-th claim implies the inequality for \u03b5 with the same constant K_n. Hence the file's statement implies the classical conjecture, with explicit constants.",
+      "common_misreading": "That the claim skips the epsilons between the marks, such as 0.4. It does not: 0.4 is covered by the mark at 1/3.",
+      "staging_notes": "NOT shown as a formula on screen (the act says 'no derivation on screen'); it is supplied so the picture is computed correctly. In code: n_for(eps) = math.ceil(1/eps) - 1; the lit mark is at Fraction(1, n_for(eps) + 1), which is the nearest mark at or to the LEFT of the arrow. Marks drawn for n in range(N) at x = L * 1/(n+1); choose N about 12 and label the crowding near 0 with an ellipsis. Caption: 'Any epsilon > 0 is covered: pick n with 1/(n+1) below it.' (13 words.)"
+    },
+    {
+      "id": "F33_showcase_n0",
+      "act_number": 11,
+      "latex_parts": [
+        "c",
+        "\\le",
+        "K_{0}",
+        "\\cdot",
+        "\\operatorname{rad}(abc)",
+        "^{2}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The sum.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "K zero: the constant when the dial sits at n = 0.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "At n = 0 the power is exactly 2: the radical squared.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Set n = 0: \u03b5 = 1/(0+1) = 1, so the exponent is 1 + 1 = 2, and the summit is 12*0 + 90 = 90. This is the simplest member of the family and the one the film dives into.",
+      "common_misreading": "That the n = 0 case is easy or already known. It is not: even 'c < rad(abc)^2 for all triples' (K = 1) is an open conjecture, and no explicit K for exponent 2 has a public proof.",
+      "staging_notes": "The '2' in part 5 is computed as 1 + Fraction(1, 0 + 1) and is blue. K_0 gold with glow."
+    },
+    {
+      "id": "F34_K0_definition",
+      "act_number": 11,
+      "latex_parts": [
+        "K_{0}",
+        "=",
+        "2^{2^{2^{90}}}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The constant at n = 0.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Three twos, and on top of them, 90.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "tower 3 (12*0 + 90) = tower 3 90 = 2^(2^(2^90)). Evaluate from the top: 2^90 is a 28-digit number; 2 to that power has about 3.7 * 10^26 digits; 2 to THAT power is K_0.",
+      "common_misreading": "That 2^2^2^90 is roughly 2^360 or 8^90. Multiplying the levels together is the bottom-up misreading. The true value is beyond any physical notation.",
+      "staging_notes": "GLYPH ADDRESSES inside part 2: [0] bottom 2, [1] middle 2, [2] top 2, [3:5] = '90'. Assert len(part2) == 5. Twos gold, 90 blue. The string '90' is str(top(0)). This object is reused by Acts 12, 15 and 18; in Act 12 it is the floor formula the camera dives into and that extrudes into three storeys."
+    },
+    {
+      "id": "F35_summit_90",
+      "act_number": 12,
+      "latex_parts": [
+        "K_{0}",
+        "=",
+        "2^{2^{2^{90}}}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The letter opens like a door onto its definition.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "It all rests on 90.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Same formula as F34, now the object of the big zoom. The camera climbs glyph [0], [1], [2] (h = 1, 2, 3 on the counter, echoing Act 9) and arrives at glyphs [3:5], the 90. The file gives no reason for 90; the film says so.",
+      "common_misreading": "That the bottom 2 is the 'first' storey. Evaluation starts at the top: the 90 and the top 2 form storey one (2^90). The camera climbs the page bottom-to-top, but the arithmetic runs top-to-bottom. Acts 13 and 14 number storeys by evaluation order: storey one = 2^90, storey two = 2^(2^90), storey three = K_0.",
+      "staging_notes": "3D tower: three gold slabs with a small blue '90' block on the summit. Label 'schematic: not to scale, nothing could be' (gray, fixed-in-frame or billboarded). Captions in order: 'It all rests on 90.' then 'The file does not tell us why 90.' Keep total drawn height <= about 8 units so everything stays within 20 units of frame centre along the view axis. Counter 'h = 1, 2, 3' counts twos passed, matching tower h."
+    },
+    {
+      "id": "F36_storey_one",
+      "act_number": 13,
+      "latex_parts": [
+        "2^{90}",
+        "=",
+        "1237940039285380274899124224"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Storey one: 2 multiplied by itself 90 times.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "A 28-digit number you can still read.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "2^90 = (2^10)^9 = 1024^9, about 1.24 * 10^27 (roughly 1.2 octillion). It is the last level of K_0 that can be written out. The digit ruler from Act 4 checks it: 90 * log10(2) = 27.09, so floor(27.09) + 1 = 28 digits.",
+      "common_misreading": "That 28 digits is already 'the big number'. It is only the EXPONENT of the next storey.",
+      "staging_notes": "Card (fixed-in-frame, dark plate) shows only part 0, '2^{90}' (2 gold, 90 blue; build as MathTex('2', '^{90}')). The 28-digit integer is NOT typed: digits = str(2**90), laid on the floor in world space as one row of single-character mobjects (monospace Text or MathTex per digit) with LaggedStart; bracket label f'{len(str(2**90))} digits'. Ruler check line as a caption-sized MathTex built from computed values: ['0.3', '\\\\times', '90', '\\\\approx', '27', '\\\\;\\\\Rightarrow\\\\;', '28 \\\\text{ digits}'] where 27 = round(round(math.log10(2), 1) * 90) and 28 = len(str(2**90)). Digits off-white with a faint gold tint is acceptable; they are a value of the gold tower."
+    },
+    {
+      "id": "F37_storey_two_digits",
+      "act_number": 14,
+      "latex_parts": [
+        "2^{2^{90}}",
+        "\\text{ has about }",
+        "3.7 \\times 10^{26}",
+        "\\text{ digits}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Storey two: 2 raised to that 28-digit number.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Its digit count alone is a 27-digit number.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "digits(2^N) = floor(N * log10 2) + 1 with N = 2^90. N * log10(2) = 1.23794...e27 * 0.30103... = 3.7266 * 10^26. So merely writing 2^(2^90) would take about 373 septillion digits.",
+      "common_misreading": "That '3.7 * 10^26' is the number itself. It is only how many digits the number has. The number is about 10^(3.7 * 10^26).",
+      "staging_notes": "Part 2 must be generated, not typed: from decimal import Decimal, getcontext; getcontext().prec = 60; D1 = int(Decimal(2**90) * Decimal(2).log10()) + 1; s = str(D1); mantissa = f'{s[0]}.{s[1]}'; exponent = len(s) - 1; tex = f'{mantissa} \\\\times 10^{{{exponent}}}'. Expected D1 is about 3.7266e26 (a 27-digit int), giving '3.7 \\\\times 10^{26}'. Truncation vs rounding both give 3.7 here. Never use float(2**90)*math.log10(2) for the displayed digits beyond 2 significant figures. Part 0 glyphs: [0] 2, [1] 2, [2:4] 90. Comparison caption (optional): 'more digits than stars in the observable universe' (stars are estimated at 10^22 to 10^24; say 'estimated' if words allow). The digit ribbon is labelled 'schematic'."
+    },
+    {
+      "id": "F38_K0_digit_count",
+      "act_number": 14,
+      "latex_parts": [
+        "K_{0}",
+        "=",
+        "2^{2^{2^{90}}}",
+        ":\\quad",
+        "\\text{its digit count has about }",
+        "3.7 \\times 10^{26}",
+        "\\text{ digits}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The whole constant.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "We cannot even write how many digits it has.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "digits(K_0) is about 2^(2^90) * log10(2), a number whose own length is floor(2^90 * log10 2 + log10(log10 2)) + 1. The correction log10(log10 2) = -0.52 changes the count by at most one, so the digit count of K_0 has D1 or D1 - 1 digits: about 3.7 * 10^26 either way. In symbols: log10(log10 K_0) = 2^90 * log10(2) + log10(log10(2)), about 3.7 * 10^26.",
+      "common_misreading": "That K_0 has 3.7 * 10^26 digits. No: that is storey two. K_0's digit COUNT is a number that itself has 3.7 * 10^26 digits. Two captions, replaced in turn, keep the levels apart: 'We cannot write K_0.' then 'We cannot even write how many digits it has: that count has 3.7 \u00d7 10^26 digits.' (The second is 16 words; trim to 'Even its digit count cannot be written: that count has 3.7 \u00d7 10^26 digits.' = 13 words.)",
+      "staging_notes": "Part 5 reuses the SAME computed string as F37 part 2 (same variable), with the word 'about' doing honest work for the possible off-by-one. Part 2 glyph addresses as in F34. 'Every atom in the universe' (about 10^80 atoms) may be used ONLY about K_0's own digits (10^(3.7e26) digits needed, versus 10^80 atoms), never about the digit count. If the card is too wide, drop parts 0-3 to a first line and parts 4-6 to a second line inside the same plate."
+    },
+    {
+      "id": "F39_triple_log_scale",
+      "act_number": 15,
+      "latex_parts": [
+        "h(x)",
+        "=",
+        "\\log_{2}",
+        "\\log_{2}",
+        "\\log_{2}",
+        "x"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Height on this drawing: a log of a log of a log.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Each log undoes one storey of the tower.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Any number we want to place: a sum c, or K itself.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Three base-2 logarithms peel off the three twos, so h(K_0) = 90 exactly, and h(K_n) = 12n + 90. On the same axis Reyssat's c = 6436343 sits at h = 2.17 and c = 9 at h = 0.73. This is the only scale on which K_0 and the film's triples fit in one picture, and it must be named on screen because it compresses unimaginably.",
+      "common_misreading": "That '2 percent of the way up' means c is 2 percent of K. On a log-log-log axis, 2 percent of the height is still infinitesimal in ordinary terms. The caption must name the scale: 'On a log-log-log scale: the record triple reaches about 2 percent of the way up.'",
+      "staging_notes": "def h(x): return math.log2(math.log2(math.log2(x))) (valid for x > 2; all film values of c are >= 9). Spark heights z = s * h(c) for c in [9, 32, 128, 2401, 6436343]; gold plane at z = s * top(0) = s * 90 with s chosen so 90*s fits (e.g. s = 0.08 gives 7.2 units). Percent shown = round(100 * h(23**5) / top(0)) which evaluates to 2. Do not use the word 'vanishing'. Axis label text: 'log2 log2 log2 scale'. Sparks coral, plane gold."
+    },
+    {
+      "id": "F40_automatic_below_K",
+      "act_number": 15,
+      "latex_parts": [
+        "c \\le K",
+        "\\;\\text{ and }\\;",
+        "\\operatorname{rad}(abc) \\ge 1",
+        "\\;\\Longrightarrow\\;",
+        "c",
+        "\\le",
+        "K",
+        "\\cdot",
+        "\\operatorname{rad}(abc)",
+        "^{1+\\varepsilon}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "If the sum is below K to begin with...",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "...and the radical is at least 1, which it always is...",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "...then the inequality holds for free.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "rad(abc) >= 1 for positive integers, so rad^(1+\u03b5) >= 1 and K * rad^(1+\u03b5) >= K >= c. Therefore every triple with c <= K_n satisfies the n-th inequality with no content at all. The claim only bites for sums ABOVE K_n, and no computer can enumerate triples of that size, so no computation can confirm or refute it.",
+      "common_misreading": "That checking millions of triples by computer supports the claim. It cannot: every triple a computer can hold is far below K, where the inequality is automatic. Evidence here can only be a proof.",
+      "staging_notes": "Optional on-floor line or fixed card (font small); the two replaced captions carry it: 'Every triple ever computed lives down here. The claim is about everything above.' (13 words) then 'Below K the inequality is automatic. No computer check can confirm or refute it.' (14 words). Mixed-colour parts: part 0 contains both c (coral) and K (gold); if exact colouring is wanted, split it as 'c', '\\\\le', 'K'. Optional aside, worded exactly: 'Among known examples, none has q of 2 or more.'"
+    },
+    {
+      "id": "F41_sorry_line",
+      "act_number": 16,
+      "latex_parts": [
+        "\\text{theorem}",
+        "\\;:\\;",
+        "\\text{Statement}",
+        "\\;:=\\;",
+        "\\texttt{sorry}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "theorem: 'I assert this is true.'",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Statement: the abc claim with its tower constant.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "sorry: Lean's word for a proof not supplied.",
+          "identity": "structure",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Line 49 of the file reads 'theorem statement : Statement := sorry', where line 46-47 define Statement as AbcStatement.AbcInequality. After ':=' Lean expects the proof. 'sorry' is a built-in placeholder that lets the file compile with a warning; it marks a gap and proves nothing.",
+      "common_misreading": "That 'sorry' is an apology, an error, or a sign of bad faith. It is a neutral technical keyword and is standard practice in a statements-only release. The opposite misreading is just as wrong: that because the file compiles, the theorem is checked. Lean checked that the sentence is well-formed, not that it is true.",
+      "staging_notes": "The on-screen object is the Lean line itself in monospace Text, verbatim: 'theorem statement : Statement := sorry'; this LaTeX twin is optional. Colour 'sorry' in sober gray #b0aea5 brightened to off-white for the zoom (no coral, no red: no alarm). FACT CHECK FOR STAGING: 'sorry' is the last word of the THEOREM and of the last substantive line (line 49 of 51). The file's literal final line is 'end AbcInequalityRationals' (line 51), which closes the namespace. So the headline 'The file ends with one word: sorry.' is true in spirit but not to the character. Preferred honest wordings: headline 'The theorem ends with one word: sorry.' or keep the headline and draw line 51 dim with the caption unchanged; and in the pull-back say 'the last word of the theorem'. The empty rectangle is labelled 'proof goes here' and never fills."
+    },
+    {
+      "id": "F42_status_count",
+      "act_number": 17,
+      "latex_parts": [
+        "1",
+        "\\text{ of }",
+        "41"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The one file this film read.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Forty-one statement files were posted together.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "No new mathematics in this act; the only numerals are the counts. 41 must be len(tablets) of the list that draws the amphitheatre, and 40 = len(tablets) - 1 the dim ones. The three-rung ladder is logical, not numerical: STATED (well-formed, type-checks) does not imply PROVED (a proof exists and is public) which does not imply VERIFIED (a machine or the community has checked that proof).",
+      "common_misreading": "That 'written in Lean' means 'verified by Lean'. Lean verifies proofs; here it was given none. Caption: 'Lean checked the grammar of the claim. Not its truth.'",
+      "staging_notes": "Optional tiny label near the lit tablet; the fixed card text is plain Text, not LaTeX. The provenance facts on the card (41 files, statements_only.tar.gz, Levent Alpoge, Dec 7 2026, unnamed colleague, heavy use of Claude, proofs announced but not public) come from the upstream brief; the Math Director has verified the CONTENT of AbcInequalityRationals.lean against the repository copy but has NOT independently verified the provenance claims. Keep them worded as reported. Never show the words 'solved', 'verified theorem' or 'Lean-checked proof'."
+    },
+    {
+      "id": "F43_final_card",
+      "act_number": 18,
+      "latex_parts": [
+        "c",
+        "\\le",
+        "2^{2^{2^{90}}}",
+        "\\cdot",
+        "\\operatorname{rad}(abc)",
+        "^{2}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The sum.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The constant, written down: three twos and a 90.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Its primes, one copy each.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Squared: the n = 0 version of the claim.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "F33 with K_0 replaced by its definition F34. It is the n = 0 instance of the file's statement: for all coprime positive a + b = c, c <= 2^(2^(2^90)) * rad(abc)^2. The full statement is the whole family over n; the card shows one member and the words must not suggest it is the whole claim.",
+      "common_misreading": "That this line is now a theorem. The card must carry its status in the same breath: 'Stated in Lean. Announced, not yet public.' And the last caption: 'This film shows what is claimed. It does not show that it holds.'",
+      "staging_notes": "Final headline card: this is the one place a formula appears at headline scale. Part 2 glyph addresses: [0],[1],[2] gold twos, [3:5] the blue 90; assert len == 5. Gold K-tower and blue 90 must stay findable in the last frame: give the 90 one glow copy. Under the formula, plain Text lines: 'Stated in Lean.' and 'Announced, not yet public.' The three recap captions, replaced in turn: 'The shape: the sum cannot outrun its primes by much.' / 'The new thing: the constant is written down.' / 'The status: stated in Lean, not yet proved in public.' Line-count wording: see numbers.lean_file_line_count."
+    }
+  ],
+  "color_identity": {
+    "_rule": "Colour is the cast list. Four identities only, plus two neutrals that are NOT cast members (off-white #faf9f5 for operators and plain numerals in transit; gray #b0aea5 for the unknown, the unread and the unproved). A symbol never changes identity; the only deliberate colour EVENT in the film is K turning from gray (unknown, Act 7) to gold (named, Act 10).",
+    "a": {
+      "identity": "matter",
+      "hex": "#d97757",
+      "note": "Coral. The numbers of the triple are the film's matter. Also the numerals 1, 8, 9, 3, 125, 128, 4, 5, 2, 2400, 2401, 6436341, 6436343 when they stand as a, b or c."
+    },
+    "b": {
+      "identity": "matter",
+      "hex": "#d97757",
+      "note": "Coral, as a."
+    },
+    "c": {
+      "identity": "matter",
+      "hex": "#d97757",
+      "note": "Coral. THE protagonist: the sum. Coral bars (log c), coral sparks on the q ruler and at the foot of the tower, the coral balloon on the tether."
+    },
+    "\\log c": {
+      "identity": "matter",
+      "hex": "#d97757",
+      "note": "Coral: the length of the sum. The word 'log' itself may be off-white when it stands alone as a separate part."
+    },
+    "\\operatorname{rad}": {
+      "identity": "structure",
+      "hex": "#788c5d",
+      "note": "Olive. Fixed by the Act 2 zoom. Includes the (abc) inside it, the Lean token 'naturalRadical', the olive bars (log rad), and the tether whose length is rad^(1+eps)."
+    },
+    "p (primes, prime discs)": {
+      "identity": "structure",
+      "hex": "#788c5d",
+      "note": "Olive discs, one fixed radius per prime for the whole film (radius from a dict keyed by prime, e.g. r = 0.16 + 0.03*log(p), computed). 'm.primeFactors' in Lean is olive."
+    },
+    "\\gcd(a,b)=1 / a.Coprime b": {
+      "identity": "structure",
+      "hex": "#788c5d",
+      "note": "Olive. The small label in Act 1 and the flash on the Lean token in Act 8 are the same olive: coprimality is a statement about primes."
+    },
+    "\\le": {
+      "identity": "structure",
+      "hex": "#faf9f5",
+      "note": "NEUTRAL off-white in every formula. Listed so nobody colours it. (The ceiling/tether pictures carry the meaning.)"
+    },
+    "K": {
+      "identity": "interaction",
+      "hex": "#d4a27f",
+      "note": "Gold. The constant that mediates between sum and primes: the winch on the tether. Gold in Act 6 (a letter), GRAY #b0aea5 and blurred in Act 7 as K_epsilon ('some constant'), gold again with glow from Act 10 onward as K_n and K_0."
+    },
+    "K_{\\varepsilon}": {
+      "identity": "interaction",
+      "hex": "#b0aea5",
+      "note": "Same cast member as K, rendered gray while unnamed. This is a state, not a new identity."
+    },
+    "K_{n}, K_{0}": {
+      "identity": "interaction",
+      "hex": "#d4a27f",
+      "note": "Gold with two glow stroke copies."
+    },
+    "\\operatorname{tower}": {
+      "identity": "interaction",
+      "hex": "#d4a27f",
+      "note": "Gold: the Lean token 'tower', the phrase 'tower 3 (12 * n + 90)' glow, the 3D storeys."
+    },
+    "2 (the stacked twos of the tower, and 2^k on the digit ruler)": {
+      "identity": "interaction",
+      "hex": "#d4a27f",
+      "note": "Gold. NOT to be confused with the prime 2 as a disc (olive) or the number 2 as a = 2 in Reyssat's triple (coral). Role decides colour: tower-2 gold, prime-2 olive, summand-2 coral."
+    },
+    "q": {
+      "identity": "interaction",
+      "hex": "#d4a27f",
+      "note": "Gold. q measures the interaction between sum and primes (coral length over olive length). The q ruler in Act 5 is gold; the DecimalNumber q values are gold."
+    },
+    "\\varepsilon": {
+      "identity": "light",
+      "hex": "#6a9bcc",
+      "note": "Blue. The slack in the power. Blue is the colour of everything the dial n controls."
+    },
+    "exponent 1+\\varepsilon, 1+\\frac{1}{n+1}, and the final ^2": {
+      "identity": "light",
+      "hex": "#6a9bcc",
+      "note": "Blue. The '2' in rad(abc)^2 is blue because it is 1 + eps(0), not a tower-2."
+    },
+    "n": {
+      "identity": "light",
+      "hex": "#6a9bcc",
+      "note": "Blue. The dial, its detents, the n inside 12n+90 and inside 1/(n+1), the marks at 1/(n+1) on the epsilon line."
+    },
+    "x (tower placeholder)": {
+      "identity": "light",
+      "hex": "#6a9bcc",
+      "note": "Blue: the slot at the summit that 12n+90 later fills."
+    },
+    "12n+90, 90, 102, 114 (the summit)": {
+      "identity": "light",
+      "hex": "#6a9bcc",
+      "note": "Blue. This is the 'single identity colour' of the 90: it is top(n) at n = 0, a dial-controlled quantity, and blue on a gold tower is findable in every wide shot. The 90 is blue in Acts 11, 12, 13 (card), 14, 15 (plane label), 18. The 28 digits of 2^90 on the runway are off-white (a computed value in transit), not blue."
+    },
+    "sorry": {
+      "identity": "structure",
+      "hex": "#b0aea5",
+      "note": "NEUTRAL sober gray, brightened toward off-white during its zoom. No cast colour: it is the absence of a proof. Never coral or red."
+    },
+    "Lean scaffolding (import, set_option, namespace, section, end, open)": {
+      "identity": "structure",
+      "hex": "#b0aea5",
+      "note": "NEUTRAL dim gray at about 35 percent opacity."
+    },
+    "?, 'some constant', schematic labels, dashed ceiling plane": {
+      "identity": "structure",
+      "hex": "#b0aea5",
+      "note": "NEUTRAL gray. Unknowns and disclaimers are gray everywhere."
+    }
+  },
+  "numbers": {
+    "_computing_rule": "Charter rule 9: every numeral below must be produced in the scene file by the listed function, never typed. The values here are the Math Director's hand-checked expectations; add them as assert statements so a wrong helper fails before rendering.",
+    "helper_functions": {
+      "factorise": "def factorise(m): trial division returning dict {prime: exponent}; factorise(1) == {}.",
+      "radical": "def radical(m): return math.prod(factorise(m).keys())  # product of DISTINCT primes; radical(1) == 1. Mirrors Lean: \u220f p \u2208 m.primeFactors, p.",
+      "quality": "def quality(a, b, c): assert a + b == c and math.gcd(a, b) == 1; return math.log(c) / math.log(radical(a*b*c)).",
+      "eps": "def eps(n): return Fraction(1, n + 1).",
+      "top": "def top(n): return 12 * n + 90.",
+      "h": "def h(x): return math.log2(math.log2(math.log2(x)))  # triple-log height; h of K_n is top(n) exactly, by definition, so use top(n) and never try to evaluate K_n.",
+      "digits_pow2": "def digits_pow2(k): return len(str(2**k)) for small k; for k = 2**90 use Decimal: getcontext().prec = 60; int(Decimal(2**90) * Decimal(2).log10()) + 1."
+    },
+    "factorisations": {
+      "8": "2^3",
+      "9": "3^2",
+      "125": "5^3",
+      "128": "2^7",
+      "4": "2^2",
+      "72 = 1*8*9": "2^3 * 3^2, rad 6",
+      "48000 = 3*125*128": "2^7 * 3 * 5^3, rad 30",
+      "180 = 4*5*9": "2^2 * 3^2 * 5, rad 30",
+      "4800 = 5*27*32": "2^5 * 3^3 * 5, rad 30",
+      "2400": "2^5 * 3 * 5^2",
+      "2401": "7^4",
+      "5762400 = 1*2400*2401": "2^5 * 3 * 5^2 * 7^4, rad 210",
+      "why_it_matters": "Three different triples in the film have rad 30 (4+5=9, 5+27=32, 3+125=128). That is correct, not a bug: all three use exactly the primes 2, 3, 5. It is a nice silent rhyme; do not 'fix' it."
+    },
+    "triples_table": [
+      {
+        "a": 4,
+        "b": 5,
+        "c": 9,
+        "rad": 30,
+        "q": 0.646,
+        "q_display": "0.65 (not shown; typical, rad > c)",
+        "hit": false
+      },
+      {
+        "a": 5,
+        "b": 27,
+        "c": 32,
+        "rad": 30,
+        "q": 1.01898,
+        "q_display": "1.02",
+        "hit": true
+      },
+      {
+        "a": 1,
+        "b": 8,
+        "c": 9,
+        "rad": 6,
+        "q": 1.22629,
+        "q_display": "1.23",
+        "hit": true
+      },
+      {
+        "a": 3,
+        "b": 125,
+        "c": 128,
+        "rad": 30,
+        "q": 1.42657,
+        "q_display": "1.43",
+        "hit": true
+      },
+      {
+        "a": 1,
+        "b": 2400,
+        "c": 2401,
+        "rad": 210,
+        "q": 1.45567,
+        "q_display": "1.46",
+        "hit": true
+      },
+      {
+        "a": 2,
+        "b": 6436341,
+        "c": 6436343,
+        "rad": 15042,
+        "q": 1.62991,
+        "q_display": "1.63",
+        "hit": true,
+        "note": "Reyssat 1987: 2 + 3^10 * 109 = 23^5. Highest quality known."
+      }
+    ],
+    "triples_table_why_decimals_matter": "Two decimals are exactly enough to keep the five hits in strictly rising order (1.02 < 1.23 < 1.43 < 1.46 < 1.63); with one decimal 1.43 and 1.46 would collide as 1.4 and 1.5 and misstate the gap. Use DecimalNumber(quality(a,b,c), num_decimal_places=2). The gap between 5+27=32 and a non-hit is thin (q = 1.019): its coral bar pokes past the olive bar by under 2 percent, so draw the bars long enough (at least 5 units for log 32) that the overhang is visible, and do not exaggerate it.",
+    "reyssat_checks": {
+      "3^10": 59049,
+      "3^10 * 109": 6436341,
+      "23^5": 6436343,
+      "assert": "2 + 3**10 * 109 == 23**5",
+      "rad": "2 * 3 * 23 * 109 = 15042",
+      "c_over_rad": "about 428 (6436343 / 15042 = 427.9): use this if a caption needs to contrast 'power 1.63' with 'multiple'."
+    },
+    "digit_ruler": {
+      "log10_2": "0.30102999566...; displayed as 0.3 via round(math.log10(2), 1)",
+      "2^10": "1024, len(str(2**10)) == 4 digits",
+      "exact_rule": "digits(2^k) = floor(k * log10 2) + 1",
+      "at_k_90": "90 * 0.30103 = 27.09, floor + 1 = 28. The on-screen check '0.3 * 90 is about 27, so 28 digits' is honest because of the +1; say 'about'.",
+      "why_it_matters": "0.3 (one decimal) is all the viewer needs; the full 0.30103 is needed internally because at k = 2^90 the third decimal moves the answer by 10^24 digits."
+    },
+    "dial_table": [
+      {
+        "n": 0,
+        "epsilon": "1",
+        "exponent": "2",
+        "summit_12n_plus_90": 90,
+        "K_n": "2^(2^(2^90))"
+      },
+      {
+        "n": 1,
+        "epsilon": "1/2",
+        "exponent": "3/2",
+        "summit_12n_plus_90": 102,
+        "K_n": "2^(2^(2^102))"
+      },
+      {
+        "n": 2,
+        "epsilon": "1/3",
+        "exponent": "4/3",
+        "summit_12n_plus_90": 114,
+        "K_n": "2^(2^(2^114))"
+      }
+    ],
+    "dial_why_it_matters": "Exponents must be shown as exact fractions (Fraction), never as 1.5 or 1.33: 4/3 is not 1.33 and the file states exact rationals. Each +12 at the summit multiplies 2^(summit) by 4096 and so raises the middle storey to the 4096th power: the schematic tower should visibly grow, but any drawn growth is schematic and must be labelled so.",
+    "two_to_the_90": {
+      "value": "1237940039285380274899124224",
+      "digits": 28,
+      "approx": "1.24 * 10^27",
+      "source": "str(2**90), len(str(2**90))",
+      "why_every_digit_matters": "This is the last storey that CAN be written, so the film writes all 28 digits exactly; a single wrong digit would be the one checkable error in the dive. Python ints are exact; never pass it through float."
+    },
+    "storey_two_digit_count": {
+      "definition": "D1 = floor(2^90 * log10 2) + 1 = number of decimal digits of 2^(2^90)",
+      "expected": "about 3.7266 * 10^26 (a 27-digit integer; leading digits 37265...)",
+      "displayed": "3.7 * 10^26 (mantissa and exponent sliced from str(D1))",
+      "why_it_matters": "Float arithmetic is good to about 16 digits, which is plenty for '3.7' but the charter wants the number derived exactly: use Decimal at precision 60. Display two significant figures only; more would suggest a precision the viewer cannot use."
+    },
+    "K0_digit_count_of_digit_count": {
+      "definition": "digits(digits(K_0)) = floor(2^90 * log10 2 + log10(log10 2)) + 1, with log10(log10 2) = -0.5214",
+      "expected": "D1 or D1 - 1, i.e. about 3.7 * 10^26",
+      "why_it_matters": "The -0.52 correction can shift the count by one unit in a 27-digit number, so the honest word is 'about'. The headline fact survives exactly: the NUMBER OF DIGITS of K_0 is itself a number with about 3.7 * 10^26 digits. Do not say K_0 'has 3.7 * 10^26 digits'; that is storey two."
+    },
+    "physical_comparisons": {
+      "stars_observable_universe": "estimated 10^22 to 10^24; 3.7 * 10^26 exceeds the upper estimate by a factor of a few hundred. Allowed for the digit count of storey two.",
+      "atoms_observable_universe": "estimated about 10^80. Allowed ONLY against the digits of K_0 itself (about 10^(3.7 * 10^26) digits), where it is a colossal understatement; never against 3.7 * 10^26."
+    },
+    "triple_log_heights": {
+      "function": "h(x) = log2(log2(log2(x)))",
+      "h(9)": 0.735,
+      "h(32)": 1.215,
+      "h(128)": 1.489,
+      "h(2401)": 1.803,
+      "h(6436343)": 2.17,
+      "h(K_0)": "90 exactly (= top(0)); h(K_n) = 12n + 90",
+      "reyssat_percent_of_height": "100 * 2.170 / 90 = 2.4, displayed as 'about 2 percent' via round()",
+      "why_it_matters": "The film's honesty rule 11: the sparks are small but not zero, so they are drawn at their true heights on a NAMED scale and the number is stated. One decimal ('about 0.7', 'about 2.2') is enough for labels; the percentage must come from the same h() that positions the sparks. Note the ordering by h is the ordering by c (9, 32, 128, 2401, 6436343), which differs from the ordering by q used in Acts 4-5 (32, 9, 128, 2401, 6436343)."
+    },
+    "years_and_counts": {
+      "1985": "Masser and Oesterl\u00e9 formulate the abc conjecture.",
+      "1987": "Reyssat's triple (optional attribution).",
+      "forty_years": "2026 - 1985 = 41; 'forty years' is fair rounding.",
+      "decade_ticks": "[1985, 1995, 2005, 2015]",
+      "41_files": "len(tablets); reported by the upstream brief, not verified by the Math Director.",
+      "posting_date": "December 7, 2026, as reported by the upstream brief."
+    },
+    "lean_file_line_count": {
+      "total_lines": 51,
+      "non_blank_lines": 29,
+      "statement_bearing_lines": "15 (naturalRadical), 17-18 (NaturalInequalityAt), 28-30 (tower), 40 (AbcInequality), 46-47 (Statement), 49 (theorem ... := sorry)",
+      "why_it_matters": "The act structure says 'about forty lines'. The repository copy has 51 lines including blanks, 29 without. Neither is forty. Recommendation: draw the tablet from the real line list and take the count with len(); say 'about fifty lines' (51 total) in Acts 8, 16 and 18, or 'a few dozen lines'. If the phrase 'forty lines' must stay for rhythm, it is a rounding of neither count and should be softened to 'a few dozen'."
+    },
+    "lean_source_verbatim": {
+      "line_15": "def naturalRadical (m : \u2115) : \u2115 := \u220f p \u2208 m.primeFactors, p",
+      "line_17": "def NaturalInequalityAt (\u03b5 K : \u211d) : Prop :=",
+      "line_18": "  \u2200 a b c : \u2115, 0 < a \u2192 0 < b \u2192 a.Coprime b \u2192 a + b = c \u2192 (c : \u211d) \u2264 K * (naturalRadical (a * b * c) : \u211d) ^ (1 + \u03b5)",
+      "line_28": "def tower : \u2115 \u2192 \u2115 \u2192 \u2115",
+      "line_29": "  | 0, x => x",
+      "line_30": "  | h + 1, x => 2 ^ tower h x",
+      "line_40": "def AbcInequality : Prop := \u2200 n : \u2115, NaturalInequalityAt (1 / (n + 1)) (tower 3 (12 * n + 90) : \u2115)",
+      "line_46_47": "def Statement : Prop :=\n  AbcStatement.AbcInequality",
+      "line_49": "theorem statement : Statement := sorry",
+      "line_51_final": "end AbcInequalityRationals",
+      "preamble": "line 1 'import Mathlib'; lines 3-5 three 'set_option' lines; line 7 'namespace AbcInequalityRationals'; line 13 'open NumberField Height IsDedekindDomain Real Module'. None of the opened namespaces is needed by the statement: 'scaffolding: the statement never uses it' is accurate.",
+      "rendering_warning": "These lines contain the Unicode glyphs \u2115 \u211d \u220f \u2208 \u2200 \u2192 \u2264 \u03b5. Manim Text needs a monospace font that has them (e.g. 'DejaVu Sans Mono', 'Cascadia Mono', 'JuliaMono'); with a font lacking them Pango silently substitutes and the column grid breaks. Fallback: render each Lean line as Text with a verified font, or as MathTex via \\texttt with math symbols ($\\mathbb{N}$, $\\prod$, $\\in$, $\\forall$, $\\to$, $\\le$, $\\varepsilon$). Line 18 is 118 characters long: wrap it after the fourth arrow (before '(c : \u211d)') so the tablet stays readable, and keep the wrap indent.",
+      "tokens_to_highlight": {
+        "naturalRadical": "olive",
+        "m.primeFactors": "olive",
+        "a.Coprime b": "olive flash",
+        "0 < a, 0 < b, a + b = c, (c : \u211d)": "coral",
+        "K": "gold",
+        "tower, tower 3 (12 * n + 90)": "gold with glow",
+        "\u03b5, (1 + \u03b5), 1 / (n + 1), n": "blue",
+        "sorry": "gray to off-white",
+        "\u2200": "caption 'for every...'",
+        "\u2192": "caption 'if... then...'"
+      }
+    },
+    "what_the_film_does_not_prove": [
+      "It does not show that the inequality holds for any n. The file's proof term is 'sorry'.",
+      "It does not show that hits become rarer or that q is bounded; five examples are illustrations.",
+      "It does not explain the 12 or the 90; the file gives no reason and the film says so.",
+      "It does not verify the provenance claims on the Act 17 card; they are reported, not checked.",
+      "Even the n = 0 exponent-2 case is open in public: no known triple has q >= 2, but 'known examples' is not a proof."
+    ],
+    "latex_compile_notes": [
+      "Every fragment in latex_parts is brace-balanced and compiles on its own; fragments beginning with '^{' (superscript on an empty base) are valid TeX and are handled by Manim's MathTex.",
+      "\\operatorname, \\text, \\tfrac, \\mathbb, \\texttt, \\iff, \\Longrightarrow, \\lceil, \\rceil all require only amsmath/amssymb, which Manim CE's default TeX template loads.",
+      "Nested towers (2^{2^{2^{x}}}, 2^{2^{2^{90}}}, 2^{2^{2^{12n+90}}}, 2^{2^{90}}) are deliberately kept as ONE part each and addressed by glyph index, because they cannot be split into balanced fragments. Glyphs are emitted left to right: bottom 2, middle 2, top 2, then the summit characters. Assert the glyph counts (4, 5, 9, 4) in the scene so a template change fails loudly.",
+      "Do not address glyphs inside \\frac or \\tfrac parts; colour those parts whole.",
+      "In Python source write these with raw strings (r'...'); the doubled backslashes here are JSON escaping only."
+    ]
+  }
+}
