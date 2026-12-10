@@ -267,12 +267,77 @@ def export_factory_dataset(runs_dir: Path, output_dir: Path) -> dict[str, Any]:
     }
 
 
+def merge_mined_repair_tasks(
+    mined_jsonl: Path,
+    target_repair_jsonl: Path,
+    *,
+    dedupe_key: str = "task_id",
+) -> dict[str, Any]:
+    """Idempotently append mined production repair rows into an environment's `repair_tasks.jsonl`.
+
+    Existing rows are preserved untouched and deduplicated by `dedupe_key` (`task_id`),
+    closing the production-traces -> next `prime env push` flywheel cleanly.
+    """
+    mined_jsonl = Path(mined_jsonl)
+    target_repair_jsonl = Path(target_repair_jsonl)
+    target_repair_jsonl.parent.mkdir(parents=True, exist_ok=True)
+
+    existing_rows: list[dict[str, Any]] = []
+    seen_keys: set[str] = set()
+    if target_repair_jsonl.is_file():
+        for line in target_repair_jsonl.read_text(encoding="utf-8").splitlines():
+            s = line.strip()
+            if not s:
+                continue
+            row = json.loads(s)
+            existing_rows.append(row)
+            key = str(row.get(dedupe_key) or "").strip()
+            if key:
+                seen_keys.add(key)
+
+    added = 0
+    skipped = 0
+    new_rows: list[dict[str, Any]] = []
+    if mined_jsonl.is_file():
+        for line in mined_jsonl.read_text(encoding="utf-8").splitlines():
+            s = line.strip()
+            if not s:
+                continue
+            row = json.loads(s)
+            key = str(row.get(dedupe_key) or "").strip()
+            if key and key in seen_keys:
+                skipped += 1
+                continue
+            if key:
+                seen_keys.add(key)
+            new_rows.append(row)
+            added += 1
+
+    if added > 0 or not target_repair_jsonl.is_file():
+        all_rows = existing_rows + new_rows
+        tmp = target_repair_jsonl.with_suffix(".jsonl.tmp")
+        with tmp.open("w", encoding="utf-8") as fh:
+            for row in all_rows:
+                fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+        tmp.replace(target_repair_jsonl)
+
+    return {
+        "mined_jsonl": str(mined_jsonl),
+        "target_repair_jsonl": str(target_repair_jsonl),
+        "existing_before": len(existing_rows),
+        "merged_added": added,
+        "merged_skipped_duplicates": skipped,
+        "target_total_rows": len(existing_rows) + added,
+    }
+
+
 def mine_traces_to_repair_tasks(
     runs_dir: Path,
     output_jsonl: Path,
     *,
     max_reward_threshold: float = 0.80,
     split: str = "train",
+    merge_into: Path | None = None,
 ) -> dict[str, Any]:
     """Harvest low-scoring or failed `runs/prime/` episodes into `m2m-openai-math` repair tasks.
 
@@ -339,12 +404,15 @@ def mine_traces_to_repair_tasks(
                 fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
                 mined += 1
 
-    return {
+    result: dict[str, Any] = {
         "output_jsonl": str(output_jsonl),
         "runs_scanned": scanned,
         "repair_tasks_mined": mined,
         "threshold": max_reward_threshold,
     }
+    if merge_into is not None:
+        result["merge"] = merge_mined_repair_tasks(output_jsonl, Path(merge_into))
+    return result
 
 
 def upload_prime_traces(traces_jsonl: Path, *, context_tags: dict[str, str] | None = None) -> dict[str, Any]:

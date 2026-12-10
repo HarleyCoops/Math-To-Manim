@@ -230,3 +230,41 @@ def test_cli_wires_prime_commands():
     assert args.backend == "offline"
     assert args.render_runtime == "sandbox"
     assert args.quality == "l"
+
+    mine_args = build_parser().parse_args(["traces", "mine", "--merge-env", "--threshold", "0.75"])
+    assert mine_args.traces_command == "mine"
+    assert mine_args.merge_env is True
+    assert mine_args.threshold == 0.75
+
+
+def test_mine_traces_and_idempotent_merge(tmp_path: Path):
+    from prime.factory_bridge import mine_traces_to_repair_tasks
+
+    run_dir = tmp_path / "runs" / "20261210-sample"
+    run_dir.mkdir(parents=True)
+    (run_dir / "rl_episode.json").write_text(
+        json.dumps(
+            {
+                "run_id": "20261210-sample",
+                "prompt": "Explain the Yamabe invariant",
+                "scene_class": "YamabeScene",
+                "code": "from manim import *\nclass YamabeScene(ThreeDScene):\n    def construct(self): pass\n",
+                "scene_spec": {"objects": [{"kind": "math", "text": "Y(X) = -8\\sqrt{2}\\pi"}]},
+                "validation": {"passed": True, "errors": []},
+                "prime_eval": {"composite_score": 0.62},
+            }
+        ),
+        encoding="utf-8",
+    )
+    out_jsonl = tmp_path / "mined.jsonl"
+    target_jsonl = tmp_path / "repair_tasks.jsonl"
+
+    first = mine_traces_to_repair_tasks(tmp_path / "runs", out_jsonl, max_reward_threshold=0.80, merge_into=target_jsonl)
+    assert first["repair_tasks_mined"] == 1
+    assert first["merge"]["merged_added"] == 1
+    assert first["merge"]["target_total_rows"] == 1
+
+    second = mine_traces_to_repair_tasks(tmp_path / "runs", out_jsonl, max_reward_threshold=0.80, merge_into=target_jsonl)
+    assert second["merge"]["merged_added"] == 0
+    assert second["merge"]["merged_skipped_duplicates"] == 1
+    assert second["merge"]["target_total_rows"] == 1

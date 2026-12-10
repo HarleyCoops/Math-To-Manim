@@ -1,5 +1,7 @@
 # Prime Intellect Model Factory & RL Integration (`prime >= 0.32.0`)
 
+> **Current Model Factory Guide (Recommended):** For the active 376-family `openai/math` Verifiers v1 environment (`harleycooper/m2m-openai-math@0.2.2`), custom Manim microVM (`prime/harleycooper/m2m-manim:v0.19.0`), verified `Qwen3-30B-A3B` RL leaderboard, and team deployment + flywheel runbook, see **[docs/PRIME_MODEL_FACTORY.md](PRIME_MODEL_FACTORY.md)**. This document covers the `src/prime/` generation silo and the multi-turn `m2m2-visual-improvement` OCR + `typesafe-ai/jev` repair gym.
+
 Math-To-Manim ships a complete **Prime Intellect Model Factory** closed loop spanning film generation (`src/prime/`), microVM sandbox execution (`prime-sandboxes`), trace ingestion (`prime-traces`), hosted `verifiers` evaluations, hosted RL post-training (`prime train`), and one-command checkpoint deployment back to Prime Inference (`prime train deploy`).
 
 - **Generation Silo (`math-to-manim-prime` / `m2m-prime`):** [`src/prime/`](../src/prime/)

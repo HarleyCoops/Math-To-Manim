@@ -1,26 +1,54 @@
-# Math-To-Manim Prime Intellect Model Factory
+# Math-To-Manim × Prime Intellect Model Factory
 
-End-to-end native Prime Intellect Model Factory loop built on top of `Math-To-Manim` (`src/prime/`) and pinned to `openai/math` (`231fff3d84657fd4e36282e32c099d048bbe6b68`, 376 theorem families across 17 mathematical disciplines, 141 Lean-formalized).
+> **TL;DR — The whole loop in one sentence:** We packaged 376 frontier math theorem families and a live Manim-in-a-microVM video grader as a public Prime Intellect `verifiers.v1` environment (`harleycooper/m2m-openai-math@0.2.2`), trained a 30B MoE specialist (`Qwen3-30B-A3B`) with GRPO for \$23.31 by rewarding real compiled MP4 renders, and wired production traces to automatically feed back into the next RL cycle.
 
-## Deployed Artifacts
+---
 
-- **Verifiers v1 Environment:** `harleycooper/m2m-openai-math@0.2.2` (`PUBLIC`)
-  - Package: `environments/m2m_openai_math/`
-  - Benchmark compiler: `scripts/compile_openai_math_benchmark.py`
-  - Unified 2-mode taskset: from-scratch theorem-to-Manim `ThreeDScene` synthesis (`core_60` / `all_376`) + `openai/math`-grounded defect-repair tasks (`repair`), zero family leakage across `train` / `val` / `test`.
-- **Custom Prime Manim VM Image:** `prime/harleycooper/m2m-manim:v0.19.0` (`PUBLIC`, `1.01 GB`, image ID `tjzv390f6x4f0uj6j3hbj0ue`)
-  - Dockerfile & atomic render/telemetry probe: `environments/m2m_openai_math/runtime/`
-  - Reduced sandbox infrastructure error rate from `37.5%–40.6%` (upstream 4.5 GB image) to **`0.0%`** across >3,000 live Manim MP4 renders (`~$0.0001–$0.0005` per render).
-- **RL Configs:**
-  - `configs/prime_factory/m2m-openai-math-rl-qwen3-30b-a3b-h100.toml` (**#1 Champion:** 30-step `all_376` LoRA GRPO on 4× `H100_80GB`, `Qwen/Qwen3-30B-A3B-Instruct-2507`)
-  - `configs/prime_factory/m2m-openai-math-rl-full-h100.toml` (45-step `all_376` LoRA GRPO on 2× `H100_80GB`, `Qwen/Qwen3-4B-Instruct-2507`)
-  - `configs/prime_factory/m2m-openai-math-rl-smoke-h100.toml` (10-step `core_60` smoke LoRA GRPO on 2× `H100_80GB`)
-  - `configs/prime_factory/m2m-openai-math-export-step30.toml` (held-out `core_60` `test` split resume-eval config)
-  - `configs/prime_factory/m2m-openai-math-rl-smoke.toml` and `m2m-openai-math-rl-full.toml` (H200 recipe overlays)
-- **Inference Harness & Trace Flywheel (`src/prime/`):**
-  - Dual-tag `<plan>{...}</plan>` + `<manim_code>...</manim_code>` output protocol (aligned 1:1 with `m2m-openai-math@0.2.2`), forgiving `PrimePlan` coercions, runtime Manim render-repair loop (`--max-repairs`), and `math-to-manim-prime traces mine` (`src/prime/factory_bridge.py`).
+## 1. The Closed Loop (How to Explain It to Anyone)
 
-## Verified Live Leaderboard (`core_60` `val`, 32 live Manim VM rollouts, `0.0%` sandbox infra error)
+```mermaid
+flowchart LR
+    CAT["1. Curriculum\n376 openai/math families\n(synthesis + repair JSONL)"] --> ENV["2. Published Verifiers v1 Wheel\nharleycooper/m2m-openai-math@0.2.2\n(static AST + live Manim VM grader)"]
+    ENV --> RL["3. Hosted GRPO RL\n4x H100 LoRA on Qwen3-30B-A3B\n960+ rollouts graded by real MP4s"]
+    RL --> DEP["4. Deploy Checkpoint\nprime train deploy <TEAM_RUN_ID>\nOpenAI-compatible endpoint"]
+    DEP --> PROD["5. Production Films\nmath-to-manim-prime run\n--model <ALIAS> --upload-traces"]
+    PROD --> MINE["6. Flywheel Mining\ntraces mine --merge-env\nweak runs -> new repair tasks"]
+    MINE --> ENV
+```
+
+Walk through the 5 stages:
+
+1. **Curriculum (`environments/m2m_openai_math/`):** [`scripts/compile_openai_math_benchmark.py`](../scripts/compile_openai_math_benchmark.py) compiles all **376 theorem families** across **17 mathematical disciplines** from pinned `openai/math` (`231fff3d84657fd4e36282e32c099d048bbe6b68`; 141 Lean 4–formalized) into three zero-leakage JSONL splits:
+   - `families_all.jsonl` — 376 from-scratch **synthesis** tasks (`256 train / 59 val / 61 test`)
+   - `core_60_synthesis.jsonl` — 60-family stratified subset (`40 train / 10 val / 10 test`)
+   - `repair_tasks.jsonl` — 36+ broken-scene **repair** tasks (`24 train / 6 val / 6 test`, plus mined production failures)
+2. **What "Published `verifiers.v1` Environment" Means:** `verifiers` (`>=0.5.0`) is Prime Intellect's RL environment SDK (`import verifiers.v1 as vf`). Our package exports one class (`M2MOpenAIMathTaskset`) containing the baked JSONL tasks and deterministic `@vf.reward` / `@vf.metric` grading methods. Running `prime env push` builds a Python wheel and publishes it to Prime Environments Hub (`harleycooper/m2m-openai-math@0.2.2`), so any hosted eval or training config just cites `env.taskset.id = "harleycooper/m2m-openai-math@0.2.2"`.
+3. **Verifiable Grading Without Human Labelers (RLVR, Total = `1.00`):**
+   - `0.20` **`format_and_safety`:** parses `<plan>{...}</plan>` + `<manim_code>...</manim_code>`, verifies Python AST syntax, blocks dangerous imports/calls (`os`, `subprocess`, `socket`, `open`, `eval`, `exec`), and checks `ThreeDScene` camera & `add_fixed_in_frame_mobjects` rules.
+   - `0.25` **`math_and_lean_fidelity`:** verifies required formulas/concepts appear in actual rendered `Text`/`MathTex` strings (not `# comments`), evaluates numerical `verify_math` expressions safely via AST, and enforces Lean epistemic honesty (no claiming an unformalized preprint is Lean-verified).
+   - `0.20` **`visual_staging_and_repair`:** checks multi-act `FadeOut` transitions, viewport safety, typography, and rejects no-op edits in repair mode (`0.0`).
+   - `0.35` **`render_execution_and_telemetry`:** if static checks pass, spins up an ephemeral microVM from our custom 1.01 GB image `prime/harleycooper/m2m-manim:v0.19.0`, runs baked `/opt/m2m/probe.py` (`manim -ql --fps 12 -r 640,360`), measures MP4 duration via `ffprobe`, and inspects 3 keyframes (20%, 50%, 85%) for non-blank foreground, edge clipping, contrast, and motion.
+4. **RL Post-Training & Checkpoint Deployment:** GRPO samples 8 competing Manim scripts per theorem, rewards the ones that actually compile and render clean MP4s, updates a LoRA adapter (`rank=32`, `alpha=64`), and serves the winning checkpoint on Prime Inference via `prime train deploy`.
+5. **Production Flywheel:** [`src/prime/`](../src/prime/) (`math-to-manim-prime`) runs the deployed model on real prompts, uploads traces to Prime Traces, and mines any failed or sub-`0.80` runs straight back into `repair_tasks.jsonl` via `traces mine --merge-env` for the next `prime env push` + RL cycle.
+
+---
+
+## 2. Deployed Hub Artifacts
+
+- **Verifiers v1 Environment:** `harleycooper/m2m-openai-math@0.2.2` (`PUBLIC`, ID `fw050n4z6qea8id4rad7qls3`, package [`environments/m2m_openai_math/`](../environments/m2m_openai_math/README.md))
+- **Custom Prime Manim VM Image:** `prime/harleycooper/m2m-manim:v0.19.0` (`PUBLIC`, `966.7 MB`, ID `tjzv390f6x4f0uj6j3hbj0ue`, Dockerfile & probe in [`environments/m2m_openai_math/runtime/`](../environments/m2m_openai_math/runtime/))
+  - Cut sandbox infrastructure errors from `37.5%–40.6%` (upstream 4.5 GB image) down to **`0.0%`** across >3,000 live Manim MP4 renders (`~$0.0001–$0.0005` per render).
+- **RL Configs (`configs/prime_factory/`):**
+  - [`m2m-openai-math-rl-qwen3-30b-a3b-h100.toml`](../configs/prime_factory/m2m-openai-math-rl-qwen3-30b-a3b-h100.toml) — **Champion:** 30-step `all_376` LoRA GRPO on 4× `H100_80GB` (`Qwen/Qwen3-30B-A3B-Instruct-2507`)
+  - [`m2m-openai-math-rl-full-h100.toml`](../configs/prime_factory/m2m-openai-math-rl-full-h100.toml) — 45-step `all_376` LoRA GRPO on 2× `H100_80GB` (`Qwen/Qwen3-4B-Instruct-2507`)
+  - [`m2m-openai-math-rl-smoke-h100.toml`](../configs/prime_factory/m2m-openai-math-rl-smoke-h100.toml) — 10-step `core_60` smoke run on 2× `H100_80GB`
+  - [`m2m-openai-math-export-step30.toml`](../configs/prime_factory/m2m-openai-math-export-step30.toml) — held-out `core_60` `test` split resume-eval config
+  - [`m2m-openai-math-rl-smoke.toml`](../configs/prime_factory/m2m-openai-math-rl-smoke.toml) & [`m2m-openai-math-rl-full.toml`](../configs/prime_factory/m2m-openai-math-rl-full.toml) — H200 recipe overlays
+- **Older Visual-Repair Environment:** `harleycooper/m2m2-visual-improvement@0.1.1` (multi-turn OCR + `typesafe-ai/jev` text-telemetry gym, documented in [`docs/PRIME_INTELLECT_RL.md`](PRIME_INTELLECT_RL.md)).
+
+---
+
+## 3. Verified Live Leaderboard (`core_60` `val`, 32 live Manim VM rollouts, `0.0%` infra error)
 
 | Rank | Model / Checkpoint | Run / Eval ID | Avg Reward | `parse_ok` | `ast_safe` | `lean_honesty` | Live MP4 `sandbox_rendered` | `visual_telemetry` |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -32,32 +60,51 @@ End-to-end native Prime Intellect Model Factory loop built on top of `Math-To-Ma
 | #6 | Untrained `Qwen/Qwen3-4B-Instruct-2507` (Step 0) | `nca2rrivarmgivr9nf76wvwq` | `0.6888` | `93.8%` | `90.6%` | `90.6%` | `40.62%` | `0.3673` |
 | #7 | Untrained `qwen/qwen3.6-35b-a3b` | `bgslylvbn60zfzuatgyr2qmt` | `0.5004` | `59.4%` | `59.4%` | `58.6%` | `40.62%` | `0.3704` |
 
-### Champion RL Curve: `Qwen/Qwen3-30B-A3B-Instruct-2507` (4× `H100_80GB`, `q5322aykkb4ngfj3feawduic`)
-| Step | `val` Avg Reward | `parse_ok` | `ast_safe` | `lean_honesty` | Live MP4 `sandbox_rendered` | `visual_telemetry` | Checkpoint |
-|---|---:|---:|---:|---:|---:|---:|---|
-| Step 0 (Base) | `0.7419` | `96.88%` | `96.88%` | `96.88%` | `40.62%` | `0.3796` | — |
-| Step 10 | `0.7316` | `93.75%` | `93.75%` | `92.97%` | `43.75%` | `0.4052` | `q5322aykkb4ngfj3feawduic-step_10` (`READY`, `132.6 GB`) |
-| Step 20 | `0.7387` | `96.88%` | `96.88%` | `96.88%` | `40.62%` | `0.3734` | `q5322aykkb4ngfj3feawduic-step_20` (`READY`, `132.6 GB`) |
-| **Step 30 (Champion)** | **`0.8162` (+7.43 pts)** | **`100.00%`** | **`100.00%`** | **`99.22%`** | **`56.25%` (+15.63 pts)** | **`0.5161` (+13.65 pts)** | `q5322aykkb4ngfj3feawduic-step_30` (`READY`, `132.6 GB`) |
+### Champion Run Breakdown (`q5322aykkb4ngfj3feawduic` — 4× H100, 73 min, \$23.31)
 
-### Unseen Held-Out `core_60` `test` Generalization (`wndrkauzg350wt37ihcc319l`)
-- Resuming `Qwen3-4B` Step 30 onto the never-seen `core_60` `test` split scored **`0.7565` avg reward**, **`100.0%` `parse_ok`**, **`100.0%` `ast_safe`**, **`46.88%` live MP4s**, **`0.4292` visual telemetry**, and **`0.0%` `sandbox_infra_error`** (confirming zero overfitting vs. `val` `0.7694` / `46.88%`).
+| Step | Total (`val`) | Format (`/0.20`) | Math & Lean (`/0.25`) | Staging (`/0.20`) | Live Render (`/0.35`) | Live MP4s | Avg Clip Duration |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Step 0 (Base) | `0.7419` | `0.1934` | `0.2187` | `0.1913` | `0.1385` | `40.62%` (13/32) | `3.44 s` |
+| Step 10 | `0.7316` | `0.1869` | `0.2123` | `0.1838` | `0.1486` | `43.75%` (14/32) | `4.03 s` |
+| Step 20 | `0.7387` | `0.1928` | `0.2168` | `0.1915` | `0.1376` | `40.62%` (13/32) | `3.02 s` |
+| **Step 30** | **`0.8162`** | **`0.2000`** | **`0.2265`** | **`0.1994`** | **`0.1904`** | **`56.25%` (18/32)** | **`7.07 s`** |
 
-## Deploying the Champion Checkpoint Under a Prime Team
+- **Empirical caveats:** `core_60` `val` has 32 rollouts (so ±5 MP4s still carries sample variance), and mean mismatch KL at Step 30 is only `0.0029` (`lr = 1e-5`), meaning the LoRA has substantial headroom if trained longer (60–100 steps).
+- **Held-out `core_60` `test` generalization (`wndrkauzg350wt37ihcc319l`):** Resuming `Qwen3-4B` Step 30 onto the never-seen `test` split scored **`0.7565` avg reward**, **`100.0%` `parse_ok`**, **`100.0%` `ast_safe`**, **`46.88%` live MP4s**, **`0.4292` visual telemetry**, and **`0.0%` infra error** (confirming zero overfitting vs. `val` `0.7694` / `46.88%`).
 
-Prime's `POST /inference/checkpoint-deploy` endpoint requires the training run to belong to a **Prime Team** (`HTTP 409: Checkpoint deploys need a run that belongs to a team` on personal-context runs). Once your `PI Team` (`trainingteam`, ID `cmxgh9r27002u5sguo86xlc7s`) is funded:
+---
+
+## 4. Operator Runbook: Team Deployment & Continuous Flywheel
+
+Prime's `POST /inference/checkpoint-deploy` endpoint requires the training run to belong to a **Prime Team** (`HTTP 409: Checkpoint deploys need a run that belongs to a team` on personal-context runs). Once your `PI Team` (`trainingteam`, ID `cmxgh9r27002u5sguo86xlc7s`) wallet is funded:
 
 ```bash
-# 1. Switch CLI context to PI Team (in WSL/Linux)
+# 1. Switch CLI context to your Prime Team
 prime switch trainingteam
+prime --plain wallet
 
-# 2. Run the winning 30-step Qwen3-30B-A3B config under the team
-prime --plain train configs/prime_factory/m2m-openai-math-rl-qwen3-30b-a3b-h100.toml --yes --output json
+# 2. Launch the winning Qwen3-30B-A3B config under the team
+python scripts/prime_factory_pipeline.py train \
+  --config configs/prime_factory/m2m-openai-math-rl-qwen3-30b-a3b-h100.toml \
+  --run-id team-qwen30b-v1 --allow-dirty
 
-# 3. Deploy Step 30 to Prime Inference
-prime --plain train deploy <TEAM_RUN_ID> --step 30 --wait --output json
+# 3. Deploy Step 30 to Prime Inference as an OpenAI-compatible endpoint
+python scripts/prime_factory_pipeline.py deploy-checkpoint \
+  --train-run-id <TEAM_RUN_ID> --step 30 --team cmxgh9r27002u5sguo86xlc7s \
+  --run-id team-qwen30b-v1 --allow-dirty
 
-# 4. Run Math-To-Manim against your deployed Model Factory checkpoint
+# 4. Generate a film against the deployed Model Factory checkpoint & upload traces
 math-to-manim-prime run "Explain Family 017: the irrationality exponent of pi" \
   --model <SERVED_MODEL_ALIAS> --render --runtime local -q h --upload-traces
+
+# 5. Close the flywheel: mine weak/failed production runs into repair_tasks.jsonl & push next env version
+python scripts/prime_factory_pipeline.py mine-traces --merge-env --run-id team-qwen30b-v1 --allow-dirty
+python scripts/prime_factory_pipeline.py preflight --run-id team-qwen30b-v1 --allow-dirty
+python scripts/prime_factory_pipeline.py push-env --run-id team-qwen30b-v1 --allow-dirty
+```
+
+Or invoke trace mining directly through the `math-to-manim-prime` CLI:
+
+```bash
+math-to-manim-prime traces mine --threshold 0.80 --merge-env
 ```
