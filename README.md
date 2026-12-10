@@ -89,9 +89,16 @@ flowchart LR
 
 ![Prime Intellect Model Factory Qwen3-30B-A3B RL Curve and Replicated Live Leaderboard across 32 live Manim microVM rollouts](docs/showcase/assets/prime-model-factory-qwen30b-metrics.png)
 
-### Films Rendered Directly From Our RL-Trained `Qwen3-30B-A3B` Step 30 Checkpoint (`ebhotlmdtt9bs19c59c4dlsc`)
+### Early Open-Weights Baseline: Unmodified `Qwen3-30B-A3B` Step 30 Renders (`ebhotlmdtt9bs19c59c4dlsc`)
 
-Zero manual edits to the Manim Python code—these 720p30 films were rendered directly from Step 30 rollout traces logged on Prime Hub (`59.38%` live MP4 rate, `0.5402` visual telemetry, **\$23.31** on 4× H100):
+> **Why do these two clips look much rougher than the frontier films at the top of this page?**
+> The showcase films above were directed by massive frontier models (Claude Fable 5.2, Gemini 4 Neon) running multi-stage planning, per-act coding loops, and frame review. By contrast, the two raw 720p30 clips below were generated **single-shot with zero manual edits** by an **open-weights 30B MoE model (~3B active parameters per token)** after just **30 steps of LoRA GRPO ($23.31, `KL = 0.0029`)**.
+>
+> Right now, `v0.2.2` is clearing the first hurdle: getting an open model to reliably compile valid, mathematically honest 3D Manim MP4s (`40.6% → 59.4%`). You can still see early-stage flaws (short ~20 s arcs, sparse staging, tilted 3D LaTeX not pinned to the HUD). Over the coming months of tinkering and training, this same closed loop is built to steadily close the gap toward frontier quality by:
+> 1. **Tightening the microVM visual reward (`v0.3+`)** with OCR legibility, HUD-pinning, overlap/clipping penalties, and visual-preference grading.
+> 2. **Moving from single-shot to multi-turn render → inspect → repair rollouts** inside the sandbox (mirroring how frontier `mythos` act coders debug their own frames).
+> 3. **Warm-starting with SFT from frontier trajectories + training longer** (100–300+ RL steps instead of 30) on stronger open-weights backbones.
+> 4. **Mining every visual defect back into `repair_tasks.jsonl`** (`traces mine --merge-env` → `prime env push`) so each generation fixes the exact flaws visible below.
 
 | Preview (GIF) | 6-Frame Collage | Unmodified Step 30 RL Rollout |
 |---|---|---|
