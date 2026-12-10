@@ -202,8 +202,27 @@ def test_offline_harness_produces_factory_exports_and_prime_traces(tmp_path: Pat
 
     trace_line = json.loads((exports_dir / "prime_traces.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert trace_line["version"] == 1
-    assert trace_line["info"]["environment_id"] == "harleycooper/math-to-manim-visual-improvement"
+    assert trace_line["info"]["environment_id"] == "harleycooper/m2m-openai-math@0.2.2"
     assert len(trace_line["nodes"]) >= 2
+
+
+def test_dual_tag_parser_and_plan_coercion():
+    from prime.backends import _extract_plan_and_source
+    from prime.models import PrimePlan
+
+    raw = (
+        '<plan>{"title":"Pi","math_checks":{"pi_bound":{"expression":"22/7 - pi","expected":0.00126}},'
+        '"acts":["Act 1: Intro","Act 2: 3D Bound"],"palette":{"rational":["#00f","#0f0"]}}</plan>\n'
+        '<manim_code>\nfrom manim import *\nclass S(ThreeDScene):\n    def construct(self):\n        self.set_camera_orientation(phi=60*DEGREES, theta=-45*DEGREES)\n</manim_code>'
+    )
+    parsed = _extract_plan_and_source(raw)
+    plan = PrimePlan.model_validate(parsed["plan"])
+    assert len(plan.math_checks) == 1
+    assert plan.math_checks[0].label == "pi_bound"
+    assert len(plan.acts) == 2
+    assert plan.acts[1].act == 2
+    assert plan.palette["rational"] == "#00f, #0f0"
+    assert "class S(ThreeDScene)" in parsed["source"]
 
 
 def test_cli_wires_prime_commands():

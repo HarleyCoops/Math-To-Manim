@@ -1,0 +1,63 @@
+{
+  "artifacts": {
+    "core_60_synthesis.jsonl": {
+      "count": 60,
+      "sha256": "1097bfd45458a8dc8c68ce27a6e4e56ddeb4c6eb4e2edf96aba4eb31f63184d6"
+    },
+    "families_all.jsonl": {
+      "count": 376,
+      "sha256": "bd257cd761a4c82f8048a57fdc039866a619c87efb0d44e669e37e7f1f735196"
+    },
+    "repair_tasks.jsonl": {
+      "count": 36,
+      "sha256": "4c8d868e27defb611595235069d19b0e3c0f26588b1f2cfe876b6d3a5c0c5ff7"
+    }
+  },
+  "disciplines": {
+    "Algebra": 18,
+    "Algebraic and complex geometry": 36,
+    "Combinatorics": 37,
+    "Convex and metric geometry": 15,
+    "Differential geometry": 29,
+    "Dynamical systems and ergodic theory": 12,
+    "Functional analysis": 11,
+    "Group theory": 14,
+    "Mathematical logic": 6,
+    "Mathematical physics": 25,
+    "Number theory": 31,
+    "Operator algebras": 19,
+    "Partial differential equations": 16,
+    "Probability and statistical mechanics": 29,
+    "Real and complex analysis": 16,
+    "Theoretical computer science": 43,
+    "Topology": 19
+  },
+  "schema_version": "m2m.openai_math_benchmark.v1",
+  "source_commit": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "source_repo": "openai/math",
+  "source_sha256": {
+    "CONTENTS.md": "360b11828cb5e3954e5a93e4d361e4e8d578b789e82d451b6bfa563a343c606f",
+    "lean/formalization.yaml": "bcea6b61864a0baccc12f38421a0ea61746c7041c0142a6414e0e382e72caaf6",
+    "overview.tex": "2b4845841a0f253eda5ccd0d725c7bab9022c3324b841bd658690472dea1a4a3"
+  },
+  "splits": {
+    "core_60_synthesis": {
+      "test": 10,
+      "train": 40,
+      "val": 10
+    },
+    "families_all": {
+      "test": 61,
+      "train": 256,
+      "val": 59
+    },
+    "repair_tasks": {
+      "test": 6,
+      "train": 24,
+      "val": 6
+    }
+  },
+  "total_families": 376,
+  "total_lean_declarations_catalogued": 226,
+  "total_lean_formalized_families": 141
+}

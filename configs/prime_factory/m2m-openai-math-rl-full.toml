@@ -1,0 +1,49 @@
+# Prime Intellect Model Factory Full 376-Family RL Overlay (`prime >= 0.32.0`, `prime-rl v0.12.1`, `verifiers.v1`)
+# Compose with a Prime model recipe:
+#   prime --plain train recipe:qwen3.6-35b-a3b configs/prime_factory/m2m-openai-math-rl-full.toml --yes --output json
+#   prime --plain train recipe:inkling-2-mini configs/prime_factory/m2m-openai-math-rl-full.toml --yes --output json
+# Deploy winning checkpoint back to Math-To-Manim:
+#   prime --plain train deploy <RUN_ID> --step 60 --wait --output json
+
+mode = "rl"
+max_steps = 60
+
+[orchestrator]
+batch_size = 64
+max_staleness = 8
+
+[orchestrator.train]
+group_size = 8
+
+[orchestrator.train.algo]
+type = "grpo"
+
+[orchestrator.train.sampling]
+max_completion_tokens = 12288
+temperature = 0.7
+
+[[orchestrator.train.source]]
+name = "m2m-openai-math-all376-train"
+env.taskset.id = "harleycooper/m2m-openai-math"
+env.taskset.mode = "unified"
+env.taskset.split = "train"
+env.taskset.benchmark_tier = "all_376"
+env.taskset.enable_sandbox_render = true
+env.taskset.sandbox_image = "prime/harleycooper/m2m-manim:v0.19.0"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+env.agent.scoring.skip.truncated = 0.0
+
+[orchestrator.eval]
+interval = 15
+
+[[orchestrator.eval.source]]
+name = "m2m-openai-math-core60-val"
+env.taskset.id = "harleycooper/m2m-openai-math"
+env.taskset.mode = "unified"
+env.taskset.split = "val"
+env.taskset.benchmark_tier = "core_60"
+env.taskset.enable_sandbox_render = true
+env.taskset.sandbox_image = "prime/harleycooper/m2m-manim:v0.19.0"
+env.agent.harness.id = "null"
+group_size = 4

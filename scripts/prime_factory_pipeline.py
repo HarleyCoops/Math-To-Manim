@@ -27,19 +27,24 @@ for p in (REPO_ROOT, REPO_ROOT / "src"):
 from experiments.prime_rl.ledger import git_state, redact_text, sha256_file, sha256_tree  # noqa: E402
 
 FACTORY_COMMANDS = (
+    "compile-benchmark",
     "preflight",
     "push-env",
     "eval-hosted",
     "validate-config",
     "train",
+    "train-recipe",
     "deploy-checkpoint",
     "upload-traces",
+    "mine-traces",
     "factory-status",
 )
 
 ENV_DIR = REPO_ROOT / "environments" / "m2m2_visual_improvement"
+OPENAI_MATH_ENV_DIR = REPO_ROOT / "environments" / "m2m_openai_math"
 FACTORY_RUNS_DIR = REPO_ROOT / "experiments" / "prime_rl" / "factory_runs"
 DEFAULT_SMOKE_CONFIG = "configs/prime_factory/m2m2-factory-rl-smoke.toml"
+OPENAI_MATH_SMOKE_CONFIG = "configs/prime_factory/m2m-openai-math-rl-smoke.toml"
 
 
 class CommandRunner(Protocol):
@@ -111,14 +116,19 @@ def execute_factory_command(
     allow_dirty: bool = False,
     dry_run: bool = False,
     owner: str = "harleycooper",
+    env_name: str = "m2m2-visual-improvement",
+    env_path: str = "environments/m2m2_visual_improvement",
     visibility: str = "PUBLIC",
-    model: str = "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    model: str = "qwen/qwen3.6-35b-a3b",
+    recipe: str = "recipe:qwen3.6-35b-a3b",
     config_path: str = DEFAULT_SMOKE_CONFIG,
     train_run_id: str | None = None,
     checkpoint_step: int = 5,
     traces_file: str = "runs/prime_factory_exports/prime_traces.jsonl",
     num_examples: int = 8,
     rollouts_per_example: int = 2,
+    env_args_override: str | None = None,
+    eval_name: str | None = None,
     runner: CommandRunner | None = None,
     runs_dir: Path = FACTORY_RUNS_DIR,
     repo_root: Path = REPO_ROOT,
@@ -126,6 +136,7 @@ def execute_factory_command(
     rid = run_id or _utc_run_id()
     active_runner = runner or SubprocessRunner()
     ledger_path = runs_dir / rid / "factory_manifest.json"
+    env_slug = f"{owner}/{env_name}"
 
     if ledger_path.is_file():
         ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
@@ -133,14 +144,18 @@ def execute_factory_command(
         sha, dirty = git_state(repo_root)
         if dirty and not allow_dirty:
             raise RuntimeError("dirty git worktree; pass --allow-dirty for local development")
-        env_root = repo_root / "environments" / "m2m2_visual_improvement"
-        ds_file = env_root / "m2m2_visual_improvement" / "data" / "tasks.jsonl"
+        env_root = repo_root / env_path
+        ds_candidates = (
+            env_root / "m2m_openai_math" / "data" / "core_60_synthesis.jsonl",
+            env_root / "m2m2_visual_improvement" / "data" / "tasks.jsonl",
+        )
+        ds_file = next((p for p in ds_candidates if p.is_file()), ds_candidates[-1])
         ledger = {
             "schema_version": "m2m2.prime_model_factory.v1",
             "run_id": rid,
             "git_sha": sha,
             "dirty": dirty,
-            "environment_slug": f"{owner}/m2m2-visual-improvement",
+            "environment_slug": env_slug,
             "environment_sha256": sha256_tree(env_root) if env_root.is_dir() else "missing",
             "dataset_sha256": sha256_file(ds_file) if ds_file.is_file() else "missing",
             "status": "initialized",
@@ -148,27 +163,45 @@ def execute_factory_command(
             "artifacts": {},
         }
 
+    if command == "compile-benchmark":
+        cmd = [sys.executable, "scripts/compile_openai_math_benchmark.py"]
+        _, out, _ = _exec(cmd, runner=active_runner, cwd=repo_root, dry_run=dry_run, ledger=ledger)
+        ledger["status"] = "benchmark_compiled"
+        ledger["artifacts"]["benchmark_manifest"] = redact_text(out.strip()[-500:])
+        _write_ledger(ledger_path, ledger)
+        return ledger
+
     if command == "preflight":
         _exec(["prime", "--version"], runner=active_runner, cwd=repo_root, dry_run=dry_run, ledger=ledger)
-        _exec(
-            [
-                "uv",
-                "run",
-                "--project",
-                "environments/m2m2_visual_improvement",
-                "--extra",
-                "test",
-                "pytest",
-                "environments/m2m2_visual_improvement/tests",
-                "-m",
-                "not render",
-                "-q",
-            ],
-            runner=active_runner,
-            cwd=repo_root,
-            dry_run=dry_run,
-            ledger=ledger,
-        )
+        test_target = f"{env_path}/tests"
+        if env_name == "m2m-openai-math":
+            _exec(
+                [sys.executable, "-m", "pytest", test_target, "-q"],
+                runner=active_runner,
+                cwd=repo_root,
+                dry_run=dry_run,
+                ledger=ledger,
+            )
+        else:
+            _exec(
+                [
+                    "uv",
+                    "run",
+                    "--project",
+                    env_path,
+                    "--extra",
+                    "test",
+                    "pytest",
+                    test_target,
+                    "-m",
+                    "not render",
+                    "-q",
+                ],
+                runner=active_runner,
+                cwd=repo_root,
+                dry_run=dry_run,
+                ledger=ledger,
+            )
         ledger["status"] = "preflight_passed"
         _write_ledger(ledger_path, ledger)
         return ledger
@@ -180,7 +213,7 @@ def execute_factory_command(
             "env",
             "push",
             "--path",
-            "environments/m2m2_visual_improvement",
+            env_path,
             "--visibility",
             visibility,
             "--auto-bump",
@@ -192,20 +225,35 @@ def execute_factory_command(
         return ledger
 
     if command == "eval-hosted":
-        env_args = json.dumps(
-            {
-                "split": "validation",
-                "scope": "spec_and_code",
-                "render_backend": "prime_sandbox",
-                "judge_model": "typesafe-ai/jev",
-            }
-        )
+        if env_args_override:
+            env_args = env_args_override
+        elif env_name == "m2m-openai-math":
+            env_args = json.dumps(
+                {
+                    "taskset": {
+                        "split": "val",
+                        "mode": "unified",
+                        "benchmark_tier": "core_60",
+                        "enable_sandbox_render": True,
+                    },
+                    "agent": {"harness": {"id": "null"}},
+                }
+            )
+        else:
+            env_args = json.dumps(
+                {
+                    "split": "validation",
+                    "scope": "spec_and_code",
+                    "render_backend": "prime_sandbox",
+                    "judge_model": "typesafe-ai/jev",
+                }
+            )
         cmd = [
             "prime",
             "--plain",
             "eval",
             "run",
-            f"{owner}/m2m2-visual-improvement",
+            env_slug,
             "--hosted",
             "--allow-sandbox-access",
             "-m",
@@ -217,6 +265,8 @@ def execute_factory_command(
             "-a",
             env_args,
         ]
+        if eval_name:
+            cmd.extend(["--eval-name", eval_name])
         _, out, _ = _exec(cmd, runner=active_runner, cwd=repo_root, dry_run=dry_run, ledger=ledger)
         ledger["status"] = "hosted_eval_submitted"
         ledger["artifacts"]["hosted_eval"] = redact_text(out.strip()[-400:])
@@ -238,6 +288,29 @@ def execute_factory_command(
         ledger["status"] = "training_submitted"
         ledger["artifacts"]["train_config"] = config_path
         ledger["artifacts"]["train_response"] = redact_text(out.strip()[-500:])
+        _write_ledger(ledger_path, ledger)
+        return ledger
+
+    if command == "train-recipe":
+        overlay = config_path if config_path != DEFAULT_SMOKE_CONFIG else OPENAI_MATH_SMOKE_CONFIG
+        cmd = ["prime", "--plain", "train", recipe, overlay, "--yes", "--output", "json"]
+        _, out, _ = _exec(cmd, runner=active_runner, cwd=repo_root, dry_run=dry_run, ledger=ledger)
+        ledger["status"] = "training_submitted"
+        ledger["artifacts"]["train_recipe"] = recipe
+        ledger["artifacts"]["train_config"] = overlay
+        ledger["artifacts"]["train_response"] = redact_text(out.strip()[-500:])
+        _write_ledger(ledger_path, ledger)
+        return ledger
+
+    if command == "mine-traces":
+        from prime.factory_bridge import mine_traces_to_repair_tasks  # noqa: PLC0415
+
+        res = mine_traces_to_repair_tasks(
+            repo_root / "runs" / "prime",
+            repo_root / "runs" / "prime_factory_exports" / "mined_repair_tasks.jsonl",
+        )
+        ledger["status"] = "traces_mined"
+        ledger["artifacts"]["mined_repair_tasks"] = res
         _write_ledger(ledger_path, ledger)
         return ledger
 
@@ -303,14 +376,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--allow-dirty", action="store_true")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--owner", default="harleycooper")
+    p.add_argument("--env-name", default="m2m-openai-math")
+    p.add_argument("--env-path", default="environments/m2m_openai_math")
     p.add_argument("--visibility", default="PUBLIC", choices=["PUBLIC", "PRIVATE"])
-    p.add_argument("--model", default="Qwen/Qwen3-235B-A22B-Instruct-2507")
-    p.add_argument("--config", dest="config_path", default=DEFAULT_SMOKE_CONFIG)
+    p.add_argument("--model", default="qwen/qwen3.6-35b-a3b")
+    p.add_argument("--recipe", default="recipe:qwen3.6-35b-a3b")
+    p.add_argument("--config", dest="config_path", default=OPENAI_MATH_SMOKE_CONFIG)
     p.add_argument("--train-run-id", default=None)
-    p.add_argument("--step", dest="checkpoint_step", type=int, default=5)
+    p.add_argument("--step", dest="checkpoint_step", type=int, default=10)
     p.add_argument("--traces-file", default="runs/prime_factory_exports/prime_traces.jsonl")
-    p.add_argument("--num-examples", type=int, default=8)
+    p.add_argument("--num-examples", type=int, default=16)
     p.add_argument("--rollouts-per-example", type=int, default=2)
+    p.add_argument("--env-args", dest="env_args_override", default=None)
+    p.add_argument("--eval-name", default=None)
     return p
 
 
@@ -322,14 +400,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         allow_dirty=args.allow_dirty,
         dry_run=args.dry_run,
         owner=args.owner,
+        env_name=args.env_name,
+        env_path=args.env_path,
         visibility=args.visibility,
         model=args.model,
+        recipe=args.recipe,
         config_path=args.config_path,
         train_run_id=args.train_run_id,
         checkpoint_step=args.checkpoint_step,
         traces_file=args.traces_file,
         num_examples=args.num_examples,
         rollouts_per_example=args.rollouts_per_example,
+        env_args_override=args.env_args_override,
+        eval_name=args.eval_name,
     )
     print(json.dumps(res, indent=2))
     return 0

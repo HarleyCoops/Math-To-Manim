@@ -55,6 +55,21 @@ class MathCheck(BaseModel):
     expression: str = ""
     expected_note: str = ""
 
+    @model_validator(mode="before")
+    @classmethod
+    def _coerce_math_check(cls, val: Any) -> Any:
+        if isinstance(val, str):
+            return {"label": "check", "expression": val, "expected_note": ""}
+        if isinstance(val, Mapping):
+            out = dict(val)
+            if not out.get("expected_note"):
+                for alt in ("expected", "value", "result", "note"):
+                    if alt in out and out[alt] is not None:
+                        out["expected_note"] = str(out[alt])
+                        break
+            return out
+        return val
+
 
 class VisualAct(BaseModel):
     act: int = 1
@@ -64,6 +79,13 @@ class VisualAct(BaseModel):
     geometry: str = "ThreeDScene geometry"
     equations: list[str] = Field(default_factory=list)
     caption: str = ""
+
+    @model_validator(mode="before")
+    @classmethod
+    def _coerce_act(cls, val: Any) -> Any:
+        if isinstance(val, str):
+            return {"title": val}
+        return val
 
 
 class PrimePlan(BaseModel):
@@ -79,6 +101,49 @@ class PrimePlan(BaseModel):
     acts: list[VisualAct] = Field(default_factory=list)
     scene_class: str = "PrimeMathJourney"
     target_duration_seconds: float = 60.0
+
+    @model_validator(mode="before")
+    @classmethod
+    def _coerce_plan_collections(cls, val: Any) -> Any:
+        if not isinstance(val, Mapping):
+            return val
+        out = dict(val)
+        mc = out.get("math_checks")
+        if isinstance(mc, Mapping):
+            coerced = []
+            for k, v in mc.items():
+                if isinstance(v, Mapping):
+                    item = dict(v)
+                    item.setdefault("label", str(k))
+                    coerced.append(item)
+                else:
+                    coerced.append({"label": str(k), "expression": str(v)})
+            out["math_checks"] = coerced
+        acts = out.get("acts")
+        if isinstance(acts, list):
+            fixed_acts = []
+            for idx, item in enumerate(acts, start=1):
+                if isinstance(item, str):
+                    fixed_acts.append({"act": idx, "title": item})
+                elif isinstance(item, Mapping):
+                    d = dict(item)
+                    d.setdefault("act", idx)
+                    fixed_acts.append(d)
+                else:
+                    fixed_acts.append(item)
+            out["acts"] = fixed_acts
+        pal = out.get("palette")
+        if isinstance(pal, list):
+            out["palette"] = {f"color_{i + 1}": str(c) for i, c in enumerate(pal)}
+        elif isinstance(pal, Mapping):
+            out["palette"] = {
+                str(k): (", ".join(str(x) for x in v) if isinstance(v, list) else str(v))
+                for k, v in pal.items()
+            }
+        kf = out.get("key_formulas")
+        if isinstance(kf, Mapping):
+            out["key_formulas"] = [f"{k}: {v}" for k, v in kf.items()]
+        return out
 
 
 class ToolEvent(BaseModel):
