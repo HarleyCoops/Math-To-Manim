@@ -14,6 +14,7 @@ messages.
 from __future__ import annotations
 
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -30,6 +31,7 @@ from mythos.settings import (
     DEFAULT_MODEL,
     DEFAULT_TIMEOUT,
     FUGU_API_KEY_ENV_CANDIDATES,
+    claude_isolation_enabled,
     fugu_api_key_from_env,
     fugu_base_url_from_env,
 )
@@ -57,6 +59,29 @@ def is_claude_cli_command(command: str) -> bool:
 
 class BackendAuthError(RuntimeError):
     """The model backend is reachable but refuses our credentials."""
+
+
+class BackendLimitError(RuntimeError):
+    """The account's usage limit is reached: no model answers until it resets.
+
+    Another model on the same login does not help, and a film written while
+    the backend is down would be hollow. The run stops; ``run --resume``
+    continues it after the reset.
+    """
+
+
+_LIMIT_PATTERN = re.compile(
+    r"hit your [\w\- ]{0,24}limit|usage limit|limit reached|rate[ _]limit"
+    r"|out of (extra )?usage|\b429\b",
+    flags=re.IGNORECASE)
+
+
+def limit_message(text: str | None) -> str | None:
+    """The line of backend output that reports a usage limit, if there is one."""
+    for line in (text or "").splitlines():
+        if _LIMIT_PATTERN.search(line):
+            return " ".join(line.split())[:300]
+    return None
 
 
 #: Substrings that mark an authentication failure in CLI output.
@@ -127,6 +152,26 @@ def command_line_limit(executable: str) -> int:
     return _CREATE_PROCESS_LINE_LIMIT
 
 
+def isolation_flags(executable: str) -> list[str]:
+    """Flags that make ``claude -p`` answer from the prompt alone.
+
+    A plain ``claude -p`` is a full Claude Code session: every built-in tool,
+    every MCP server of the user, the skills, and the ``CLAUDE.md`` of the
+    working directory. That put about 25,000 tokens of unrelated context into
+    each stage call and let a stage use tools that the chain did not give it.
+    A reasoning stage is a function from its prompt to one JSON object: no
+    tools, no MCP servers, no settings files, no session on disk. The login is
+    not a setting and stays in force.
+
+    ``--tools ""`` and ``--setting-sources ""`` need an empty argument, which
+    a Windows ``.cmd`` shim does not pass on; a shim gets ``--safe-mode``.
+    """
+    common = ["--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"]
+    if _is_cmd_shim(executable):
+        return ["--safe-mode"] + common
+    return ["--tools", "", "--setting-sources", ""] + common
+
+
 def claude_cli_command(
     executable: str,
     *,
@@ -135,6 +180,7 @@ def claude_cli_command(
     prompt: str,
     os_name: str = os.name,
     output_format: str = "text",
+    isolate: bool = False,
 ) -> tuple[list[str], str | None]:
     """Build the ``claude -p`` argv and decide how the prompt travels.
 
@@ -142,8 +188,13 @@ def claude_cli_command(
     piped stdin, so on Windows the prompt rides in argv whenever the whole
     command line fits the limit of the resolved executable; otherwise (and
     always off Windows) it goes through stdin.
+
+    ``isolate`` makes the call a pure function of the prompt (see
+    :func:`isolation_flags`).
     """
     cmd = [executable, "-p", "--output-format", output_format, "--model", model]
+    if isolate:
+        cmd += isolation_flags(executable)
     if system_extra:
         cmd += ["--append-system-prompt", system_extra]
     if os_name != "nt":
@@ -258,7 +309,8 @@ def _run_claude(executable: str, prompt: str, *, system_extra: str | None,
     # which carries token counts; the text reply is its ``result`` field.
     cmd, stdin_prompt = claude_cli_command(
         executable, model=model, system_extra=system_extra, prompt=prompt,
-        output_format="json" if usage is not None else "text")
+        output_format="json" if usage is not None else "text",
+        isolate=claude_isolation_enabled())
     # This repo runs the chain on the Claude CLI's subscription login.
     # A stray ANTHROPIC_API_KEY in the environment would silently
     # override that login (and 401 if stale), so scrub it.
@@ -306,6 +358,8 @@ def parse_claude_json_result(stdout: str, usage: dict[str, Any]) -> str:
         usage["model"] = models[0]
     text = envelope.get("result")
     if envelope.get("is_error"):
+        if limit_message(str(text)):
+            raise BackendLimitError(limit_message(str(text)))
         raise RuntimeError(f"Mythos model call returned an error: {str(text)[:2000]}")
     if not isinstance(text, str):
         raise RuntimeError("Claude CLI JSON result carried no text")
@@ -330,10 +384,15 @@ def _raise_for_failure(completed: subprocess.CompletedProcess, cmd: list[str]) -
             "logged in.\n"
             f"backend output (tail):\n{combined[-1200:]}"
         )
+    # The Claude CLI reports a usage limit on stdout, with an empty stderr.
+    limit = limit_message(completed.stdout) or limit_message(completed.stderr)
+    if limit:
+        raise BackendLimitError(limit)
     raise RuntimeError(
         f"Mythos model command failed (exit {completed.returncode})\n"
         f"command: {cmd[0]}\n"
-        f"stderr:\n{completed.stderr[-4000:]}"
+        f"stderr:\n{completed.stderr[-4000:]}\n"
+        f"stdout (tail):\n{(completed.stdout or '')[-1200:]}"
     )
 
 

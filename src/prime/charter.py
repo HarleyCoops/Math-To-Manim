@@ -28,9 +28,9 @@ Given a mathematical topic, theorem, or paper brief, produce a complete, verifie
 
 3. **Output Contract**
    - Call `check_scene(source)` on your drafted `prime_scene.py` and resolve any errors.
-   - Return a single JSON object containing:
-     - `plan`: conforms to `PrimePlan` (`title`, `slug`, `subtitle`, `core_thesis`,
-       `verification_status`, `prerequisites`, `key_formulas`, `math_checks`, `palette`,
-       `acts`, `scene_class`, `target_duration_seconds`)
-     - `source`: complete runnable Python code for `prime_scene.py`
+   - Return your final response in two clean blocks (never embed raw Python inside JSON strings):
+     1. `<plan>{...}</plan>`: a valid JSON object conforming to `PrimePlan` (`title`, `slug`,
+        `subtitle`, `core_thesis`, `verification_status`, `prerequisites`, `key_formulas`,
+        `math_checks`, `palette`, `acts`, `scene_class`, `target_duration_seconds`).
+     2. `<manim_code>...</manim_code>`: the complete runnable raw Python code for `prime_scene.py`.
 """

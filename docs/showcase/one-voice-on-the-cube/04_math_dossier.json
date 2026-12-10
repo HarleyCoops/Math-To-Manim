@@ -1,0 +1,2001 @@
+{
+  "formulas": [
+    {
+      "id": "A1_balanced",
+      "act_number": 1,
+      "latex_parts": [
+        "\\sum_{x}",
+        "f",
+        "(x)",
+        "=",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Add up the votes at all eight corners.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "f is the function: one vote, +1 or -1, at every corner.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Balanced: the votes sum to zero.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the Spec's IsBalanced: sum over x of f x = 0, equivalently expect f = 0. The theorem is only about balanced functions. For N = 3 the scene file must check it by summing the 8 values of the majority colouring (four +1, four -1). In the paper's language it is E[g] = 1/2 with g = (1+f)/2.",
+      "common_misreading": "Newcomers read 'balanced' as 'half the corners are +1'. That is right for Boolean f, but the theorem also allows values anywhere in [-1, 1] (bounded f), where only the sum must vanish. One gray line 'bounded: values anywhere in [-1, 1]' covers this; do not teach it."
+    },
+    {
+      "id": "A1_kernel",
+      "act_number": 1,
+      "latex_parts": [
+        "k_{\\rho}(a,b)",
+        "=",
+        "\\frac{1+\\rho}{2}",
+        "\\ \\text{if } a=b,",
+        "\\qquad\\frac{1-\\rho}{2}",
+        "\\ \\text{otherwise}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The weight for one coordinate: a before the noise, b after.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "A coordinate stays the same with weight (1+\u03c1)/2.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "It flips with weight (1-\u03c1)/2.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Copied from the Spec's noiseKernel docstring: k_\u03c1(a, b) = (1 + \u03c1)/2 if a = b and (1 - \u03c1)/2 otherwise, and the kernel of the cube is the product over coordinates. For \u03c1 in [-1, 1] the two weights are non-negative and sum to 1, so they are the probabilities of 'stay' and 'flip' of one biased coin. The scene file must write noise_kernel(rho, x, y) as that product and assert that the 8 weights from any corner sum to 1. \u03c1 is inside a fraction and cannot be a separate MathTex part, so colour the whole fraction blue: the whole fraction is a noise weight.",
+      "common_misreading": "Newcomers think \u03c1 is the probability of flipping. It is the correlation: the flip probability is (1-\u03c1)/2. \u03c1 = 1 means no noise, \u03c1 = 0 means each coordinate is a fair coin (pure noise), and \u03c1 = -1 flips every coordinate. The caption gloss '\u03c1 = 1: no noise; \u03c1 = 0: pure noise' preempts this."
+    },
+    {
+      "id": "A1_noiseop",
+      "act_number": 1,
+      "latex_parts": [
+        "(",
+        "T_{\\rho}",
+        "f",
+        ")(x)",
+        "=",
+        "\\sum_{y}",
+        "\\prod_{i}",
+        "k_{\\rho}(x_i,y_i)",
+        "\\,f",
+        "(y)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "T_\u03c1 is the noise operator: it blurs a function.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "f, the function being blurred.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Go over every corner y the noisy copy could land on.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Multiply the weights of the coordinates: they flip independently.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 7,
+          "plain_words": "One coordinate's weight: stay or flip.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The vote f at the corner where the copy landed.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the Spec's noiseOp: (T_\u03c1 f)(x) = sum over y of noiseKernel \u03c1 x y \u00b7 f(y), with the kernel written out as its product. It is the average of f over \u03c1-correlated copies of x. The scene file computes all 8 values from this formula; the beam thickness to corner y is the product weight. At \u03c1 = 3/5 the weights from a corner are 64/125, 16/125 (three times), 4/125 (three times) and 1/125, by Hamming distance 0, 1, 2, 3.",
+      "common_misreading": "Newcomers think T_\u03c1 f is a random function, or that it is still \u00b11-valued. It is a deterministic average, so its values lie strictly inside (-1, 1) when |\u03c1| < 1. That is why the film later needs a score S_q for numbers between -1 and 1."
+    },
+    {
+      "id": "A2_dictator_def",
+      "act_number": 2,
+      "latex_parts": [
+        "f",
+        "(x)",
+        "=",
+        "x_{1}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The function, as always in coral.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "A dictator: the vote is just the first coordinate.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The Spec's IsDictator: f = x_i or f = -x_i for some coordinate i, where x_i = +1 if x i = true and -1 otherwise. The film draws i = 1 on the N = 3 cube: one face +1, the opposite face -1. The monospace tag 'IsDictator' is a Text object, not MathTex.",
+      "common_misreading": "Newcomers assume 'dictator' excludes the negated version. In the Spec and the README 'dictator' includes the anti-dictator f = -x_i. Say '\u00b1 a single coordinate' once."
+    },
+    {
+      "id": "A2_dictator_scaled",
+      "act_number": 2,
+      "latex_parts": [
+        "T_{\\rho}",
+        "x_{i}",
+        "=",
+        "\\rho",
+        "\\,x_{i}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Apply the noise.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The dictator: one coordinate.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "After noise, a dictator is simply scaled by \u03c1.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The same coordinate, unchanged in shape.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "From the kernel: the coordinate i stays with weight (1+\u03c1)/2 and flips with weight (1-\u03c1)/2, so the average of x_i over noisy copies is ((1+\u03c1)/2 - (1-\u03c1)/2) x_i = \u03c1 x_i; the other coordinates do not matter. This identity is not a line of the Spec. It is a one-line consequence, and the scene file must confirm it by asserting noise_op(rho, dictator, x) == rho * dictator(x) at all 8 corners. At \u03c1 = 3/5 every corner shows \u00b10.6.",
+      "common_misreading": "Newcomers think every function is scaled by \u03c1. Only the single-coordinate functions are; majority comes out at two different heights, and that contrast is the point of the act."
+    },
+    {
+      "id": "A2_majority_def",
+      "act_number": 2,
+      "latex_parts": [
+        "f",
+        "(x)",
+        "=",
+        "\\operatorname{sign}",
+        "(x_{1}+x_{2}+x_{3})"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A second function to compare with the dictator.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Majority: the vote is the sign of the sum.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "It listens to all three coordinates.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Majority on 3 bits is the film's own example, not from the repository. It is balanced (four +1, four -1), Boolean and not a dictator, so it is a legal non-extremal function; the scene file must check all three properties. Its Fourier form is (x_1+x_2+x_3)/2 - x_1 x_2 x_3 / 2, which explains the two heights after noise.",
+      "common_misreading": "Newcomers take the example for the theorem. It is one function in dimension 3; the card must say 'one example, N = 3, computed here'."
+    },
+    {
+      "id": "A2_majority_values",
+      "act_number": 2,
+      "latex_parts": [
+        "T_{\\rho}f",
+        "=",
+        "\\pm\\tfrac{3\\rho-\\rho^{3}}{2}",
+        "\\ \\text{at 2 corners},",
+        "\\quad\\pm\\tfrac{\\rho+\\rho^{3}}{2}",
+        "\\ \\text{at 6 corners}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The two unanimous corners keep more.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The six split corners keep less.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "OPTIONAL card; drop it first if Act 2 is short of time (the DecimalNumbers on the cube already carry it). T_\u03c1 multiplies a degree-k Fourier term by \u03c1^k, so T_\u03c1 maj = \u03c1(x_1+x_2+x_3)/2 - \u03c1^3 x_1 x_2 x_3 / 2. At (+,+,+) this is (3\u03c1 - \u03c1^3)/2 and at (+,+,-) it is (\u03c1 + \u03c1^3)/2. The file asserts noise_op against these closed forms; at \u03c1 = 3/5 they are 99/125 = 0.792 and 51/125 = 0.408.",
+      "common_misreading": "Newcomers read 0.792 > 0.6 as 'majority kept more than the dictator'. At two corners it did, at six it kept less (0.408). Which function kept more overall depends on how the score weighs large against small values, and that is the question Act 3 answers."
+    },
+    {
+      "id": "A3_Sq",
+      "act_number": 3,
+      "latex_parts": [
+        "S",
+        "_{q}",
+        "(t)",
+        "=",
+        "\\Big(",
+        "\\frac{1+t}{2}",
+        "\\Big)",
+        "^{q}",
+        "+",
+        "\\Big(",
+        "\\frac{1-t}{2}",
+        "\\Big)",
+        "^{q}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "S is the score of one blurred value t.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "q, the dial of the score.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The chance of +1 when the average is t.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 10,
+          "plain_words": "The chance of -1.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 7,
+          "plain_words": "The dial q: how hard the score rewards certainty.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 12,
+          "plain_words": "The same dial q on the other term.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The Spec's Sq: Sq q t = ((1 + t)/2)^q + ((1 - t)/2)^q. A \u00b11 variable with mean t is +1 with probability (1+t)/2 and -1 with probability (1-t)/2, and S_q adds the q-th powers of the two probabilities. For q > 1 the score is convex in t (a bowl: certainty scores high), for q < 1 it is concave (a cap), and at q = 1 it is the constant 1. The plotted curves for q = 1/2, 1, 2, 9 must come from the file's Sq function. All three q glyphs (parts 1, 7, 12) are gold.",
+      "common_misreading": "Newcomers think a bigger S_q always means 'more survived'. That holds for q > 1; for q < 1 the scale is reversed (a certain value t = \u00b11 scores 1, an uncertain t = 0 scores 2^(1-q) > 1). This is why the inequality changes direction at q = 1 and the dictator is extremal on both sides."
+    },
+    {
+      "id": "A3_dictator_score",
+      "act_number": 3,
+      "latex_parts": [
+        "\\mathbb{E}",
+        "\\big[",
+        "S",
+        "_{q}",
+        "(",
+        "T_{\\rho}",
+        "x_{i}",
+        ")",
+        "\\big]",
+        "=",
+        "S",
+        "_{q}",
+        "(",
+        "|\\rho|",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "E: the plain average over all corners.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The noise.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The dictator.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 13,
+          "plain_words": "The dictator's score is one number: S_q(|\u03c1|).",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The same dial q on both sides.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "T_\u03c1 x_i = \u03c1 x_i takes only the values \u00b1\u03c1, and S_q is even in t (swapping t and -t swaps the two terms). So S_q(T_\u03c1 x_i) = S_q(|\u03c1|) at every corner and the average is that one number. This is why the right-hand side of the theorem is S_q(|\u03c1|): it is the dictator's own score. The file computes both sides for \u03c1 = 3/5 and asserts they agree. Parts 3 and 11 are gold.",
+      "common_misreading": "Newcomers wonder why the absolute value appears. S_q does not see the sign of t, so \u03c1 and -\u03c1 give the same score; the theorem therefore covers negative correlations at no extra cost."
+    },
+    {
+      "id": "A4_expect",
+      "act_number": 4,
+      "latex_parts": [
+        "\\mathbb{E}",
+        "f",
+        "=",
+        "2^{-N}",
+        "\\sum_{x}",
+        "f",
+        "(x)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "E: the plain average over all corners.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Divide by the number of corners, 2 to the N.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The Spec's expect: expect f = (sum over x of f x) / 2^N. For N = 3 it is the mean of 8 numbers. One beat only: the eight bars S_q(T_\u03c1 f)(x) for majority level out to their mean. Parts 1 and 5 are coral.",
+      "common_misreading": "Newcomers think E averages over the noise. The noise average is already inside T_\u03c1; E is the second, outer average over the corner x."
+    },
+    {
+      "id": "A4_statement_upper",
+      "act_number": 4,
+      "latex_parts": [
+        "\\mathbb{E}",
+        "\\big[",
+        "S",
+        "_{q}",
+        "(",
+        "T_{\\rho}",
+        "f",
+        ")",
+        "\\big]",
+        "\\le",
+        "S",
+        "_{q}",
+        "(",
+        "|\\rho|",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The average over all corners.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The dial q.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The noise operator.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Any balanced function.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 9,
+          "plain_words": "For q from 1 to 9: no balanced function scores above the dictator.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 13,
+          "plain_words": "The dictator's score.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the conclusion of the Spec's YuQ9Interval19Bounded: expect (fun x => Sq q (noiseOp \u03c1 f x)) \u2264 Sq q |\u03c1| for balanced bounded f, |\u03c1| \u2264 1 and 1 \u2264 q \u2264 9. It is Lei Yu's Conjecture 1.4 on that range. The left side is the score of an arbitrary balanced function after noise, the right side is the dictator's. Parts 3 and 11 are gold; the relation sign (part 9) is its own part so the camera can zoom into it and it can morph to the sign of A4_statement_lower.",
+      "common_misreading": "Newcomers read it as a statement about one function or one \u03c1. It holds for every dimension N, every balanced f with values in [-1, 1] and every |\u03c1| \u2264 1 at once. It is not claimed for q > 9."
+    },
+    {
+      "id": "A4_statement_lower",
+      "act_number": 4,
+      "latex_parts": [
+        "\\mathbb{E}",
+        "\\big[",
+        "S",
+        "_{q}",
+        "(",
+        "T_{\\rho}",
+        "f",
+        ")",
+        "\\big]",
+        "\\ge",
+        "S",
+        "_{q}",
+        "(",
+        "|\\rho|",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 9,
+          "plain_words": "For q from 1/2 to 1: no balanced function scores below the dictator.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The same dial q, now below 1.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The conclusion of YuQHalfToOneBounded, which Lean writes in the order Sq q |\u03c1| \u2264 expect (fun x => Sq q (noiseOp \u03c1 f x)), for 1/2 \u2264 q \u2264 1. It is drawn here with the same layout as A4_statement_upper and the sign reversed, so that only part 9 changes (Transform part 9 of one into part 9 of the other; all other parts have identical glyphs). Colours as in A4_statement_upper.",
+      "common_misreading": "Newcomers think the flip means the dictator changes from best to worst. It is extremal on both sides: the scale of the score itself turns over at q = 1 (cap below, bowl above), so 'most certain after noise' is \u2265 on one side and \u2264 on the other."
+    },
+    {
+      "id": "A4_range_upper",
+      "act_number": 4,
+      "latex_parts": [
+        "q",
+        "\\in",
+        "[1,9]"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The dial q.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The long stretch: from 1 to 9.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The range of YuQ9Interval19Bounded (1 \u2264 q \u2264 9). It labels the long glowing stretch of the gold number line while the sign is \u2264.",
+      "common_misreading": "Newcomers assume 9 is a natural boundary of the conjecture. It is the boundary of this proof; the film says nothing about q > 9."
+    },
+    {
+      "id": "A4_range_lower",
+      "act_number": 4,
+      "latex_parts": [
+        "q",
+        "\\in",
+        "[\\tfrac{1}{2},1]"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The dial q.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The short stretch: from 1/2 to 1.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The range of YuQHalfToOneBounded (1/2 \u2264 q \u2264 1). It labels the short glowing stretch while the sign is \u2265. Both ranges contain q = 1, which is consistent because S_1 is the constant 1 and both inequalities are equalities there.",
+      "common_misreading": "Newcomers see q = 1 in both ranges and suspect a contradiction. There is none: at q = 1 both sides equal 1 for every function."
+    },
+    {
+      "id": "A4_paper_form",
+      "act_number": 4,
+      "latex_parts": [
+        "\\mathbb{E}",
+        "\\big[",
+        "(T_{\\rho}g)^{q}",
+        "+",
+        "(1-T_{\\rho}g)^{q}",
+        "\\big]",
+        "\\ge",
+        "d^{q}+(1-d)^{q}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 6,
+          "plain_words": "The paper's form: \u2265 for q in [1/2, 1], \u2264 for q in [1, 9].",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The README's first bullet, word for word in symbols: E[(T_\u03c1 g)^q + (1 - T_\u03c1 g)^q] \u2265 d^q + (1 - d)^q for q in [1/2, 1], and \u2264 for q in [1, 9]. With g = (1+f)/2 we get T_\u03c1 g = (1 + T_\u03c1 f)/2, so the left side is E[S_q(T_\u03c1 f)], and with d = (1-|\u03c1|)/2 the right side is S_q(|\u03c1|). Show it once, all gray #b0aea5, small, together with A4_paper_dictionary; never use g again in LaTeX.",
+      "common_misreading": "Newcomers think the paper and the Lean file state different theorems. They are the same statement under f = 2g - 1."
+    },
+    {
+      "id": "A4_paper_dictionary",
+      "act_number": 4,
+      "latex_parts": [
+        "g=\\tfrac{1+f}{2}",
+        ",\\qquad d=\\tfrac{1-|\\rho|}{2}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The paper's g takes values in [0, 1]; Lean's f in [-1, 1].",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The README's dictionary to the paper: g = (1 + f)/2, that is f = 2g - 1, and d = (1 - |\u03c1|)/2. It sits in gray directly under A4_paper_form for the same single beat.",
+      "common_misreading": "Newcomers mix g and f silently. Keeping this line gray and showing it once prevents that."
+    },
+    {
+      "id": "A5_statement_dive",
+      "act_number": 5,
+      "latex_parts": [
+        "\\mathbb{E}",
+        "\\big[",
+        "S",
+        "_{q}",
+        "(",
+        "T_{\\rho}",
+        "f",
+        ")",
+        "\\big]",
+        "\\le",
+        "S",
+        "_{q}",
+        "(",
+        "|\\rho|",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 3,
+          "plain_words": "What happens as this one small letter changes?",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Station 4's own copy of A4_statement_upper, in world space on the floor. Everything is gray #b0aea5 except part 3 (the first gold q), which is the target of the 3x dive: move_camera(frame_center=parts[3].get_center(), zoom=3) and then the tilt into the q-bridge. Part 11 (the second q) may stay dim gold. At the end of the act the pull-back returns to this formula at zoom 1.",
+      "common_misreading": "Newcomers treat q as a fixed label like an index. It is a continuous parameter from 1/2 to 9, and the whole act shows what changes as it moves."
+    },
+    {
+      "id": "A5_gap_def",
+      "act_number": 5,
+      "latex_parts": [
+        "F",
+        "(",
+        "q",
+        ")",
+        "=",
+        "\\mathbb{E}",
+        "\\big[",
+        "S",
+        "_{q}",
+        "(",
+        "T_{\\rho}",
+        "f",
+        ")",
+        "\\big]",
+        "-",
+        "S",
+        "_{q}",
+        "(",
+        "\\rho",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "F is the gap: the function's score minus the dictator's.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The gap as a function of the dial q.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 11,
+          "plain_words": "Here f is majority on 3 bits: one example, computed here.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 18,
+          "plain_words": "The correlation \u03c1, between 0 and 1.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "REVIEW_GUIDE 3.2 verbatim: for a balanced Boolean non-dictator f and 0 < \u03c1 < 1, F(q) = E[Sq q (T_\u03c1 f)] - Sq q \u03c1. The surface over the q-bridge is z = K\u00b7F(q) as a function of (q, \u03c1) for majority, computed from noise_kernel, noise_op, Sq and expect. It goes on the fixed-in-frame card with a dark plate. Parts 8 and 16 are gold, part 10 blue. The theorem says F \u2265 0 on [1/2, 1] and F \u2264 0 on [1, 9]; the file should assert this on its own grid for the example.",
+      "common_misreading": "Newcomers confuse this F(q) with the polynomial F_9(t) of Act 6. F(q) is a gap, a function of the exponent; F_9(t) is the score at q = 9, a function of t. They are linked by 256\u00b7F(9) = E[F_9(T_\u03c1 f)] - F_9(\u03c1) (see A6_bridge)."
+    },
+    {
+      "id": "A5_S1",
+      "act_number": 5,
+      "latex_parts": [
+        "S",
+        "_{1}",
+        "(t)",
+        "=",
+        "\\frac{1+t}{2}",
+        "+",
+        "\\frac{1-t}{2}",
+        "=",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "Set the dial to q = 1.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "At q = 1 the score is always 1: every function ties.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Put q = 1 in the Spec's Sq: the two probabilities (1+t)/2 and (1-t)/2 sum to 1 for every t. Hence F(1) = 1 - 1 = 0 exactly for every function, every \u03c1 and every N, and the surface passes through the floor along the whole line q = 1. The scene file must sample q = 1 as an explicit grid line so that the zero is exact and not a sampling accident.",
+      "common_misreading": "Newcomers think the tie at q = 1 is special to the dictator or to the example. It is a tie for every function, and it is the reason the equality characterization excludes q = 1."
+    },
+    {
+      "id": "A5_entropy",
+      "act_number": 5,
+      "latex_parts": [
+        "\\mathbb{E}",
+        "\\Big[",
+        "h_{2}",
+        "\\Big(",
+        "\\tfrac{1}{2}\\big(1+",
+        "T_{\\rho}",
+        "f",
+        "\\big)",
+        "\\Big)",
+        "\\Big]",
+        "\\ge",
+        "h_{2}",
+        "\\Big(",
+        "\\tfrac{1}{2}\\big(1+",
+        "|\\rho|",
+        "\\big)",
+        "\\Big)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "h2 is Shannon's binary entropy: the uncertainty of one biased coin.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The noise.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Any balanced function.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 10,
+          "plain_words": "At q = 1 the statement becomes Shannon entropy: Courtade\u2013Kumar, balanced case.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 14,
+          "plain_words": "The dictator's side again.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The conclusion of the Spec's YuBalancedCKBounded, h2 ((1 + |\u03c1|)/2) \u2264 expect (fun x => h2 ((1 + noiseOp \u03c1 f x)/2)), written with the larger side on the left as in the Spec's docstring 'E[h_2((1 + T_\u03c1 f)/2)] \u2265 h_2((1 + |\u03c1|)/2)'. It is the q \u2192 1 limit of the family: the derivative of p^q + (1-p)^q in q at q = 1 is p ln p + (1-p) ln(1-p) = -h2(p), so the slope of the gap at the seam is F'(1) = -(entropy gap). A positive entropy gap is therefore the same thing as the surface crossing the floor downward at q = 1. That slope identity is our own calculus remark, not a quoted line; the file may assert it numerically but it is not shown as a formula. The glowing ridge on the seam is the entropy gap for majority as a function of \u03c1, computed with the natural logarithm (Lean's h2). The fraction is written as 1/2 (1 + ...) so that T_\u03c1, f and |\u03c1| stay separately coloured.",
+      "common_misreading": "Newcomers assume this is the full Courtade\u2013Kumar conjecture. It is the balanced case only (sum of f = 0). A second trap: Lean's h2 uses the natural logarithm, so any printed value is in natural-log units, (ln 2) times the value in bits."
+    },
+    {
+      "id": "A5_h2_def",
+      "act_number": 5,
+      "latex_parts": [
+        "h_{2}(p)",
+        "=",
+        "-p\\ln p",
+        "-(1-p)\\ln(1-p)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The uncertainty of a coin that lands heads with chance p.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "OPTIONAL small gray line on the card, only if a beat is free; drop it first. It is the Spec's docstring for h2, 'h_2(p) = -p ln p - (1 - p) ln(1 - p) (with 0 \u00b7 ln 0 = 0)'. The file's h2 must guard p = 0 and p = 1 to return 0, matching Mathlib's Real.log 0 = 0.",
+      "common_misreading": "Newcomers expect log base 2. The Lean file uses the natural logarithm; h2(1/2) = ln 2, not 1."
+    },
+    {
+      "id": "A5_equality",
+      "act_number": 5,
+      "latex_parts": [
+        "\\mathbb{E}",
+        "\\big[",
+        "S",
+        "_{q}",
+        "(",
+        "T_{\\rho}",
+        "f",
+        ")",
+        "\\big]",
+        "=",
+        "S",
+        "_{q}",
+        "(",
+        "|\\rho|",
+        ")",
+        "\\iff",
+        "\\mathtt{IsDictator}",
+        "\\,f"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 9,
+          "plain_words": "An exact tie with the dictator's score.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 15,
+          "plain_words": "If and only if.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 16,
+          "plain_words": "Only a dictator ties: its gap lies flat on the floor.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 17,
+          "plain_words": "The function.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The conclusions of YuQHalfToOneBoundedEq and YuQ9Interval19BoundedEq: for 0 < |\u03c1| < 1, and 1/2 \u2264 q < 1 or 1 < q \u2264 9, expect (fun x => Sq q (noiseOp \u03c1 f x)) = Sq q |\u03c1| \u2194 IsDictator f. On the bridge this is the olive line lying exactly on z = 0 (the file computes the dictator's gap and asserts it is 0 up to rounding, then draws it at z = 0). It must appear together with A5_equality_condition. Parts 3 and 11 gold, 5 and 13 blue.",
+      "common_misreading": "Newcomers drop the side conditions. At \u03c1 = 0, at |\u03c1| = 1 and at q = 1 every function ties (T_0 f = 0, T_1 f = f has values \u00b11 for Boolean f, S_1 = 1), which is why the example surface is pinned to the floor on those three lines. The caption says this."
+    },
+    {
+      "id": "A5_equality_condition",
+      "act_number": 5,
+      "latex_parts": [
+        "0<",
+        "|\\rho|",
+        "<1",
+        ",\\quad",
+        "q",
+        "\\neq 1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "Strictly between no correlation and full correlation.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Away from the seam q = 1.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The hypotheses of the equality propositions in the Spec: 0 < |\u03c1| and |\u03c1| < 1, with q < 1 or q > 1. The README states it as 'for 0 < |\u03c1| < 1, equality holds (for q \u2260 1, and in the entropy inequality) if and only if g is a dictator or an anti-dictator'. Gray #b0aea5 except the blue |\u03c1| and the gold q; it sits directly under A5_equality on the card.",
+      "common_misreading": "Newcomers think q = 1 has no equality statement. It has one, for the entropy inequality (YuBalancedCKBoundedEq), not for S_q."
+    },
+    {
+      "id": "A5_anchor_half",
+      "act_number": 5,
+      "latex_parts": [
+        "F",
+        "\\big(",
+        "\\tfrac{1}{2}",
+        "\\big)",
+        ">",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The left endpoint, q = 1/2.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "q = 1/2 was proved first, in its own two libraries.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "REVIEW_GUIDE 3.2, step 1: F(1/2) > 0, from YuHalf (with QStab), for a balanced Boolean non-dictator and 0 < \u03c1 < 1. It labels the left pillar. Whether the label is a world-space MathTex facing the camera or part of the card is the coder's choice; it must not be a zoom target if it is fixed in frame.",
+      "common_misreading": "Newcomers think the pillar height is this proof's quantity. The pillar is a marker; the computed value for the example is the surface height at q = 1/2."
+    },
+    {
+      "id": "A5_anchor_nine",
+      "act_number": 5,
+      "latex_parts": [
+        "F",
+        "(",
+        "9",
+        ")",
+        "<",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The right endpoint, q = 9.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The hard endpoint: the next act is about this one sign.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "REVIEW_GUIDE 3.3: the range q in (1, 9] follows from F(9) < 0 by the same Descartes argument (delta_neg_Ioc_one_nine_of_nine_neg). F(9) < 0 for monotone balanced Boolean non-dictators is the proposition MonotoneQ9Strict, up to the factor 256. It labels the right pillar, on which the act leaves the eye.",
+      "common_misreading": "Newcomers think knowing the sign at two endpoints is trivially enough. It is not in general; it needs the exponential Descartes rule of signs, which bounds how often F can change sign. The film names the rule and labels the picture 'schematic of the argument, not the argument'."
+    },
+    {
+      "id": "A5_anchor_two",
+      "act_number": 5,
+      "latex_parts": [
+        "F",
+        "(",
+        "2",
+        ")",
+        "<",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The middle post at q = 2.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "OPTIONAL gray post, the first thing to drop. REVIEW_GUIDE 3.2, step 2: F(2) < 0 from the Parseval identity. Since S_2(t) = (1 + t^2)/2, F(2) = (E[(T_\u03c1 f)^2] - \u03c1^2)/2; for majority this is (\u03c1^6 - \u03c1^2)/8, which the file must assert against its computed surface at q = 2.",
+      "common_misreading": "Newcomers think q = 2 is one of the two anchors of the whole interval. In the source it anchors (1, 2] in Stage H0; the stretch up to 9 needs F(9) < 0."
+    },
+    {
+      "id": "A6_F9",
+      "act_number": 6,
+      "latex_parts": [
+        "F",
+        "_{9}",
+        "(t)",
+        "=",
+        "36",
+        "\\,t^{2}",
+        "+",
+        "126",
+        "\\,t^{4}",
+        "+",
+        "84",
+        "\\,t^{6}",
+        "+",
+        "9",
+        "\\,t^{8}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "The dial is fixed at q = 9.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "36 is 9 choose 2.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 7,
+          "plain_words": "126 is 9 choose 4.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 10,
+          "plain_words": "84 is 9 choose 6.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 13,
+          "plain_words": "9 is 9 choose 8. Only even powers survive.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The Spec's F9, exactly: F9 t = 36 t^2 + 126 t^4 + 84 t^6 + 9 t^8. Expand the two ninth powers in S_9: (1+t)^9 + (1-t)^9 = 2 (1 + 36 t^2 + 126 t^4 + 84 t^6 + 9 t^8), because the odd powers cancel. The coefficients are math.comb(9, 2), comb(9, 4), comb(9, 6), comb(9, 8); the file builds the four numerals from math.comb. The zoom goes to the coefficient group (parts 4 to 14, centre near part 8). The powers of t stay gray #b0aea5.",
+      "common_misreading": "Newcomers think F_9 is a new object. It is S_9 rescaled and shifted to have integer coefficients, so that a proof kernel can compute with it exactly."
+    },
+    {
+      "id": "A6_F9_shift",
+      "act_number": 6,
+      "latex_parts": [
+        "=",
+        "256",
+        "\\,S",
+        "_{9}",
+        "(t)",
+        "-",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "256 is 2 to the 8: it clears the denominators.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The score at q = 9.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "From the Spec's docstring 'F_9(t) = 36 t^2 + 126 t^4 + 84 t^6 + 9 t^8 = 256 S_9(t) - 1' (proved in the repository as two_five_six_mul_Sq_nine_sub_one). S_9(t) = ((1+t)^9 + (1-t)^9)/512 = (1 + F_9(t))/256. It fades in to the right of, or on the line under, A6_F9; align its '=' with the '=' of A6_F9. The file asserts 256*Sq(9, t) - 1 == F9(t) at a few t.",
+      "common_misreading": "Newcomers think the shift by 1 and the factor 256 change the inequality. They do not: the same affine map is applied to both sides, so E[F_9(T_\u03c1 f)] \u2264 F_9(|\u03c1|) is exactly E[S_9(T_\u03c1 f)] \u2264 S_9(|\u03c1|)."
+    },
+    {
+      "id": "A6_F9_values",
+      "act_number": 6,
+      "latex_parts": [
+        "F_{9}(0)",
+        "=",
+        "0",
+        "\\qquad F_{9}(\\pm 1)",
+        "=",
+        "255"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "Pure noise scores 0.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "A certain value scores 255: the four coefficients add up.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "OPTIONAL flourish. The Spec's sanity example: F9 0 = 0 \u2227 F9 1 = 255 \u2227 F9 (-1) = 255. 36 + 126 + 84 + 9 = 255 = 2^8 - 1. Parts 2 and 5 must be built from the file's F9(0) and F9(1), not typed.",
+      "common_misreading": "None of weight; it is a check that the viewer can do in their head."
+    },
+    {
+      "id": "A6_endpoint_ineq",
+      "act_number": 6,
+      "latex_parts": [
+        "\\mathbb{E}",
+        "\\big[",
+        "F",
+        "_{9}",
+        "(",
+        "T_{\\rho}",
+        "f",
+        ")",
+        "\\big]",
+        "\\le",
+        "F",
+        "_{9}",
+        "(",
+        "|\\rho|",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 3,
+          "plain_words": "The dial fixed at 9.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Any balanced function.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 9,
+          "plain_words": "At q = 9 the score is one polynomial, and this is the inequality.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 13,
+          "plain_words": "The correlation: the proof cuts its range into slabs.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The conclusion of YuQ9AtNineBoolean and YuQ9AtNineBounded: expect (fun x => F9 (noiseOp \u03c1 f x)) \u2264 F9 |\u03c1|. It lies on the floor under A6_F9. Part 13 (the blue |\u03c1|) is the doorway of the secondary zoom: the camera flies into it and arrives at the box whose first axis is \u03c1 in [3/20, 15/16]. Parts 3 and 11 gold, part 5 blue.",
+      "common_misreading": "Newcomers think a polynomial inequality is easy. The polynomial is simple; the difficulty is that f ranges over all balanced functions in all dimensions."
+    },
+    {
+      "id": "A6_bridge",
+      "act_number": 6,
+      "latex_parts": [
+        "256",
+        "\\,F",
+        "(",
+        "9",
+        ")",
+        "=",
+        "\\mathbb{E}",
+        "\\big[",
+        "F",
+        "_{9}",
+        "(",
+        "T_{\\rho}",
+        "f",
+        ")",
+        "\\big]",
+        "-",
+        "F",
+        "_{9}",
+        "(",
+        "\\rho",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 3,
+          "plain_words": "The right-hand pillar of the bridge, F(9).",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 15,
+          "plain_words": "The pillar F(9) < 0 is this polynomial inequality, made strict.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "OPTIONAL one-beat link between Act 5 and Act 6; use it only if the two different F's risk confusing the viewer, and drop it before anything else in Act 6. It follows from F_9 = 256 S_9 - 1: the constants cancel in the difference. It is our one-line consequence of the source identity, not a quoted line; the file asserts it numerically for majority at \u03c1 = 3/5 before showing it.",
+      "common_misreading": "Newcomers read F(9) as 'F_9 evaluated somewhere'. F(q) is the gap as a function of the exponent; F_9(t) is the score polynomial."
+    },
+    {
+      "id": "A6_monotone_math",
+      "act_number": 6,
+      "latex_parts": [
+        "\\mathbb{E}",
+        "\\big[",
+        "F",
+        "_{9}",
+        "(",
+        "T_{\\rho}",
+        "f",
+        ")",
+        "\\big]",
+        "<",
+        "F",
+        "_{9}",
+        "(",
+        "\\rho",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 9,
+          "plain_words": "Strictly less: seven of the 13 statements reduce to this.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "OPTIONAL LaTeX twin of the conclusion of MonotoneQ9Strict (YuQ9/Reduction/SortHull.lean:378): for balanced, Boolean, monotone, non-dictator functions and 0 < \u03c1 < 1, the inequality is strict. The source text that must be shown exactly is the monospace line in verbatim_text_companions; prefer that line alone if only one fits. The reductions (reflection \u03c1 \u21a6 -\u03c1, hull lifting, compression to monotone) are named as gray tags only.",
+      "common_misreading": "IMPORTANT name clash: the Lean definition calls its function g, and that g is a \u00b11-valued function, not the paper's g = (1+f)/2 of Act 4. The LaTeX twin therefore uses f. If the verbatim Lean line (with g) is on screen, do not show the Act 4 dictionary anywhere near it.",
+      "verbatim_text_companions": [
+        "MonotoneQ9Strict",
+        "expect (fun x => F9 (noiseOp \u03c1 g x)) < F9 \u03c1",
+        "balanced \u00b7 Boolean \u00b7 monotone \u00b7 not a dictator \u00b7 0 < \u03c1 < 1"
+      ]
+    },
+    {
+      "id": "A6_box",
+      "act_number": 6,
+      "latex_parts": [
+        "D",
+        "=",
+        "\\big[\\tfrac{3}{20},\\tfrac{15}{16}\\big]",
+        "\\times",
+        "\\big[0,\\tfrac{15}{16}\\big]",
+        "\\times",
+        "\\big[0,\\tfrac{29}{32}\\big]",
+        "\\ni",
+        "(",
+        "\\rho",
+        ",\\beta,v",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "D is the interior box of parameters.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The correlation \u03c1 runs from 3/20 to 15/16.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 9,
+          "plain_words": "The slabs are cut along \u03c1.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 10,
+          "plain_words": "\u03b2 and v: parameters of the paper, Section 4.7.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "REVIEW_GUIDE 3.3 verbatim: the interior box D = [3/20, 15/16] \u00d7 [0, 15/16] \u00d7 [0, 29/32] \u220b (\u03c1, \u03b2, v). It goes on the fixed-in-frame card over the 3D block. The block's edge lengths come from Fractions in the file: 63/80 along \u03c1, 15/16 along \u03b2, 29/32 along v, one common scale factor for all three. The source does not define \u03b2 and v; the film never explains them.",
+      "common_misreading": "Newcomers think the box is the cube of Act 1 or a space of functions. It is a space of three numerical parameters that summarize a function; the film says only where they are defined."
+    },
+    {
+      "id": "A6_band",
+      "act_number": 6,
+      "latex_parts": [
+        "W_{1}",
+        "=",
+        "\\beta^{2}+v",
+        "\\in",
+        "\\big[\\tfrac{2}{5},\\tfrac{29}{32}\\big]"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The gold band: between two parabolic sheets in the box.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "From 2/5 to 29/32.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "REVIEW_GUIDE 3.3: 'with W\u2081 = \u03b2\u00b2 + v \u2208 [2/5, 29/32]'. In the block the band is the region between the sheets v = 2/5 - \u03b2\u00b2 and v = 29/32 - \u03b2\u00b2, clipped to 0 \u2264 v \u2264 29/32 and 0 \u2264 \u03b2 \u2264 15/16 and constant along \u03c1. The lower sheet meets v = 0 at \u03b2 = sqrt(2/5); the upper sheet starts at the top of the box (v = 29/32 at \u03b2 = 0) and at \u03b2 = 15/16 it is at v = 29/32 - 225/256 = 7/256. All of this is computed in the file. Second line of the same card as A6_box, gray.",
+      "common_misreading": "Newcomers think the whole box is the interior region. Only the band inside it is; Claim 4 handles W\u2081 \u2264 2/5."
+    },
+    {
+      "id": "A6_claim2",
+      "act_number": 6,
+      "latex_parts": [
+        "\\text{Claim 2: }",
+        "\\rho",
+        "\\in(0,\\tfrac{3}{20}]"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "Small correlations, below the box.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "REVIEW_GUIDE 3.4, row 2: '\u03c1 \u2208 (0, 3/20]'. One of five plaques, placed on the low-\u03c1 side of the block (that placement is true to the \u03c1 axis). Claims 1 and 3 have no formula and are plain Text: 'Claim 1: structural cap and low-\u03b2 envelope', 'Claim 3: near-dictators'. All plaques gray #b0aea5 with the tag 'exterior: schematic placement'.",
+      "common_misreading": "Newcomers think the plaques show where each claim lives in the box coordinates. Only Claims 2 and 5 are intervals of \u03c1 next to the box; the others are placed schematically, and the label says so."
+    },
+    {
+      "id": "A6_claim4",
+      "act_number": 6,
+      "latex_parts": [
+        "\\text{Claim 4: }",
+        "W_{1}\\le\\tfrac{2}{5}",
+        "\\ \\text{on}\\ ",
+        "\\big[\\tfrac{3}{20},\\tfrac{99}{100}\\big]"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "Below the gold band.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "REVIEW_GUIDE 3.4, row 4: 'W\u2081 \u2264 2/5 on [3/20, 99/100]'. Plaque text only; the interval is a range of \u03c1. Gray.",
+      "common_misreading": "None beyond the schematic placement already labelled."
+    },
+    {
+      "id": "A6_claim5",
+      "act_number": 6,
+      "latex_parts": [
+        "\\text{Claim 5: }",
+        "\\rho",
+        "\\in[\\tfrac{15}{16},1]"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "High correlations, above the box.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "REVIEW_GUIDE 3.4, row 5: '\u03c1 \u2208 [15/16, 1]'. Plaque on the high-\u03c1 side of the block. Gray with a blue \u03c1.",
+      "common_misreading": "None beyond the schematic placement already labelled."
+    },
+    {
+      "id": "A6_thinnest",
+      "act_number": 6,
+      "latex_parts": [
+        "\\tfrac{137}{250}",
+        "-",
+        "\\tfrac{271}{500}",
+        "=",
+        "\\tfrac{3}{500}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A wall at its exact fraction.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The neighbouring wall.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The thinnest slab is 3/500 wide.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "CORRECTION to the act text: the act says slabs are 'as thin as 1/125'. Computed from the 30 endpoints of the source, the minimum width is 3/500 = 0.006, for slab 08 = [271/500, 137/250]; 1/125 = 0.008 is the most common width (it occurs 13 times), and slab 25 = [669/1000, 169/250] is 7/1000 wide. The film must print the computed minimum, so the three fractions here are to be generated from the Fraction list (min over consecutive differences) and will come out as shown. The widest middle slab is slab 03 = [2/5, 93/200], 13/200 wide. This lies on the floor under the tight cluster as world-space MathTex and is the zoom target of the cluster beat. Other endpoint labels are single-part MathTex of the form \\tfrac{a}{b} generated from the list.",
+      "common_misreading": "Newcomers assume the slabs are equal slices. They are very uneven, from 13/200 down to 3/500 in the middle range, and the picture shows the true positions."
+    },
+    {
+      "id": "A6_slab_count",
+      "act_number": 6,
+      "latex_parts": [
+        "3",
+        "+",
+        "5",
+        "+",
+        "29",
+        "=",
+        "37"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Three outer slabs on the low side, 00 to 02.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Five outer slabs on the high side, 32 to 36.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The 29 middle slabs, 03 to 31, each checked on its own.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "37 slabs along \u03c1.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "REVIEW_GUIDE 3.5: 8 outer slabs 00\u201302 ([3/20, 2/5]) and 32\u201336 ([389/500, 15/16]) and 29 middle slabs 03\u201331 ([2/5, 389/500]), 37 in all. The act words it as 3 + 5 = 8, 8 + 29 = 37; this single line carries the same arithmetic. All five numerals are built from computed integers: 3 and 5 from the slab index ranges, 29 = len(endpoints) - 1, 37 = their sum.",
+      "common_misreading": "Newcomers think all 37 slabs have drawn walls. The source gives internal endpoints only for the 29 middle slabs; the two outer regions are solid blocks labelled with their counts."
+    },
+    {
+      "id": "A6_leaves",
+      "act_number": 6,
+      "latex_parts": [
+        "13{,}772",
+        "+",
+        "263{,}006",
+        "=",
+        "276{,}778"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "13,772 root boxes.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "263,006 splits: every split adds one leaf.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "276,778 leaves, as the repository reports.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "REVIEW_GUIDE 3.5: the exact rational cover has 13,772 roots, 263,006 splits and 276,778 leaves. In a forest of binary splits each split replaces one box by two, so leaves = roots + splits; the file computes the sum and asserts it equals 276,778. On the fixed card, which begins 'the repository reports'. Strings are built with thousands separators written as {,} so that LaTeX does not add a space after the comma.",
+      "common_misreading": "Newcomers think the film shows the leaves. It shows a sample of tiles; the label 'schematic: each tile stands for N leaves' with N computed says so."
+    },
+    {
+      "id": "A6_leaf_kinds",
+      "act_number": 6,
+      "latex_parts": [
+        "230{,}443",
+        "+",
+        "25{,}717",
+        "+",
+        "20{,}618",
+        "=",
+        "276{,}778"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Standard leaves: about five in six.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Low-\u03b2 leaves.",
+          "identity": "structure",
+          "color_hex": "#8a9fb0",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Excluded leaves.",
+          "identity": "structure",
+          "color_hex": "#5a5955",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "OPTIONAL second line of the leaves card, coloured like the tiles. REVIEW_GUIDE 3.5: 230,443 standard, 25,717 low-\u03b2, 20,618 excluded. The file asserts the sum is 276,778 and allots the tiles in these proportions (83.26 %, 9.29 %, 7.45 %, computed). The tile colours are local to this card: gold here means 'standard leaf' only by the legend, so print the legend. The film does not explain the three kinds.",
+      "common_misreading": "Newcomers think 'excluded' means unproved. The source lists excluded leaves as part of the cover; the film makes no claim about what the kinds mean."
+    },
+    {
+      "id": "A7_gate_runs",
+      "act_number": 7,
+      "latex_parts": [
+        "1",
+        "+",
+        "29",
+        "=",
+        "30"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "One backbone run.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "One run for each of the 29 middle slabs.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "30 separately checked parts, never one Lean term.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "README, verification table: 30 uniform gate runs, the backbone and one standalone run for each of the 29 middle slabs. The 13 propositions follow from all13Headlines_of_remaining_slabs applied to the 29 slab theorems; the single-term assembly was not elaborated (more than 220 GiB of memory). Computed in the file as 1 + (len(endpoints) - 1).",
+      "common_misreading": "Newcomers picture one giant proof object checked in one pass. The repository reports the opposite, and the caption says it: 'assembled in 30 separately checked parts; never loaded as one Lean term (needs > 220 GiB)'."
+    },
+    {
+      "id": "A7_files",
+      "act_number": 7,
+      "latex_parts": [
+        "254",
+        "+",
+        "579",
+        "+",
+        "655{,}388",
+        "=",
+        "656{,}221"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "QStab: 254 files.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "YuHalf: 579 files.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "YuQ9: 655,388 files, mostly machine-generated certificates.",
+          "identity": "structure",
+          "color_hex": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "656,221 Lean files, as the repository reports.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "OPTIONAL as a formula; the card may show only the total. README, 'Size': QStab 254 files, YuHalf 579 files, YuQ9 655,388 files, 656,221 in all. The file computes the sum from the three parts and asserts the total. Likewise the lines: 86,961 + 209,100 + 1,781,656,575 = 1,781,952,636, as plain Text built with f-string thousands separators.",
+      "common_misreading": "Newcomers think 1.78 billion lines were written by people. The README says the YuQ9 tree is 'mostly machine-generated numerical certificates checked by Lean's kernel'; the readable proof code of YuQ9 is 142 modules (138,380 lines)."
+    },
+    {
+      "id": "A7_final_lower",
+      "act_number": 7,
+      "latex_parts": [
+        "S",
+        "_{q}",
+        "(",
+        "|\\rho|",
+        ")",
+        "\\le",
+        "\\mathbb{E}",
+        "\\big[",
+        "S",
+        "_{q}",
+        "(",
+        "T_{\\rho}",
+        "f",
+        ")",
+        "\\big]",
+        "\\qquad q",
+        "\\in[\\tfrac{1}{2},1]"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 3,
+          "plain_words": "The dictator's score.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Below q = 1 no balanced function scores under the dictator.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 12,
+          "plain_words": "Every balanced function, in every dimension.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 15,
+          "plain_words": "The dial q.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 16,
+          "plain_words": "From 1/2 to 1.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The earned statement, first line, in Lean's own order: YuQHalfToOneBounded, Sq q |\u03c1| \u2264 expect (fun x => Sq q (noiseOp \u03c1 f x)) for 1/2 \u2264 q \u2264 1. Parts 1 and 9 gold, part 11 blue. The three final lines are stacked on the floor, left-aligned at their relation signs or centred, read top-down.",
+      "common_misreading": "Newcomers think the result holds for all q. The range is [1/2, 9]; the gray line 'range: q in [1/2, 9], balanced functions only' stays on the last card."
+    },
+    {
+      "id": "A7_final_upper",
+      "act_number": 7,
+      "latex_parts": [
+        "\\mathbb{E}",
+        "\\big[",
+        "S",
+        "_{q}",
+        "(",
+        "T_{\\rho}",
+        "f",
+        ")",
+        "\\big]",
+        "\\le",
+        "S",
+        "_{q}",
+        "(",
+        "|\\rho|",
+        ")",
+        "\\qquad q",
+        "\\in[1,9]"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 9,
+          "plain_words": "Above q = 1 no balanced function scores over the dictator.",
+          "identity": "structure",
+          "color_hex": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 13,
+          "plain_words": "The dictator's score.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 15,
+          "plain_words": "The dial q.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 16,
+          "plain_words": "From 1 to 9.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Second line: YuQ9Interval19Bounded, expect (fun x => Sq q (noiseOp \u03c1 f x)) \u2264 Sq q |\u03c1| for 1 \u2264 q \u2264 9. Parts 3 and 11 gold, part 5 blue, part 6 coral. With the first line it is the whole inequality part of the theorem; the entropy inequality at q = 1 was shown in Act 5 and may be recalled in the caption ('at q = 1: the entropy inequality').",
+      "common_misreading": "Newcomers think 'machine-checked' is the film's claim. The film's words are 'machine-checked in Lean 4, as the authors report'; we did not rebuild it."
+    },
+    {
+      "id": "A7_final_equality",
+      "act_number": 7,
+      "latex_parts": [
+        "\\text{equality}",
+        "\\iff",
+        "f",
+        "=",
+        "\\pm x_{i}",
+        "\\qquad 0<",
+        "|\\rho|",
+        "<1,",
+        "\\;q",
+        "\\neq 1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The function.",
+          "identity": "matter",
+          "color_hex": "#d97757",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Only a single coordinate, or its negative, ties.",
+          "identity": "structure",
+          "color_hex": "#788c5d",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "For correlations strictly between 0 and 1 in size.",
+          "identity": "light",
+          "color_hex": "#6a9bcc",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "Away from q = 1, where entropy carries the statement.",
+          "identity": "interaction",
+          "color_hex": "#d4a27f",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Third line: the equality propositions (YuQHalfToOneBoundedEq, YuQ9Interval19BoundedEq) in one phrase, with IsDictator f spelled as f = \u00b1x_i as in the README's model ('a dictator if f = \u00b1x\u1d62'). The README: 'for 0 < |\u03c1| < 1, equality holds (for q \u2260 1, and in the entropy inequality) if and only if g is a dictator or an anti-dictator.' Parts 5, 7 and 9 are gray #b0aea5. The olive dictator cube stands beside this line.",
+      "common_misreading": "Newcomers remember 'only dictators' without the conditions. At \u03c1 = 0, |\u03c1| = 1 and q = 1 every function ties in the S_q inequality; the conditions are on the same line for that reason."
+    }
+  ],
+  "color_identity": {
+    "_rule": "Colour is the cast list. In every term_glossary entry the field color_hex is authoritative; the field identity is the charter category (the charter's 'mass' and 'structure' are both olive #788c5d, but in this film olive is reserved for the dictator, so parts marked identity 'structure' with color_hex #faf9f5 or #b0aea5 are neutral scaffolding and must NOT be painted olive). Parts not listed in a glossary are text #faf9f5. Part indices are 0-based.",
+    "f": {
+      "identity": "matter",
+      "hex": "#d97757",
+      "note": "The function under test (and the majority example, its values, its surface). Coral for the whole film. When f is a dictator the letter f stays coral and the x_i on the other side of the equation is olive."
+    },
+    "\\rho": {
+      "identity": "light",
+      "hex": "#6a9bcc",
+      "note": "The correlation. Blue from its first appearance in Act 1, including |\\rho|, the \\rho axis of the bridge and of the box, and the slab walls."
+    },
+    "T_{\\rho}": {
+      "identity": "light",
+      "hex": "#6a9bcc",
+      "note": "The noise operator: always one MathTex part, all blue."
+    },
+    "k_{\\rho}": {
+      "identity": "light",
+      "hex": "#6a9bcc",
+      "note": "The one-coordinate kernel and its two weights \\frac{1+\\rho}{2}, \\frac{1-\\rho}{2}; the whole fraction is blue because \\rho cannot be split out of a fraction."
+    },
+    "q": {
+      "identity": "interaction",
+      "hex": "#d4a27f",
+      "note": "The exponent, the dial. Gold everywhere: superscripts and subscripts q, the q number line, the q-bridge axis, and numerals that are values of q (the 1/2, 2 and 9 in F(1/2), F(2), F(9), the subscripts in S_1, S_9, F_9, and the ranges [1/2,1], [1,9])."
+    },
+    "x_{i}": {
+      "identity": "mass/structure",
+      "hex": "#788c5d",
+      "note": "The dictator: x_1, x_i, \\pm x_i, the tag IsDictator, the half-lit cube, the flat line on z = 0, the 13 proposition bars and the backbone beam (structure that holds). Olive."
+    },
+    "\\mathtt{IsDictator}": {
+      "identity": "mass/structure",
+      "hex": "#788c5d",
+      "note": "Same identity as x_i."
+    },
+    "S, \\mathbb{E}, F, h_{2}, relation signs, brackets": {
+      "identity": "neutral",
+      "hex": "#faf9f5",
+      "note": "The score, the average, the gap and the comparison are scaffolding: house text colour. They carry no cast colour, so the coloured symbols stand out."
+    },
+    "t, p, g, d, \\beta, v, W_{1}, D, N": {
+      "identity": "neutral secondary",
+      "hex": "#b0aea5",
+      "note": "Dummy variables, the paper's g and d (shown once), and the box parameters that the film does not explain: gray."
+    },
+    "tile legend (Act 6 only)": {
+      "identity": "local legend",
+      "hex": "standard #d4a27f, low-beta #8a9fb0, excluded #5a5955",
+      "note": "The three leaf kinds use a local legend printed on screen; this is the only place gold does not mean q, and the legend must be visible while the tiles are."
+    }
+  },
+  "numbers": [
+    {
+      "name": "rho_demo",
+      "value": "3/5",
+      "precise": "Fraction(3, 5) = 0.6",
+      "why": "The fixed correlation of Acts 2 to 4. Its weights are the short decimals 4/5 (stay) and 1/5 (flip), so every number on the cubes has at most three decimals and can be checked by hand. Define it once as a constant and compute everything else from it."
+    },
+    {
+      "name": "kernel weights at rho = 3/5, N = 3",
+      "value": "64/125, 16/125, 4/125, 1/125 by Hamming distance 0, 1, 2, 3",
+      "precise": "0.512, 0.128 (three corners), 0.032 (three corners), 0.008; sum = 0.512 + 0.384 + 0.096 + 0.008 = 1",
+      "why": "Beam thickness and opacity in Act 1. Computed by noise_kernel as the product over 3 coordinates; the file asserts the sum is 1. Three decimals are exact here, so show three."
+    },
+    {
+      "name": "dictator after noise at rho = 3/5",
+      "value": "\u00b10.6 at all 8 corners",
+      "precise": "rho * x_1, exactly \u00b13/5",
+      "why": "Act 2: the even scaling. Assert noise_op(rho, dictator, x) == rho * dictator(x). One decimal is exact."
+    },
+    {
+      "name": "majority after noise at rho = 3/5",
+      "value": "\u00b10.792 at (+,+,+) and (\u2212,\u2212,\u2212); \u00b10.408 at the six other corners",
+      "precise": "(3\u03c1 \u2212 \u03c1\u00b3)/2 = 99/125 = 0.792 and (\u03c1 + \u03c1\u00b3)/2 = 51/125 = 0.408",
+      "why": "Act 2: the uneven blur. Computed by noise_op and asserted against the closed forms. Three decimals are exact, so use DecimalNumber with num_decimal_places = 3. Check by hand: 0.512 + 0.384 \u2212 0.096 \u2212 0.008 = 0.792."
+    },
+    {
+      "name": "S_q curves, values at t = 0",
+      "value": "S_q(0) = 2^(1\u2212q): 1.414 at q = 1/2, 1 at q = 1, 0.5 at q = 2, 0.0039 at q = 9; S_q(\u00b11) = 1 for every q",
+      "precise": "sqrt(2), 1, 1/2, 1/256",
+      "why": "Act 3 plot: these fix the cap (above 1 in the middle), the flat line and the bowl. Computed from Sq; the q = 9 bowl is very deep (1/256 at the centre), which is true and should be drawn to the same vertical scale as the others. Guard the power against a tiny negative base from rounding at t = \u00b11 (use max(0, \u00b7))."
+    },
+    {
+      "name": "dictator score at rho = 3/5",
+      "value": "S_q(0.6): 1.3416 at q = 1/2, 1 at q = 1, 0.68 at q = 2, 0.13422 at q = 9",
+      "precise": "sqrt(0.8) + sqrt(0.2) = 1.341641; 1; (1 + 0.36)/2 = 0.68; 0.8^9 + 0.2^9 = 0.134218240",
+      "why": "Act 3 last beat and the right-hand side of the bars in Act 4. Computed two ways (expect of Sq(q, noise_op) for the dictator, and Sq(q, |rho|)) and asserted equal. Sanity values only; the file computes what it shows."
+    },
+    {
+      "name": "gap for majority at rho = 3/5 (sanity anchors, not to be typed)",
+      "value": "F(1/2) \u2248 +0.01295, F(1) = 0 exactly, F(2) = \u22120.039168, F(9) \u2248 \u22120.00930",
+      "precise": "F(2) = (\u03c1\u2076 \u2212 \u03c1\u00b2)/8 = (0.046656 \u2212 0.36)/8 = \u22120.039168 exactly; F(1/2) = 1.354595 \u2212 1.341641; F(9) = (30.9795 \u2212 33.3599)/256",
+      "why": "They tell the coder what a correct surface looks like: positive and small on the short stretch, zero at 1, negative on the long stretch, and shallow again near q = 9 because S_9 itself is small. The signs matter, the last digits do not. If the computed signs differ, the code is wrong."
+    },
+    {
+      "name": "gap extremes over the grid and the vertical factor K",
+      "value": "computed in the file; expect a maximum of order +0.02 and a minimum of order \u22120.05",
+      "precise": "along q = 2 the minimum over \u03c1 is at \u03c1\u2074 = 1/3 (\u03c1 \u2248 0.760) with value \u2248 \u22120.0481; the global extremes over the (q, \u03c1) grid are whatever the file computes",
+      "why": "The card prints the true maximum and minimum of the gap (4 decimals are enough to show they are small but not zero) and 'heights \u00d7K'. Choose K so that the deepest point is about 2.5 to 3 units below the floor (K of order 50 to 60), compute it as a rounded integer from the extremes, and print that integer. The gap is small but not zero: this is the charter's honest-picture rule."
+    },
+    {
+      "name": "entropy gap for majority at rho = 3/5 (sanity anchor)",
+      "value": "\u2248 0.0386 in natural-log units",
+      "precise": "E[h2((1+T_\u03c1 f)/2)] = (2\u00b70.333784 + 6\u00b70.607437)/8 = 0.539024; h2(0.8) = 0.500402; difference 0.038622. In bits: divide by ln 2 = 0.693147, giving \u2248 0.0557",
+      "why": "The height of the ridge on the seam (times its own printed factor, or the same K). If a value is printed, label it 'natural log units (Lean h2 = ln 2 \u00d7 bits)'. It is positive, as the Courtade\u2013Kumar inequality requires, and it equals \u2212F'(1), the slope of the surface at the seam."
+    },
+    {
+      "name": "q range and its marks",
+      "value": "1/2, 1, 2, 9",
+      "precise": "bridge length 9 \u2212 1/2 = 17/2 in q; scale about 1.75 world units per unit of q for a 14.9-unit bridge",
+      "why": "Endpoints of the theorem, the seam and the Parseval post. The short stretch [1/2, 1] is 1/17 of the bridge and the long stretch [1, 9] is 16/17: draw it to scale, the asymmetry is true."
+    },
+    {
+      "name": "F9 coefficients",
+      "value": "36, 126, 84, 9",
+      "precise": "math.comb(9, 2), math.comb(9, 4), math.comb(9, 6), math.comb(9, 8); sum 255",
+      "why": "They show the polynomial is the binomial expansion with the odd terms cancelled. Built from math.comb in the file."
+    },
+    {
+      "name": "F9 special values and the scale 256",
+      "value": "F9(0) = 0, F9(\u00b11) = 255, 256 = 2^8",
+      "precise": "F9 = 256\u00b7S_9 \u2212 1; S_9(0) = 1/256, S_9(\u00b11) = 1",
+      "why": "From the Spec's sanity example. Evaluated by the file's F9. 256 clears the denominators of the ninth powers after the factor 2 from the two equal halves."
+    },
+    {
+      "name": "interior box D",
+      "value": "[3/20, 15/16] \u00d7 [0, 15/16] \u00d7 [0, 29/32]",
+      "precise": "edge lengths 63/80 = 0.7875 (\u03c1), 15/16 = 0.9375 (\u03b2), 29/32 = 0.90625 (v); band 2/5 \u2264 \u03b2\u00b2 + v \u2264 29/32",
+      "why": "Real geometry, drawn to true proportions from Fractions with one scale factor (for example 8 world units per unit, giving 6.3 \u00d7 7.5 \u00d7 7.25). Almost a cube, slightly short along \u03c1: do not stretch the \u03c1 axis without printing the factor. If the \u03c1 axis is stretched to make the slab walls readable, print '\u00d7k along \u03c1' on screen."
+    },
+    {
+      "name": "the 30 middle endpoints",
+      "value": "2/5, 93/200, 99/200, 257/500, 53/100, 271/500, 137/250, 139/250, 141/250, 143/250, 29/50, 147/250, 149/250, 151/250, 153/250, 31/50, 629/1000, 637/1000, 129/200, 653/1000, 661/1000, 669/1000, 169/250, 687/1000, 349/500, 71/100, 723/1000, 369/500, 189/250, 389/500",
+      "precise": "decimals 0.4, 0.465, 0.495, 0.514, 0.53, 0.542, 0.548, 0.556, 0.564, 0.572, 0.58, 0.588, 0.596, 0.604, 0.612, 0.62, 0.629, 0.637, 0.645, 0.653, 0.661, 0.669, 0.676, 0.687, 0.698, 0.71, 0.723, 0.738, 0.756, 0.778; slab k (k = 03..31) is [e[k\u22123], e[k\u22122]]",
+      "why": "Source text is law: store them as Fraction literals exactly as listed, assert len == 30 and strictly increasing, first == 2/5, last == 389/500. The walls stand at these positions."
+    },
+    {
+      "name": "slab widths",
+      "value": "thinnest 3/500 (slab 08 = [271/500, 137/250]); widest 13/200 (slab 03 = [2/5, 93/200]); most common 1/125",
+      "precise": "0.006, 0.065, 0.008; total middle range 389/500 \u2212 2/5 = 189/500 = 0.378",
+      "why": "CORRECTION: the act text says 'as thin as 1/125'. The minimum computed from the list is 3/500; 1/125 is the typical width. The film prints the computed minimum. The ratio widest to thinnest is about 10.8 to 1, which is the visible unevenness the zoom shows."
+    },
+    {
+      "name": "outer regions",
+      "value": "[3/20, 2/5] holds 3 slabs (00\u201302); [389/500, 15/16] holds 5 slabs (32\u201336)",
+      "precise": "widths 1/4 = 0.25 and 319/2000 = 0.1595",
+      "why": "Their internal endpoints are not in the source: draw solid blocks with the counts, no internal walls (or dashed ones labelled 'schematic')."
+    },
+    {
+      "name": "slab and gate counts",
+      "value": "3 + 5 = 8 outer, 29 middle, 37 slabs; 1 + 29 = 30 gate runs",
+      "precise": "29 = len(endpoints) \u2212 1",
+      "why": "Computed in the file from the parts. 30 is the number of separately checked pieces, which is the honest shape of the assembly."
+    },
+    {
+      "name": "rational cover",
+      "value": "13,772 roots + 263,006 splits = 276,778 leaves; 230,443 standard + 25,717 low-\u03b2 + 20,618 excluded = 276,778",
+      "precise": "shares 83.26 %, 9.29 %, 7.45 %; leaves per tile N = 276,778 / (number of tiles drawn), for example 400 tiles gives about 692 leaves per tile with 333, 37 and 30 tiles",
+      "why": "Both sums are asserted in the file. Every digit is the repository's own count, so print them in full with thousands separators. Round N to an integer and write 'about N' if it is not exact."
+    },
+    {
+      "name": "specification size",
+      "value": "YuQ9/Spec.lean: 245 lines as verified, 13 propositions (6 in Stage H0 + 7 in Stages H1/H2); YuHalf/Spec.lean: 9 propositions",
+      "precise": "245 as verified, 249 with the licence header; YuHalf/Spec.lean 208 lines as verified",
+      "why": "The small trusted statement. Use '245 lines as verified' exactly; 6 + 7 = 13 is computed from the two name lists. The 13 names are monospace Text, verbatim: YuBalancedCKBounded, YuBalancedCKBoundedEq, YuQHalfToOneBounded, YuQHalfToOneBoundedEq, YuQOneToTwoBounded, YuQOneToTwoBoundedEq, YuQ9AtNineBoolean, YuQ9AtNineBounded, YuQ9AtNineBoundedEq, YuQ9Interval29Boolean, YuQ9Interval19Boolean, YuQ9Interval19Bounded, YuQ9Interval19BoundedEq."
+    },
+    {
+      "name": "release scale (all prefixed 'the repository reports')",
+      "value": "656,221 .lean files; 1,781,952,636 lines; 169.7 GiB; 235,382,276 kernel constants; 30 gate runs; more than 220 GiB for a single-term assembly",
+      "precise": "files 254 + 579 + 655,388; lines 86,961 + 209,100 + 1,781,656,575; bytes 182,201,996,174 / 2^30 = 169.69 GiB",
+      "why": "The two totals are computed from the three libraries and asserted. Every digit is quoted, so none may be rounded except 169.7 GiB, which the file can compute from the byte count. These are reports of the repository, not findings of the film."
+    },
+    {
+      "name": "axioms and status",
+      "value": "no sorry; three standard axioms: propext, Classical.choice, Quot.sound",
+      "precise": "gate output order in the README: [Classical.choice,Quot.sound,propext]",
+      "why": "Plain Text, with the phrase 'machine-checked in Lean 4, as the authors report'. Never 'we verified'."
+    },
+    {
+      "name": "release line",
+      "value": "A. Javanmard, V. Mirrokni, D. P. Woodruff \u00b7 arXiv:2612.11578 \u00b7 Lean 4 + Mathlib \u00b7 v1.0.0 \u00b7 9 December 2026 \u00b7 Apache-2.0 \u00b7 Copyright Google LLC",
+      "precise": "upstream URL, if shown: github.com/google-research/symmetric-q-stability-lean; conjecture: Lei Yu, Conjecture 1.4, Ann. Appl. Probab. 36 (2026)",
+      "why": "Attribution on the last card, as given by the user. Plain Text, not MathTex."
+    },
+    {
+      "name": "rendering notes for the coder",
+      "value": "Text versus MathTex",
+      "precise": "Lean identifiers and names with underscores (all13Headlines_of_remaining_slabs, exp_descartes, slabNN_strict_uncond, YuQ9/Spec.lean) and the verbatim line 'expect (fun x => F9 (noiseOp \u03c1 g x)) < F9 \u03c1' are Text in a monospace font that has the glyph \u03c1 (for example Consolas or DejaVu Sans Mono), never MathTex. Counts in MathTex are built as f\"{n:,}\".replace(\",\", \"{,}\"). Every latex_parts fragment compiles on its own: braces are balanced inside each fragment, no \\left or \\right is used, and no fragment is only white space.",
+      "why": "An underscore in MathTex outside math subscripts, or a font without \u03c1, costs a render."
+    }
+  ]
+}

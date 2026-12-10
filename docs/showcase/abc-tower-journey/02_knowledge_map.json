@@ -1,0 +1,400 @@
+{
+  "target": "The film must land one precise, three-part claim. (1) THE SHAPE: the abc conjecture says that whenever a + b = c with a, b positive and sharing no prime factor, the sum c cannot outrun the radical rad(abc), the product of the distinct primes dividing a, b and c, by much. (2) THE NEW THING: the file AbcInequalityRationals.lean states this with every constant filled in. For every natural number n and all such triples, c <= K_n * rad(abc)^(1 + 1/(n+1)), where K_n = tower 3 (12n+90) = 2^(2^(2^(12n+90))). For n = 0 this reads c <= 2^(2^(2^90)) * rad(abc)^2. The shape is the classical conjecture of Masser and Oesterle (1985), which said only 'for each epsilon there exists a constant K_epsilon'. The novelty is that the constant is explicit. (3) THE STATUS: this is stated in Lean 4 + Mathlib in about forty lines and ends in 'theorem statement : Statement := sorry'. Lean has checked that the statement is well-formed, not that it is true. It is one of 41 statement files in statements_only.tar.gz, posted by Levent Alpoge on December 7, 2026 (work with an unnamed colleague, heavy use of Claude). The proofs are announced and not public. The film shows what is claimed, not that it holds. Final card: 'abc, with the constant written down: c <= 2^(2^(2^90)) * rad(abc)^2. Stated in Lean. Announced, not yet public.' EDGE CONVENTION for this map: each edge is [prerequisite_id, dependent_id], so arrows point from foundations toward the target.",
+  "nodes": [
+    {
+      "id": "target",
+      "name": "abc with the constant written down: stated in Lean, announced, not yet public",
+      "why_needed": "This is the core claim itself; every other node exists to make its three parts (shape, explicit constant, status) land at once.",
+      "depth": 0,
+      "assumed": false,
+      "visual_seed": "The final wide shot: the whole world of stations seen at once from a high tilted camera. The triples deck is a small glowing patch, the radical deck is beside it, the inequality lies on the floor with its gold K_n, and the tower rises out of frame. In front lies one lit tablet with about forty lines of Lean, whose last word 'sorry' is picked out in a sober colour. Forty dim unlabelled tablets sit behind it. The final card sentence appears as the headline and is held on a long breath. Gold K and the identity-coloured 90 are still findable in the last frame."
+    },
+    {
+      "id": "status_announced",
+      "name": "Honest status: 'announced', which is neither proved nor verified",
+      "why_needed": "The target's third pillar. Without it the film becomes the hype the audience fears, and experts will reject it for confusing 'formally stated' with 'formally verified'.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "A three-rung ladder of words lies on the floor, read from above: STATED (lit, with a check mark, because Lean accepts the statement as well-formed), PROVED (dark and empty), VERIFIED (dark and empty). A marker sits on the first rung only and is labelled 'announced'. Nothing animates onto the upper rungs, and the camera holds on their emptiness. Caption: 'Lean checked the grammar of the claim. Not its truth.' The words 'solved', 'verified theorem' and 'Lean-checked proof' never appear on screen."
+    },
+    {
+      "id": "sorry_keyword",
+      "name": "What 'theorem statement : Statement := sorry' means in Lean",
+      "why_needed": "The single word 'sorry' is the on-screen, machine-readable evidence for the status 'announced', so the viewer must know it is Lean's placeholder for a missing proof.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "The camera, top-down, glides down the tablet to its last line and zooms 2.5x into the word 'sorry' while the rest of the file dims. Next to it sits an empty outlined rectangle the size of a page, labelled 'proof goes here', which never fills. Caption: 'sorry: Lean's word for a proof not supplied.' Pull back so 'sorry' is seen as the last word of the forty lines. Keep the tone neutral and factual. It is neither mockery nor apology, simply the truth about the file."
+    },
+    {
+      "id": "provenance",
+      "name": "Provenance: one of 41 statement files, released December 7, 2026",
+      "why_needed": "It grounds the status claim in checkable facts (who, when, what was released) and tells the viewer that this file is one of 41 without opening the other 40.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "One wide shot only: a shallow amphitheatre of 41 thin stone tablets on the floor, 40 of them dim gray and unlabelled, one lit. A small fixed-in-frame card reads: 'statements_only.tar.gz \u00b7 41 Lean 4 + Mathlib statement files \u00b7 posted by Levent Alpoge, Dec 7 2026 \u00b7 with an unnamed colleague \u00b7 heavy use of Claude \u00b7 proofs announced, not public'. The count 41 is computed as len() of a list in the file. No other tablet is ever named, lit or zoomed. Mochizuki, IUT and consequences do not appear."
+    },
+    {
+      "id": "explicit_constant",
+      "name": "The constant is explicit: K_n = 2^(2^(2^(12n+90))) replaces 'there exists K_epsilon'",
+      "why_needed": "The target's second pillar. This is the news in the file, and the viewer must feel the difference between 'some constant exists' and 'here it is'.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "A morph on the floor. First the classical line with a foggy gray placeholder, 'c <= K_epsilon \u00b7 rad(abc)^(1+epsilon)', where K_epsilon is drawn as a blurred gray box with a question mark and the words 'some constant'. The fog condenses into a sharp gold K_n. A thin gold line then runs from K_n to its definition 2^(2^(2^(12n+90))), built as a multi-argument MathTex typographic tower with each 2 and the top exponent separately addressable. Gold glow copies sit behind K. The moment should feel like a click, a lens coming into focus. The headline before the symbols: 'The constant has a name.'"
+    },
+    {
+      "id": "classical_abc",
+      "name": "The classical abc conjecture (Masser\u2013Oesterle, 1985): for each epsilon > 0 some constant K_epsilon works",
+      "why_needed": "The explicit constant is only news against the background of forty years in which the constant was asserted to exist and never named.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "A date marker '1985' on the floor next to the inequality shape. The K slot is a gray, softly pulsing blur. One line of attribution reads 'Masser \u00b7 Oesterle'. A slow drift of the camera past four dim decade ticks (1985, 1995, 2005, 2015) shows the blur unchanged at each. Caption: 'For forty years: some constant. Nobody could say which.' Do not show history of claimed proofs, elliptic curves or consequences. Note for exactness: the conjecture is conventionally dated 1985 (Masser) with Oesterle's formulation published slightly later. On screen say 'Masser and Oesterle, 1985' as the brief does, and let the paper carry the footnote."
+    },
+    {
+      "id": "inequality_shape",
+      "name": "The shape of the bound: c <= K \u00b7 rad(abc)^(1+epsilon)",
+      "why_needed": "Both the classical conjecture and the Lean statement are instances of this one shape, so the viewer must be able to read it term by term before a K can be filled in.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "The inequality lies on the floor in world space, read from straight above, built from separately addressable parts: c (coral, the sum), <=, K (gold), rad(abc) (olive, structure), and the exponent 1+epsilon (blue). Three quick zooms follow, each dimming the rest. Into c: 'the sum'. Into rad(abc): 'one copy of each prime'. Into the exponent: 'a little more than the first power'. Then a physical metaphor at a small tilt: c is a balloon on a tether, the tether length is rad^(1+epsilon), and K is a fixed gold winch that sets how much slack is allowed. Caption: 'The sum is tethered to its primes.'"
+    },
+    {
+      "id": "ceiling_question",
+      "name": "The chase: how far can c escape rad(abc)? Is there a ceiling?",
+      "why_needed": "The inequality is the answer to this question, so the viewer must feel the question first, as the unease that the unnamed constant leaves open.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "A number line of quality q rises as a vertical ruler in 3D. The computed hits appear as sparks at their q heights and climb: about 1.02, 1.23, 1.43, 1.46, and Reyssat at about 1.63. A dashed translucent ceiling plane hovers above with a question mark. It is not placed at any specific height and is labelled 'schematic'. Headline: 'How far can the sum escape?' The camera sweeps theta slowly around the ruler. Do not draw the ceiling at q = 2 or imply that the sparks are evidence for the bound."
+    },
+    {
+      "id": "abc_hits_quality",
+      "name": "abc hits and quality: rare triples with c > rad(abc), measured by q = log c / log rad(abc)",
+      "why_needed": "The ceiling question only bites once the viewer sees that c really does beat the radical sometimes, and that there is a record holder.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "A row of floor tiles, one per triple, each showing a + b = c on top and rad(abc) below, with two bars: a coral bar of length log c and an olive bar of length log rad. For a hit the coral bar pokes past the olive bar and the tile lights up. q is DecimalNumber text computed in-file by quality(a, b, c) = log(c)/log(rad(a*b*c)): 1+8=9 gives rad 6 and q about 1.23; 5+27=32 gives rad 30 and q about 1.02; 3+125=128 gives rad 30 and q about 1.43; 1+2400=2401 gives rad 210 and q about 1.46; Reyssat's 2 + 3^10\u00b7109 = 23^5 = 6436343 gives rad 2\u00b73\u00b723\u00b7109 = 15042 and q about 1.63. Reyssat's tile arrives last with a glow and a 'record' tag. All numerals come from a factorisation function, and the scene asserts 2 + 3**10*109 == 23**5. Caption: 'Rare sums beat their own primes. These are the abc hits.' Optional exact aside for the Math Director: no known triple has q >= 2, so for n = 0 (exponent 2) every known triple satisfies c < rad^2 even with K = 1. The film may say this only as 'known examples', never as evidence."
+    },
+    {
+      "id": "typical_vs_hit",
+      "name": "The typical case: usually rad(abc) is bigger than c (4 + 5 = 9, rad = 30)",
+      "why_needed": "A hit is only surprising against the baseline in which the radical comfortably exceeds the sum.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "Two tiles side by side. Left: 4 + 5 = 9, with primes 2, 3, 5 dropping out as three tokens that multiply to 30, and a small balance scale that tips toward rad (30 > 9). Right: 1 + 8 = 9, with tokens 2, 3 multiplying to 6, and the scale tips the other way (9 > 6). Both use the same c and give opposite verdicts. Caption: 'Same sum, 9. Different primes underneath.' The comparisons 30 > 9 and 9 > 6 are evaluated in code and choose the tilt direction."
+    },
+    {
+      "id": "radical",
+      "name": "The radical rad(m): factor, drop the exponents, multiply one copy of each prime (Lean: naturalRadical)",
+      "why_needed": "Every later statement compares c to rad(abc), and the audience does not arrive knowing what rad is, so this is the first real lesson of the film.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "A physical act in three moves. First, the number 72 = 1\u00b78\u00b79 cracks open into its factorisation 2^3 \u00b7 3^2, drawn as stacks of identical prime tokens, three coral-rimmed '2' discs and two '3' discs. Second, a horizontal blade of light sweeps across and shears each stack down to a single disc while the exponents fall away as dust. Third, the surviving discs slide together and fuse into 6. Repeat faster for 3\u00b7125\u00b7128 = 3 \u00b7 5^3 \u00b7 2^7, which gives 30. The 3D version: prime stacks are columns of different heights, the camera tilts, and the columns flatten to height one, so rad only sees the footprint and ignores the height. Caption: 'rad: keep one copy of each prime, multiply.' The headline before it: 'Strip the powers. Keep the primes.' rad is computed by a function radical(m) that multiplies the keys of a trial-division factorisation, mirroring 'the product of m.primeFactors'."
+    },
+    {
+      "id": "abc_triple",
+      "name": "An abc triple: a + b = c with a and b sharing no prime factor",
+      "why_needed": "It is the object the radical is applied to and the hypothesis of the whole statement. Coprimality is what makes the three sets of primes disjoint and the question non-trivial.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "Cold open: three plain numbers on the floor, 1 + 8 = 9, then 3 + 125 = 128, in large warm type. Each number has a faint constellation of its prime tokens beneath it: 8 sits on 2,2,2; 9 on 3,3; 125 on 5,5,5; 128 on seven 2s. The constellations of a, b and c never share a colour or prime, which is coprimality made visible as three islands with no bridge. Briefly show a forbidden example, 2 + 2 = 4, where the same prime sits under all three numbers and the islands merge, with a small 'not allowed' mark, to show why the condition exists: without it one could cheat by scaling. Caption: 'a + b = c, with no prime in common.' The 'five alarm' energy lives only here."
+    },
+    {
+      "id": "coprime_gcd",
+      "name": "Coprime means gcd(a, b) = 1 (Lean: a.Coprime b)",
+      "why_needed": "The audience owns gcd. A nod connects their word to the Lean token 'Coprime' that they will see on the tablet.",
+      "depth": 9,
+      "assumed": true,
+      "visual_seed": "A nod only: two sets of prime tokens with an empty overlap region between them, and the small label 'gcd = 1'. Later, on the Lean tablet, the token 'a.Coprime b' flashes in the same colour as that empty overlap so the eye links them."
+    },
+    {
+      "id": "primes_factorisation",
+      "name": "Primes and unique factorisation",
+      "why_needed": "The radical is defined through the prime factorisation, so the film stands on this floor, but the audience already owns it.",
+      "depth": 9,
+      "assumed": true,
+      "visual_seed": "No lesson. A number splits into prime discs in under two seconds and reassembles. Each prime has a fixed disc size so it is recognisable across the film (2 smallest, 109 largest in Reyssat's tile)."
+    },
+    {
+      "id": "exponents_logs",
+      "name": "Exponents, towers of exponents read top-down, and logarithms as 'number of digits'",
+      "why_needed": "The tower 2^(2^(2^x)) and the digit-count storytelling both rely on reading powers from the top and on log10 measuring length. The audience has exponents, and the log-as-digit-count idea needs one caption.",
+      "depth": 9,
+      "assumed": true,
+      "visual_seed": "A nod with one helpful beat: 2^10 = 1024 is shown with a bracket under its digits reading '4 digits', and the caption 'digits of 2^k: about 0.3 \u00d7 k' with 0.3 computed as log10(2). This single ruler is reused at each storey of the tower."
+    },
+    {
+      "id": "lean_reading",
+      "name": "Reading the Lean file as an inscription: naturalRadical, NaturalInequalityAt, tower, AbcInequality",
+      "why_needed": "The target says the claim is stated in Lean, so the viewer must see that each Lean line is exactly one of the plain ideas already met, with nothing hidden and nothing extra.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "A stone-dark tablet on the floor with about forty monospace lines, read top-down. The preamble (set_option, open ..., namespace) gets a single glance at dim gray and is never zoomed, with the caption 'scaffolding: the statement never uses it'. Four definitions then light in turn, each with a zoom and a translation ribbon that flies from the Lean token to its LaTeX twin floating beside the tablet. (1) naturalRadical m, the product over m.primeFactors, in olive, becomes rad(m), with the caption 'this is rad'. (2) NaturalInequalityAt epsilon K: '0 < a', '0 < b', 'a.Coprime b' and 'a + b = c' each tick on as hypotheses the viewer already knows, then '(c : R) <= K * rad(a*b*c)^(1+epsilon)'; caption 'the inequality, for one epsilon and one K'. (3) tower 0 x = x and tower (h+1) x = 2^(tower h x), in gold. (4) AbcInequality: for all n, NaturalInequalityAt (1/(n+1)) (tower 3 (12*n+90)), where the camera slows and the line 'tower 3 (12 * n + 90)' takes a gold glow. The Lean forall-arrows are captioned in plain words ('for every...', 'if... then...'). Colour identities match the LaTeX: c coral, rad olive, K and tower gold, epsilon and 1/(n+1) blue, and 90 in its single identity colour."
+    },
+    {
+      "id": "tower_def",
+      "name": "tower h x: h twos stacked under x, so tower 3 x = 2^(2^(2^x))",
+      "why_needed": "The explicit constant is written in the file as tower 3 (12n+90), so the viewer must unfold that recursion to see the three twos.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "A recursion animated as building storeys. Start with a small block labelled x on the floor (tower 0 x = x). A gold '2' slab slides underneath and lifts it (tower 1 x = 2^x), then a second, then a third, with a counter h = 0, 1, 2, 3 ticking. This is the set piece's skeleton: three gold storeys with the block 12n+90 at the summit, n set to 0, so the summit reads 90 in its identity colour. The camera tilts to 3D and climbs past each 2. Caption: 'tower 3: three twos, stacked.' The gasp beat at the top: 'All of it rests on 90.' The file does not say why 90 or why 12, and one small caption may say exactly that: 'the file does not tell us why 90'."
+    },
+    {
+      "id": "quantifier_tradeoff",
+      "name": "For every n: epsilon = 1/(n+1), and a smaller epsilon costs a taller tower (top exponent 12n+90)",
+      "why_needed": "The statement is a family of inequalities indexed by n, so the viewer must see what n controls to read 'for every natural number n' correctly and to understand why n = 0 is the film's showcase.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "A single dial labelled n with detents 0, 1, 2. Turning it does two linked things on screen, both computed from functions eps(n) = Fraction(1, n+1) and top(n) = 12*n + 90. On the inequality, the blue exponent changes from 2 (n = 0, epsilon = 1) to 3/2 (n = 1, epsilon = 1/2) to 4/3 (n = 2, epsilon = 1/3), so the tether tightens toward the first power. On the tower, the summit block changes from 90 to 102 to 114 and the whole schematic tower visibly grows. This is a seesaw: the exponent comes down and the constant goes up. Caption: 'Tighter exponent, taller tower.' Return the dial to n = 0 before the dive."
+    },
+    {
+      "id": "all_epsilon_coverage",
+      "name": "The family over n covers every epsilon > 0",
+      "why_needed": "It certifies that the Lean statement is the full Masser\u2013Oesterle shape and not a weaker special case, which the expert audience will check.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "One caption beat with no derivation. A blue number line for epsilon running from 0 to 1, with marks at 1, 1/2, 1/3, 1/4, ... crowding toward 0 (positions computed as 1/(n+1)). An arbitrary epsilon arrow drops anywhere on the line, and the nearest mark at or to its left lights up, n chosen with 1/(n+1) <= epsilon. Caption: 'Any epsilon > 0 is covered: pick n with 1/(n+1) below it.' The reason, for the Math Director and not for the screen: rad(abc) >= 2 >= 1, so raising the exponent only enlarges the right-hand side. The paper proves it."
+    },
+    {
+      "id": "storey_one",
+      "name": "Storey one, exactly: 2^90 = 1237940039285380274899124224, a 28-digit number",
+      "why_needed": "It is the last storey of the tower that can be written in full, and it anchors the vertigo in a number the viewer can actually read.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "At the base of the 3D tower, the full integer str(2**90) is laid out on the floor in world space, in a single line of 28 digits with a bracket computed by len(str(2**90)) reading '28 digits'. The identity-coloured 90 sits visibly in the exponent above it. The camera passes low over the digits like a runway. Fixed-in-frame card at the top: '2^90', with the caption 'Storey one: a number you can still read.' The digits appear with LaggedStart."
+    },
+    {
+      "id": "digit_counts",
+      "name": "Storeys two and three by digit counts: 2^(2^90) has about 3.7\u00d710^26 digits, and K_0's digit count itself has about 3.7\u00d710^26 digits",
+      "why_needed": "The only honest way to convey the size of K_0 is to show that the film cannot write it, and cannot even write how long it is, using numbers computed in the file.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "The camera, never still on a slow theta sweep, looks back down the tower while a fixed-in-frame card with a dark plate is replaced three times. Card 1: 2^90, in full. Card 2: '2^(2^90): about 3.7 \u00d7 10^26 digits', with the runway of 28 digits on the floor continuing as a ribbon of digits that shoots to the horizon and fades, labelled 'schematic', and a comparison caption 'more digits than stars in the observable universe'. Card 3: 'K_0 = 2^(2^(2^90)): its digit count is itself a number with about 3.7 \u00d7 10^26 digits'. The tower geometry rises out of frame and carries the label 'schematic: not to scale, nothing could be'. PRECISION NOTES for downstream agents. (a) Compute the digit count of 2^(2^90) without floats. Python floats carry about 16 significant digits, so floor(2**90 * log10(2)) + 1 in floating point is wrong past the 16th digit. Either use exact rational or integer arithmetic with a high-precision log10(2) (decimal or mpmath, or an integer bound), or display only the mantissa and exponent, about 3.73 \u00d7 10^26, formatted in-file. (b) Take care with the 'atoms' sentence. K_0 itself has roughly 10^(3.7\u00d710^26) digits, far more digits than the roughly 10^80 atoms in the observable universe, so K_0 could not be written out. K_0's digit COUNT is a number with about 3.7\u00d710^26 digits, which is a ribbon of digits beyond any book or drive but not beyond the atom count. The safe on-screen wording is: 'We cannot write K_0. We cannot even write how many digits it has on this screen: that count has 3.7 \u00d7 10^26 digits.' Reserve 'every atom in the universe' for K_0's own digits and never for the digit count."
+    },
+    {
+      "id": "below_tower_trivial",
+      "name": "The honesty beat: every computed triple sits below K_n, where the inequality holds for free",
+      "why_needed": "The target insists that the film shows a claim and not evidence. The viewer must understand that small triples cannot test the bound and that only a proof can settle it.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "The payoff of the pull-back to zoom = 1. At the foot of the tower, the triples from the first station reappear as a few faint coral sparks, 9, 32, 128, 2401, 6436343, with heights computed by a stated scale function. A gold horizontal plane marks K_0 far above, out of frame, with an arrow and label. Caption: 'Every triple ever computed lives down here. The claim is about everything above.' A second replaced caption: 'Below K the inequality is automatic. No computer check can confirm or refute it.' The logic, exact: if c <= K_n then c <= K_n \u00b7 rad(abc)^(1+epsilon) because rad >= 1, so the statement only has content for c > K_n. SCALE WARNING for the Cinematographer, to keep rule 11 honest. On a triple-log axis (log2 log2 log2) K_0 sits at exactly 90 and Reyssat's c sits at about 2.2, which is small but not vanishing (about 2 percent of the height), and 9 sits at about 0.7. On a double-log axis K_0 sits at 2^90 and Reyssat's c at about 4.5, which is truly vanishing. Choose one scale, compute positions from that function in the file, label the axis with its name, and make the words match. Either say 'on a log-log scale the sparks are indistinguishable from the floor', or, on a log-log-log scale, show them at their true 2 percent height and say that number. Do not say 'vanishing' over a triple-log drawing."
+    },
+    {
+      "id": "big_zoom_K",
+      "name": "The dive into K: from the letter, into the tower, up to 90, and back down to the sparks",
+      "why_needed": "This is the cinematic container that fuses the explicit constant, the tower, its size and the honesty beat into one continuous experience. It is the big zoom the brief asks to protect and it carries the target's emotional weight.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "One unbroken sequence of 35 to 40 seconds. Top-down on the inequality, everything dims except the gold K_n. The camera drops in at 3x and the letter opens like a door into its definition, set as a typographic tower on the floor. The camera then tilts from phi = 0 into full 3D as the typographic tower extrudes into three gold storeys, and climbs past the first 2, the second 2 and the third 2. At the summit sits the small ordinary 90 in its identity colour, with the gasp caption 'It all rests on 90.' The camera turns and looks back down, and the three cards replace one another (see digit_counts) under a continuous slow theta sweep with ambient rotation at or below 0.16. Pull back to zoom = 1, where the sparks sit at the base (see below_tower_trivial). Keep all objects within 20 units of the frame centre along the view axis. The tower's drawn height is modest and its true height is carried by the labels. Gold K persists from first appearance to last frame."
+    }
+  ],
+  "edges": [
+    [
+      "primes_factorisation",
+      "radical"
+    ],
+    [
+      "primes_factorisation",
+      "abc_triple"
+    ],
+    [
+      "coprime_gcd",
+      "abc_triple"
+    ],
+    [
+      "exponents_logs",
+      "radical"
+    ],
+    [
+      "exponents_logs",
+      "tower_def"
+    ],
+    [
+      "exponents_logs",
+      "storey_one"
+    ],
+    [
+      "exponents_logs",
+      "abc_hits_quality"
+    ],
+    [
+      "abc_triple",
+      "radical"
+    ],
+    [
+      "radical",
+      "typical_vs_hit"
+    ],
+    [
+      "abc_triple",
+      "typical_vs_hit"
+    ],
+    [
+      "typical_vs_hit",
+      "abc_hits_quality"
+    ],
+    [
+      "abc_hits_quality",
+      "ceiling_question"
+    ],
+    [
+      "ceiling_question",
+      "inequality_shape"
+    ],
+    [
+      "radical",
+      "inequality_shape"
+    ],
+    [
+      "inequality_shape",
+      "classical_abc"
+    ],
+    [
+      "inequality_shape",
+      "lean_reading"
+    ],
+    [
+      "radical",
+      "lean_reading"
+    ],
+    [
+      "coprime_gcd",
+      "lean_reading"
+    ],
+    [
+      "abc_triple",
+      "lean_reading"
+    ],
+    [
+      "classical_abc",
+      "explicit_constant"
+    ],
+    [
+      "lean_reading",
+      "tower_def"
+    ],
+    [
+      "tower_def",
+      "explicit_constant"
+    ],
+    [
+      "lean_reading",
+      "quantifier_tradeoff"
+    ],
+    [
+      "tower_def",
+      "quantifier_tradeoff"
+    ],
+    [
+      "inequality_shape",
+      "quantifier_tradeoff"
+    ],
+    [
+      "quantifier_tradeoff",
+      "all_epsilon_coverage"
+    ],
+    [
+      "classical_abc",
+      "all_epsilon_coverage"
+    ],
+    [
+      "tower_def",
+      "storey_one"
+    ],
+    [
+      "storey_one",
+      "digit_counts"
+    ],
+    [
+      "explicit_constant",
+      "big_zoom_K"
+    ],
+    [
+      "tower_def",
+      "big_zoom_K"
+    ],
+    [
+      "digit_counts",
+      "big_zoom_K"
+    ],
+    [
+      "quantifier_tradeoff",
+      "big_zoom_K"
+    ],
+    [
+      "digit_counts",
+      "below_tower_trivial"
+    ],
+    [
+      "abc_hits_quality",
+      "below_tower_trivial"
+    ],
+    [
+      "inequality_shape",
+      "below_tower_trivial"
+    ],
+    [
+      "big_zoom_K",
+      "below_tower_trivial"
+    ],
+    [
+      "lean_reading",
+      "sorry_keyword"
+    ],
+    [
+      "sorry_keyword",
+      "status_announced"
+    ],
+    [
+      "provenance",
+      "status_announced"
+    ],
+    [
+      "below_tower_trivial",
+      "status_announced"
+    ],
+    [
+      "explicit_constant",
+      "target"
+    ],
+    [
+      "all_epsilon_coverage",
+      "target"
+    ],
+    [
+      "lean_reading",
+      "target"
+    ],
+    [
+      "big_zoom_K",
+      "target"
+    ],
+    [
+      "below_tower_trivial",
+      "target"
+    ],
+    [
+      "status_announced",
+      "target"
+    ]
+  ],
+  "spine": [
+    "primes_factorisation",
+    "abc_triple",
+    "radical",
+    "typical_vs_hit",
+    "abc_hits_quality",
+    "ceiling_question",
+    "inequality_shape",
+    "classical_abc",
+    "lean_reading",
+    "tower_def",
+    "explicit_constant",
+    "quantifier_tradeoff",
+    "big_zoom_K",
+    "storey_one",
+    "digit_counts",
+    "below_tower_trivial",
+    "sorry_keyword",
+    "status_announced",
+    "target"
+  ]
+}

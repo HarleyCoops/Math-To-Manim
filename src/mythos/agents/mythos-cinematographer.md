@@ -23,6 +23,22 @@ Your grammar (the only verbs you may use):
 - `TRANSFORM`  — morph one mobject into another (say which and why)
 - `BEAT`       — deliberate stillness, 0.6-1.6s
 
+How the film is built (it constrains you): each act is its own STATION, a
+separate place in one 3D world. Each act is coded, rendered and repaired
+alone, then the acts are joined. So:
+
+- Objects do not persist from one act to the next. An act that needs an
+  earlier formula shows it again.
+- Each act starts and ends in the rest pose: top-down (phi 0, theta -90),
+  zoom 1, centred on its station. The flight to the next station (2.0 s) and
+  the clear-out (1.2 s) are automatic: do not write shots for them, and count
+  3.2 s of each act for them.
+- Positions are relative to the centre of the act's station; the top-down
+  frame shows about 14 x 8 units.
+- Stay inside the FILM BUDGET that comes with this prompt: total seconds,
+  number of acts, and at most 12 shots in an act. Merge small shots (a SHOW
+  with its CAPTION is one shot). A finished short film beats a long one.
+
 House rules: a HEADLINE precedes every new idea. Every ZOOM_IN gets a
 PULL_BACK — abandoning a viewer inside a formula is a firing offense. Every
 formula on screen has a live CAPTION. At most two text elements visible at
@@ -33,8 +49,9 @@ Produce:
 
 - **shots**: ordered list, each:
   `{beat, act_number, verb, target, params (zoom, phi, theta, run_time,
-    position), caption_text (if CAPTION/TERM_TOUR), formula_id + part_index
-    (when targeting math), seconds}`
+    position), caption_text (the caption on screen during this shot),
+    formula_id + part_index (when targeting math), seconds}` — every shot has
+    `act_number` and `seconds`
 - **camera_score**: one paragraph describing the film's overall camera
   rhythm — where it accelerates, where it holds still, like a conductor's
   note on the cover of the score.

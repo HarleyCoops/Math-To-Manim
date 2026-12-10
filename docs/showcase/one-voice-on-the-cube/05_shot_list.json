@@ -1,0 +1,1237 @@
+{
+  "shots": [
+    {
+      "beat": "A1.1 Opening question. Full-screen headline, fixed in frame, centred, font 68, text #faf9f5 on #0c0c0b. Write 1.0 s, hold 1.4 s, fade 0.8 s. Nothing else on screen. Camera in the rest pose. Conventions for every act: captions are fixed-in-frame italic font 30 lower-thirds at frame y = -3.4, each new one REPLACES the old one (FadeOut then FadeIn, never stacked); cards are fixed-in-frame at frame y = +3.1 on a dark plate (#0c0c0b, opacity 0.85, thin #b0aea5 stroke), a new card replaces the old one; formulas that are zoomed lie in world space on the floor z = 0 and are zoomed only at phi 0, theta -90; never .animate on the camera, only move_camera / set_camera_orientation; stop ambient rotation before every move_camera.",
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "headline text: 'Which function survives noise best?'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.2,
+        "position": "frame centre, fixed in frame",
+        "font_size": 68
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": "A1.2 The cube and the vote. One move_camera tilts into 3D while the wireframe cube (side 2.4, centre at (0, 1.3, 1.5), edges #b0aea5) is created, then the 8 corner spheres pop in with LaggedStart: coral #d97757 bright for f = +1, dark coral (opacity 0.25) for f = -1, using the majority colouring without naming it (the file asserts the 8 values sum to 0). Tiny sign-triple labels (+,+,+) \u2026 (\u2212,\u2212,\u2212) flash at the corners for 1.2 s and fade inside this shot (they are part of the cube group). As the move ends, begin_ambient_camera_rotation(rate=0.08).",
+      "act_number": 1,
+      "verb": "TILT_3D",
+      "target": "cube3 (wireframe N = 3 cube with vote spheres)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 62,
+        "theta": -55,
+        "run_time": 2.2,
+        "position": "cube centre (0, 1.3, 1.5); frame_center (0, 0.8, 1.2)",
+        "hold": 1.4,
+        "second_text": "gray fixed tag, top-right, font 24: 'N = 3 here; the theorem is for every N \u2265 0' (fades at end of shot)"
+      },
+      "caption_text": "A vote of +1 or \u22121 at every corner of the cube.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": "A1.3 Balanced. Ambient rotation continues (rate 0.08). The card with A1_balanced fades in (f coral, rest #faf9f5). The four bright spheres pulse once, then the four dark ones: 4 up, 4 down. No zoom: the formula is on a card.",
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "cube3 + card(A1_balanced)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 62,
+        "theta": "ambient from -55",
+        "run_time": 3.0,
+        "position": "card at top of frame",
+        "rate": 0.08
+      },
+      "caption_text": "Balanced: the votes sum to zero.",
+      "formula_id": "A1_balanced",
+      "part_index": 1,
+      "seconds": 3.0
+    },
+    {
+      "beat": "A1.4 The coin of noise. Stop ambient rotation. One move_camera back to top-down. The card fades out; the cube dims to opacity 0.3 (seen from above it is a square at the top of the frame). Three small blue #6a9bcc coins appear at the corner (+,+,+), one per coordinate. The kernel formula A1_kernel is written on the floor (width about 9 units): parts 0, 2, 4 blue, the words #faf9f5.",
+      "act_number": 1,
+      "verb": "RETURN_2D",
+      "target": "floor formula A1_kernel",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": "formula at (0, -1.7, 0); frame_center (0, 0, 0)",
+        "hold": 1.6
+      },
+      "caption_text": "Each coordinate agrees with weight (1+\u03c1)/2, flips with weight (1\u2212\u03c1)/2.",
+      "formula_id": "A1_kernel",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": "A1.5 Into the 'stay' weight. All parts of A1_kernel dim to opacity 0.25 except part 2 (the fraction (1+\u03c1)/2), which gets a blue glow layer (two stroke copies, widths 6 and 12, opacities 0.3 and 0.12). The camera flies into it. Move 1.4 s, hold 1.2 s. \u03c1 is introduced here alone, in blue.",
+      "act_number": 1,
+      "verb": "ZOOM_IN",
+      "target": "A1_kernel part 2",
+      "params": {
+        "zoom": 2.6,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "position": "frame_center = A1_kernel[2].get_center()",
+        "hold": 1.2
+      },
+      "caption_text": "\u03c1 = 1: no noise. \u03c1 = 0: pure noise.",
+      "formula_id": "A1_kernel",
+      "part_index": 2,
+      "seconds": 2.6
+    },
+    {
+      "beat": "A1.6 Back to the whole kernel. The dimmed parts return to full opacity, the glow is removed, the camera returns to zoom 1 on the station centre. Part 4 (the flip weight) pulses once on the way out.",
+      "act_number": 1,
+      "verb": "PULL_BACK",
+      "target": "A1_kernel (whole)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": "frame_center (0, 0, 0)"
+      },
+      "caption_text": "Each coordinate agrees with weight (1+\u03c1)/2, flips with weight (1\u2212\u03c1)/2.",
+      "formula_id": "A1_kernel",
+      "part_index": 4,
+      "seconds": 1.6
+    },
+    {
+      "beat": "A1.7 Beams of noisy copies. The floor formula fades out, the cube returns to full opacity, and one move_camera tilts back into 3D. From the corner x = (+,+,+) eight blue beams (one is a halo on x itself) grow with LaggedStart to all 8 corners y. Stroke width and opacity are proportional to noise_kernel(RHO_DEMO, x, y), computed in the file as the product over 3 coordinates (the file asserts the 8 weights sum to 1). Start ambient rotation (rate 0.08) when the move ends.",
+      "act_number": 1,
+      "verb": "TILT_3D",
+      "target": "cube3 + kernel beams from corner (+,+,+)",
+      "params": {
+        "zoom": 1.15,
+        "phi": 60,
+        "theta": -120,
+        "run_time": 2.0,
+        "position": "frame_center (0, 1.0, 1.3)",
+        "hold": 1.4
+      },
+      "caption_text": "Noisy copies of one corner land everywhere, with these computed weights.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": "A1.8 The operator. Ambient rotation continues. The card shows A1_noiseop (T_\u03c1 and the kernel parts blue, both f coral). A small pulse travels back along each beam to x and the sphere at x settles to brightness and radius proportional to noise_op(RHO_DEMO, f, x). No zoom: the formula is on a card over a set piece.",
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "cube3 + beams + card(A1_noiseop)",
+      "params": {
+        "zoom": 1.15,
+        "phi": 60,
+        "theta": "ambient",
+        "run_time": 3.6,
+        "position": "card at top of frame",
+        "rate": 0.08
+      },
+      "caption_text": "T_\u03c1 f at x: the average of f over noisy copies of x.",
+      "formula_id": "A1_noiseop",
+      "part_index": 1,
+      "seconds": 3.6
+    },
+    {
+      "beat": "A1.9 The dial. Ambient rotation continues. The beams fade. A blue dial (arc with a needle, fixed in frame at right, inside the card area so that it replaces the card) is driven by a ValueTracker for \u03c1 going from 1 to 0 over 3.0 s. All 8 spheres are redrawn live from noise_op(\u03c1, f, \u00b7): brightness and radius follow |T_\u03c1 f|, and they fade toward nothing as \u03c1 goes to 0 (T_0 f is 0 for a balanced f). The dial shows '\u03c1' with a DecimalNumber.",
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "cube3 with live T_\u03c1 f values + \u03c1 dial",
+      "params": {
+        "zoom": 1.15,
+        "phi": 60,
+        "theta": "ambient",
+        "run_time": 4.0,
+        "position": "dial fixed in frame, top right",
+        "rate": 0.08,
+        "tracker": "rho from 1.0 to 0.0, rate_func smooth"
+      },
+      "caption_text": "Turn \u03c1 from 1 toward 0: every vote fades.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": "A1.10 Hand-over. Stop ambient rotation. The dial fades. One move_camera returns to the rest pose over the faded cube. The act ends on the question that Act 2 answers.",
+      "act_number": 1,
+      "verb": "RETURN_2D",
+      "target": "rest pose over station 1",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.8,
+        "position": "frame_center (0, 0, 0)",
+        "hold": 0.8
+      },
+      "caption_text": "Is there a function that noise blurs in the simplest way?",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": "A2.1 Headline. Write 1.0 s, hold 1.2 s, fade 0.8 s. Rest pose. This act is its own station and rebuilds its own cubes: nothing persists from Act 1.",
+      "act_number": 2,
+      "verb": "HEADLINE",
+      "target": "headline text: 'One function listens to a single coordinate.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.0,
+        "position": "frame centre, fixed in frame",
+        "font_size": 64
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": "A2.2 The dictator cube. One move_camera tilts into 3D while a cube (side 2.2, centre (-3.3, 1.2, 1.4)) is created. A translucent plane cuts it in two: the face x_1 = +1 glows olive #788c5d (4 bright spheres and a translucent olive face), the opposite face is dark. The card holds A2_dictator_def (f coral, x_1 olive) and, on the same plate, the monospace Text 'IsDictator' in olive, font 22. Start ambient rotation (rate 0.08) when the move ends. From here olive means dictator.",
+      "act_number": 2,
+      "verb": "TILT_3D",
+      "target": "dictator cube + card(A2_dictator_def with tag IsDictator)",
+      "params": {
+        "zoom": 1.2,
+        "phi": 60,
+        "theta": -65,
+        "run_time": 2.0,
+        "position": "cube at (-3.3, 1.2, 1.4); frame_center (-2.4, 0.9, 1.2)",
+        "hold": 1.2
+      },
+      "caption_text": "A dictator: the vote is plus or minus a single coordinate.",
+      "formula_id": "A2_dictator_def",
+      "part_index": 3,
+      "seconds": 3.2
+    },
+    {
+      "beat": "A2.3 Noise on the dictator. Ambient rotation continues. A blue translucent shell sweeps across the cube (the noise). Every sphere shrinks by the same factor: radius and brightness are scaled by |noise_op(RHO_DEMO, dictator, x)|, and the file asserts noise_op == RHO_DEMO * dictator(x) at all 8 corners. The card is replaced by a readout built from computed values: 'T_\u03c1 f = \u00b10.600 at all 8 corners' (DecimalNumber, 3 places, from noise_op). The fraction in the caption is built from the constant RHO_DEMO = Fraction(3, 5).",
+      "act_number": 2,
+      "verb": "ORBIT",
+      "target": "dictator cube under noise + card(readout)",
+      "params": {
+        "zoom": 1.2,
+        "phi": 60,
+        "theta": "ambient",
+        "run_time": 3.0,
+        "position": "card at top of frame",
+        "rate": 0.08
+      },
+      "caption_text": "Under noise at \u03c1 = 3/5, every corner shrinks by the same factor.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": "A2.4 The law on the floor. Stop ambient rotation. One move_camera to top-down on the station centre. The card fades, the cube dims to opacity 0.3. A2_dictator_scaled is written on the floor (width about 5 units; T_\u03c1 and \u03c1 blue, both x_i olive).",
+      "act_number": 2,
+      "verb": "RETURN_2D",
+      "target": "floor formula A2_dictator_scaled",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "position": "formula at (0, -1.8, 0); frame_center (0, 0, 0)",
+        "hold": 1.2
+      },
+      "caption_text": "After noise, a dictator is simply scaled by \u03c1.",
+      "formula_id": "A2_dictator_scaled",
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": "A2.5 Into \u03c1. The other parts dim to opacity 0.25, part 3 (the blue \u03c1) gets a glow layer, and the camera flies in. Move 1.2 s, hold 1.0 s.",
+      "act_number": 2,
+      "verb": "ZOOM_IN",
+      "target": "A2_dictator_scaled part 3",
+      "params": {
+        "zoom": 2.6,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "position": "frame_center = A2_dictator_scaled[3].get_center()",
+        "hold": 1.0
+      },
+      "caption_text": "\u03c1: the one number that says how much of it survives.",
+      "formula_id": "A2_dictator_scaled",
+      "part_index": 3,
+      "seconds": 2.2
+    },
+    {
+      "beat": "A2.6 Back out. Parts restored, glow removed, zoom 1 on the station centre.",
+      "act_number": 2,
+      "verb": "PULL_BACK",
+      "target": "A2_dictator_scaled (whole)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "position": "frame_center (0, 0, 0)"
+      },
+      "caption_text": "After noise, a dictator is simply scaled by \u03c1.",
+      "formula_id": "A2_dictator_scaled",
+      "part_index": null,
+      "seconds": 1.4
+    },
+    {
+      "beat": "A2.7 A second cube: majority. The floor formula fades out. One move_camera tilts into 3D, wide enough for two cubes. The dictator cube returns to full opacity (still in its shrunken, post-noise state). A second cube (side 2.2, centre (3.3, 1.2, 1.4)) is created with coral spheres coloured by majority; the file checks that it is balanced, Boolean and not a dictator. The card shows A2_majority_def (f and the sign parts coral). Start ambient rotation (rate 0.08).",
+      "act_number": 2,
+      "verb": "TILT_3D",
+      "target": "majority cube beside dictator cube + card(A2_majority_def)",
+      "params": {
+        "zoom": 0.95,
+        "phi": 58,
+        "theta": -100,
+        "run_time": 2.0,
+        "position": "majority cube at (3.3, 1.2, 1.4); frame_center (0, 0.9, 1.2)",
+        "hold": 1.2
+      },
+      "caption_text": "Majority listens to all three coordinates.",
+      "formula_id": "A2_majority_def",
+      "part_index": 4,
+      "seconds": 3.2
+    },
+    {
+      "beat": "A2.8 The uneven blur. Ambient rotation continues. The same blue shell sweeps over the majority cube. Its spheres settle at two different sizes from noise_op(RHO_DEMO, majority, x): the corners (+,+,+) and (\u2212,\u2212,\u2212) stay large, the six others shrink more. The file asserts the values against (3\u03c1 \u2212 \u03c1\u00b3)/2 and (\u03c1 + \u03c1\u00b3)/2. The card is replaced by a computed readout on one plate: '\u00b10.792 at 2 corners \u00b7 \u00b10.408 at 6 corners' (DecimalNumbers from noise_op) and under it in gray 'one example, N = 3, computed here'.",
+      "act_number": 2,
+      "verb": "ORBIT",
+      "target": "both cubes after noise + card(majority readout, 'one example, N = 3, computed here')",
+      "params": {
+        "zoom": 0.95,
+        "phi": 58,
+        "theta": "ambient",
+        "run_time": 3.6,
+        "position": "card at top of frame",
+        "rate": 0.08
+      },
+      "caption_text": "Majority listens to everyone; the noise blurs it unevenly.",
+      "formula_id": "A2_majority_values",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": "A2.9 Hand-over. Stop ambient rotation. The card fades. One move_camera to the rest pose: from above, two squares side by side, one evenly scaled and one uneven.",
+      "act_number": 2,
+      "verb": "RETURN_2D",
+      "target": "rest pose over station 2",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.8,
+        "position": "frame_center (0, 0, 0)",
+        "hold": 0.8
+      },
+      "caption_text": "One even, one uneven. Which of them kept more?",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": "A3.1 Headline. Write 1.0 s, hold 1.2 s, fade 0.8 s. Rest pose.",
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "headline text: 'A score for what survives, with a dial called q.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.0,
+        "position": "frame centre, fixed in frame",
+        "font_size": 64
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": "A3.2 The potential. A3_Sq is written on the floor, top-down, width about 10 units. Parts 1, 7 and 12 (all three q) are gold #d4a27f, parts 5 and 10 gray #b0aea5, the rest #faf9f5. Write 1.6 s, hold 1.4 s. From here gold means the exponent.",
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "floor formula A3_Sq",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": "formula at (0, 1.6, 0)",
+        "hold": 1.4
+      },
+      "caption_text": "S turns one blurred value t into a score.",
+      "formula_id": "A3_Sq",
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": "A3.3 Tour of three terms. Three zoom stops, each 1.2 s of flight and 1.0 s of hold, with one caption each (the caption is replaced at each stop). At every stop the rest of the formula is dimmed to opacity 0.25 and the target carries a glow layer. Stop 1: part 5, (1+t)/2, caption 'The chance of +1 when the average is t.' Stop 2: part 10, (1\u2212t)/2, caption 'The chance of \u22121.' Stop 3: part 7, the gold exponent q, caption 'The dial q: how hard the score rewards certainty.' The camera glides directly from one stop to the next at constant zoom.",
+      "act_number": 3,
+      "verb": "TERM_TOUR",
+      "target": "A3_Sq parts 5, 10, 7",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 6.6,
+        "position": "frame_center = each part's get_center() in turn",
+        "stops": [
+          {
+            "part_index": 5,
+            "caption": "The chance of +1 when the average is t.",
+            "seconds": 2.2
+          },
+          {
+            "part_index": 10,
+            "caption": "The chance of \u22121.",
+            "seconds": 2.2
+          },
+          {
+            "part_index": 7,
+            "caption": "The dial q: how hard the score rewards certainty.",
+            "seconds": 2.2
+          }
+        ]
+      },
+      "caption_text": "The dial q: how hard the score rewards certainty.",
+      "formula_id": "A3_Sq",
+      "part_index": 7,
+      "seconds": 6.6
+    },
+    {
+      "beat": "A3.4 Back to the whole score. Parts restored, glow removed, zoom 1 on the station centre.",
+      "act_number": 3,
+      "verb": "PULL_BACK",
+      "target": "A3_Sq (whole)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": "frame_center (0, 0, 0)"
+      },
+      "caption_text": "Two chances, each raised to the power q, then added.",
+      "formula_id": "A3_Sq",
+      "part_index": null,
+      "seconds": 1.6
+    },
+    {
+      "beat": "A3.5 The dial bends the curve. The formula dims to opacity 0.3. On the same floor a plot appears: t axis from \u22121 to 1 (6 units wide), vertical scale 1.6 units per unit of S, the same scale for all four curves. The curve of S_q(t) is drawn from the file's Sq function (with the max(0, \u00b7) guard at t = \u00b11). A gold dial label 'q' with a value steps through 1/2, 1, 2, 9, about 1.1 s each: the curve morphs from a cap (above 1 in the middle) to the exactly flat line at height 1, to a bowl, to the very deep bowl at q = 9 (centre value 1/256, drawn true). In the same shot the camera eases to a small tilt (phi 20) and drifts in theta from \u221290 to \u221282, so it is not still.",
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "plot of S_q(t) with gold q dial",
+      "params": {
+        "zoom": 1.0,
+        "phi": 20,
+        "theta": "-90 to -82 (slow drift)",
+        "run_time": 5.2,
+        "position": "plot centred at (0, -1.2, 0); dial label right of the plot at (4.2, -1.0, 0)",
+        "q_steps": [
+          "1/2",
+          "1",
+          "2",
+          "9"
+        ]
+      },
+      "caption_text": "q below 1: a cap. q at 1: flat. q above 1: a bowl.",
+      "formula_id": "A3_Sq",
+      "part_index": 7,
+      "seconds": 5.2
+    },
+    {
+      "beat": "A3.6 The dictator's score. The camera returns to top-down in the same move as the morph. A3_Sq (restored to full opacity) transforms into A3_dictator_score at the same place, because the dictator's blurred values are only \u00b1\u03c1 and S_q is even: the S and q glyphs carry over, T_\u03c1 blue, x_i olive, |\u03c1| blue, both q gold. On the plot an olive dot lands on the current curve at t = RHO_DEMO and a thin olive line marks its height. The file computes expect(Sq(q, noise_op(\u03c1, dictator, \u00b7))) and Sq(q, |\u03c1|) and asserts they agree. Transform 1.6 s, hold 1.8 s.",
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "A3_Sq into A3_dictator_score (why: the dictator's values are \u00b1\u03c1, so its average score is one number)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": "formula at (0, 1.6, 0); olive dot on the plot at t = RHO_DEMO",
+        "hold": 1.8
+      },
+      "caption_text": "The dictator's score is one number: S_q(|\u03c1|).",
+      "formula_id": "A3_dictator_score",
+      "part_index": 13,
+      "seconds": 3.4
+    },
+    {
+      "beat": "A3.7 Stillness in the rest pose. Formula and plot hold. The question for Act 4.",
+      "act_number": 3,
+      "verb": "BEAT",
+      "target": "A3_dictator_score + plot",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0,
+        "position": "frame_center (0, 0, 0)"
+      },
+      "caption_text": "The dictator has a score. How does everyone else rank?",
+      "formula_id": "A3_dictator_score",
+      "part_index": null,
+      "seconds": 2.0
+    },
+    {
+      "beat": "A4.1 Headline, two lines. Write 1.0 s, hold 1.4 s, fade 0.8 s. Rest pose.",
+      "act_number": 4,
+      "verb": "HEADLINE",
+      "target": "headline text: 'One family of tests. The inequality flips in the middle.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.2,
+        "position": "frame centre, fixed in frame",
+        "font_size": 64
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": "A4.2 A nod to E. Eight coral bars lie on the floor (flat rectangles seen from above): their lengths are the 8 values of Sq(2, noise_op(RHO_DEMO, majority, x)), computed. They drop in with LaggedStart, then level out to one length, their mean (expect), and a white level line is drawn. A4_expect appears below (both f coral, 2^{-N} gray).",
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "eight bars levelling to their mean + floor formula A4_expect",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.0,
+        "position": "bars centred at (0, 1.3, 0); formula at (0, -1.2, 0)"
+      },
+      "caption_text": "E: the plain average over all corners.",
+      "formula_id": "A4_expect",
+      "part_index": 0,
+      "seconds": 3.0
+    },
+    {
+      "beat": "A4.3 The statement, upper range. The bars fade. A4_expect transforms into A4_statement_upper (its E carries over) at (0, 1.3, 0): parts 3 and 11 gold, parts 5 and 13 blue, part 6 coral, the rest #faf9f5. A gold number line for q is drawn under it from 1/2 to 9, to scale (1.4 units per unit of q, 11.9 units long), with small tick labels 1/2, 1, 9 that belong to the line. The long stretch [1, 9] glows gold (glow layer).",
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "A4_expect into A4_statement_upper (why: the average E is now applied to the score); gold q number line",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": "statement at (0, 1.3, 0); q-line centred at (0, -1.0, 0)",
+        "hold": 1.8
+      },
+      "caption_text": "For q from 1 to 9: no balanced function scores above the dictator.",
+      "formula_id": "A4_statement_upper",
+      "part_index": 9,
+      "seconds": 3.4
+    },
+    {
+      "beat": "A4.4 The flip. The glow slides from the long stretch to the short stretch [1/2, 1] (1/17 of the line, true to scale). At the same time part 9 of A4_statement_upper transforms into part 9 of A4_statement_lower (\u2264 becomes \u2265); all other glyphs are identical and do not move.",
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "relation sign: A4_statement_upper part 9 into A4_statement_lower part 9 (why: below q = 1 the direction reverses)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "position": "statement at (0, 1.3, 0)",
+        "hold": 1.4
+      },
+      "caption_text": "For q from 1/2 to 1: no balanced function scores below it.",
+      "formula_id": "A4_statement_lower",
+      "part_index": 9,
+      "seconds": 2.6
+    },
+    {
+      "beat": "A4.5 Into the sign. Everything except part 9 dims to opacity 0.25; the sign carries a white glow layer. The camera flies in (1.2 s). While zoomed, the sign flips once more, from \u2265 back to \u2264 (0.8 s), then hold 0.8 s. The statement ends this shot in its \u2264 form.",
+      "act_number": 4,
+      "verb": "ZOOM_IN",
+      "target": "relation sign, part 9",
+      "params": {
+        "zoom": 2.6,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "position": "frame_center = statement[9].get_center()",
+        "hold": 1.6
+      },
+      "caption_text": "One sign, two directions: it turns over at q = 1.",
+      "formula_id": "A4_statement_upper",
+      "part_index": 9,
+      "seconds": 2.8
+    },
+    {
+      "beat": "A4.6 Back out. Parts restored, zoom 1 on the station centre. On the q-line the tick at 1 pulses once.",
+      "act_number": 4,
+      "verb": "PULL_BACK",
+      "target": "A4_statement_upper (whole) + q-line",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "position": "frame_center (0, 0, 0)"
+      },
+      "caption_text": "One sign, two directions: it turns over at q = 1.",
+      "formula_id": "A4_statement_upper",
+      "part_index": null,
+      "seconds": 1.4
+    },
+    {
+      "beat": "A4.7 The paper's letters, once. The statement fades out and in its place a single gray block (#b0aea5, smaller) fades in: A4_paper_form with A4_paper_dictionary directly under it. It stays 2.0 s and fades. g is never used again in LaTeX. The q-line stays.",
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "gray block: A4_paper_form over A4_paper_dictionary (replaces the statement for this beat)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.6,
+        "position": "block at (0, 1.3, 0)"
+      },
+      "caption_text": "The paper's letters, shown once: Lei Yu's Conjecture 1.4.",
+      "formula_id": "A4_paper_form",
+      "part_index": 6,
+      "seconds": 2.6
+    },
+    {
+      "beat": "A4.8 One small letter. The gray block is replaced by A4_statement_upper again, now all gray #b0aea5 except part 3, the gold q, which has a slow breathing glow. The q-line dims. The act stops on the question, in the rest pose.",
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "A4_statement_upper, all gray except the gold q (part 3)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.8,
+        "position": "statement at (0, 1.3, 0)"
+      },
+      "caption_text": "What happens as this one small letter changes?",
+      "formula_id": "A4_statement_upper",
+      "part_index": 3,
+      "seconds": 1.8
+    },
+    {
+      "beat": "A5.1 Headline. Write 1.0 s, hold 1.2 s, fade 0.8 s. Rest pose. This is the act of the big zoom.",
+      "act_number": 5,
+      "verb": "HEADLINE",
+      "target": "headline text: 'Inside one small letter there is a landscape.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.0,
+        "position": "frame centre, fixed in frame",
+        "font_size": 64
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": "A5.2 The statement again, on this station's own floor. A5_statement_dive fades in at the station centre, width about 8 units, all gray #b0aea5 except part 3 (the first q) in gold with a glow layer; part 11 is dim gold.",
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "floor formula A5_statement_dive",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0,
+        "position": "formula at (0, 0, 0)"
+      },
+      "caption_text": "What happens as this one small letter changes?",
+      "formula_id": "A5_statement_dive",
+      "part_index": 3,
+      "seconds": 2.0
+    },
+    {
+      "beat": "A5.3 THE DIVE (the slowest and deepest move of the film). The camera flies into the gold q, zoom 3, over 3.0 s with a smooth rate function, then holds 1.4 s with the glyph filling the frame and its glow breathing once. Nothing else moves.",
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "A5_statement_dive part 3 (the gold q)",
+      "params": {
+        "zoom": 3.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.0,
+        "position": "frame_center = A5_statement_dive[3].get_center()",
+        "hold": 1.4
+      },
+      "caption_text": "The exponent q: a dial from 1/2 to 9.",
+      "formula_id": "A5_statement_dive",
+      "part_index": 3,
+      "seconds": 4.4
+    },
+    {
+      "beat": "A5.4 The glyph opens. ONE move_camera (3.4 s) goes from the zoomed glyph to full 3D. During it the formula fades out and the q glyph dissolves into the gold q-bridge: an axis along x from q = 1/2 to q = 9 at 1.7 units per unit of q (14.45 units long, centred on the station), with ticks at 1/2, 1, 2, 9. Across it the blue \u03c1 axis runs along y, \u03c1 from 0 to 1 over 5 units. The floor is a faint gray wire grid, not opaque, so that the surface below it stays visible. The surface z = K\u00b7F(q, \u03c1) for majority on 3 bits grows from the q = 1/2 end to the q = 9 end. Every height is computed from noise_kernel, noise_op, Sq and expect; q = 1 is an explicit grid line; the file asserts F(2, \u03c1) == (\u03c1\u2076 \u2212 \u03c1\u00b2)/8. It is coral where it is above the floor and a cooler desaturated coral below. The card shows A5_gap_def (q parts gold, T_\u03c1 and \u03c1 blue, f coral) and under it in gray 'one example: majority on 3 bits, N = 3, computed here'. Hold 1.6 s with ambient rotation started (rate 0.08). The pull-back for the dive is shot A5.12.",
+      "act_number": 5,
+      "verb": "TILT_3D",
+      "target": "q-bridge with the computed gap surface + card(A5_gap_def)",
+      "params": {
+        "zoom": 0.72,
+        "phi": 64,
+        "theta": -70,
+        "run_time": 3.4,
+        "position": "frame_center (0, 0, 0.3); bridge x from -7.225 to 7.225; \u03c1 axis y from -2.5 to 2.5",
+        "hold": 1.6
+      },
+      "caption_text": "Inside q: the gap, majority's score minus the dictator's.",
+      "formula_id": "A5_gap_def",
+      "part_index": 2,
+      "seconds": 5.0
+    },
+    {
+      "beat": "A5.5 True size. Ambient rotation continues (rate 0.08). The card is replaced by computed numbers: 'max gap = +0.0\u2026' and 'min gap = \u22120.0\u2026' (4 decimals, the maximum and minimum of F over the file's grid), 'heights \u00d7K' with K the integer the file chose (deepest point about 2.7 units below the floor), and in gray 'one example: majority on 3 bits, N = 3, computed here'. A thin marker line drops from the highest point and from the lowest point to the floor.",
+      "act_number": 5,
+      "verb": "ORBIT",
+      "target": "gap surface + card(computed max, min, 'heights \u00d7K')",
+      "params": {
+        "zoom": 0.72,
+        "phi": 64,
+        "theta": "ambient from -70",
+        "run_time": 3.4,
+        "position": "card at top of frame",
+        "rate": 0.08
+      },
+      "caption_text": "Above the floor before q = 1, below it all the way to 9.",
+      "formula_id": "A5_gap_def",
+      "part_index": 0,
+      "seconds": 3.4
+    },
+    {
+      "beat": "A5.6 To the seam. Stop ambient rotation. One move_camera pushes toward the line q = 1 (2.2 times closer than the wide shot) while theta sweeps, so the camera crosses the seam side-on. A thin white seam line is drawn across the bridge at q = 1, exactly where the surface passes through the floor (F(1, \u03c1) = 0 from the formula, since the q = 1 grid line is sampled). The card is replaced by A5_S1 (subscript 1 gold). On the card, a small relation sign next to the formula changes from \u2265 to \u2264 at the moment the camera crosses. Move 2.6 s, hold 1.4 s with a slow theta drift of 4 degrees.",
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "the seam line q = 1 on the bridge + card(A5_S1)",
+      "params": {
+        "zoom": 1.6,
+        "phi": 58,
+        "theta": "-70 to -104",
+        "run_time": 2.6,
+        "position": "frame_center = (x of q = 1, 0, 0.2), about (-6.4, 0, 0.2)",
+        "hold": 1.4
+      },
+      "caption_text": "At q = 1 the score is always 1: every function ties.",
+      "formula_id": "A5_S1",
+      "part_index": 8,
+      "seconds": 4.0
+    },
+    {
+      "beat": "A5.7 Entropy on the seam. Still close. A glowing white ridge rises in the plane q = 1: the curve z = K\u00b7(E[h2((1+T_\u03c1 f)/2)] \u2212 h2((1+\u03c1)/2)) over \u03c1 for majority, computed with the natural logarithm (the file's h2 returns 0 at p = 0 and p = 1), with the same factor K as the surface. The card is replaced by A5_entropy (T_\u03c1 and |\u03c1| blue, f coral) with a gray line 'ridge: entropy gap of the example, natural-log units, heights \u00d7K'. The camera keeps moving: a slow theta sweep over the whole shot.",
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "entropy ridge along the seam + card(A5_entropy)",
+      "params": {
+        "zoom": 1.6,
+        "phi": 58,
+        "theta": "-104 to -116 (slow sweep)",
+        "run_time": 4.2,
+        "position": "ridge in the plane x = x(q = 1), y over \u03c1 from 0 to 1"
+      },
+      "caption_text": "At q = 1 the statement becomes Shannon entropy: Courtade\u2013Kumar, balanced case.",
+      "formula_id": "A5_entropy",
+      "part_index": 10,
+      "seconds": 4.2
+    },
+    {
+      "beat": "A5.8 Back to the whole bridge (this is the pull-back for the seam zoom). One move_camera returns to the wide view. While it travels, an olive line is drawn along the whole bridge lying exactly on z = 0 at \u03c1 = RHO_DEMO: the dictator's gap (the file computes it, asserts it is 0 up to rounding, and draws it at z = 0). The card is replaced by A5_equality with A5_equality_condition under it (IsDictator olive, the condition gray with blue |\u03c1| and gold q). The edges \u03c1 = 0 and \u03c1 = 1 of the surface and the seam flash white once: there the example also sits on the floor.",
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "whole q-bridge + olive dictator line on z = 0 + card(A5_equality, A5_equality_condition)",
+      "params": {
+        "zoom": 0.72,
+        "phi": 64,
+        "theta": -60,
+        "run_time": 2.6,
+        "position": "frame_center (0, 0, 0.3)",
+        "hold": 1.4
+      },
+      "caption_text": "Only a dictator lies flat on zero; edges and seam tie for all.",
+      "formula_id": "A5_equality",
+      "part_index": 16,
+      "seconds": 4.0
+    },
+    {
+      "beat": "A5.9 The left pillar. Start ambient rotation (rate 0.08). A coral pillar rises at the q = 1/2 end of the bridge, with two small unlabelled foundation blocks at its foot. The card is replaced by A5_anchor_half (the 1/2 gold) with a gray line 'from the libraries QStab and YuHalf \u00b7 balanced Boolean non-dictator, 0 < \u03c1 < 1'. The pillar is a marker, not a measured height.",
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "left pillar at q = 1/2 with two foundation blocks + card(A5_anchor_half)",
+      "params": {
+        "zoom": 0.72,
+        "phi": 64,
+        "theta": "ambient from -60",
+        "run_time": 3.2,
+        "position": "pillar at (x of q = 1/2, 2.9, 0), height 2.4",
+        "rate": 0.08
+      },
+      "caption_text": "q = 1/2 was proved first, in its own two libraries.",
+      "formula_id": "A5_anchor_half",
+      "part_index": 4,
+      "seconds": 3.2
+    },
+    {
+      "beat": "A5.10 The right pillar and the rule. Stop ambient rotation. One slow move_camera sweeps toward the far end while a second coral pillar rises at q = 9 and a gold thread is pulled taut along the bridge, from the top of the left pillar down through the single floor crossing at q = 1 to the foot of the right pillar. The card is replaced by: A5_anchor_nine (the 9 gold), the Text 'exponential Descartes rule of signs (exp_descartes)', and in gray 'schematic of the argument, not the argument \u00b7 balanced Boolean non-dictator, 0 < \u03c1 < 1'. The optional q = 2 post is dropped.",
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "right pillar at q = 9 + gold thread + card(A5_anchor_nine, Descartes line)",
+      "params": {
+        "zoom": 0.8,
+        "phi": 62,
+        "theta": "-60 to -38",
+        "run_time": 3.6,
+        "position": "frame_center moves from (0, 0, 0.3) to (2.6, 0, 0.3); pillar at (x of q = 9, 2.9, 0)"
+      },
+      "caption_text": "Endpoint signs and a rule of signs fix everything between.",
+      "formula_id": "A5_anchor_nine",
+      "part_index": 4,
+      "seconds": 3.6
+    },
+    {
+      "beat": "A5.11 The landscape folds up. ONE move_camera returns to top-down, aimed at the place of the q glyph at zoom 3. During it the card fades and the surface, ridge, pillars, thread and bridge shrink toward that point and fade, while A5_statement_dive fades back in on the floor (gray, gold q glowing). The move ends with the gold q filling the frame, as in the dive.",
+      "act_number": 5,
+      "verb": "RETURN_2D",
+      "target": "A5_statement_dive part 3, with the bridge collapsing into it",
+      "params": {
+        "zoom": 3.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.0,
+        "position": "frame_center = A5_statement_dive[3].get_center()"
+      },
+      "caption_text": "The whole landscape packs back into one superscript.",
+      "formula_id": "A5_statement_dive",
+      "part_index": 3,
+      "seconds": 3.0
+    },
+    {
+      "beat": "A5.12 The pull-back of the dive. Zoom 1 on the station centre: the whole inequality, with the small gold q inside it. Part 9 (the \u2264) and part 3 pulse once. Rest pose.",
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "A5_statement_dive (whole)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "position": "frame_center (0, 0, 0)",
+        "hold": 0.6
+      },
+      "caption_text": "Everything up to 9 hangs on one sign: F(9) < 0.",
+      "formula_id": "A5_statement_dive",
+      "part_index": 9,
+      "seconds": 2.0
+    },
+    {
+      "beat": "A6.1 Headline. Write 1.0 s, hold 1.2 s, fade 0.8 s. Rest pose.",
+      "act_number": 6,
+      "verb": "HEADLINE",
+      "target": "headline text: 'The last endpoint is cut into 37 slabs.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.0,
+        "position": "frame centre, fixed in frame",
+        "font_size": 64
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": "A6.2 The polynomial. A6_F9 is written on the floor (subscript 9 gold, the four coefficients #faf9f5 and built from math.comb(9, 2k), the powers of t gray). Then A6_F9_shift fades in on the line under it with its '=' aligned to the '=' of A6_F9 (the file asserts 256\u00b7Sq(9, t) \u2212 1 == F9(t) at a few t). The two lines are one formula block.",
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "floor formula A6_F9 with A6_F9_shift under it",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.8,
+        "position": "A6_F9 at (0, 1.4, 0); A6_F9_shift at (0.6, 0.5, 0)"
+      },
+      "caption_text": "At q = 9 the score is one polynomial.",
+      "formula_id": "A6_F9",
+      "part_index": 1,
+      "seconds": 2.8
+    },
+    {
+      "beat": "A6.3 Into the coefficients. The left side and the shift line dim to opacity 0.25; the four coefficients (parts 4, 7, 10, 13) carry a white glow layer. The camera flies to the middle of the coefficient group. Move 1.3 s, hold 1.3 s. The four numbers in the caption are built from math.comb.",
+      "act_number": 6,
+      "verb": "ZOOM_IN",
+      "target": "A6_F9 parts 4 to 14, centred near part 8",
+      "params": {
+        "zoom": 2.2,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.3,
+        "position": "frame_center = VGroup(A6_F9[4:15]).get_center()",
+        "hold": 1.3
+      },
+      "caption_text": "36, 126, 84, 9: binomial coefficients; the odd powers cancel.",
+      "formula_id": "A6_F9",
+      "part_index": 7,
+      "seconds": 2.6
+    },
+    {
+      "beat": "A6.4 Back out, and the inequality. The camera returns to zoom 1 on the station centre. In the same shot the F9 block transforms into A6_endpoint_ineq at the centre of the floor: the F and subscript 9 glyphs carry over, the rest fades (parts 3 and 11 gold, part 5 and part 13 blue, part 6 coral).",
+      "act_number": 6,
+      "verb": "PULL_BACK",
+      "target": "A6_F9 block transforming into A6_endpoint_ineq (why: the polynomial is now applied to every balanced function)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": "A6_endpoint_ineq at (0, 0.4, 0); frame_center (0, 0, 0)",
+        "hold": 1.2
+      },
+      "caption_text": "The whole range up to 9 rests on this one inequality.",
+      "formula_id": "A6_endpoint_ineq",
+      "part_index": 9,
+      "seconds": 2.8
+    },
+    {
+      "beat": "A6.5 The doorway. Everything dims to opacity 0.25 except part 13, the blue |\u03c1|, which carries a blue glow layer. The camera flies into it. Move 1.3 s, hold 0.9 s. Its restoring pull-back to zoom 1 in the rest pose is shot A6.11.",
+      "act_number": 6,
+      "verb": "ZOOM_IN",
+      "target": "A6_endpoint_ineq part 13 (|\u03c1|)",
+      "params": {
+        "zoom": 2.6,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.3,
+        "position": "frame_center = A6_endpoint_ineq[13].get_center()",
+        "hold": 0.9
+      },
+      "caption_text": "The correlation \u03c1: the proof cuts its range into slabs.",
+      "formula_id": "A6_endpoint_ineq",
+      "part_index": 13,
+      "seconds": 2.2
+    },
+    {
+      "beat": "A6.6 Arrival at the box. ONE move_camera (2.6 s) leaves the glyph and tilts into 3D. During it the formula fades out and the interior box D rises from the floor as a wireframe block in TRUE proportions from Fractions, one scale s = 7 units for all three axes: \u03c1 along x from 3/20 to 15/16 (5.51 units), \u03b2 along y from 0 to 15/16 (6.56 units), v along z from 0 to 29/32 (6.34 units). Axes: \u03c1 blue, \u03b2 and v gray, with small axis letters that belong to the axes. The card shows monospace Text (a font with the glyph \u03c1): 'MonotoneQ9Strict', under it the verbatim line 'expect (fun x => F9 (noiseOp \u03c1 g x)) < F9 \u03c1', and in gray 'balanced \u00b7 Boolean \u00b7 monotone \u00b7 not a dictator \u00b7 0 < \u03c1 < 1'. Start ambient rotation (rate 0.08); hold 1.4 s.",
+      "act_number": 6,
+      "verb": "TILT_3D",
+      "target": "interior box D (wireframe, true proportions) + card(MonotoneQ9Strict, verbatim line, hypotheses)",
+      "params": {
+        "zoom": 0.85,
+        "phi": 62,
+        "theta": -50,
+        "run_time": 2.6,
+        "position": "box base centred at (0, 0.4, 0), x = 7\u00b7(\u03c1 \u2212 87/160); frame_center (0, 0.4, 2.6)",
+        "hold": 1.4
+      },
+      "caption_text": "Seven of the 13 statements reduce to this one strict inequality.",
+      "formula_id": "A6_monotone_math",
+      "part_index": 9,
+      "seconds": 4.0
+    },
+    {
+      "beat": "A6.7 The box and its band. Ambient rotation continues. The card is replaced by A6_box (the \u03c1 interval and \u03c1 blue, the rest gray or white) with A6_band under it in gray. Inside the block two translucent gold sheets are drawn, v = 2/5 \u2212 \u03b2\u00b2 and v = 29/32 \u2212 \u03b2\u00b2, computed and clipped to the box and constant along \u03c1; the region between them is tinted gold (opacity 0.18).",
+      "act_number": 6,
+      "verb": "ORBIT",
+      "target": "box D with the gold band between two parabolic sheets + card(A6_box, A6_band)",
+      "params": {
+        "zoom": 0.85,
+        "phi": 62,
+        "theta": "ambient from -50",
+        "run_time": 3.4,
+        "position": "card at top of frame",
+        "rate": 0.08
+      },
+      "caption_text": "\u03b2 and v are parameters of the paper, Section 4.7; not explained here.",
+      "formula_id": "A6_box",
+      "part_index": 2,
+      "seconds": 3.4
+    },
+    {
+      "beat": "A6.8 The exterior. Ambient rotation continues. Five translucent gray plaques appear around the block with LaggedStart, each engraved only with its numeral 1 to 5. Plaque 2 stands against the low-\u03c1 face and plaque 5 against the high-\u03c1 face (true to the \u03c1 axis); plaques 1, 3 and 4 float above and behind. The card is replaced by: Text 'exterior: Claims 1\u20135 \u00b7 schematic placement' and one row with A6_claim2 and A6_claim5 (\u03c1 blue, rest gray).",
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "five numbered exterior plaques + card('exterior: Claims 1\u20135 \u00b7 schematic placement', A6_claim2, A6_claim5)",
+      "params": {
+        "zoom": 0.85,
+        "phi": 62,
+        "theta": "ambient",
+        "run_time": 2.8,
+        "position": "plaques within 4.5 units of the box centre",
+        "rate": 0.08
+      },
+      "caption_text": "Five exterior claims cover everything outside the box.",
+      "formula_id": "A6_claim2",
+      "part_index": 1,
+      "seconds": 2.8
+    },
+    {
+      "beat": "A6.9 The slabs. Ambient rotation continues. The plaques fade to opacity 0.15. Thirty thin blue wall sheets (opacity 0.22, bright top edges) slice the box across the \u03c1 axis with LaggedStart at the 30 endpoints, stored as Fraction literals exactly as listed in the source (the file asserts 30 values, increasing, first 2/5, last 389/500). They bunch visibly. The two outer regions [3/20, 2/5] and [389/500, 15/16] are filled as solid translucent gray blocks with no internal walls. The card is replaced by A6_slab_count (numerals computed: 3, 5, len \u2212 1, their sum) with a gray line 'outer: 3 slabs (00\u201302) and 5 slabs (32\u201336), internal walls not in the source, not drawn'.",
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "30 slab walls at exact fractions + two solid outer blocks + card(A6_slab_count)",
+      "params": {
+        "zoom": 0.85,
+        "phi": 62,
+        "theta": "ambient",
+        "run_time": 3.6,
+        "position": "walls at x = 7\u00b7(e_k \u2212 87/160)",
+        "rate": 0.08
+      },
+      "caption_text": "37 slabs along \u03c1; the 29 middle walls stand at their exact fractions.",
+      "formula_id": "A6_slab_count",
+      "part_index": 6,
+      "seconds": 3.6
+    },
+    {
+      "beat": "A6.10 Into the tight cluster. Stop ambient rotation. ONE move_camera (2.2 s) goes to straight above the thinnest slab. During it the card fades, the band sheets and plaques fade out, and the walls sink to low rails (height 0.3) so that from above they read as a ruler of exact lines without perspective fan. On the floor just in front of the box lies A6_thinnest, world-space MathTex about 2.6 units wide, with its three fractions generated from the Fraction list (the minimum over consecutive differences): the two wall fractions blue, the width white. Its two walls are bright blue. Hold 1.6 s.",
+      "act_number": 6,
+      "verb": "ZOOM_IN",
+      "target": "the thinnest slab between its two walls + floor formula A6_thinnest",
+      "params": {
+        "zoom": 2.8,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "position": "frame_center = (x of the thinnest slab's midpoint, y of the box front \u2212 0.5, 0); A6_thinnest at (same x, y of the box front \u2212 0.9, 0)",
+        "hold": 1.6
+      },
+      "caption_text": "The thinnest slab is 3/500 wide; the walls are not evenly spaced.",
+      "formula_id": "A6_thinnest",
+      "part_index": 4,
+      "seconds": 3.8
+    },
+    {
+      "beat": "A6.11 Pull back onto the quarry floor (the pull-back for both zooms of the act). The camera returns to the rest pose in 2.0 s. As it rises, A6_thinnest fades and the flattened box footprint transforms into a field of 400 small tiles (25 by 16, pitch 0.3) that crack open with LaggedStart from the centre. The tile colours are in the true proportions of the three leaf kinds, with counts computed by rounding from 230,443 / 25,717 / 20,618 (the file asserts the three sum to 276,778 and that 13,772 + 263,006 equals it): standard #d4a27f, low-\u03b2 #8a9fb0, excluded #5a5955, shuffled with a fixed seed. The card reads: Text 'the repository reports:' with A6_leaves, and under it A6_leaf_kinds coloured like the tiles with the legend words 'standard \u00b7 low-\u03b2 \u00b7 excluded'. The number in the caption is computed as round(276778 / number of tiles). Hold 3.0 s.",
+      "act_number": 6,
+      "verb": "PULL_BACK",
+      "target": "tile field (schematic sample of the cover) + card('the repository reports:', A6_leaves, A6_leaf_kinds with legend)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0,
+        "position": "tile field 7.5 by 4.8 centred at (0, -0.3, 0); frame_center (0, 0, 0)",
+        "hold": 3.0
+      },
+      "caption_text": "Schematic: each tile stands for about 692 leaves of the cover.",
+      "formula_id": "A6_leaves",
+      "part_index": 4,
+      "seconds": 5.0
+    },
+    {
+      "beat": "A6.12 Stillness over the quarry. Rest pose; the tiles shimmer once (a slow opacity wave).",
+      "act_number": 6,
+      "verb": "BEAT",
+      "target": "tile field + card",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.8,
+        "position": "frame_center (0, 0, 0)"
+      },
+      "caption_text": "Schematic: each tile stands for about 692 leaves of the cover.",
+      "formula_id": "A6_leaves",
+      "part_index": 4,
+      "seconds": 0.8
+    },
+    {
+      "beat": "A7.1 Headline. Write 1.0 s, hold 1.2 s, fade 0.8 s. Rest pose.",
+      "act_number": 7,
+      "verb": "HEADLINE",
+      "target": "headline text: 'What you must trust is one short page.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.0,
+        "position": "frame centre, fixed in frame",
+        "font_size": 64
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": "A7.2 The page. One ivory page (#faf9f5 at opacity 0.92, 4.6 by 6.4) lies on the floor. On it 13 short olive bars appear with LaggedStart, each carrying its exact name in dark monospace Text (font 15), in the source order: YuBalancedCKBounded, YuBalancedCKBoundedEq, YuQHalfToOneBounded, YuQHalfToOneBoundedEq, YuQOneToTwoBounded, YuQOneToTwoBoundedEq, YuQ9AtNineBoolean, YuQ9AtNineBounded, YuQ9AtNineBoundedEq, YuQ9Interval29Boolean, YuQ9Interval19Boolean, YuQ9Interval19Bounded, YuQ9Interval19BoundedEq. The page with its bars is one text block. The count 13 is computed as 6 + 7 from the two name lists.",
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "spec page with 13 named olive bars",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.8,
+        "position": "page centred at (-2.6, 0.2, 0)",
+        "hold": 1.6
+      },
+      "caption_text": "YuQ9/Spec.lean: 245 lines as verified, 13 propositions.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.4
+    },
+    {
+      "beat": "A7.3 Read the names. The camera flies to the upper half of the page so the monospace names are legible. Move 1.2 s, hold 1.0 s.",
+      "act_number": 7,
+      "verb": "ZOOM_IN",
+      "target": "upper bars of the spec page (bars 1 to 7)",
+      "params": {
+        "zoom": 2.2,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "position": "frame_center = centre of bars 1 to 7",
+        "hold": 1.0
+      },
+      "caption_text": "Each headline theorem's type is literally one of these 13 statements.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": "A7.4 Back out; the second page. Zoom 1 on the station centre. A smaller ivory page (2.6 by 3.6) with 9 short unnamed olive bars slides in half behind the first.",
+      "act_number": 7,
+      "verb": "PULL_BACK",
+      "target": "spec page + smaller YuHalf page with 9 bars",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "position": "second page at (-5.4, 1.4, -0.05); frame_center (0, 0, 0)",
+        "hold": 0.4
+      },
+      "caption_text": "A second page, YuHalf/Spec.lean, holds 9 propositions for q = 1/2.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.8
+    },
+    {
+      "beat": "A7.5 The mountain and the gate. ONE move_camera tilts into 3D and reveals what hangs above and behind the page: a cloud of about 400 small tiles (the certificate mass, in the same three colours and proportions as Act 6, a schematic) at y from 3 to 8 and z from 2.5 to 6.5, all within 20 units of the frame centre. From it one thick olive beam (the backbone) and 29 thin separate gray-white threads (never fused into a cable, created with LaggedStart) pass through a small bright ring, the kernel gate, and meet at a glowing node, from which 13 thin olive lines fan out to the 13 bars. The card shows A7_gate_runs (1 olive; numerals computed as 1, len(endpoints) \u2212 1, sum) followed by the Text 'gate runs', the monospace Text 'all13Headlines_of_remaining_slabs', and in gray 'single-term assembly not elaborated: needs more than 220 GiB \u00b7 schematic'. Start ambient rotation (rate 0.08); hold 1.6 s.",
+      "act_number": 7,
+      "verb": "TILT_3D",
+      "target": "certificate cloud, backbone beam, 29 threads, kernel gate, node, fan to the 13 bars + card(A7_gate_runs, node name)",
+      "params": {
+        "zoom": 0.8,
+        "phi": 60,
+        "theta": -62,
+        "run_time": 2.4,
+        "position": "gate at (0.6, 2.2, 1.6); node at (-0.6, 1.2, 0.9); frame_center (-0.4, 1.8, 1.8)",
+        "hold": 1.6
+      },
+      "caption_text": "One backbone and 29 slab threads pass the kernel gate, separately.",
+      "formula_id": "A7_gate_runs",
+      "part_index": 4,
+      "seconds": 4.0
+    },
+    {
+      "beat": "A7.6 The reported scale. Ambient rotation continues. The card is replaced by plain Text on one plate, three short lines: 'the repository reports: 656,221 .lean files \u00b7 1,781,952,636 lines \u00b7 169.7 GiB', then '235,382,276 kernel constants \u00b7 no sorry \u00b7 propext, Classical.choice, Quot.sound', then in gold-white 'machine-checked in Lean 4, as the authors report'. The file computes the file total as 254 + 579 + 655,388, the line total as 86,961 + 209,100 + 1,781,656,575 and the GiB figure from 182,201,996,174 bytes, and asserts the totals. Pulses of light travel down the 29 threads one after another.",
+      "act_number": 7,
+      "verb": "ORBIT",
+      "target": "assembly set piece + card(reported scale, 'machine-checked in Lean 4, as the authors report')",
+      "params": {
+        "zoom": 0.8,
+        "phi": 60,
+        "theta": "ambient from -62",
+        "run_time": 4.8,
+        "position": "card at top of frame",
+        "rate": 0.08
+      },
+      "caption_text": "Assembled in 30 separately checked parts; never loaded as one Lean term.",
+      "formula_id": "A7_files",
+      "part_index": 6,
+      "seconds": 4.8
+    },
+    {
+      "beat": "A7.7 The earned statement. Stop ambient rotation. ONE move_camera returns to top-down. During it the card, cloud, threads, gate and both pages fade out, and three lines are written on the floor as one block: A7_final_lower, A7_final_upper, A7_final_equality (all q gold, T_\u03c1 and |\u03c1| blue, f coral, \u00b1x_i olive, side conditions gray), centred and stacked 1.1 units apart. To the right a small cube stands on the floor, seen from above as a square split into an olive half and a dark half: the dictator.",
+      "act_number": 7,
+      "verb": "RETURN_2D",
+      "target": "final statement block (A7_final_lower, A7_final_upper, A7_final_equality) + small dictator cube",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0,
+        "position": "block centred at (-0.8, 0.6, 0); cube at (5.6, 0.6, 0.6), side 1.2; frame_center (0, 0, 0)",
+        "hold": 1.0
+      },
+      "caption_text": "The huge part is certificates; the statement is small.",
+      "formula_id": "A7_final_upper",
+      "part_index": 9,
+      "seconds": 3.0
+    },
+    {
+      "beat": "A7.8 The only one. The rest of the block dims to opacity 0.25; part 4 of A7_final_equality (\u00b1x_i, olive) carries an olive glow layer; the camera flies in. Move 1.2 s, hold 1.0 s.",
+      "act_number": 7,
+      "verb": "ZOOM_IN",
+      "target": "A7_final_equality part 4 (\u00b1x_i)",
+      "params": {
+        "zoom": 2.4,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "position": "frame_center = A7_final_equality[4].get_center()",
+        "hold": 1.0
+      },
+      "caption_text": "Only a single coordinate, or its negative, ties.",
+      "formula_id": "A7_final_equality",
+      "part_index": 4,
+      "seconds": 2.2
+    },
+    {
+      "beat": "A7.9 Back to the whole theorem. Parts restored, zoom 1 on the station centre; the side conditions (parts 5 to 9) pulse once in gray.",
+      "act_number": 7,
+      "verb": "PULL_BACK",
+      "target": "final statement block (whole)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "position": "frame_center (0, 0, 0)"
+      },
+      "caption_text": "Only for 0 < |\u03c1| < 1 and q \u2260 1; elsewhere all tie.",
+      "formula_id": "A7_final_equality",
+      "part_index": 6,
+      "seconds": 1.2
+    },
+    {
+      "beat": "A7.10 The last card. The statement block, the cube and the caption fade out, and one fixed-in-frame card on a dark plate takes the centre of the frame (it is the only text on screen). Its lines appear one after another, 0.8 s apart, and then hold: (1) 'A. Javanmard, V. Mirrokni, D. P. Woodruff \u00b7 arXiv:2612.11578'; (2) 'Lean 4 + Mathlib \u00b7 v1.0.0 \u00b7 9 December 2026 \u00b7 Apache-2.0 \u00b7 Copyright Google LLC'; (3) larger, #faf9f5: 'machine-checked in Lean 4, as the authors report'; (4) gray: 'This film shows the statement, one computed example and the shape of the proof. It proves nothing and did not re-check the Lean code.'; (5) gray: 'range: q in [1/2, 9], balanced functions only'; (6) small gray: 'github.com/google-research/symmetric-q-stability-lean'. Lines appear over 4.0 s, hold 3.2 s. Rest pose; the automatic clear-out fades it.",
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "final card (release line, status phrase, disclaimer, range, upstream URL)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 4.0,
+        "position": "frame centre, fixed in frame, dark plate",
+        "hold": 3.2
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 7.2
+    }
+  ],
+  "camera_score": "Seven stations, 236 seconds (213.6 s of shots plus 7 \u00d7 3.2 s of flights and clear-outs; acts of 34, 28, 28, 24, 45, 40 and 37 s). The film breathes in a fixed pattern: a still headline, a formula read from straight above, a dive into one term, a pull back, and then the floor tips into space. Acts 1 and 2 are the cube: the camera circles it gently (ambient rate 0.08) and lands twice for short 2.6x visits to the blue \u03c1, so that noise is a thing seen before it is a symbol. Acts 3 and 4 stay close to the floor and move in quick, even steps: a three-stop tour of S_q, a small tilt while the dial bends the curve from cap to bowl, and a 2.6x push into the relation sign while it flips. These two acts are the allegro, and they end on a held question with only the gold q lit. Act 5 is the slow movement and holds the only 3x move of the film: three seconds of approach to the exponent and 1.4 seconds of stillness inside it, then one continuous move that opens the glyph into the q-bridge. From there the camera never rests: it orbits the computed surface, pushes to the seam at q = 1 and crosses it as the sign changes on the card, sweeps along the entropy ridge, widens for the olive line that lies on zero, drifts toward the far pillar, and finally folds the whole landscape back into the superscript before pulling out to the full inequality. Act 6 repeats the gesture in a harder key: a 2.2x look at the binomial coefficients, a dive through |\u03c1| into the true-proportion box, an orbit while the band, the plaques and the thirty walls arrive, then a vertical drop onto the thinnest slab, where the walls sink to rails so the exact fractions read like a ruler, and a rise over a floor of tiles. Act 7 slows down again: a page read from above, one last tilt to show the mountain hanging from it by one beam and 29 separate threads, a return to the three earned lines, a short 2.4x visit to \u00b1x_i, and then complete stillness on the last card, the longest hold of the film, so the words 'as the authors report' and the statement of what the film does not prove are read without motion. Rules observed throughout: every zoom is made at phi 0 on world-space floor formulas and is followed by a pull back (the two dives that open into 3D, in Acts 5 and 6, are closed by the final pull back of their act); over every 3D set piece the formula sits on one fixed card and the camera is always moving; there are never more than two text elements on screen (the spec page with its bars counts as one), and each caption replaces the previous one. Every number shown in a caption or card (3/5, 0.600, 0.792, 0.408, the gap extremes, K, 3/500, 692, 37, 30, the totals) is built in the scene file from the Spec's functions and the source's counts, not typed. Deviations from the curriculum, made to keep the text discipline and the shot budget: the five exterior claims appear as numbered plaques with only Claims 2 and 5 spelled out on the card; the optional q = 2 Parseval post is dropped; the vertex values of Act 2 are read on the card instead of on eight labels; and the cluster caption prints the computed minimum width 3/500, as the dossier's correction requires."
+}

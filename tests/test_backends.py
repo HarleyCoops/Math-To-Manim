@@ -138,7 +138,7 @@ def test_resolve_command_on_posix_is_plain_which():
 
 def test_long_prompt_goes_through_stdin_for_a_cmd_shim():
     cmd, stdin = claude_cli_command(r"C:\\Users\\me\\AppData\\Roaming\\npm\\claude.CMD",
-                                    model="claude-fable-5", system_extra=CHARTER,
+                                    model="claude-fable-5-2", system_extra=CHARTER,
                                     prompt=LONG_PROMPT, os_name="nt")
     assert stdin == LONG_PROMPT
     assert LONG_PROMPT not in cmd
@@ -147,14 +147,14 @@ def test_long_prompt_goes_through_stdin_for_a_cmd_shim():
 
 def test_long_prompt_rides_argv_for_the_native_exe():
     cmd, stdin = claude_cli_command(r"C:\\npm\\node_modules\\@anthropic-ai\\claude-code\\bin\\claude.exe",
-                                    model="claude-fable-5", system_extra=CHARTER,
+                                    model="claude-fable-5-2", system_extra=CHARTER,
                                     prompt=LONG_PROMPT, os_name="nt")
     assert stdin is None
     assert cmd[:3] == [cmd[0], "-p", LONG_PROMPT]
 
 
 def test_short_prompt_rides_argv_even_for_a_cmd_shim():
-    cmd, stdin = claude_cli_command(r"C:\\npm\\claude.cmd", model="claude-fable-5",
+    cmd, stdin = claude_cli_command(r"C:\\npm\\claude.cmd", model="claude-fable-5-2",
                                     system_extra=CHARTER, prompt=SHORT_PROMPT, os_name="nt")
     assert stdin is None and SHORT_PROMPT in cmd
 

@@ -21,7 +21,11 @@ from pathlib import Path
 import httpx
 
 from prime import __version__
-from prime.factory_bridge import export_factory_dataset, upload_prime_traces
+from prime.factory_bridge import (
+    export_factory_dataset,
+    mine_traces_to_repair_tasks,
+    upload_prime_traces,
+)
 from prime.harness import PrimeHarness, default_runs_dir
 from prime.models import MANIFEST_FILE, PrimeManifest, PrimeRequest
 from prime.settings import (
@@ -91,6 +95,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     tr_up = tr_sub.add_parser("upload", help="Upload a traces JSONL file via `prime --plain traces upload`")
     tr_up.add_argument("file")
+
+    tr_mine = tr_sub.add_parser(
+        "mine",
+        help="Harvest low-scoring/failed runs/prime episodes into m2m-openai-math repair tasks",
+    )
+    tr_mine.add_argument("--runs-dir", default=str(default_runs_dir()))
+    tr_mine.add_argument("--output", default="runs/prime_factory_exports/mined_repair_tasks.jsonl")
+    tr_mine.add_argument("--threshold", type=float, default=0.80)
+    tr_mine.add_argument("--split", default="train", choices=["train", "val", "test"])
 
     runs = sub.add_parser("runs", help="List recent Prime silo runs")
     runs.add_argument("--limit", type=int, default=20)
@@ -181,6 +194,15 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.traces_command == "upload":
             res = upload_prime_traces(Path(args.file))
+            print(json.dumps(res, indent=2))
+            return 0
+        if args.traces_command == "mine":
+            res = mine_traces_to_repair_tasks(
+                Path(args.runs_dir),
+                Path(args.output),
+                max_reward_threshold=args.threshold,
+                split=args.split,
+            )
             print(json.dumps(res, indent=2))
             return 0
 

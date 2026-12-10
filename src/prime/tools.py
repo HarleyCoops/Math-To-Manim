@@ -382,6 +382,15 @@ def render_scene_sandbox(
     image = docker_image or default_sandbox_image()
     client = sandbox_client
     if client is None:
+        import os
+
+        if not os.environ.get("SSL_CERT_FILE"):
+            try:
+                import certifi
+
+                os.environ["SSL_CERT_FILE"] = certifi.where()
+            except Exception:
+                pass
         try:
             from prime_sandboxes import APIClient, CreateSandboxRequest, SandboxClient  # type: ignore[import-not-found]
         except ImportError:
@@ -400,16 +409,18 @@ def render_scene_sandbox(
     sandbox_id: str | None = None
     try:
         if req_cls is not None:
-            sb = client.create(
-                req_cls(
-                    name=f"m2m-prime-{run_dir.name[:24]}",
-                    docker_image=image,
-                    cpu_cores=2,
-                    memory_gb=4,
-                    timeout_minutes=15,
-                    team_id=resolve_team_id(),
-                )
-            )
+            req_kwargs: dict[str, Any] = {
+                "name": f"m2m-prime-{run_dir.name[:24]}",
+                "docker_image": image,
+                "cpu_cores": 2,
+                "memory_gb": 4,
+                "disk_size_gb": 15,
+                "timeout_minutes": 15,
+                "team_id": resolve_team_id(),
+            }
+            if "vm" in getattr(req_cls, "model_fields", {}):
+                req_kwargs["vm"] = True
+            sb = client.create(req_cls(**req_kwargs))
         else:
             sb = client.create(
                 {
@@ -417,6 +428,7 @@ def render_scene_sandbox(
                     "docker_image": image,
                     "cpu_cores": 2,
                     "memory_gb": 4,
+                    "disk_size_gb": 15,
                     "timeout_minutes": 15,
                 }
             )

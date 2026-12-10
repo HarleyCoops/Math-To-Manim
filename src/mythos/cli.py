@@ -2,6 +2,7 @@
 
     math-to-manim-mythos run "explain quantum field theory" --render -q m
     math-to-manim-mythos run "the heat equation" --offline
+    math-to-manim-mythos run --resume <run id> --render -q h   # continue a run
     math-to-manim-mythos runs                # list on-disk runs
     math-to-manim-mythos doctor --ping       # preflight: config, auth, toolchain
     math-to-manim-mythos gif <run id>        # showcase GIF from a rendered run
@@ -20,10 +21,14 @@ import sys
 
 from mythos import __version__
 from mythos.settings import (
+    DEFAULT_CODEGEN_TIMEOUT,
     DEFAULT_COMMAND,
+    DEFAULT_FILM_ACTS,
+    DEFAULT_FILM_SECONDS,
     DEFAULT_MODEL,
     DEFAULT_RENDER_TIMEOUT,
     DEFAULT_TIMEOUT,
+    DEFAULT_WORKERS,
 )
 
 
@@ -35,7 +40,9 @@ def _read_prompt(args: argparse.Namespace) -> str:
         with open(args.brief_file, encoding="utf-8") as handle:
             return handle.read()
     if not args.prompt:
-        raise SystemExit("a prompt (or --brief-file) is required")
+        if getattr(args, "resume", None):
+            return ""  # the prompt of the run that continues
+        raise SystemExit("a prompt (or --brief-file, or --resume) is required")
     return args.prompt
 
 
@@ -50,6 +57,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
                    render_timeout=args.render_timeout, offline=args.offline,
                    model_fallbacks=fallbacks)
     if profile == "motion":
+        if args.resume:
+            raise SystemExit("--resume is for the math profile")
         from pathlib import Path
 
         from mythos.motion import MotionHarness
@@ -59,6 +68,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
             prompt, render=args.render, quality=args.quality, max_repairs=max_repairs,
             task_id=args.task_id, run_dir=Path(args.out) if args.out else None)
         return 0 if manifest.get("motion_status") in {"passed", "scene_ready"} else 1
+    from mythos.acts import FilmBudget
     from mythos.harness import MythosHarness
 
     from mythos.companions import parse_companions
@@ -67,10 +77,22 @@ def _cmd_run(args: argparse.Namespace) -> int:
         companions = parse_companions(args.companions)
     except ValueError as exc:
         raise SystemExit(str(exc)) from None
-    harness = MythosHarness(**options)
+    harness = MythosHarness(
+        **options, codegen=args.codegen, act_driver=args.act_driver,
+        codegen_timeout=args.codegen_timeout, workers=args.workers, fps=args.fps,
+        budget=FilmBudget(seconds=args.seconds, acts=args.acts))
     max_repairs = 3 if args.max_repairs is None else args.max_repairs
-    manifest = harness.run(prompt, render=args.render, quality=args.quality,
-                           max_repairs=max_repairs, companions=companions)
+    from mythos.acts import CoderUnavailable
+    from mythos.backends import BackendAuthError, BackendLimitError
+
+    try:
+        manifest = harness.run(prompt or None, render=args.render, quality=args.quality,
+                               max_repairs=max_repairs, companions=companions,
+                               resume=args.resume)
+    except (BackendAuthError, BackendLimitError, CoderUnavailable) as exc:
+        # The harness has logged the reason and the resume command.
+        print(f"stopped: {exc}", file=sys.stderr)
+        return 3
     return 1 if manifest.get("render_error") else 0
 
 
@@ -136,6 +158,28 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--out", default=None,
                      help="motion profile: run directory (default: a new one under runs/mythos)")
     run.add_argument("--render", action="store_true")
+    run.add_argument("--resume", default=None, metavar="RUN_ID",
+                     help="math profile: continue this run (id under runs/mythos, or a "
+                          "path); finished stages, acts and rendered acts are reused")
+    run.add_argument("--seconds", type=float, default=DEFAULT_FILM_SECONDS,
+                     help="film budget: most seconds of film "
+                          f"(default: M2M_FILM_SECONDS or {DEFAULT_FILM_SECONDS:g})")
+    run.add_argument("--acts", type=int, default=DEFAULT_FILM_ACTS,
+                     help=f"film budget: most acts (default: M2M_FILM_ACTS or {DEFAULT_FILM_ACTS})")
+    run.add_argument("--workers", type=int, default=DEFAULT_WORKERS,
+                     help="acts written and rendered at the same time "
+                          f"(default: M2M_WORKERS or {DEFAULT_WORKERS})")
+    run.add_argument("--codegen", default="acts", choices=["acts", "single"],
+                     help="acts: one coder for each act (default); single: the old "
+                          "one-call codegen")
+    run.add_argument("--act-driver", default="auto", choices=["auto", "agent", "text"],
+                     help="act coder: agent (Agent SDK session with render and frame "
+                          "tools), text (one text call, harness-run draft), auto")
+    run.add_argument("--codegen-timeout", type=float, default=DEFAULT_CODEGEN_TIMEOUT,
+                     help="seconds for one act coder "
+                          f"(default: M2M_CODEGEN_TIMEOUT or {DEFAULT_CODEGEN_TIMEOUT:g})")
+    run.add_argument("--fps", type=float, default=None,
+                     help="frame rate of the final render (default: the -q preset's)")
     run.add_argument("--companions", default="",
                      help="math profile: also write companions after the film, "
                           "comma-separated: paper (LaTeX), lean (Lean 4 + Mathlib)")
@@ -144,12 +188,12 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--command", default=DEFAULT_COMMAND)
     run.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT)
     run.add_argument("--render-timeout", type=float, default=DEFAULT_RENDER_TIMEOUT,
-                     help="render wall-clock budget in seconds "
+                     help="render wall-clock budget in seconds, for one act "
                           "(default: M2M_RENDER_TIMEOUT or 1800)")
     run.add_argument("--fallbacks", default=None,
                      help="comma-separated Anthropic fallback models via the "
                           "same CLI login (default: M2M_MODEL_FALLBACKS or "
-                          "claude-opus-4-8,claude-sonnet-5; '' disables)")
+                          "claude-opus-5-5,claude-sonnet-5-5; '' disables)")
     run.add_argument("--offline", action="store_true")
     run.add_argument("--max-repairs", type=int, default=None,
                      help="repair attempts (default: 3 for math, 4 for motion; "

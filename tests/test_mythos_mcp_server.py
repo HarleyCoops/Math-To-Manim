@@ -112,8 +112,8 @@ def test_model_and_command_pass_through_only_when_given():
     chosen = json.loads(mcp_server.m2m_create_animation(
         mcp_server.CreateAnimationInput(
             prompt="the heat equation", offline=True,
-            model="claude-opus-4-8", command="claude", max_repairs=1)))
-    assert chosen["options"]["model"] == "claude-opus-4-8"
+            model="claude-opus-5-5", command="claude", max_repairs=1)))
+    assert chosen["options"]["model"] == "claude-opus-5-5"
     assert chosen["options"]["command"] == "claude"
     assert chosen["options"]["max_repairs"] == 1
     _wait_for_job(defaults["id"])

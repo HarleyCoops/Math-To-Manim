@@ -1,0 +1,418 @@
+{
+  "target": "For every dimension N \u2265 0, every balanced function f on the discrete cube {\u22121,1}^N with values in [\u22121,1] (Lean: IsBalanced f, IsBounded f; paper: g = (1+f)/2 with E[g] = 1/2), every correlation \u03c1 with |\u03c1| \u2264 1 and every exponent q in [1/2, 9], the dictator f = \u00b1x_i is extremal for symmetric q-stability. With Sq q t = ((1+t)/2)^q + ((1\u2212t)/2)^q and T_\u03c1 the Bonami\u2013Beckner noise operator (noiseOp): Sq q |\u03c1| \u2264 E[Sq q (T_\u03c1 f)] for q \u2208 [1/2, 1], and E[Sq q (T_\u03c1 f)] \u2264 Sq q |\u03c1| for q \u2208 [1, 9]. At q = 1 the potential is the constant S_1 \u2261 1, so both S_q inequalities are trivial equalities there, and the content is the balanced Courtade\u2013Kumar entropy inequality h2((1+|\u03c1|)/2) \u2264 E[h2((1+T_\u03c1 f)/2)]. For 0 < |\u03c1| < 1, equality holds (for q \u2260 1, and in the entropy inequality) if and only if f is a dictator or anti-dictator. This is Lei Yu's Conjecture 1.4 on the range [1/2, 9], proved by A. Javanmard, V. Mirrokni and D. P. Woodruff (arXiv:2612.11578) and released as a Lean 4 + Mathlib formalization (v1.0.0, 9 December 2026, Apache-2.0, Copyright Google LLC): machine-checked in Lean 4, as the authors report. The film shows the statement, one computed example (majority on 3 bits) and the shape of the proof. It proves nothing and did not re-check the Lean code. It does not cover q outside [1/2, 9] or unbalanced functions.",
+  "nodes": [
+    {
+      "id": "target",
+      "name": "The dictator theorem on [1/2, 9], machine-checked as the authors report",
+      "why_needed": "This is the core claim: the final act and the final card state it, with its exact range, its conditions and its attribution.",
+      "depth": 0,
+      "assumed": false,
+      "visual_seed": "FINAL STATION (Act 7, about 22 s). The camera pulls back from the quarry of certificates until the whole mountain hangs from one small glowing page. On the floor, read from straight above, lies the two-direction statement with q gold, \u03c1 and T_\u03c1 blue, f coral. Beside it stands the olive dictator cube from Act 2, its flat olive line still on the zero plane. The last fixed-in-frame card on a dark plate reads: 'Javanmard, Mirrokni, Woodruff \u00b7 arXiv:2612.11578 \u00b7 Lean 4 + Mathlib \u00b7 v1.0.0 \u00b7 9 December 2026 \u00b7 Apache-2.0 \u00b7 Copyright Google LLC'. Then: 'machine-checked in Lean 4, as the authors report'. Then the disclaimer in gray: 'This film shows the statement, one computed example and the shape of the proof. It proves nothing and did not re-check the Lean code.' A thin gray line adds: 'range: q in [1/2, 9], balanced functions only'. If a URL is shown it is github.com/google-research/symmetric-q-stability-lean."
+    },
+    {
+      "id": "two_direction_statement",
+      "name": "The statement in two directions: \u2265 below q = 1, \u2264 above",
+      "why_needed": "The target is exactly this pair of inequalities; the viewer must read them as one sentence with a flip in the middle before the dive into q makes sense.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "ACT 3, second half. Headline first (font \u2265 64): 'One family of tests. The inequality flips in the middle.' Then on the floor, top-down, a multi-argument MathTex with every symbol addressable: \\mathbb{E}\\big[ S_{q}(T_{\\rho} f) \\big] \\;\\le\\; S_{q}(|\\rho|), captioned 'for q from 1 to 9: noise can only lower the score below the dictator's'. A gold number line for q lies under it from 1/2 to 9 with a tick at 1. The short stretch [1/2, 1] glows and the relation sign morphs to \\ge (Lean order: S_q(|\u03c1|) \u2264 E[S_q(T_\u03c1 f)]). The long stretch [1, 9] glows and it morphs back to \\le. The relation sign is its own submobject so the camera can zoom 2.5x into it while the rest dims. Optionally show the paper's form once, small and gray, with g = (1+f)/2 and d = (1\u2212|\u03c1|)/2: E[(T_\u03c1 g)^q + (1 \u2212 T_\u03c1 g)^q] \u2265 d^q + (1\u2212d)^q, respectively \u2264. Then never use g again."
+    },
+    {
+      "id": "equality_conditions",
+      "name": "Equality cases: only dictators, for 0 < |\u03c1| < 1 and q \u2260 1",
+      "why_needed": "'The dictator is the only one' is half of the target, and it is only true with its conditions.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "TEXTURE inside Acts 4 and 7, one beat each. An olive line lies exactly ON the zero plane (z = 0, not almost zero) while the coral majority surface lifts off it. The card shows E[S_q(T_\u03c1 f)] = S_q(|\u03c1|) \u27fa IsDictator f with the gray side-condition '0 < |\u03c1| < 1, q \u2260 1'. Honest detail to show: the example surface is also pinned to the floor along the edges \u03c1 = 0 and \u03c1 = 1 and along the seam q = 1. Those are the places the equality characterization excludes. A caption says 'at \u03c1 = 0, at |\u03c1| = 1 and at q = 1 every function ties'. For majority this follows from the formulas (T_0 f = 0, T_1 f = f with values \u00b11, S_1 \u2261 1), so the file computes zeros there."
+    },
+    {
+      "id": "gap_function",
+      "name": "The gap F(q) = E[Sq q (T_\u03c1 f)] \u2212 Sq q \u03c1 and its sign pattern",
+      "why_needed": "The two-direction statement is the same as saying this one function of q is \u2265 0 on [1/2, 1] and \u2264 0 on [1, 9]; the big zoom shows it as a landscape.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "ACT 4 (the big zoom, about 45 s, 3D set piece no. 1). From the top-down formula everything dims to gray except the small gold q in the exponent. Caption: 'What happens as this one small letter changes?' The camera flies 3x into the glyph, then in one move_camera tilts into full 3D as the glyph dissolves into a gold axis, the q-bridge, from q = 1/2 to q = 9 spanning about 14\u201316 units. Across it runs the blue \u03c1 axis on (0, 1). Above it is the computed surface z = K \u00b7 (E[Sq q (T_\u03c1 f)] \u2212 Sq q \u03c1) for f = majority on 3 bits, every height evaluated in the scene file from noise_kernel, noise_op, Sq and expect written as the Spec defines them (sum over the 8 vertices). The surface is coral above the floor on [1/2, 1) and a cooler coral or gray below on (1, 9], and it touches the floor exactly along q = 1. Sample q = 1 explicitly as a grid line. The true max and min of the gap over the grid are printed on the card, computed in the file, together with the vertical factor: 'heights \u00d7K'. Sanity anchor for the coder, to be computed and not typed: for majority the gap at q = 2 is (\u03c1^6 \u2212 \u03c1^2)/8 by Parseval. The camera sweeps theta throughout (ambient rate \u2264 0.16). Card caption: 'one example: majority on 3 bits, N = 3, computed here'. The dictator's olive line lies flat on z = 0 for the whole length."
+    },
+    {
+      "id": "q_one_seam",
+      "name": "The seam at q = 1: S_1 \u2261 1, and entropy takes over (balanced Courtade\u2013Kumar)",
+      "why_needed": "The flip between \u2265 and \u2264 happens here, and at q = 1 the S_q statement is empty, so the expert needs to see that the content there is the entropy inequality.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "ACT 4, middle beats. On the q-bridge a thin white seam line runs across at q = 1 where the surface passes through the floor. Brief zoom toward the seam. The card replaces \u2265 by \u2264 at the moment the camera crosses. A small floor formula shows S_1(t) = \\frac{1+t}{2} + \\frac{1-t}{2} = 1, captioned 'at q = 1 the score is always 1: every function ties'. Then a glowing curve rises along the seam (a ridge over the \u03c1 direction) carrying the entropy gap E[h2((1+T_\u03c1 f)/2)] \u2212 h2((1+|\u03c1|)/2) for majority, computed in the file with the natural logarithm. The card shows \\mathbb{E}\\big[h_2\\big(\\tfrac{1+T_\\rho f}{2}\\big)\\big] \\ge h_2\\big(\\tfrac{1+|\\rho|}{2}\\big), captioned 'at q = 1 the statement becomes Shannon entropy: Courtade\u2013Kumar, balanced case'. If a value is printed, label it 'natural log units (Lean h2 = ln 2 \u00d7 bits)'. One beat and one formula only."
+    },
+    {
+      "id": "anchors_descartes",
+      "name": "Endpoint anchors and the exponential Descartes rule of signs",
+      "why_needed": "This is why a theorem about a whole interval of q reduces to finitely many checkable signs: F(1/2) > 0, F(2) < 0 and F(9) < 0 for non-dictators.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "ACT 4, closing beats. Two coral pillars rise at the ends of the q-bridge. At q = 1/2 the label is F(\\tfrac12) > 0, and under it in gray 'from the libraries QStab and YuHalf'. At q = 9 the label is F(9) < 0, and in gray 'the hard endpoint, next'. A smaller gray post at q = 2 reads F(2) < 0 'Parseval'. A gold thread is pulled taut along the bridge through the single floor crossing at q = 1. Caption: 'Endpoint signs and a rule of signs fix everything between.' The card names it: 'exponential Descartes rule of signs (exp_descartes)'. It is named and not derived. Honest sub-caption, gray: 'schematic of the argument, not the argument'. The source states F for a balanced Boolean non-dictator and 0 < \u03c1 < 1; the card keeps that condition. The pullback returns to zoom = 1 and the top-down formula, so the landscape packs back into one superscript."
+    },
+    {
+      "id": "small_trusted_spec",
+      "name": "The small trusted statement: YuQ9/Spec.lean, 245 lines, 13 propositions",
+      "why_needed": "The claim 'machine-checked' only means something if the viewer sees what exactly was checked: 13 short Prop definitions, with everything else being proof and certificates.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "ACT 7, first beats. Headline: 'What you must trust is one short page.' A single ivory page lies on the floor, titled 'YuQ9/Spec.lean, 245 lines as verified, 13 propositions'. On it 13 short olive bars carry the exact names in monospace via LaggedStart: YuBalancedCKBounded, YuBalancedCKBoundedEq, YuQHalfToOneBounded, YuQHalfToOneBoundedEq, YuQOneToTwoBounded, YuQOneToTwoBoundedEq, YuQ9AtNineBoolean, YuQ9AtNineBounded, YuQ9AtNineBoundedEq, YuQ9Interval29Boolean, YuQ9Interval19Boolean, YuQ9Interval19Bounded, YuQ9Interval19BoundedEq. A second smaller page behind reads 'YuHalf/Spec.lean, 9 propositions for q = 1/2'. Above and behind, within 20 units, hangs the mass of certificate tiles from Act 6, joined to the page by 30 thin threads. The proportion is the picture: one page against a mountain. Caption: 'the huge part is certificates checked by the kernel; the statement is small'."
+    },
+    {
+      "id": "release_scale",
+      "name": "The release and its reported scale",
+      "why_needed": "The audience fears a 169.7 GiB proof is a bluff; stating the numbers as the repository's report, next to the small spec, turns scale into proportion.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "TEXTURE in Acts 6\u20137: counters on a fixed-in-frame card with a dark plate, each prefixed 'the repository reports'. 656,221 .lean files, computed in the file as 254 + 579 + 655,388 (QStab, YuHalf, YuQ9). 1,781,952,636 lines, computed as 86,961 + 209,100 + 1,781,656,575. 169.7 GiB uncompressed. 235,382,276 kernel constants across 30 gate runs. 'no sorry \u00b7 three standard axioms: propext, Classical.choice, Quot.sound'. Three library slabs of very different sizes stand as blocks: QStab and YuHalf small, YuQ9 enormous. Their heights cannot be true-to-scale linearly, so use a log scale and label it 'log scale'. The phrase 'machine-checked in Lean 4, as the authors report' appears here the first time the scale numbers show."
+    },
+    {
+      "id": "sq_potential",
+      "name": "The potential S_q(t) = ((1+t)/2)^q + ((1\u2212t)/2)^q",
+      "why_needed": "The statement and the gap are both written in S_q; the viewer must see it as a simple symmetric score of one number t in [\u22121, 1] with a dial q.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "ACT 3, first half (about 35 s for the whole act). Headline: 'A score for how much survives, with a dial called q.' On the floor, top-down, a multi-argument MathTex: S_{q}(t) = \\Big(\\frac{1+t}{2}\\Big)^{q} + \\Big(\\frac{1-t}{2}\\Big)^{q}, with both q's gold and t gray. Zoom 2.5x into (1+t)/2 with caption 'the chance of +1 when the average is t'. Then into (1\u2212t)/2, 'the chance of \u22121'. Then into the exponent q. Pull back to zoom 1. Beside the formula a small plotted curve of S_q(t) over t \u2208 [\u22121, 1] is drawn from the function in the file while a gold dial turns q through 1/2, 1, 2, 9. The curve is a cap (concave in t) for q < 1, exactly the flat line at height 1 for q = 1, and a bowl (convex in t) for q > 1. That concave/flat/convex change is why the inequality flips. Caption: 'below q = 1 a cap, at q = 1 flat, above q = 1 a bowl'."
+    },
+    {
+      "id": "f9_endpoint",
+      "name": "The endpoint q = 9 as one polynomial: F9(t) = 36t\u00b2 + 126t\u2074 + 84t\u2076 + 9t\u2078 = 256\u00b7S_9(t) \u2212 1",
+      "why_needed": "The anchor F(9) < 0 is the expensive pillar of the Descartes bridge; at q = 9 the potential becomes an explicit even polynomial that a kernel can compute with.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "ACT 5 (about 28 s). Headline: 'The far endpoint is one polynomial.' The camera flies from the q = 9 pillar to a new station where the formula lies on the floor, top-down: F_9(t) = 36\\,t^{2} + 126\\,t^{4} + 84\\,t^{6} + 9\\,t^{8} as a multi-argument MathTex, then '= 256\\,S_9(t) - 1' fading in. Zoom 2.5x into the coefficients 36, 126, 84, 9. They are the binomial coefficients C(9,2), C(9,4), C(9,6), C(9,8), computed in the file with math.comb. Caption: 'expand the ninth powers: the odd terms cancel'. Small flourish: F_9(0) = 0 and F_9(\u00b11) = 255, evaluated by the file's F9 function. Then the inequality line: \\mathbb{E}[F_9(T_\\rho f)] \\le F_9(|\\rho|), captioned 'the whole range up to 9 rests on this one inequality'."
+    },
+    {
+      "id": "monotone_reduction",
+      "name": "Reduction to one proposition: MonotoneQ9Strict",
+      "why_needed": "It connects the clean polynomial inequality to the machine search: seven of the 13 propositions follow from a single strict inequality for balanced monotone Boolean non-dictators with 0 < \u03c1 < 1.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "ACT 5, second half. Seven olive bars (the Stage H1/H2 propositions, the last seven names) slide together and funnel into one glowing bar labelled in monospace 'MonotoneQ9Strict'. Under it the exact conclusion from the source: expect (fun x => F9 (noiseOp \u03c1 g x)) < F9 \u03c1, with gray hypotheses 'balanced \u00b7 Boolean \u00b7 monotone \u00b7 not a dictator \u00b7 0 < \u03c1 < 1'. Three small gray tags name the reductions without explaining them: 'reflection \u03c1 \u21a6 \u2212\u03c1', 'hull lifting', 'compression to monotone'. Caption: 'seven statements reduce to one strict inequality'. Then the bar splits into two shapes: a ring labelled 'exterior: Claims 1\u20135' and a solid block labelled 'interior box'. That block is the next station."
+    },
+    {
+      "id": "q_half_libraries",
+      "name": "The endpoint q = 1/2, proved first in QStab and YuHalf",
+      "why_needed": "It supplies the anchor F(1/2) > 0 at the left end of the q-bridge.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "TEXTURE, one caption in Act 4 at the left pillar: 'q = 1/2 was proved first, in its own two libraries.' Two small blocks labelled QStab and YuHalf sit at the foot of the q = 1/2 pillar like foundation stones. No inner structure, no \u03c1 regimes, no R_old."
+    },
+    {
+      "id": "parseval_q2",
+      "name": "F(2) < 0 from the Parseval identity",
+      "why_needed": "It is the middle anchor the source uses to fix the sign on (1, 2] before the q = 9 endpoint extends it to (1, 9].",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "TEXTURE, one small gray post at q = 2 on the bridge labelled 'F(2) < 0 \u00b7 Parseval'. Optional micro-beat: S_2(t) = (1 + t^2)/2, so the score at q = 2 is just the average of (T_\u03c1 f)^2. No derivation."
+    },
+    {
+      "id": "majority_example",
+      "name": "One honest non-dictator: majority on 3 bits",
+      "why_needed": "The gap landscape and every number on screen need a real balanced Boolean function that is not a dictator.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "ACT 2, second half. A second cube appears beside the dictator cube. Its vertices are coloured by majority(x) = sign(x_1 + x_2 + x_3): four vertices +1 and four \u22121, so it is balanced, which the file checks by summing. Noise is applied with the same blue \u03c1. The vertex spheres shrink to their computed T_\u03c1 f values. Two heights appear: the two corner vertices (+++ and \u2212\u2212\u2212) keep more, and the six others keep less. Numeric labels come from noise_op in the file (DecimalNumber from computed values). The viewer sees that majority's values spread unevenly while the dictator's all shrink by the same factor. Caption: 'majority listens to everyone, and the noise blurs it unevenly'. Card: 'one example, N = 3, computed here'."
+    },
+    {
+      "id": "dictator",
+      "name": "The dictator f = \u00b1x_i",
+      "why_needed": "It is the extremal function and the only equality case, and its noise image T_\u03c1 f = \u03c1\u00b7f is what makes the right-hand side S_q(|\u03c1|) appear.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "ACT 2, first half (about 30 s for the act). Headline: 'One function listens to a single coordinate.' The N = 3 cube with the face x_1 = +1 glowing olive-bright and the opposite face x_1 = \u22121 dark: a cube cut cleanly in two by one plane. Label f(x) = x_1 in olive, IsDictator in small monospace. The blue noise washes over it and every vertex value shrinks by the same factor to \u00b1\u03c1, computed by noise_op in the file. Caption: 'after noise a dictator is simply scaled by \u03c1'. A floor formula with a zoom into \u03c1: T_\\rho x_i = \\rho\\, x_i, then \\mathbb{E}[S_q(T_\\rho x_i)] = S_q(|\\rho|), captioned 'so the dictator's score is exactly the right-hand side'. From here on olive means dictator."
+    },
+    {
+      "id": "noise_operator",
+      "name": "The Bonami\u2013Beckner noise operator T_\u03c1 f",
+      "why_needed": "Every statement in the film is about T_\u03c1 f; the viewer must see it as 'the average of f over noisy copies of x'.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "ACT 1, last beats. From a chosen vertex x, blue beams go to all 8 vertices y. The beam thickness and opacity are the kernel weights computed in the file (a product over 3 coordinates). Each beam carries back the value f(y), and the vertex x fills to the weighted sum. Floor formula, top-down, multi-argument: (T_{\\rho} f)(x) = \\sum_{y} \\prod_{i} k_\\rho(x_i, y_i)\\, f(y), with a zoom into the product and then into f(y). Caption: 'T_\u03c1 f at x: the average of f over noisy copies of x'. A blue dial for \u03c1 turns from 1 (no noise, T_1 f = f) toward 0 (pure noise, T_0 f is the constant average, which is 0 for a balanced f) and the vertex values follow live via ValueTracker. From here on blue means noise."
+    },
+    {
+      "id": "exterior_interior",
+      "name": "Exterior Claims 1\u20135 and the interior box D",
+      "why_needed": "MonotoneQ9Strict is proved by splitting parameter space into five exterior claims and one interior box, and the slabs live in that box.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "ACT 6, opening (about 33 s for the act, 3D set piece no. 2). Headline: 'To prove it, the parameter space is cut by machine.' The secondary zoom: from the top-down F_9 inequality fly into the |\u03c1| and arrive, tilting into 3D, at a real block D = [3/20, 15/16] \u00d7 [0, 15/16] \u00d7 [0, 29/32] drawn to true proportions from Fractions in the file. The axes are \u03c1 (blue), \u03b2 and v (gray), with the label '\u03b2, v: parameters of the paper, Section 4.7', never explained. Inside the block the band 2/5 \u2264 \u03b2\u00b2 + v \u2264 29/32 is shown as the region between two parabolic sheets v = 2/5 \u2212 \u03b2\u00b2 and v = 29/32 \u2212 \u03b2\u00b2, computed and clipped to the box, tinted gold. Around the block five translucent gray shells or plaques carry the claims, one line each and exact: 'Claim 1: structural cap and low-\u03b2 envelope', 'Claim 2: \u03c1 \u2208 (0, 3/20]', 'Claim 3: near-dictators', 'Claim 4: W\u2081 \u2264 2/5 on [3/20, 99/100]', 'Claim 5: \u03c1 \u2208 [15/16, 1]'. Label: 'exterior: schematic placement'. The camera orbits throughout."
+    },
+    {
+      "id": "interior_box_slabs",
+      "name": "37 slabs along \u03c1: 8 outer and 29 middle at exact rational endpoints",
+      "why_needed": "The slabs are the units of the proof and of the 30 gate runs; their true endpoints are the most concrete geometry the source gives.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "ACT 6, middle. Slab walls slice the box across the \u03c1 axis via LaggedStart. The 29 middle slabs 03\u201331 stand between the 30 true endpoints, stored as Fractions in the file: 2/5, 93/200, 99/200, 257/500, 53/100, 271/500, 137/250, 139/250, 141/250, 143/250, 29/50, 147/250, 149/250, 151/250, 153/250, 31/50, 629/1000, 637/1000, 129/200, 653/1000, 661/1000, 669/1000, 169/250, 687/1000, 349/500, 71/100, 723/1000, 369/500, 189/250, 389/500. The walls bunch visibly in the middle, where slabs are as thin as 1/125, and the camera zooms into that tight cluster to show the true unevenness. The two outer regions [3/20, 2/5] and [389/500, 15/16] are drawn as two solid blocks labelled '3 slabs (00\u201302)' and '5 slabs (32\u201336)' with NO internal walls, or with dashed walls marked 'schematic'. A counter computed in the file: 3 + 5 = 8, 8 + 29 = 37. A few endpoint fractions are shown as MathTex on the floor under their walls. Caption: '37 slabs along \u03c1; the 29 middle walls stand at their exact fractions'."
+    },
+    {
+      "id": "rational_cover_leaves",
+      "name": "The exact rational cover: 13,772 roots, 263,006 splits, 276,778 leaves",
+      "why_needed": "It gives the true grain of the certificate mountain, which makes the proportion to the 245-line spec felt.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "ACT 6, last beats. One slab cracks into a field of tiny tiles, like a quarry face tessellating. The counter assembles 13,772 + 263,006 = 276,778, with the sum computed in the file. Caption: 'every split adds one leaf'. The tiles come in three kinds with true proportions computed from 230,443 standard (gold), 25,717 low-\u03b2 (blue-gray) and 20,618 excluded (dark gray). Their sum is computed and asserted equal to 276,778. On-screen label: 'schematic: each tile stands for N leaves', with N computed as the total divided by the number of tiles drawn. No explanation of what a leaf certificate does."
+    },
+    {
+      "id": "compositional_assembly",
+      "name": "The compositional assembly: 1 backbone + 29 slab gate runs = 30",
+      "why_needed": "It is how the repository actually reaches the 13 propositions, and the honest limitation (no single Lean term) must be on screen.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "ACT 6 into Act 7. One thick olive beam (the backbone: Stage H0, the exterior, the outer slabs, the sort-hull reduction) and 29 thin threads, one from each middle slab and labelled h03 \u2026 h31 at the ends, converge on a single node labelled in monospace 'all13Headlines_of_remaining_slabs'. From that node 13 short lines fan out to the 13 proposition bars on the spec page. Counter computed in the file: 1 + 29 = 30 gate runs. Card: 'the repository reports: 30 gate runs, 235,382,276 kernel constants, no sorry, three standard axioms'. Honest caption, one line: 'assembled in 30 separately checked parts; never loaded as one Lean term (needs > 220 GiB)'. Draw the threads as separate strands and not as one fused cable, because the picture must show the result is compositional."
+    },
+    {
+      "id": "noise_kernel",
+      "name": "The noise kernel: each coordinate agrees with weight (1+\u03c1)/2 and flips with weight (1\u2212\u03c1)/2",
+      "why_needed": "T_\u03c1 is defined by this product kernel in the Spec, and it is the single place where \u03c1 enters the film.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "ACT 1, middle beats. Headline: 'Noise: every coordinate flips on its own.' At one cube vertex three small blue coins hover, one per coordinate. Each lands 'stay' with weight (1+\u03c1)/2 or 'flip' with weight (1\u2212\u03c1)/2. A ghost copy of the point hops along cube edges accordingly, and a spray of ghosts (LaggedStart) settles on the 8 vertices with densities equal to the computed product weights. Floor formula with a zoom into each branch: k_\\rho(a,b) = \\frac{1+\\rho}{2} \\text{ if } a=b, \\quad \\frac{1-\\rho}{2} \\text{ otherwise}. Caption: 'agree with weight (1+\u03c1)/2, flip with weight (1\u2212\u03c1)/2'. \u03c1 is blue from its first appearance and is introduced alone, with the gloss '\u03c1 = 1: no noise; \u03c1 = 0: pure noise'. The file checks that the 8 weights sum to 1."
+    },
+    {
+      "id": "balanced_function",
+      "name": "A balanced function on the cube: values \u00b11 (or in [\u22121, 1]) that sum to zero",
+      "why_needed": "The theorem is only about balanced functions, and both the dictator and the majority example are of this kind.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "ACT 1, early beats. The cube's 8 vertices light up as spheres, coral-bright for f = +1 and dark for f = \u22121, like a vote at every corner. A small balance scale or a counter '4 up, 4 down' shows \\sum_x f(x) = 0, captioned 'balanced: as many +1 as \u22121 on average'. f is coral from its first appearance. One gray line later, when needed: 'bounded: values anywhere in [\u22121, 1]' with a sphere at half brightness. This is mentioned once and not taught."
+    },
+    {
+      "id": "expectation",
+      "name": "The uniform expectation E over the cube",
+      "why_needed": "Both sides of the statement are compared through E, the plain average over all 2^N vertices.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "A nod inside Act 3. The 8 vertex values of S_q(T_\u03c1 f) drop as bars onto a tray and level out to one height, and the symbol \\mathbb{E} is stamped on the level line. Formula: \\mathbb{E} f = 2^{-N} \\sum_x f(x). Caption: 'E: the plain average over all corners'."
+    },
+    {
+      "id": "cube",
+      "name": "The discrete cube {\u22121, 1}^N, drawn for N = 3",
+      "why_needed": "It is the stage on which functions, noise and dictators all live.",
+      "depth": 6,
+      "assumed": true,
+      "visual_seed": "ACT 1 opening (about 35 s for the act). Headline: 'Which function survives noise best?' Then a real wireframe cube in 3D, slowly rotating, with its 8 corners labelled by sign triples (+,+,+) \u2026 (\u2212,\u2212,\u2212), three axis colours faint, and a gray tag 'N = 3 here; the theorem is for every N \u2265 0'. A nod, not a lesson: three seconds, and the cube stays as the home object of Acts 1\u20132."
+    },
+    {
+      "id": "coin_flip",
+      "name": "An independent biased coin flip",
+      "why_needed": "The noise kernel is three independent coin flips, one per coordinate.",
+      "depth": 6,
+      "assumed": true,
+      "visual_seed": "A small blue coin spinning and landing 'stay' or 'flip'. It is reused as the icon of noise wherever \u03c1 appears."
+    },
+    {
+      "id": "average",
+      "name": "A weighted average",
+      "why_needed": "T_\u03c1 f(x) and E are both averages; the audience already owns the idea.",
+      "depth": 6,
+      "assumed": true,
+      "visual_seed": "Bars of different heights settling to one level line. No formula of its own."
+    },
+    {
+      "id": "computer_checked",
+      "name": "What 'a proof assistant's kernel checked it' roughly means",
+      "why_needed": "The release claim and the small-spec argument lean on the idea that a small kernel checks every step against a stated proposition.",
+      "depth": 6,
+      "assumed": true,
+      "visual_seed": "A nod in Act 7. A small bright gate, the kernel, through which every thread of the assembly passes before reaching the spec page. Gray tag: 'Lean 4 kernel \u00b7 three standard axioms'. It is always captioned as the repository's report."
+    }
+  ],
+  "edges": [
+    [
+      "average",
+      "expectation"
+    ],
+    [
+      "coin_flip",
+      "noise_kernel"
+    ],
+    [
+      "cube",
+      "balanced_function"
+    ],
+    [
+      "cube",
+      "noise_kernel"
+    ],
+    [
+      "balanced_function",
+      "noise_operator"
+    ],
+    [
+      "noise_kernel",
+      "noise_operator"
+    ],
+    [
+      "balanced_function",
+      "dictator"
+    ],
+    [
+      "noise_operator",
+      "dictator"
+    ],
+    [
+      "balanced_function",
+      "majority_example"
+    ],
+    [
+      "noise_operator",
+      "majority_example"
+    ],
+    [
+      "dictator",
+      "sq_potential"
+    ],
+    [
+      "noise_operator",
+      "sq_potential"
+    ],
+    [
+      "expectation",
+      "two_direction_statement"
+    ],
+    [
+      "sq_potential",
+      "two_direction_statement"
+    ],
+    [
+      "dictator",
+      "two_direction_statement"
+    ],
+    [
+      "two_direction_statement",
+      "q_one_seam"
+    ],
+    [
+      "sq_potential",
+      "q_one_seam"
+    ],
+    [
+      "two_direction_statement",
+      "gap_function"
+    ],
+    [
+      "majority_example",
+      "gap_function"
+    ],
+    [
+      "q_one_seam",
+      "gap_function"
+    ],
+    [
+      "dictator",
+      "equality_conditions"
+    ],
+    [
+      "gap_function",
+      "equality_conditions"
+    ],
+    [
+      "gap_function",
+      "anchors_descartes"
+    ],
+    [
+      "q_half_libraries",
+      "anchors_descartes"
+    ],
+    [
+      "parseval_q2",
+      "anchors_descartes"
+    ],
+    [
+      "sq_potential",
+      "parseval_q2"
+    ],
+    [
+      "anchors_descartes",
+      "f9_endpoint"
+    ],
+    [
+      "sq_potential",
+      "f9_endpoint"
+    ],
+    [
+      "f9_endpoint",
+      "monotone_reduction"
+    ],
+    [
+      "monotone_reduction",
+      "exterior_interior"
+    ],
+    [
+      "exterior_interior",
+      "interior_box_slabs"
+    ],
+    [
+      "interior_box_slabs",
+      "rational_cover_leaves"
+    ],
+    [
+      "interior_box_slabs",
+      "compositional_assembly"
+    ],
+    [
+      "anchors_descartes",
+      "compositional_assembly"
+    ],
+    [
+      "computer_checked",
+      "compositional_assembly"
+    ],
+    [
+      "compositional_assembly",
+      "small_trusted_spec"
+    ],
+    [
+      "rational_cover_leaves",
+      "release_scale"
+    ],
+    [
+      "computer_checked",
+      "release_scale"
+    ],
+    [
+      "release_scale",
+      "small_trusted_spec"
+    ],
+    [
+      "two_direction_statement",
+      "small_trusted_spec"
+    ],
+    [
+      "two_direction_statement",
+      "target"
+    ],
+    [
+      "equality_conditions",
+      "target"
+    ],
+    [
+      "anchors_descartes",
+      "target"
+    ],
+    [
+      "small_trusted_spec",
+      "target"
+    ]
+  ],
+  "spine": [
+    "cube",
+    "balanced_function",
+    "noise_kernel",
+    "noise_operator",
+    "dictator",
+    "majority_example",
+    "sq_potential",
+    "two_direction_statement",
+    "gap_function",
+    "q_one_seam",
+    "anchors_descartes",
+    "f9_endpoint",
+    "monotone_reduction",
+    "interior_box_slabs",
+    "compositional_assembly",
+    "small_trusted_spec",
+    "target"
+  ]
+}
