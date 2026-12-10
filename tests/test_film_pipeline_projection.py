@@ -41,6 +41,7 @@ def test_current_tree_shows_the_silos_and_matching_mythos_stops():
     assert pipelines == [
         "pipeline:argon",
         "pipeline:astra",
+        "pipeline:fable",
         "pipeline:glm",
         "pipeline:grok",
         "pipeline:mimo",

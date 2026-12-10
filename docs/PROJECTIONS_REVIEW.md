@@ -14,7 +14,7 @@ Jev checkpoint or a rendered film. Jev stays advisory unless someone opts into
 
 | Projection | What it shows | Why it is here |
 |---|---|---|
-| `film-pipelines` | One node per provider silo (Astra, Mythos, Sol, Grok, GLM, MiMo, Argon, Neon, Prime, Studio), the stages declared in that silo's table, Astra's `advisory` / `gated` / `off` review modes, and the two Mythos resumable-stop gates | This is the system a maintainer draws when explaining the repo. A stage added, reordered, or rewired shows up as a change. A login failure or usage limit shows up as an exception on both stop gates. |
+| `film-pipelines` | One node per provider silo (Astra, Fable, Mythos, Sol, Grok, GLM, MiMo, Argon, Neon, Prime, Studio), the stages declared in that silo's table, Astra's `advisory` / `gated` / `off` review modes, and the two Mythos resumable-stop gates | This is the system a maintainer draws when explaining the repo. A stage added, reordered, or rewired shows up as a change. A login failure or usage limit shows up as an exception on both stop gates. |
 | `python-dependencies` | Python projects and the packages their pyproject and lockfiles resolve | Dependency changes are a regular part of review, and a 90-day sweep ranked this `rare` (8 of 20 sampled changes, 4 of them version-only). |
 | `workspace-dependencies` | The Node package that pins the Codex SDK (`package.json`) | The Astra runtime is that package. The same sweep ranked it `rare` (3 of 4 sampled changes). |
 
