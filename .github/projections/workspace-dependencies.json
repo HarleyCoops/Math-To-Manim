@@ -1,0 +1,23 @@
+{
+  "id": "workspace-dependencies",
+  "title": "Workspace dependencies",
+  "extractor": "workspace-dependencies",
+  "renderer": "dependencies",
+  "presentation": {
+    "versionAttributes": [
+      "version",
+      "resolved"
+    ]
+  },
+  "relevance": [
+    "**/package.json",
+    "package-lock.json",
+    "npm-shrinkwrap.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "yarn.lock",
+    ".yarnrc.yml",
+    "bun.lock",
+    "bun.lockb"
+  ]
+}

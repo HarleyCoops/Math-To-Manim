@@ -1,0 +1,24 @@
+{
+  "id": "film-pipelines",
+  "title": "Film pipelines",
+  "extractor": {
+    "sources": [
+      ".github/projections/film-pipelines/extract.py"
+    ],
+    "access": "files",
+    "command": [
+      "python3",
+      ".github/projections/film-pipelines/extract.py"
+    ]
+  },
+  "renderer": "dag",
+  "execution": {
+    "determinism": "pure",
+    "scope": ["pyproject.toml", "src"],
+    "timeoutMs": 30000
+  },
+  "relevance": [
+    "pyproject.toml",
+    "src/**/*.py"
+  ]
+}

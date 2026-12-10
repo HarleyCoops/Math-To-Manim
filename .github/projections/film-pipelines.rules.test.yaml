@@ -1,0 +1,106 @@
+format: projections.rule-tests
+version: 0
+cases:
+  - name: matching Mythos stop gates are accepted
+    rules: [mythos-stop-gates-match]
+    extraction:
+      protocolVersion: 0
+      schema: graph/v0
+      entities:
+        - id: gate:mythos:harness-stop
+          kind: gate
+          label: Harness stop record
+          data:
+            name: harness-stop
+            pipeline: mythos
+            signature: BackendAuthError,BackendLimitError,CoderUnavailable
+        - id: gate:mythos:cli-exit-3
+          kind: gate
+          label: CLI exit 3
+          data:
+            name: cli-exit-3
+            pipeline: mythos
+            signature: BackendAuthError,BackendLimitError,CoderUnavailable
+      relationships: []
+    expect:
+      mythos-stop-gates-match:
+        outcome: pass
+  - name: a stop gate that drops an exception is reported
+    rules: [mythos-stop-gates-match]
+    extraction:
+      protocolVersion: 0
+      schema: graph/v0
+      entities:
+        - id: gate:mythos:harness-stop
+          kind: gate
+          label: Harness stop record
+          data:
+            name: harness-stop
+            pipeline: mythos
+            signature: BackendAuthError,BackendLimitError,CoderUnavailable
+        - id: gate:mythos:cli-exit-3
+          kind: gate
+          label: CLI exit 3
+          data:
+            name: cli-exit-3
+            pipeline: mythos
+            signature: BackendLimitError,CoderUnavailable
+      relationships: []
+    expect:
+      mythos-stop-gates-match:
+        outcome: violation
+        violations:
+          - field: data.signature
+            value:
+              - BackendAuthError,BackendLimitError,CoderUnavailable
+              - BackendLimitError,CoderUnavailable
+  - name: a declared stage chain is accepted
+    rules: [stages-do-not-cycle]
+    extraction:
+      protocolVersion: 0
+      schema: graph/v0
+      entities:
+        - id: stage:astra:brief
+          kind: stage
+          label: brief
+          data: {name: brief, pipeline: astra}
+        - id: stage:astra:mathematics
+          kind: stage
+          label: mathematics
+          data: {name: mathematics, pipeline: astra}
+      relationships:
+        - id: then:stage:astra:brief->stage:astra:mathematics
+          kind: then
+          from: stage:astra:brief
+          to: stage:astra:mathematics
+    expect:
+      stages-do-not-cycle:
+        outcome: pass
+  - name: a stage that follows itself is reported
+    rules: [stages-do-not-cycle]
+    extraction:
+      protocolVersion: 0
+      schema: graph/v0
+      entities:
+        - id: stage:demo:one
+          kind: stage
+          label: one
+          data: {name: one, pipeline: demo}
+        - id: stage:demo:two
+          kind: stage
+          label: two
+          data: {name: two, pipeline: demo}
+      relationships:
+        - id: then:one->two
+          kind: then
+          from: stage:demo:one
+          to: stage:demo:two
+        - id: then:two->one
+          kind: then
+          from: stage:demo:two
+          to: stage:demo:one
+    expect:
+      stages-do-not-cycle:
+        outcome: violation
+        violations:
+          - members: [stage:demo:one, stage:demo:two]

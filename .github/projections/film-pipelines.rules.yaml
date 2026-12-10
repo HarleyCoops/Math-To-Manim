@@ -1,0 +1,23 @@
+format: projections.rules
+version: 0
+selectors:
+  entities:
+    mythos-gates:
+      description: The two Mythos resumable-stop gates, the harness record and the CLI exit.
+      kind: gate
+      data:
+        pipeline: mythos
+rules:
+  - id: mythos-stop-gates-match
+    description: The exceptions that write manifest.stopped are the exceptions the CLI exits 3 for.
+    enforcement: required
+    same-value:
+      select: mythos-gates
+      field: data.signature
+  - id: stages-do-not-cycle
+    description: Declared stage order does not loop back on itself.
+    enforcement: required
+    no-cycles:
+      select:
+        via:
+          kind: then
