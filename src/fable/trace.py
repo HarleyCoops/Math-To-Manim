@@ -72,7 +72,7 @@ _BASE64_BLOB = re.compile(r"[A-Za-z0-9+/=_\-]{512,}")
 _EMAIL = re.compile(r"\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b")
 # C:\Users\<name>, C:/Users/<name>, C:\\Users\\<name>, /home/<name>, /Users/<name>.
 _HOME_PATTERNS = (
-    re.compile(r"[A-Za-z]:(?:\\\\|\\|/)+Users(?:\\\\|\\|/)+[^\\/\s\"'<>:|*?]+", re.I),
+    re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s\"'<>:|*?]+", re.I),
     re.compile(r"(?<![A-Za-z0-9.])/(?:home|Users)/[^/\s\"'<>:]+"),
 )
 

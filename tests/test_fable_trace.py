@@ -389,3 +389,15 @@ def test_write_export_writes_jsonl_and_counts(tmp_path):
     assert json.loads(json.loads(lines[0])["payload"]) == {"n": 0, "text": "Alpöge"}
     assert write_export(tmp_path / "empty-run", tmp_path / "none.jsonl") == 0
     assert (tmp_path / "none.jsonl").read_text(encoding="utf-8") == ""
+
+
+def test_home_pattern_is_fast_on_hostile_input():
+    """Many backslashes after a drive letter must not cause slow backtracking (CodeQL py/redos)."""
+    import time
+
+    from fable.trace import scrub_text
+
+    for text in ("a:" + "\\" * 5000 + "!", "a:\\users" + "\\" * 5000 + "!"):
+        started = time.perf_counter()
+        scrub_text(text)
+        assert time.perf_counter() - started < 0.5
