@@ -4,7 +4,7 @@
 
 ---
 
-## 1. The Closed Loop (How to Explain It to Anyone)
+## 1. The Closed Loop and How It Works
 
 ```mermaid
 flowchart LR
