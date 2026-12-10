@@ -50,6 +50,8 @@ Walk through the 5 stages:
 
 ## 3. Verified Live Leaderboard (`core_60` `val`, 32 live Manim VM rollouts, `0.0%` infra error)
 
+![Prime Intellect Model Factory Qwen3-30B-A3B RL Curve and Live Leaderboard](showcase/assets/prime-model-factory-qwen30b-metrics.png)
+
 | Rank | Model / Checkpoint | Run / Eval ID | Avg Reward | `parse_ok` | `ast_safe` | `lean_honesty` | Live MP4 `sandbox_rendered` | `visual_telemetry` |
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | **#1** | **`Qwen/Qwen3-30B-A3B-Instruct-2507` RL Step 30** | `q5322aykkb4ngfj3feawduic` | **`0.8162`** | **`100.0%`** | **`100.0%`** | **`99.2%`** | **`56.25%`** | **`0.5161`** |

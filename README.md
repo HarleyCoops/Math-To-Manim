@@ -25,17 +25,16 @@
 
 [![Eight scenes from One Voice on the Cube: symmetric q-stability on the Boolean cube, S_q score, 3D surface over q and rho, 37 slabs for q=9, cover tile wall, and Lean 4 specification](docs/showcase/assets/one-voice-on-the-cube.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-720p.mp4)
 
-> **[Watch 720p](https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-720p.mp4)** · **[1080p30 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-1080p30.mp4)** · **[Manim source](examples/mythos/one_voice_on_the_cube.py)** · **[Run record](docs/showcase/one-voice-on-the-cube/README.md)** · **[Full write-up & credits](docs/SHOWCASE.md#featured-one-voice-on-the-cube-film-of-the-symmetric-q-stability-proof-that-was-checked-in-lean-4)**
+> **[Watch 720p](https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-720p.mp4)** · **[1080p30 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-1080p30.mp4)** · **[Contact sheet](docs/showcase/assets/one-voice-on-the-cube-contact-sheet.jpg)** · **[Manim source](examples/mythos/one_voice_on_the_cube.py)** · **[Run record](docs/showcase/one-voice-on-the-cube/README.md)** · **[Full write-up & credits](docs/SHOWCASE.md#featured-one-voice-on-the-cube-film-of-the-symmetric-q-stability-proof-that-was-checked-in-lean-4)**
 >
 > Explains Javanmard, Mirrokni & Woodruff's proof of Lei Yu's symmetric $q$-stability conjecture on $[\tfrac{1}{2}, 9]$ ([arXiv:2612.11578](https://arxiv.org/abs/2612.11578); machine-checked in Lean 4 as the authors report—not rebuilt here).
 
-### Recent Feature Films
+### More Recent Feature Films
 
 Full essays, math walkthroughs, Lean excerpts, and production logs live in **[docs/SHOWCASE.md](docs/SHOWCASE.md)**. Click any GIF to watch the full film, or any collage to inspect the full-resolution contact sheet.
 
 | Preview (GIF) | Frame Collage | Film, Status & Links |
 |---|---|---|
-| <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-720p.mp4"><img src="docs/showcase/assets/one-voice-on-the-cube.gif" width="210" alt="One Voice on the Cube GIF" /></a> | <a href="docs/showcase/assets/one-voice-on-the-cube-contact-sheet.jpg"><img src="docs/showcase/assets/one-voice-on-the-cube-contact-sheet.jpg" width="210" alt="One Voice on the Cube contact sheet" /></a> | **One Voice on the Cube** *(Symmetric $q$-stability)*<br/>`mythos` (Fable 5.2) · 3 min 54 s · Lean 4 per authors<br/>[720p MP4](https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-720p.mp4) · [Write-up](docs/SHOWCASE.md#featured-one-voice-on-the-cube-film-of-the-symmetric-q-stability-proof-that-was-checked-in-lean-4) · [Source](examples/mythos/one_voice_on_the_cube.py) |
 | <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-720p.mp4"><img src="docs/showcase/assets/abc-tower-journey.gif" width="210" alt="The abc Tower GIF" /></a> | <a href="docs/showcase/assets/abc-tower-journey-contact-sheet.jpg"><img src="docs/showcase/assets/abc-tower-journey-contact-sheet.jpg" width="210" alt="The abc Tower contact sheet" /></a> | **The abc Tower** *(Alpöge Lean statement — claim, `sorry`)*<br/>`mythos` (Fable 5.2) · 11 min 54 s<br/>[720p MP4](https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-720p.mp4) · [Write-up](docs/SHOWCASE.md#featured-the-abc-tower-film-of-the-abc-statement-that-levent-alpöge-posted-in-lean) · [Paper PDF](docs/showcase/abc-tower-journey/paper.pdf) |
 | <a href="docs/assets/yamabe-exotic-four-sphere/yamabe-exotic-four-sphere.mp4"><img src="docs/assets/yamabe-exotic-four-sphere/yamabe-exotic-four-sphere.gif" width="210" alt="Exact Yamabe Invariant GIF" /></a> | <a href="docs/assets/yamabe-exotic-four-sphere/contact-sheet.png"><img src="docs/assets/yamabe-exotic-four-sphere/contact-sheet.png" width="210" alt="Exact Yamabe Invariant contact sheet" /></a> | **Exact Yamabe Invariant of an Exotic 4-Sphere** *($-8\sqrt{2}\pi$)*<br/>`neon` (Gemini 4) · 1 min 06 s · + live RL trajectory<br/>[720p MP4](docs/assets/yamabe-exotic-four-sphere/yamabe-exotic-four-sphere.mp4) · [Write-up](docs/SHOWCASE.md#featured-the-exact-yamabe-invariant-of-an-exotic-four-sphere--82-π--neon-3d-film-lean-4--live-rl-trajectory) · [RL Record](docs/showcase/yamabe-exotic-four-sphere/README.md) |
 | <a href="https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/download/film-2026-12-04/exotic-four-spheres-1080p60.mp4"><img src="docs/showcase/assets/exotic-four-spheres.gif" width="210" alt="Exotic Four-Spheres GIF" /></a> | <a href="docs/showcase/assets/exotic-four-spheres-contact-sheet.jpg"><img src="docs/showcase/assets/exotic-four-spheres-contact-sheet.jpg" width="210" alt="Exotic Four-Spheres contact sheet" /></a> | **Exotic Four-Spheres** *(Khovanov homology — claim)*<br/>`mythos` (Fable 5.2) · 7 min 24 s<br/>[1080p60 MP4](https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/download/film-2026-12-04/exotic-four-spheres-1080p60.mp4) · [Write-up](docs/SHOWCASE.md#featured-exotic-four-spheres-film-paper-and-lean-file) · [Film Repo](https://github.com/HarleyCoops/EXOTICFOURSPHERE) |
@@ -79,11 +78,22 @@ flowchart LR
     MINE --> ENV
 ```
 
+### Verifiable Reward Rubric (Why the Model Can't Reward-Hack)
+
+| Weight | Reward Component | What the Verifier Checks (Zero Human Labelers) |
+|---:|---|---|
+| **`0.20`** | **`format_and_safety`** | Parses `<plan>` + `<manim_code>`, verifies Python AST syntax, blocks dangerous imports/calls (`os`, `subprocess`, `socket`, `open`, `eval`, `exec`), and enforces `ThreeDScene` + `add_fixed_in_frame_mobjects` discipline. |
+| **`0.25`** | **`math_and_lean_fidelity`** | Checks required formulas & concepts appear in real rendered `Text`/`MathTex` strings (stuffing `# comments` scores `0.0`), evaluates numerical `verify_math` checks via safe AST, and penalizes claiming unformalized preprints are Lean-verified. |
+| **`0.20`** | **`visual_staging_and_repair`** | Verifies multi-act `FadeOut` transitions, viewport safety, typography thresholds, and strictly rejects no-op edits in repair mode (`0.0`). |
+| **`0.35`** | **`render_execution_and_telemetry`** | Spins up an ephemeral `prime/harleycooper/m2m-manim:v0.19.0` microVM, compiles a real MP4 via `manim -ql`, checks duration with `ffprobe`, and probes 3 keyframes (20%, 50%, 85%) for non-blank foreground, edge clipping, contrast, and motion. |
+
+![Prime Intellect Model Factory Qwen3-30B-A3B RL Curve and Live Leaderboard across 32 live Manim microVM rollouts](docs/showcase/assets/prime-model-factory-qwen30b-metrics.png)
+
 ### Verified Live Leaderboard (`core_60` `val`, 32 live Manim VM rollouts, `0.0%` infra error)
 
 | Rank | Model / Checkpoint | Run / Eval ID | Avg Reward | `parse_ok` | `ast_safe` | Live MP4 Rendered | Visual Telemetry |
 |---|---|---|---:|---:|---:|---:|---:|
-| **#1** | **`Qwen/Qwen3-30B-A3B-Instruct-2507` RL Step 30** *(4× H100, \$23.31)* | `q5322aykkb4ngfj3feawduic` | **`0.8162`** | **`100.0%`** | **`100.0%`** | **`56.25%`** | **`0.5161`** |
+| **#1** | **`Qwen/Qwen3-30B-A3B-Instruct-2507` RL Step 30** *(4× H100, USD 23.31)* | `q5322aykkb4ngfj3feawduic` | **`0.8162`** | **`100.0%`** | **`100.0%`** | **`56.25%`** | **`0.5161`** |
 | #2 | `Qwen/Qwen3-4B-Instruct-2507` Smoke RL Step 10 | `gaqo1fsfh486rufve4dnhp8a` | `0.7799` | `100.0%` | `100.0%` | `50.00%` | `0.4615` |
 | #3 | `Qwen/Qwen3-4B-Instruct-2507` Full376 RL Step 30 | `nca2rrivarmgivr9nf76wvwq` | `0.7694` | `100.0%` | `100.0%` | `46.88%` | `0.4284` |
 | #4 | Untrained `thinkingmachines/inkling-2-mini` | `iop4m2qty6uchs9kp8bpq82d` | `0.7483` | `100.0%` | `100.0%` | `34.38%` | `0.3152` |
@@ -146,6 +156,18 @@ math-to-manim-neon doctor
 math-to-manim-studio doctor
 math-to-manim-mythos doctor --ping
 math-to-manim doctor
+```
+
+### Try It Locally in 30 Seconds (Zero API Keys)
+
+Run a deterministic 3D rehearsal on your own machine—no cloud credentials or GPUs required:
+
+```bash
+# Prime silo offline 3D render + Prime Traces / RL episode export
+math-to-manim-prime run "Explain Hopf linked tori" --backend offline --render -q l
+
+# M2M Studio dual-engine (Blender EEVEE + Manim) offline rehearsal
+math-to-manim-studio run "offline rehearsal" --offline
 ```
 
 - **Astra (`src/astra/` · `math-to-manim` / `m2m`):** uses cached Codex login (`gpt-6-astra`) and **TypeSafe** SDK (`jev-1.13.0`, configured via `TYPESAFE_API_KEY`; see [`docs/JEV.md`](docs/JEV.md) and [`docs/ASTRA_PIPELINE.md`](docs/ASTRA_PIPELINE.md)). Local Manim rendering is not a container security boundary.
