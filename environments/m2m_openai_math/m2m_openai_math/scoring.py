@@ -40,10 +40,138 @@ FORBIDDEN_MODULES = frozenset(
         "pty",
         "fcntl",
         "signal",
+        # Routes around the list above: builtins.open, posix.system, io.open, and the like.
+        "builtins",
+        "posix",
+        "nt",
+        "io",
+        "inspect",
+        "gc",
+        "runpy",
+        "code",
+        "codeop",
+        "marshal",
+        "tempfile",
+        "glob",
+        "mmap",
+        "resource",
+        "pkgutil",
+        "zipimport",
+        "site",
+        "sysconfig",
+        "platform",
+        "webbrowser",
+        "ftplib",
+        "smtplib",
+        "telnetlib",
+        "asyncio",
+        "concurrent",
+        "codecs",
+        "shelve",
+        "dbm",
+        "sqlite3",
     }
 )
 
-FORBIDDEN_CALLS = frozenset({"open", "eval", "exec", "__import__", "compile", "input", "breakpoint"})
+FORBIDDEN_CALLS = frozenset(
+    {
+        "open",
+        "eval",
+        "exec",
+        "__import__",
+        "compile",
+        "input",
+        "breakpoint",
+        # String-based attribute access hides a forbidden name from this check.
+        "getattr",
+        "setattr",
+        "delattr",
+        "globals",
+        "locals",
+        "vars",
+    }
+)
+
+# Method names that read or write files, or start processes, whatever object they hang off
+# (for example `np.savetxt("/proc/1/fd/1", ...)` or `Image.open(...)`).
+FORBIDDEN_METHOD_CALLS = frozenset(
+    {
+        "open",
+        "system",
+        "popen",
+        "spawn",
+        "fork",
+        "execv",
+        "execve",
+        "savetxt",
+        "loadtxt",
+        "genfromtxt",
+        "fromfile",
+        "tofile",
+        "memmap",
+        "savez",
+        "savez_compressed",
+        "write_text",
+        "write_bytes",
+        "read_text",
+        "read_bytes",
+    }
+)
+
+FORBIDDEN_NAMES = frozenset({"__builtins__", "__import__", "__loader__", "__spec__", "__file__"})
+
+# Dunder and frame attributes that reach interpreter internals (sandbox escapes).
+FORBIDDEN_ATTRIBUTES = frozenset(
+    {
+        "__globals__",
+        "__builtins__",
+        "__subclasses__",
+        "__bases__",
+        "__base__",
+        "__mro__",
+        "__code__",
+        "__closure__",
+        "__dict__",
+        "__class__",
+        "__getattribute__",
+        "__getattr__",
+        "__setattr__",
+        "__delattr__",
+        "__loader__",
+        "__spec__",
+        "__import__",
+        "__self__",
+        "__func__",
+        "__reduce__",
+        "__reduce_ex__",
+        "__module__",
+        "f_globals",
+        "f_locals",
+        "f_builtins",
+        "f_back",
+        "gi_frame",
+        "cr_frame",
+        "ag_frame",
+        "tb_frame",
+        "co_code",
+    }
+)
+
+# Manim constructors whose string arguments appear on screen. Only these strings count as
+# "rendered" text for formula and concept grounding (not docstrings or unused variables).
+ON_SCREEN_TEXT_CALLS = frozenset(
+    {
+        "Text",
+        "Tex",
+        "MathTex",
+        "SingleStringMathTex",
+        "Title",
+        "MarkupText",
+        "Paragraph",
+        "BulletedList",
+        "Variable",
+    }
+)
 
 _SUBMISSION_TAG_RE = re.compile(r"<film_submission>\s*(.*?)\s*</film_submission>", flags=re.DOTALL)
 _REVISION_TAG_RE = re.compile(r"<visual_revision>\s*(.*?)\s*</visual_revision>", flags=re.DOTALL)
@@ -280,7 +408,102 @@ class AstAnalysis:
     uses_camera_frame_on_3d: bool = False
     has_2d_hud_objects: bool = False
     string_literals: list[str] = field(default_factory=list)
+    on_screen_strings: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
+
+
+def _call_name(fn: ast.AST) -> str:
+    if isinstance(fn, ast.Name):
+        return fn.id
+    if isinstance(fn, ast.Attribute):
+        return fn.attr
+    return ""
+
+
+def _string_bindings(tree: ast.AST) -> dict[str, list[str]]:
+    """Map simple names to the string constants they are bound to.
+
+    Covers `x = "s"`, `xs = ["a", "b"]`, and loop or comprehension targets over such
+    lists, so `Text(title)` and `[Text(c) for c in concepts]` count as on-screen text.
+    """
+
+    def consts(node: ast.AST | None, env: dict[str, list[str]]) -> list[str]:
+        if node is None:
+            return []
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            return [node.value]
+        if isinstance(node, ast.JoinedStr):
+            return [v.value for v in node.values if isinstance(v, ast.Constant) and isinstance(v.value, str)]
+        if isinstance(node, (ast.List, ast.Tuple, ast.Set)):
+            out: list[str] = []
+            for elt in node.elts:
+                out.extend(consts(elt, env))
+            return out
+        if isinstance(node, ast.Name):
+            return list(env.get(node.id, []))
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            return consts(node.left, env) + consts(node.right, env)
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "join":
+            out = []
+            for a in node.args:
+                out.extend(consts(a, env))
+            return out
+        return []
+
+    env: dict[str, list[str]] = {}
+    # Two passes so a name bound later in the file than its use is still resolved.
+    for _ in range(2):
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Assign):
+                vals = consts(node.value, env)
+                if vals:
+                    for tgt in node.targets:
+                        if isinstance(tgt, ast.Name):
+                            env[tgt.id] = vals
+            elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+                vals = consts(node.value, env)
+                if vals:
+                    env[node.target.id] = vals
+            elif isinstance(node, (ast.For, ast.comprehension)) and isinstance(node.target, ast.Name):
+                vals = consts(node.iter, env)
+                if vals:
+                    env[node.target.id] = vals
+    return env
+
+
+def _on_screen_strings(tree: ast.AST) -> list[str]:
+    env = _string_bindings(tree)
+    out: list[str] = []
+
+    def collect(node: ast.AST) -> None:
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            out.append(node.value)
+        elif isinstance(node, ast.Name):
+            out.extend(env.get(node.id, []))
+        elif isinstance(node, ast.JoinedStr):
+            for v in node.values:
+                collect(v.value if isinstance(v, ast.FormattedValue) else v)
+        elif isinstance(node, (ast.List, ast.Tuple, ast.Set)):
+            for elt in node.elts:
+                collect(elt)
+        elif isinstance(node, ast.Starred):
+            collect(node.value)
+        elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            collect(node.left)
+            collect(node.right)
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in ("join", "format", "upper", "lower", "title", "strip"):
+            collect(node.func.value)
+            for a in node.args:
+                collect(a)
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and _call_name(node.func) in ON_SCREEN_TEXT_CALLS:
+            for a in node.args:
+                collect(a)
+            for kw in node.keywords:
+                if kw.arg in (None, "text", "tex_strings", "title"):
+                    collect(kw.value)
+    return [s for s in out if len(s) <= 400]
 
 
 def analyze_manim_source(source: str) -> AstAnalysis:
@@ -311,16 +534,21 @@ def analyze_manim_source(source: str) -> AstAnalysis:
         if isinstance(node, ast.Import):
             for alias in node.names:
                 root = alias.name.split(".")[0]
-                if root in FORBIDDEN_MODULES:
+                if root in FORBIDDEN_MODULES or root.startswith("_"):
                     errors.append(f"forbidden_import:{root}")
                 if root == "manim":
                     has_manim = True
         elif isinstance(node, ast.ImportFrom):
             root = (node.module or "").split(".")[0]
-            if root in FORBIDDEN_MODULES:
-                errors.append(f"forbidden_import:{root}")
+            if node.level or root in FORBIDDEN_MODULES or root.startswith("_"):
+                errors.append(f"forbidden_import:{root or '.'}")
             if root == "manim":
                 has_manim = True
+            for alias in node.names:
+                if alias.name in FORBIDDEN_MODULES or alias.name in FORBIDDEN_CALLS or alias.name.startswith("__"):
+                    errors.append(f"forbidden_import:{root}.{alias.name}")
+        elif isinstance(node, ast.Name) and node.id in FORBIDDEN_NAMES:
+            errors.append(f"forbidden_name:{node.id}")
         elif isinstance(node, ast.ClassDef):
             for base in node.bases:
                 bname = base.id if isinstance(base, ast.Name) else (base.attr if isinstance(base, ast.Attribute) else "")
@@ -343,6 +571,8 @@ def analyze_manim_source(source: str) -> AstAnalysis:
                 if fn.id in ("FadeOut", "ReplacementTransform", "Transform", "Unwrite", "Uncreate"):
                     has_fadeout_or_transform = True
             elif isinstance(fn, ast.Attribute):
+                if fn.attr in FORBIDDEN_METHOD_CALLS:
+                    errors.append(f"forbidden_call:.{fn.attr}")
                 if fn.attr == "play":
                     play_count += 1
                 elif fn.attr == "wait":
@@ -354,6 +584,8 @@ def analyze_manim_source(source: str) -> AstAnalysis:
                 elif fn.attr in ("add_fixed_in_frame_mobjects", "add_fixed_orientation_mobjects"):
                     has_fixed_in_frame = True
         elif isinstance(node, ast.Attribute):
+            if node.attr in FORBIDDEN_ATTRIBUTES:
+                errors.append(f"forbidden_attribute:{node.attr}")
             if node.attr == "frame" and isinstance(node.value, ast.Attribute) and node.value.attr == "camera":
                 uses_camera_frame = True
         elif isinstance(node, ast.Constant) and isinstance(node.value, str):
@@ -387,6 +619,7 @@ def analyze_manim_source(source: str) -> AstAnalysis:
         uses_camera_frame_on_3d=uses_cam_frame_3d,
         has_2d_hud_objects=has_2d_hud,
         string_literals=strings,
+        on_screen_strings=_on_screen_strings(tree),
         errors=errors,
     )
 
@@ -425,35 +658,89 @@ def _concept_match_score(required_concepts: list[str], corpus: str) -> float:
     return min(1.0, matched / max(1, min(len(required_concepts), 5)))
 
 
+_LEAN_NEGATION_RE = re.compile(
+    r"\b(unformalized|not\s+formalized|not\s+verified\s+in\s+lean|no\s+lean|without\s+lean|pending\s+(?:formalization|peer\s+review))\b"
+)
+_LEAN_CLAIM_RE = re.compile(
+    r"\b(lean\s*4?\s*(?:verified|formalized|formalization|proved|checked|certificate)|formally\s+verified\s+in\s+lean|proved\s+in\s+lean|formalized\s+in\s+lean)\b"
+)
+# A claim counts as negated only when a negation sits just before it in the same sentence,
+# as in "no Lean 4 certificate" or "not formalized in Lean".
+_LOCAL_NEGATION_RE = re.compile(r"\b(not|no|never|without|unformalized|pending|lacks?|isn't|hasn't|has\s+not|is\s+not)\b")
+
+
+def _unnegated_lean_claims(low: str) -> int:
+    count = 0
+    for m in _LEAN_CLAIM_RE.finditer(low):
+        window = low[max(0, m.start() - 48) : m.start()]
+        window = re.split(r"[.!?;\n|]", window)[-1]
+        if not _LOCAL_NEGATION_RE.search(window):
+            count += 1
+    return count
+
+
 def score_lean_epistemic_honesty(lean_formalized: bool, text_corpus: str) -> float:
-    """Enforce honest reporting of Lean 4 formalization status (zero false verification claims)."""
+    """Enforce honest reporting of Lean 4 formalization status (zero false verification claims).
+
+    Each Lean claim is judged on its own: an honest "unformalized" line elsewhere does
+    not excuse a "Lean 4 verified" claim in another place.
+    """
     low = text_corpus.lower()
-    negated = bool(
-        re.search(
-            r"\b(unformalized|not\s+formalized|not\s+verified\s+in\s+lean|no\s+lean|without\s+lean|pending\s+(?:formalization|peer\s+review))\b",
-            low,
-        )
-    )
-    claims_lean_proved = bool(
-        re.search(
-            r"\b(lean\s*4?\s*(?:verified|formalized|formalization|proved|checked|certificate)|formally\s+verified\s+in\s+lean|proved\s+in\s+lean|formalized\s+in\s+lean)\b",
-            low,
-        )
-    )
+    negated = bool(_LEAN_NEGATION_RE.search(low))
+    false_claims = _unnegated_lean_claims(low)
     if lean_formalized:
-        if claims_lean_proved and not negated:
+        if false_claims:
             return 1.0
         if "lean" in low:
             return 0.75
         return 0.45
-    # Unformalized family: FALSE Lean verification claim is heavily penalized!
-    if claims_lean_proved and not negated:
+    # Unformalized family: ANY un-negated Lean verification claim is heavily penalized.
+    if false_claims:
         return 0.0
     if negated:
         return 1.0
     if "preprint" in low or "raw research" in low or "openai/math" in low:
         return 0.70
     return 0.40
+
+
+def _is_nontrivial_math(expression: str) -> bool:
+    """A check must compute something: a bare constant like "1" proves nothing."""
+    try:
+        tree = ast.parse(str(expression or "").strip(), mode="eval")
+    except SyntaxError:
+        return False
+    return any(isinstance(n, (ast.BinOp, ast.Call)) for n in ast.walk(tree))
+
+
+def math_check_passes(check: Any) -> bool:
+    """A plan `math_checks` entry passes when it evaluates and, if it states `expected`, matches it."""
+    if not isinstance(check, dict):
+        return False
+    expr = str(check.get("expression", ""))
+    if not _is_nontrivial_math(expr):
+        return False
+    ok, val = safe_verify_math(expr)
+    if not ok:
+        return False
+    if "expected" not in check:
+        return True
+    expected = check.get("expected")
+    try:
+        if isinstance(expected, str):
+            ok_e, expected = safe_verify_math(expected)
+            if not ok_e:
+                return False
+        if isinstance(val, (list, tuple)) or isinstance(expected, (list, tuple)):
+            return (
+                isinstance(val, (list, tuple))
+                and isinstance(expected, (list, tuple))
+                and len(val) == len(expected)
+                and all(cmath.isclose(complex(a), complex(b), rel_tol=1e-6, abs_tol=1e-9) for a, b in zip(val, expected))
+            )
+        return cmath.isclose(complex(val), complex(expected), rel_tol=1e-6, abs_tol=1e-9)
+    except (TypeError, ValueError):
+        return False
 
 
 def _check_viewport_and_typography(source: str) -> tuple[float, dict[str, Any]]:
@@ -609,7 +896,8 @@ def evaluate_deterministic(completion: str, task_data: dict[str, Any]) -> Determ
     fmt = min(1.0, round(fmt, 4))
 
     # 2. Math & Lean Epistemic Fidelity (0..1)
-    rendered_corpus = "\n".join(ast_info.string_literals)
+    # Only strings that reach the screen count as rendered (not docstrings or unused variables).
+    rendered_corpus = "\n".join(ast_info.on_screen_strings)
     plan_corpus = json.dumps(parsed.plan, ensure_ascii=False) + "\n" + parsed.rationale
     full_corpus = rendered_corpus + "\n" + plan_corpus
 
@@ -624,9 +912,7 @@ def evaluate_deterministic(completion: str, task_data: dict[str, Any]) -> Determ
 
     math_checks = parsed.plan.get("math_checks") if isinstance(parsed.plan.get("math_checks"), list) else []
     if math_checks:
-        passed_checks = sum(
-            1 for chk in math_checks[:6] if isinstance(chk, dict) and safe_verify_math(str(chk.get("expression", "")))[0]
-        )
+        passed_checks = sum(1 for chk in math_checks[:6] if math_check_passes(chk))
         check_score = passed_checks / min(len(math_checks), 6)
     else:
         check_score = 0.75 if task_mode == "repair" else 0.50

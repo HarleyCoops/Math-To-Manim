@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "m2m-openai-math"
-version = "0.2.2"
+version = "0.3.0"
 description = "Unified verifiers.v1 Prime Model Factory benchmark & RL environment for Math-To-Manim over the 376-family openai/math research catalog."
 readme = "README.md"
 requires-python = ">=3.11"

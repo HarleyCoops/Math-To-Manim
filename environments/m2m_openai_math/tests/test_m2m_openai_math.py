@@ -117,15 +117,17 @@ def test_single_sandbox_runner_executes_once_and_cleans_up() -> None:
             events.append(f"wait:{sid}")
 
         async def execute_command(self, sid: str, command: str, working_dir: str | None = None, timeout: int | None = None):
-            assert "/opt/m2m/probe.py" in command
+            assert "/tmp/m2m_work/m2m_probe.py" in command
             assert "Demo" in command
+            nonce = command.split("M2M_PROBE_NONCE=", 1)[1].split()[0]
             events.append("exec:atomic_probe")
 
             class R:
                 exit_code = 0
                 stderr = ""
                 stdout = (
-                    '<<<M2M_PROBE_JSON>>>{"rendered": true, "duration_seconds": 7.5, '
+                    "M2M_SANDBOX_EUID=0\n"
+                    f'<<<M2M_PROBE_JSON:{nonce}>>>{{"rendered": true, "isolated": true, "duration_seconds": 7.5, '
                     '"frames_sampled": 3, "non_blank": 1.0, "margin_safety": 0.95, '
                     '"contrast": 0.9, "temporal_motion": 0.85, "telemetry_score": 0.92}<<<END_M2M_PROBE_JSON>>>'
                 )
@@ -147,5 +149,5 @@ def test_single_sandbox_runner_executes_once_and_cleans_up() -> None:
     assert abs(res.visual_telemetry_score - 0.92) < 1e-6
     assert abs(res.combined_score - (0.60 + 0.40 * 0.92)) < 1e-4
     assert events == ["create", "wait:sbx-m2m-1", "exec:atomic_probe", "delete:sbx-m2m-1"]
-    assert parse_probe_stdout("bad output") is None
+    assert parse_probe_stdout("bad output", "abc") is None
     assert "SYNTHESIS" in build_system_prompt("unified")
