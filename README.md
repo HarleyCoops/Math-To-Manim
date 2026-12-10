@@ -12,7 +12,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/Math-To-Manim/blob/main/notebooks/math_to_manim_neon_colab.ipynb)
 [![Playable Gallery](https://img.shields.io/badge/Playable%20Gallery-GitHub%20Pages-38bdf8?logo=github)](https://harleycoops.github.io/Math-To-Manim/)
-[![Prime Model Factory](https://img.shields.io/badge/Prime%20Hub-m2m--openai--math%400.2.2-6366f1)](docs/PRIME_MODEL_FACTORY.md)
+[![Prime Hub Env](https://img.shields.io/badge/Prime%20Hub-m2m--openai--math%400.2.2-6366f1)](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math)
 [![HF OpenEnv Space](https://img.shields.io/badge/HF%20OpenEnv-math--to--manim--openenv-34d399?logo=huggingface)](https://huggingface.co/spaces/HarleyCooper/math-to-manim-openenv)
 [![HF RL Traces](https://img.shields.io/badge/HF%20Datasets-math--to--manim--rl--traces-eab308?logo=huggingface)](https://huggingface.co/datasets/HarleyCooper/math-to-manim-rl-traces)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34d399.svg)](LICENSE)
@@ -64,7 +64,7 @@ See **[docs/SHOWCASE.md](docs/SHOWCASE.md)** for the complete archive.
 
 > **Full plain-English explainer, sub-reward breakdown, and deployment runbook:** **[docs/PRIME_MODEL_FACTORY.md](docs/PRIME_MODEL_FACTORY.md)**
 >
-> **Environment packages:** [`environments/m2m_openai_math/README.md`](environments/m2m_openai_math/README.md) (`harleycooper/m2m-openai-math@0.2.2`, 376 theorem families) · [`environments/m2m2_visual_improvement/README.md`](environments/m2m2_visual_improvement/README.md) (multi-turn OCR + `typesafe-ai/jev` visual-repair gym) · [`docs/PRIME_INTELLECT_RL.md`](docs/PRIME_INTELLECT_RL.md)
+> **Live Prime Intellect Hub:** **[`harleycooper/m2m-openai-math@0.2.2`](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math)** (376 theorem families · [source](environments/m2m_openai_math/README.md)) · **[`harleycooper/m2m2-visual-improvement@0.1.1`](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m2-visual-improvement)** (OCR + `typesafe-ai/jev` gym · [source](environments/m2m2_visual_improvement/README.md)) · [`docs/PRIME_INTELLECT_RL.md`](docs/PRIME_INTELLECT_RL.md)
 
 Instead of relying on human labelers or static code linting, Math-To-Manim packages **376 theorem families** from `openai/math` (17 disciplines, 141 Lean-formalized) plus a **live Manim microVM renderer** into a published Prime `verifiers.v1` wheel (`harleycooper/m2m-openai-math@0.2.2`). During GRPO training, every candidate film is graded out of `1.00` by deterministic AST/math/Lean checks (`0.65`) and actually compiling & probing a real MP4 inside an ephemeral `prime/harleycooper/m2m-manim:v0.19.0` microVM (`0.35`, `0.0%` infra error across >3,000 renders).
 

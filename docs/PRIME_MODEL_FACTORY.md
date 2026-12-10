@@ -35,7 +35,8 @@ Walk through the 5 stages:
 
 ## 2. Deployed Hub Artifacts
 
-- **Verifiers v1 Environment:** `harleycooper/m2m-openai-math@0.2.2` (`PUBLIC`, ID `fw050n4z6qea8id4rad7qls3`, package [`environments/m2m_openai_math/`](../environments/m2m_openai_math/README.md))
+- **Verifiers v1 Environment:** [`harleycooper/m2m-openai-math@0.2.2`](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math) (`PUBLIC`, ID `fw050n4z6qea8id4rad7qls3`, package [`environments/m2m_openai_math/`](../environments/m2m_openai_math/README.md))
+  - Direct wheel index: `https://hub.primeintellect.ai/harleycooper/m2m-openai-math/install/simple/`
 - **Custom Prime Manim VM Image:** `prime/harleycooper/m2m-manim:v0.19.0` (`PUBLIC`, `966.7 MB`, ID `tjzv390f6x4f0uj6j3hbj0ue`, Dockerfile & probe in [`environments/m2m_openai_math/runtime/`](../environments/m2m_openai_math/runtime/))
   - Cut sandbox infrastructure errors from `37.5%–40.6%` (upstream 4.5 GB image) down to **`0.0%`** across >3,000 live Manim MP4 renders (`~$0.0001–$0.0005` per render).
 - **RL Configs (`configs/prime_factory/`):**
@@ -44,7 +45,7 @@ Walk through the 5 stages:
   - [`m2m-openai-math-rl-smoke-h100.toml`](../configs/prime_factory/m2m-openai-math-rl-smoke-h100.toml) — 10-step `core_60` smoke run on 2× `H100_80GB`
   - [`m2m-openai-math-export-step30.toml`](../configs/prime_factory/m2m-openai-math-export-step30.toml) — held-out `core_60` `test` split resume-eval config
   - [`m2m-openai-math-rl-smoke.toml`](../configs/prime_factory/m2m-openai-math-rl-smoke.toml) & [`m2m-openai-math-rl-full.toml`](../configs/prime_factory/m2m-openai-math-rl-full.toml) — H200 recipe overlays
-- **Older Visual-Repair Environment:** `harleycooper/m2m2-visual-improvement@0.1.1` (multi-turn OCR + `typesafe-ai/jev` text-telemetry gym, documented in [`docs/PRIME_INTELLECT_RL.md`](PRIME_INTELLECT_RL.md)).
+- **Older Visual-Repair Environment:** [`harleycooper/m2m2-visual-improvement@0.1.1`](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m2-visual-improvement) (multi-turn OCR + `typesafe-ai/jev` text-telemetry gym, documented in [`docs/PRIME_INTELLECT_RL.md`](PRIME_INTELLECT_RL.md)).
 
 ---
 
