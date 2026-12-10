@@ -115,7 +115,16 @@ act-only repairs.
 
 **An act that no coder can finish** becomes a fallback act: its headline and
 captions, no set piece. The film is complete and the manifest marks the act
-(`"fallback": true`). The rejected code stays in `act_NN.rejected.py`.
+(`"fallback": true`). The rejected code stays in `act_NN.rejected.py`. A
+fallback act is a stand-in: `--resume` tries the act again.
+
+**A backend that is down is not a hard act.** When the account reaches its
+usage limit ("You've hit your 5-hour limit"), when the login fails, or when
+no model call returns anything for an act, no fallback act is written. The
+run stops, the manifest records the reason and the resume command
+(`manifest["stopped"]`), the CLI exits with code 3, and `--resume` continues
+after the reset. Finished stages and acts are kept. A usage limit is not
+retried on the fallback models: they are on the same login.
 
 ## Render and join
 
@@ -136,6 +145,7 @@ M2M_ACT=3 manim -qh --disable_caching runs/mythos/<run>/mythos_scene.py <SceneNa
 
 - a stage whose artifact is on disk and healthy is not run again;
 - an act that passed its checks is not written again (`acts/act_NN/state.json`);
+  a fallback act is written again;
 - a rendered act with the same code, quality and frame rate is not rendered again.
 
 ## Settings

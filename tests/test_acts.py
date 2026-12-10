@@ -7,7 +7,13 @@ import pytest
 
 from mythos import acts, film_render
 from mythos.acts import Act, FilmBudget
-from mythos.backends import claude_cli_command, isolation_flags
+from mythos.backends import (
+    BackendLimitError,
+    _raise_for_failure,
+    claude_cli_command,
+    isolation_flags,
+    limit_message,
+)
 from mythos.film_render import join_command
 from mythos.harness import MythosHarness, stage_prompt
 from mythos.scene_checks import discover_scene_classes, validate_manim_code_report
@@ -244,8 +250,9 @@ class FakeModel:
 
 
 def harness(tmp_path, model, **kw):
+    kw.setdefault("model_fallbacks", ())
     return MythosHarness(runs_dir=tmp_path, run_model=model, draft_renders=False,
-                         model_fallbacks=(), log=lambda _m: None, **kw)
+                         log=lambda _m: None, **kw)
 
 
 def test_online_chain_writes_the_film_act_by_act(tmp_path):
@@ -316,15 +323,10 @@ def test_resume_reuses_stages_and_finished_acts(tmp_path):
 
     model = FakeModel(act_code=act_code)
     first = harness(tmp_path, model)
-    with pytest.raises(RuntimeError):
-        # Act 2 fails on every attempt and the fallback act is not allowed to hide a
-        # backend outage in this test: make the fallback fail as well.
-        original = acts.fallback_act_source
-        acts.fallback_act_source = lambda act: "def broken(:\n"
-        try:
-            first.run("explain abc", max_repairs=0)
-        finally:
-            acts.fallback_act_source = original
+    with pytest.raises(acts.CoderUnavailable):
+        # No model call returns code for act 2: the backend is down. That is not a
+        # reason for a fallback act; the run stops and can continue.
+        first.run("explain abc", max_repairs=0)
     run_id = next(p.name for p in tmp_path.iterdir() if p.is_dir() and not p.name.startswith("_"))
     failed = json.loads((tmp_path / run_id / "manifest.json").read_text(encoding="utf-8"))
     assert failed["status"]["run"] == "failed" and failed["status"]["stage"] == "codegen"
@@ -339,6 +341,102 @@ def test_resume_reuses_stages_and_finished_acts(tmp_path):
     assert by_act[1]["reused"] is True and "reused" not in by_act[2]
     assert [s["stage"] for s in manifest["stages"]].count("intent") == 1
     assert len(manifest["resumes"]) == 1
+
+
+def test_usage_limit_is_recognised_in_cli_output():
+    class Done:
+        returncode = 1
+        stdout = "You've hit your 5-hour limit \u00b7 resets 9am (America/Rankin_Inlet)\n"
+        stderr = ""
+
+    with pytest.raises(BackendLimitError, match="5-hour limit"):
+        _raise_for_failure(Done(), ["claude"])
+    assert limit_message("Claude usage limit reached. Try again later.")
+    assert limit_message("rate_limit_error: slow down")
+    assert limit_message("the limit of a sequence; hit your stride") is None
+
+
+def test_usage_limit_stops_the_run_with_no_fallback_act_and_resume_finishes_it(tmp_path):
+    limited = {"on": True}
+
+    def act_code(n, attempt):
+        if n == 2 and limited["on"]:
+            raise BackendLimitError("You've hit your 5-hour limit")
+        return GOOD_ACT.replace("act_01", f"act_{n:02d}")
+
+    model = FakeModel(act_code=act_code)
+    with pytest.raises(BackendLimitError):
+        harness(tmp_path, model, model_fallbacks=("claude-opus-5-5",)).run("explain abc")
+    run_id = next(p.name for p in tmp_path.iterdir() if p.is_dir() and not p.name.startswith("_"))
+    run_dir = tmp_path / run_id
+    stopped = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert stopped["status"]["run"] == "failed"
+    assert "5-hour limit" in stopped["stopped"]["reason"]
+    assert stopped["stopped"]["resume"] == f"run --resume {run_id}"
+    # One call for act 2: the limit is not answered with other models or repairs.
+    assert model.act_calls[2] == 1
+    assert not (run_dir / "mythos_scene.py").exists()
+    assert not (run_dir / "acts" / "act_02" / "act_02.py").exists()
+
+    limited["on"] = False
+    manifest = harness(tmp_path, model).run(resume=run_id)
+    by_act = {a["act"]: a for a in manifest["acts"]}
+    assert manifest["status"]["run"] == "completed" and "stopped" not in manifest
+    assert by_act[1]["reused"] is True and "fallback" not in by_act[2]
+
+
+def test_a_login_failure_is_a_recorded_stop_and_exit_code_3(tmp_path, monkeypatch, capsys):
+    from mythos import cli
+    from mythos.backends import BackendAuthError
+
+    def act_code(n, attempt):
+        raise BackendAuthError("The 'claude' backend is not logged in.")
+
+    model = FakeModel(act_code=act_code)
+    chain = harness(tmp_path, model)
+    monkeypatch.setattr("mythos.harness.MythosHarness", lambda **kwargs: chain)
+    code = cli.main(["run", "explain abc", "--out", str(tmp_path)])
+    assert code == 3 and "not logged in" in capsys.readouterr().err
+    run_id = next(p.name for p in tmp_path.iterdir() if p.is_dir() and not p.name.startswith("_"))
+    stopped = json.loads((tmp_path / run_id / "manifest.json").read_text(encoding="utf-8"))
+    assert "not logged in" in stopped["stopped"]["reason"]
+    assert stopped["stopped"]["resume"] == f"run --resume {run_id}"
+
+
+def test_an_act_file_left_by_an_interrupted_coder_is_checked_not_written_again(tmp_path):
+    model = FakeModel()
+    first = harness(tmp_path, model).run("explain abc")
+    run_dir = tmp_path / first["run_id"]
+    # The process died after the coder wrote act 2 and before its verdict was recorded.
+    (run_dir / "acts" / "act_02" / "state.json").unlink()
+    before = len(model.prompts)
+    second = harness(tmp_path, model).run(resume=first["run_id"])
+    by_act = {a["act"]: a for a in second["acts"]}
+    assert len(model.prompts) == before  # no model call at all
+    assert by_act[2]["ok"] and by_act[2]["driver"] == "recovered"
+
+
+def test_a_fallback_act_is_tried_again_when_the_run_is_resumed(tmp_path):
+    broken = {"on": True}
+
+    def act_code(n, attempt):
+        if n == 1 and broken["on"]:
+            return "def nothing(:\n"
+        return GOOD_ACT.replace("act_01", f"act_{n:02d}")
+
+    model = FakeModel(act_code=act_code)
+    first = harness(tmp_path, model).run("explain abc", max_repairs=0)
+    assert {a["act"]: a.get("fallback") for a in first["acts"]} == {1: True, 2: None}
+
+    broken["on"] = False
+    before = len(model.prompts)
+    second = harness(tmp_path, model).run(resume=first["run_id"])
+    by_act = {a["act"]: a for a in second["acts"]}
+    assert "fallback" not in by_act[1] and by_act[1]["ok"] and by_act[2]["reused"] is True
+    new = model.prompts[before:]
+    assert len(new) == 1 and "Write act 1" in new[0]  # a fresh task, not a repair of the stand-in
+    code = (tmp_path / first["run_id"] / "mythos_scene.py").read_text(encoding="utf-8")
+    assert "Three whole numbers. One sum." in code
 
 
 def test_missing_render_tools_do_not_stop_the_acts_from_being_written(tmp_path, monkeypatch):

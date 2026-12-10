@@ -14,6 +14,7 @@ messages.
 from __future__ import annotations
 
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -58,6 +59,29 @@ def is_claude_cli_command(command: str) -> bool:
 
 class BackendAuthError(RuntimeError):
     """The model backend is reachable but refuses our credentials."""
+
+
+class BackendLimitError(RuntimeError):
+    """The account's usage limit is reached: no model answers until it resets.
+
+    Another model on the same login does not help, and a film written while
+    the backend is down would be hollow. The run stops; ``run --resume``
+    continues it after the reset.
+    """
+
+
+_LIMIT_PATTERN = re.compile(
+    r"hit your [\w\- ]{0,24}limit|usage limit|limit reached|rate[ _]limit"
+    r"|out of (extra )?usage|\b429\b",
+    flags=re.IGNORECASE)
+
+
+def limit_message(text: str | None) -> str | None:
+    """The line of backend output that reports a usage limit, if there is one."""
+    for line in (text or "").splitlines():
+        if _LIMIT_PATTERN.search(line):
+            return " ".join(line.split())[:300]
+    return None
 
 
 #: Substrings that mark an authentication failure in CLI output.
@@ -334,6 +358,8 @@ def parse_claude_json_result(stdout: str, usage: dict[str, Any]) -> str:
         usage["model"] = models[0]
     text = envelope.get("result")
     if envelope.get("is_error"):
+        if limit_message(str(text)):
+            raise BackendLimitError(limit_message(str(text)))
         raise RuntimeError(f"Mythos model call returned an error: {str(text)[:2000]}")
     if not isinstance(text, str):
         raise RuntimeError("Claude CLI JSON result carried no text")
@@ -358,10 +384,15 @@ def _raise_for_failure(completed: subprocess.CompletedProcess, cmd: list[str]) -
             "logged in.\n"
             f"backend output (tail):\n{combined[-1200:]}"
         )
+    # The Claude CLI reports a usage limit on stdout, with an empty stderr.
+    limit = limit_message(completed.stdout) or limit_message(completed.stderr)
+    if limit:
+        raise BackendLimitError(limit)
     raise RuntimeError(
         f"Mythos model command failed (exit {completed.returncode})\n"
         f"command: {cmd[0]}\n"
-        f"stderr:\n{completed.stderr[-4000:]}"
+        f"stderr:\n{completed.stderr[-4000:]}\n"
+        f"stdout (tail):\n{(completed.stdout or '')[-1200:]}"
     )
 
 

@@ -32,6 +32,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from mythos import film_render
+from mythos.backends import BackendAuthError, BackendLimitError
 from mythos.charter import CINEMATIC_CHARTER, extract_python_block
 from mythos.render import RenderEnvironmentError
 from mythos.scene_checks import _requires_light_art_direction, validate_manim_code_report
@@ -67,6 +68,19 @@ _FORBIDDEN_CALLS = {
 _HEX = re.compile(r"#[0-9a-fA-F]{6}\b")
 
 Logger = Callable[[str], None]
+
+#: Failures of the backend itself. No act can be written while they last, so
+#: they stop the run; they never turn into a fallback act.
+_BACKEND_DOWN = (BackendAuthError, BackendLimitError)
+
+
+class CoderUnavailable(RuntimeError):
+    """No coder returned any code for an act: the backend is down, not the act hard.
+
+    A fallback act is for an act whose code kept failing its checks. An act
+    for which no model call succeeded is not written at all: the run stops
+    and ``run --resume`` writes it later.
+    """
 
 
 # --------------------------------------------------------------------- #
@@ -645,6 +659,8 @@ class ActBuilder:
         text = source.read_text(encoding="utf-8")
         if not state.get("ok") or state.get("sha256") != source_key(self.plan, text):
             return None
+        if state.get("fallback"):
+            return None  # a fallback act is a stand-in: a resumed run tries the act again
         known = {k: v for k, v in state.items() if k in ActRecord.__dataclass_fields__}
         return ActRecord(**{**known, "reused": True})
 
@@ -667,13 +683,29 @@ class ActBuilder:
         if done is not None:
             self.log(f"{act.name}: reused")
             return done
+        if (work / f"{act.name}.py").is_file() and self._state_path(act).is_file():
+            # State with no reusable act: a fallback act or a changed plan. The
+            # file on disk is not the work of a coder of this attempt.
+            (work / f"{act.name}.py").unlink()
+            self._state_path(act).unlink()
         record = ActRecord(act.n, act.title, act.seconds)
+        if self.source_path(act).is_file():
+            # A coder wrote the act and the run was interrupted before the
+            # harness recorded its verdict. Check that file before any coder
+            # writes the act again.
+            verdict = self.verify(act)
+            if verdict.ok:
+                record.ok, record.driver, record.draft_seconds = (
+                    True, "recovered", verdict.duration_s)
+                record.build_seconds = round(time.time() - started, 1)
+                self.log(f"{act.name}: ok (file of an interrupted coder, checked again)")
+                return self._save(act, record)
         if self.agent_runner is not None:
             try:
                 record = self.agent_runner(
                     self, act, work, act_prompt(self.plan, act, self.dossier, self.prompt,
                                                 tools=True))
-            except RenderEnvironmentError:
+            except (RenderEnvironmentError, *_BACKEND_DOWN):
                 raise
             except Exception as exc:  # noqa: BLE001 - the text driver is the fallback
                 self.log(f"{act.name}: agent session failed ({type(exc).__name__}: "
@@ -705,7 +737,8 @@ class ActBuilder:
         path = self.source_path(act)
         system = coder_system()
         problem: str | None = None
-        if path.is_file():  # left by an agent session that did not pass
+        produced = path.is_file()  # some coder returned code for this act
+        if produced:  # left by an agent session that did not pass
             verdict = self.verify(act)
             if verdict.ok:
                 record.ok, record.draft_seconds, record.problem = True, verdict.duration_s, None
@@ -719,16 +752,25 @@ class ActBuilder:
             record.attempts += 1
             try:
                 raw = self.text_model(request, system)
-                (work / f"text_{record.attempts}.raw.txt").write_text(raw, encoding="utf-8")
-                path.write_text(extract_python_block(raw), encoding="utf-8")
+            except _BACKEND_DOWN:
+                raise
             except RuntimeError as exc:
                 problem = record.problem = f"model call failed: {exc}"[:2000]
+                continue
+            produced = True  # the backend answers; what follows is the coder's work
+            (work / f"text_{record.attempts}.raw.txt").write_text(raw, encoding="utf-8")
+            try:
+                path.write_text(extract_python_block(raw), encoding="utf-8")
+            except RuntimeError as exc:
+                problem = record.problem = f"the reply held no python block: {exc}"[:1500]
                 continue
             verdict = self.verify(act)
             if verdict.ok:
                 record.ok, record.draft_seconds, record.problem = True, verdict.duration_s, None
                 return record
             problem = record.problem = verdict.problem
+        if not produced:
+            raise CoderUnavailable(f"{act.name}: no model call returned code. {problem or ''}"[:800])
         return record
 
     def repair_act(self, act: Act, failure: str) -> ActRecord:
@@ -745,6 +787,8 @@ class ActBuilder:
                     coder_system())
                 (work / f"repair_{int(time.time())}.raw.txt").write_text(raw, encoding="utf-8")
                 path.write_text(extract_python_block(raw), encoding="utf-8")
+            except _BACKEND_DOWN:
+                raise
             except RuntimeError as exc:
                 problem = f"model call failed: {exc}"[:2000]
                 continue
