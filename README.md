@@ -78,7 +78,7 @@ flowchart LR
     MINE --> ENV
 ```
 
-### Verifiable Reward Rubric (Why the Model Can't Reward-Hack)
+### Verifiable Reward Rubric (Why I think this is hard to reward hack)
 
 | Weight | Reward Component | What the Verifier Checks (Zero Human Labelers) |
 |---:|---|---|
