@@ -1,0 +1,499 @@
+Use the Fable pipeline.
+
+We are going to try a new release: https://github.com/HarleyCoops/symmetric-q-stability-lean
+
+Let's make a stunning visualization of this new discovery.
+
+Facts about the source, so the film is accurate:
+- The result: a proof of the symmetric q-stability conjecture (Lei Yu's Conjecture 1.4, Ann. Appl. Probab. 36 (2026)) for balanced functions on the discrete cube, for every exponent q in [1/2, 9] and every correlation rho in [-1, 1], with the equality cases (dictators). The case q -> 1 is the balanced Courtade-Kumar inequality.
+- The paper: A. Javanmard, V. Mirrokni and D. P. Woodruff, "A Proof of the Symmetric q-Stability Conjecture for Boolean Functions on [1/2, 9]", arXiv:2612.11578.
+- The release: a Lean 4 + Mathlib formalization, version 1.0.0, dated 9 December 2026, Apache-2.0, Copyright Google LLC. The repository named above is a copy of github.com/google-research/symmetric-q-stability-lean.
+- Status: the repository reports that the proof is complete and checked by Lean's kernel (no sorry, three standard axioms, 30 gate runs). We did not rebuild it. On screen say "machine-checked in Lean 4, as the authors report". Do not say that we verified it.
+- The text below is copied from the repository: the first part of README.md, section 3 of REVIEW_GUIDE.md (the proof architecture), and the specification file YuQ9/Spec.lean in full. Take every statement, name and number from this material.
+
+Maximize art, explanation, space and zooming into formulas. Always 3D, with full LaTeX.
+
+===== README.md (first part) =====
+
+# The symmetric q-stability conjecture on [1/2, 9] in Lean 4
+
+This repository contains a machine-checked Lean 4 proof of the symmetric q-stability conjecture for balanced
+functions on the discrete cube, for every exponent q ∈ [1/2, 9] and every correlation ρ ∈ [−1, 1]. For every
+n ≥ 0 and every g : {−1, 1}ⁿ → [0, 1] with E[g] = 1/2, writing d = (1 − |ρ|)/2 and T_ρ for the Bonami–Beckner noise
+operator,
+
+- E[(T_ρ g)^q + (1 − T_ρ g)^q] ≥ d^q + (1 − d)^q for q ∈ [1/2, 1], and ≤ for q ∈ [1, 9];
+- E[h₂(T_ρ g)] ≥ h₂(d) (the balanced Courtade–Kumar inequality, the limit q → 1);
+- for 0 < |ρ| < 1, equality holds (for q ≠ 1, and in the entropy inequality) if and only if g is a dictator or an
+  anti-dictator.
+
+The proof consists of three Lean libraries: `QStab` and `YuHalf` (the endpoint q = 1/2) and `YuQ9` (the endpoint
+q = 9 and the consequences on the whole interval). It formalizes the main results (Theorems 1.1–1.3 and
+Corollary 3.6) of A. Javanmard, V. Mirrokni and D. P. Woodruff, *A Proof of the Symmetric q-Stability Conjecture for
+Boolean Functions on [1/2, 9]*, [arXiv:2612.11578](https://arxiv.org/abs/2612.11578).
+
+- **Axioms.** Every gated theorem depends only on Lean's three standard axioms: propositional extensionality,
+  choice, and quotient soundness. There is no `sorry`, no `native_decide` (no `Lean.ofReduceBool`) and no custom
+  axiom. Every numerical certificate is checked by Lean's kernel.
+- **Versions.** Lean `v4.33.1` (`leanprover/lean4:v4.33.1`, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`) and
+  Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`.
+- **Size.** The readable proof code of `YuQ9` is 142 modules (138,380 lines): the global reductions, the exterior
+  claims, the analytic engines with their soundness theorems, the certificate checkers and the assembly. Across the
+  complete published v1.0.0 source tree there are **656,221 `.lean` files** (`182,201,996,174` bytes / 169.7 GiB
+  uncompressed, `1,781,952,636` lines): `QStab` (254 files, 5.5 MB, 86,961 lines), `YuHalf` (579 files, 39.2 MB,
+  209,100 lines), and `YuQ9` (655,388 files, 182.16 GB, 1,781,656,575 lines, mostly machine-generated numerical
+  certificates checked by Lean's kernel).
+
+## What is proved
+
+The statements are the `Prop` definitions of two specification files. Each imports only Mathlib and contains only
+definitions, the headline propositions and sanity examples:
+
+- [`YuHalf/Spec.lean`](browse/YuHalf/Spec.lean) (208 lines as verified; 212 with the license header): 9 propositions
+  for q = 1/2;
+- [`YuQ9/Spec.lean`](browse/YuQ9/Spec.lean) (245 lines as verified; 249 with the license header): 13 propositions for
+  q ∈ [1/2, 9].
+
+Their sha256 digests, as verified (Table 15 of the paper) and as released, are in `LOCKS/SPEC_GATE_DIGESTS.tsv`.
+
+Both files use the same model. A point of the cube is `x : Fin N → Bool` (`true` read as +1), every dimension
+`N ≥ 0` is allowed, and `f : (Fin N → Bool) → ℝ` is *balanced* if `∑ x, f x = 0`, *Boolean* if `f x = ±1`,
+*bounded* if `|f x| ≤ 1`, and a *dictator* if `f = ±xᵢ`. `noiseOp ρ f` is T_ρ f, defined by its product kernel.
+
+**Dictionary to the paper.**
+
+| Lean | paper |
+|---|---|
+| `f` with values in {−1, 1} (Boolean) or [−1, 1] (bounded) | g = (1 + f)/2 with values in {0, 1} or [0, 1]; that is, f = 2g − 1 |
+| `IsDictator f` (f = ±xᵢ) | g is a dictator or an anti-dictator |
+| `Sq q t = ((1 + t)/2)^q + ((1 − t)/2)^q` | E[`Sq q (T_ρ f)`] = S^(ρ)_{q,sym}(g), and `Sq q \|ρ\|` = d^q + (1 − d)^q |
+| `F9 t = 36t² + 126t⁴ + 84t⁶ + 9t⁸` | F₉ = 256·S₉ − 1 (proved as `two_five_six_mul_Sq_nine_sub_one` in `YuQ9/SpecSanity.lean`) |
+| `h2 p = −(p log p + (1 − p) log(1 − p))`, natural logarithm | `h2` = (ln 2)·h₂, where the paper's h₂ is in bits |
+| `D t = √(1 + √(1 − t²))`, `deficit ρ f = E[D(T_ρ f)] − D(\|ρ\|)` | for \|t\| ≤ 1, D(t) = √((1 + t)/2) + √((1 − t)/2) |
+
+**The 13 propositions of `YuQ9.Spec`** (inequalities for all N ≥ 0, balanced f and |ρ| ≤ 1; equality cases for
+0 < |ρ| < 1):
+
+| proposition | statement | theorem |
+|---|---|---|
+| `YuBalancedCKBounded` | balanced Courtade–Kumar (q = 1), bounded f | `YuQ9.yuBalancedCKBounded` |
+| `YuBalancedCKBoundedEq` | equality in it iff f is a dictator | `YuQ9.yuBalancedCKBoundedEq` |
+| `YuQHalfToOneBounded` | `Sq q \|ρ\| ≤ E[Sq q (T_ρ f)]` for q ∈ [1/2, 1], bounded f | `YuQ9.yuQHalfToOneBounded` |
+| `YuQHalfToOneBoundedEq` | equality iff dictator, q ∈ [1/2, 1) | `YuQ9.yuQHalfToOneBoundedEq` |
+| `YuQOneToTwoBounded` | `E[Sq q (T_ρ f)] ≤ Sq q \|ρ\|` for q ∈ [1, 2], bounded f | `YuQ9.yuQOneToTwoBounded` |
+| `YuQOneToTwoBoundedEq` | equality iff dictator, q ∈ (1, 2] | `YuQ9.yuQOneToTwoBoundedEq` |
+| `YuQ9AtNineBoolean` | `E[F9 (T_ρ f)] ≤ F9 \|ρ\|`, Boolean f | `YuQ9.yuQ9AtNineBoolean` |
+| `YuQ9AtNineBounded` | the same for bounded f | `YuQ9.yuQ9AtNineBounded` |
+| `YuQ9AtNineBoundedEq` | equality iff dictator (q = 9) | `YuQ9.yuQ9AtNineBoundedEq` |
+| `YuQ9Interval29Boolean` | `E[Sq q (T_ρ f)] ≤ Sq q \|ρ\|` for q ∈ [2, 9], Boolean f | `YuQ9.yuQ9Interval29Boolean` |
+| `YuQ9Interval19Boolean` | the same for q ∈ [1, 9], Boolean f | `YuQ9.yuQ9Interval19Boolean` |
+| `YuQ9Interval19Bounded` | the same for q ∈ [1, 9], bounded f | `YuQ9.yuQ9Interval19Bounded` |
+| `YuQ9Interval19BoundedEq` | equality iff dictator, q ∈ (1, 9] | `YuQ9.yuQ9Interval19BoundedEq` |
+
+The first six theorems are in `YuQ9/HeadlineH0.lean`, the last seven in `YuQ9/Headline.lean`. How the last seven are
+checked is explained under *Verification status* below.
+
+**The 9 propositions of `YuHalf.Spec`** (q = 1/2, stated with `deficit ρ f = E[D(T_ρ f)] − D(|ρ|)`), proved in
+`YuHalf/Headline.lean` as `YuHalf.yuHalfEndpointOne`, `YuHalf.yuHalfHighRhoBoolean`, and so on:
+
+| proposition | statement |
+|---|---|
+| `YuHalfEndpointOne` | \|ρ\| = 1, bounded f: `0 ≤ deficit ρ f`, and `deficit ρ f = 0 ↔ IsBoolean f` |
+| `YuHalfHighRhoBoolean`, `YuHalfHighRhoBounded` | 9/10 ≤ \|ρ\| ≤ 1: `0 ≤ deficit ρ f` (Boolean, bounded f) |
+| `YuHalfHighRhoBooleanEq`, `YuHalfHighRhoBoundedEq` | 9/10 ≤ \|ρ\| < 1: `deficit ρ f = 0 ↔ IsDictator f` |
+| `YuHalfFullBoolean`, `YuHalfFullBounded` | \|ρ\| ≤ 1: `0 ≤ deficit ρ f` (Boolean, bounded f) |
+| `YuHalfFullBooleanEq`, `YuHalfFullBoundedEq` | 0 < \|ρ\| < 1: `deficit ρ f = 0 ↔ IsDictator f` |
+
+[`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) §1–2 reproduces both files verbatim, lists the Mathlib definitions they use, and
+maps every proposition to the paper. Theorem 1.3(2)–(3) (the boundary correlations ρ = 0 and |ρ| = 1 at q = 9), the
+restatements of Corollary 3.6(2) in bits and as a mutual information, and the general [a, b] interpolation property
+are not part of the specification; see [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) §2.
+
+## Verification status
+
+| check | result |
+|---|---|
+| Clean from-scratch rebuild & uniform trust gate `YuQ9/Gate.lean` | **30 uniform runs** on a clean from-scratch rebuild of all 656,221 released `.lean` files: the backbone (`gate_backbone.log`) and one standalone run for each of the 29 middle slabs (`gate_slab03.log` .. `gate_slab31.log`). Every run printed `YUQ9_GATE: OK` with `errors=0 warnings=0`, axioms `[Classical.choice,Quot.sound,propext]` on both `decls` and `modules` scopes, `YUQ9_GATE_TEST: PASS crosscheck ... (equal)`, `#print axioms` exact, and (for all 29 middle slabs) `#check` matching the hypothesis type. The 30 declaration cones contain **235,382,276** kernel constants in total (`74,034 s` / `20.56 h` total gate wall time, peak RSS `103.0 GiB` on `slab12`). Unmodified records: `final/receipts/`; expected lines: `final/EXPECTED_GATE_LINES.tsv` (`30/30` byte-identical pass under `BUILD/check_gate_log.py`). |
+| Compositional assembly of the 13 `YuQ9.Spec` propositions | `YuQ9.all13Headlines_of_remaining_slabs` (`YuQ9/GateCheckBackbone.lean`) proves their conjunction from 29 hypotheses `SlabStrict aₖ bₖ` (k = 03, …, 31; consecutive rational endpoints from 2/5 to 389/500). It passed the backbone gate run. Each hypothesis is proved, with the same statement, as the closed theorem `YuQ9.Interior.slabNN_strict_uncond`, and each of these 29 theorems passed its uniform gate run. `BUILD/check_assembly.py --lean-check` verified `29/29` elaborated hypotheses equal the released source statements and `29/29` equal the `#check` lines in `final/receipts/` (`ASSEMBLY_CHECK: OK`). |
+| Single-term assembly | not elaborated: loading the whole import closure into one Lean process needs more than 220 GiB of memory. The single-term modules (`YuQ9/Interior/AssemblyUncond.lean`, `YuQ9/Headline.lean`, `YuQ9/GateCheckFull.lean`) are included for machines with enough memory. |
+| q = 1/2 headlines | the 9 theorems of `YuHalf/Headline.lean` lie in the module scope of the backbone gate run (`YuQ9/Bridge/Defs.lean` imports `YuHalf.Headline`). The paper (Appendix L.1) also reports `leanchecker --fresh` (exit code 0 on all 11,332 compiled files, including Mathlib) and a `comparator` replay against `YuHalf/Spec.lean`. |
+| Static source scan | `SCAN SUMMARY: files=656221 violations=0 allowlisted_restricted=0` on the complete published v1.0.0 source tree (`QStab`, `YuHalf`, `YuQ9`; `YuQ9/Gate.lean` exempted by SHA-256 `46c3e9e1…3360`; see [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) §6). |
+| Released sources versus pre-header sources | differ only in comments (a 4-line Apache-2.0 header in every `.lean` file and 9 reviewed comment-only substitutions across 8 files): `verify_comment_only.py` verified `records_ok=656221`, `records_failed=0`, `tree_problems=[]`. All 656,221 released files were then compiled and gated directly in the 30 clean-rebuild runs above. |
+| Source archive & manifest check | `BUILD/verify_sources.py`: `VERIFY_SOURCES: OK (656221 of 656221 manifest files present and matching)` against `SOURCES_MANIFEST.tsv` (`sha256: 69dcd4b9…0446`); deterministic split `.tar.zst` archive round-trip verified (`ROUNDTRIP_OK 656222 files`). |
+| Independent numerical cross-check (`crosscheck/`) | the Python/`flint.arb` bundle for q = 9 and the `flint.arb` verifier for q = 1/2 re-check the computer-assisted steps with independent code (paper, Appendix L.1 and L.3). |
+
+===== REVIEW_GUIDE.md, section 3 =====
+
+## 3. Proof architecture
+
+### 3.1 q = 1/2: `QStab` and `YuHalf`
+
+- `QStab` proves the dictator inequality and its equality cases for balanced bounded f and |ρ| ≤ R_old ≈ 0.97058 (the
+  paper's R_*): `QStab.halfOrderOld_both` (`QStab/Stage2/Assembly.lean:54`). Its Boolean core splits into the three
+  regimes of Sections 4.2–4.4: |ρ| ≤ 1/4 (`QStab.boolean_quarter_ineq`, `QStab/Stage1/Assembly.lean:127`),
+  1/4 ≤ |ρ| ≤ 27/50 (`QStab.Cont.flow_ineq`, `QStab/Stage2/Cont/Theorem.lean:96`) and 27/50 ≤ |ρ| ≤ R_old
+  (`QStab.Sec9.boolean_section9_ineq`, `QStab/Stage2/Theorem91.lean:205`). The lift to bounded functions is
+  `QStab.spec_of_boolean` (`QStab/Stage1/Assembly.lean:145`).
+- `YuHalf` proves the high-correlation regime 9/10 ≤ ρ < 1 of Section 4.5 (`YuHalf.Induction.highRho_boolean_pos`,
+  `YuHalf/Induction/Main.lean:160`) and combines it with `QStab` using 9/10 < R_old (`YuHalf.Bridge.nine_tenths_lt_R_old`,
+  `YuHalf/Bridge/Endpoint.lean:120`), as in Section 4.6.
+- Table 10 of the paper maps every section and theorem of the q = 1/2 proof to its modules.
+
+### 3.2 Stage H0: q ∈ [1/2, 2] by the Descartes route (`YuQ9/HeadlineH0.lean`)
+
+For a balanced Boolean non-dictator f and 0 < ρ < 1, let F(q) = E[Sq q (T_ρ f)] − Sq q ρ.
+
+1. F(1/2) > 0, from `YuHalf` (bridged in `YuQ9/Bridge/Defs.lean`, which imports `YuHalf.Headline`).
+2. F(2) < 0, from the Parseval identity (26) (`YuQ9/Reduction/Descartes.lean`).
+3. The exponential Descartes rule of signs with multiplicities (`exp_descartes`, `YuQ9/Reduction/Descartes.lean:601`;
+   `descartes_master_non_dictator`, `YuQ9/Reduction/Descartes.lean:1170`) then fixes the sign of F on [1/2, 1) and
+   (1, 2], and of the entropy gap at q = 1: `delta_pos_Ico_half_one` (`YuQ9/Reduction/Descartes.lean:1382`),
+   `ck_strict_boolean` (`YuQ9/Reduction/Descartes.lean:1391`), `delta_neg_Ioc_one_two`
+   (`YuQ9/Reduction/Descartes.lean:1398`).
+4. Convex-hull extremality lifts the strict Boolean inequalities to bounded f with the equality characterization:
+   `even_strictConcave_bounded_and_eq` (`YuQ9/Reduction/SortHull.lean:230`) and `even_strictConvex_bounded_and_eq`
+   (`YuQ9/Reduction/SortHull.lean:296`).
+
+### 3.3 Stages H1 and H2: reduction to one monotone proposition
+
+`YuQ9/Reduction/SortHull.lean:378` defines
+
+```lean
+def MonotoneQ9Strict : Prop :=
+  ∀ (N : ℕ) (g : (Fin N → Bool) → ℝ) (ρ : ℝ),
+    IsBalanced g → IsBoolean g → IsMonotone g → ¬ IsDictator g → 0 < ρ → ρ < 1 →
+      expect (fun x => F9 (noiseOp ρ g x)) < F9 ρ
+```
+
+and `YuQ9/Reduction/SortHull.lean:458` proves
+`stageH1H2_of_monotoneQ9Strict : MonotoneQ9Strict → (the 7 Stage H1/H2 propositions)`. The reductions are those of
+Lemma 4.24: reflection ρ ↦ −ρ (`noiseOp_neg_rho`, `YuQ9/Bridge/Defs.lean:144`), hull lifting (`hull_convex_ineq`,
+`YuQ9/Reduction/SortHull.lean:199`), and coordinate compression to monotone functions (`compression_F9`,
+`YuQ9/Reduction/SortHull.lean:354`; `boolean_F9_strict_of_monotone`, `YuQ9/Reduction/SortHull.lean:384`). The range
+q ∈ (1, 9] then follows from F(9) < 0 by the same Descartes argument (`delta_neg_Ioc_one_nine_of_nine_neg`,
+`YuQ9/Reduction/Descartes.lean:1408`).
+
+`MonotoneQ9Strict` is split into an exterior and an interior part:
+`YuQ9.Exterior.monotoneQ9Strict_of_interior_uncond : InteriorBoxStrict → MonotoneQ9Strict`
+(`YuQ9/Exterior/Uncond.lean:54`), where `InteriorBoxStrict` (`YuQ9/Exterior/Assembly.lean:63`) is the strict
+inequality on the interior box D = [3/20, 15/16] × [0, 15/16] × [0, 29/32] ∋ (ρ, β, v) with W₁ = β² + v ∈ [2/5, 29/32]
+(Section 4.7, Table 1).
+
+### 3.4 The exterior: Claims 1–5 (Propositions 4.25–4.29)
+
+| claim | paper | main Lean theorem(s) | certificate data |
+|---|---|---|---|
+| 1: structural cap and low-β envelope | Prop. 4.25 | `claim1_structural_cap` (`YuQ9/Exterior/Claim1.lean:481`), `claim1_table2_envelope` (`YuQ9/Exterior/Claim1.lean:467`); `claim1_structural_cap_uncond` (`YuQ9/Exterior/BaseBridge.lean:53`) | the 10-piece envelope, `YuQ9/Exterior/Claim1Eval.lean` |
+| 2: ρ ∈ (0, 3/20] | Prop. 4.26 | `claim2_small_rho_strict` (`YuQ9/Exterior/Claim2.lean:794`) | `checkTotalLt36` (`YuQ9/Exterior/Claim2Eval.lean:282`) |
+| 3: near-dictators, δ_dict ≤ 1/32 | Prop. 4.27 | `claim3_near_dictator_strict` (`YuQ9/Exterior/Claim3.lean:709`) | the 16 boxes `ndBoxes` (`YuQ9/Exterior/Claim3Eval.lean:430`) |
+| 4: W₁ ≤ 2/5 on [3/20, 99/100] | Prop. 4.28 | `claim4_low_w1_strict` (`YuQ9/Exterior/Assembly.lean:42`); `claim4_low_scalar_strict` (`YuQ9/Exterior/Claim4Scalar.lean:1381`), `claim4_high_scalar_strict` (`YuQ9/Exterior/Claim4Scalar.lean:1392`); `claim4_mid_strict` (`YuQ9/Exterior/Claim4Mid.lean:64`) | `YuQ9/Exterior/MidPoly3D/`, `YuQ9/Exterior/MidFourier.lean`, `YuQ9/Exterior/Claim4Scalar*.lean` |
+| 5: ρ ∈ [15/16, 1] (Lean: 5a and 5b) | Prop. 4.29 | `claim5a_high_rho_strict` (`YuQ9/Exterior/Claim5a.lean:145`); `ck_master_lt` (`YuQ9/Exterior/Claim5b.lean:584`), `claim5b_high_rho_tail_of_W1_le` (`YuQ9/Exterior/Claim5b.lean:1021`) | `YuQ9/Exterior/HighRhoPoly3D/`, `YuQ9/Exterior/HighRhoFourierCut*`, `YuQ9/Exterior/HighRhoFourierExcl*`, `YuQ9/Exterior/Claim5bEval.lean` |
+
+The finite Fourier hypotheses of the intermediate exterior theorems (`MidFourierHyp`, `HighRhoFourierCutHyp`,
+`HighRhoFourierExclHyp`) are discharged in `YuQ9/Exterior/Uncond.lean`. The analytic engines behind the claims and
+the interior are in `YuQ9/Base97/` (Proposition 4.30, Lemma 4.31), `YuQ9/Fourier/` (Theorems 4.32, 4.34,
+Proposition 4.33), `YuQ9/Tails/` and `YuQ9/HC/` (Theorem 4.35, Proposition 4.36 and the tail and
+hypercontractivity rows), and `YuQ9/Ell/` (Proposition 4.37, Lemmas 4.38–4.40).
+
+### 3.5 The interior: 37 slabs
+
+`YuQ9/Interior/SlabSoundCore.lean:29` defines `SlabStrict a b`: the strict q = 9 inequality for balanced monotone
+Boolean g whose parameters lie in the interior box, for ρ ∈ [a, b]. `slabStrict_trans`
+(`YuQ9/Interior/SlabSoundCore.lean:195`) glues adjacent slabs. `YuQ9.Interior.interiorBoxStrict_of_remaining_slabs`
+(`YuQ9/Interior/Assembly.lean:121`) glues all 37 slabs of [3/20, 15/16] into `InteriorBoxStrict`:
+
+- the 8 outer slabs 00–02 ([3/20, 2/5]) and 32–36 ([389/500, 15/16]) are proved closed in
+  `YuQ9/Interior/Assembly.lean` and the modules it imports;
+- the 29 middle slabs 03–31 ([2/5, 389/500]) enter as hypotheses `h03 … h31`. Each is proved separately as the
+  closed theorem `YuQ9.Interior.slabNN_strict_uncond` in `YuQ9/Interior/SlabNNUncond.lean`.
+
+The slab trees coincide with the exact rational cover `q9_cover.json.gz` (sha256 `c9e46280…2939`, Table 15 of the
+paper): 13,772 roots, 263,006 splits and 276,778 leaves (230,443 standard, 25,717 low-β, 20,618 excluded).
+
+### 3.6 The compositional assembly
+
+`YuQ9/GateCheckBackbone.lean:35`:
+
+```lean
+theorem all13Headlines_of_remaining_slabs
+    (h03 : SlabStrict (2 / 5) (93 / 200))
+    (h04 : SlabStrict (93 / 200) (99 / 200))
+    ...
+    (h31 : SlabStrict (189 / 250) (389 / 500)) :
+    YuBalancedCKBounded ∧ YuBalancedCKBoundedEq ∧
+    YuQHalfToOneBounded ∧ YuQHalfToOneBoundedEq ∧
+    YuQOneToTwoBounded ∧ YuQOneToTwoBoundedEq ∧
+    YuQ9AtNineBoolean ∧ YuQ9AtNineBounded ∧ YuQ9AtNineBoundedEq ∧
+    YuQ9Interval29Boolean ∧ YuQ9Interval19Boolean ∧
+    YuQ9Interval19Bounded ∧ YuQ9Interval19BoundedEq
+```
+
+(29 hypotheses with consecutive endpoints 2/5, 93/200, 99/200, 257/500, 53/100, 271/500, 137/250, 139/250,
+141/250, 143/250, 29/50, 147/250, 149/250, 151/250, 153/250, 31/50, 629/1000, 637/1000, 129/200, 653/1000,
+661/1000, 669/1000, 169/250, 687/1000, 349/500, 71/100, 723/1000, 369/500, 189/250, 389/500.)
+
+- The theorem and the backbone (Stage H0, the exterior, the outer slabs, the sort-hull reduction) are checked by the
+  backbone gate run, and each `YuQ9.Interior.slabNN_strict_uncond : SlabStrict aₙₙ bₙₙ` by a slab gate run
+  ([`HOW_TO_VERIFY.md`](HOW_TO_VERIFY.md)).
+- The 13 propositions follow by applying the theorem to the 29 slab theorems. `BUILD/check_assembly.py` checks, by
+  parsing the sources, that the hypotheses are `h03 … h31` in order, that each hypothesis and the statement of the
+  corresponding `slabNN_strict_uncond` are the same text, that the intervals chain from 2/5 to 389/500, and that
+  `SlabStrict` names the same constant `YuQ9.Interior.SlabStrict` in both places. With `--lean-check` it also compiles
+  `final/CheckAssembly.lean` against a built backbone and compares the elaborated hypothesis types with these
+  statements and with the type lines of the archived gate records (recorded for 26 of the 29 slabs).
+- This final application has not been elaborated as a single Lean term, because loading the entire import closure
+  into one process needs more than 220 GiB of memory. `YuQ9/Interior/AssemblyUncond.lean` (`monotoneQ9Strict_uncond`,
+  `YuQ9/Interior/AssemblyUncond.lean:130`), `YuQ9/Headline.lean` and `YuQ9/GateCheckFull.lean` contain it for
+  machines with enough memory.
+
+===== browse/YuQ9/Spec.lean =====
+
+/-
+Copyright 2026 Google LLC
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at https://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+-/
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Data.Fintype.Pi
+import Mathlib.Data.Fintype.Fin
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+
+/-!
+# YuQ9: Specification (Trusted Statement File)
+
+Standalone formal statements of **Lei Yu's symmetric `q`-stability conjecture**
+(Conjecture 1.4, *Ann. Appl. Probab.* **36** (2026), no. 6, 4842--4880) across the entire
+correlation interval `ρ ∈ [-1, 1]`, for all finite dimensions `N ≥ 0`, for both balanced Boolean
+(`{-1, 1}`-valued) and balanced bounded (`[-1, 1]`-valued) functions on the discrete cube
+`{-1, 1}^N`, and across the full exponent range **`q ∈ [1/2, 9]`** (including the `q → 1`
+Shannon-entropy limit, i.e., balanced Courtade--Kumar, and strict dictator-only equality cases):
+
+* **Stage H0 (Intermediate exponents `q ∈ [1/2, 2]` and Balanced Courtade--Kumar `q = 1`):**
+  Obtained directly from the already-formalized `q = 1/2` theorem (`YuHalf`) together with the
+  exponential Descartes rule of signs and convex-hull extremality.
+* **Stage H1 (Endpoint `q = 9`):**
+  `E[F_9(T_ρ f)] ≤ F_9(|ρ|)` for all `ρ ∈ [-1, 1]`, where
+  `F_9(t) = 36 t^2 + 126 t^4 + 84 t^6 + 9 t^8 = 256 S_9(t) - 1`, with equality for `0 < |ρ| < 1`
+  if and only if `f` is a signed dictator.
+* **Stage H2 (Full `q ∈ [2, 9]` and `q ∈ [1, 9]` Conjecture 1.4):**
+  `E[S_q(T_ρ f)] ≤ S_q(|ρ|)` for every `q ∈ [1, 9]` and `ρ ∈ [-1, 1]`, where
+  `S_q(t) = ((1 + t)/2)^q + ((1 - t)/2)^q`, with equality for `1 < q ≤ 9` and `0 < |ρ| < 1`
+  if and only if `f` is a signed dictator.
+
+This file imports only Mathlib modules and contains only plain definitions, `Prop` statements of
+the headlines, and self-contained sanity `example`s. Every headline theorem proved in
+`YuQ9/Headline.lean` has a type that is literally one of the `Prop` definitions below.
+
+## The Model
+
+* A point of the cube `{-1, 1}^N` is `x : Fin N → Bool`, with `true` read as `+1` and `false` as
+  `-1`; every dimension `N ≥ 0` is included.
+* The uniform expectation is `expect f = 2^{-N} Σ_x f(x)`.
+* `f` is *balanced* if `Σ_x f(x) = 0` (equivalently `expect f = 0`), *Boolean* if `f(x) ∈ {1, -1}`
+  for all `x`, and *bounded* if `|f(x)| ≤ 1` for all `x`.
+* `f` is a *dictator* (including anti-dictators) if `f = x_i` or `f = -x_i` for some coordinate
+  `i : Fin N`.
+* `noiseOp ρ f` is the Bonami--Beckner noise operator `T_ρ f`, defined directly via its product
+  transition kernel: each coordinate agrees independently with weight `(1 + ρ)/2` and flips with
+  weight `(1 - ρ)/2`.
+* `Sq q t = ((1 + t) / 2) ^ q + ((1 - t) / 2) ^ q`, `F9 t = 36 t^2 + 126 t^4 + 84 t^6 + 9 t^8`,
+  and `h2 p = -(p * log p + (1 - p) * log (1 - p))` (natural-logarithm binary entropy, with
+  Mathlib's standard `Real.log 0 = 0` giving `h2 0 = h2 1 = 0`).
+-/
+
+namespace YuQ9.Spec
+
+/-! ## The Cube, Uniform Expectation, and Function Classes -/
+
+/-- The uniform average `E f = 2^{-N} Σ_{x ∈ {-1,1}^N} f(x)` of a real function on the discrete cube. -/
+noncomputable def expect {N : ℕ} (f : (Fin N → Bool) → ℝ) : ℝ :=
+  (∑ x, f x) / 2 ^ N
+
+/-- `f` is balanced: `E f = 0`, i.e. `Σ_x f(x) = 0`. -/
+def IsBalanced {N : ℕ} (f : (Fin N → Bool) → ℝ) : Prop :=
+  ∑ x, f x = 0
+
+/-- `f` is Boolean: every value of `f` is `1` or `-1`. -/
+def IsBoolean {N : ℕ} (f : (Fin N → Bool) → ℝ) : Prop :=
+  ∀ x, f x = 1 ∨ f x = -1
+
+/-- `f` is bounded: every value of `f` lies in `[-1, 1]`. -/
+def IsBounded {N : ℕ} (f : (Fin N → Bool) → ℝ) : Prop :=
+  ∀ x, |f x| ≤ 1
+
+/-- `f` is a dictator (or anti-dictator): `f = x_i` or `f = -x_i` for some coordinate `i : Fin N`,
+where `x_i = 1` if `x i = true` and `x_i = -1` if `x i = false`. -/
+def IsDictator {N : ℕ} (f : (Fin N → Bool) → ℝ) : Prop :=
+  ∃ i : Fin N, (∀ x, f x = if x i then 1 else -1) ∨ (∀ x, f x = if x i then -1 else 1)
+
+/-! ## The Bonami–Beckner Noise Operator -/
+
+/-- The Bonami–Beckner noise kernel `∏_i k_ρ(x_i, y_i)`, where `k_ρ(a, b) = (1 + ρ)/2` if `a = b` and
+`(1 - ρ)/2` otherwise. For `ρ ∈ [-1, 1]` this is the probability that a `ρ`-correlated copy of `x` equals `y`. -/
+noncomputable def noiseKernel {N : ℕ} (ρ : ℝ) (x y : Fin N → Bool) : ℝ :=
+  ∏ i, if x i = y i then (1 + ρ) / 2 else (1 - ρ) / 2
+
+/-- The Bonami–Beckner noise operator `(T_ρ f)(x) = Σ_y noiseKernel ρ x y · f(y)`. -/
+noncomputable def noiseOp {N : ℕ} (ρ : ℝ) (f : (Fin N → Bool) → ℝ) (x : Fin N → Bool) : ℝ :=
+  ∑ y, noiseKernel ρ x y * f y
+
+/-! ## Symmetric `q`-Stability Functionals `Sq`, `F9`, and Binary Entropy `h2` -/
+
+/-- Symmetric `q`-stability potential `S_q(t) = ((1 + t)/2)^q + ((1 - t)/2)^q`. -/
+noncomputable def Sq (q t : ℝ) : ℝ :=
+  ((1 + t) / 2) ^ q + ((1 - t) / 2) ^ q
+
+/-- Exact shifted polynomial potential at `q = 9`: `F_9(t) = 36 t^2 + 126 t^4 + 84 t^6 + 9 t^8 = 256 S_9(t) - 1`. -/
+def F9 (t : ℝ) : ℝ :=
+  36 * t ^ 2 + 126 * t ^ 4 + 84 * t ^ 6 + 9 * t ^ 8
+
+/-- Natural-logarithm binary entropy `h_2(p) = -p ln p - (1 - p) ln(1 - p)` (with `0 · ln 0 = 0`). -/
+noncomputable def h2 (p : ℝ) : ℝ :=
+  -(p * Real.log p + (1 - p) * Real.log (1 - p))
+
+/-! ## Stage H0: Balanced Courtade–Kumar (`q = 1`) and `q ∈ [1/2, 2]` (All `ρ ∈ [-1, 1]`) -/
+
+/-- **H0a (Balanced Courtade–Kumar, bounded):** For every `N ≥ 0`, every balanced bounded
+`f : {-1,1}^N → [-1,1]`, and every `ρ ∈ [-1, 1]`, `E[h_2((1 + T_ρ f)/2)] ≥ h_2((1 + |ρ|)/2)`. -/
+def YuBalancedCKBounded : Prop :=
+  ∀ (N : ℕ) (f : (Fin N → Bool) → ℝ) (ρ : ℝ),
+    IsBalanced f → IsBounded f → |ρ| ≤ 1 →
+      h2 ((1 + |ρ|) / 2) ≤ expect (fun x => h2 ((1 + noiseOp ρ f x) / 2))
+
+/-- **H0b (Balanced Courtade–Kumar equality cases):** For `0 < |ρ| < 1`, equality holds iff `f` is a dictator. -/
+def YuBalancedCKBoundedEq : Prop :=
+  ∀ (N : ℕ) (f : (Fin N → Bool) → ℝ) (ρ : ℝ),
+    IsBalanced f → IsBounded f → 0 < |ρ| → |ρ| < 1 →
+      (expect (fun x => h2 ((1 + noiseOp ρ f x) / 2)) = h2 ((1 + |ρ|) / 2) ↔ IsDictator f)
+
+/-- **H0c (`q ∈ [1/2, 1]` bounded inequality):** For `1/2 ≤ q ≤ 1` and `|ρ| ≤ 1`,
+`S_q(|ρ|) ≤ E[S_q(T_ρ f)]`. -/
+def YuQHalfToOneBounded : Prop :=
+  ∀ (N : ℕ) (f : (Fin N → Bool) → ℝ) (ρ q : ℝ),
+    IsBalanced f → IsBounded f → |ρ| ≤ 1 → 1 / 2 ≤ q → q ≤ 1 →
+      Sq q |ρ| ≤ expect (fun x => Sq q (noiseOp ρ f x))
+
+/-- **H0d (`q ∈ [1/2, 1)` bounded equality cases):** For `1/2 ≤ q < 1` and `0 < |ρ| < 1`,
+equality holds iff `f` is a dictator. -/
+def YuQHalfToOneBoundedEq : Prop :=
+  ∀ (N : ℕ) (f : (Fin N → Bool) → ℝ) (ρ q : ℝ),
+    IsBalanced f → IsBounded f → 0 < |ρ| → |ρ| < 1 → 1 / 2 ≤ q → q < 1 →
+      (expect (fun x => Sq q (noiseOp ρ f x)) = Sq q |ρ| ↔ IsDictator f)
+
+/-- **H0e (`q ∈ [1, 2]` bounded inequality):** For `1 ≤ q ≤ 2` and `|ρ| ≤ 1`,
+`E[S_q(T_ρ f)] ≤ S_q(|ρ|)`. -/
+def YuQOneToTwoBounded : Prop :=
+  ∀ (N : ℕ) (f : (Fin N → Bool) → ℝ) (ρ q : ℝ),
+    IsBalanced f → IsBounded f → |ρ| ≤ 1 → 1 ≤ q → q ≤ 2 →
+      expect (fun x => Sq q (noiseOp ρ f x)) ≤ Sq q |ρ|
+
+/-- **H0f (`q ∈ (1, 2]` bounded equality cases):** For `1 < q ≤ 2` and `0 < |ρ| < 1`,
+equality holds iff `f` is a dictator. -/
+def YuQOneToTwoBoundedEq : Prop :=
+  ∀ (N : ℕ) (f : (Fin N → Bool) → ℝ) (ρ q : ℝ),
+    IsBalanced f → IsBounded f → 0 < |ρ| → |ρ| < 1 → 1 < q → q ≤ 2 →
+      (expect (fun x => Sq q (noiseOp ρ f x)) = Sq q |ρ| ↔ IsDictator f)
+
+/-! ## Stage H1: Endpoint `q = 9` Across All `ρ ∈ [-1, 1]` -/
+
+/-- **H1a (`q = 9` Boolean inequality):** For all `N ≥ 0`, balanced Boolean `f`, and `|ρ| ≤ 1`,
+`E[F_9(T_ρ f)] ≤ F_9(|ρ|)`. -/
+def YuQ9AtNineBoolean : Prop :=
+  ∀ (N : ℕ) (f : (Fin N → Bool) → ℝ) (ρ : ℝ),
+    IsBalanced f → IsBoolean f → |ρ| ≤ 1 →
+      expect (fun x => F9 (noiseOp ρ f x)) ≤ F9 |ρ|
+
+/-- **H1b (`q = 9` bounded inequality):** For all `N ≥ 0`, balanced bounded `f`, and `|ρ| ≤ 1`,
+`E[F_9(T_ρ f)] ≤ F_9(|ρ|)`. -/
+def YuQ9AtNineBounded : Prop :=
+  ∀ (N : ℕ) (f : (Fin N → Bool) → ℝ) (ρ : ℝ),
+    IsBalanced f → IsBounded f → |ρ| ≤ 1 →
+      expect (fun x => F9 (noiseOp ρ f x)) ≤ F9 |ρ|
+
+/-- **H1c (`q = 9` bounded equality cases):** For `0 < |ρ| < 1`, equality holds iff `f` is a dictator. -/
+def YuQ9AtNineBoundedEq : Prop :=
+  ∀ (N : ℕ) (f : (Fin N → Bool) → ℝ) (ρ : ℝ),
+    IsBalanced f → IsBounded f → 0 < |ρ| → |ρ| < 1 →
+      (expect (fun x => F9 (noiseOp ρ f x)) = F9 |ρ| ↔ IsDictator f)
+
+/-! ## Stage H2: Full Lei Yu Conjecture 1.4 Across `q ∈ [2, 9]` and `q ∈ [1, 9]`, All `ρ ∈ [-1, 1]` -/
+
+/-- **H2a (Theorem 1.1: `q ∈ [2, 9]`, Boolean):** `E[S_q(T_ρ f)] ≤ S_q(|ρ|)`. -/
+def YuQ9Interval29Boolean : Prop :=
+  ∀ (N : ℕ) (f : (Fin N → Bool) → ℝ) (ρ q : ℝ),
+    IsBalanced f → IsBoolean f → |ρ| ≤ 1 → 2 ≤ q → q ≤ 9 →
+      expect (fun x => Sq q (noiseOp ρ f x)) ≤ Sq q |ρ|
+
+/-- **H2b (Corollary 1.2: `q ∈ [1, 9]`, Boolean):** `E[S_q(T_ρ f)] ≤ S_q(|ρ|)`. -/
+def YuQ9Interval19Boolean : Prop :=
+  ∀ (N : ℕ) (f : (Fin N → Bool) → ℝ) (ρ q : ℝ),
+    IsBalanced f → IsBoolean f → |ρ| ≤ 1 → 1 ≤ q → q ≤ 9 →
+      expect (fun x => Sq q (noiseOp ρ f x)) ≤ Sq q |ρ|
+
+/-- **H2c (`q ∈ [1, 9]`, bounded lift):** `E[S_q(T_ρ f)] ≤ S_q(|ρ|)` for all balanced `[-1, 1]`-valued `f`. -/
+def YuQ9Interval19Bounded : Prop :=
+  ∀ (N : ℕ) (f : (Fin N → Bool) → ℝ) (ρ q : ℝ),
+    IsBalanced f → IsBounded f → |ρ| ≤ 1 → 1 ≤ q → q ≤ 9 →
+      expect (fun x => Sq q (noiseOp ρ f x)) ≤ Sq q |ρ|
+
+/-- **H2d (`q ∈ (1, 9]` bounded equality cases):** For `1 < q ≤ 9` and `0 < |ρ| < 1`,
+`E[S_q(T_ρ f)] = S_q(|ρ|) ↔ IsDictator f`. -/
+def YuQ9Interval19BoundedEq : Prop :=
+  ∀ (N : ℕ) (f : (Fin N → Bool) → ℝ) (ρ q : ℝ),
+    IsBalanced f → IsBounded f → 0 < |ρ| → |ρ| < 1 → 1 < q → q ≤ 9 →
+      (expect (fun x => Sq q (noiseOp ρ f x)) = Sq q |ρ| ↔ IsDictator f)
+
+/-! ## Non-Vacuity & Edge-Case Sanity Checks (more in `YuQ9/SpecSanity.lean`) -/
+
+/-- Special values of `F9` and `h2`. -/
+example : F9 0 = 0 ∧ F9 1 = 255 ∧ F9 (-1) = 255 ∧ h2 0 = 0 ∧ h2 1 = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [F9, h2]
+
+/-- `h2 (1/2) = Real.log 2`. -/
+example : h2 (1 / 2) = Real.log 2 := by
+  unfold h2
+  have h1 : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
+  rw [h1, one_div, Real.log_inv]
+  ring
+
+/-- Dimension `N = 0` edge case: any balanced function on `Fin 0 → Bool` is identically `0`,
+hence is bounded, is neither Boolean nor a dictator, and satisfies `E[F9(T_1 f)] = 0 < 255 = F9 |1|`. -/
+example (f : (Fin 0 → Bool) → ℝ) (hf : IsBalanced f) :
+    IsBounded f ∧ ¬ IsBoolean f ∧ ¬ IsDictator f ∧ expect (fun x => F9 (noiseOp 1 f x)) < F9 |1| := by
+  have huniv : ∀ x : Fin 0 → Bool, (Finset.univ : Finset (Fin 0 → Bool)) = {x} := by
+    intro x; ext y; simp only [Finset.mem_univ, Finset.mem_singleton, true_iff]; funext i; exact i.elim0
+  have h0 : ∀ x : Fin 0 → Bool, f x = 0 := by
+    intro x
+    have h := hf
+    rwa [IsBalanced, huniv x, Finset.sum_singleton] at h
+  refine ⟨fun x => by rw [h0 x]; norm_num, ?_, fun ⟨i, _⟩ => i.elim0, ?_⟩
+  · intro hB
+    rcases hB Fin.elim0 with h | h <;> rw [h0] at h <;> norm_num at h
+  · rw [expect, huniv Fin.elim0, Finset.sum_singleton]
+    norm_num [noiseOp, h0, F9]
+
+/-- Dimension `N = 1`: the coordinate dictator `x ↦ x_0` is balanced, Boolean, bounded, and a dictator. -/
+example :
+    let f : (Fin 1 → Bool) → ℝ := fun x => if x 0 then 1 else -1
+    IsBalanced f ∧ IsBoolean f ∧ IsBounded f ∧ IsDictator f := by
+  intro f
+  refine ⟨?_, ?_, ?_, ⟨0, Or.inl fun _ => rfl⟩⟩
+  · have huniv : (Finset.univ : Finset (Fin 1 → Bool)) = {fun _ => true, fun _ => false} := by
+      ext x
+      simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_iff]
+      by_cases hx : x 0 = true
+      · left; funext i; fin_cases i; exact hx
+      · right; funext i; fin_cases i; exact Bool.eq_false_iff.mpr hx
+    rw [IsBalanced, huniv, Finset.sum_pair]
+    · simp [f]
+    · intro h
+      have := congrFun h 0
+      simp at this
+  · intro x; simp only [f]; split_ifs <;> [exact Or.inl rfl; exact Or.inr rfl]
+  · intro x; simp only [f]; split_ifs <;> norm_num
+
+end YuQ9.Spec

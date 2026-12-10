@@ -8,6 +8,102 @@
   </picture>
 </a>
 
+## Featured: One Voice on the Cube (film of the symmetric q-stability proof that was checked in Lean 4)
+
+[![Eight scenes from the film, 42 seconds: a cube with a vote of +1 or −1 on each corner and the noise that spreads one corner to all the others; the score S_q as a curve that changes from a cap to a bowl as q grows; a 3D surface over q and ρ for the gap between majority and a dictator, with a flat seam at q = 1; the box of the q = 9 proof cut into 37 slabs; a wall of tiles for the 276,778 leaves of the cover; the 13 Lean statements with the certificates behind them; the credit card](docs/showcase/assets/one-voice-on-the-cube.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-720p.mp4)
+
+> **[Watch the film (720p, 3 min 54 s)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-720p.mp4)** · **[1080p30 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-1080p30.mp4)** · [Manim source](examples/mythos/one_voice_on_the_cube.py) · [showcase: plan, prompt and run record](docs/showcase/one-voice-on-the-cube/) · [production prompt](papers/symmetric-q-stability/prompt_mythos.txt) · [the Lean repository](https://github.com/google-research/symmetric-q-stability-lean)
+
+Take the corners of a cube in $n$ dimensions, $\{-1, 1\}^n$. A function $f$ gives each corner a vote between $-1$ and $1$. The function is *balanced* if the votes add up to zero.
+Now add noise. For a corner $x$, make a noisy copy: each coordinate stays the same with probability $\frac{1+\rho}{2}$ and flips with probability $\frac{1-\rho}{2}$. The noise operator $T_\rho$ replaces the vote at $x$ by the average vote over its noisy copies. For $\rho = 1$ nothing changes. For $\rho = 0$ each vote becomes the average, which is zero.
+
+Which balanced function keeps the most of itself? The simplest candidate is a *dictator*: the vote is one coordinate, $f = \pm x_i$. Noise only makes it smaller: $T_\rho x_i = \rho\, x_i$.
+The score for "keeps itself" is a family with one dial, the exponent $q$:
+
+$$S_q(t) = \left(\frac{1+t}{2}\right)^{q} + \left(\frac{1-t}{2}\right)^{q}$$
+
+The symmetric $q$-stability conjecture of Lei Yu says that the dictator is extremal for this score. A. Javanmard, V. Mirrokni and D. P. Woodruff prove it for every $q$ from $\frac{1}{2}$ to $9$. For every $n$, every balanced $f$ with values in $[-1, 1]$ and every $\rho$ in $[-1, 1]$:
+
+$$\mathbb{E}\big[S_q(T_\rho f)\big] \;\ge\; S_q(|\rho|) \quad \text{for } q \in [\tfrac{1}{2}, 1], \qquad\qquad \mathbb{E}\big[S_q(T_\rho f)\big] \;\le\; S_q(|\rho|) \quad \text{for } q \in [1, 9]$$
+
+- The right side is the score of a dictator. The inequality turns over at $q = 1$, where the score is $1$ for each function.
+- For $0 < |\rho| < 1$ and $q \ne 1$, equality holds only for a dictator.
+- The limit $q \to 1$ is the balanced Courtade–Kumar inequality for the binary entropy.
+- One example that the film computes: majority on 3 bits at $\rho = \frac{3}{5}$ has the values $\pm 0.792$ at 2 corners and $\pm 0.408$ at 6 corners after the noise. A dictator has $\pm 0.6$ at each corner.
+
+The proof is large, and the statement is small. The repository reports 656,221 `.lean` files, 1,781,952,636 lines and 169.7 GiB of sources, most of them numerical certificates made by machine, and 235,382,276 kernel constants in 30 separately checked parts. A person must read only two specification files, 212 and 249 lines long. The film goes from the cube to the score, opens the dial $q$ as a 3D surface, shows how the endpoint $q = 9$ is cut into 37 slabs, and ends on that short page.
+
+**The proof is machine-checked in Lean 4, as the authors report. We did not rebuild it.** The repository says: no `sorry`, only the three standard axioms of Lean, and 30 gate runs that passed. A rebuild needs the 169.7 GiB source tree and more than 100 GiB of memory. The film says this on screen two times, and its end card reads "This film shows the statement, one computed example and the shape of the proof. It proves nothing and did not re-check the Lean code."
+
+**Credit and citations.**
+
+- **The theorem, the proof and the Lean formalization** are by **Adel Javanmard, Vahab Mirrokni and David P. Woodruff**: *A Proof of the Symmetric q-Stability Conjecture for Boolean Functions on [1/2, 9]*, [arXiv:2612.11578](https://arxiv.org/abs/2612.11578).
+- **The Lean repository** is [google-research/symmetric-q-stability-lean](https://github.com/google-research/symmetric-q-stability-lean), version 1.0.0, dated 9 December 2026, Apache-2.0, Copyright 2026 Google LLC. We read the copy [HarleyCoops/symmetric-q-stability-lean](https://github.com/HarleyCoops/symmetric-q-stability-lean) at commit `d891d0d`. Each statement, name and number in the film comes from its `README.md`, its `REVIEW_GUIDE.md` and the file `YuQ9/Spec.lean`.
+- **The conjecture** is by Lei Yu (Conjecture 1.4, *Ann. Appl. Probab.* 36 (2026), no. 6, 4842–4880, as cited in `YuQ9/Spec.lean`). **The inequality at $q \to 1$** is the balanced case of the conjecture of T. A. Courtade and G. R. Kumar (2014). The noise operator has the names of A. Bonami and W. Beckner.
+- [`prompt_mythos.txt`](papers/symmetric-q-stability/prompt_mythos.txt) contains text copied from that repository. That text is under the Apache License 2.0.
+- We could not open the arXiv page when we made the film. The film uses the text of the repository only.
+- This film is not made or approved by the authors or by Google. If the paper or the repository says something different from what is written here, they are correct and this section is wrong.
+
+![Contact sheet: twelve frames of the film. The cube with the balance rule; the noise kernel on the cube; a dictator inside a sphere; a dictator beside majority after noise; the curve of S_q at q = 9; the plain average E over the corners; the surface over q and ρ; the surface with the equality case; the 37 slabs; the tile wall of the cover; the Lean statements with the certificates; the credit card](docs/showcase/assets/one-voice-on-the-cube-contact-sheet.jpg)
+
+<details>
+<summary><b>How the film was made, the seven acts, how to run it, and the known defects</b></summary>
+
+### How the film was made
+
+The film is the first feature made with the Mythos chain in its act-by-act form on Claude Fable 5.2 (`math-to-manim-mythos`, [docs/MYTHOS_PIPELINE.md](docs/MYTHOS_PIPELINE.md)). One prompt went in: the request, the facts about the source, and text copied from the repository. No person wrote or changed scene code.
+
+| step | what | time |
+|---|---|---|
+| six planning stages | intent, cartographer, curriculum, math director, cinematographer, scene composer; about 300 KB of plan | 27.5 min |
+| seven act coders | one agent session for each act, three at a time; each writes its act, renders a 480p draft, looks at the frames and corrects the act | 39 min |
+| render and join | each act alone at 1080p30, three at a time, then one ffmpeg join | 11 min |
+
+- Run `20261209-224905`, 9 December 2026, 78 minutes from the prompt to the film.
+- Each act passed on the first attempt of its coder. There is no fallback act. The seven act coders ran on `claude-fable-5-2`. The manifest does not record the model of each planning stage; the chain starts each stage on `claude-fable-5-2` and has fallback models.
+- The run used the branch of pull request #121 (`fix/mythos-quota-stop`), so that a usage limit stops the run and does not make fallback acts.
+
+### The seven acts
+
+| act | title | seconds |
+|---|---|---|
+| 1 | Which function survives noise best? | 34 |
+| 2 | One function listens to a single coordinate. | 28 |
+| 3 | A score for what survives, with a dial called q. | 28 |
+| 4 | One family of tests. The inequality flips in the middle. | 24 |
+| 5 | Inside one small letter there is a landscape. | 45 |
+| 6 | The last endpoint is cut into 37 slabs. | 40 |
+| 7 | What you must trust is one short page. | 37 |
+
+### Run it yourself
+
+```bash
+# Preflight: Claude CLI login, Manim, TeX, ffmpeg
+math-to-manim-mythos doctor --ping
+
+# The same prompt, a new film (1080p, 30 fps; budget 240 s and 8 acts)
+math-to-manim-mythos run --brief-file papers/symmetric-q-stability/prompt_mythos.txt --render -q h --fps 30
+
+# Render the published scene again, without a model
+manim -qh --fps 30 examples/mythos/one_voice_on_the_cube.py OneVoiceOnTheCubeJourney
+```
+
+A new run writes a new film: the plan and the acts are not the same each time.
+
+### Known defects
+
+The film is published as it came out of the run. A person examined frames of each act after the run and found these defects:
+
+- When a caption changes, the new caption fades in at the same position while the old one fades out. For about half a second the two are on top of each other (for example at 0:56, 1:40 and 2:57).
+- 3:29: the caption is on top of the list of Lean statements.
+- 2:57: two formula cards are on top of each other during a change.
+- 1:49: the formula with ≤ is almost dark while the caption speaks about it.
+- 0:27: the cube is empty when ρ is near 0. The mathematics is correct, but the frame is bare.
+- 2:14: the caption is on top of the bright surface.
+- The film has no sound.
+
+</details>
+
 ## Featured: The abc Tower (film of the abc statement that Levent Alpöge posted in Lean)
 
 [![Twelve scenes from the film, 41 seconds: 1 + 8 = 9 beats its radical 6; five abc hits as sparks whose height is their quality; the Lean file beside its LaTeX twin; the three lines that define tower; a blue x lifted by one block marked 2^x; three blocks stacked under x; the camera inside 2^2^2^90; the 28 digits of 2^90; the tower with the digit count 3.7 × 10^26; the known triples near the floor of a log-log-log scale; the word sorry in the last line of the file; the end card "Stated in Lean. Announced, not yet public."](docs/showcase/assets/abc-tower-journey.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-720p.mp4)
