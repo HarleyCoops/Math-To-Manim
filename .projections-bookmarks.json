@@ -1,0 +1,62 @@
+{
+  "format": "projections.bookmarks",
+  "version": 0,
+  "bookmarks": [
+    {
+      "id": "python-dependencies-caf2f19c",
+      "title": "Add Prime Intellect Model Factory silo (src/prime), Sandbox/Jev v1 env, and closed-loop pipeline",
+      "projectionId": "python-dependencies",
+      "before": "35660e196106b6d2f51a52bafc0a18351de58d04",
+      "after": "caf2f19c63155a89633ed9186f6f6f47ff900600"
+    },
+    {
+      "id": "python-dependencies-1d2abf3b",
+      "title": "Add Argon Google Agent SDK (google-adk) pipeline and Score SDE / Consistency Models 3D film",
+      "projectionId": "python-dependencies",
+      "before": "8a8f2eab040710610f084385437082de73710314",
+      "after": "1d2abf3b8244f00214439727e7c4d28e21ea0704"
+    },
+    {
+      "id": "python-dependencies-fa1f6e27",
+      "title": "neon, rl: upgrade src/neon to Gemini 4 Interactions/Decisions SDK and add Prime + HF OpenEnv RL pipelines",
+      "projectionId": "python-dependencies",
+      "before": "35e956c129bca1610f7d5f5d018b6693ebe15658",
+      "after": "fa1f6e272a709e99663bd54b92b0e21620729542"
+    },
+    {
+      "id": "workspace-dependencies-f9a8956f",
+      "title": "Build Astra and Jev lesson pipeline with The Third Side showcase",
+      "projectionId": "workspace-dependencies",
+      "before": "16119c68c852c35bcc9f768bb5d12cce75390774",
+      "after": "f9a8956fe72a429c65b7f530f11ed1eb959f165a"
+    },
+    {
+      "id": "workspace-dependencies-pr-76",
+      "title": "#76 Build Astra SDK pipeline with real TypeSafe Jev decision gates",
+      "projectionId": "workspace-dependencies",
+      "before": "ef9ea01b80cb7bc5f284ed4dcdd2ba46bf71658b",
+      "after": "86da2f53f7f75f26b3cc3bbd40485a7f0ed87be5"
+    },
+    {
+      "id": "workspace-dependencies-pr-91",
+      "title": "#91 Publish the Astra bundle pathway as Math-To-Manim v2.0.0",
+      "projectionId": "workspace-dependencies",
+      "before": "2b49b5cd915a6ac62908ad02e8b7f85bff0b8515",
+      "after": "7362197cf07de476dc6f385ac774f7772cb13b53"
+    },
+    {
+      "id": "film-pipelines-pr-121-reviewed",
+      "title": "#121 reviewed commit: Mythos stop gates omit BackendAuthError",
+      "projectionId": "film-pipelines",
+      "before": "7fc6d4144252ba59bfd2d9270ca86c11fbd44e98",
+      "after": "3ee39d46c655da2b9c25827b47e1697e759f5ba0"
+    },
+    {
+      "id": "film-pipelines-pr-121-fix",
+      "title": "#121 revision: login failure joins both Mythos stop gates",
+      "projectionId": "film-pipelines",
+      "before": "3ee39d46c655da2b9c25827b47e1697e759f5ba0",
+      "after": "ef4fa0007d3aa02903802823f7116c4c1b3dc953"
+    }
+  ]
+}

@@ -44,6 +44,15 @@ September 25, 2026: the homepage is not limited to Astra films.
 9. Do not modify `archive/` or `legacy/`. Preserve other providers' implementation
    boundaries and their existing explicit commands.
 
+## Projection review
+
+Code review of a change is the loop in `docs/PROJECTIONS_REVIEW.md`. Project
+the change, revise from that picture and from the review findings, then
+project the revision. Stop when `scripts/projection_review_loop.py` reports
+the pass clean. `film-pipelines` is the picture of the provider silos. Pass
+`--trust` for it only after reading its extractor: the extractor parses
+source with `ast` and does not import this repository.
+
 ## Verification
 
 ```bash

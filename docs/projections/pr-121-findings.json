@@ -1,0 +1,21 @@
+{
+  "format": "m2m.projection-review-findings",
+  "version": 0,
+  "pullRequest": 121,
+  "findings": [
+    {
+      "id": "pr-121-backend-auth-stop",
+      "status": "resolved",
+      "source": "https://github.com/HarleyCoops/Math-To-Manim/pull/121#discussion_r4860287484",
+      "summary": "BackendAuthError belongs in the Mythos harness stop record and in the CLI exit 3 handler. The reviewed commit 3ee39d46 recorded only BackendLimitError and CoderUnavailable.",
+      "resolvedBy": "ef4fa0007d3aa02903802823f7116c4c1b3dc953",
+      "expect": {
+        "entities": ["exception:mythos:BackendAuthError"],
+        "relationships": [
+          "includes:gate:mythos:harness-stop->exception:mythos:BackendAuthError",
+          "includes:gate:mythos:cli-exit-3->exception:mythos:BackendAuthError"
+        ]
+      }
+    }
+  ]
+}

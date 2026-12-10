@@ -1,0 +1,24 @@
+{
+  "id": "python-dependencies",
+  "title": "Python dependencies",
+  "extractor": "python-dependencies",
+  "renderer": "dependencies",
+  "presentation": {
+    "versionAttributes": [
+      "version",
+      "resolved"
+    ]
+  },
+  "relevance": [
+    "**/pyproject.toml",
+    "uv.lock",
+    "poetry.lock",
+    "pdm.lock",
+    "requirements*.txt",
+    "requirements/**",
+    "setup.py",
+    "setup.cfg",
+    "Pipfile",
+    "Pipfile.lock"
+  ]
+}
