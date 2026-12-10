@@ -30,8 +30,10 @@ RUN mkdir -p /opt/m2m /tmp/m2m_work
 COPY probe.py /opt/m2m/probe.py
 COPY smoke_scene.py /opt/m2m/smoke_scene.py
 
-# Build-time verification & TeX font-cache warm-up: proves Manim ThreeDScene + MathTex + FFmpeg + PIL
-RUN python3 /opt/m2m/probe.py /opt/m2m/smoke_scene.py M2MBuildSmokeScene 90 \
-    && rm -rf /opt/m2m/media /opt/m2m/frames
+# Build-time verification: proves Manim ThreeDScene + MathTex + FFmpeg + PIL, with Manim
+# running as the unprivileged `nobody` user exactly as it does for rollouts.
+RUN python3 /opt/m2m/probe.py /opt/m2m/smoke_scene.py M2MBuildSmokeScene 90 | tee /tmp/m2m_build_probe.txt \
+    && grep -q '"rendered": true, "isolated": true' /tmp/m2m_build_probe.txt \
+    && rm -rf /opt/m2m/media /opt/m2m/frames /opt/m2m/home /tmp/m2m_build_probe.txt
 
 WORKDIR /tmp/m2m_work

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-__version__ = "0.2.2"
+__version__ = "0.3.0"
 
 # Canonical `verifiers.v1` single-Taskset export required by `prime-rl` hosted eval & RL runners.
 __all__ = ["M2MOpenAIMathTaskset"]

@@ -13,7 +13,19 @@ Unified `verifiers.v1` (`verifiers>=0.5.0`) benchmark and RL environment extendi
 1. `format_and_safety` (weight `0.20`): Schema parsing, AST validity, forbidden-import/call safety boundary, `ThreeDScene` camera & `add_fixed_in_frame_mobjects` discipline.
 2. `math_and_lean_fidelity` (weight `0.25`): Required theorem formulas & concepts grounded in actual rendered text/MathTex, safe numerical `verify_math` checks, and Lean epistemic honesty (no overclaiming unformalized preprints).
 3. `visual_staging_and_repair` (weight `0.20`): Multi-act pacing, `FadeOut` transitions, safe viewport geometry, readable typography, and verified defect resolution (with strict no-op rejection in repair mode).
-4. `render_execution_and_telemetry` (weight `0.35`): Gated **single-sandbox** Manim render inside an ephemeral `prime/harleycooper/m2m-manim:v0.19.0` Prime VM (1.01 GB pre-cached VM with baked `/opt/m2m/probe.py` — atomic compile + `manim -ql` + `ffprobe` + 3-keyframe visual telemetry: non-blank, margin safety, contrast, temporal motion; `0.0%` infra error).
+4. `render_execution_and_telemetry` (weight `0.35`): Gated **single-sandbox** Manim render inside an ephemeral `prime/harleycooper/m2m-manim:v0.19.0` Prime VM (atomic compile + `manim -ql` + `ffprobe` + 3-keyframe visual telemetry: non-blank, margin safety, contrast, temporal motion). Since `0.3.0` the grader sends its own probe (`m2m_openai_math/render_probe.py`) with each rollout instead of using the copy baked in the image.
+
+## Grader hardening (`v0.3.0`)
+
+The scene under test is untrusted code. `0.3.0` closes the routes the `0.2.2` review found:
+
+- **Render result cannot be forged.** The probe result carries a per-rollout nonce, Manim runs as the unprivileged `nobody` user when the sandbox runs as root, and the grader counts a render only when exactly one result block carries the nonce and the sandbox reports root (`M2M_SANDBOX_EUID=0`). A sandbox that does not run as root is reported as `probe_not_isolated` (infra error, not retried). `M2M_ALLOW_UNISOLATED_RENDER=1` accepts such renders, but it turns the forgery protection off: a scene running as the same user can read the nonce and kill the probe.
+- **Wider static safety check.** `builtins`, `posix`, `io` and similar modules, `getattr`/`vars`/`globals`, interpreter internals such as `__class__`/`__globals__`, and file-writing methods such as `np.savetxt` are refused.
+- **Rendered text means on-screen text.** Formula and concept grounding uses only strings passed to `Text`, `MathTex`, `Tex` and similar calls (directly or through a simple variable), not docstrings or unused variables.
+- **Lean honesty is judged claim by claim.** An "unformalized" line no longer excuses a "Lean 4 verified" claim elsewhere.
+- **`math_checks` must compute.** A bare constant does not pass; an optional `expected` value must match.
+
+Gold completions score the same as in `0.2.2`. Scores for real rollouts may shift, so compare against `0.2.2` baselines with care.
 
 ## Quickstart
 

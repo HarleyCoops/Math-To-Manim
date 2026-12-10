@@ -123,6 +123,27 @@ jobs:
           print("tools:", names)
           PY
 
+  grader-tests:
+    # Offline tests for the Prime RL environment grader (m2m-openai-math) and the
+    # factory launcher. No sandbox, GPU or API key is used.
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install the environment package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e "environments/m2m_openai_math[dev]" numpy pillow
+
+      - name: Run grader and factory tests
+        run: python -m pytest -q environments/m2m_openai_math/tests experiments/prime_rl/tests
+
   render-smoke:
     if: github.event_name == 'workflow_dispatch' && !startsWith(github.ref_name, 'codex/mahler-')
     runs-on: ubuntu-latest

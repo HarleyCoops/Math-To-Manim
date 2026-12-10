@@ -1,14 +1,21 @@
-"""Gated single-sandbox Manim renderer & frame-level visual telemetry probe (v0.2.2).
+"""Gated single-sandbox Manim renderer & frame-level visual telemetry probe (v0.3.0).
 
 Runs inside ONE ephemeral Prime Sandbox VM (`prime/harleycooper/m2m-manim:v0.19.0`)
-per syntactically valid rollout using ONE atomic `execute_command` (zero file-upload
-round-trips; `/opt/m2m/probe.py` is pre-baked inside the Prime VM image):
-  1. Writes `/tmp/m2m_work/scene.py` from base64
-  2. Renders `manim -ql --fps 12 -r 640,360 --format mp4`
+per syntactically valid rollout using ONE atomic `execute_command`:
+  1. Writes `/tmp/m2m_work/scene.py` and the probe (`render_probe.py`) from base64
+  2. Renders `manim -ql --fps 12 -r 640,360 --format mp4`, as an unprivileged
+     user when the sandbox runs as root
   3. Probes MP4 duration via `ffprobe`
   4. Samples 3 keyframes (20%, 50%, 85%) via `ffmpeg`
   5. Computes deterministic visual telemetry (non-blank ratio, margin safety,
-     contrast, temporal motion across keyframes) and returns JSON on stdout.
+     contrast, temporal motion across keyframes) and returns JSON on stdout,
+     inside a marker that carries a per-rollout nonce.
+
+The scene is untrusted code. A result counts only when exactly one marker block
+with this rollout's nonce is found and the probe reports that Manim ran isolated.
+`M2M_ALLOW_UNISOLATED_RENDER=1` accepts renders from a sandbox that does not run
+as root. That turns the forgery protection off: a scene running as the same user
+can read the nonce from the probe's environment and kill the probe.
 """
 
 from __future__ import annotations
@@ -18,124 +25,25 @@ import base64
 import json
 import os
 import re
+import secrets
 from dataclasses import dataclass, field
+from importlib import resources
 from typing import Any
 
 DEFAULT_SANDBOX_IMAGE = "prime/harleycooper/m2m-manim:v0.19.0"
 
-_PROBE_MARKER_START = "<<<M2M_PROBE_JSON>>>"
+_PROBE_MARKER_PREFIX = "<<<M2M_PROBE_JSON"
 _PROBE_MARKER_END = "<<<END_M2M_PROBE_JSON>>>"
+_NONCE_ENV = "M2M_PROBE_NONCE"
+_ALLOW_UNISOLATED_ENV = "M2M_ALLOW_UNISOLATED_RENDER"
 
-_FALLBACK_PROBE_SCRIPT = r'''
-import json, pathlib, subprocess, sys
-import numpy as np
-from PIL import Image
+TAMPERED_ERROR = "probe_output_tampered"
+UNISOLATED_ERROR = "probe_not_isolated"
 
-START_MARK = "<<<M2M_PROBE_JSON>>>"
-END_MARK = "<<<END_M2M_PROBE_JSON>>>"
 
-def emit(obj):
-    print(START_MARK + json.dumps(obj) + END_MARK, flush=True)
-
-def main():
-    scene_file = sys.argv[1]
-    scene_class = sys.argv[2]
-    timeout_s = int(sys.argv[3]) if len(sys.argv) > 3 else 110
-    work_root = pathlib.Path(scene_file).resolve().parent
-    media_dir = work_root / "media"
-    frames_dir = work_root / "frames"
-    media_dir.mkdir(parents=True, exist_ok=True)
-    frames_dir.mkdir(parents=True, exist_ok=True)
-
-    cmd = [
-        "manim", "-ql", "--fps", "12", "-r", "640,360",
-        "--format", "mp4", "--media_dir", str(media_dir),
-        scene_file, scene_class,
-    ]
-    try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s, check=False)
-    except subprocess.TimeoutExpired:
-        emit({"rendered": False, "error": f"manim_timeout_{timeout_s}s"})
-        return
-
-    if proc.returncode != 0:
-        tail = ((proc.stderr or "") + "\n" + (proc.stdout or "")).strip()[-900:]
-        emit({"rendered": False, "returncode": proc.returncode, "error": tail})
-        return
-
-    mp4s = sorted(p for p in media_dir.rglob("*.mp4") if "partial_movie_files" not in p.parts)
-    if not mp4s:
-        emit({"rendered": False, "error": "no_mp4_produced"})
-        return
-    mp4 = mp4s[0]
-
-    dur = 0.0
-    try:
-        fp = subprocess.run(
-            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(mp4)],
-            capture_output=True, text=True, timeout=15, check=False,
-        )
-        if fp.returncode == 0:
-            dur = float(json.loads(fp.stdout)["format"]["duration"])
-    except Exception:
-        dur = 0.0
-
-    fracs = (0.20, 0.50, 0.85)
-    arrays = []
-    for idx, frac in enumerate(fracs):
-        ts = max(0.05, dur * frac) if dur > 0.2 else 0.1 * (idx + 1)
-        out_png = frames_dir / f"frame_{idx}.png"
-        subprocess.run(
-            ["ffmpeg", "-y", "-ss", f"{ts:.3f}", "-i", str(mp4), "-frames:v", "1", str(out_png)],
-            capture_output=True, text=True, timeout=15, check=False,
-        )
-        if out_png.is_file():
-            img = Image.open(out_png).convert("RGB")
-            arrays.append(np.asarray(img, dtype=np.float32))
-
-    if not arrays:
-        emit({"rendered": True, "duration_seconds": round(dur, 3), "telemetry_score": 0.2, "error": "no_frames"})
-        return
-
-    non_blank_scores, margin_scores, contrast_scores = [], [], []
-    for arr in arrays:
-        corners = np.stack([arr[2, 2], arr[2, -3], arr[-3, 2], arr[-3, -3]], axis=0)
-        bg = np.median(corners, axis=0)
-        diff = np.linalg.norm(arr - bg[None, None, :], axis=2)
-        fg_mask = diff > 22.0
-        fg_ratio = float(fg_mask.mean())
-        non_blank_scores.append(1.0 if 0.015 <= fg_ratio <= 0.70 else (0.55 if fg_ratio > 0.004 else 0.0))
-
-        h, w = fg_mask.shape
-        mh, mw = max(2, int(h * 0.04)), max(2, int(w * 0.04))
-        border = np.concatenate([fg_mask[:mh, :].ravel(), fg_mask[-mh:, :].ravel(), fg_mask[:, :mw].ravel(), fg_mask[:, -mw:].ravel()])
-        margin_scores.append(max(0.0, min(1.0, 1.0 - (float(border.mean()) / 0.12))))
-        contrast_scores.append(min(1.0, float(arr.mean(axis=2).std()) / 28.0))
-
-    motion_score = 0.0
-    if len(arrays) >= 2:
-        diffs = [float(np.abs(arrays[i + 1] - arrays[i]).mean()) for i in range(len(arrays) - 1)]
-        motion_score = min(1.0, (sum(diffs) / len(diffs)) / 3.0)
-
-    non_blank = sum(non_blank_scores) / len(non_blank_scores)
-    margin = sum(margin_scores) / len(margin_scores)
-    contrast = sum(contrast_scores) / len(contrast_scores)
-    duration_ok = 1.0 if 2.0 <= dur <= 45.0 else (0.6 if dur > 0.5 else 0.0)
-    telemetry_score = round(0.30 * non_blank + 0.25 * margin + 0.20 * contrast + 0.15 * motion_score + 0.10 * duration_ok, 4)
-    emit({
-        "rendered": True,
-        "duration_seconds": round(dur, 3),
-        "frames_sampled": len(arrays),
-        "non_blank": round(non_blank, 4),
-        "margin_safety": round(margin, 4),
-        "contrast": round(contrast, 4),
-        "temporal_motion": round(motion_score, 4),
-        "telemetry_score": telemetry_score,
-    })
-
-if __name__ == "__main__":
-    main()
-'''
+def load_probe_script() -> str:
+    """Return the source of the in-sandbox probe shipped with this package."""
+    return resources.files("m2m_openai_math").joinpath("render_probe.py").read_text(encoding="utf-8")
 
 
 @dataclass
@@ -146,34 +54,71 @@ class SandboxRenderResult:
     visual_telemetry_score: float = 0.0
     combined_score: float = 0.0
     infra_error: bool = False
+    retryable: bool = True
     error: str = ""
     details: dict[str, Any] = field(default_factory=dict)
 
 
-def parse_probe_stdout(stdout: str) -> dict[str, Any] | None:
-    pattern = re.escape(_PROBE_MARKER_START) + r"(.*?)" + re.escape(_PROBE_MARKER_END)
-    m = re.search(pattern, stdout or "", flags=re.DOTALL)
-    if not m:
+def parse_probe_stdout(stdout: str, nonce: str) -> dict[str, Any] | None:
+    """Return the probe result for this rollout's nonce.
+
+    Returns None when no block with the nonce is present (infra failure). Returns a
+    `{"rendered": False, "error": "probe_output_tampered"}` result when more than one
+    block carries the nonce, or the block is not valid JSON.
+    """
+    if not nonce:
         return None
+    start = f"{_PROBE_MARKER_PREFIX}:{nonce}>>>"
+    pattern = re.escape(start) + r"(.*?)" + re.escape(_PROBE_MARKER_END)
+    blocks = re.findall(pattern, stdout or "", flags=re.DOTALL)
+    if not blocks:
+        return None
+    if len(blocks) != 1:
+        return {"rendered": False, "error": TAMPERED_ERROR}
     try:
-        obj = json.loads(m.group(1))
-        return obj if isinstance(obj, dict) else None
+        obj = json.loads(blocks[0])
     except json.JSONDecodeError:
-        return None
+        return {"rendered": False, "error": TAMPERED_ERROR}
+    if not isinstance(obj, dict):
+        return {"rendered": False, "error": TAMPERED_ERROR}
+    return obj
 
 
-def _build_atomic_command(source_code: str, scene_class: str, probe_timeout: int) -> str:
-    """Build ONE atomic shell command that writes `scene.py` and runs baked `/opt/m2m/probe.py`."""
+def new_probe_nonce() -> str:
+    return secrets.token_hex(16)
+
+
+def _build_atomic_command(source_code: str, scene_class: str, probe_timeout: int, nonce: str) -> str:
+    """Build ONE atomic shell command that writes `scene.py` and the probe, then runs the probe.
+
+    The probe always comes from this package (not the copy baked in the image), so
+    a grader fix takes effect without an image rebuild.
+    """
     safe_cls = re.sub(r"[^A-Za-z0-9_]", "", scene_class) or "Scene"
+    safe_nonce = re.sub(r"[^A-Za-z0-9]", "", nonce)
     src_b64 = base64.b64encode(source_code.encode("utf-8")).decode("ascii")
-    probe_b64 = base64.b64encode(_FALLBACK_PROBE_SCRIPT.encode("utf-8")).decode("ascii")
+    probe_b64 = base64.b64encode(load_probe_script().encode("utf-8")).decode("ascii")
     return (
+        # First line of stdout, printed before any untrusted code runs: the user the probe
+        # runs as. Only a root probe can drop the scene to an unprivileged user.
+        "printf 'M2M_SANDBOX_EUID=%s\\n' \"$(id -u)\" && "
         "mkdir -p /tmp/m2m_work/media /tmp/m2m_work/frames && "
         f"printf '%s' '{src_b64}' | base64 -d > /tmp/m2m_work/scene.py && "
-        f"if [ -f /opt/m2m/probe.py ]; then PROBE=/opt/m2m/probe.py; "
-        f"else printf '%s' '{probe_b64}' | base64 -d > /tmp/m2m_work/probe.py && PROBE=/tmp/m2m_work/probe.py; fi && "
-        f"python3 \"$PROBE\" /tmp/m2m_work/scene.py {safe_cls} {probe_timeout}"
+        f"printf '%s' '{probe_b64}' | base64 -d > /tmp/m2m_work/m2m_probe.py && "
+        "chmod 0644 /tmp/m2m_work/scene.py /tmp/m2m_work/m2m_probe.py && "
+        f"{_NONCE_ENV}={safe_nonce} python3 /tmp/m2m_work/m2m_probe.py /tmp/m2m_work/scene.py {safe_cls} {probe_timeout}"
     )
+
+
+def sandbox_euid(stdout: str) -> int | None:
+    """Read the euid line that the command prints before the scene runs."""
+    first = (stdout or "").lstrip("\n").split("\n", 1)[0].strip()
+    m = re.fullmatch(r"M2M_SANDBOX_EUID=(\d+)", first)
+    return int(m.group(1)) if m else None
+
+
+def _allow_unisolated() -> bool:
+    return os.environ.get(_ALLOW_UNISOLATED_ENV, "").strip().lower() in {"1", "true", "yes"}
 
 
 async def _run_single_attempt(
@@ -206,7 +151,8 @@ async def _run_single_attempt(
             await client.wait_for_creation(sandbox_id)
 
         probe_timeout = max(30, int(timeout_seconds) - 10)
-        cmd = _build_atomic_command(source_code, scene_class, probe_timeout)
+        nonce = new_probe_nonce()
+        cmd = _build_atomic_command(source_code, scene_class, probe_timeout, nonce)
         res = await client.execute_command(
             sandbox_id,
             command=cmd,
@@ -215,13 +161,35 @@ async def _run_single_attempt(
         )
         stdout = str(getattr(res, "stdout", "") or "")
         stderr = str(getattr(res, "stderr", "") or "")
-        parsed = parse_probe_stdout(stdout)
+        parsed = parse_probe_stdout(stdout, nonce)
         if not parsed:
             return SandboxRenderResult(
                 attempted=True,
                 rendered=False,
                 infra_error=True,
                 error=f"probe_no_json:{(stderr or stdout)[-450:]}",
+            )
+
+        if parsed.get("error") == TAMPERED_ERROR:
+            return SandboxRenderResult(
+                attempted=True,
+                rendered=False,
+                combined_score=0.0,
+                error=TAMPERED_ERROR,
+                details=parsed,
+            )
+
+        isolated = sandbox_euid(stdout) == 0 and parsed.get("isolated") is True
+        if parsed.get("rendered") and not isolated and not _allow_unisolated():
+            # Without isolation the scene can forge the probe's output, so the result
+            # cannot be trusted. Report it as a sandbox setup problem, not a render.
+            return SandboxRenderResult(
+                attempted=True,
+                rendered=False,
+                infra_error=True,
+                retryable=False,
+                error=UNISOLATED_ERROR,
+                details=parsed,
             )
 
         if not parsed.get("rendered"):
@@ -300,7 +268,7 @@ async def render_and_probe_in_sandbox(
                 timeout_seconds=timeout_seconds,
             )
             last_res = res
-            if not res.infra_error or attempt >= max_infra_retries:
+            if not res.infra_error or not res.retryable or attempt >= max_infra_retries:
                 return res
             await asyncio.sleep(2.0 * (attempt + 1))
         return last_res or SandboxRenderResult(attempted=True, rendered=False, infra_error=True, error="no_attempts")
