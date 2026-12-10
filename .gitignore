@@ -35,6 +35,7 @@ artifacts/
 !docs/showcase/assets/*.gif
 # Pinned tools that studio doctor uses (Blender portable build, ant CLI)
 tools/
+!src/fable/tools/
 # Written by `ant apply`: holds account, workspace and resource ids
 environments/studio/claude-lock.json
 *.png
