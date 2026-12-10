@@ -667,15 +667,15 @@ Instead of splitting reasoning across six sequential JSON-handoff stages, `math-
 
 ## Base 12 Computer: From a Notebook Sketch
 
-[![Highlights from the film: twelve labelled modules on a circle, all 66 wires and the count C(12,2) = 66, a camera zoom into the 66, the graph folding onto the twelve corners of an icosahedron, the split 66 = 30 + 30 + 6 in three colours, a pulse counting 0 to B in base twelve, and the flat sketch again with 144 in base ten = 100 in base twelve.](docs/assets/base12-computer/base12-computer-journey.gif)](docs/assets/base12-computer/base12-computer-journey.mp4)
+[![Highlights from the film: twelve labelled modules on a circle, all 66 wires and the count C(12,2) = 66, a camera zoom into the 66, the graph folding onto the twelve corners of an icosahedron, the split 66 = 30 + 30 + 6 in three colours, a pulse counting 0 to B in base twelve, and the flat sketch again with 144 in base ten = 100 in base twelve.](../docs/assets/base12-computer/base12-computer-journey.gif)](../docs/assets/base12-computer/base12-computer-journey.mp4)
 
-[Watch the complete film (104 s, 720p30)](docs/assets/base12-computer/base12-computer-journey.mp4) Â·
-[Read the generated scene](docs/assets/base12-computer/src/base12_computer_journey.py)
+[Watch the complete film (104 s, 720p30)](../docs/assets/base12-computer/base12-computer-journey.mp4) Â·
+[Read the generated scene](../docs/assets/base12-computer/src/base12_computer_journey.py)
 
 A 104-second film made from one photograph of a pencil drawing.
 The drawing is a page of a notebook with the title "Base 12 Computer": twelve modules on a circle, and a line from each module to every other module.
 
-<img src="docs/assets/base12-computer/sketch.jpg" alt="Photograph of a notebook page with the title Base 12 Computer. A pencil circle has twelve points with the labels clock, clock, counter, input, input, Decoder, Decoder, 12V amp, Display, counter, output, output. Straight lines join every point to every other point." width="520" />
+<img src="../docs/assets/base12-computer/sketch.jpg" alt="Photograph of a notebook page with the title Base 12 Computer. A pencil circle has twelve points with the labels clock, clock, counter, input, input, Decoder, Decoder, 12V amp, Display, counter, output, output. Straight lines join every point to every other point." width="520" />
 
 **The only input was the drawing.**
 No person wrote a film brief, a list of formulas or a scene description.
@@ -691,7 +691,7 @@ How it was made:
 
 ## Every Dial Has a Loose Switch
 
-![Highlights from the film: the n-bit cube, the polynomial 0.1 + 0.55x1 + 0.2x2x4 + 0.1x3, a quantum look as a fan over many bits, influence bars for the four bits, the decision tree whose depth stays polynomial, and the constant c = 8âˆš15/(125Ï€â´) â‰ˆ 0.002545.](docs/assets/loose-switch/loose-switch-journey.gif)
+![Highlights from the film: the n-bit cube, the polynomial 0.1 + 0.55x1 + 0.2x2x4 + 0.1x3, a quantum look as a fan over many bits, influence bars for the four bits, the decision tree whose depth stays polynomial, and the constant c = 8âˆš15/(125Ï€â´) â‰ˆ 0.002545.](../docs/assets/loose-switch/loose-switch-journey.gif)
 
 A 10-minute film about the proof of the Aaronsonâ€“Ambainis conjecture, made by the Mythos chain in this repo.
 The conjecture asked whether a quantum computer can be exponentially faster than an ordinary one on random inputs.
@@ -707,14 +707,14 @@ How it was made:
 
 Twelve frames, one every 50 seconds:
 
-![Contact sheet of twelve frames: the headline "We will count only one thing: how many times you look", the 4-cube with 32 edges, the dial reading 0.2 at one corner, deg p â‰¤ 2T, Var(p) â‰¥ Îµ, flipping bit 2 on the cube, influence as the squared jump (0.55)Â², the pair term g(x2, x4) = 0.2x2x4, the influence bound, "The guarantee now exists, with an explicit floor", the comparison with c â‰ˆ 0.00254, and the closing line.](docs/assets/loose-switch/contact-sheet.png)
+![Contact sheet of twelve frames: the headline "We will count only one thing: how many times you look", the 4-cube with 32 edges, the dial reading 0.2 at one corner, deg p â‰¤ 2T, Var(p) â‰¥ Îµ, flipping bit 2 on the cube, influence as the squared jump (0.55)Â², the pair term g(x2, x4) = 0.2x2x4, the influence bound, "The guarantee now exists, with an explicit floor", the comparison with c â‰ˆ 0.00254, and the closing line.](../docs/assets/loose-switch/contact-sheet.png)
 
 ## Fable 5.2 Learns Manim
 
-![Title image "Fable 5.2 Learns Manim". On the right, a 3D drawing of the Hopf fibration: linked circles in coral, blue and gold wrap a coral torus, with a vertical axis through the middle. Below the title, the formula h(z1, z2) = (2 z1 conj(z2), |z1|^2 - |z2|^2), h: S^3 -> S^2.](docs/assets/fable-5-2/hero.png)
+![Title image "Fable 5.2 Learns Manim". On the right, a 3D drawing of the Hopf fibration: linked circles in coral, blue and gold wrap a coral torus, with a vertical axis through the middle. Below the title, the formula h(z1, z2) = (2 z1 conj(z2), |z1|^2 - |z2|^2), h: S^3 -> S^2.](../docs/assets/fable-5-2/hero.png)
 
 Claude Fable 5.2 wrote this week's changes to the Mythos chain, and the images in this section.
-The title image is a still from a Manim `ThreeDScene` that the model wrote: [`docs/assets/fable-5-2/src/hero.py`](docs/assets/fable-5-2/src/hero.py).
+The title image is a still from a Manim `ThreeDScene` that the model wrote: [`docs/assets/fable-5-2/src/hero.py`](../docs/assets/fable-5-2/src/hero.py).
 The chain itself calls the model set in `M2M_MODEL` (default `claude-fable-5-2`).
 
 ### What changed in the chain
@@ -732,7 +732,7 @@ The run manifest records three fields under `status`:
 Before this commit, a crashed run looked the same on disk as a run in progress.
 Now it is recorded as failed, with the step that failed.
 
-![Diagram of the lifecycles in src/mythos/lifecycle.py. Job status: queued to running, running to completed or failed, queued to failed. Run stage: the ten step names from intent to repair. Run outcome: the seven values and what each means. Before and after: a crashed run's manifest.json, first without and then with the fields run, stage, outcome, error and failed_utc.](docs/assets/fable-5-2/lifecycle.png)
+![Diagram of the lifecycles in src/mythos/lifecycle.py. Job status: queued to running, running to completed or failed, queued to failed. Run stage: the ten step names from intent to repair. Run outcome: the seven values and what each means. Before and after: a crashed run's manifest.json, first without and then with the fields run, stage, outcome, error and failed_utc.](../docs/assets/fable-5-2/lifecycle.png)
 
 **`9e154fd`: `serve-mcp` runs the Mythos chain and returns the Mythos job.**
 `src/mythos/mcp_server.py` is now an MCP server over the Mythos service.
@@ -742,10 +742,10 @@ A `completed` job can still have the outcome `render_failed`, so read `outcome` 
 The Grok chain has its own server: `math-to-manim-grok serve-mcp`.
 No silo imports another silo (`tests/test_silo_boundaries.py`).
 
-![Diagram of the Mythos MCP server. Left: the seven tool names, each with one line on what it does. Right: the order of calls (m2m_create_animation, then m2m_get_job until done, then m2m_get_scene_code), one real job record with status "running", stage "math-director" and outcome null, and a table of status, stage and outcome for a running job, a finished offline run and a failed run.](docs/assets/fable-5-2/mcp.png)
+![Diagram of the Mythos MCP server. Left: the seven tool names, each with one line on what it does. Right: the order of calls (m2m_create_animation, then m2m_get_job until done, then m2m_get_scene_code), one real job record with status "running", stage "math-director" and outcome null, and a table of status, stage and outcome for a running job, a finished offline run and a failed run.](../docs/assets/fable-5-2/mcp.png)
 
 The job records in both diagrams are real output.
-[`capture_job_records.py`](docs/assets/fable-5-2/src/capture_job_records.py) calls the MCP tool functions with a stub model backend that stops at the fourth stage.
+[`capture_job_records.py`](../docs/assets/fable-5-2/src/capture_job_records.py) calls the MCP tool functions with a stub model backend that stops at the fourth stage.
 
 ### How it works now
 
@@ -753,7 +753,7 @@ The chain has six reasoning stages. Each stage writes one JSON file into the run
 Then `codegen` writes the Manim scene, `verify` checks it, and `render` runs Manim.
 If a check or a render fails, `repair` asks the model to rewrite the scene file. The default limit is 3 repairs.
 
-![Diagram of the Mythos chain. Left: the six reasoning stages and the file each writes: intent (01_intent.json), cartographer (02_knowledge_map.json), curriculum (03_curriculum.json), math-director (04_math_dossier.json), cinematographer (05_shot_list.json), scene-composer (06_scene_spec.json). Right: codegen writes mythos_scene.py, verify writes validation.json, render writes a log; a failed check or render goes to repair, which sends a new file back to verify, at most 3 rounds by default; the run ends and manifest.json records status.run and status.outcome.](docs/assets/fable-5-2/chain.png)
+![Diagram of the Mythos chain. Left: the six reasoning stages and the file each writes: intent (01_intent.json), cartographer (02_knowledge_map.json), curriculum (03_curriculum.json), math-director (04_math_dossier.json), cinematographer (05_shot_list.json), scene-composer (06_scene_spec.json). Right: codegen writes mythos_scene.py, verify writes validation.json, render writes a log; a failed check or render goes to repair, which sends a new file back to verify, at most 3 rounds by default; the run ends and manifest.json records status.run and status.outcome.](../docs/assets/fable-5-2/chain.png)
 
 Run the chain without a model, to test the setup:
 
@@ -797,13 +797,13 @@ Surfaces and curves in a SceneSpec are expressions such as `0.3 * (x**2 - y**2)`
 
 Two films made this way, with no manual step between the question and the MP4:
 
-**Altermagnetism** (37 s, 7 shots). [Watch the film](docs/showcase/assets/studio-altermagnetism.mp4).
+**Altermagnetism** (37 s, 7 shots). [Watch the film](../docs/showcase/assets/studio-altermagnetism.mp4).
 
-![Contact sheet of the altermagnetism film, seven shots. A title card; a crystal of coral atoms with spin arrows up and blue atoms with spin arrows down, under the equation M = m_A + m_B = 0; a text card on the ordinary antiferromagnet; a top view where gold neighbour atoms lie along x around coral atoms and along y around blue atoms; two crossing bowl-shaped energy surfaces under E_up(k) = E_down(Rk); a saddle surface with two coral lobes, two blue lobes and white diagonal zero lines under E_up(k) - E_down(k) proportional to k_x^2 - k_y^2; a closing card.](docs/assets/fable-5-2/studio-altermagnetism-contact-sheet.png)
+![Contact sheet of the altermagnetism film, seven shots. A title card; a crystal of coral atoms with spin arrows up and blue atoms with spin arrows down, under the equation M = m_A + m_B = 0; a text card on the ordinary antiferromagnet; a top view where gold neighbour atoms lie along x around coral atoms and along y around blue atoms; two crossing bowl-shaped energy surfaces under E_up(k) = E_down(Rk); a saddle surface with two coral lobes, two blue lobes and white diagonal zero lines under E_up(k) - E_down(k) proportional to k_x^2 - k_y^2; a closing card.](../docs/assets/fable-5-2/studio-altermagnetism-contact-sheet.png)
 
-**The unit distance conjecture is false** (39 s, 8 shots). [Watch the film](docs/showcase/assets/studio-unit-distance.mp4). The subject is the [disproof that OpenAI announced on May 20, 2026](https://openai.com/index/model-disproves-discrete-geometry-conjecture/). The facts were given to the pipeline inside the question.
+**The unit distance conjecture is false** (39 s, 8 shots). [Watch the film](../docs/showcase/assets/studio-unit-distance.mp4). The subject is the [disproof that OpenAI announced on May 20, 2026](https://openai.com/index/model-disproves-discrete-geometry-conjecture/). The facts were given to the pipeline inside the question.
 
-![Contact sheet of the unit distance film, eight shots. A card that defines u(n); a tilted square grid of blue points with a circle and twelve white arrows from the centre to grid points at distance one; a card with the grid lower bound and the conjecture; a card with the upper bound O(n^(4/3)); the grid again with one coral arrow under |(a+bi)-(c+di)| = 1; a schematic with many more arrows from one centre; a card on why the number fields exist; a closing card with u(n) >= n^(1+delta).](docs/assets/fable-5-2/studio-unit-distance-contact-sheet.png)
+![Contact sheet of the unit distance film, eight shots. A card that defines u(n); a tilted square grid of blue points with a circle and twelve white arrows from the centre to grid points at distance one; a card with the grid lower bound and the conjecture; a card with the upper bound O(n^(4/3)); the grid again with one coral arrow under |(a+bi)-(c+di)| = 1; a schematic with many more arrows from one centre; a card on why the number fields exist; a closing card with u(n) >= n^(1+delta).](../docs/assets/fable-5-2/studio-unit-distance-contact-sheet.png)
 
 Known limits of these two films:
 
@@ -819,7 +819,7 @@ Also built and tested:
 - `SceneSpec` is one typed scene description. `src/studio/spec/convert.py` holds the conversions between engine conventions: colour, axes and cameras.
 - `math-to-manim-studio compare src/studio/examples/lattice.json --shot lattice` renders one shot with Manim and with Blender EEVEE from the same camera.
 
-![One SceneSpec shot rendered twice from the same camera. Left: Manim. Right: Blender EEVEE. Both show the same 18 atoms in two colours, coral with spin arrows up and blue with spin arrows down, at the same positions in the frame.](docs/assets/fable-5-2/studio-engines.png)
+![One SceneSpec shot rendered twice from the same camera. Left: Manim. Right: Blender EEVEE. Both show the same 18 atoms in two colours, coral with spin arrows up and blue with spin arrows down, at the same positions in the frame.](../docs/assets/fable-5-2/studio-engines.png)
 
 The two engines shade the atoms differently. The positions agree, because both draw the same compiled shot and the camera values come from one function.
 
@@ -833,7 +833,7 @@ Still planned:
 
 The agents run on the Claude Agent SDK on the user's PC. Blender EEVEE also runs there.
 
-![Diagram marked "Planned", drawn with dashed outlines. Nine agents each write one typed file. One SceneSpec feeds three engines: Manim, Blender and three.js. Manim and Blender shots become an MP4 film; three.js becomes an interactive web page. For each shot: build, measure, review, then shot done, with a repair path from review back to build of at most 3 rounds.](docs/assets/fable-5-2/studio-planned.png)
+![Diagram marked "Planned", drawn with dashed outlines. Nine agents each write one typed file. One SceneSpec feeds three engines: Manim, Blender and three.js. Manim and Blender shots become an MP4 film; three.js becomes an interactive web page. For each shot: build, measure, review, then shot done, with a repair path from review back to build of at most 3 rounds.](../docs/assets/fable-5-2/studio-planned.png)
 
 ## Chapters in production
 
@@ -841,7 +841,7 @@ The agents run on the Claude Agent SDK on the user's PC. Blender EEVEE also runs
 2. **The Exponential Time Hypothesis is false**
 3. **Existence of quantum chromodynamics and completions of the Standard Model**
 
-[Production brief](papers/three-frontiers/README.md) | [Production request](papers/three-frontiers/prompt.txt)
+[Production brief](../papers/three-frontiers/README.md) | [Production request](../papers/three-frontiers/prompt.txt)
 
 The film retains these exact original titles. Static full-screen explanations alternate with 3D exploration, LaTeX, rotations and zooms. GPT-6 Astra is the author/auditor model; orchestration and Manim rendering run on the local Windows workstation, with no four-minute ceiling.
 
@@ -851,13 +851,13 @@ The film retains these exact original titles. Static full-screen explanations al
 
 ## New Film (Argon Google Agent SDK): From Score SDEs to One-Step Consistency
 
-[![Continuous-time Score SDEs, the Probability Flow ODE, and OpenAI Consistency Models rendered in 3D](docs/showcase/assets/score-sde-consistency.gif)](docs/showcase/assets/score-sde-consistency.mp4)
+[![Continuous-time Score SDEs, the Probability Flow ODE, and OpenAI Consistency Models rendered in 3D](../docs/showcase/assets/score-sde-consistency.gif)](../docs/showcase/assets/score-sde-consistency.mp4)
 
-[Watch the complete `.mp4` (70.4 s, 720p30)](docs/showcase/assets/score-sde-consistency.mp4) Â·
-[View the contact sheet](docs/showcase/assets/score-sde-consistency-contact-sheet.png) Â·
-[Inspect the Manim source](examples/argon/score_sde_consistency.py) Â·
-[Read the 6-stage Argon ADK production record](docs/showcase/score-sde-consistency/README.md) Â·
-[Production request](docs/prompts/score-sde-consistency.md)
+[Watch the complete `.mp4` (70.4 s, 720p30)](../docs/showcase/assets/score-sde-consistency.mp4) Â·
+[View the contact sheet](../docs/showcase/assets/score-sde-consistency-contact-sheet.png) Â·
+[Inspect the Manim source](../examples/argon/score_sde_consistency.py) Â·
+[Read the 6-stage Argon ADK production record](../docs/showcase/score-sde-consistency/README.md) Â·
+[Production request](../docs/prompts/score-sde-consistency.md)
 
 A sharp bimodal data distribution $p_0(x)=\tfrac12\mathcal{N}(-\mu_0,\sigma_0^2)+\tfrac12\mathcal{N}(+\mu_0,\sigma_0^2)$ melts under the variance-exploding ItÃ´ forward SDE $\mathrm{d}x=\sqrt{2t}\,\mathrm{d}w_t$, merging its two modes at the exact bifurcation time $t^*=\sqrt{\mu_0^2-\sigma_0^2}\approx 1.969$. The score vector field $\nabla_x\log p_t(x)=\bigl(\mu_0\tanh(\mu_0 x/v(t))-x\bigr)/v(t)$ and Tweedie's MMSE denoiser $D(x,t)=x+t^2\nabla_x\log p_t(x)$ point back uphill toward the clean modes. Stripping away half the score drift removes the Brownian jitter to yield the deterministic **Probability Flow ODE** $\mathrm{d}x/\mathrm{d}t=-t\,\nabla_x\log p_t(x)$ with identical marginals $p_t(x)$, and **OpenAI Consistency Models** (Song, Dhariwal, Chen, & Sutskever, ICML 2023) learn the boundary-enforced flow map $f_\theta(x_t,t)=c_{\text{skip}}(t)\,x_t+c_{\text{out}}(t)\,F_\theta(x_t,t)=x_\varepsilon$ so every point along an ODE trajectory leaps to the clean manifold in **1 NFE**.
 
@@ -867,11 +867,11 @@ $$
 
 ### How the Argon Google Agent SDK (`google-adk`) pipeline built this film
 
-The [`argon/`](src/argon/) package ports the six-stage Math-To-Manim reasoning chain to the **Google Agent Development Kit (`google-adk`)** and **`google-genai` SDK** (`gemini-4-argon` / `ArgonClient`):
+The [`argon/`](../src/argon/) package ports the six-stage Math-To-Manim reasoning chain to the **Google Agent Development Kit (`google-adk`)** and **`google-genai` SDK** (`gemini-4-argon` / `ArgonClient`):
 
 1. **Six `LlmAgent` specialists** (`argon_intent`, `argon_cartographer`, `argon_curriculum`, `argon_math_director`, `argon_cinematographer`, `argon_composer`) each run as its own `LlmAgent` through an `InMemoryRunner`, one stage at a time.
 2. **ADK FunctionTools**: `execute_math_check` verifies algebraic identities, bifurcation thresholds, and skip-connection boundary conditions in a sandboxed AST NumPy evaluator during stage 4; `verify_scene` checks AST syntax, banned imports, and `ThreeDScene` camera discipline (`set_camera_orientation` / `move_camera`) during stage 6.
-3. **Strict contract validation & reproducible operator harness**: [`scripts/operate_argon_chain.py`](scripts/operate_argon_chain.py) validates all six JSON artifacts (`01_intent.json` through `06_scene_spec.json`), runs the ADK tools, renders the 3D scene via Manim, and writes a versioned `manifest.json` under `runs/argon/`.
+3. **Strict contract validation & reproducible operator harness**: [`scripts/operate_argon_chain.py`](../scripts/operate_argon_chain.py) validates all six JSON artifacts (`01_intent.json` through `06_scene_spec.json`), runs the ADK tools, renders the 3D scene via Manim, and writes a versioned `manifest.json` under `runs/argon/`.
 
 ```bash
 pip install -e ".[argon,dev,render]"
@@ -881,14 +881,14 @@ python scripts/operate_argon_chain.py docs/showcase/score-sde-consistency --rend
 
 ---
 
-<a href="docs/showcase/README.md">
+<a href="../docs/showcase/README.md">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/assets/showcase-collage-poster.png" />
-    <img src="docs/showcase/assets/showcase-collage.gif" alt="Six animated examples: Morse theory, the box diagonal, Hopf fibers, parallel transport, polyhedral geometry, and minimal surfaces" width="100%" />
+    <img src="../docs/showcase/assets/showcase-collage.gif" alt="Six animated examples: Morse theory, the box diagonal, Hopf fibers, parallel transport, polyhedral geometry, and minimal surfaces" width="100%" />
   </picture>
 </a>
 
-*Six real renders from the Astra Morse film and the existing showcase. [Explore the films â†’](docs/showcase/README.md)*
+*Six real renders from the Astra Morse film and the existing showcase. [Explore the films â†’](../docs/showcase/README.md)*
 
 ### A question becomes a mathematical world you can move through.
 
@@ -905,9 +905,9 @@ Strict gates remain available with `--review-mode gated`.
 Use `--review-mode off` to skip Jev and its credential requirement while keeping
 independent Astra audits. These runs are labeled `astra_only`.
 `math-to-manim serve-mcp` now exposes this same Astra chain over MCP.
-The [Astra bundle pathway](docs/ASTRA_BUNDLE.md) distributes the installable
+The [Astra bundle pathway](../docs/ASTRA_BUNDLE.md) distributes the installable
 package, locked Codex runtime, completed Quasi-Riemann film and its evidence.
-The [OpenAI mathematics in 3D series](papers/README.md) starts with the Mahler
+The [OpenAI mathematics in 3D series](../papers/README.md) starts with the Mahler
 pilot, *The Shape and Its Shadow*: a completed three-minute cloud render with
 independent Astra review of its source and 23 actual frames.
 Its completed flagship is the Quasi-Riemann film,
@@ -929,8 +929,8 @@ allowed. The film explains how the paper's two estimates lead to a
 holomorphic continuation of the reciprocal. The full Riemann hypothesis
 remains open in the source.
 
-[Explore the series and proposed episodes](papers/README.md) Â·
-[Read the source dossier](papers/quasi-riemann/source-context.md) Â·
+[Explore the series and proposed episodes](../papers/README.md) Â·
+[Read the source dossier](../papers/quasi-riemann/source-context.md) Â·
 [Cloud film jobs](https://github.com/HarleyCoops/Math-To-Manim/actions/workflows/quasi-riemann-film.yml)
 
 To finish an existing scene without spending additional model credits:
@@ -944,7 +944,7 @@ the animation segments, then extracts review frames. Output is marked
 `not_reviewed`, not Jev-approved; previous review records remain unchanged.
 
 [Run the chain](#installation) Â· [How jev works](#astra-and-jev) Â·
-[Creation story](#the-morning-of-january-20-2025) Â· [Older films](docs/showcase/README.md)
+[Creation story](#the-morning-of-january-20-2025) Â· [Older films](../docs/showcase/README.md)
 
 ## OpenAI Mathematics in 3D: A Frontier for the Zeros
 
@@ -957,12 +957,12 @@ each step and the strict 7/8 frontier kept visible.
 audits are retained. The saved scene was rendered with zero model calls and
 retains `not_reviewed` status; Jev was off.
 
-[![The numerical zeta landscape and the manuscript's zero-free frontier](docs/assets/quasi-riemann-film-poster.png)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/quasi-riemann-film-2026-10-07/quasi-riemann-720p.mp4)
+[![The numerical zeta landscape and the manuscript's zero-free frontier](../docs/assets/quasi-riemann-film-poster.png)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/quasi-riemann-film-2026-10-07/quasi-riemann-720p.mp4)
 
 [Watch the complete film](https://github.com/HarleyCoops/Math-To-Manim/releases/download/quasi-riemann-film-2026-10-07/quasi-riemann-720p.mp4) Â·
 [Get the Astra bundle](https://github.com/HarleyCoops/Math-To-Manim/releases/tag/v2.0.0) Â·
-[View the rendered frames](docs/assets/quasi-riemann-film-contact-sheet.png) Â·
-[Read the episode and scope](papers/quasi-riemann/README.md)
+[View the rendered frames](../docs/assets/quasi-riemann-film-contact-sheet.png) Â·
+[Read the episode and scope](../papers/quasi-riemann/README.md)
 
 The film illustrates the manuscript's reported result. The full Riemann
 hypothesis remains open; this project has not independently verified the
@@ -978,12 +978,12 @@ argument, flying into the LaTeX terms before returning to the full inequality.
 **179.8 seconds, rendered on GitHub Actions at 720p/30 fps.** Codex SDK / GPT-6
 Astra authoring and evidence audits; Jev explicitly off for this pilot.
 
-[![An isolated gold tetrahedron explains the octahedron's exact volume](docs/showcase/assets/mahler-film.gif)](docs/showcase/assets/mahler-film.mp4)
+[![An isolated gold tetrahedron explains the octahedron's exact volume](../docs/showcase/assets/mahler-film.gif)](../docs/showcase/assets/mahler-film.mp4)
 
-[Watch the complete movie](docs/showcase/assets/mahler-film.mp4) Â·
-[See the rendered frames](docs/showcase/assets/mahler-contact-sheet.png) Â·
-[Read the episode and review scope](papers/mahler/README.md) Â·
-[Inspect the scene](papers/mahler/scene.py)
+[Watch the complete movie](../docs/showcase/assets/mahler-film.mp4) Â·
+[See the rendered frames](../docs/showcase/assets/mahler-contact-sheet.png) Â·
+[Read the episode and review scope](../papers/mahler/README.md) Â·
+[Inspect the scene](../papers/mahler/scene.py)
 
 The all-dimensional theorem and reported formalization are attributed manuscript
 claims. The film explains the route; it does not independently validate the proof.
@@ -1005,13 +1005,13 @@ Earth's circle tilts 0.96Â°; Halley's comet's tilts 75.3Â°.
 
 **166 seconds, rendered at 1080p and 60 fps.**
 
-[![Velocity circles lift onto a glass sphere and become great circles hinged on two gold points](docs/showcase/assets/every-orbit-great-circle.gif)](docs/showcase/assets/every-orbit-great-circle.mp4)
+[![Velocity circles lift onto a glass sphere and become great circles hinged on two gold points](../docs/showcase/assets/every-orbit-great-circle.gif)](../docs/showcase/assets/every-orbit-great-circle.mp4)
 
-[Watch the full movie](docs/showcase/assets/every-orbit-great-circle.mp4) Â·
-[View the contact sheet](docs/showcase/assets/every-orbit-great-circle-contact-sheet.png) Â·
-[Inspect the Manim source](examples/mythos/every_orbit_great_circle.py) Â·
-[Read the production record](docs/showcase/every-orbit-great-circle/README.md) Â·
-[Production request](docs/prompts/every-orbit-great-circle.md)
+[Watch the full movie](../docs/showcase/assets/every-orbit-great-circle.mp4) Â·
+[View the contact sheet](../docs/showcase/assets/every-orbit-great-circle-contact-sheet.png) Â·
+[Inspect the Manim source](../examples/mythos/every_orbit_great_circle.py) Â·
+[Read the production record](../docs/showcase/every-orbit-great-circle/README.md) Â·
+[Production request](../docs/prompts/every-orbit-great-circle.md)
 
 ### How it was made
 
@@ -1022,7 +1022,7 @@ charter, the previous stage's JSON and the Cinematic Charter. The session
 answered every prompt and then wrote the Manim scene. The harness's own checks
 judged each answer: `validate_stage_artifact`, the versioned run manifest and
 the static scene checks (AST, LaTeX fragments and charter lint).
-[`scripts/operate_mythos_chain.py`](scripts/operate_mythos_chain.py)
+[`scripts/operate_mythos_chain.py`](../scripts/operate_mythos_chain.py)
 runs the chain this way for any operator. It writes the next stage's exact
 prompt, waits for the reply, validates it and records the run.
 
@@ -1032,7 +1032,7 @@ gained a 3Ã— dive into Î±, and a right triangle now shows why
 $R^2=d^2+p_0^2$. Three defects that only appear at 1080p were fixed: seams in
 the rings, banding in the glows and faceted highlights. The six stage artifacts
 are unchanged; each revision and the frame that prompted it is logged in
-[`08_review.json`](docs/showcase/every-orbit-great-circle/08_review.json).
+[`08_review.json`](../docs/showcase/every-orbit-great-circle/08_review.json).
 
 **The lighting is computed in the scene.** Manim's built-in shading is off.
 Every frame, the glass sphere's 2,592 faces get key light, a soft sheen and a
@@ -1043,7 +1043,7 @@ the glass veils the far half. Planets move by Kepler's equation, so they speed
 up near the star and slow down far from it.
 
 **The numbers are tested.**
-[`tests/test_every_orbit_great_circle.py`](tests/test_every_orbit_great_circle.py)
+[`tests/test_every_orbit_great_circle.py`](../tests/test_every_orbit_great_circle.py)
 checks Kepler timing, the velocity circle, equal energy across the family, the
 two shared points, the lift to great circles and every angle quoted on screen.
 The film was rendered with Manim in parallel animation ranges and joined
@@ -1067,13 +1067,13 @@ below the scanning plane; it is not a volume of water.
 
 **The complete 98-second movie is rendered and stitched at 720p, 30 fps.**
 
-[![Morse theory on a torus â€” selected moments](docs/showcase/assets/astra-morse-torus.gif)](docs/showcase/assets/astra-morse-torus.mp4)
+[![Morse theory on a torus â€” selected moments](../docs/showcase/assets/astra-morse-torus.gif)](../docs/showcase/assets/astra-morse-torus.mp4)
 
-[Watch the full movie](docs/showcase/assets/astra-morse-torus.mp4) Â·
-[View the contact sheet](docs/showcase/assets/astra-morse-torus-contact-sheet.png) Â·
-[Inspect the Manim source](examples/astra/morse_torus.py) Â·
-[Read the production record](docs/showcase/astra-morse-torus/README.md) Â·
-[Production request](docs/prompts/astra-morse-torus.md)
+[Watch the full movie](../docs/showcase/assets/astra-morse-torus.mp4) Â·
+[View the contact sheet](../docs/showcase/assets/astra-morse-torus-contact-sheet.png) Â·
+[Inspect the Manim source](../examples/astra/morse_torus.py) Â·
+[Read the production record](../docs/showcase/astra-morse-torus/README.md) Â·
+[Production request](../docs/prompts/astra-morse-torus.md)
 
 The GIF shows selected moments. The full MP4 decoded without errors and its
 resolution, frame rate, and duration were checked with FFprobe. At the user's
@@ -1142,9 +1142,9 @@ routing stays at the current stage. Repairs invalidate downstream approvals.
 These are initial engineering thresholds, not calibrated correctness guarantees
 or formal proofs. Jev evaluates supplied evidence; it does not independently
 prove the mathematics. API failures stop the run without an Astra substitute.
-See [the Jev contract](docs/JEV.md) for the exact gates and evidence handling.
+See [the Jev contract](../docs/JEV.md) for the exact gates and evidence handling.
 
-The [detailed design map](docs/JEV_DESIGN_MAP.md) covers 16 artistic and teaching
+The [detailed design map](../docs/JEV_DESIGN_MAP.md) covers 16 artistic and teaching
 decisions, from geometric reveals to LaTeX hierarchy and local-to-global camera
 movement. Jev can also select focused investigations: check a formula, clarify a definition,
 inspect source or frames, or replan camera and label layout. Our CLI executes the
@@ -1206,15 +1206,15 @@ Each live evaluation retains its input, raw TypeSafe response, interpreted
 scores and action selection. New calls also retain **HTTP receipts**: UTC time,
 endpoint, status and request-body hash, with credentials excluded. Astra tool
 traces and recommendations are separate, so model roles remain inspectable.
-See the [complete design and optimization map](docs/JEV_DESIGN_MAP.md) and
-[API/evidence contract](docs/JEV.md).
+See the [complete design and optimization map](../docs/JEV_DESIGN_MAP.md) and
+[API/evidence contract](../docs/JEV.md).
 
 ## Installation
 
 The [Astra bundle](https://github.com/HarleyCoops/Math-To-Manim/releases/tag/v2.0.0)
 includes the wheel, source distribution, locked runtime manifests, finished
 Quasi-Riemann film, retained scene and checksums. Follow the
-[bundle guide](docs/ASTRA_BUNDLE.md), or install its wheel directly:
+[bundle guide](../docs/ASTRA_BUNDLE.md), or install its wheel directly:
 
 ```bash
 python -m pip install "math-to-manim[astra] @ https://github.com/HarleyCoops/Math-To-Manim/releases/download/v2.0.0/math_to_manim-2.0.0-py3-none-any.whl"
@@ -1288,9 +1288,9 @@ TeX Live and TinyTeX are alternatives; TinyTeX normally installs beneath
 The [Manim guide](https://docs.manim.community/en/stable/installation/uv.html)
 documents full TeX Live packages for Debian/Ubuntu and Fedora. For this
 repository's smaller Debian/Ubuntu setup, the existing
-[`requirements-system.txt`](requirements/requirements-system.txt) lists Cairo/Pango build
+[`requirements-system.txt`](../requirements/requirements-system.txt) lists Cairo/Pango build
 dependencies, FFmpeg, `dvisvgm`, and the LaTeX/font packages;
-[`scripts/bootstrap-render.sh`](scripts/bootstrap-render.sh) installs that list
+[`scripts/bootstrap-render.sh`](../scripts/bootstrap-render.sh) installs that list
 and creates a render venv. Review it before running it. Other distributions
 need equivalent packages. TinyTeX's Linux installer supports a user-owned
 `~/.TinyTeX`; put its binaries or the user-local symlinks on PATH.
@@ -1351,7 +1351,7 @@ child environments. The SDK's built-in read only permission mode applies to
 Astra author and audit sessions; the trusted Python harness writes returned artifacts
 and launches the local renderer. **Local rendering is not a container security
 boundary.** Static checks reduce accidental misuse but do not make arbitrary
-Python safe. See [the architecture](docs/ASTRA_PIPELINE.md).
+Python safe. See [the architecture](../docs/ASTRA_PIPELINE.md).
 
 ## Run Artifacts
 
@@ -1375,13 +1375,13 @@ became a practical loop: discover prerequisites, teach them forward, inspect
 the result, and revise. It remains a research hypothesis about learning.
 
 Today's Astra/jev loop repairs artifacts at inference time. **It does not update
-model weights.** The separate [RL experiment](docs/PRIME_INTELLECT_RL.md) and
-[visual improvement environment](environments/m2m2_visual_improvement/README.md)
+model weights.** The separate [RL experiment](../docs/PRIME_INTELLECT_RL.md) and
+[visual improvement environment](../environments/m2m2_visual_improvement/README.md)
 explore learning across attempts. Neither measured training gains nor recursive
 self improvement is claimed here.
 
-[Repository screenshot](docs/assets/math-to-manim-root.png) Â·
-[R1 release screenshot](docs/assets/deepseek-r1-release.png). Both were captured
+[Repository screenshot](../docs/assets/math-to-manim-root.png) Â·
+[R1 release screenshot](../docs/assets/deepseek-r1-release.png). Both were captured
 September 24, 2026, not on release morning.
 
 ## Testing
@@ -1405,9 +1405,9 @@ commands: `math-to-manim-argon` (`m2m-argon`), `math-to-manim-mythos`,
 `math-to-manim-mimo`. They do not orchestrate the Astra chain. The primary
 `math-to-manim` and `m2m` commands run Astra.
 
-The [motion showcase](docs/showcase/README.md) retains the older films.
-Legacy service and pipeline references remain in [the documentation](docs/).
+The [motion showcase](../docs/showcase/README.md) retains the older films.
+Legacy service and pipeline references remain in [the documentation](../docs/).
 
 ## License
 
-[MIT](LICENSE).
+[MIT](../LICENSE).
