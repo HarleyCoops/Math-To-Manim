@@ -104,6 +104,16 @@ def build_parser() -> argparse.ArgumentParser:
     tr_mine.add_argument("--output", default="runs/prime_factory_exports/mined_repair_tasks.jsonl")
     tr_mine.add_argument("--threshold", type=float, default=0.80)
     tr_mine.add_argument("--split", default="train", choices=["train", "val", "test"])
+    tr_mine.add_argument(
+        "--merge-env",
+        action="store_true",
+        help="Idempotently append mined tasks into environments/m2m_openai_math/.../repair_tasks.jsonl",
+    )
+    tr_mine.add_argument(
+        "--env-repair-jsonl",
+        default="environments/m2m_openai_math/m2m_openai_math/data/repair_tasks.jsonl",
+        help="Destination repair_tasks.jsonl when --merge-env is set",
+    )
 
     runs = sub.add_parser("runs", help="List recent Prime silo runs")
     runs.add_argument("--limit", type=int, default=20)
@@ -202,6 +212,7 @@ def main(argv: list[str] | None = None) -> int:
                 Path(args.output),
                 max_reward_threshold=args.threshold,
                 split=args.split,
+                merge_into=Path(args.env_repair_jsonl) if args.merge_env else None,
             )
             print(json.dumps(res, indent=2))
             return 0

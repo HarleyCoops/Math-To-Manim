@@ -45,6 +45,8 @@ OPENAI_MATH_ENV_DIR = REPO_ROOT / "environments" / "m2m_openai_math"
 FACTORY_RUNS_DIR = REPO_ROOT / "experiments" / "prime_rl" / "factory_runs"
 DEFAULT_SMOKE_CONFIG = "configs/prime_factory/m2m2-factory-rl-smoke.toml"
 OPENAI_MATH_SMOKE_CONFIG = "configs/prime_factory/m2m-openai-math-rl-smoke.toml"
+OPENAI_MATH_CHAMPION_CONFIG = "configs/prime_factory/m2m-openai-math-rl-qwen3-30b-a3b-h100.toml"
+DEFAULT_SANDBOX_IMAGE = "prime/harleycooper/m2m-manim:v0.19.0"
 
 
 class CommandRunner(Protocol):
@@ -116,16 +118,19 @@ def execute_factory_command(
     allow_dirty: bool = False,
     dry_run: bool = False,
     owner: str = "harleycooper",
-    env_name: str = "m2m2-visual-improvement",
-    env_path: str = "environments/m2m2_visual_improvement",
+    env_name: str = "m2m-openai-math",
+    env_path: str = "environments/m2m_openai_math",
     visibility: str = "PUBLIC",
     model: str = "qwen/qwen3.6-35b-a3b",
     recipe: str = "recipe:qwen3.6-35b-a3b",
-    config_path: str = DEFAULT_SMOKE_CONFIG,
+    config_path: str = OPENAI_MATH_CHAMPION_CONFIG,
     train_run_id: str | None = None,
-    checkpoint_step: int = 5,
+    checkpoint_step: int = 30,
+    team_id: str | None = None,
+    merge_env: bool = False,
+    sandbox_image: str = DEFAULT_SANDBOX_IMAGE,
     traces_file: str = "runs/prime_factory_exports/prime_traces.jsonl",
-    num_examples: int = 8,
+    num_examples: int = 16,
     rollouts_per_example: int = 2,
     env_args_override: str | None = None,
     eval_name: str | None = None,
@@ -176,9 +181,9 @@ def execute_factory_command(
         test_target = f"{env_path}/tests"
         if env_name == "m2m-openai-math":
             _exec(
-                [sys.executable, "-m", "pytest", test_target, "-q"],
+                [sys.executable, "-m", "pytest", "-q"],
                 runner=active_runner,
-                cwd=repo_root,
+                cwd=repo_root / env_path,
                 dry_run=dry_run,
                 ledger=ledger,
             )
@@ -235,6 +240,7 @@ def execute_factory_command(
                         "mode": "unified",
                         "benchmark_tier": "core_60",
                         "enable_sandbox_render": True,
+                        "sandbox_image": sandbox_image,
                     },
                     "agent": {"harness": {"id": "null"}},
                 }
@@ -292,7 +298,7 @@ def execute_factory_command(
         return ledger
 
     if command == "train-recipe":
-        overlay = config_path if config_path != DEFAULT_SMOKE_CONFIG else OPENAI_MATH_SMOKE_CONFIG
+        overlay = config_path if config_path not in (DEFAULT_SMOKE_CONFIG, OPENAI_MATH_CHAMPION_CONFIG) else OPENAI_MATH_SMOKE_CONFIG
         cmd = ["prime", "--plain", "train", recipe, overlay, "--yes", "--output", "json"]
         _, out, _ = _exec(cmd, runner=active_runner, cwd=repo_root, dry_run=dry_run, ledger=ledger)
         ledger["status"] = "training_submitted"
@@ -305,9 +311,15 @@ def execute_factory_command(
     if command == "mine-traces":
         from prime.factory_bridge import mine_traces_to_repair_tasks  # noqa: PLC0415
 
+        merge_target = (
+            repo_root / env_path / "m2m_openai_math" / "data" / "repair_tasks.jsonl"
+            if merge_env
+            else None
+        )
         res = mine_traces_to_repair_tasks(
             repo_root / "runs" / "prime",
             repo_root / "runs" / "prime_factory_exports" / "mined_repair_tasks.jsonl",
+            merge_into=merge_target,
         )
         ledger["status"] = "traces_mined"
         ledger["artifacts"]["mined_repair_tasks"] = res
@@ -325,10 +337,10 @@ def execute_factory_command(
             train_run_id,
             "--step",
             str(checkpoint_step),
-            "--wait",
-            "--output",
-            "json",
         ]
+        if team_id:
+            cmd.extend(["--team", team_id])
+        cmd.extend(["--wait", "--output", "json"])
         _, out, _ = _exec(cmd, runner=active_runner, cwd=repo_root, dry_run=dry_run, ledger=ledger)
         ledger["status"] = "checkpoint_deployed"
         ledger["artifacts"]["deployment"] = redact_text(out.strip()[-500:])
@@ -381,9 +393,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--visibility", default="PUBLIC", choices=["PUBLIC", "PRIVATE"])
     p.add_argument("--model", default="qwen/qwen3.6-35b-a3b")
     p.add_argument("--recipe", default="recipe:qwen3.6-35b-a3b")
-    p.add_argument("--config", dest="config_path", default=OPENAI_MATH_SMOKE_CONFIG)
+    p.add_argument("--config", dest="config_path", default=OPENAI_MATH_CHAMPION_CONFIG)
     p.add_argument("--train-run-id", default=None)
-    p.add_argument("--step", dest="checkpoint_step", type=int, default=10)
+    p.add_argument("--step", dest="checkpoint_step", type=int, default=30)
+    p.add_argument("--team", dest="team_id", default=None, help="Prime Team ID for deploy-checkpoint")
+    p.add_argument("--merge-env", action="store_true", help="Append mined traces into env repair_tasks.jsonl")
+    p.add_argument("--sandbox-image", default=DEFAULT_SANDBOX_IMAGE)
     p.add_argument("--traces-file", default="runs/prime_factory_exports/prime_traces.jsonl")
     p.add_argument("--num-examples", type=int, default=16)
     p.add_argument("--rollouts-per-example", type=int, default=2)
@@ -408,6 +423,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         config_path=args.config_path,
         train_run_id=args.train_run_id,
         checkpoint_step=args.checkpoint_step,
+        team_id=args.team_id,
+        merge_env=args.merge_env,
+        sandbox_image=args.sandbox_image,
         traces_file=args.traces_file,
         num_examples=args.num_examples,
         rollouts_per_example=args.rollouts_per_example,
