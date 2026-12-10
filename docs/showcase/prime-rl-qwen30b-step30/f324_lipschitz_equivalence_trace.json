@@ -1,0 +1,39 @@
+{
+  "trace_id": "2afb156fee3e4594a16e6a584d19a806",
+  "run_id": "ebhotlmdtt9bs19c59c4dlsc",
+  "run_step": 30,
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507 (LoRA GRPO Step 30)",
+  "task_id": "openai_math.synthesis.f324",
+  "title": "Lipschitz equivalence without linear isomorphism",
+  "discipline": "Functional analysis",
+  "m2m_eval": {
+    "scene_class": "OpenAIMathF324LipschitzEquivalenceWithoutLinearScene",
+    "det": {
+      "formula_score": 1.0,
+      "concept_score": 1.0,
+      "lean_score": 1.0,
+      "check_score": 0.0,
+      "play_count": 9,
+      "acts_count": 2,
+      "viewport_flags": {}
+    },
+    "sandbox": {
+      "attempted": true,
+      "rendered": true,
+      "duration_seconds": 23.75,
+      "telemetry_score": 0.9949,
+      "infra_error": false,
+      "error": "",
+      "details": {
+        "rendered": true,
+        "duration_seconds": 23.75,
+        "frames_sampled": 3,
+        "non_blank": 1.0,
+        "margin_safety": 1.0,
+        "contrast": 0.9744,
+        "temporal_motion": 1.0,
+        "telemetry_score": 0.9949
+      }
+    }
+  }
+}

@@ -87,18 +87,28 @@ flowchart LR
 | **`0.20`** | **`visual_staging_and_repair`** | Verifies multi-act `FadeOut` transitions, viewport safety, typography thresholds, and strictly rejects no-op edits in repair mode (`0.0`). |
 | **`0.35`** | **`render_execution_and_telemetry`** | Spins up an ephemeral `prime/harleycooper/m2m-manim:v0.19.0` microVM, compiles a real MP4 via `manim -ql`, checks duration with `ffprobe`, and probes 3 keyframes (20%, 50%, 85%) for non-blank foreground, edge clipping, contrast, and motion. |
 
-![Prime Intellect Model Factory Qwen3-30B-A3B RL Curve and Live Leaderboard across 32 live Manim microVM rollouts](docs/showcase/assets/prime-model-factory-qwen30b-metrics.png)
+![Prime Intellect Model Factory Qwen3-30B-A3B RL Curve and Replicated Live Leaderboard across 32 live Manim microVM rollouts](docs/showcase/assets/prime-model-factory-qwen30b-metrics.png)
 
-### Verified Live Leaderboard (`core_60` `val`, 32 live Manim VM rollouts, `0.0%` infra error)
+### Films Rendered Directly From Our RL-Trained `Qwen3-30B-A3B` Step 30 Checkpoint (`ebhotlmdtt9bs19c59c4dlsc`)
+
+Zero manual edits to the Manim Python code—these 720p30 films were rendered directly from Step 30 rollout traces logged on Prime Hub (`59.38%` live MP4 rate, `0.5402` visual telemetry, **\$23.31** on 4× H100):
+
+| Preview (GIF) | 6-Frame Collage | Unmodified Step 30 RL Rollout |
+|---|---|---|
+| <a href="docs/showcase/prime-rl-qwen30b-step30/f324-lipschitz-720p.mp4"><img src="docs/showcase/prime-rl-qwen30b-step30/f324-lipschitz.gif" width="210" alt="Family 324 Lipschitz Equivalence GIF" /></a> | <a href="docs/showcase/prime-rl-qwen30b-step30/f324-lipschitz-contact-sheet.png"><img src="docs/showcase/prime-rl-qwen30b-step30/f324-lipschitz-contact-sheet.png" width="210" alt="Family 324 contact sheet" /></a> | **Family 324 — Lipschitz Equivalence Without Linear Isomorphism**<br/>`23.7 s` · `143` lines · reward `0.958` · telemetry `0.9949`<br/>[720p MP4](docs/showcase/prime-rl-qwen30b-step30/f324-lipschitz-720p.mp4) · [Step 30 Python](docs/showcase/prime-rl-qwen30b-step30/f324_lipschitz_equivalence.py) · [Trace JSON](docs/showcase/prime-rl-qwen30b-step30/f324_lipschitz_equivalence_trace.json) |
+| <a href="docs/showcase/prime-rl-qwen30b-step30/f257-hyperbolic-cat0-720p.mp4"><img src="docs/showcase/prime-rl-qwen30b-step30/f257-hyperbolic-cat0.gif" width="210" alt="Family 257 Hyperbolic CAT(0) GIF" /></a> | <a href="docs/showcase/prime-rl-qwen30b-step30/f257-hyperbolic-cat0-contact-sheet.png"><img src="docs/showcase/prime-rl-qwen30b-step30/f257-hyperbolic-cat0-contact-sheet.png" width="210" alt="Family 257 contact sheet" /></a> | **Family 257 — A Hyperbolic Group With No Geometric CAT(0) Action**<br/>`19.0 s` · `135` lines · reward `0.956` · telemetry `0.9070`<br/>[720p MP4](docs/showcase/prime-rl-qwen30b-step30/f257-hyperbolic-cat0-720p.mp4) · [Step 30 Python](docs/showcase/prime-rl-qwen30b-step30/f257_hyperbolic_cat0.py) · [Trace JSON](docs/showcase/prime-rl-qwen30b-step30/f257_hyperbolic_cat0_trace.json) |
+
+### Verified Replicated Leaderboard (`core_60` `val`, 32 live Manim VM rollouts, `0.0%` infra error)
 
 | Rank | Model / Checkpoint | Run / Eval ID | Avg Reward | `parse_ok` | `ast_safe` | Live MP4 Rendered | Visual Telemetry |
 |---|---|---|---:|---:|---:|---:|---:|
-| **#1** | **`Qwen/Qwen3-30B-A3B-Instruct-2507` RL Step 30** *(4× H100, USD 23.31)* | `q5322aykkb4ngfj3feawduic` | **`0.8162`** | **`100.0%`** | **`100.0%`** | **`56.25%`** | **`0.5161`** |
-| #2 | `Qwen/Qwen3-4B-Instruct-2507` Smoke RL Step 10 | `gaqo1fsfh486rufve4dnhp8a` | `0.7799` | `100.0%` | `100.0%` | `50.00%` | `0.4615` |
-| #3 | `Qwen/Qwen3-4B-Instruct-2507` Full376 RL Step 30 | `nca2rrivarmgivr9nf76wvwq` | `0.7694` | `100.0%` | `100.0%` | `46.88%` | `0.4284` |
-| #4 | Untrained `thinkingmachines/inkling-2-mini` | `iop4m2qty6uchs9kp8bpq82d` | `0.7483` | `100.0%` | `100.0%` | `34.38%` | `0.3152` |
-| #5 | Untrained `Qwen/Qwen3-30B-A3B-Instruct-2507` (Step 0) | `q5322aykkb4ngfj3feawduic` | `0.7419` | `96.9%` | `96.9%` | `40.62%` | `0.3796` |
-| #6 | Untrained `Qwen/Qwen3-4B-Instruct-2507` (Step 0) | `nca2rrivarmgivr9nf76wvwq` | `0.6888` | `93.8%` | `90.6%` | `40.62%` | `0.3673` |
+| **#1 (MP4)** | **`Qwen/Qwen3-30B-A3B-Instruct-2507` PI Team RL Step 30** *(4× H100, USD 23.31)* | `ebhotlmdtt9bs19c59c4dlsc` | **`0.8027`** | **`100.0%`** | `96.9%` | **`59.38%`** | **`0.5402`** |
+| **#1 (Reward)** | **`Qwen/Qwen3-30B-A3B-Instruct-2507` Personal RL Step 30** *(4× H100, USD 23.31)* | `q5322aykkb4ngfj3feawduic` | **`0.8162`** | **`100.0%`** | **`100.0%`** | **`56.25%`** | **`0.5161`** |
+| #3 | `Qwen/Qwen3-4B-Instruct-2507` Smoke RL Step 10 | `gaqo1fsfh486rufve4dnhp8a` | `0.7799` | `100.0%` | `100.0%` | `50.00%` | `0.4615` |
+| #4 | `Qwen/Qwen3-4B-Instruct-2507` Full376 RL Step 30 | `nca2rrivarmgivr9nf76wvwq` | `0.7694` | `100.0%` | `100.0%` | `46.88%` | `0.4284` |
+| #5 | Untrained `thinkingmachines/inkling-2-mini` | `iop4m2qty6uchs9kp8bpq82d` | `0.7483` | `100.0%` | `100.0%` | `34.38%` | `0.3152` |
+| #6 | Untrained `Qwen/Qwen3-30B-A3B-Instruct-2507` (Step 0) | `q5322aykkb4ngfj3feawduic` | `0.7419` | `96.9%` | `96.9%` | `40.62%` | `0.3796` |
+| #7 | Untrained `Qwen/Qwen3-4B-Instruct-2507` (Step 0) | `nca2rrivarmgivr9nf76wvwq` | `0.6888` | `93.8%` | `90.6%` | `40.62%` | `0.3673` |
 
 ### Run & Deploy the Closed Loop
 

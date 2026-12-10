@@ -1,0 +1,84 @@
+mode = "rl"
+name = "m2m-openai-math-v022-qwen35-9b-h100-deployable"
+gpu_type = "H100_80GB"
+seq_len = 16384
+max_steps = 15
+
+[model]
+name = "Qwen/Qwen3.5-9B"
+
+[deployment]
+type = "single_node"
+num_infer_gpus = 1
+num_train_gpus = 1
+
+[ckpt]
+interval = 15
+keep_last = 1
+
+[trainer.model.lora]
+rank = 32
+alpha = 64.0
+dropout = 0.0
+
+[trainer.optim]
+lr = 2e-5
+weight_decay = 0.0
+
+[inference.vllm]
+enable_lora = true
+max_model_len = 16384
+enable_prefix_caching = true
+gpu_memory_utilization = 0.85
+
+[orchestrator]
+batch_size = 16
+max_staleness = 4
+
+[orchestrator.concurrency]
+max_inflight = 16
+
+[orchestrator.train]
+group_size = 8
+
+[orchestrator.train.algo]
+type = "grpo"
+
+[orchestrator.train.select]
+seed = 20261210
+shuffle = true
+
+[orchestrator.train.sampling]
+max_completion_tokens = 6144
+temperature = 0.85
+top_p = 0.95
+
+[[orchestrator.train.source]]
+name = "m2m-openai-math-core60-train"
+env.taskset.id = "harleycooper/m2m-openai-math@0.2.2"
+env.taskset.mode = "unified"
+env.taskset.split = "train"
+env.taskset.benchmark_tier = "core_60"
+env.taskset.enable_sandbox_render = true
+env.taskset.sandbox_image = "prime/harleycooper/m2m-manim:v0.19.0"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+env.agent.scoring.skip.truncated = 0.0
+
+[orchestrator.train.source.curriculum.gates.zero_advantage]
+type = "advantage_range"
+
+[orchestrator.eval]
+interval = 15
+
+[[orchestrator.eval.source]]
+name = "m2m-openai-math-core60-val"
+env.taskset.id = "harleycooper/m2m-openai-math@0.2.2"
+env.taskset.mode = "unified"
+env.taskset.split = "val"
+env.taskset.benchmark_tier = "core_60"
+env.taskset.enable_sandbox_render = true
+env.taskset.sandbox_image = "prime/harleycooper/m2m-manim:v0.19.0"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+group_size = 2

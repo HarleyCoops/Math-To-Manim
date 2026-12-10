@@ -55,15 +55,29 @@ Walk through the 5 stages:
 
 | Rank | Model / Checkpoint | Run / Eval ID | Avg Reward | `parse_ok` | `ast_safe` | `lean_honesty` | Live MP4 `sandbox_rendered` | `visual_telemetry` |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| **#1** | **`Qwen/Qwen3-30B-A3B-Instruct-2507` RL Step 30** | `q5322aykkb4ngfj3feawduic` | **`0.8162`** | **`100.0%`** | **`100.0%`** | **`99.2%`** | **`56.25%`** | **`0.5161`** |
-| #2 | `Qwen/Qwen3-4B-Instruct-2507` Smoke RL Step 10 | `gaqo1fsfh486rufve4dnhp8a` | `0.7799` | `100.0%` | `100.0%` | `98.1%` | `50.00%` | `0.4615` |
-| #3 | `Qwen/Qwen3-4B-Instruct-2507` Full376 RL Step 30 | `nca2rrivarmgivr9nf76wvwq` | `0.7694` | `100.0%` | `100.0%` | `100.0%` | `46.88%` | `0.4284` |
-| #4 | Untrained `thinkingmachines/inkling-2-mini` | `iop4m2qty6uchs9kp8bpq82d` | `0.7483` | `100.0%` | `100.0%` | `100.0%` | `34.38%` | `0.3152` |
-| #5 | Untrained `Qwen/Qwen3-30B-A3B-Instruct-2507` (Step 0) | `q5322aykkb4ngfj3feawduic` | `0.7419` | `96.9%` | `96.9%` | `96.9%` | `40.62%` | `0.3796` |
-| #6 | Untrained `Qwen/Qwen3-4B-Instruct-2507` (Step 0) | `nca2rrivarmgivr9nf76wvwq` | `0.6888` | `93.8%` | `90.6%` | `90.6%` | `40.62%` | `0.3673` |
-| #7 | Untrained `qwen/qwen3.6-35b-a3b` | `bgslylvbn60zfzuatgyr2qmt` | `0.5004` | `59.4%` | `59.4%` | `58.6%` | `40.62%` | `0.3704` |
+| **#1 (MP4)** | **`Qwen/Qwen3-30B-A3B-Instruct-2507` PI Team RL Step 30** | `ebhotlmdtt9bs19c59c4dlsc` | **`0.8027`** | **`100.0%`** | `96.9%` | `96.1%` | **`59.38%`** | **`0.5402`** |
+| **#1 (Reward)** | **`Qwen/Qwen3-30B-A3B-Instruct-2507` Personal RL Step 30** | `q5322aykkb4ngfj3feawduic` | **`0.8162`** | **`100.0%`** | **`100.0%`** | **`99.2%`** | **`56.25%`** | **`0.5161`** |
+| #3 | `Qwen/Qwen3-4B-Instruct-2507` Smoke RL Step 10 | `gaqo1fsfh486rufve4dnhp8a` | `0.7799` | `100.0%` | `100.0%` | `98.1%` | `50.00%` | `0.4615` |
+| #4 | `Qwen/Qwen3-4B-Instruct-2507` Full376 RL Step 30 | `nca2rrivarmgivr9nf76wvwq` | `0.7694` | `100.0%` | `100.0%` | `100.0%` | `46.88%` | `0.4284` |
+| #5 | Untrained `thinkingmachines/inkling-2-mini` | `iop4m2qty6uchs9kp8bpq82d` | `0.7483` | `100.0%` | `100.0%` | `100.0%` | `34.38%` | `0.3152` |
+| #6 | Untrained `Qwen/Qwen3-30B-A3B-Instruct-2507` (Step 0) | `q5322aykkb4ngfj3feawduic` | `0.7419` | `96.9%` | `96.9%` | `96.9%` | `40.62%` | `0.3796` |
+| #7 | Untrained `Qwen/Qwen3-4B-Instruct-2507` (Step 0) | `nca2rrivarmgivr9nf76wvwq` | `0.6888` | `93.8%` | `90.6%` | `90.6%` | `40.62%` | `0.3673` |
+| #8 | Untrained `qwen/qwen3.6-35b-a3b` | `bgslylvbn60zfzuatgyr2qmt` | `0.5004` | `59.4%` | `59.4%` | `58.6%` | `40.62%` | `0.3704` |
 
-### Champion Run Breakdown (`q5322aykkb4ngfj3feawduic` — 4× H100, 73 min, \$23.31)
+### PI Team Replicated Run Breakdown (`ebhotlmdtt9bs19c59c4dlsc` — 4× H100, 73 min, \$23.31)
+
+| Step | Total (`val`) | Format (`/0.20`) | Math & Lean (`/0.25`) | Staging (`/0.20`) | Live Render (`/0.35`) | Live MP4s | Avg Clip Duration |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Step 0 (Base) | `0.7219` | `0.1875` | `0.2109` | `0.1859` | `0.1377` | `40.62%` (13/32) | `3.26 s` |
+| Step 10 | `0.7017` | `0.1813` | `0.2048` | `0.1787` | `0.1370` | `40.62%` (13/32) | `3.78 s` |
+| Step 20 | `0.6859` | `0.1709` | `0.1937` | `0.1637` | `0.1577` | `46.88%` (15/32) | `5.30 s` |
+| **Step 30** | **`0.8027`** | **`0.1944`** | **`0.2167`** | **`0.1913`** | **`0.2003`** | **`59.38%` (19/32)** | **`7.32 s`** |
+
+- **Unmodified Step 30 showcase renders:** [`docs/showcase/prime-rl-qwen30b-step30/`](showcase/prime-rl-qwen30b-step30/) contains two 720p30 MP4s, GIFs, 6-frame contact sheets, unmodified Step 30 Python scenes, and Prime Trace metadata (`f324_lipschitz_equivalence.py`, 23.7 s, reward `0.958`, telemetry `0.9949`; `f257_hyperbolic_cat0.py`, 19.0 s, reward `0.956`, telemetry `0.9070`).
+- **Quick 15-step `Qwen/Qwen3.5-9B` run (`d2m9p5f79rq1cv0s3s5plvpe`, 2× H100, \$2.71):** live MP4 render rate moved `18.75%` → `25.00%` (`vis: 0.1766 → 0.2335`).
+- **Prime `checkpoint-deploy` GPU-catalog status (as of Dec 10, 2026):** Both `ebhotlmdtt9bs19c59c4dlsc-step_30` and `d2m9p5f79rq1cv0s3s5plvpe-step_15` trained cleanly under `PI Team` (`cmxgh9r27002u5sguo86xlc7s`), but Prime's on-demand inference catalog currently defines serving profiles only for `NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition` (11 models) and `NVIDIA-H200` (13 models), with **0 `H100_80GB` profiles**—so deploying an `H100_80GB` on-demand run returns `"This model isn't configured for this cluster's GPUs"` (`$0.00` billed) until `RTX_PRO_6000B_96GB` or `H200_141GB` training capacity opens (or Prime adds H100 inference).
+
+### Earlier Personal Run Breakdown (`q5322aykkb4ngfj3feawduic` — 4× H100, 73 min, \$23.31)
 
 | Step | Total (`val`) | Format (`/0.20`) | Math & Lean (`/0.25`) | Staging (`/0.20`) | Live Render (`/0.35`) | Live MP4s | Avg Clip Duration |
 |---|---:|---:|---:|---:|---:|---:|---:|
