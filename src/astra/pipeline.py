@@ -13,6 +13,8 @@ from astra.design import review_design, design_summary
 from astra.evidence import text_evidence
 from astra.jev import JevClient, GateDecision, evaluator_name, policy_name
 from astra.models import Artifact, Assessment, Request, STAGES, SOURCE_STAGE, REPAIR_OWNER, SEARCHES_WEB
+from astra.manager import MANAGER_CHARTER, StageManager
+from astra import factory
 from astra.prompts import specialist_prompt, judge_prompt
 from astra.render_worker import PROFILES
 from astra.rendering import DeliveryError, render, probe, validate_source
@@ -62,6 +64,8 @@ class Pipeline:
             jev.close()
 
     def _judge(self, jev, folder, request, stage, paths, images, index):
+        if request.factory_task:
+            paths = [folder/'request.json', *paths]
         hashes = {relative(folder, p): digest(p) for p in paths}
         context = '\n'.join(hashes)
         output = attempt_path(folder, index, stage, 'astra-audit')
@@ -149,7 +153,7 @@ class Pipeline:
         ledger_path=folder/'manifest.json'
         ledger=json.loads(ledger_path.read_text(encoding='utf-8')) if ledger_path.exists() else dict(model=MODEL,stages={},events=[])
         policy = policy_name(request.review_mode)
-        if ledger.get('evaluator_policy') != policy:
+        if ledger.get('model') != MODEL or ledger.get('evaluator_policy') != policy:
             ledger['stages'] = {}
         delivery_path=folder/'delivery.json'
         if render_quality is not None:
@@ -165,9 +169,11 @@ class Pipeline:
             width,height,fps=PROFILES[quality]
             request=request.model_copy(update={'quality':quality,'prompt':request.prompt+
                 f'\nLatest user delivery override: {width}x{height} at {fps} fps supersedes all earlier resolution/fps requirements. Preserve the mathematical content and visual design.'})
-        ledger.update(status='running',error=None,run_dir=str(folder),evaluator_policy=policy,
+        ledger.update(model=MODEL,status='running',error=None,run_dir=str(folder),evaluator_policy=policy,
                       evaluator=evaluator_name(request.review_mode))
         save(ledger_path,ledger)
+        task = request.factory_task
+        scene_options = {'scene_class': task.get('scene_class') or task['recommended_scene_class']} if task else {}
         revisions=0; i=0
         attempt=max([index for index in map(attempt_index,(folder/'attempts').iterdir()) if index is not None]
                     + [event['attempt'] for event in ledger['events']] + [0])
@@ -185,12 +191,36 @@ class Pipeline:
                     progress(f'Astra {stage}, attempt {attempt}')
                     context='\n'.join(f'{name}.json' for name in STAGES[:i])
                     candidate_path=attempt_path(folder, attempt, stage, 'candidate')
-                    artifact=self.client.call(specialist_prompt(stage,request,context,feedback),cwd=folder,
-                         output=candidate_path,schema=Artifact,effort=request.effort,search=stage in SEARCHES_WEB)
+                    prompt = specialist_prompt(stage, request, context, feedback)
+                    if stage == 'brief':
+                        prompt += '\n' + MANAGER_CHARTER
+                    else:
+                        brief = Artifact.model_validate_json((folder/'brief.json').read_bytes())
+                        manager = StageManager.model_validate_json(brief.content)
+                        prompt += '\nStage manager assignment: ' + getattr(manager, stage)
+                        if stage in ('storyboard', 'scene'):
+                            prompt += '\nApproved visual direction: ' + manager.visual_direction.model_dump_json()
+                    if task:
+                        prompt += '\n' + factory.assignment(task, stage)
+                    schema = StageManager if stage == 'brief' else Artifact
+                    result = self.client.call(prompt, cwd=folder, output=candidate_path, schema=schema,
+                                              effort=request.effort, search=stage in SEARCHES_WEB)
+                    artifact = result.artifact() if stage == 'brief' else result
                     save(candidate_path,artifact.model_dump())
+                    if task and stage == 'storyboard':
+                        try:
+                            factory.metadata(artifact.content, task)
+                        except ValueError as exc:
+                            revisions += 1
+                            ledger['events'].append(dict(stage=stage, attempt=attempt, error=str(exc)))
+                            if revisions > request.max_revisions:
+                                raise RuntimeError('Factory storyboard repair budget exhausted') from exc
+                            feedback = f'Return valid JSON metadata in content: {exc}'
+                            save(ledger_path, ledger)
+                            continue
                     if stage==SOURCE_STAGE:
                         try:
-                            validate_source(artifact.content)
+                            validate_source(artifact.content, **scene_options)
                         except (ValueError, SyntaxError) as exc:
                             revisions += 1
                             ledger['events'].append(dict(stage=stage,attempt=attempt,error=str(exc)))
@@ -204,7 +234,7 @@ class Pipeline:
                     images=[]
                     if stage==SOURCE_STAGE and request.render:
                         try:
-                            execution,frame=self.prober(folder,artifact.content,attempt,request.quality)
+                            execution,frame=self.prober(folder,artifact.content,attempt,request.quality, **scene_options)
                         except RuntimeError as exc:
                             revisions+=1
                             ledger['events'].append(dict(stage='scene_probe',attempt=attempt,error=str(exc)))
@@ -233,7 +263,8 @@ class Pipeline:
                 (folder/'scene.py').write_text(source,encoding='utf-8')
                 progress(f'Rendering {request.quality}, attempt {attempt}')
                 try:
-                    video,frames,sheet=self.renderer(folder,source,request.quality,attempt)
+                    video,frames,sheet=self.renderer(folder,source,request.quality,attempt,
+                        **(dict(duration_range=(6, 16), **scene_options) if task else {}))
                 except DeliveryError:
                     raise  # A renderer fault; repairing the scene source cannot fix it.
                 except (RuntimeError, ValueError) as exc:
@@ -259,6 +290,10 @@ class Pipeline:
                 if revisions>request.max_revisions:raise RuntimeError('Render review revision budget exhausted')
                 i=STAGES.index(review.repair_stage);feedback=review.model_dump_json()
                 for name in STAGES[i:]:ledger['stages'].pop(name,None)
+            if task:
+                storyboard = Artifact.model_validate_json((folder/'storyboard.json').read_bytes())
+                scene = Artifact.model_validate_json((folder/'scene.json').read_bytes())
+                ledger['factory'] = factory.export(folder, task, storyboard.content, scene.content)
             ledger.update(status='completed',review_mode=request.review_mode,
                           review_status=REVIEW_STATUS[request.review_mode],
                           completed_utc=datetime.now(timezone.utc).isoformat())

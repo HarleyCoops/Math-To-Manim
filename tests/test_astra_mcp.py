@@ -34,7 +34,7 @@ def test_worker_keeps_request_and_separates_credentials(tmp_path, monkeypatch):
     assert args[1:4] == ['-u', '-m', 'astra.job_worker']
     assert options['env']['TYPESAFE_API_KEY'] == 'fake-jev-credential'
     assert 'OPENAI_API_KEY' not in options['env']
-    assert state['model'] == 'gpt-6-astra' and state['evaluator'] == 'jev-1.13.0'
+    assert state['model'] == 'gpt-6.3-astra' and state['evaluator'] == 'jev-1.13.0'
     assert json.loads((Path(state['run_dir']) / 'request.json').read_text()) == request.model_dump()
     assert json.loads(server.m2m_get_job(state['run_id']))['status'] == 'queued'
 

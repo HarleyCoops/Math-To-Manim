@@ -33,20 +33,23 @@ try {
     {type: 'text', text: req.prompt},
     ...(req.images ?? []).map(path => ({type: 'local_image', path})),
   ], {outputSchema: req.schema, signal: AbortSignal.timeout(req.timeoutMs ?? 1800000)});
-  let final = '', completed = false;
+  let final = '', completed = false, usage;
   for await (const event of events) {
     await appendFile(req.trace, JSON.stringify(event) + '\n');
     if (event.type === 'item.completed' && event.item.type === 'agent_message') final = event.item.text;
     if (event.type === 'item.completed' && ['command_execution','web_search','mcp_tool_call'].includes(event.item.type))
       process.stderr.write(`tool: ${event.item.type}\n`);
-    if (event.type === 'turn.completed') completed = true;
+    if (event.type === 'turn.completed') {
+      completed = true;
+      usage = event.usage;
+    }
     if (event.type === 'turn.failed') throw new Error(event.error.message);
     if (event.type === 'error') throw new Error(event.message);
   }
   if (!completed || !final) throw new Error('Codex did not complete with a final result');
   JSON.parse(final);
   await writeFile(req.output, final, 'utf8');
-  process.stdout.write(JSON.stringify({thread_id:thread.id, output:req.output}));
+  process.stdout.write(JSON.stringify({thread_id:thread.id, output:req.output, requested_model:req.model, sdk_version:sdkPackage.version, usage}));
 } catch (error) {
   process.stderr.write(String(error.message) + '\n');
   process.exitCode = 1;

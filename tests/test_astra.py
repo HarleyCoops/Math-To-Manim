@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import pytest
+from astra.manager import StageManager
 from astra.models import Artifact, Assessment, Request
 from astra.pipeline import Pipeline
 from astra.rendering import validate_source
@@ -42,6 +43,13 @@ class FakeSDK:
         self.calls=[];self.rejected_stage=rejected_stage
     def call(self,prompt,**kw):
         self.calls.append(kw['output'].name)
+        if kw['schema'] is StageManager:
+            return StageManager(visual_direction=dict(visual_vocabulary='nested sets',
+                                color_meanings='blue for subsets', typography='single fixed label',
+                                camera_and_pacing='hold on each inclusion'), learner='beginner', objective='Explain topology',
+                                teaching_order=[{'name':'set', 'requires':[]}],
+                                mathematics='derive', storyboard='plan', scene='animate',
+                                acceptance_checks=['show hypotheses'], sources=[])
         if kw['schema'] is Artifact:
             return Artifact(summary='complete',content=SOURCE if 'scene-candidate' in kw['output'].name else 'checked plan',checks=['done'],sources=[])
         # The manifest names exact supplied artifacts; use candidate or attached frame.
@@ -150,6 +158,22 @@ def test_credentials_not_inherited(monkeypatch):
     monkeypatch.setenv('XAI_API_KEY','test');monkeypatch.setenv('GH_TOKEN','test')
     env=clean_environment()
     assert not {'OPENAI_API_KEY','CODEX_API_KEY','XAI_API_KEY','GH_TOKEN'} & env.keys()
+
+
+def test_resume_rebuilds_an_older_models_brief(tmp_path):
+    sdk = FakeSDK()
+    pipe = Pipeline(sdk, tmp_path)
+    first = pipe.run(Request(prompt='Explain topology', review_mode='off', render=False))
+    folder = Path(first['run_dir'])
+    manifest = folder/'manifest.json'
+    first['model'] = 'gpt-6-astra'
+    manifest.write_text(json.dumps(first))
+    sdk.calls.clear()
+    resumed = pipe.run(None, folder=folder)
+    assert resumed['model'] == 'gpt-6.3-astra'
+    assert [name.split('-')[1] for name in sdk.calls if name.endswith('-candidate.json')] == [
+        'brief', 'mathematics', 'storyboard', 'scene',
+    ]
 
 
 def test_resume_quality_preserves_planning_but_rechecks_scene(tmp_path):

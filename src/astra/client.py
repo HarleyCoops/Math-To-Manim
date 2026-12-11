@@ -7,7 +7,7 @@ from astra.environment import clean_environment
 from astra.runtime import runtime_directory
 
 BRIDGE = Path(__file__).with_name("bridge.mjs")
-MODEL = "gpt-6-astra"  # the only place the Astra model is named; bridge.mjs receives it per call
+MODEL = "gpt-6.3-astra"  # the only place the Astra model is named; bridge.mjs receives it per call
 
 class CodexSDK:
     def call(self, prompt, *, cwd, output, schema, images=(), effort="high", search=False,

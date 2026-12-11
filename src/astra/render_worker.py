@@ -6,10 +6,10 @@ from pathlib import Path
 PROFILES = {'l': (854, 480, 15), 'm': (1280, 720, 30), 'h': (1920, 1080, 60)}
 
 
-def main(source, media_dir, quality, mode='movie'):
+def main(source, media_dir, quality, mode='movie', scene_name='AstraFilm'):
     from manim import tempconfig
     # Load the screened source first so its config cannot override user quality.
-    scene_class = runpy.run_path(str(Path(source).resolve()))['AstraFilm']
+    scene_class = runpy.run_path(str(Path(source).resolve()))[scene_name]
     width, height, fps = PROFILES[quality]
     with tempconfig({'pixel_width': width, 'pixel_height': height, 'frame_rate': fps,
                      'renderer': 'cairo', 'media_dir': str(Path(media_dir).resolve()),

@@ -42,6 +42,7 @@ class Assessment(StrictModel):
     repair_stage: Stage
 
 class Request(StrictModel):
+    factory_task: dict | None = None
     prompt: str = Field(min_length=10)
     quality: Literal[QUALITIES] = "h"
     effort: Literal[EFFORTS] = "high"

@@ -15,7 +15,12 @@ def render_existing(run_dir, candidate, quality='m', *, duration_range=FILM_DURA
     candidate=Path(candidate).resolve()
     source=candidate.read_text(encoding='utf-8')
     if candidate.suffix=='.json':source=json.loads(source)['content']
-    validate_source(source)  # Fail before the manifest records a render attempt.
+    request_path = folder/'request.json'
+    task = json.loads(request_path.read_bytes()).get('factory_task') if request_path.exists() else None
+    scene_options = {'scene_class': task.get('scene_class') or task['recommended_scene_class']} if task else {}
+    if task and duration_range == FILM_DURATION:
+        duration_range = (6, 16)
+    validate_source(source, **scene_options)
     ledger_path=folder/'manifest.json'
     ledger=json.loads(ledger_path.read_text(encoding='utf-8'))
     attempt=next_render_attempt(folder)
@@ -27,7 +32,7 @@ def render_existing(run_dir, candidate, quality='m', *, duration_range=FILM_DURA
     save(ledger_path,ledger)
     print(f'Local render at quality {quality}; no model or API calls',file=sys.stderr,flush=True)
     try:
-        video,frames,sheet=render(folder,source,quality,attempt,duration_range=duration_range)
+        video,frames,sheet=render(folder,source,quality,attempt,duration_range=duration_range, **scene_options)
         metadata=json.loads((sheet.parent/'metadata.json').read_text(encoding='utf-8'))
         ledger.update(status='completed',video=video.relative_to(folder).as_posix(),
             video_sha256=digest(video),contact_sheet=sheet.relative_to(folder).as_posix(),

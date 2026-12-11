@@ -15,7 +15,7 @@ FILM_DURATION = (20, 240)   # seconds; the ordinary film budget, overridable per
 FRAME_COUNT = 12
 
 
-def validate_source(source):
+def validate_source(source, scene_class=SCENE_CLASS):
     tree = ast.parse(source)
     classes = []
     for node in ast.walk(tree):
@@ -32,8 +32,8 @@ def validate_source(source):
                 raise ValueError(f"Scene contains prohibited call: {name}")
         if isinstance(node, ast.ClassDef) and any(isinstance(b, ast.Name) and b.id == 'ThreeDScene' for b in node.bases):
             classes.append(node.name)
-    if classes != [SCENE_CLASS]:
-        raise ValueError(f"Expected one ThreeDScene named {SCENE_CLASS}")
+    if classes != [scene_class]:
+        raise ValueError(f"Expected one ThreeDScene named {scene_class}")
     if 'self.camera.animate' in source:
         raise ValueError("Use move_camera instead of self.camera.animate")
     return tree
@@ -47,13 +47,13 @@ def command(args, *, cwd, timeout=120):
     return result.stdout
 
 
-def run_worker(folder, source, quality, mode, *, timeout):
+def run_worker(folder, source, quality, mode, *, timeout, scene_class=SCENE_CLASS):
     """Execute screened source in a fresh folder with the host-owned worker; logs are retained."""
-    validate_source(source)
+    validate_source(source, scene_class)
     folder.mkdir(parents=True, exist_ok=False)
     scene = folder / 'scene.py'
     scene.write_text(source, encoding='utf-8')
-    proc = subprocess.run([sys.executable, str(WORKER), str(scene), str(folder / 'media'), quality, mode],
+    proc = subprocess.run([sys.executable, str(WORKER), str(scene), str(folder / 'media'), quality, mode, scene_class],
                           cwd=folder, env=clean_environment(), capture_output=True,
                           text=True, encoding='utf-8', errors='replace', timeout=timeout)
     (folder / 'stdout.log').write_text(proc.stdout, encoding='utf-8')
@@ -86,10 +86,10 @@ def next_render_attempt(run_dir):
     return max([int(p.name) for p in (Path(run_dir) / 'renders').glob('*') if p.name.isdigit()] + [0]) + 1
 
 
-def render(run_dir, source, quality, attempt, *, duration_range=FILM_DURATION):
+def render(run_dir, source, quality, attempt, *, duration_range=FILM_DURATION, scene_class=SCENE_CLASS):
     folder = render_folder(run_dir, attempt)
     # Detailed 1080p/60 fps Cairo surfaces can exceed thirty minutes locally.
-    proc = run_worker(folder, source, quality, 'movie', timeout=7200)
+    proc = run_worker(folder, source, quality, 'movie', timeout=7200, scene_class=scene_class)
     if proc.returncode:
         raise RuntimeError(proc.stderr[-5000:])
     videos = [p for p in folder.rglob(f'{SCENE_CLASS}.mp4') if 'partial_movie_files' not in p.parts]
@@ -122,10 +122,10 @@ def render(run_dir, source, quality, attempt, *, duration_range=FILM_DURATION):
     return video, frames, folder/'contact_sheet.png'
 
 
-def probe(run_dir, source, attempt, quality):
+def probe(run_dir, source, attempt, quality, *, scene_class=SCENE_CLASS):
     """Execute a candidate to a real final still at the delivery quality; this is not a finished movie."""
     folder=Path(run_dir)/f'probes/{attempt:03d}'
-    proc=run_worker(folder, source, quality, 'still', timeout=600)
+    proc=run_worker(folder, source, quality, 'still', timeout=600, scene_class=scene_class)
     if proc.returncode:raise RuntimeError('Scene execution probe failed: '+proc.stderr[-5000:])
     frames=list((folder/'media/images').rglob(f'{SCENE_CLASS}*.png'))
     if len(frames)!=1:raise RuntimeError('Scene probe did not produce exactly one image')
