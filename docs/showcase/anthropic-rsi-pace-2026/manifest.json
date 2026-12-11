@@ -1,0 +1,36 @@
+{
+  "run_id": "20261211-003305-anthropic-rsi-pace-2026",
+  "created_utc": "2026-12-11T00:33:05Z",
+  "model": "gemini-4-neon",
+  "backend": "operator",
+  "thinking_level": "high",
+  "prompt": "Explain The Anthropic Institute Working Paper 2026-04 (Dec 10, 2026): Recursive Self-Improvement and the Pace of AI Progress (Jones, Hermle, Jones, Korinek, Tonetti & McCrory) - AECI 2.1x acceleration, feedback ratio Phi = lambda*s_K*theta_min/beta, 69% reaching AECI 300 by end-2028, Baumol weak links, and pacing via input freezes vs waiting periods tau",
+  "status": {
+    "run": "completed",
+    "stage": "done",
+    "outcome": "film_published",
+    "error": null,
+    "updated_utc": "2026-12-11T00:44:51Z"
+  },
+  "scene_class": "AnthropicRSIPaceJourney",
+  "scene_file": "runs\\neon\\20261211-003305-anthropic-rsi-pace-2026\\neon_scene.py",
+  "video_path": "runs\\neon\\20261211-003305-anthropic-rsi-pace-2026\\AnthropicRSIPaceJourney.mp4",
+  "duration_seconds": 68.2,
+  "resolution": "1280x720",
+  "contact_sheet_path": "runs\\neon\\20261211-003305-anthropic-rsi-pace-2026\\contact-sheet.png",
+  "gif_path": "runs\\neon\\20261211-003305-anthropic-rsi-pace-2026\\highlights.gif",
+  "published_assets": {
+    "mp4": "docs/assets/anthropic-rsi-pace-2026/anthropic-rsi-pace-2026.mp4",
+    "gif": "docs/assets/anthropic-rsi-pace-2026/anthropic-rsi-pace-2026.gif",
+    "contact_sheet": "docs/assets/anthropic-rsi-pace-2026/contact-sheet.png",
+    "scene_source": "docs/assets/anthropic-rsi-pace-2026/src/anthropic_rsi_pace_2026.py",
+    "showcase_readme": "docs/showcase/anthropic-rsi-pace-2026/README.md"
+  },
+  "interaction_ids": [],
+  "usage": {},
+  "visual_audit": null,
+  "rl_episode_path": "runs\\neon\\20261211-003305-anthropic-rsi-pace-2026\\rl_episode.json",
+  "rl_exports": {},
+  "tool_calls_count": 12,
+  "repairs": 0
+}

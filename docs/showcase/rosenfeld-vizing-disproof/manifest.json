@@ -1,0 +1,36 @@
+{
+  "run_id": "20261211-225532-rosenfeld-vizing-disproof",
+  "created_utc": "2026-12-11T22:55:32Z",
+  "model": "gemini-4-neon",
+  "backend": "operator",
+  "thinking_level": "high",
+  "prompt": "Explain the December 11, 2026 Lean 4 disproof of Moshe Rosenfeld's generalization of Vizing's theorem (OMA.disproof, 689 lines, @bufoproover / Left to Solve) via 2^192 grid dictionary, two-stage container pruning, exponential-tilting counting, complement pairing, and 57/64 pigeonhole refutation",
+  "status": {
+    "run": "completed",
+    "stage": "done",
+    "outcome": "film_published",
+    "error": null,
+    "updated_utc": "2026-12-11T23:08:53Z"
+  },
+  "scene_class": "RosenfeldVizingDisproofJourney",
+  "scene_file": "runs\\neon\\20261211-225532-rosenfeld-vizing-disproof\\neon_scene.py",
+  "video_path": "runs\\neon\\20261211-225532-rosenfeld-vizing-disproof\\RosenfeldVizingDisproofJourney.mp4",
+  "duration_seconds": 68.87,
+  "resolution": "1280x720",
+  "contact_sheet_path": "runs\\neon\\20261211-225532-rosenfeld-vizing-disproof\\contact-sheet.png",
+  "gif_path": "runs\\neon\\20261211-225532-rosenfeld-vizing-disproof\\highlights.gif",
+  "published_assets": {
+    "mp4": "docs/assets/rosenfeld-vizing-disproof/rosenfeld-vizing-disproof.mp4",
+    "gif": "docs/assets/rosenfeld-vizing-disproof/rosenfeld-vizing-disproof.gif",
+    "contact_sheet": "docs/assets/rosenfeld-vizing-disproof/contact-sheet.png",
+    "scene_source": "docs/assets/rosenfeld-vizing-disproof/src/rosenfeld_vizing_disproof.py",
+    "showcase_readme": "docs/showcase/rosenfeld-vizing-disproof/README.md"
+  },
+  "interaction_ids": [],
+  "usage": {},
+  "visual_audit": null,
+  "rl_episode_path": "runs\\neon\\20261211-225532-rosenfeld-vizing-disproof\\rl_episode.json",
+  "rl_exports": {},
+  "tool_calls_count": 11,
+  "repairs": 0
+}

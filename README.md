@@ -8,6 +8,28 @@
   </picture>
 </a>
 
+<p align="center">
+  <a href="docs/SHOWCASE.md">
+    <img src="docs/showcase/assets/epic-hero-wall.gif" width="100%" alt="Animated 4x3 showcase wall of 12 Math-To-Manim 3D films: Rosenfeld-Vizing Disproof, Anthropic RSI Pace 2026, One Voice on the Cube, The abc Tower, Exact Yamabe Invariant, Exotic Four-Spheres, Theta Lifts Riemann, Pole Survives the Mix, Score SDEs to Consistency, Morse Theory on a Torus, Every Orbit Great Circle, and Hopf Fibration" />
+  </a>
+</p>
+
+<p align="center">
+  <b>01</b> <a href="docs/assets/rosenfeld-vizing-disproof/rosenfeld-vizing-disproof.mp4">Rosenfeld–Vizing Disproof</a> ·
+  <b>02</b> <a href="docs/assets/anthropic-rsi-pace-2026/anthropic-rsi-pace-2026.mp4">Anthropic RSI Pace 2026</a> ·
+  <b>03</b> <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-720p.mp4">One Voice on the Cube</a> ·
+  <b>04</b> <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-720p.mp4">The abc Tower</a><br/>
+  <b>05</b> <a href="docs/assets/yamabe-exotic-four-sphere/yamabe-exotic-four-sphere.mp4">Exact Yamabe Invariant</a> ·
+  <b>06</b> <a href="https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/download/film-2026-12-04/exotic-four-spheres-1080p60.mp4">Exotic Four-Spheres</a> ·
+  <b>07</b> <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/riemann-hypothesis-film-2026-11-20/riemann-hypothesis-2026.mp4">Theta Lifts · Riemann</a> ·
+  <b>08</b> <a href="docs/showcase/assets/pole-survives-the-mix.mp4">Pole Survives the Mix</a><br/>
+  <b>09</b> <a href="docs/showcase/assets/score-sde-consistency.mp4">Score SDEs to Consistency</a> ·
+  <b>10</b> <a href="docs/showcase/assets/astra-morse-torus.mp4">Morse Theory on a Torus</a> ·
+  <b>11</b> <a href="docs/showcase/assets/every-orbit-great-circle.mp4">Every Orbit Great Circle</a> ·
+  <b>12</b> <a href="docs/showcase/assets/hopf-fibration.gif">Hopf Fibration</a> ·
+  <a href="docs/SHOWCASE.md"><b>Full Showcase →</b></a>
+</p>
+
 **Math-To-Manim** turns frontier mathematical papers, Lean 4 statements, and research questions into verified 3D **Manim** and **Blender EEVEE** films—and trains open coding models to render better math films end-to-end via a closed-loop **Prime Intellect Model Factory** RL environment (`harleycooper/m2m-openai-math@0.3.0`).
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/Math-To-Manim/blob/main/notebooks/math_to_manim_neon_colab.ipynb)
@@ -57,6 +79,8 @@ Full essays, math walkthroughs, Lean excerpts, and production logs live in **[do
 
 | Preview (GIF) | Frame Collage | Film, Status & Links |
 |---|---|---|
+| <a href="docs/assets/rosenfeld-vizing-disproof/rosenfeld-vizing-disproof.mp4"><img src="docs/assets/rosenfeld-vizing-disproof/rosenfeld-vizing-disproof.gif" width="210" alt="Rosenfeld-Vizing Disproof GIF" /></a> | <a href="docs/assets/rosenfeld-vizing-disproof/contact-sheet.png"><img src="docs/assets/rosenfeld-vizing-disproof/contact-sheet.png" width="210" alt="Rosenfeld-Vizing Disproof contact sheet" /></a> | **Uncolorable by Counting: Rosenfeld–Vizing Disproof** *(689-line Lean 4 proof — statement review open)*<br/>`neon` + `argon` (Gemini 4 · 6 ADK agents) · 1 min 09 s<br/>[720p MP4](docs/assets/rosenfeld-vizing-disproof/rosenfeld-vizing-disproof.mp4) · [Run Record](docs/showcase/rosenfeld-vizing-disproof/README.md) · [Manim Source](docs/assets/rosenfeld-vizing-disproof/src/rosenfeld_vizing_disproof.py) |
+| <a href="docs/assets/anthropic-rsi-pace-2026/anthropic-rsi-pace-2026.mp4"><img src="docs/assets/anthropic-rsi-pace-2026/anthropic-rsi-pace-2026.gif" width="210" alt="Anthropic RSI Pace 2026 GIF" /></a> | <a href="docs/assets/anthropic-rsi-pace-2026/contact-sheet.png"><img src="docs/assets/anthropic-rsi-pace-2026/contact-sheet.png" width="210" alt="Anthropic RSI Pace 2026 contact sheet" /></a> | **Recursive Self-Improvement & Pace of AI Progress** *(Anthropic Working Paper 2026-04)*<br/>`neon` (Gemini 4) · 1 min 08 s<br/>[720p MP4](docs/assets/anthropic-rsi-pace-2026/anthropic-rsi-pace-2026.mp4) · [Run Record](docs/showcase/anthropic-rsi-pace-2026/README.md) · [Manim Source](docs/assets/anthropic-rsi-pace-2026/src/anthropic_rsi_pace_2026.py) |
 | <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-720p.mp4"><img src="docs/showcase/assets/abc-tower-journey.gif" width="210" alt="The abc Tower GIF" /></a> | <a href="docs/showcase/assets/abc-tower-journey-contact-sheet.jpg"><img src="docs/showcase/assets/abc-tower-journey-contact-sheet.jpg" width="210" alt="The abc Tower contact sheet" /></a> | **The abc Tower** *(Alpöge Lean statement — claim, `sorry`)*<br/>`mythos` (Fable 5.2) · 11 min 54 s<br/>[720p MP4](https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-720p.mp4) · [Write-up](docs/SHOWCASE.md#featured-the-abc-tower-film-of-the-abc-statement-that-levent-alpöge-posted-in-lean) · [Paper PDF](docs/showcase/abc-tower-journey/paper.pdf) |
 | <a href="docs/assets/yamabe-exotic-four-sphere/yamabe-exotic-four-sphere.mp4"><img src="docs/assets/yamabe-exotic-four-sphere/yamabe-exotic-four-sphere.gif" width="210" alt="Exact Yamabe Invariant GIF" /></a> | <a href="docs/assets/yamabe-exotic-four-sphere/contact-sheet.png"><img src="docs/assets/yamabe-exotic-four-sphere/contact-sheet.png" width="210" alt="Exact Yamabe Invariant contact sheet" /></a> | **Exact Yamabe Invariant of an Exotic 4-Sphere** *($-8\sqrt{2}\pi$)*<br/>`neon` (Gemini 4) · 1 min 06 s · + live RL trajectory<br/>[720p MP4](docs/assets/yamabe-exotic-four-sphere/yamabe-exotic-four-sphere.mp4) · [Write-up](docs/SHOWCASE.md#featured-the-exact-yamabe-invariant-of-an-exotic-four-sphere--82-π--neon-3d-film-lean-4--live-rl-trajectory) · [RL Record](docs/showcase/yamabe-exotic-four-sphere/README.md) |
 | <a href="https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/download/film-2026-12-04/exotic-four-spheres-1080p60.mp4"><img src="docs/showcase/assets/exotic-four-spheres.gif" width="210" alt="Exotic Four-Spheres GIF" /></a> | <a href="docs/showcase/assets/exotic-four-spheres-contact-sheet.jpg"><img src="docs/showcase/assets/exotic-four-spheres-contact-sheet.jpg" width="210" alt="Exotic Four-Spheres contact sheet" /></a> | **Exotic Four-Spheres** *(Khovanov homology — claim)*<br/>`mythos` (Fable 5.2) · 7 min 24 s<br/>[1080p60 MP4](https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/download/film-2026-12-04/exotic-four-spheres-1080p60.mp4) · [Write-up](docs/SHOWCASE.md#featured-exotic-four-spheres-film-paper-and-lean-file) · [Film Repo](https://github.com/HarleyCoops/EXOTICFOURSPHERE) |

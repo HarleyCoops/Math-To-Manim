@@ -1,0 +1,170 @@
+{
+  "title": "Uncolorable by Counting: Disproving Rosenfeld's Vizing Conjecture",
+  "slug": "rosenfeld-vizing-disproof",
+  "subtitle": "How a 2^192 Grid, Two-Stage Container Pruning, and 689 Lines of Lean 4 Refute Hypergraph Edge-Coloring",
+  "core_thesis": "Moshe Rosenfeld's hypergraph generalization of Vizing's theorem is false: on a 2^128-dimensional grid of side n = 2^192, two-stage container pruning and exponential-tilting counting guarantee a half-grid A (|A| >= 512nw) with every axis-aligned line capped at r = 6v = (3/4)n and every independent set capped at m = 608w, forcing (r + d - 1)*m < 457nw < 512nw <= |A| so over 10.9% of A cannot be colored.",
+  "verification_status": "Machine-checked by the Lean 4 kernel on Dec 11, 2026 (689 lines, OMA.disproof, @bufoproover PR #198341 / @deetilya PR #252142 on Left to Solve); human review of formal-statement fidelity to the original Open Problem Garden problem is currently pending.",
+  "prerequisites": [
+    {
+      "concept": "Classical Vizing's Theorem (d = 2)",
+      "why_needed": "Establishes the Delta + 1 graph edge-coloring benchmark that Rosenfeld tried to generalize to d-uniform hypergraphs.",
+      "depends_on": []
+    },
+    {
+      "concept": "Rosenfeld's Hypergraph Conjecture",
+      "why_needed": "Defines (d-1)-facet codegree <= r and the conjectured (r + d - 1)-coloring of (d-1)-intersecting d-edges.",
+      "depends_on": [
+        "Classical Vizing's Theorem (d = 2)"
+      ]
+    },
+    {
+      "concept": "Grid-to-Hypergraph Dictionary (W D n -> Vertex D n)",
+      "why_needed": "Maps grid points in [n]^{D+1} to d-edges e(x) = {(i, x_i)} so shared (d-1)-facets coincide with axis-aligned grid lines.",
+      "depends_on": [
+        "Rosenfeld's Hypergraph Conjecture"
+      ]
+    },
+    {
+      "concept": "Two-Stage Container Pruning (prune_spec & certificates)",
+      "why_needed": "Uses Cauchy-Schwarz (near_averaging) and a piecewise cost b2*s + b1*min(s, M1) to cage every independent set S inside F union C(F) with <= 4^w fingerprints.",
+      "depends_on": [
+        "Grid-to-Hypergraph Dictionary (W D n -> Vertex D n)"
+      ]
+    },
+    {
+      "concept": "Exponential Tilting & Complement Pairing (select_half & pair_avoid)",
+      "why_needed": "Bounds bad line subsets by N/8 and bad container subsets by N/4; since 3/8 < 1/2, complement pairing secures a clean half-grid |A| >= 512nw.",
+      "depends_on": [
+        "Two-Stage Container Pruning (prune_spec & certificates)"
+      ]
+    },
+    {
+      "concept": "Pigeonhole Refutation (transfer & OMA.disproof)",
+      "why_needed": "Multiplies r + d - 1 colors by m = 608w to get ~456nw < 512nw <= |A|, refuting Rosenfeld's conjecture.",
+      "depends_on": [
+        "Exponential Tilting & Complement Pairing (select_half & pair_avoid)"
+      ]
+    }
+  ],
+  "key_formulas": [
+    "\\forall T\\ (|T|=d-1):\\ \\deg_H(T) \\le r \\stackrel{?}{\\implies} \\chi'_{(d-1)}(H) \\le r + d - 1",
+    "U = [n]^{D+1},\\quad d = D+1 = 2^{128},\\quad n = 2^{192} = 8v,\\quad w = n^D / 1024",
+    "|e(x) \\cap e(y)| = d - 1 \\iff \\exists i,\\ \\mathrm{proj}_i(x) = \\mathrm{proj}_i(y)",
+    "\\mathrm{cost}(s) = b_2 s + b_1 \\min(s, M_1) \\implies S \\subseteq F \\cup C(F),\\ 384|F| \\le w,\\ |C(F)| \\le 1056w",
+    "|B_G| + |B_C| \\le \\frac{1}{8}N + \\frac{1}{4}N = \\frac{3}{8}N < \\frac{1}{2}N \\implies |A| \\ge 512nw",
+    "(r + d - 1)\\,m = \\left(\\tfrac{3}{4}n + 2^{128} - 1\\right)\\cdot 608w < 512nw \\le |A|"
+  ],
+  "math_checks": [
+    {
+      "label": "Max colorable fraction 456/512 = 57/64",
+      "expression": "(6 * 608) / (8 * 512)",
+      "expected_note": "0.890625 < 1"
+    },
+    {
+      "label": "Uncolorable pigeonhole deficit 56/512 = 7/64",
+      "expression": "56 / 512",
+      "expected_note": "0.109375 (~10.94% uncolorable)"
+    },
+    {
+      "label": "Container exponential-tilt base (9/8)^33 / (5/4)^18 < 9/10",
+      "expression": "((9/8)**33) / ((5/4)**18)",
+      "expected_note": "0.87832 < 0.9"
+    },
+    {
+      "label": "Container union-bound factor 4 * 0.9^32 < 1/4",
+      "expression": "4 * (0.9**32)",
+      "expected_note": "0.13735 < 0.25"
+    },
+    {
+      "label": "Line exponential-tilt base (3/2)^8 / 2^6 < 1/2",
+      "expression": "((3/2)**8) / (2**6)",
+      "expected_note": "0.40045 < 0.5"
+    },
+    {
+      "label": "Total bad subset mass 1/8 + 1/4 < 1/2",
+      "expression": "1/8 + 1/4",
+      "expected_note": "0.375 < 0.5"
+    },
+    {
+      "label": "Grid side to dimension ratio n/d = 2^64",
+      "expression": "2**192 / 2**128",
+      "expected_note": "1.8447e19"
+    },
+    {
+      "label": "Independent set upper bound 576 + 1/384 < 608",
+      "expression": "576 + 1/384",
+      "expected_note": "576.0026 < 608"
+    }
+  ],
+  "palette": {
+    "background": "#0b0e14",
+    "card_bg": "#0f172a",
+    "ink": "#faf9f5",
+    "cyan": "#38bdf8",
+    "coral": "#d97757",
+    "gold": "#eab308",
+    "emerald": "#34d399",
+    "danger": "#f43f5e",
+    "slate": "#94a3b8"
+  },
+  "acts": [
+    {
+      "act": 1,
+      "title": "Vizing's Promise vs Rosenfeld's Conjecture",
+      "duration_seconds": 15.0,
+      "camera_move": "set_camera_orientation(66 deg, -42 deg) -> move_camera(62 deg, -18 deg)",
+      "geometry": "3D triangular prism graph (d=2, 4 edge colors) beside 3D triangular hyperedges hinging on a glowing (d-1)-facet spine, stamped DISPROVED.",
+      "equations": [
+        "\\deg_H(T) \\le r \\stackrel{?}{\\implies} \\chi'_{(d-1)}(H) \\le r + d - 1"
+      ],
+      "caption": "Vizing (1964) gives Delta+1 colors for graphs; Rosenfeld's r+d-1 hypergraph generalization was disproved in Lean 4 on Dec 11, 2026."
+    },
+    {
+      "act": 2,
+      "title": "The Grid-to-Hypergraph Dictionary",
+      "duration_seconds": 16.0,
+      "camera_move": "set_camera_orientation(68 deg, -48 deg) -> move_camera(64 deg, -14 deg) -> move_camera(60 deg, 16 deg)",
+      "geometry": "3D discrete lattice model of U = [n]^{D+1} with three glowing orthogonal conflict lines and a gold rook-independent set S.",
+      "equations": [
+        "|e(x) \\cap e(y)| = d - 1 \\iff \\exists i,\\ \\mathrm{proj}_i(x) = \\mathrm{proj}_i(y)"
+      ],
+      "caption": "Grid points encode d-edges; shared (d-1)-facets are axis-aligned grid lines, so color classes are independent sets."
+    },
+    {
+      "act": 3,
+      "title": "The Big Zoom: Two-Stage Container Pruning",
+      "duration_seconds": 18.0,
+      "camera_move": "move_camera(58 deg, -28 deg, zoom=1.46) -> move_camera(62 deg, -6 deg, zoom=1.36) -> move_camera(68 deg, -44 deg, zoom=1.0)",
+      "geometry": "Zoom into high-degree pruning hubs firing crimson orthogonal rays, dissolving neighbors, and locking crimson fingerprint F inside translucent gold container C(F).",
+      "equations": [
+        "\\mathrm{cost}(s) = b_2 s + b_1 \\min(s, M_1)",
+        "S \\subseteq F \\cup C(F),\\ |\\{F\\}| \\le 4^w"
+      ],
+      "caption": "Two greedy pruning phases cage every independent set inside at most 4^w small containers of size <= 1056w."
+    },
+    {
+      "act": 4,
+      "title": "Counting Beats Construction",
+      "duration_seconds": 16.5,
+      "camera_move": "set_camera_orientation(64 deg, -38 deg) -> move_camera(60 deg, -12 deg)",
+      "geometry": "8-unit 3D probability-mass slab (1/8 coral bad lines, 2/8 gold bad containers, 5/8 emerald survivors) bisected by a cyan complement-pairing mirror.",
+      "equations": [
+        "|B_G| + |B_C| \\le \\frac{1}{8}N + \\frac{1}{4}N = \\frac{3}{8}N < \\frac{1}{2}N"
+      ],
+      "caption": "Since 1/8 + 1/4 = 3/8 < 1/2, complement pairing (E vs U\\E) guarantees a clean half-grid A with |A| >= 512nw."
+    },
+    {
+      "act": 5,
+      "title": "The Pigeonhole Kill Shot & Lean 4 Verdict",
+      "duration_seconds": 16.0,
+      "camera_move": "set_camera_orientation(68 deg, -40 deg) -> move_camera(62 deg, -16 deg, zoom=1.12) -> move_camera(0 deg, -90 deg, zoom=1.0)",
+      "geometry": "3D capacity towers showing 456nw (57/64) max colorable capacity falling 56nw (10.9%) short of the 512nw half-grid floor, followed by a 2D Lean 4 kernel verdict card.",
+      "equations": [
+        "(r + d - 1)\\,m = (\\tfrac{3}{4}n + 2^{128} - 1)\\cdot 608w < 512nw \\le |A|"
+      ],
+      "caption": "Over 10.9% of A is uncolorable—verified in 689 lines of Lean 4 (OMA.disproof, Dec 11, 2026; statement review open)."
+    }
+  ],
+  "scene_class": "RosenfeldVizingDisproofJourney",
+  "target_duration_seconds": 82.0
+}

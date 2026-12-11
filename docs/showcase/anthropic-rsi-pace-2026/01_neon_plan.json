@@ -1,0 +1,176 @@
+{
+  "title": "Recursive Self-Improvement and the Pace of AI Progress",
+  "slug": "anthropic-rsi-pace-2026",
+  "subtitle": "An Economic Model of AI R&D Feedback, Weak Links, and Pacing the Frontier",
+  "core_thesis": "Anthropic Institute Working Paper 2026-04 (Jones, Hermle, Jones, Korinek, Tonetti & McCrory, Dec 10, 2026) models the 2.1x acceleration in Anthropic's Epoch Capabilities Index (AECI: 15.3 to 32.3 points/yr after Oct 2025, reaching 186 today) via the master acceleration equation d(ln g_Q)/dt = lambda*g_kappa + (lambda*s_K*theta_bar - beta)*g_Q. Progress explodes in finite time when net feedback Phi = lambda*s_K*theta_min / beta > 1, or transitions to semi-endogenous growth when Phi < 1. Across 216 constant- and rising-compute-elasticity scenarios with no pacing, 69% exceed AECI 300 (114 points above today, >100,000-year task horizon) by end of 2028 (44% constant s_K; 94% rising s_K). Uneven task progress bottlenecks the long run at the weakest link theta_min via Baumol reallocation, yet still allows dramatic near-term surges. Finally, while freezing inputs delays explosive cases by only 3.4 months, imposing a waiting period tau on using new models for AI R&D eliminates the finite-time singularity for any tau > 0, and combining an input freeze with a 3-month wait cuts 2028-300 cases from 69% to 20%.",
+  "verification_status": "Published as The Anthropic Institute Working Paper 2026-04 on December 10, 2026, calibrated to AECI frontier scores as of December 4, 2026. The authors explicitly emphasize that scenario bands and percentages (e.g. 69% reaching AECI 300 by end-2028; 95% measurement CI 39%-96%) reflect parametric grids rather than formal probabilities, depend on AECI benchmark scaling and idea-production stability, and assume no deliberate pacing interventions.",
+  "prerequisites": [
+    {
+      "concept": "Anthropic Epoch Capabilities Index (AECI) as a log-capability scale",
+      "why_needed": "Linear AECI slopes map to exponential capability growth via AECI_t = const + c*ln(Q_t); each 5 points historically doubles the METR 50%-success task horizon.",
+      "depends_on": []
+    },
+    {
+      "concept": "Semi-endogenous idea production with diminishing returns and harder ideas",
+      "why_needed": "Establishes g_Q = q_bar * R_t^lambda * Q_t^(-beta), giving d(ln g_Q)/dt = lambda*g_R - beta*g_Q where lambda in (0, 1] dampens input growth and beta > 0 pulls growth down.",
+      "depends_on": [
+        "Anthropic Epoch Capabilities Index (AECI) as a log-capability scale"
+      ]
+    },
+    {
+      "concept": "Research automation and rising compute elasticity s_K",
+      "why_needed": "Modeling R_t = F(Q_t*K_t, L_t) introduces the positive feedback term lambda*s_K*g_Q; CES task reallocation with sigma > 1 pushes s_Kt -> 1 and relaxes the explosion condition to lambda > beta.",
+      "depends_on": [
+        "Semi-endogenous idea production with diminishing returns and harder ideas"
+      ]
+    },
+    {
+      "concept": "Weak links, Baumol reallocation, and lagged-feedback pacing policies",
+      "why_needed": "Heterogeneous task progress theta_i shifts compute toward the slowest task theta_min (condition lambda*theta_min > beta), while a waiting period tau creates lagged feedback lambda*s_K*g_{Q,t-tau} - beta*g_Qt that eliminates finite-time singularities.",
+      "depends_on": [
+        "Research automation and rising compute elasticity s_K"
+      ]
+    }
+  ],
+  "key_formulas": [
+    "\\Phi = \\frac{\\lambda\\, s_K\\, \\underline{\\theta}}{\\beta}",
+    "\\frac{\\dot{Q}_t}{Q_t} = \\bar{q}\\, R_t^{\\lambda}\\, Q_t^{-\\beta}, \\qquad R_t = F(Q_t K_t, L_t)",
+    "\\frac{d\\ln g_{Qt}}{dt} = \\underbrace{\\lambda g_{\\kappa t}}_{\\text{more inputs}} + (\\underbrace{\\lambda s_{Kt}}_{\\text{better AI}} - \\underbrace{\\beta}_{\\text{harder ideas}})\\, g_{Qt}",
+    "0.48 = \\lambda g_{\\kappa} + \\tilde{b}\\,\\overline{\\Delta\\mathrm{AECI}}, \\qquad g_Q^* = \\frac{\\lambda g_{\\kappa}}{\\beta - \\lambda s_K}",
+    "\\frac{d\\ln g_{Qt}}{dt} = \\lambda g_{\\kappa t} + (\\lambda s_{Kt}\\bar{\\theta}_t - \\beta)\\, g_{Qt} \\;\\implies\\; \\lambda\\underline{\\theta} > \\beta",
+    "\\frac{d\\ln g_{Qt}}{dt} = \\lambda g_{\\kappa t} + \\lambda s_{Kt}\\, g_{Q,t-\\tau} - \\beta\\, g_{Qt}"
+  ],
+  "math_checks": [
+    {
+      "label": "slope_doubling_ratio",
+      "expression": "round(32.3 / 15.3, 4)",
+      "expected_note": "AECI slope jumped 2.11x after Oct 2025 (15.3 -> 32.3 pts/yr)"
+    },
+    {
+      "label": "aeci_two_year_gain",
+      "expression": "186 - 133",
+      "expected_note": "53 AECI points gained from late 2024 (133) to Dec 2026 (186)"
+    },
+    {
+      "label": "aeci_gap_to_300",
+      "expression": "300 - 186",
+      "expected_note": "114 AECI points above today's frontier (> 80 pts above GPT-2)"
+    },
+    {
+      "label": "horizon_years_at_300",
+      "expression": "round((7.0 / 365.25) * (2 ** ((300 - 186) / 5.0)), 0)",
+      "expected_note": "At 5 pts per doubling from 1 week today, AECI 300 implies ~140,000 years (>100,000 yrs)"
+    },
+    {
+      "label": "annual_slope_growth_factor",
+      "expression": "round(exp(0.48), 4)",
+      "expected_note": "Average acceleration 0.48/yr implies ~62% annual increase in slope (1.6161x)"
+    },
+    {
+      "label": "input_growth_sk_075",
+      "expression": "round(0.75 * log(5) + 0.25 * log(2), 4)",
+      "expected_note": "At s_K = 0.75, compute 5x/yr and researchers 2x/yr give g_kappa = 1.3804"
+    },
+    {
+      "label": "critical_lambda_explosion",
+      "expression": "round(0.48 / (0.75 * log(5) + 0.25 * log(2)), 4)",
+      "expected_note": "Threshold lambda ~= 0.3477 separates explosive (b_tilde > 0) from transition (b_tilde < 0)"
+    },
+    {
+      "label": "baseline_combined_pct",
+      "expression": "round((0.44 * 108 + 0.94 * 108) / 216 * 100, 1)",
+      "expected_note": "Combined 44% constant + 94% rising across 216 cases yields 69.0% reaching 300 by end-2028"
+    },
+    {
+      "label": "halving_slope_drop_lambda_05",
+      "expression": "round((1 - 2 ** (-0.5)) * 100, 2)",
+      "expected_note": "Halving compute & researchers cuts AECI slope by 29.29% at lambda = 0.5"
+    },
+    {
+      "label": "aeci_c_from_metr_doubling",
+      "expression": "round(5.0 / log(2), 4)",
+      "expected_note": "5 AECI points per doubling implies c = 5/ln(2) ~= 7.21"
+    }
+  ],
+  "palette": {
+    "background": "#0b0e14",
+    "card": "#0f172a",
+    "ink": "#faf9f5",
+    "cyan": "#38bdf8",
+    "coral": "#f97316",
+    "gold": "#eab308",
+    "emerald": "#34d399",
+    "violet": "#a78bfa",
+    "slate": "#94a3b8"
+  },
+  "acts": [
+    {
+      "act": 1,
+      "title": "The October 2025 Kink & The Cliff to 300",
+      "duration_seconds": 12.5,
+      "camera_move": "move_camera(phi=64*DEGREES, theta=-54*DEGREES, zoom=0.88) + ambient orbit",
+      "geometry": "3D illuminated AECI frontier trajectory climbing from 124 at 15.3 pts/yr to the glowing Oct 2025 beacon, then doubling to 32.3 pts/yr up to Model 7 (186) beneath a hovering AECI 300 horizon plane",
+      "equations": [
+        "\\mathrm{AECI}_t = c_0 + c\\ln Q_t, \\qquad 15.3 \\to 32.3\\;\\text{pts/yr}\\;(2.1\\times)"
+      ],
+      "caption": "After Oct 2025, Anthropic's AECI slope doubled to 32.3 pts/yr; AECI 300 lies 114 points above today."
+    },
+    {
+      "act": 2,
+      "title": "The Feedback Engine & Bifurcation Surface",
+      "duration_seconds": 13.0,
+      "camera_move": "move_camera(phi=60*DEGREES, theta=-42*DEGREES, zoom=0.88) + ambient orbit",
+      "geometry": "3D bifurcation surface b = lambda*s_K - beta sliced by the zero plane Phi = 1, launching two diverging 3D trajectories: emerald semi-endogenous convergence to g_Q* vs cyan/coral explosive takeoff to t_infinity",
+      "equations": [
+        "\\frac{d\\ln g_{Qt}}{dt} = \\lambda g_{\\kappa t} + (\\lambda s_{Kt} - \\beta)\\, g_{Qt}"
+      ],
+      "caption": "When automation feedback lambda*s_K beats harder ideas beta, growth explodes in finite time."
+    },
+    {
+      "act": 3,
+      "title": "Constant vs. Rising Elasticity: 69% to 300",
+      "duration_seconds": 13.0,
+      "camera_move": "move_camera(phi=62*DEGREES, theta=-58*DEGREES, zoom=0.86) + ambient orbit",
+      "geometry": "3D twin scenario ribbons sweeping over (time, lambda, AECI): coral constant s_K (44%) vs electric cyan rising s_Kt -> 1 (94%) slicing through the glowing End-of-2028 wall and AECI 300 ceiling",
+      "equations": [
+        "s_{Kt}/(1-s_{Kt}) = (Q_t K_t / L_t)^{1-1/\\sigma}, \\quad \\sigma = 1.1 \\;\\Rightarrow\\; \\lambda > \\beta"
+      ],
+      "caption": "Across 216 unpaced scenarios, 69% pass AECI 300 by end-2028 (44% constant s_K, 94% rising s_K)."
+    },
+    {
+      "act": 4,
+      "title": "Weak Links & Baumol's Bottleneck",
+      "duration_seconds": 13.0,
+      "camera_move": "move_camera(phi=58*DEGREES, theta=-46*DEGREES, zoom=0.88) + ambient orbit",
+      "geometry": "3D task-continuum bar field animating Baumol compute reallocation from fast verifiable tasks (cyan) onto slow research-taste tasks (coral, theta_min = 0.5), bending an explosive curve into a surge-then-slowdown ridge",
+      "equations": [
+        "\\frac{d\\ln g_{Qt}}{dt} = \\lambda g_{\\kappa t} + (\\lambda s_{Kt}\\bar{\\theta}_t - \\beta)\\,g_{Qt}, \\quad \\lambda\\underline{\\theta} > \\beta"
+      ],
+      "caption": "Compute shifts to the slowest research tasks, creating a near-term surge (AECI 335) before moderating."
+    },
+    {
+      "act": 5,
+      "title": "Pacing the Frontier: Freezes vs. Waiting Periods",
+      "duration_seconds": 13.5,
+      "camera_move": "move_camera(phi=62*DEGREES, theta=-50*DEGREES, zoom=0.86) + ambient orbit",
+      "geometry": "3D policy-trajectory fan launching from Jan 2027: baseline explosion (Jan 2028), input freeze (+3.4 mo explosive), 50% cut + 75%/yr shrink leveling at 246, and emerald waiting-period tau curves eliminating finite-time blowup",
+      "equations": [
+        "\\frac{d\\ln g_{Qt}}{dt} = \\lambda g_{\\kappa t} + \\lambda s_{Kt}\\, g_{Q,t-\\tau} - \\beta\\, g_{Qt}"
+      ],
+      "caption": "Any waiting period tau > 0 removes the singularity; freeze + 3-mo wait cuts 2028-300 cases from 69% to 20%."
+    },
+    {
+      "act": 6,
+      "title": "The Four-Parameter Compass",
+      "duration_seconds": 10.5,
+      "camera_move": "move_camera(phi=56*DEGREES, theta=-48*DEGREES, zoom=0.90) + slow orbit",
+      "geometry": "Four orbiting 3D geometric nodes for lambda, s_K, theta_min, and beta linked by glowing energy arcs to the central feedback ratio Phi = lambda*s_K*theta_min / beta above a serene horizon ring",
+      "equations": [
+        "\\Phi = \\frac{\\lambda\\, s_K\\, \\underline{\\theta}}{\\beta} \\gtrless 1"
+      ],
+      "caption": "Acceleration is a choice, not a law of nature: policy and bottlenecks jointly shape the frontier."
+    }
+  ],
+  "scene_class": "AnthropicRSIPaceJourney",
+  "target_duration_seconds": 80.0
+}

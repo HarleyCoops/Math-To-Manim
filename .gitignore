@@ -30,8 +30,12 @@ artifacts/
 # Curated README/showcase GIFs are tracked.
 !docs/showcase/assets/*.mp4
 !docs/assets/yamabe-exotic-four-sphere/*.mp4
+!docs/assets/rosenfeld-vizing-disproof/*.mp4
+!docs/assets/anthropic-rsi-pace-2026/*.mp4
 !docs/assets/*.gif
 !docs/assets/yamabe-exotic-four-sphere/*.gif
+!docs/assets/rosenfeld-vizing-disproof/*.gif
+!docs/assets/anthropic-rsi-pace-2026/*.gif
 !docs/showcase/assets/*.gif
 # Pinned tools that studio doctor uses (Blender portable build, ant CLI)
 tools/
@@ -42,6 +46,8 @@ environments/studio/claude-lock.json
 !docs/assets/*.png
 !docs/assets/fable-5-2/*.png
 !docs/assets/yamabe-exotic-four-sphere/*.png
+!docs/assets/rosenfeld-vizing-disproof/*.png
+!docs/assets/anthropic-rsi-pace-2026/*.png
 !docs/showcase/assets/*.png
 *.log
 
