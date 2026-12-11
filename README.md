@@ -25,6 +25,8 @@ Astra starts with the result a viewer should understand and works backward to th
 
 **Try the Gaussian moat conjecture.** How far can you travel through Gaussian primes if every step has bounded length? Family 028 supplies the manuscript context, its Lean formalization status, and the required scene class from a pinned revision of `openai/math`.
 
+[Download the GPT-6.3 deployment ZIP](deployment/astra63/math-to-manim-astra63-2.1.0.zip) · [Install the package or render a saved scene on E2B](deployment/astra63/README.md)
+
 From a checkout of this branch, with Python 3.11+, Node.js, FFmpeg and LaTeX available:
 
 ```bash
