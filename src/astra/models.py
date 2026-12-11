@@ -41,7 +41,12 @@ class Assessment(StrictModel):
     limitations: list[str]
     repair_stage: Stage
 
+ASTRA_MODELS = ("gpt-6.3-astra", "gpt-6.2-astra")
+MODEL = ASTRA_MODELS[0]
+
+
 class Request(StrictModel):
+    model: Literal[ASTRA_MODELS] = MODEL
     factory_task: dict | None = None
     prompt: str = Field(min_length=10)
     quality: Literal[QUALITIES] = "h"

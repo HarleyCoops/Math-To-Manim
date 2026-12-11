@@ -63,7 +63,7 @@ def execute_action(client, decision, *, stage, request, folder, paths, images, o
     prompt+='\nJev selected this investigation: '+decision.action+'\n'+ACTIONS[decision.action]
     prompt+='\nReturn concrete recommendations in feedback, supported by exact evidence. Do not claim Jev authored your prose.'
     report=client.call(prompt,cwd=folder,output=output,schema=Assessment,images=images,
-                       effort=request.effort,search=decision.action in SEARCHING_ACTIONS,evidence_paths=names)
+                       model=request.model, effort=request.effort,search=decision.action in SEARCHING_ACTIONS,evidence_paths=names)
     if not set(report.evidence).issubset(names):raise ValueError('Action cited unavailable evidence')
     if decision.action=='inspect_frames' and not set(report.evidence).intersection(
             Path(p).relative_to(folder).as_posix() for p in images):

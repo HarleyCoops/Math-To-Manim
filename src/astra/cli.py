@@ -4,9 +4,11 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
+from astra.client import InitialModelUnavailable
 from astra import __version__
 from astra.environment import clean_environment
-from astra.models import CHECKPOINTS, EFFORTS, QUALITIES, REVIEW_MODES, Request
+from astra.models import ASTRA_MODELS, CHECKPOINTS, EFFORTS, QUALITIES, REVIEW_MODES, Request
 from astra.pipeline import Pipeline
 from astra.runs import list_runs
 from astra.runtime import setup_runtime, codex_command
@@ -22,6 +24,9 @@ def main(argv=None):
     factory.add_argument('task_id')
     for cmd in (run, factory):
         cmd.add_argument('-q','--quality',choices=QUALITIES,default='h')
+        cmd.add_argument('--model',choices=ASTRA_MODELS,default=ASTRA_MODELS[0])
+        cmd.add_argument('--fallback-to-6-2',action='store_true',
+                         help='Start a fresh Astra 6.2 run if Codex rejects 6.3 at the initial brief')
         cmd.add_argument('--effort',choices=EFFORTS,default='high')
         cmd.add_argument('--max-revisions',type=int,default=6);cmd.add_argument('--no-render',action='store_true')
         cmd.add_argument('--review-mode',choices=REVIEW_MODES,default='advisory')
@@ -101,7 +106,7 @@ def main(argv=None):
     if args.command=='resume':
         result=Pipeline().run(None,folder=args.run_dir,render_quality=args.quality)
     else:
-        options = dict(quality=args.quality, effort=args.effort, max_revisions=args.max_revisions,
+        options = dict(model=args.model, quality=args.quality, effort=args.effort, max_revisions=args.max_revisions,
                        render=not args.no_render, review_mode=args.review_mode)
         if args.command == 'factory':
             from astra.factory import task_request
@@ -115,7 +120,13 @@ def main(argv=None):
                 p.error(str(exc))
         else:
             request = Request(prompt=args.prompt, **options)
-        result = Pipeline().run(request)
+        try:
+            result = Pipeline().run(request)
+        except InitialModelUnavailable:
+            if not args.fallback_to_6_2 or request.model != ASTRA_MODELS[0]:
+                raise
+            print("Codex rejected Astra 6.3 at the initial brief. Starting a new Astra 6.2 run.", file=sys.stderr)
+            result = Pipeline().run(request.model_copy(update={"model": ASTRA_MODELS[1]}))
     print(json.dumps(result,indent=2));return 0
 
 if __name__=='__main__':raise SystemExit(main())

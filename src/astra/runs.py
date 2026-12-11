@@ -10,7 +10,6 @@ from pathlib import Path
 import re
 import uuid
 
-from astra.client import MODEL
 from astra.jev import evaluator_name
 
 RUN_ID = re.compile(r'\d{8}-\d{6}-[0-9a-f]{6}')
@@ -56,7 +55,7 @@ def create_run(request, runs_dir=None):
     folder = Path(runs_dir or runs_root()) / new_run_id()
     folder.mkdir(parents=True)
     save(folder / 'request.json', request.model_dump())
-    manifest = dict(status='queued', run_id=folder.name, run_dir=str(folder), model=MODEL,
+    manifest = dict(status='queued', run_id=folder.name, run_dir=str(folder), model=request.model,
                     evaluator=evaluator_name(request.review_mode),
                     review_mode=request.review_mode, stages={}, events=[])
     save(folder / 'manifest.json', manifest)

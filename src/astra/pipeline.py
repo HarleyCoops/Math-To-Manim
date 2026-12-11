@@ -8,7 +8,7 @@ import sys
 import traceback
 
 from astra.actions import select_action, execute_action
-from astra.client import CodexSDK, MODEL
+from astra.client import CodexSDK
 from astra.design import review_design, design_summary
 from astra.evidence import text_evidence
 from astra.jev import JevClient, GateDecision, evaluator_name, policy_name
@@ -71,7 +71,7 @@ class Pipeline:
         output = attempt_path(folder, index, stage, 'astra-audit')
         result = self.client.call(judge_prompt(stage,request,context,list(hashes)),
                                   cwd=folder,output=output,schema=Assessment,images=images,
-                                  effort=request.effort,search=stage in SEARCHES_WEB,
+                                  model=request.model, effort=request.effort,search=stage in SEARCHES_WEB,
                                   evidence_paths=list(hashes))
         save(output, result.model_dump())
         if any(digest(folder/name)!=value for name,value in hashes.items()):
@@ -80,7 +80,7 @@ class Pipeline:
             raise RuntimeError('Astra auditor cited evidence outside the supplied bundle')
         if stage=='render' and not set(result.evidence).intersection(relative(folder, p) for p in images):
             raise RuntimeError('Render review must cite actual frames')
-        save(output.with_suffix('.record.json'),dict(model=MODEL,input_hashes=hashes,
+        save(output.with_suffix('.record.json'),dict(model=request.model,input_hashes=hashes,
              role=AUDITOR_ROLE,score_kind='uncalibrated_model_judgment'))
         if request.review_mode == 'off':
             decision = disabled_decision(stage, 'TypeSafe Jev disabled by request. Astra evidence audit retained; no Jev approval claimed.', 'disabled')
@@ -151,9 +151,9 @@ class Pipeline:
         (folder/'attempts').mkdir(exist_ok=True)
         # A local resume reuses only accepted artifacts whose exact hashes still match.
         ledger_path=folder/'manifest.json'
-        ledger=json.loads(ledger_path.read_text(encoding='utf-8')) if ledger_path.exists() else dict(model=MODEL,stages={},events=[])
+        ledger=json.loads(ledger_path.read_text(encoding='utf-8')) if ledger_path.exists() else dict(model=request.model,stages={},events=[])
         policy = policy_name(request.review_mode)
-        if ledger.get('model') != MODEL or ledger.get('evaluator_policy') != policy:
+        if ledger.get('model') != request.model or ledger.get('evaluator_policy') != policy:
             ledger['stages'] = {}
         delivery_path=folder/'delivery.json'
         if render_quality is not None:
@@ -169,7 +169,7 @@ class Pipeline:
             width,height,fps=PROFILES[quality]
             request=request.model_copy(update={'quality':quality,'prompt':request.prompt+
                 f'\nLatest user delivery override: {width}x{height} at {fps} fps supersedes all earlier resolution/fps requirements. Preserve the mathematical content and visual design.'})
-        ledger.update(model=MODEL,status='running',error=None,run_dir=str(folder),evaluator_policy=policy,
+        ledger.update(model=request.model,status='running',error=None,run_dir=str(folder),evaluator_policy=policy,
                       evaluator=evaluator_name(request.review_mode))
         save(ledger_path,ledger)
         task = request.factory_task
@@ -204,7 +204,7 @@ class Pipeline:
                         prompt += '\n' + factory.assignment(task, stage)
                     schema = StageManager if stage == 'brief' else Artifact
                     result = self.client.call(prompt, cwd=folder, output=candidate_path, schema=schema,
-                                              effort=request.effort, search=stage in SEARCHES_WEB)
+                                              model=request.model, effort=request.effort, search=stage in SEARCHES_WEB)
                     artifact = result.artifact() if stage == 'brief' else result
                     save(candidate_path,artifact.model_dump())
                     if task and stage == 'storyboard':

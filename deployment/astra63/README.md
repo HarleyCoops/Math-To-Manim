@@ -10,21 +10,23 @@ Use Python 3.11+, Node.js 18+, npm, FFmpeg and a working LaTeX installation. Ins
 sha256sum -c SHA256SUMS
 python3 -m venv ~/.venvs/math-to-manim-astra63
 source ~/.venvs/math-to-manim-astra63/bin/activate
-python -m pip install "./math_to_manim-2.1.0-py3-none-any.whl[render,e2b]" ./m2m_openai_math
+python -m pip install "./math_to_manim-2.1.0-py3-none-any.whl[render]" ./m2m_openai_math
 math-to-manim setup
 math-to-manim login
 math-to-manim doctor --review-mode off
-math-to-manim factory openai_math.synthesis.f028 -q l --review-mode off
+math-to-manim factory openai_math.synthesis.f028 -q l --review-mode off --fallback-to-6-2
 ```
 
-The factory command uses the pinned Gaussian moat task and writes its run under `runs/astra/`. Codex authentication stays on the authoring machine. The included environment supports deterministic grading and Prime sandbox replay.
+The factory command uses the pinned Gaussian moat task and writes its run under `runs/astra/`. The bundled Codex CLI and SDK are pinned to 0.177.1. Run setup after updating an existing checkout. The included environment supports deterministic grading and Prime sandbox replay.
 
-## Render a saved scene on E2B
+## Run on Codex Cloud
 
-With `E2B_API_KEY` available to the local Python process, supply the run directory containing the accepted `scene.json` and its `request.json`:
+Select the Math-To-Manim environment and the `astra63-production` branch. The environment needs Python 3.11+, npm, FFmpeg, LaTeX, native Manim dependencies and Codex access to an eligible Astra model. From a Codex CLI that can reach your workspace, submit the job using your saved environment ID:
 
 ```bash
-python -m astra.e2b_render runs/astra/YOUR_RUN_ID -q l
+codex cloud exec --env "$CODEX_CLOUD_ENV_ID" --branch astra63-production 'Use the project CLI to run math-to-manim factory openai_math.synthesis.f028 -q l --review-mode off --fallback-to-6-2. Install the project and bundled environment and run math-to-manim setup first. Return the rendered MP4, contact sheet, factory grade and manifest. Report the model in the manifest. If both model attempts fail, return the exact errors.'
 ```
 
-The command creates a fresh E2B sandbox, installs Manim and LaTeX, renders the full scene, checks the delivery profile and duration, and downloads the MP4, contact sheet and render record into a new `e2b-*` directory inside the run. It verifies the downloaded video hash and terminates the sandbox. To author locally and render only on E2B, add `--no-render` to the factory command.
+The optional `--fallback-to-6-2` flag starts a fresh 6.2 run only when the 6.3 catalog rejects the initial brief. The manifest records the model used.
+
+Cloud placement supplies the machine for Manim. The pipeline still needs a supported model session for authorship. A completed run records the video hash in its manifest.

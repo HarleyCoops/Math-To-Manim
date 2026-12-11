@@ -176,6 +176,27 @@ def test_resume_rebuilds_an_older_models_brief(tmp_path):
     ]
 
 
+def test_fallback_only_after_initial_catalog_rejection(monkeypatch, tmp_path):
+    from astra import cli
+    from astra.client import InitialModelUnavailable
+
+    class CatalogSDK(FakeSDK):
+        def call(self, prompt, **kw):
+            if kw['model'] == 'gpt-6.3-astra':
+                raise InitialModelUnavailable('model_not_in_accessible_catalog')
+            assert kw['model'] == 'gpt-6.2-astra'
+            return super().call(prompt, **kw)
+
+    monkeypatch.setattr(cli, 'Pipeline', lambda: Pipeline(CatalogSDK(), tmp_path))
+    args = ['run', 'Explain Gaussian primes', '--review-mode', 'off', '--no-render']
+    with pytest.raises(InitialModelUnavailable):
+        cli.main(args)
+    assert cli.main(args + ['--fallback-to-6-2']) == 0
+    manifests = [json.loads(p.read_bytes()) for p in tmp_path.glob('*/manifest.json')]
+    assert sorted((m['model'], m['status']) for m in manifests) == [
+        ('gpt-6.2-astra', 'completed'), ('gpt-6.3-astra', 'failed'), ('gpt-6.3-astra', 'failed')]
+
+
 def test_resume_quality_preserves_planning_but_rechecks_scene(tmp_path):
     client=FakeSDK();qualities=[]
     def renderer(folder,source,quality,attempt):
