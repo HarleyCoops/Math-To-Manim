@@ -19,6 +19,28 @@
 
 ---
 
+## Render an OpenAI math discovery with GPT-6.3 Astra
+
+Astra starts with the result a viewer should understand and works backward to the concepts they need. It orders those concepts for teaching, chooses a visual language for the argument, and gives separate assignments to the mathematics, storyboard, and Manim scene specialists. The render auditor checks sampled frames against that same brief.
+
+**Try the Gaussian moat conjecture.** How far can you travel through Gaussian primes if every step has bounded length? Family 028 supplies the manuscript context, its Lean formalization status, and the required scene class from a pinned revision of `openai/math`.
+
+From a checkout of this branch, with Python 3.11+, Node.js, FFmpeg and LaTeX available:
+
+```bash
+python -m pip install -e ".[render]" -e environments/m2m_openai_math
+math-to-manim setup
+math-to-manim login
+math-to-manim doctor --review-mode off
+math-to-manim factory openai_math.synthesis.f028 -q l --review-mode off
+```
+
+This requests a 6–16 second local film using your Codex ChatGPT login. Astra still audits the stages with Jev switched off. Open the run's `manifest.json` under `runs/astra/` for the MP4 and contact sheet paths. The same directory holds the exact Model Factory submission and its deterministic grade. With Prime sandbox access, `math-to-manim factory-replay RUN_DIR` grades that submission with the hosted training task's evaluator.
+
+**Verification status.** A fixture-driven Family 017 run completed an eight-second Manim render and deterministic grading. A live Family 028 attempt stopped during Codex startup on Windows, before GPT-6.3 produced a brief. Live authorship and hosted replay still need verification.
+
+[Astra pipeline and run artifacts](docs/ASTRA_PIPELINE.md) · [Prime Model Factory experiment](docs/PRIME_MODEL_FACTORY.md)
+
 ## Featured Films
 
 ### Latest: One Voice on the Cube (`math-to-manim-mythos` · Claude Fable 5.2, 7 acts, 3 min 54 s)
