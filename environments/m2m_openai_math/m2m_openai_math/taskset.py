@@ -5,9 +5,10 @@ from __future__ import annotations
 import asyncio
 import json
 from dataclasses import dataclass
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 import verifiers.v1 as vf
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from m2m_openai_math.prompts import build_gold_completion, build_system_prompt, build_task_prompt
 from m2m_openai_math.resources import BenchmarkTier, SplitName, TaskMode, load_task_rows
@@ -40,6 +41,16 @@ _EVAL_FUTURES: dict[str, asyncio.Future[_RolloutEval]] = {}
 _MAX_CACHE_ENTRIES = 2048
 
 
+ClaimFragment = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+ClaimAlternatives = Annotated[list[ClaimFragment], Field(min_length=1)]
+
+
+class _ClaimGate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    forbidden: list[ClaimFragment] = Field(default_factory=list)
+    required_any: list[ClaimAlternatives] = Field(default_factory=list)
+
+
 class M2MOpenAIMathData(vf.TaskData):
     """Immutable per-example payload serialized onto `trace.task.data`."""
 
@@ -60,6 +71,7 @@ class M2MOpenAIMathData(vf.TaskData):
     baseline_code: str = ""
     baseline_scene_spec: dict[str, Any] = {}
     gold_completion: str = ""
+    claim_gate: _ClaimGate | None = None
 
 
 class M2MOpenAIMathTaskConfig(vf.TaskConfig):
@@ -95,6 +107,7 @@ class M2MOpenAIMathTask(vf.Task[M2MOpenAIMathData, vf.State, M2MOpenAIMathTaskCo
             "mutation_id": self.data.mutation_id,
             "baseline_code": self.data.baseline_code,
             "baseline_scene_spec": self.data.baseline_scene_spec,
+            "claim_gate": self.data.claim_gate.model_dump() if self.data.claim_gate else None,
         }
 
     async def _compute_eval(self, completion: str) -> _RolloutEval:
@@ -300,7 +313,8 @@ class M2MOpenAIMathTaskset(vf.Taskset[M2MOpenAIMathTask, M2MOpenAIMathConfig]):
                         mutation_id=str(row.get("mutation_id") or ""),
                         baseline_code=str(row.get("baseline_code") or ""),
                         baseline_scene_spec=dict(row.get("baseline_scene_spec") or {}),
-                        gold_completion=build_gold_completion(row),
+                        gold_completion=str(row.get("gold_completion") or build_gold_completion(row)),
+                        claim_gate=row.get("claim_gate"),
                     ),
                     task_cfg,
                 )

@@ -55,7 +55,7 @@ top_p = 0.95
 
 [[orchestrator.train.source]]
 name = "m2m-openai-math-core60-train"
-env.taskset.id = "harleycooper/m2m-openai-math@0.2.2"
+env.taskset.id = "harleycooper/m2m-openai-math@0.3.0"
 env.taskset.mode = "unified"
 env.taskset.split = "train"
 env.taskset.benchmark_tier = "core_60"
@@ -73,7 +73,7 @@ interval = 15
 
 [[orchestrator.eval.source]]
 name = "m2m-openai-math-core60-val"
-env.taskset.id = "harleycooper/m2m-openai-math@0.2.2"
+env.taskset.id = "harleycooper/m2m-openai-math@0.3.0"
 env.taskset.mode = "unified"
 env.taskset.split = "val"
 env.taskset.benchmark_tier = "core_60"

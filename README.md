@@ -8,11 +8,11 @@
   </picture>
 </a>
 
-**Math-To-Manim** turns frontier mathematical papers, Lean 4 statements, and research questions into verified 3D **Manim** and **Blender EEVEE** films—and trains open coding models to render better math films end-to-end via a closed-loop **Prime Intellect Model Factory** RL environment (`harleycooper/m2m-openai-math@0.2.2`).
+**Math-To-Manim** turns frontier mathematical papers, Lean 4 statements, and research questions into verified 3D **Manim** and **Blender EEVEE** films—and trains open coding models to render better math films end-to-end via a closed-loop **Prime Intellect Model Factory** RL environment (`harleycooper/m2m-openai-math@0.3.0`).
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/Math-To-Manim/blob/main/notebooks/math_to_manim_neon_colab.ipynb)
 [![Playable Gallery](https://img.shields.io/badge/Playable%20Gallery-GitHub%20Pages-38bdf8?logo=github)](https://harleycoops.github.io/Math-To-Manim/)
-[![Prime Hub Env](https://img.shields.io/badge/Prime%20Hub-m2m--openai--math%400.2.2-6366f1)](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math)
+[![Prime Hub Env](https://img.shields.io/badge/Prime%20Hub-m2m--openai--math%400.3.0-6366f1)](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math)
 [![HF OpenEnv Space](https://img.shields.io/badge/HF%20OpenEnv-math--to--manim--openenv-34d399?logo=huggingface)](https://huggingface.co/spaces/HarleyCooper/math-to-manim-openenv)
 [![HF RL Traces](https://img.shields.io/badge/HF%20Datasets-math--to--manim--rl--traces-eab308?logo=huggingface)](https://huggingface.co/datasets/HarleyCooper/math-to-manim-rl-traces)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34d399.svg)](LICENSE)
@@ -64,13 +64,13 @@ See **[docs/SHOWCASE.md](docs/SHOWCASE.md)** for the complete archive.
 
 > **Full plain-English explainer, sub-reward breakdown, and deployment runbook:** **[docs/PRIME_MODEL_FACTORY.md](docs/PRIME_MODEL_FACTORY.md)**
 >
-> **Live Prime Intellect Hub:** **[`harleycooper/m2m-openai-math@0.2.2`](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math)** (376 theorem families · [source](environments/m2m_openai_math/README.md)) · **[`harleycooper/m2m2-visual-improvement@0.1.1`](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m2-visual-improvement)** (OCR + `typesafe-ai/jev` gym · [source](environments/m2m2_visual_improvement/README.md)) · [`docs/PRIME_INTELLECT_RL.md`](docs/PRIME_INTELLECT_RL.md)
+> **Live Prime Intellect Hub:** **[`harleycooper/m2m-openai-math@0.3.0`](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math)** (376 theorem families · [source](environments/m2m_openai_math/README.md)) · **[`harleycooper/m2m2-visual-improvement@0.1.1`](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m2-visual-improvement)** (OCR + `typesafe-ai/jev` gym · [source](environments/m2m2_visual_improvement/README.md)) · [`docs/PRIME_INTELLECT_RL.md`](docs/PRIME_INTELLECT_RL.md)
 
-Instead of relying on human labelers or static code linting, Math-To-Manim packages **376 theorem families** from `openai/math` (17 disciplines, 141 Lean-formalized) plus a **live Manim microVM renderer** into a published Prime `verifiers.v1` wheel (`harleycooper/m2m-openai-math@0.2.2`). During GRPO training, every candidate film is graded out of `1.00` by deterministic AST/math/Lean checks (`0.65`) and actually compiling & probing a real MP4 inside an ephemeral `prime/harleycooper/m2m-manim:v0.19.0` microVM (`0.35`, `0.0%` infra error across >3,000 renders).
+Instead of relying on human labelers or static code linting, Math-To-Manim packages **376 theorem families** from `openai/math` (17 disciplines, 141 Lean-formalized) plus a **live Manim microVM renderer** into a published Prime `verifiers.v1` wheel (`harleycooper/m2m-openai-math@0.3.0`). During GRPO training, every candidate film is graded out of `1.00` by deterministic AST/math/Lean checks (`0.65`) and actually compiling & probing a real MP4 inside an ephemeral `prime/harleycooper/m2m-manim:v0.19.0` microVM (`0.35`, `0.0%` infra error across >3,000 renders).
 
 ```mermaid
 flowchart LR
-    CAT["1. Curriculum\n376 openai/math families\n(synthesis + repair JSONL)"] --> ENV["2. Verifiers v1 Wheel\nharleycooper/m2m-openai-math@0.2.2\n(AST + live Manim VM grader)"]
+    CAT["1. Curriculum\n376 openai/math families\n(synthesis + repair JSONL)"] --> ENV["2. Verifiers v1 Wheel\nharleycooper/m2m-openai-math@0.3.0\n(AST + isolated Manim VM grader)"]
     ENV --> RL["3. Hosted GRPO RL\n4x H100 LoRA on Qwen3-30B-A3B\nreal MP4 execution rewards"]
     RL --> DEP["4. Deploy Checkpoint\nprime train deploy <TEAM_RUN_ID>\nOpenAI-compatible endpoint"]
     DEP --> PROD["5. Production Films\nmath-to-manim-prime run\n--model <ALIAS> --upload-traces"]
@@ -82,10 +82,10 @@ flowchart LR
 
 | Weight | Reward Component | What the Verifier Checks (Zero Human Labelers) |
 |---:|---|---|
-| **`0.20`** | **`format_and_safety`** | Parses `<plan>` + `<manim_code>`, verifies Python AST syntax, blocks dangerous imports/calls (`os`, `subprocess`, `socket`, `open`, `eval`, `exec`), and enforces `ThreeDScene` + `add_fixed_in_frame_mobjects` discipline. |
-| **`0.25`** | **`math_and_lean_fidelity`** | Checks required formulas & concepts appear in real rendered `Text`/`MathTex` strings (stuffing `# comments` scores `0.0`), evaluates numerical `verify_math` checks via safe AST, and penalizes claiming unformalized preprints are Lean-verified. |
+| **`0.20`** | **`format_and_safety`** | Parses `<plan>` + `<manim_code>`, verifies Python AST syntax, blocks dangerous imports/calls/dunders (`os`, `subprocess`, `builtins`, `posix`, `io`, `getattr`, `__subclasses__`, `np.savetxt`), and enforces `ThreeDScene` + `add_fixed_in_frame_mobjects` discipline. |
+| **`0.25`** | **`math_and_lean_fidelity`** | Grounded strictly in on-screen `Text`/`MathTex`/`Tex` calls (docstrings & unused vars ignored), checks non-trivial `verify_math` expressions (matching optional `expected`), judges Lean claims claim-by-claim, and supports grader-only `claim_gate` checks. |
 | **`0.20`** | **`visual_staging_and_repair`** | Verifies multi-act `FadeOut` transitions, viewport safety, typography thresholds, and strictly rejects no-op edits in repair mode (`0.0`). |
-| **`0.35`** | **`render_execution_and_telemetry`** | Spins up an ephemeral `prime/harleycooper/m2m-manim:v0.19.0` microVM, compiles a real MP4 via `manim -ql`, checks duration with `ffprobe`, and probes 3 keyframes (20%, 50%, 85%) for non-blank foreground, edge clipping, contrast, and motion. |
+| **`0.35`** | **`render_execution_and_telemetry`** | Ships `render_probe.py` with a per-rollout nonce into `prime/harleycooper/m2m-manim:v0.19.0`, drops Manim to unprivileged `nobody`, verifies exactly one isolated nonce-tagged MP4 result, checks duration with `ffprobe`, and probes 3 keyframes (20%, 50%, 85%). |
 
 ![Prime Intellect Model Factory Qwen3-30B-A3B RL Curve and Replicated Live Leaderboard across 32 live Manim microVM rollouts](docs/showcase/assets/prime-model-factory-qwen30b-metrics.png)
 

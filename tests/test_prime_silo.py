@@ -202,7 +202,7 @@ def test_offline_harness_produces_factory_exports_and_prime_traces(tmp_path: Pat
 
     trace_line = json.loads((exports_dir / "prime_traces.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert trace_line["version"] == 1
-    assert trace_line["info"]["environment_id"] == "harleycooper/m2m-openai-math@0.2.2"
+    assert trace_line["info"]["environment_id"] == "harleycooper/m2m-openai-math@0.3.0"
     assert len(trace_line["nodes"]) >= 2
 
 

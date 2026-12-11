@@ -1,6 +1,6 @@
 # Math-To-Manim × Prime Intellect Model Factory
 
-> **TL;DR — The whole loop in one sentence:** We packaged 376 frontier math theorem families and a live Manim-in-a-microVM video grader as a public Prime Intellect `verifiers.v1` environment (`harleycooper/m2m-openai-math@0.2.2`), trained a 30B MoE specialist (`Qwen3-30B-A3B`) with GRPO for \$23.31 by rewarding real compiled MP4 renders, and wired production traces to automatically feed back into the next RL cycle.
+> **TL;DR — The whole loop in one sentence:** We packaged 376 frontier math theorem families and an isolated Manim-in-a-microVM video grader as a public Prime Intellect `verifiers.v1` environment (`harleycooper/m2m-openai-math@0.3.0`), trained a 30B MoE specialist (`Qwen3-30B-A3B`) with GRPO for \$23.31 by rewarding real compiled MP4 renders, and wired production traces to automatically feed back into the next RL cycle.
 
 ---
 
@@ -8,7 +8,7 @@
 
 ```mermaid
 flowchart LR
-    CAT["1. Curriculum\n376 openai/math families\n(synthesis + repair JSONL)"] --> ENV["2. Published Verifiers v1 Wheel\nharleycooper/m2m-openai-math@0.2.2\n(static AST + live Manim VM grader)"]
+    CAT["1. Curriculum\n376 openai/math families\n(synthesis + repair JSONL)"] --> ENV["2. Published Verifiers v1 Wheel\nharleycooper/m2m-openai-math@0.3.0\n(AST + isolated Manim VM grader)"]
     ENV --> RL["3. Hosted GRPO RL\n4x H100 LoRA on Qwen3-30B-A3B\n960+ rollouts graded by real MP4s"]
     RL --> DEP["4. Deploy Checkpoint\nprime train deploy <TEAM_RUN_ID>\nOpenAI-compatible endpoint"]
     DEP --> PROD["5. Production Films\nmath-to-manim-prime run\n--model <ALIAS> --upload-traces"]
@@ -22,7 +22,7 @@ Walk through the 5 stages:
    - `families_all.jsonl` — 376 from-scratch **synthesis** tasks (`256 train / 59 val / 61 test`)
    - `core_60_synthesis.jsonl` — 60-family stratified subset (`40 train / 10 val / 10 test`)
    - `repair_tasks.jsonl` — 36+ broken-scene **repair** tasks (`24 train / 6 val / 6 test`, plus mined production failures)
-2. **What "Published `verifiers.v1` Environment" Means:** `verifiers` (`>=0.5.0`) is Prime Intellect's RL environment SDK (`import verifiers.v1 as vf`). Our package exports one class (`M2MOpenAIMathTaskset`) containing the baked JSONL tasks and deterministic `@vf.reward` / `@vf.metric` grading methods. Running `prime env push` builds a Python wheel and publishes it to Prime Environments Hub (`harleycooper/m2m-openai-math@0.2.2`), so any hosted eval or training config just cites `env.taskset.id = "harleycooper/m2m-openai-math@0.2.2"`.
+2. **What "Published `verifiers.v1` Environment" Means:** `verifiers` (`>=0.5.0`) is Prime Intellect's RL environment SDK (`import verifiers.v1 as vf`). Our package exports one class (`M2MOpenAIMathTaskset`) containing the baked JSONL tasks and deterministic `@vf.reward` / `@vf.metric` grading methods. Running `prime env push` builds a Python wheel and publishes it to Prime Environments Hub (`harleycooper/m2m-openai-math@0.3.0`), so any hosted eval or training config just cites `env.taskset.id = "harleycooper/m2m-openai-math@0.3.0"`.
 3. **Verifiable Grading Without Human Labelers (RLVR, Total = `1.00`):**
    - `0.20` **`format_and_safety`:** parses `<plan>{...}</plan>` + `<manim_code>...</manim_code>`, verifies Python AST syntax, blocks dangerous imports/calls (`os`, `subprocess`, `socket`, `open`, `eval`, `exec`), and checks `ThreeDScene` camera & `add_fixed_in_frame_mobjects` rules.
    - `0.25` **`math_and_lean_fidelity`:** verifies required formulas/concepts appear in actual rendered `Text`/`MathTex` strings (not `# comments`), evaluates numerical `verify_math` expressions safely via AST, and enforces Lean epistemic honesty (no claiming an unformalized preprint is Lean-verified).
@@ -35,7 +35,7 @@ Walk through the 5 stages:
 
 ## 2. Deployed Hub Artifacts
 
-- **Verifiers v1 Environment:** [`harleycooper/m2m-openai-math@0.2.2`](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math) (`PUBLIC`, ID `fw050n4z6qea8id4rad7qls3`, package [`environments/m2m_openai_math/`](../environments/m2m_openai_math/README.md))
+- **Verifiers v1 Environment:** [`harleycooper/m2m-openai-math@0.3.0`](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math) (`PUBLIC`, ID `fw050n4z6qea8id4rad7qls3`, hardened grader with per-rollout nonce + `nobody` render isolation, on-screen-only corpus, claim-by-claim Lean checks, non-trivial `math_checks`, and curated `claim_gate`, package [`environments/m2m_openai_math/`](../environments/m2m_openai_math/README.md))
   - Direct wheel index: `https://hub.primeintellect.ai/harleycooper/m2m-openai-math/install/simple/`
 - **Custom Prime Manim VM Image:** `prime/harleycooper/m2m-manim:v0.19.0` (`PUBLIC`, `966.7 MB`, ID `tjzv390f6x4f0uj6j3hbj0ue`, Dockerfile & probe in [`environments/m2m_openai_math/runtime/`](../environments/m2m_openai_math/runtime/))
   - Cut sandbox infrastructure errors from `37.5%–40.6%` (upstream 4.5 GB image) down to **`0.0%`** across >3,000 live Manim MP4 renders (`~$0.0001–$0.0005` per render).

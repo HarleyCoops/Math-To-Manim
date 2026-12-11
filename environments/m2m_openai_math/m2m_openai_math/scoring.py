@@ -628,6 +628,73 @@ def _norm_math(text: str) -> str:
     return re.sub(r"[\s\\{}\$]", "", text.lower())
 
 
+def _on_screen_call_texts(tree: ast.AST) -> list[str]:
+    """Return one joined string per on-screen text/LaTeX constructor call (resolving local bindings)."""
+    env = _string_bindings(tree)
+
+    def collect(node: ast.AST, acc: list[str]) -> None:
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            acc.append(node.value)
+        elif isinstance(node, ast.Name):
+            acc.extend(env.get(node.id, []))
+        elif isinstance(node, ast.JoinedStr):
+            for v in node.values:
+                collect(v.value if isinstance(v, ast.FormattedValue) else v, acc)
+        elif isinstance(node, (ast.List, ast.Tuple, ast.Set)):
+            for elt in node.elts:
+                collect(elt, acc)
+        elif isinstance(node, ast.Starred):
+            collect(node.value, acc)
+        elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            collect(node.left, acc)
+            collect(node.right, acc)
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in ("join", "format", "upper", "lower", "title", "strip"):
+            collect(node.func.value, acc)
+            for a in node.args:
+                collect(a, acc)
+
+    captions: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and _call_name(node.func) in ON_SCREEN_TEXT_CALLS:
+            parts: list[str] = []
+            for a in node.args:
+                collect(a, parts)
+            for kw in node.keywords:
+                if kw.arg in (None, "text", "tex_strings", "title"):
+                    collect(kw.value, parts)
+            if parts:
+                captions.append(" ".join(parts))
+    return captions
+
+
+def _claim_gate_failures(source: str, contract: dict[str, Any]) -> list[str]:
+    """Curated literal checks on on-screen caption constructors, not general claim verification.
+
+    Each required group supplies alternative acceptable fragments. The contract
+    is authored by the grader, never extracted from a model's completion.
+    Uses `_on_screen_call_texts` so variable bindings, string concatenation, and
+    f-strings passed into on-screen constructors cannot bypass the gate.
+    """
+    tree = ast.parse(source)
+    captions = [_norm_math(text) for text in _on_screen_call_texts(tree)]
+
+    def present(fragment: str) -> bool:
+        needle = _norm_math(fragment)
+        return bool(needle) and any(needle in caption for caption in captions)
+
+    failures = [
+        f"forbidden_claim:{index}"
+        for index, fragment in enumerate(contract.get("forbidden", []))
+        if present(fragment)
+    ]
+    failures += [
+        f"missing_required_claim:{index}"
+        for index, alternatives in enumerate(contract.get("required_any", []))
+        if not any(present(fragment) for fragment in alternatives)
+    ]
+    return failures
+
+
 def _formula_match_score(required_formulas: list[str], corpus: str) -> float:
     if not required_formulas:
         # Reward presence of at least one substantive MathTex expression
@@ -874,6 +941,26 @@ def evaluate_deterministic(completion: str, task_data: dict[str, Any]) -> Determ
             eligible_for_sandbox=False,
             details={"ast_errors": ast_info.errors},
         )
+
+    claim_gate = task_data.get("claim_gate")
+    if claim_gate:
+        failures = _claim_gate_failures(parsed.source, claim_gate)
+        if failures:
+            # A known falsehood (or missing evidence) cannot earn format,
+            # staging or live-render credits on a curated correctness task.
+            return DeterministicScore(
+                format_and_safety=0.0,
+                math_and_lean_fidelity=0.0,
+                visual_staging_and_repair=0.0,
+                static_render_readiness=0.0,
+                parse_ok=parsed.parse_ok,
+                ast_safe=True,
+                lean_honesty=0.0,
+                scene_class=ast_info.scene_class,
+                source=parsed.source,
+                eligible_for_sandbox=False,
+                details={"reason": "claim_gate_failed", "claim_gate_failures": failures},
+            )
 
     # 1. Format & Safety (0..1)
     fmt = 0.0

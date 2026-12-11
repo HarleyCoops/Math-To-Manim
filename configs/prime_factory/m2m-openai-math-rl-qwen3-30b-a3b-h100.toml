@@ -1,5 +1,5 @@
 # Prime Intellect Model Factory — Scaled-Up Qwen3-30B-A3B-Instruct-2507 LoRA GRPO on 4x H100
-# Environment: harleycooper/m2m-openai-math@0.2.2 (live Manim VM: prime/harleycooper/m2m-manim:v0.19.0)
+# Environment: harleycooper/m2m-openai-math@0.3.0 (live Manim VM: prime/harleycooper/m2m-manim:v0.19.0)
 # Hardware: 4x H100_80GB single-node (2 infer GPUs TP=2 + 2 train GPUs)
 # Launch (Linux/WSL; run `prime switch <team-slug>` first so checkpoints are deployable via `prime train deploy`):
 #   prime --plain train configs/prime_factory/m2m-openai-math-rl-qwen3-30b-a3b-h100.toml --yes --output json
@@ -62,7 +62,7 @@ top_p = 0.95
 
 [[orchestrator.train.source]]
 name = "m2m-openai-math-all376-train"
-env.taskset.id = "harleycooper/m2m-openai-math@0.2.2"
+env.taskset.id = "harleycooper/m2m-openai-math@0.3.0"
 env.taskset.mode = "unified"
 env.taskset.split = "train"
 env.taskset.benchmark_tier = "all_376"
@@ -80,7 +80,7 @@ interval = 10
 
 [[orchestrator.eval.source]]
 name = "m2m-openai-math-core60-val"
-env.taskset.id = "harleycooper/m2m-openai-math@0.2.2"
+env.taskset.id = "harleycooper/m2m-openai-math@0.3.0"
 env.taskset.mode = "unified"
 env.taskset.split = "val"
 env.taskset.benchmark_tier = "core_60"

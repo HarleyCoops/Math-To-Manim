@@ -24,6 +24,7 @@ The scene under test is untrusted code. `0.3.0` closes the routes the `0.2.2` re
 - **Rendered text means on-screen text.** Formula and concept grounding uses only strings passed to `Text`, `MathTex`, `Tex` and similar calls (directly or through a simple variable), not docstrings or unused variables.
 - **Lean honesty is judged claim by claim.** An "unformalized" line no longer excuses a "Lean 4 verified" claim elsewhere.
 - **`math_checks` must compute.** A bare constant does not pass; an optional `expected` value must match.
+- **Curated `claim_gate` support.** Tasks can supply grader-only `forbidden` and `required_any` claim fragments checked against resolved on-screen constructor text (including variable bindings and f-strings); any failure zeroes all rewards and blocks sandbox rendering without leaking the contract into the prompt.
 
 Gold completions score the same as in `0.2.2`. Scores for real rollouts may shift, so compare against `0.2.2` baselines with care.
 
@@ -34,7 +35,7 @@ Gold completions score the same as in `0.2.2`. Scores for real rollouts may shif
 prime --plain env push --path environments/m2m_openai_math --visibility PUBLIC --runtime v1
 
 # Hosted baseline benchmark on held-out val split (with null harness + custom Manim VM)
-prime --plain eval run harleycooper/m2m-openai-math@0.2.2 --hosted --allow-sandbox-access \
+prime --plain eval run harleycooper/m2m-openai-math@0.3.0 --hosted --allow-sandbox-access \
   -m qwen/qwen3.6-35b-a3b -n 16 -r 2 -t 8192 -T 0.2 \
   -a '{"taskset":{"split":"val","mode":"unified","benchmark_tier":"core_60","enable_sandbox_render":true,"sandbox_image":"prime/harleycooper/m2m-manim:v0.19.0"},"agent":{"harness":{"id":"null"}}}'
 
