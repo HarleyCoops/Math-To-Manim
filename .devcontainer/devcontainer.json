@@ -1,0 +1,13 @@
+{
+  "name": "Math-To-Manim Astra",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "remoteUser": "vscode",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "bash deployment/astra63/bootstrap.sh",
+  "remoteEnv": {
+    "PATH": "/home/vscode/.venvs/math-to-manim-astra63/bin:${containerEnv:PATH}"
+  }
+}

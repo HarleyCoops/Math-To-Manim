@@ -1,0 +1,24 @@
+name: Astra environment check
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.devcontainer/devcontainer.json'
+      - 'deployment/astra63/bootstrap.sh'
+      - 'deployment/astra63/check_environment.py'
+      - 'src/astra/runtime.py'
+      - '.github/workflows/astra-environment.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the authoring environment
+        run: bash deployment/astra63/bootstrap.sh
+      - name: Exercise the SDK installation, factory, MCP tool and renderer
+        run: ~/.venvs/math-to-manim-astra63/bin/python deployment/astra63/check_environment.py --offline
