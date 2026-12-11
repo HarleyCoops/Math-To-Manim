@@ -7,6 +7,51 @@ package, locked Codex runtime manifests and a completed film with its evidence.
 write `runs/astra/` in the working directory and work outside a source checkout.
 An existing source install continues to use its matching `node_modules` runtime.
 
+Astra 6.3 owns the brief. It works backward from the conclusion to prerequisites,
+then orders those concepts for teaching. Each dependency must refer to an earlier
+concept. The approved brief records the learner, objective, three specialist
+assignments and acceptance checks. Astra invents visual conventions for each film
+and records its geometry, color meanings, typography, camera choices and pacing.
+Storyboard and scene specialists receive that same visual direction. Repairs to the brief invalidate downstream
+artifacts. Resuming a run authored by an older model regenerates its stages.
+
+## OpenAI math and Prime Model Factory
+
+Install the environment from this checkout alongside the rendering engine:
+
+```bash
+python -m pip install -e ".[render]" -e environments/m2m_openai_math
+math-to-manim setup
+math-to-manim factory openai_math.synthesis.f017 -q l --review-mode off
+```
+
+`factory` accepts a synthesis or repair task ID. It snapshots the existing
+benchmark row, including the family, source commit and split. The stage manager
+uses the same production loop as an ordinary film. Benchmark films use the
+task's scene class and a 6–16 second delivery profile. The accepted storyboard
+and scene become a native submission in `factory-submission.txt`. The
+environment's deterministic components are recorded in `factory-grade.json`.
+Use `--no-render` for an authoring and static-grading run.
+
+`math-to-manim factory-replay RUN_DIR` verifies the submission and request
+hashes, then calls the same live sandbox evaluator as the hosted training task.
+It requires configured Prime sandbox access and writes `factory-replay.json`.
+A local MP4 and a Prime sandbox verdict are separate evidence. This teacher
+workflow preserves the existing training model, splits and reward weights.
+See [the Model Factory runbook](PRIME_MODEL_FACTORY.md) for training.
+
+## Production runtime
+
+The Codex SDK carries structured assignments and audit results through the
+existing ChatGPT login. Each completed session records the requested model,
+SDK version, thread ID and SDK-reported token usage. Render review uses the
+actual sampled frames and contact sheet. OpenAI documents video understanding
+and persistent reasoning as Responses API features. This bridge uses fixed
+reasoning effort and local image attachments.
+
+[GPT-6.3 Astra model reference](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+· [Agents SDK orchestration](https://openai.github.io/openai-agents-python/multi_agent/)
+
 The primary CLI runs `astra.pipeline.Pipeline`: brief → mathematics → storyboard
 → scene → local render. Default reviews are advisory: each checkpoint receives
 an Astra audit and one Jev evaluation, without Jev-triggered retries or extra
@@ -31,7 +76,7 @@ zero model/API calls. Manim joins its animation segments into one MP4. This
 path records `review_status: not_reviewed` and preserves earlier verdicts.
 
 `src/astra/bridge.mjs` uses the official pinned Codex SDK and CLI 0.156.1, with
-`gpt-6-astra`, structured outputs and cached ChatGPT login. Specialist sessions
+`gpt-6.3-astra`, structured outputs and cached ChatGPT login. Specialist sessions
 can inspect files and execute permitted read-only tools; mathematical sessions
 also have web search. Tool events, model output and session IDs are recorded.
 The harness writes validated artifacts and manages bounded backward repairs.

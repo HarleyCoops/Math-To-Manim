@@ -26,7 +26,7 @@ September 25, 2026: the homepage is not limited to Astra films.
 
 1. Use Codex login, never an API-key fallback, for the Astra chain. Remove API
    credentials from model and renderer child environments; never print secrets.
-2. Authors and evidence auditors use `gpt-6-astra`. Real TypeSafe Jev uses
+2. Authors and evidence auditors use `gpt-6.3-astra`. Real TypeSafe Jev uses
    `jev-1.13.0` through typesafe-sdk with TYPESAFE_API_KEY. Never substitute
    Astra for Jev or claim that Jev sees images; it receives text observations.
 3. Keep failed attempts, review feedback and actual render evidence in

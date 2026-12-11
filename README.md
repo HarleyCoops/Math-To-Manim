@@ -148,7 +148,7 @@ Every provider lives in an isolated package under `src/` with zero cross-silo im
 | Pipeline | CLI Command | Stack & Key Strengths | Docs |
 |---|---|---|---|
 | **Prime Model Factory** (`src/prime/`) | `math-to-manim-prime` | Prime Inference + ephemeral Prime Sandboxes microVMs + Prime Traces + `traces mine --merge-env` | [`docs/PRIME_MODEL_FACTORY.md`](docs/PRIME_MODEL_FACTORY.md) |
-| **Astra + TypeSafe Jev** (`src/astra/`) | `math-to-manim` / `m2m` | Codex SDK (`gpt-6-astra`) + TypeSafe `jev-1.13.0` text-telemetry reviews | [`docs/ASTRA_PIPELINE.md`](docs/ASTRA_PIPELINE.md) · [`docs/JEV.md`](docs/JEV.md) |
+| **Astra + TypeSafe Jev** (`src/astra/`) | `math-to-manim` / `m2m` | Codex SDK (`gpt-6.3-astra`) + TypeSafe `jev-1.13.0` text-telemetry reviews | [`docs/ASTRA_PIPELINE.md`](docs/ASTRA_PIPELINE.md) · [`docs/JEV.md`](docs/JEV.md) |
 | **Mythos Act-by-Act** (`src/mythos/`) | `math-to-manim-mythos` | Claude Fable 5.2 six-stage plan → parallel per-act coders with frame inspection → FFmpeg join + paper/Lean companions | [`docs/MYTHOS_PIPELINE.md`](docs/MYTHOS_PIPELINE.md) |
 | **Gemini 4 Neon** (`src/neon/`) | `math-to-manim-neon` | Single stateful Interactions API loop (`verify_math`, `check_scene`, `render_scene`, Decisions API visual audit, dual RL export) | [`src/neon/`](src/neon/) |
 | **M2M Studio** (`src/studio/`) | `math-to-manim-studio` | Typed `SceneSpec` with AST-safe math expressions → unified-camera **Blender EEVEE** 3D + **Manim** LaTeX HUD | [`docs/SHOWCASE.md`](docs/SHOWCASE.md#studio-from-a-question-to-an-mp4) |
@@ -187,7 +187,7 @@ math-to-manim-prime run "Explain Hopf linked tori" --backend offline --render -q
 math-to-manim-studio run "offline rehearsal" --offline
 ```
 
-- **Astra (`src/astra/` · `math-to-manim` / `m2m`):** uses cached Codex login (`gpt-6-astra`) and **TypeSafe** SDK (`jev-1.13.0`, configured via `TYPESAFE_API_KEY`; see [`docs/JEV.md`](docs/JEV.md) and [`docs/ASTRA_PIPELINE.md`](docs/ASTRA_PIPELINE.md)). Local Manim rendering is not a container security boundary.
+- **Astra (`src/astra/` · `math-to-manim` / `m2m`):** uses cached Codex login (`gpt-6.3-astra`) and **TypeSafe** SDK (`jev-1.13.0`, configured via `TYPESAFE_API_KEY`; see [`docs/JEV.md`](docs/JEV.md) and [`docs/ASTRA_PIPELINE.md`](docs/ASTRA_PIPELINE.md)). Local Manim rendering is not a container security boundary.
 - **Prime Model Factory (`src/prime/` · `math-to-manim-prime`):** uses `prime >= 0.32.0` (`PRIME_API_KEY` / `prime login`), Prime Inference (`api.pinference.ai`), Prime Sandboxes microVMs (`--runtime sandbox`), and Prime Traces (`--upload-traces`).
 - **Neon (`src/neon/` · `math-to-manim-neon`):** uses `google-genai >= 3.5.0` (`GEMINI_API_KEY` for Interactions & Decisions APIs, or `--backend operator` with `--workspace`).
 - **Studio (`src/studio/`) & Mythos (`src/mythos/`):** use Claude Fable 5.2 / Opus 5.5 (`--offline` runs deterministic rehearsals with zero model calls).

@@ -17,10 +17,14 @@ def main(argv=None):
     commands=p.add_subparsers(dest='command',required=True)
     commands.add_parser('setup',help='Install the pinned Astra Codex runtime')
     commands.add_parser('login',help='Sign in to Codex with ChatGPT')
-    run=commands.add_parser('run');run.add_argument('prompt');run.add_argument('-q','--quality',choices=QUALITIES,default='h')
-    run.add_argument('--effort',choices=EFFORTS,default='high')
-    run.add_argument('--max-revisions',type=int,default=6);run.add_argument('--no-render',action='store_true')
-    run.add_argument('--review-mode',choices=REVIEW_MODES,default='advisory')
+    run=commands.add_parser('run');run.add_argument('prompt')
+    factory=commands.add_parser('factory',help='Produce and grade a pinned openai/math benchmark task')
+    factory.add_argument('task_id')
+    for cmd in (run, factory):
+        cmd.add_argument('-q','--quality',choices=QUALITIES,default='h')
+        cmd.add_argument('--effort',choices=EFFORTS,default='high')
+        cmd.add_argument('--max-revisions',type=int,default=6);cmd.add_argument('--no-render',action='store_true')
+        cmd.add_argument('--review-mode',choices=REVIEW_MODES,default='advisory')
     local=commands.add_parser('render-existing',help='Render saved scene code with zero model/API calls')
     local.add_argument('run_dir',type=Path)
     local.add_argument('--candidate',type=Path,required=True,help='Saved candidate JSON or scene Python file')
@@ -41,7 +45,15 @@ def main(argv=None):
     server=commands.add_parser('serve-mcp',help='Serve the Astra SDK / TypeSafe Jev MCP connection')
     server.add_argument('--transport',choices=['stdio','streamable-http'],default='stdio')
     server.add_argument('--port',type=int,default=8644)
+    replay = commands.add_parser('factory-replay', help='Grade a saved Astra submission with the Prime sandbox')
+    replay.add_argument('run_dir', type=Path)
     args=p.parse_args(argv)
+    if args.command == 'factory-replay':
+        import asyncio
+        from astra.factory import replay_submission
+        result = asyncio.run(replay_submission(args.run_dir))
+        print(json.dumps(result, indent=2))
+        return 0 if result['sandbox']['rendered'] else 1
     if args.command=='setup':
         print(f'Codex runtime installed: {setup_runtime()}')
         print('Authenticate with: math-to-manim login')
@@ -89,9 +101,21 @@ def main(argv=None):
     if args.command=='resume':
         result=Pipeline().run(None,folder=args.run_dir,render_quality=args.quality)
     else:
-        result=Pipeline().run(Request(prompt=args.prompt,quality=args.quality,effort=args.effort,
-                                      max_revisions=args.max_revisions,render=not args.no_render,
-                                      review_mode=args.review_mode))
+        options = dict(quality=args.quality, effort=args.effort, max_revisions=args.max_revisions,
+                       render=not args.no_render, review_mode=args.review_mode)
+        if args.command == 'factory':
+            from astra.factory import task_request
+            try:
+                request = task_request(args.task_id, **options)
+            except ModuleNotFoundError as exc:
+                if exc.name != 'm2m_openai_math':
+                    raise
+                p.error('Install the benchmark with pip install -e environments/m2m_openai_math')
+            except ValueError as exc:
+                p.error(str(exc))
+        else:
+            request = Request(prompt=args.prompt, **options)
+        result = Pipeline().run(request)
     print(json.dumps(result,indent=2));return 0
 
 if __name__=='__main__':raise SystemExit(main())

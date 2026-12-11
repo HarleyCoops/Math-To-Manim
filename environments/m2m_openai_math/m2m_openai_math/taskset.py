@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import json
-from dataclasses import dataclass
 from typing import Annotated, Any, Literal
 
 import verifiers.v1 as vf
@@ -12,12 +11,9 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from m2m_openai_math.prompts import build_gold_completion, build_system_prompt, build_task_prompt
 from m2m_openai_math.resources import BenchmarkTier, SplitName, TaskMode, load_task_rows
-from m2m_openai_math.sandbox_render import (
-    DEFAULT_SANDBOX_IMAGE,
-    SandboxRenderResult,
-    render_and_probe_in_sandbox,
-)
-from m2m_openai_math.scoring import DeterministicScore, evaluate_deterministic
+from m2m_openai_math.evaluation import RolloutEval, evaluate_submission
+from m2m_openai_math.sandbox_render import DEFAULT_SANDBOX_IMAGE
+from m2m_openai_math.scoring import evaluate_deterministic
 
 
 def _safe_last_reply(trace: vf.Trace) -> str:
@@ -28,16 +24,9 @@ def _safe_last_reply(trace: vf.Trace) -> str:
         return ""
 
 
-@dataclass
-class _RolloutEval:
-    det: DeterministicScore
-    sandbox: SandboxRenderResult
-    render_reward: float
-
-
 # Bounded per-trace async evaluation cache so concurrent `@vf.reward` and `@vf.metric`
 # calls share ONE deterministic analysis and at most ONE Prime Sandbox execution.
-_EVAL_FUTURES: dict[str, asyncio.Future[_RolloutEval]] = {}
+_EVAL_FUTURES: dict[str, asyncio.Future[RolloutEval]] = {}
 _MAX_CACHE_ENTRIES = 2048
 
 
@@ -110,31 +99,15 @@ class M2MOpenAIMathTask(vf.Task[M2MOpenAIMathData, vf.State, M2MOpenAIMathTaskCo
             "claim_gate": self.data.claim_gate.model_dump() if self.data.claim_gate else None,
         }
 
-    async def _compute_eval(self, completion: str) -> _RolloutEval:
-        det = evaluate_deterministic(completion, self._task_dict())
-        if not self.config.enable_sandbox_render:
-            sb = SandboxRenderResult(attempted=False, rendered=False, combined_score=det.static_render_readiness)
-            return _RolloutEval(det=det, sandbox=sb, render_reward=det.static_render_readiness)
-
-        if not det.eligible_for_sandbox or not det.scene_class:
-            sb = SandboxRenderResult(attempted=False, rendered=False, combined_score=0.0, error="gated_out_by_static_check")
-            return _RolloutEval(det=det, sandbox=sb, render_reward=0.0)
-
-        sb = await render_and_probe_in_sandbox(
-            source_code=det.source,
-            scene_class=det.scene_class,
-            docker_image=self.config.sandbox_image,
-            timeout_seconds=self.config.sandbox_timeout_seconds,
+    async def _compute_eval(self, completion: str) -> RolloutEval:
+        return await evaluate_submission(
+            completion, self._task_dict(),
+            enable_sandbox_render=self.config.enable_sandbox_render,
+            sandbox_image=self.config.sandbox_image,
+            sandbox_timeout_seconds=self.config.sandbox_timeout_seconds,
         )
-        # If sandbox infrastructure itself errored (not candidate Manim failure), fall back
-        # conservatively to 0.5 * static readiness while logging `sandbox_infra_error = 1.0`.
-        if sb.infra_error:
-            render_reward = round(0.5 * det.static_render_readiness, 4)
-        else:
-            render_reward = sb.combined_score
-        return _RolloutEval(det=det, sandbox=sb, render_reward=render_reward)
 
-    async def _eval_trace(self, trace: vf.Trace) -> _RolloutEval:
+    async def _eval_trace(self, trace: vf.Trace) -> RolloutEval:
         reply = _safe_last_reply(trace)
         cache_key = f"{getattr(trace, 'id', id(trace))}:{self.data.task_id}:{len(reply)}"
         fut = _EVAL_FUTURES.get(cache_key)
@@ -294,7 +267,7 @@ class M2MOpenAIMathTaskset(vf.Taskset[M2MOpenAIMathTask, M2MOpenAIMathConfig]):
                     M2MOpenAIMathData(
                         id=tid,
                         name=tid,
-                        description=f"{row.get('discipline', '')} — {row.get('title', '')}",
+                        description=f"{row.get('discipline', '')} â€” {row.get('title', '')}",
                         prompt=build_task_prompt(row),
                         system_prompt=sys_prompt,
                         task_id=tid,
