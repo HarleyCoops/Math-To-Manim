@@ -1,6 +1,7 @@
 # Math-To-Manim — Astra bundle pathway
 
-This distribution runs **GPT-6 Astra through the official Codex SDK**. Astra
+For GPT-6.3 Astra, use the [2.1.0 deployment package](../deployment/astra63/README.md).
+The following instructions describe the historical **GPT-6 Astra** film bundle. Astra
 develops the learning brief, mathematics, storyboard and Manim scene, with an
 independent Astra evidence audit at every checkpoint. The primary commands are
 `math-to-manim`, `math-to-manim-astra` and `m2m`.

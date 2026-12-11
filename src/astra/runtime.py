@@ -30,7 +30,16 @@ def is_installed(folder):
                 return False
         except (OSError, ValueError, KeyError):
             return False
-    return (folder / 'node_modules/@openai/codex/bin/codex.js').is_file()
+    cli = folder / 'node_modules/@openai/codex/bin/codex.js'
+    if not cli.is_file():
+        return False
+    # Windows and WSL can see the same checkout with different native binaries.
+    try:
+        version = subprocess.run(['node', str(cli), '--version'], env=clean_environment(),
+                                 capture_output=True, text=True, timeout=15)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return version.returncode == 0 and version.stdout.strip() == f'codex-cli {CODEX_VERSION}'
 
 
 def runtime_directory():
@@ -52,7 +61,7 @@ def setup_runtime():
     cached.mkdir(parents=True, exist_ok=True)
     for name in ('package.json', 'package-lock.json'):
         shutil.copyfile(ASSETS / name, cached / name)
-    subprocess.run([npm, 'ci', '--no-audit', '--no-fund'], cwd=cached,
+    subprocess.run([npm, 'ci', '--include=optional', '--no-audit', '--no-fund'], cwd=cached,
                    env=clean_environment(), check=True, timeout=600)
     if not is_installed(cached):
         raise RuntimeError('The pinned Codex runtime did not install successfully')
