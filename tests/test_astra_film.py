@@ -135,3 +135,32 @@ def test_film_request_and_source_reuse(tmp_path):
     request.write_text(request.read_text().replace('cubes', 'spheres'))
     with pytest.raises(ValueError, match='Request changed'):
         pipe.run(None, folder=root)
+
+
+def test_resume_preserves_rejected_source_and_feedback(tmp_path):
+    sdk = FixtureClient()
+    pipe = Pipeline(sdk, tmp_path)
+    state = pipe.run(Request(prompt='A film about cubes', review_mode='off', render=False))
+    root = Path(state['run_dir'])
+    plan = acts.load_plan(root)
+    for act in plan.acts:
+        work = acts.act_dir(root, act)
+        saved = json.loads((work/'state.json').read_text())
+        source = (work/f'{act.name}.py').read_text()
+        saved['sha256'] = acts.source_key(plan, source, legacy=True)
+        if act.n == 2:
+            saved.update(ok=False, problem='Restore the eighth star')
+        (work/'state.json').write_text(json.dumps(saved))
+    state['status'] = 'failed'
+    (root/'manifest.json').write_text(json.dumps(state))
+    call = sdk.call
+
+    def inspect(prompt, **kwargs):
+        assert kwargs['cwd'].name == 'act_02'
+        assert 'Restore the eighth star' in prompt and source.strip() in prompt
+        return call(prompt, **kwargs)
+
+    sdk.call = inspect
+    result = pipe.run(None, folder=root)
+    assert result['acts'][0]['reused']
+    assert len(sdk.coded) == 3

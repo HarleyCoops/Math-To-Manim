@@ -87,6 +87,9 @@ def act_runner(client, request):
             '\nThe SDK is read-only. Read astra_kit.py and dossier/04_math_dossier.json. '
             'Return the complete Python file in content without fences. The harness writes '
             'your file, renders the draft and supplies images for inspection.')
+        repair = builder.previous_repair(act)
+        if repair:
+            task += '\n' + repair + '\nReturn bare Python in content.'
         for i in range(builder.max_repairs + 1):
             log(f'{act.name}: coding pass {i+1}')
             source = session(client, request, work, 'coder', task).content.strip()

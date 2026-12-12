@@ -563,10 +563,10 @@ class ActRecord:
         return {k: v for k, v in asdict(self).items() if v not in (None, "", False) or k == "ok"}
 
 
-def source_key(plan: FilmPlan, source: str) -> str:
+def source_key(plan: FilmPlan, source: str, *, legacy=False) -> str:
     """Content key of one act: its source plus the plan (palette, order, seconds)."""
     digest = hashlib.sha256()
-    digest.update(json.dumps(plan.to_dict(), sort_keys=True).encode("utf-8"))
+    digest.update(json.dumps(plan.kit_plan() if legacy else plan.to_dict(), sort_keys=True).encode("utf-8"))
     digest.update(KIT_FILE.read_bytes())
     digest.update(source.encode("utf-8"))
     return digest.hexdigest()
@@ -592,6 +592,7 @@ class ActBuilder:
         self.draft_timeout = draft_timeout
         self.render_drafts = render_drafts
         self.log = log
+        self.same_plan = load_plan(self.run_dir) == self.plan
 
     # -- state ---------------------------------------------------------- #
     def source_path(self, act: Act) -> Path:
@@ -617,12 +618,27 @@ class ActBuilder:
         except json.JSONDecodeError:
             return None
         text = source.read_text(encoding="utf-8")
-        if not state.get("ok") or state.get("sha256") != source_key(self.plan, text):
+        if not state.get("ok") or not self.matches(state, text):
             return None
         if state.get("fallback"):
             return None  # a fallback act is a stand-in: a resumed run tries the act again
         known = {k: v for k, v in state.items() if k in ActRecord.__dataclass_fields__}
         return ActRecord(**{**known, "reused": True})
+
+    def matches(self, state, text):
+        key = state.get("sha256")
+        return key == source_key(self.plan, text) or (
+            self.same_plan and key == source_key(self.plan, text, legacy=True))
+
+    def previous_repair(self, act):
+        try:
+            prior = json.loads(self._state_path(act).read_text(encoding="utf-8"))
+            text = self.source_path(act).read_text(encoding="utf-8")
+        except (FileNotFoundError, json.JSONDecodeError):
+            return ""
+        if prior.get("problem") and not prior.get("ok") and self.matches(prior, text):
+            return act_repair_prompt(act, prior["problem"], code=text)
+        return ""
 
     def _save(self, act: Act, record: ActRecord) -> ActRecord:
         source = self.source_path(act)
@@ -643,12 +659,12 @@ class ActBuilder:
         if done is not None:
             self.log(f"{act.name}: reused")
             return done
-        if (work / f"{act.name}.py").is_file() and self._state_path(act).is_file():
+        prompt = act_prompt(self.plan, act, self.dossier, self.prompt, tools=False)
+        if self.source_path(act).is_file() and self._state_path(act).is_file():
             # Persist attempts separately. New output replaces the candidate only
             # once the next SDK session succeeds.
             self.log(f"{act.name}: rebuilding a rejected or changed act")
-        record = self.agent_runner(self, act, work, act_prompt(
-            self.plan, act, self.dossier, self.prompt, tools=False))
+        record = self.agent_runner(self, act, work, prompt)
         record.build_seconds = round(time.time() - started, 1)
         return self._save(act, record)
 
