@@ -141,10 +141,17 @@ class Pipeline:
     def run(self, request, *, folder=None, feedback='', render_quality=None):
         if folder is not None:
             folder=Path(folder).resolve()
-            request=Request.model_validate_json((folder/'request.json').read_text(encoding='utf-8'))
+            saved = json.loads((folder/'request.json').read_text(encoding='utf-8'))
+            saved.setdefault('production', 'single')  # pre-film manifests
+            request = Request.model_validate(saved)
         with self._reviewer(request) as jev:
             if folder is None:
                 folder,_=create_run(request, self.runs_dir)
+            if request.production == 'film' and not request.factory_task:
+                from astra.film.production import produce
+                if render_quality and render_quality != request.quality:
+                    raise ValueError('Resume a film at its original quality')
+                return produce(self, request, folder, jev)
             return self._produce(jev, folder, request, feedback, render_quality)
 
     def _produce(self, jev, folder, request, feedback, render_quality):

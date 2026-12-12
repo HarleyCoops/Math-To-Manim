@@ -5,3 +5,4 @@ papers/pi-approximations/** -text
 environments/m2m2_visual_improvement/m2m2_visual_improvement/data/*.jsonl text eol=lf
 environments/m2m2_visual_improvement/m2m2_visual_improvement/data/manifest.json text eol=lf
 deployment/astra63/bootstrap.sh text eol=lf
+scripts/astra_family382.sh text eol=lf

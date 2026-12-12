@@ -103,7 +103,7 @@ Repository = "https://github.com/HarleyCoops/Math-To-Manim"
 where = ["src"]
 
 [tool.setuptools.package-data]
-astra = ["*.mjs", "node/*.json"]
+astra = ["*.mjs", "node/*.json", "film/agents/*.md"]
 mythos = ["agents/*.md"]
 studio = ["agents/*.md", "examples/*.json"]
 grok = ["agents/*.md"]

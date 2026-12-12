@@ -20,6 +20,10 @@ def main(argv=None):
     commands.add_parser('setup',help='Install the pinned Astra Codex runtime')
     commands.add_parser('login',help='Sign in to Codex with ChatGPT')
     run=commands.add_parser('run');run.add_argument('prompt')
+    run.add_argument('--production', choices=['film', 'single'], default='film')
+    run.add_argument('--workers', type=int, default=3)
+    run.add_argument('--seconds', type=int, default=240, help='Maximum planned film seconds')
+    run.add_argument('--acts', type=int, default=8, help='Maximum planned acts')
     factory=commands.add_parser('factory',help='Produce and grade a pinned openai/math benchmark task')
     factory.add_argument('task_id')
     for cmd in (run, factory):
@@ -119,7 +123,8 @@ def main(argv=None):
             except ValueError as exc:
                 p.error(str(exc))
         else:
-            request = Request(prompt=args.prompt, **options)
+            request = Request(prompt=args.prompt, production=args.production, workers=args.workers,
+                              seconds=args.seconds, acts=args.acts, **options)
         try:
             result = Pipeline().run(request)
         except InitialModelUnavailable:

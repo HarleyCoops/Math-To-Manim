@@ -47,6 +47,10 @@ MODEL = ASTRA_MODELS[0]
 
 class Request(StrictModel):
     model: Literal[ASTRA_MODELS] = MODEL
+    production: Literal['film', 'single'] = 'film'
+    workers: int = Field(default=3, ge=1, le=12)
+    seconds: int = Field(default=240, ge=8, le=7200)
+    acts: int = Field(default=8, ge=1, le=64)
     factory_task: dict | None = None
     prompt: str = Field(min_length=10)
     quality: Literal[QUALITIES] = "h"
