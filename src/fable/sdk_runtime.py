@@ -513,6 +513,9 @@ class SdkRuntime:
         values["mcp_servers"] = {TOOL_SERVER: build_tool_server(spec.tools)} if spec.tools else {}
         values["hooks"] = build_hooks(spec, emit)
         values["stderr"] = session_stderr
+        # A Read of a PDF comes back as one large message; the default limit of 1 MB
+        # stops the session. Allow 32 MB.
+        values["max_buffer_size"] = 32 * 1024 * 1024
         try:
             # Versions of the SDK differ in their options: give only those it has.
             known = {field.name for field in dataclasses.fields(ClaudeAgentOptions)}
