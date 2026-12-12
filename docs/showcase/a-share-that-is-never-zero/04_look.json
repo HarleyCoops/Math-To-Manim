@@ -1,0 +1,73 @@
+{
+  "name": "Night Observatory",
+  "mood": "A dark, quiet observatory of numbers where a few warm gold lights carry the idea and everything else stays cool, dim and deep.",
+  "palette": {
+    "background": "#070a12",
+    "text": "#f3f1ea",
+    "accent": "#f5b942",
+    "accent2": "#4fb6ec",
+    "good": "#63d39a",
+    "warn": "#ff6f61",
+    "muted": "#8f9ab2"
+  },
+  "typography": {
+    "text_font": "Segoe UI",
+    "mono_font": "Cascadia Mono",
+    "headline_size": 60,
+    "caption_size": 32,
+    "label_size": 26
+  },
+  "camera": {
+    "max_zoom": 3.5,
+    "max_orbit_rate": 0.1,
+    "move_seconds": 2.2,
+    "max_phi": 72.0
+  },
+  "symbols": [
+    {
+      "symbol": "253",
+      "role": "accent",
+      "meaning": "the new exponent on top of the tower; the gold of the K = 8 result"
+    },
+    {
+      "symbol": "2560",
+      "role": "muted",
+      "meaning": "the old exponent of the first routing paper; quiet, it is what was left behind"
+    },
+    {
+      "symbol": "N",
+      "role": "accent2",
+      "meaning": "the size of the window; the same blue as the two gates"
+    },
+    {
+      "symbol": "K",
+      "role": "warn",
+      "meaning": "the name of a rung: the top of the taller tower"
+    },
+    {
+      "symbol": "3^{q}",
+      "role": "good",
+      "meaning": "the modulus of the remainders; the same green as the ring of lamps"
+    }
+  ],
+  "set_pieces": {
+    "1": "Square columns of dim blue glass (accent2, low opacity) stand on a dark floor with a faint muted grid; the tallest column is about half the frame height and the ridge runs away from the camera so the last column, 1, is deepest. Odd columns glow gold (accent), even columns stay quiet blue, the peak flares once in warn. Camera low at first (phi near 70), then rising to about 60 degrees; the extra ridges and the question mark are muted and fade into the fog.",
+    "2": "A 20 by 20 field of small matte spheres on a muted floor grid between two thin gates of blue light (accent2); threads above the points are hair-thin and muted, the ceiling sheet is a very faint text-coloured plane. Fast points turn gold (accent), slow ones stay muted and small. The theorem stands behind the field as a flat lit wall with a faint dark backing plate; the camera looks down at about 55 degrees over the field, then faces the wall almost head-on to read it.",
+    "3": "Eight towers of stacked translucent cubes on a staircase that climbs away into the dark, each step one cube lower and nearer; far towers are muted and small, the nearest tower, K = 8, is gold (accent) and the only bright one. The two certificate rungs, 94 and 72, are wireframe outlines in muted, the rung 12 is solid muted. The digit ribbon and digit stream are small text-coloured glyphs that fade with depth; the camera flies down the stairs at about 60 degrees and never looks straight down.",
+    "4": "A tree of thin glowing tubes in accent2 grows up and out from a white root sphere, about four units tall, with small sphere nodes; dead-end nodes are muted and half size. A flat horizontal ring of six lamps surrounds it at mid height: unlit lamps are muted, lit lamps and their beams are green (good), the seed node pulses gold (accent). The camera orbits slowly at about 65 degrees and then lifts to about 20 degrees from vertical so the ring reads as a clock; the outer rings of the last beat are muted and fade into the dark.",
+    "5": "Three rows of translucent slabs hang at three depths, about one unit apart, slab length equal to the term; all slabs are accent2 and only their opacity changes: the two-term row is bright, the six-term row is faint but still visible. The corridor of slabs is muted with a single gold slab nearest the camera. The two towers at the end reuse the cubes of act 3: old tower muted with 2560 on top, new tower gold with 253 on top; camera at about 60 degrees, moving sideways to open the depth.",
+    "6": "A tall wall of Lean code curved gently around the camera, mono text in muted with the theorem lines in text colour and the theorem name in gold (accent); a faint dark backing keeps it readable. Name plates are flat dark cards with a thin accent2 edge and text-coloured writing, floating one unit in front of the wall, never overlapping one another. Camera nearly level (phi 70 to 72), gliding along the wall, then pulling straight back through the earlier set pieces, which are all dimmed to muted except the column 1 and the question mark."
+  },
+  "rules": [
+    "Use only the seven palette roles; change brightness with opacity, never with a new colour.",
+    "Gold (accent) is for the result only: fast numbers, the seed, 253, the K = 8 rung. At most one gold focus per shot.",
+    "Never more than one formula card on screen at a time; it sits on a faint dark backing plate, facing the camera.",
+    "Captions stay fixed at the bottom of the frame in the text colour, one line when possible, never over a formula.",
+    "Labels sit outside the solids, face the camera, and connect with a thin muted leader line.",
+    "When the camera reads a formula, the part being read keeps its colour and the rest dims to muted; then all returns.",
+    "Names are typed with their accents in the text font: Yaël Dillies, Plünnecke–Petridis. Never replace a letter.",
+    "Lean code uses the mono font; a character it lacks (ℕ, ℝ, ⌊ ⌋, ∀, ∧) is set in Cambria Math or LaTeX, never left as a box.",
+    "Words that mark status ('stated', 'announced', 'our own count', 'illustration', 'about') are muted small tags, always visible beside their number.",
+    "Every camera move is slow and eased; one move at a time, and the camera rests while a caption changes."
+  ]
+}

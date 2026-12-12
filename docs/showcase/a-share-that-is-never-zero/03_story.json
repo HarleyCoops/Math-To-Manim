@@ -1,0 +1,301 @@
+{
+  "title": "A Share That Is Never Zero",
+  "scene_name": "CollatzDensityLadder",
+  "logline": "A repository states, with a Lean 4 formalization, that a tiny but never-zero share of odd numbers near any N fall quickly to 1 under the Collatz rule, and the film shows how a backward walk and a weighting idea brought the bound down a ladder to K = 8.",
+  "acts": [
+    {
+      "n": 1,
+      "title": "One rule, one path",
+      "seconds": 25.2,
+      "purpose": "The viewer knows the Collatz rule from one worked path, has seen the odd numbers on that path, and knows the conjecture is still open.",
+      "set_piece": "A ridge of glowing columns in depth: one column for each number on the path of the start number [orbit7_start], the height of a column is its value, and the last column is 1.",
+      "beats": [
+        {
+          "seconds": 4,
+          "show": "Dark floor with depth fog. One glowing sphere carries the start number [orbit7_start]. The camera drifts in low toward it.",
+          "caption": "Pick any whole number. One simple rule gives the next number.",
+          "formula_ids": [],
+          "number_ids": ["orbit7_start"],
+          "claim_ids": ["collatz_rule"]
+        },
+        {
+          "seconds": 5,
+          "show": "The first two steps of [orbit7_path] are played slowly: the odd sphere jumps up to its triple plus one, then the even sphere drops to its half. Each new number becomes a column whose height is its value. No formula on screen, only the numbers.",
+          "caption": "Odd: triple it and add one. Even: cut it in half.",
+          "formula_ids": [],
+          "number_ids": ["orbit7_path"],
+          "claim_ids": ["collatz_rule", "ex_orbit"]
+        },
+        {
+          "seconds": 6,
+          "show": "The rest of [orbit7_path] rises column by column into depth while the camera orbits to 60 degrees. The highest column [orbit7_peak] flares. The odd columns glow brighter than the even ones. A step counter runs up to [orbit7_steps]; a second counter for jumps from odd to odd runs up to [orbit7_syracuse_steps]. The last column is 1.",
+          "caption": "The path climbs, falls, and at last lands on one.",
+          "formula_ids": [],
+          "number_ids": ["orbit7_path", "orbit7_peak", "orbit7_steps", "orbit7_syracuse_path", "orbit7_syracuse_steps"],
+          "claim_ids": ["ex_orbit", "syracuse_def"]
+        },
+        {
+          "seconds": 7,
+          "show": "The camera rises. Many faint unlabelled ridges, each computed in code from the same rule, run toward the same column 1. Farther out the ridges fade into fog and a large question mark hangs over the horizon.",
+          "caption": "Does every number reach one? The Collatz conjecture is still open.",
+          "formula_ids": [],
+          "number_ids": [],
+          "claim_ids": ["conjecture_open"]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "What the paper states",
+      "seconds": 34.2,
+      "purpose": "The viewer knows what is counted (odd numbers in a window that reach 1 within a time limit) and can read the stated K = 8 theorem part by part.",
+      "set_piece": "A field of [window_odd_total] points on a floor grid: the odd numbers strictly between [window_low] and [window_n], standing between two gates, with the theorem as a wall of LaTeX behind the field.",
+      "beats": [
+        {
+          "seconds": 4,
+          "show": "A number line runs into depth. Two gates of light stand on it, labelled N/5 and N, with the example values [window_low] and [window_n] below them. Between the gates the odd numbers appear as a grid of [window_odd_total] small dim spheres. The camera flies over the first gate.",
+          "caption": "Choose N. Look at odd numbers between a fifth of N and N.",
+          "formula_ids": [],
+          "number_ids": ["window_n", "window_low", "window_odd_total"],
+          "claim_ids": []
+        },
+        {
+          "seconds": 6,
+          "show": "Above each point a thin vertical thread shows its number of steps to 1. A translucent ceiling sheet marks the time limit; it is labelled with [c_ordinary_short] and the words 'times ln n'. Threads below the sheet are short; some threads pierce it.",
+          "caption": "Fast means few steps: about 10.43 times the logarithm of the number.",
+          "formula_ids": [],
+          "number_ids": ["c_ordinary_short"],
+          "claim_ids": []
+        },
+        {
+          "seconds": 5,
+          "show": "The points whose threads stay under the ceiling turn bright gold in a wave from front to back; the others stay dim. A counter reads [window_fast_count] of [window_odd_total]. A small tag says 'our own count, by code'. The camera tilts down over the field.",
+          "caption": "For N = 1000 we counted directly: 236 of 400 are fast.",
+          "formula_ids": [],
+          "number_ids": ["window_n", "window_fast_count", "window_odd_total"],
+          "claim_ids": ["ex_orbit"]
+        },
+        {
+          "seconds": 5,
+          "show": "Behind the field the full formula [k8_theorem] rises as a tall lit wall. The gold points throw light onto it. The camera lifts from the field and faces the wall.",
+          "caption": "The paper states a guarantee for every N, however large.",
+          "formula_ids": ["k8_theorem"],
+          "number_ids": [],
+          "claim_ids": ["k8_statement"]
+        },
+        {
+          "seconds": 6,
+          "show": "The camera flies into the formula. First the part with N/5 < n < N lights and the two gates flash. Then the two limit parts light one after the other, with the constants [c_ordinary] and [c_syracuse]; the meaning of each part appears beside it as a short label from the math dossier.",
+          "caption": "It states two limits: one for all steps, one for odd-to-odd jumps.",
+          "formula_ids": ["k8_theorem"],
+          "number_ids": ["c_ordinary", "c_syracuse"],
+          "claim_ids": ["k8_statement", "syracuse_def"]
+        },
+        {
+          "seconds": 5,
+          "show": "The camera slides to the right side of the formula: the floor of N over the tower with [exp_new] on top glows alone, labelled 'the guaranteed count, rounded down'. Then the camera pulls back out until the whole wall and the field are in view.",
+          "caption": "It states at least this many fast numbers. Not all numbers.",
+          "formula_ids": ["k8_theorem"],
+          "number_ids": ["exp_new"],
+          "claim_ids": ["k8_statement", "conjecture_open"]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Impossibly small, and the ladder",
+      "seconds": 35.2,
+      "purpose": "The viewer feels how large the denominator is, knows that the guarantee is zero below it, and knows the ladder of bounds from K = 163 down to K = 8 and what changed at each rung.",
+      "set_piece": "A descending staircase of eight power towers built of glowing blocks, one tower per rung of [ladder]; the lowest and nearest tower is the denominator with [exp_new] on top.",
+      "beats": [
+        {
+          "seconds": 5,
+          "show": "One tower of three stacked blocks stands alone: 2, 2 and on top [exp_new]. The camera climbs to the top floor. The top floor unfolds into the full number [two_pow_253], which wraps around the tower as a ribbon of digits; a counter shows [two_pow_253_digits] digits.",
+          "caption": "The top floor alone, 2^253, is a number with 77 digits.",
+          "formula_ids": [],
+          "number_ids": ["exp_new", "two_pow_253", "two_pow_253_digits"],
+          "claim_ids": ["ex_scale"]
+        },
+        {
+          "seconds": 6,
+          "show": "The whole tower starts to write itself out: a stream of digits pours from it into the depth and never ends. A plate shows the digit count [denominator_digit_count_sci], the writing rate [write_rate_digits_per_second] digits per second, and the time [write_years_sci] years, each with the word 'about'. The camera follows the stream and gives up.",
+          "caption": "At a billion digits per second, writing it out takes this many years.",
+          "formula_ids": [],
+          "number_ids": ["denominator_digit_count_sci", "write_rate_digits_per_second", "write_years_sci"],
+          "claim_ids": ["ex_scale"]
+        },
+        {
+          "seconds": 5,
+          "show": "The formula [floor_zero] appears in front of the tower. The camera goes into it: the tower part lights, then the floor part, which ticks to zero. Then the camera comes back out.",
+          "caption": "Below that size the guarantee is zero. The share itself is never zero.",
+          "formula_ids": ["floor_zero"],
+          "number_ids": ["first_n_with_one"],
+          "claim_ids": ["floor_zero_small_n"]
+        },
+        {
+          "seconds": 5,
+          "show": "The camera pulls far back. The tower is the lowest step of a staircase of eight towers that climbs away into the dark. The formula [tower_k] appears; the camera reads the part K, then the part that places [exp_new] between [two_pow_7] and [two_pow_8], and the lowest step is tagged K = [k_new].",
+          "caption": "Bounds are named by K, the top of a taller tower. Smaller is stronger.",
+          "formula_ids": ["tower_k"],
+          "number_ids": ["exp_new", "two_pow_7", "two_pow_8", "k_new"],
+          "claim_ids": ["tower_notation_k"]
+        },
+        {
+          "seconds": 6,
+          "show": "The formula [ladder] runs along the staircase. The camera flies down from the top. Each step lights with its K and a short tag from the math dossier: [k_163] 'Kenny Lau, formalized by Axiom Math: one-step seed'; [k_156] 'seed built in several backward steps'; [k_116] 'blocks of fixed binary length'; [k_87] 'explicit Vinogradov estimates'. The steps [k_94] and [k_72] are drawn as outlines only and tagged 'paper proof with GPU certificates'.",
+          "caption": "The repository states each rung: a better seed, block counting, sharper estimates.",
+          "formula_ids": ["ladder"],
+          "number_ids": ["ladder", "ladder_rungs", "k_163", "k_156", "k_116", "k_94", "k_87", "k_72"],
+          "claim_ids": ["ladder_163_lau", "ladder_middle", "repo_what_it_is"]
+        },
+        {
+          "seconds": 5,
+          "show": "The camera drops over the big gap between [k_72] and the last two steps. Step [k_12] lights with the tag 'first routing paper: exponent [exp_old]'. Step [k_8] lights brightest with the tag 'weighted binary routing: exponent [exp_new]'. The camera lands on it.",
+          "caption": "Then routing: the paper states K = 12, and now K = 8.",
+          "formula_ids": ["ladder"],
+          "number_ids": ["k_72", "k_12", "k_8", "exp_old", "exp_new"],
+          "claim_ids": ["ladder_12_to_8"]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Walk backward to a seed",
+      "seconds": 35.2,
+      "purpose": "The viewer knows the backward step, has seen the inverse tree light every allowed remainder in a small case, and knows that a seed is one tree number with a chosen remainder.",
+      "set_piece": "A glowing inverse tree that grows upward and outward from a root sphere 1, inside a horizontal ring of [tree_unit_classes] lamps, one lamp for each allowed remainder modulo [tree_modulus].",
+      "beats": [
+        {
+          "seconds": 5,
+          "show": "A single root sphere labelled 1 glows at the centre of a dark hall. A short forward path falls into it; then its arrows flip direction and point away from 1. The camera circles the root.",
+          "caption": "Now walk backward: start at one and ask what leads here.",
+          "formula_ids": [],
+          "number_ids": [],
+          "claim_ids": ["inverse_step_def"]
+        },
+        {
+          "seconds": 6,
+          "show": "Two branches grow: from 1 to [inv_1_a4], then from there to [inv_5_a3]. The formula [inverse_step] appears beside them. The camera goes into it: the part '2^a x' lights with the label 'x doubled a times', then the whole fraction with 'undo the triple-plus-one', then the part that says a forward step returns to x. The camera comes back out.",
+          "caption": "One backward step: double a few times, subtract one, divide by three.",
+          "formula_ids": ["inverse_step"],
+          "number_ids": ["inv_1_a4", "inv_5_a3"],
+          "claim_ids": ["inverse_step_def"]
+        },
+        {
+          "seconds": 6,
+          "show": "The tree grows [tree_depth] levels as glowing branches in 3D, with at most [tree_a_max] doublings per step: first [tree_level1], then [tree_level2], then [tree_level3_count] more nodes without labels. Nodes divisible by three go dim: dead ends. The camera orbits the tree once.",
+          "caption": "Every number on this tree falls to one. It is built that way.",
+          "formula_ids": [],
+          "number_ids": ["tree_depth", "tree_a_max", "tree_level1", "tree_level2", "tree_level3_count"],
+          "claim_ids": ["ex_inverse_tree", "inverse_step_def"]
+        },
+        {
+          "seconds": 6,
+          "show": "The ring of [tree_unit_classes] lamps lights up around the tree. One by one a path in the tree flashes and sends a beam to its lamp: [tree_class1_path], [tree_class5_path], [tree_class4_path], [tree_class8_path], [tree_class7_path], [tree_class2_path]. A counter of lit lamps goes [tree_units_lit_depth1], [tree_units_lit_depth2], [tree_units_lit_depth3]. The camera looks down from above so that the ring reads as a clock.",
+          "caption": "Divide by 9 and keep the remainder. Backward paths light every lamp.",
+          "formula_ids": [],
+          "number_ids": ["tree_modulus", "tree_unit_classes", "tree_class1_path", "tree_class5_path", "tree_class4_path", "tree_class8_path", "tree_class7_path", "tree_class2_path", "tree_units_lit_depth1", "tree_units_lit_depth2", "tree_units_lit_depth3"],
+          "claim_ids": ["ex_inverse_tree"]
+        },
+        {
+          "seconds": 4,
+          "show": "One lit node at the end of a path pulses: it is tagged 'seed'. The formula [seed] appears next to it; the part with the prescribed remainder lights, then the part 3^q with the note that q is about [q_log2], far beyond this small ring.",
+          "caption": "A seed: one number on the tree with a chosen remainder.",
+          "formula_ids": ["seed"],
+          "number_ids": ["q_log2"],
+          "claim_ids": ["seed_def"]
+        },
+        {
+          "seconds": 5,
+          "show": "The ring multiplies outward into countless rings that fade into the dark, to show the true size. The formula [routing_theorem] appears above the tree. The camera goes into it: the part with [steps_per_block] q inverse steps, then the halving budget with [valuation_constant] q squared, then the condition on q with [q_min_exponent]. The camera comes back out.",
+          "caption": "The paper states a route to every allowed remainder, at a bounded cost.",
+          "formula_ids": ["routing_theorem"],
+          "number_ids": ["steps_per_block", "valuation_constant", "q_min_exponent"],
+          "claim_ids": ["routing_theorem"]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Fewer terms weigh more",
+      "seconds": 26.2,
+      "purpose": "The viewer knows the key idea behind K = 8: sums with fewer terms get more weight, and the paper states that this shortens the walk and lowers the exponent from 2560 to 253.",
+      "set_piece": "Three rows of translucent blocks floating at three depths, each row a way to write [terms_target] as a sum of powers of two; the brightness of a row is its weight.",
+      "beats": [
+        {
+          "seconds": 5,
+          "show": "The number [terms_target] hangs in the air and splits three ways into rows of blocks, block length equal to the term: [terms_form1], [terms_form2], [terms_form3]. Each row shows its number of terms: [terms_count1], [terms_count2], [terms_count3]. The camera moves sideways so the rows separate in depth.",
+          "caption": "One number, written three ways as a sum of powers of two.",
+          "formula_ids": [],
+          "number_ids": ["terms_target", "terms_form1", "terms_form2", "terms_form3", "terms_count1", "terms_count2", "terms_count3"],
+          "claim_ids": ["ex_fewer_terms"]
+        },
+        {
+          "seconds": 5,
+          "show": "The rows change brightness: the short row shines, the long row is faint but not gone. Their illustrative weights appear: [terms_weight1], [terms_weight2], [terms_weight3], tagged 'illustration'. The formula [weight] appears; the camera goes into it, reads r as 'the number of terms' and the exponential as 'smaller when r is larger', and comes back out.",
+          "caption": "The paper states its key idea: fewer terms, more weight.",
+          "formula_ids": ["weight"],
+          "number_ids": ["terms_weight1", "terms_weight2", "terms_weight3"],
+          "claim_ids": ["weighting_idea", "ex_fewer_terms"]
+        },
+        {
+          "seconds": 6,
+          "show": "The rows fold away into a corridor of identical slabs, each slab one block of [steps_per_block] backward steps. The corridor runs past the horizon and is tagged [old_blocks_exponent] blocks. Then it contracts toward the camera to a much shorter corridor tagged 'q blocks', with q about [q_log2]. The left half of the formula [exponent_drop] appears and the camera reads its two parts.",
+          "caption": "The author states the walk shrinks: far fewer blocks of backward steps.",
+          "formula_ids": ["exponent_drop"],
+          "number_ids": ["steps_per_block", "old_blocks_exponent", "q_log2"],
+          "claim_ids": ["weighting_idea"]
+        },
+        {
+          "seconds": 7,
+          "show": "The right half of [exponent_drop] lights. Two towers stand side by side: the old one with [exp_old] on top, the new one with [exp_new] on top. The camera rises to the top floors and the old top block shrinks into the new one. A note says the change sits two floors up the tower. The camera comes back out and the staircase step K = [k_new] glows far behind.",
+          "caption": "The paper states the exponent falls from 2560 to 253.",
+          "formula_ids": ["exponent_drop"],
+          "number_ids": ["exp_old", "exp_new", "k_old", "k_new"],
+          "claim_ids": ["weighting_idea", "ladder_12_to_8"]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Status and credit",
+      "seconds": 23.2,
+      "purpose": "The viewer knows the status of the result exactly as the ledger gives it, who did what, and that the conjecture itself stays open.",
+      "set_piece": "A tall curved wall of Lean 4 source code with depth: the statement of the K = 8 theorem from Challenge.lean, with name plates floating in front of it.",
+      "beats": [
+        {
+          "seconds": 5,
+          "show": "A curved wall of Lean 4 code fills the view; the lines of the theorem 'localized_positive_density' glow. Tags float in front: 'collatz-density: project hub, two papers', 'collatz-density-local: the K = 8 Lean package', 'Challenge.lean: the statement only'. The camera glides along the wall.",
+          "caption": "The repository states: the K = 8 theorem is checked in Lean 4.",
+          "formula_ids": [],
+          "number_ids": ["k_8"],
+          "claim_ids": ["lean_status", "repo_what_it_is"]
+        },
+        {
+          "seconds": 5,
+          "show": "Name plates come forward one at a time, each with its role as the sources state it: 'Rahil Banthia: directed the research'; 'OpenAI GPT via Codex: weighted argument, Lean proofs, paper draft'; 'Anthropic Claude Opus: reviewed the paper'; 'Kenny Lau and Axiom Math: Lean definitions'; 'Yaël Dillies and George Shakan: Plünnecke–Petridis inequality in Mathlib, after Giorgis Petridis'. The camera moves back to hold all plates.",
+          "caption": "The paper states: Rahil Banthia directed; OpenAI GPT via Codex wrote the proofs.",
+          "formula_ids": [],
+          "number_ids": [],
+          "claim_ids": ["who_did_what"]
+        },
+        {
+          "seconds": 5,
+          "show": "The plates dim. One card holds the ledger's status line word for word: 'The author states the K = 8 theorem is checked in Lean 4. Paper and code are public. No human review is claimed.' Below it, small: 'Additive routing in the Collatz inverse tree', Rahil Banthia, and the repository address.",
+          "caption": "The author states it is checked. No human review is claimed.",
+          "formula_ids": [],
+          "number_ids": [],
+          "claim_ids": ["lean_status"]
+        },
+        {
+          "seconds": 5,
+          "show": "The camera pulls back out of the hall and through the film's world in one move: the tree, the staircase, the field of gold points, and last the ridge of the first path with its column 1. The question mark still hangs over the horizon. Fade.",
+          "caption": "A share that is never zero. The conjecture itself is still open.",
+          "formula_ids": [],
+          "number_ids": [],
+          "claim_ids": ["conjecture_open", "floor_zero_small_n"]
+        }
+      ]
+    }
+  ]
+}

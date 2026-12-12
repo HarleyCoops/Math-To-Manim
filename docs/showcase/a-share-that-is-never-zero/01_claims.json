@@ -1,0 +1,178 @@
+{
+  "subject": "An explicit positive-density bound for Collatz convergence (K = 8, weighted binary routing)",
+  "one_line": "The film explains a repository that states, with a Lean 4 formalization, that a tiny but never-zero share of odd numbers near any N reach 1 quickly under the Collatz rule.",
+  "status_line": "The author states the K = 8 theorem is checked in Lean 4. Paper and code are public. No human review is claimed.",
+  "attribution": {
+    "authors": ["Rahil Banthia"],
+    "title": "Additive routing in the Collatz inverse tree",
+    "date": "11 December 2026, revised",
+    "url": "https://github.com/anotb/collatz-density",
+    "license": "Papers CC BY 4.0; repository and Lean code Apache-2.0 (as stated in the repository README)"
+  },
+  "names": [
+    "Rahil Banthia",
+    "Kenny Lau",
+    "Axiom Math",
+    "Lech Mazur",
+    "I. A. Shaik",
+    "Cinna Davis",
+    "Giorgis Petridis",
+    "Yaël Dillies",
+    "George Shakan",
+    "Terence Tao",
+    "J. C. Lagarias",
+    "Plünnecke–Petridis inequality",
+    "Collatz conjecture",
+    "Syracuse map",
+    "Lean 4",
+    "Mathlib",
+    "OpenAI GPT",
+    "Codex",
+    "Anthropic Claude Opus",
+    "collatz-density",
+    "collatz-density-local",
+    "CollatzPositiveDensity"
+  ],
+  "claims": [
+    {
+      "id": "collatz_rule",
+      "text": "The Collatz map C sends an even number n to n/2 and an odd number n to 3n + 1.",
+      "status": "verified",
+      "source": "source/Challenge.lean (def collatz); source/collatz-routing.pdf, Section 1",
+      "evidence": "Lean definition: if n % 2 = 0 then n / 2 else 3 * n + 1. The paper gives the same two cases."
+    },
+    {
+      "id": "syracuse_def",
+      "text": "The Syracuse (accelerated) map S sends an odd number n to 3n + 1 divided by the highest power of 2 that divides 3n + 1. One Syracuse step goes from one odd number of the orbit to the next.",
+      "status": "verified",
+      "source": "source/Challenge.lean (def collatzAccel); source/collatz-routing.pdf, Section 1",
+      "evidence": "Lean: (3 * n + 1) / 2 ^ padicValNat 2 (3 * n + 1). Paper: S(n) = (3n+1)/2^{nu_2(3n+1)} for positive odd n."
+    },
+    {
+      "id": "conjecture_open",
+      "text": "The Collatz conjecture asserts that every positive integer eventually reaches 1 under the Collatz map. It is still open. A positive-density result covers only a fixed share of the numbers and does not prove the conjecture.",
+      "status": "verified",
+      "source": "source/collatz-density.pdf, Section 1, citing J. C. Lagarias, Amer. Math. Monthly 92 (1985), 3-23, and T. Tao, Forum of Mathematics, Pi 10 (2022), e12",
+      "evidence": "The paper states the conjecture as an assertion and lists only partial results: almost-all descent theorems and lower bounds for the set reaching 1."
+    },
+    {
+      "id": "k8_statement",
+      "text": "Stated theorem: for every natural number N, at least floor(N / 2^(2^253)) odd integers n with N/5 < n < N reach 1 within floor(10.42818 ln n) ordinary Collatz steps and also within floor(3.47606 ln n) Syracuse steps. Both limits hold for the same n; the interval is open at both ends.",
+      "status": "announced",
+      "source": "source/collatz-routing.pdf, Theorem 1; source/README.md; source/Challenge.lean (theorem localized_positive_density)",
+      "evidence": "Manuscript Theorem 1 with a written proof. The attached Lean file states it and ends in sorry. Solution.lean is not in hand and was not built by us."
+    },
+    {
+      "id": "floor_zero_small_n",
+      "text": "The bound is empty for small N: the floor is zero for every N below 2^(2^253). As a fraction of N the share is never zero, but it is impossibly small.",
+      "status": "verified",
+      "source": "source/collatz-routing.pdf, Section 1, text after Theorem 1",
+      "evidence": "The paper says the floor is zero below 2^(2^253). Elementary: floor(N/D) = 0 when N < D."
+    },
+    {
+      "id": "tower_notation_k",
+      "text": "The bounds are written as a share 1/2^(2^(2^K)). The exponent 253 lies between 2^7 and 2^8, so the new bound is at least as strong as K = 8. A smaller K is a larger share.",
+      "status": "verified",
+      "source": "source/collatz-routing.pdf, Section 1 (Comparison); source/README.md",
+      "evidence": "Paper: e = 253, so 2^7 < e < 2^8 and the corresponding integer bound is K = 8. README: 253 < 256 = 2^8."
+    },
+    {
+      "id": "ladder_163_lau",
+      "text": "Top rung, K = 163. Lech Mazur stated positive density with time limit 10.46 ln n. Kenny Lau made the share explicit as 1/2^(2^(2^163)), for odd n below N with limits floor(10.46 ln n) and floor(3.4881 ln n), and Axiom Math formalized it in Lean. Its seed reaches 1 in one Syracuse step.",
+      "status": "announced",
+      "source": "source/collatz-density.pdf, Section 1 and Table 2; https://hexagonmath.org/2610.00249v2; https://github.com/AxiomMath/CollatzPositiveDensity",
+      "evidence": "Paper: Lau made the bound explicit with K = 163, formalized by Axiom Math; Table 2 lists a one-step seed. Preprints and a Lean repository, not checked by us."
+    },
+    {
+      "id": "ladder_middle",
+      "text": "Middle rungs. K = 156: the seed is built in several backward steps, following Cinna Davis's notes. K = 116: counting in blocks of fixed binary length lowers the precision q from about 2^162.11 to about 2^121.58. K = 87: explicit Vinogradov estimates. These three are stated as Lean 4 verified. K = 94 and K = 72 add a hybrid Fourier bound from GPU computations and are paper proofs with computer certificates.",
+      "status": "announced",
+      "source": "source/collatz-density.pdf, abstract, Theorems 1.1-1.5, Table 1; https://github.com/anotb/collatz-density (README table)",
+      "evidence": "Abstract: bounds at 87, 116 and 156 are formally verified in Lean 4; hybrid bounds at 72 and 94 combine the paper proof with level-26 GPU Fourier certificates."
+    },
+    {
+      "id": "ladder_12_to_8",
+      "text": "Last rungs. The first routing paper gave exponent 2560 (K = 12) with signed binary routing. The revision weights binary forms with fewer terms and gives exponent 253 (K = 8). These two rungs count odd n between N/5 and N, with limits 10.42818 ln n and 3.47606 ln n.",
+      "status": "announced",
+      "source": "source/collatz-routing.pdf, Section 1 (Comparison); source/README.md; https://github.com/anotb/collatz-density (README table)",
+      "evidence": "Paper: the first version gave e = 2560, hence K = 12; here e = 253. README: the interval and the time limits are unchanged."
+    },
+    {
+      "id": "seed_def",
+      "text": "A seed is one odd number that reaches 1 and has a prescribed remainder modulo 3^q. The size of this single number sets the lower bound for the whole count: a smaller seed gives a stronger bound.",
+      "status": "verified",
+      "source": "source/collatz-routing.pdf, Section 1; source/README.md, Proof",
+      "evidence": "Paper: the size of a single such integer can determine the lower bound for the whole count; it is called a seed."
+    },
+    {
+      "id": "inverse_step_def",
+      "text": "An inverse Syracuse step of valuation a sends x to (2^a x - 1)/3 when this is a whole number. For positive odd x the result is positive and odd, and one forward Syracuse step brings it back to x. Repeating inverse steps from 1 grows the Collatz inverse tree.",
+      "status": "verified",
+      "source": "source/collatz-routing.pdf, Section 1 (Routing)",
+      "evidence": "Paper: I_a(x) = (2^a x - 1)/3 when integral; for positive odd x the result is positive and odd, and S(I_a(x)) = x."
+    },
+    {
+      "id": "routing_theorem",
+      "text": "Stated routing theorem: for q at least 2^121, from any positive odd number not divisible by 3 one can walk backward to any prescribed class modulo 3^q that is not divisible by 3, in 62q inverse Syracuse steps, with at most 252 q^2 halvings in total.",
+      "status": "announced",
+      "source": "source/collatz-routing.pdf, Theorem 2; source/README.md",
+      "evidence": "Theorem 2: reach any prescribed unit class modulo 3^q in 62q inverse Syracuse steps with total valuation at most 252q^2."
+    },
+    {
+      "id": "weighting_idea",
+      "text": "Key idea behind K = 8: a binary difference is written as a sum of powers of two, and a sum with r terms gets weight exp(-lambda r), so short sums count most. A lower bound and the Plünnecke–Petridis upper bound on the average weight force the set of reachable classes to grow. The blocks of 62 inverse steps drop from 2^1268 to q, and the exponent from 2560 to 253.",
+      "status": "announced",
+      "source": "source/collatz-routing.pdf, abstract, Section 1 and Sections 3-6; source/README.md, Proof",
+      "evidence": "Paper: the first proof used 2^1268 blocks of 62 steps; a representation using r terms receives weight e^{-lambda r}; this brings the number of blocks down to q."
+    },
+    {
+      "id": "lean_status",
+      "text": "The repository states that the K = 8 theorem is proved in Lean 4 in Solution.lean with only the axioms propext, Classical.choice and Quot.sound. Lean checks routing from 1 for q between 2^121 and 2^122; the general routing theorem is on paper. The attached Challenge.lean is the statement only. No human review is claimed.",
+      "status": "announced",
+      "source": "source/README.md; source/Challenge.lean; source/collatz-routing.pdf, Section 8; https://github.com/anotb/collatz-density-local (formalization.yaml)",
+      "evidence": "README: Solution.lean proves it without hypotheses. formalization.yaml: agent-reviewed, no human review is claimed. Challenge.lean ends in sorry. We did not build the proof."
+    },
+    {
+      "id": "who_did_what",
+      "text": "Who did what, as the sources state: Rahil Banthia directed the research. OpenAI's GPT via Codex developed the weighted argument, wrote the Lean proofs and drafted the paper. Anthropic's Claude Opus reviewed the paper. The Lean definitions come from Kenny Lau and Axiom Math. Yaël Dillies and George Shakan formalized the Plünnecke–Petridis inequality in Mathlib, after Giorgis Petridis's argument.",
+      "status": "announced",
+      "source": "source/collatz-routing.pdf, 'Use of AI' and Section 8; source/Challenge.lean header; source/README.md, Sources",
+      "evidence": "Paper: Rahil Banthia directed the research; GPT via Codex developed the weighted argument and wrote the Lean proofs; Claude Opus also reviewed the paper."
+    },
+    {
+      "id": "repo_what_it_is",
+      "text": "The repository anotb/collatz-density is the project hub. It collects two papers by Rahil Banthia, the ladder of bounds from K = 163 to K = 8, and links to the Lean 4 packages. The K = 8 Lean package is collatz-density-local.",
+      "status": "verified",
+      "source": "https://github.com/anotb/collatz-density; https://github.com/anotb/collatz-density-local; source/README.md",
+      "evidence": "README: the project hub collects the papers and earlier bounds. The hub page lists both papers, a lean folder and a table of bounds."
+    },
+    {
+      "id": "ex_orbit",
+      "text": "Example for the film: follow one small odd number step by step under the Collatz rule until it reaches 1, and count the ordinary steps and the Syracuse steps.",
+      "status": "ours",
+      "source": "film illustration; to be computed by the math director from the definitions in source/Challenge.lean",
+      "evidence": "Illustration of the two maps; not taken from the papers."
+    },
+    {
+      "id": "ex_inverse_tree",
+      "text": "Example for the film: grow the inverse tree backward from 1 for a few levels with the step x to (2^a x - 1)/3, and light up the remainders modulo a small power of 3 that the tree reaches, one by one.",
+      "status": "ours",
+      "source": "film illustration; to be computed by the math director from the inverse step in source/collatz-routing.pdf, Section 1",
+      "evidence": "Small-scale picture of routing to residue classes; the paper works at precision q near 2^121."
+    },
+    {
+      "id": "ex_fewer_terms",
+      "text": "Analogy for the film: the same number can be written as a sum of powers of two with many terms or with few terms, and the proof gives more weight to the forms with few terms.",
+      "status": "ours",
+      "source": "film analogy for source/collatz-routing.pdf, Section 3; examples to be computed by the math director",
+      "evidence": "Simplified picture. In the paper the sums carry prescribed odd coefficients and weight exp(-lambda r) for r terms."
+    },
+    {
+      "id": "ex_scale",
+      "text": "Scale picture for the film: compare the size of 2^253 and of 2^(2^253) with familiar large quantities, and show the towers 1/2^(2^(2^K)) as a staircase descending from K = 163 to K = 8.",
+      "status": "ours",
+      "source": "film illustration; all comparison numbers to be computed by the math director",
+      "evidence": "The sources give the rungs 163, 156, 116, 94, 87, 72, 12 and 8; the size comparisons are added by the film."
+    }
+  ]
+}

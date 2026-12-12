@@ -1,0 +1,213 @@
+{
+  "run_id": "20261212-015745-explain-what-this-repository-is-https-github-com",
+  "status": "completed",
+  "outcome": "film_ready",
+  "model": "claude-fable-5-2",
+  "runtime": "claude-agent-sdk",
+  "created": "2026-12-12T07:57:45+00:00",
+  "updated": "2026-12-12T14:21:55+00:00",
+  "prompt_sha": "31a013bbf301f8a1943bc4abc6d5761b03442ea1da8ba3edc9985489f8ce3915",
+  "budget": {
+    "seconds": 180.0,
+    "acts": 6,
+    "fps": 30.0,
+    "quality": "h"
+  },
+  "phases": {
+    "claims": {
+      "status": "done",
+      "seconds": 0.0,
+      "agent": null,
+      "detail": "reused"
+    },
+    "math": {
+      "status": "done",
+      "seconds": 35.5,
+      "agent": null,
+      "detail": "reused"
+    },
+    "story": {
+      "status": "done",
+      "seconds": 0.0,
+      "agent": null,
+      "detail": "reused"
+    },
+    "look": {
+      "status": "done",
+      "seconds": 0.1,
+      "agent": null,
+      "detail": "reused"
+    },
+    "acts": {
+      "status": "done",
+      "seconds": 0.1,
+      "agent": null,
+      "detail": "6 of 6 acts written; 0 fallback"
+    },
+    "reviews": {
+      "status": "done",
+      "seconds": 405.8,
+      "agent": null,
+      "detail": "math: fix, honesty: fix"
+    },
+    "render": {
+      "status": "done",
+      "seconds": 469.0,
+      "agent": null,
+      "detail": "CollatzDensityLadder.mp4: 177.5 s, 1920x1080"
+    },
+    "publish": {
+      "status": "done",
+      "seconds": 29.0,
+      "agent": null,
+      "detail": "4 file(s) in publish/"
+    }
+  },
+  "acts": [
+    {
+      "n": 1,
+      "title": "One rule, one path",
+      "seconds": 25.2,
+      "ok": true,
+      "fallback": false,
+      "held": false,
+      "attempts": 2,
+      "review": "fix",
+      "defects": [
+        "art: The set piece is off centre in the last beat. The ridge of columns sits in the upper left quarter, the label 52 is almost at the top edge, and the middle and lower half of the frame is empty floor grid. The question mark and the faint ridges are pushed to the upper right."
+      ],
+      "key": "2368a1af6c935f7344c9fd862e096e89fcb8333554209ec606458dc404fd4f6a"
+    },
+    {
+      "n": 2,
+      "title": "What the paper states",
+      "seconds": 34.2,
+      "ok": true,
+      "fallback": false,
+      "held": false,
+      "attempts": 3,
+      "review": "fix",
+      "defects": [
+        "art: The frame is empty: only two faint vertical lines on the dark background. No number line, no gates, no points and no caption are visible 1.3 seconds into a 4 second beat.",
+        "art: A thin outline of one very large rounded rectangle crosses the picture in most frames. It gives two vertical lines at 1.27 s, a horizontal line at the top and a line that runs into both ends of the caption at 5.27 s and 10.77 s, a diagonal line through the end of the tag 'our own count, by code' at 16.02 s, a line above the formula at 26.77 s and rounded corners below the caption at 32.02 s. It belongs to no object of the outline.",
+        "art: The field is seen from straight above and reads as a flat 2D grid of dots; the gates are thin slivers and there is no depth. The wall does not stand behind the field: it lies above it in the same flat plane. The same flat view returns at 32.02 s."
+      ],
+      "key": "3961f5c2c24c803a19e999aa04bf120ff624fe7da71c0d64766d9d19e5675efe"
+    },
+    {
+      "n": 3,
+      "title": "Impossibly small, and the ladder",
+      "seconds": 35.2,
+      "ok": true,
+      "fallback": false,
+      "held": false,
+      "attempts": 3,
+      "review": "fix",
+      "defects": [
+        "art: The frame is empty: only two thin vertical lines cross the dark screen from top to bottom. No tower, no blocks 2, 2, 253, no caption. The outline's opening (one tower standing alone, camera climbing to the top floor) is not seen, and the lines look like floor edges seen from a wrong camera angle.",
+        "art: The formula stands alone on an empty background: the tower set piece is gone, there is no backing plate, and the left part 'N < 2^{2^{253}}' and the arrow are dimmed almost to black (dark navy and brown), far below the muted colour, so they are hard to read.",
+        "art: The right half of the formula card ('1/2^{2^{253}} >= 1/2^{2^{K}} with K = 8') is dimmed so far that it is nearly unreadable, and the frames never show this part lit. The lowest step carries no 'K = 8' tag here.",
+        "art: The labels '253', '2', '2' beside the gold tower are very small in the wide shot and stacked so tightly that they touch; they cannot be read on a phone.",
+        "art: Of the rung tags, the frames show only 'K = 87 explicit Vinogradov estimates'. The tags for 163 (Kenny Lau, Axiom Math), 156 and 116, and the tag 'paper proof with GPU certificates' on the outline steps 94 and 72, are not seen; at 27.77 s the 87 tag is still up, so the earlier tags can have had less than one second each. Only the 87 tower has a number above it.",
+        "art: The step 12 has no visible tag: 'first routing paper: exponent 2560' is not in any frame and the pale tower beside the gold one has no label. The caption names K = 12, but nothing on screen points at it.",
+        "math: Caption `\"The top floor alone, 2^%s, is a number with %s digits.\"` does not agree with the picture. The tower's blocks are labelled 2, 2, 253 from the bottom, so the top floor on screen is 253 (3 digits). The number with 77 digits is 2^253, which is the top TWO blocks together (the exponent of the bottom 2). The ribbon of the 77 digits also winds around all three blocks (`z_start = tops[-1] + 0.12` down to `z_end = 0.3`), which suggests the whole tower equals that number."
+      ],
+      "key": "852c6e4fd8abf9e34dd422f5f224680fb871360495223eb063349712b6fc0b60"
+    },
+    {
+      "n": 4,
+      "title": "Walk backward to a seed",
+      "seconds": 35.2,
+      "ok": true,
+      "fallback": false,
+      "held": false,
+      "attempts": 2,
+      "review": "fix",
+      "defects": [
+        "art: The frame is empty: only two thin vertical lines on the dark background (the floor outline seen edge-on). There is no root sphere, no label 1 and no caption, although beat 1 must open on the glowing root sphere.",
+        "art: Labels on the tree collide with lines and sit far from their nodes. A leader line strikes through the label '21'. The label '7253' sits beside the root and node 5, with a leader line running over it, so it reads as the name of the wrong node. The labels '453', '113' and '1813' are stacked in one cluster at the left and it is not clear which node each one names. The label '53' lies on top of a branch.",
+        "art: The frames do not show the two labelled branches of beat 2. At 6.02 s the two nodes above the root are grey and have no labels (the numbers 5 and 13 are not on screen), and at 11.77 s the camera is already inside the formula with the tree out of frame. The grey tubes and nodes are also not the blue (accent2) of the tree in the look bible.",
+        "art: The gold seed node sits almost on top of the green lamp 2, and the leader line of the tag 'seed' passes through that lamp. The seed and the lamp read as one object. On the left, the counter, the seed formula and the note are stacked tightly in one column, and the lines 'q is about 2^121.58' and 'far beyond this small ring' are too small to read on a phone.",
+        "art: The frame of the formula card is cut off at the top of the frame: its top edge is not visible and the tag 'stated in the paper' sits close to the top border. Dim nodes of the tree show through the card at the right edge and below the caption. The frames also do not show the ring that multiplies outward into many fading rings before the formula appears.",
+        "honesty: The note beside the seed formula says \"q is about 2^{121.58}\" (number id q_log2). In the ledger the value 2^121.58 belongs only to the K = 116 rung (claim ladder_middle: block counting lowers q to about 2^121.58). For the K = 8 routing the ledger gives only \"q at least 2^121\" (routing_theorem), \"q between 2^121 and 2^122\" (lean_status) and \"q near 2^121\" (ex_inverse_tree). The statement on screen has no claim that carries it."
+      ],
+      "key": "4018b118a9f5448403285ff460c834ca2f1127ff40dc7317df63d886411dc95f"
+    },
+    {
+      "n": 5,
+      "title": "Fewer terms weigh more",
+      "seconds": 26.2,
+      "ok": true,
+      "fallback": false,
+      "held": false,
+      "attempts": 2,
+      "review": "fix",
+      "defects": [
+        "art: The frame is empty: no number 48, no blocks, no caption. Only two thin vertical lines cross the full height of the frame; they look like a stray edge of the floor plate seen from a wrong camera angle.",
+        "art: The corridor is only three slabs stacked close together in the middle of the frame. It does not read as a corridor with depth, and no frame shows the long corridor that runs past the horizon with its own 2^1268 tag; that tag is only a dimmed part of the formula card.",
+        "art: A thin horizontal line (the floor edge at the horizon) crosses the whole frame and runs through the label 'K = 12' like a strike-through; it also touches the top of the label '2560'.",
+        "art: The note that the change sits two floors up the tower is not on screen in the last frame, and no frame shows it. The viewer sees two towers but no word about where the change is.",
+        "honesty: The tag on the short corridor says \"q blocks: q is about 2^{121.58}\", under the note \"blocks now, as stated\". The ledger does not state 2^121.58 for the K = 8 proof (see the note for act 4). \"as stated\" presents the value as a statement of the routing paper."
+      ],
+      "key": "fb0bb71e340bcb5a0dfd0d2761ece74c15a2dd092a907deedca090c6b0aaebe5"
+    },
+    {
+      "n": 6,
+      "title": "Status and credit",
+      "seconds": 23.2,
+      "ok": true,
+      "fallback": false,
+      "held": false,
+      "attempts": 2,
+      "review": "fix",
+      "defects": [
+        "art: The frame is empty: only two thin vertical lines run from top to bottom on the dark background. No code wall, no tags and no caption are visible 1.3 seconds into the act."
+      ],
+      "key": "1dc1836cf65d1a848ba42c34d72fd66abe675cfd502292756549e77e5a265d6e"
+    }
+  ],
+  "film": {
+    "path": "CollatzDensityLadder.mp4",
+    "seconds": 177.533,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0
+  },
+  "known_defects": [
+    "act 1: art: The set piece is off centre in the last beat. The ridge of columns sits in the upper left quarter, the label 52 is almost at the top edge, and the middle and lower half of the frame is empty floor grid. The question mark and the faint ridges are pushed to the upper right.",
+    "act 3: art: The frame is empty: only two thin vertical lines cross the dark screen from top to bottom. No tower, no blocks 2, 2, 253, no caption. The outline's opening (one tower standing alone, camera climbing to the top floor) is not seen, and the lines look like floor edges seen from a wrong camera angle.",
+    "act 3: art: The formula stands alone on an empty background: the tower set piece is gone, there is no backing plate, and the left part 'N < 2^{2^{253}}' and the arrow are dimmed almost to black (dark navy and brown), far below the muted colour, so they are hard to read.",
+    "act 3: art: The right half of the formula card ('1/2^{2^{253}} >= 1/2^{2^{K}} with K = 8') is dimmed so far that it is nearly unreadable, and the frames never show this part lit. The lowest step carries no 'K = 8' tag here.",
+    "act 3: art: The labels '253', '2', '2' beside the gold tower are very small in the wide shot and stacked so tightly that they touch; they cannot be read on a phone.",
+    "act 3: art: Of the rung tags, the frames show only 'K = 87 explicit Vinogradov estimates'. The tags for 163 (Kenny Lau, Axiom Math), 156 and 116, and the tag 'paper proof with GPU certificates' on the outline steps 94 and 72, are not seen; at 27.77 s the 87 tag is still up, so the earlier tags can have had less than one second each. Only the 87 tower has a number above it.",
+    "act 3: art: The step 12 has no visible tag: 'first routing paper: exponent 2560' is not in any frame and the pale tower beside the gold one has no label. The caption names K = 12, but nothing on screen points at it.",
+    "act 2: art: The frame is empty: only two faint vertical lines on the dark background. No number line, no gates, no points and no caption are visible 1.3 seconds into a 4 second beat.",
+    "act 2: art: A thin outline of one very large rounded rectangle crosses the picture in most frames. It gives two vertical lines at 1.27 s, a horizontal line at the top and a line that runs into both ends of the caption at 5.27 s and 10.77 s, a diagonal line through the end of the tag 'our own count, by code' at 16.02 s, a line above the formula at 26.77 s and rounded corners below the caption at 32.02 s. It belongs to no object of the outline.",
+    "act 2: art: The field is seen from straight above and reads as a flat 2D grid of dots; the gates are thin slivers and there is no depth. The wall does not stand behind the field: it lies above it in the same flat plane. The same flat view returns at 32.02 s.",
+    "act 4: art: The frame is empty: only two thin vertical lines on the dark background (the floor outline seen edge-on). There is no root sphere, no label 1 and no caption, although beat 1 must open on the glowing root sphere.",
+    "act 4: art: Labels on the tree collide with lines and sit far from their nodes. A leader line strikes through the label '21'. The label '7253' sits beside the root and node 5, with a leader line running over it, so it reads as the name of the wrong node. The labels '453', '113' and '1813' are stacked in one cluster at the left and it is not clear which node each one names. The label '53' lies on top of a branch.",
+    "act 4: art: The frames do not show the two labelled branches of beat 2. At 6.02 s the two nodes above the root are grey and have no labels (the numbers 5 and 13 are not on screen), and at 11.77 s the camera is already inside the formula with the tree out of frame. The grey tubes and nodes are also not the blue (accent2) of the tree in the look bible.",
+    "act 4: art: The gold seed node sits almost on top of the green lamp 2, and the leader line of the tag 'seed' passes through that lamp. The seed and the lamp read as one object. On the left, the counter, the seed formula and the note are stacked tightly in one column, and the lines 'q is about 2^121.58' and 'far beyond this small ring' are too small to read on a phone.",
+    "act 4: art: The frame of the formula card is cut off at the top of the frame: its top edge is not visible and the tag 'stated in the paper' sits close to the top border. Dim nodes of the tree show through the card at the right edge and below the caption. The frames also do not show the ring that multiplies outward into many fading rings before the formula appears.",
+    "act 5: art: The frame is empty: no number 48, no blocks, no caption. Only two thin vertical lines cross the full height of the frame; they look like a stray edge of the floor plate seen from a wrong camera angle.",
+    "act 5: art: The corridor is only three slabs stacked close together in the middle of the frame. It does not read as a corridor with depth, and no frame shows the long corridor that runs past the horizon with its own 2^1268 tag; that tag is only a dimmed part of the formula card.",
+    "act 5: art: A thin horizontal line (the floor edge at the horizon) crosses the whole frame and runs through the label 'K = 12' like a strike-through; it also touches the top of the label '2560'.",
+    "act 5: art: The note that the change sits two floors up the tower is not on screen in the last frame, and no frame shows it. The viewer sees two towers but no word about where the change is.",
+    "act 6: art: The frame is empty: only two thin vertical lines run from top to bottom on the dark background. No code wall, no tags and no caption are visible 1.3 seconds into the act.",
+    "act 3: math: Caption `\"The top floor alone, 2^%s, is a number with %s digits.\"` does not agree with the picture. The tower's blocks are labelled 2, 2, 253 from the bottom, so the top floor on screen is 253 (3 digits). The number with 77 digits is 2^253, which is the top TWO blocks together (the exponent of the bottom 2). The ribbon of the 77 digits also winds around all three blocks (`z_start = tops[-1] + 0.12` down to `z_end = 0.3`), which suggests the whole tower equals that number.",
+    "act 4: honesty: The note beside the seed formula says \"q is about 2^{121.58}\" (number id q_log2). In the ledger the value 2^121.58 belongs only to the K = 116 rung (claim ladder_middle: block counting lowers q to about 2^121.58). For the K = 8 routing the ledger gives only \"q at least 2^121\" (routing_theorem), \"q between 2^121 and 2^122\" (lean_status) and \"q near 2^121\" (ex_inverse_tree). The statement on screen has no claim that carries it.",
+    "act 5: honesty: The tag on the short corridor says \"q blocks: q is about 2^{121.58}\", under the note \"blocks now, as stated\". The ledger does not state 2^121.58 for the K = 8 proof (see the note for act 4). \"as stated\" presents the value as a statement of the routing paper."
+  ],
+  "cost_usd": 51.0442,
+  "error": null,
+  "publish": {
+    "folder": "publish",
+    "files": {
+      "film_720p": "film-720p.mp4",
+      "gif": "film.gif",
+      "contact_sheet": "contact-sheet.jpg",
+      "readme": "README.md"
+    },
+    "problems": []
+  }
+}

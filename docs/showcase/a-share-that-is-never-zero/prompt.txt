@@ -1,0 +1,12 @@
+Explain what this repository is: https://github.com/anotb/collatz-density (attached: both papers, the README and the K = 8 Lean statement).
+
+Make it a stunning, cinematic 3D film. Every scene is a real 3D scene with a moving camera, depth, lighting and full LaTeX for every formula.
+
+What the viewer must leave with:
+- The Collatz rule, and that the conjecture is still open.
+- What this result proves: for every N, at least floor(N / 2^(2^253)) odd numbers between N/5 and N reach 1 within about 10.43 ln n steps. A share that is never zero, but impossibly small.
+- The ladder of explicit bounds 1/2^(2^(2^K)), from K = 163 down to K = 8, and what changed at each rung.
+- The key idea behind K = 8: walk backward through the Collatz inverse tree to build one seed number in a chosen residue class modulo a power of 3, and weight binary forms with fewer terms so the cost drops from 2560 to 253 in the exponent.
+- That the K = 8 theorem is checked in Lean 4, and who did what.
+
+Visual ideas the agents are free to use or beat: the inverse tree growing backward from 1 as a glowing 3D structure; residue classes mod 3^k as colored rings or a clock that the backward paths light up one by one; the K ladder as a descending staircase of power towers; the size of 2^(2^253) shown by scale.

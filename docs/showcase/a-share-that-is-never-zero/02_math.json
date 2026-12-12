@@ -1,0 +1,265 @@
+{
+  "formulas": [
+    {
+      "id": "collatz_rule",
+      "latex": "C(n) = \\begin{cases} n/2, & n \\text{ even} \\\\ 3n+1, & n \\text{ odd} \\end{cases}",
+      "plain": "The Collatz rule: halve an even number; triple an odd number and add one.",
+      "parts": [
+        {"latex": "C(n)", "meaning": "the next number after n"},
+        {"latex": "n/2", "meaning": "an even number is cut in half"},
+        {"latex": "3n+1", "meaning": "an odd number is tripled, plus one"}
+      ],
+      "common_misreading": "The rule does not choose freely: each number has exactly one next number.",
+      "claim_ids": ["collatz_rule", "conjecture_open", "ex_orbit"]
+    },
+    {
+      "id": "orbit_of_7",
+      "latex": "7 \\to 22 \\to 11 \\to 34 \\to 17 \\to 52 \\to 26 \\to 13 \\to 40 \\to 20 \\to 10 \\to 5 \\to 16 \\to 8 \\to 4 \\to 2 \\to 1",
+      "plain": "Starting from 7, the Collatz rule reaches 1 after 16 steps. The odd numbers on the way are 7, 11, 17, 13, 5, 1: five Syracuse steps.",
+      "parts": [
+        {"latex": "7 \\to 22", "meaning": "7 is odd: triple it and add one"},
+        {"latex": "22 \\to 11", "meaning": "22 is even: halve it"},
+        {"latex": "52", "meaning": "the highest point of this path"},
+        {"latex": "16 \\to 8 \\to 4 \\to 2 \\to 1", "meaning": "a power of two falls straight to 1"}
+      ],
+      "common_misreading": "One example reaching 1 says nothing about all numbers; the conjecture is still open.",
+      "claim_ids": ["ex_orbit", "collatz_rule", "conjecture_open"]
+    },
+    {
+      "id": "syracuse_map",
+      "latex": "S(n) = \\frac{3n+1}{2^{\\nu_2(3n+1)}}",
+      "plain": "The Syracuse map: from an odd number, triple and add one, then halve until the result is odd again.",
+      "parts": [
+        {"latex": "S(n)", "meaning": "the next odd number of the path"},
+        {"latex": "3n+1", "meaning": "triple the odd number and add one"},
+        {"latex": "2^{\\nu_2(3n+1)}", "meaning": "the largest power of two that divides it"},
+        {"latex": "\\nu_2(3n+1)", "meaning": "how many times it can be halved"}
+      ],
+      "common_misreading": "One Syracuse step is not one Collatz step; it packs one tripling and all the halvings after it.",
+      "claim_ids": ["syracuse_def", "ex_orbit"]
+    },
+    {
+      "id": "k8_theorem",
+      "latex": "\\#\\left\\{\\, n \\text{ odd} \\;:\\; \\frac{N}{5} < n < N,\\;\\; C^{a}(n) = S^{b}(n) = 1,\\;\\; a \\le \\lfloor 10.42818 \\ln n \\rfloor,\\;\\; b \\le \\lfloor 3.47606 \\ln n \\rfloor \\,\\right\\} \\;\\ge\\; \\left\\lfloor \\frac{N}{2^{2^{253}}} \\right\\rfloor",
+      "plain": "Stated theorem: for every N, at least N divided by 2^(2^253), rounded down, odd numbers strictly between N/5 and N reach 1 within 10.42818 ln n ordinary steps and also within 3.47606 ln n Syracuse steps.",
+      "parts": [
+        {"latex": "\\#\\{\\, \\cdots \\,\\}", "meaning": "how many numbers pass all the tests"},
+        {"latex": "\\frac{N}{5} < n < N", "meaning": "n lies strictly between N/5 and N"},
+        {"latex": "C^{a}(n) = S^{b}(n) = 1", "meaning": "n reaches 1 in a ordinary steps and b Syracuse steps"},
+        {"latex": "a \\le \\lfloor 10.42818 \\ln n \\rfloor", "meaning": "time limit for ordinary steps"},
+        {"latex": "b \\le \\lfloor 3.47606 \\ln n \\rfloor", "meaning": "time limit for Syracuse steps, same n"},
+        {"latex": "\\left\\lfloor \\frac{N}{2^{2^{253}}} \\right\\rfloor", "meaning": "the guaranteed count, rounded down"}
+      ],
+      "common_misreading": "It does not say every number reaches 1; it guarantees only a tiny fixed share of them.",
+      "claim_ids": ["k8_statement", "conjecture_open", "lean_status"]
+    },
+    {
+      "id": "floor_zero",
+      "latex": "N < 2^{2^{253}} \\;\\Longrightarrow\\; \\left\\lfloor \\frac{N}{2^{2^{253}}} \\right\\rfloor = 0",
+      "plain": "For every N below 2^(2^253) the guaranteed count rounds down to zero.",
+      "parts": [
+        {"latex": "2^{253}", "meaning": "a number with 77 digits"},
+        {"latex": "2^{2^{253}}", "meaning": "two multiplied by itself that many times"},
+        {"latex": "\\left\\lfloor \\frac{N}{2^{2^{253}}} \\right\\rfloor = 0", "meaning": "the bound promises nothing yet"}
+      ],
+      "common_misreading": "A promise of zero does not mean no small number reaches 1; the bound is just silent there.",
+      "claim_ids": ["floor_zero_small_n", "ex_scale"]
+    },
+    {
+      "id": "tower_k",
+      "latex": "2^{7} < 253 < 2^{8} \\;\\Longrightarrow\\; \\frac{1}{2^{2^{253}}} \\;\\ge\\; \\frac{1}{2^{2^{2^{K}}}} \\quad \\text{with } K = 8",
+      "plain": "The share is written as one over a tower of twos with K on top. Since 253 is below 2^8 = 256, the new share is at least as large as the K = 8 tower.",
+      "parts": [
+        {"latex": "\\frac{1}{2^{2^{2^{K}}}}", "meaning": "the share, as a tower of twos"},
+        {"latex": "K", "meaning": "the top of the tower; smaller is better"},
+        {"latex": "2^{7} < 253 < 2^{8}", "meaning": "253 lies between 128 and 256"},
+        {"latex": "\\frac{1}{2^{2^{253}}}", "meaning": "the share the theorem states"}
+      ],
+      "common_misreading": "A smaller K is not a weaker result; it is a larger share and a stronger result.",
+      "claim_ids": ["tower_notation_k", "ex_scale"]
+    },
+    {
+      "id": "ladder",
+      "latex": "K:\\quad 163 \\;\\to\\; 156 \\;\\to\\; 116 \\;\\to\\; 94 \\;\\to\\; 87 \\;\\to\\; 72 \\;\\to\\; 12 \\;\\to\\; 8",
+      "plain": "The ladder of stated bounds: K falls from 163 to 8 in eight rungs.",
+      "parts": [
+        {"latex": "163", "meaning": "Kenny Lau's explicit bound, formalized by Axiom Math; one-step seed"},
+        {"latex": "156", "meaning": "seed built in several backward steps"},
+        {"latex": "116", "meaning": "counting in blocks of fixed binary length"},
+        {"latex": "87", "meaning": "explicit Vinogradov estimates; stated as Lean 4 verified"},
+        {"latex": "94", "meaning": "hybrid bound: paper proof with GPU certificates"},
+        {"latex": "72", "meaning": "hybrid bound: paper proof with GPU certificates"},
+        {"latex": "12", "meaning": "first routing paper: exponent 2560"},
+        {"latex": "8", "meaning": "weighted binary routing: exponent 253"}
+      ],
+      "common_misreading": "The rungs are not all checked the same way: 94 and 72 are paper proofs with computer certificates.",
+      "claim_ids": ["ladder_163_lau", "ladder_middle", "ladder_12_to_8", "repo_what_it_is"]
+    },
+    {
+      "id": "inverse_step",
+      "latex": "I_a(x) = \\frac{2^{a}x - 1}{3}, \\qquad S\\bigl(I_a(x)\\bigr) = x",
+      "plain": "One backward step: double x a times, subtract one, divide by three. When this is a whole number, one forward Syracuse step brings it back to x.",
+      "parts": [
+        {"latex": "2^{a}x", "meaning": "x doubled a times"},
+        {"latex": "a", "meaning": "the number of halvings undone"},
+        {"latex": "\\frac{2^{a}x - 1}{3}", "meaning": "undo the triple-plus-one"},
+        {"latex": "S\\bigl(I_a(x)\\bigr) = x", "meaning": "going forward returns to x"}
+      ],
+      "common_misreading": "Not every a works: the step exists only when the division by three leaves no remainder.",
+      "claim_ids": ["inverse_step_def", "ex_inverse_tree"]
+    },
+    {
+      "id": "seed",
+      "latex": "t \\equiv d \\pmod{3^{q}}, \\qquad S^{b}(t) = 1",
+      "plain": "A seed is one odd number t that has a prescribed remainder when divided by 3^q and that reaches 1.",
+      "parts": [
+        {"latex": "t", "meaning": "the seed: one odd number"},
+        {"latex": "t \\equiv d \\pmod{3^{q}}", "meaning": "its remainder modulo 3^q is prescribed"},
+        {"latex": "3^{q}", "meaning": "three multiplied by itself q times; q is near 2^121.58"},
+        {"latex": "S^{b}(t) = 1", "meaning": "the seed reaches 1"}
+      ],
+      "common_misreading": "The seed is a single number, not the set that is counted; its size sets the bound for the whole count.",
+      "claim_ids": ["seed_def"]
+    },
+    {
+      "id": "routing_theorem",
+      "latex": "x \\;\\xrightarrow{\\;\\;62q \\text{ inverse steps}\\;\\;}\\; y \\equiv r \\pmod{3^{q}}, \\qquad a_1 + a_2 + \\cdots + a_{62q} \\;\\le\\; 252\\,q^{2}, \\qquad q \\ge 2^{121}",
+      "plain": "Stated routing theorem: for q at least 2^121, from any odd x not divisible by 3, 62q backward steps reach any chosen remainder modulo 3^q that is not divisible by 3, with at most 252 q^2 halvings in total.",
+      "parts": [
+        {"latex": "62q \\text{ inverse steps}", "meaning": "q blocks of 62 backward steps"},
+        {"latex": "y \\equiv r \\pmod{3^{q}}", "meaning": "the walk ends in the chosen class"},
+        {"latex": "a_1 + a_2 + \\cdots + a_{62q}", "meaning": "all halvings of the walk, added up"},
+        {"latex": "252\\,q^{2}", "meaning": "the budget for halvings; it limits the seed's size"},
+        {"latex": "q \\ge 2^{121}", "meaning": "the precision the count needs"}
+      ],
+      "common_misreading": "The walk goes backward, away from 1; it builds a number that will fall to 1, it does not test one.",
+      "claim_ids": ["routing_theorem", "ex_inverse_tree", "lean_status"]
+    },
+    {
+      "id": "weight",
+      "latex": "w(r) = e^{-\\lambda r}",
+      "plain": "A way of writing a binary difference with r terms gets weight e^(-lambda r): each extra term shrinks the weight.",
+      "parts": [
+        {"latex": "r", "meaning": "the number of terms in the sum"},
+        {"latex": "\\lambda", "meaning": "a fixed positive rate"},
+        {"latex": "e^{-\\lambda r}", "meaning": "the weight: smaller when r is larger"}
+      ],
+      "common_misreading": "Long sums are not thrown away; they still count, only with less weight.",
+      "claim_ids": ["weighting_idea", "ex_fewer_terms"]
+    },
+    {
+      "id": "exponent_drop",
+      "latex": "2^{1268} \\text{ blocks} \\;\\to\\; q \\text{ blocks}, \\qquad 2^{2^{2560}} \\;\\to\\; 2^{2^{253}}",
+      "plain": "As the paper states: the weighting cuts the blocks of 62 backward steps from 2^1268 to q, and the exponent in the denominator from 2560 to 253.",
+      "parts": [
+        {"latex": "2^{1268} \\text{ blocks}", "meaning": "blocks used by the first proof"},
+        {"latex": "q \\text{ blocks}", "meaning": "blocks used now; q is below 2^122"},
+        {"latex": "2^{2^{2560}}", "meaning": "the old denominator, K = 12"},
+        {"latex": "2^{2^{253}}", "meaning": "the new denominator, K = 8"}
+      ],
+      "common_misreading": "Going from 2560 to 253 is not ten times better; the exponent sits two floors up a tower.",
+      "claim_ids": ["weighting_idea", "ladder_12_to_8"]
+    }
+  ],
+  "numbers": [
+    {"id": "c_ordinary", "value": "10.42818", "meaning": "constant in the time limit for ordinary Collatz steps (stated Theorem 1)", "display": ""},
+    {"id": "c_syracuse", "value": "3.47606", "meaning": "constant in the time limit for Syracuse steps (stated Theorem 1)", "display": ""},
+    {"id": "c_ordinary_short", "value": "10.43", "meaning": "the ordinary-step constant rounded to two places, for 'about 10.43 ln n'", "display": ""},
+    {"id": "c_syracuse_short", "value": "3.48", "meaning": "the Syracuse-step constant rounded to two places", "display": ""},
+    {"id": "c_ordinary_old", "value": "10.46", "meaning": "ordinary-step constant of the rungs K = 163 down to K = 72", "display": ""},
+    {"id": "c_syracuse_old", "value": "3.4881", "meaning": "Syracuse-step constant of the rungs K = 163 down to K = 72", "display": ""},
+
+    {"id": "orbit7_start", "value": "7", "meaning": "the starting number of the example path", "display": ""},
+    {"id": "orbit7_path", "value": "7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1", "meaning": "the Collatz path of 7 down to 1", "display": "7 \\to 22 \\to 11 \\to 34 \\to 17 \\to 52 \\to 26 \\to 13 \\to 40 \\to 20 \\to 10 \\to 5 \\to 16 \\to 8 \\to 4 \\to 2 \\to 1"},
+    {"id": "orbit7_steps", "value": "16", "meaning": "ordinary Collatz steps from 7 to 1", "display": ""},
+    {"id": "orbit7_syracuse_path", "value": "7, 11, 17, 13, 5, 1", "meaning": "the odd numbers on the path of 7: its Syracuse path", "display": "7 \\to 11 \\to 17 \\to 13 \\to 5 \\to 1"},
+    {"id": "orbit7_syracuse_steps", "value": "5", "meaning": "Syracuse steps from 7 to 1", "display": ""},
+    {"id": "orbit7_peak", "value": "52", "meaning": "the largest number on the path of 7", "display": ""},
+    {"id": "orbit7_limit_ordinary", "value": "20", "meaning": "the theorem's ordinary-step limit floor(10.42818 ln 7); 7 needs 16, so it is inside", "display": ""},
+    {"id": "orbit7_limit_syracuse", "value": "6", "meaning": "the theorem's Syracuse-step limit floor(3.47606 ln 7); 7 needs 5, so it is inside", "display": ""},
+    {"id": "orbit27_steps", "value": "111", "meaning": "ordinary Collatz steps from 27 to 1", "display": ""},
+    {"id": "orbit27_syracuse_steps", "value": "41", "meaning": "Syracuse steps from 27 to 1", "display": ""},
+    {"id": "orbit27_peak", "value": "9232", "meaning": "the largest number on the path of 27", "display": ""},
+    {"id": "orbit27_limit_ordinary", "value": "34", "meaning": "the ordinary-step limit floor(10.42818 ln 27); 27 needs 111, so it is too slow to be counted", "display": ""},
+    {"id": "orbit27_limit_syracuse", "value": "11", "meaning": "the Syracuse-step limit floor(3.47606 ln 27); 27 needs 41", "display": ""},
+
+    {"id": "window_n", "value": "1000", "meaning": "a small N for a real count (film illustration)", "display": ""},
+    {"id": "window_low", "value": "200", "meaning": "N/5 for N = 1000: the lower end of the window", "display": ""},
+    {"id": "window_odd_total", "value": "400", "meaning": "odd numbers strictly between 200 and 1000", "display": ""},
+    {"id": "window_fast_count", "value": "236", "meaning": "of those 400, how many reach 1 within both time limits (computed directly; the theorem itself guarantees 0 here)", "display": ""},
+
+    {"id": "exp_new", "value": "253", "meaning": "the exponent e in the new denominator 2^(2^e)", "display": ""},
+    {"id": "exp_old", "value": "2560", "meaning": "the exponent e in the first routing paper's denominator", "display": ""},
+    {"id": "two_pow_253", "value": "14474011154664524427946373126085988481658748083205070504932198000989141204992", "meaning": "2^253 written out", "display": "1.44 \\times 10^{76}"},
+    {"id": "two_pow_253_digits", "value": "77", "meaning": "the number of digits of 2^253", "display": ""},
+    {"id": "two_pow_253_sci", "value": "1.44 \\times 10^{76}", "meaning": "2^253 in short form (mantissa cut, not rounded up)", "display": "1.44 \\times 10^{76}"},
+    {"id": "denominator_digit_count", "value": "4357111515129077241233214462616302249562935546119199448193043324542572611133", "meaning": "how many digits the denominator 2^(2^253) has", "display": "4.35 \\times 10^{75}"},
+    {"id": "denominator_digit_count_sci", "value": "4.35 \\times 10^{75}", "meaning": "the digit count of 2^(2^253) in short form (mantissa cut)", "display": "4.35 \\times 10^{75}"},
+    {"id": "denominator_digit_count_digits", "value": "76", "meaning": "the digit count of 2^(2^253) is itself a number with 76 digits", "display": ""},
+    {"id": "write_rate_digits_per_second", "value": "1000000000", "meaning": "film's assumption: a writer producing one billion digits each second", "display": "10^{9}"},
+    {"id": "write_years_sci", "value": "1.38 \\times 10^{59}", "meaning": "years needed to write 2^(2^253) out at one billion digits per second (year = 365.25 days)", "display": "1.38 \\times 10^{59}"},
+    {"id": "first_n_with_one", "value": "2^(2^253)", "meaning": "the first N for which the guaranteed count is 1; below it the floor is zero", "display": "2^{2^{253}}"},
+
+    {"id": "k_new", "value": "8", "meaning": "K of the new bound: the smallest K with 253 at most 2^K", "display": ""},
+    {"id": "k_old", "value": "12", "meaning": "K of the first routing paper: the smallest K with 2560 at most 2^K", "display": ""},
+    {"id": "two_pow_7", "value": "128", "meaning": "2^7, just below 253", "display": ""},
+    {"id": "two_pow_8", "value": "256", "meaning": "2^8, just above 253", "display": ""},
+    {"id": "ladder", "value": "163, 156, 116, 94, 87, 72, 12, 8", "meaning": "the rungs K of the ladder, as the sources give them", "display": ""},
+    {"id": "ladder_rungs", "value": "8", "meaning": "the number of rungs on the ladder", "display": ""},
+    {"id": "k_163", "value": "163", "meaning": "top rung: Kenny Lau's explicit bound, formalized by Axiom Math", "display": ""},
+    {"id": "k_156", "value": "156", "meaning": "rung: seed built in several backward steps", "display": ""},
+    {"id": "k_116", "value": "116", "meaning": "rung: blocks of fixed binary length", "display": ""},
+    {"id": "k_94", "value": "94", "meaning": "rung: hybrid bound, paper proof with GPU certificates", "display": ""},
+    {"id": "k_87", "value": "87", "meaning": "rung: explicit Vinogradov estimates", "display": ""},
+    {"id": "k_72", "value": "72", "meaning": "rung: hybrid bound, paper proof with GPU certificates", "display": ""},
+    {"id": "k_12", "value": "12", "meaning": "rung: first routing paper, exponent 2560", "display": ""},
+    {"id": "k_8", "value": "8", "meaning": "last rung: weighted binary routing, exponent 253", "display": ""},
+
+    {"id": "q_log2", "value": "121.58", "meaning": "the precision q of the K = 8 proof is about 2 to this power", "display": "2^{121.58}"},
+    {"id": "q_lau_log2", "value": "162.11", "meaning": "the precision used at the top rung is about 2 to this power", "display": "2^{162.11}"},
+    {"id": "q_min_exponent", "value": "121", "meaning": "the routing theorem needs q at least 2^121", "display": "2^{121}"},
+    {"id": "q_max_exponent", "value": "122", "meaning": "the Lean routing statement covers q up to 2^122", "display": "2^{122}"},
+    {"id": "steps_per_block", "value": "62", "meaning": "backward steps in one block; the walk has 62q steps", "display": ""},
+    {"id": "valuation_constant", "value": "252", "meaning": "the walk uses at most 252 q^2 halvings in total", "display": ""},
+    {"id": "old_blocks_exponent", "value": "1268", "meaning": "the first proof used 2^1268 blocks", "display": "2^{1268}"},
+    {"id": "halvings_log2", "value": "251.14", "meaning": "the halving budget 252 q^2 is about 2 to this power", "display": "2^{251.14}"},
+    {"id": "exponent_needed_log2", "value": "252.73", "meaning": "the paper's quantity 212 + 3H is about 2 to this power, so it fits under 2^253 and not under 2^252", "display": "2^{252.73}"},
+
+    {"id": "tree_modulus", "value": "9", "meaning": "the small modulus 3^2 of the film's tree picture", "display": "3^{2}"},
+    {"id": "tree_unit_classes", "value": "6", "meaning": "remainders modulo 9 that are not divisible by 3: 1, 2, 4, 5, 7, 8", "display": ""},
+    {"id": "tree_depth", "value": "3", "meaning": "backward levels grown in the film's tree", "display": ""},
+    {"id": "tree_a_max", "value": "8", "meaning": "film's choice: at most 8 halvings undone in one backward step", "display": ""},
+    {"id": "tree_level1", "value": "5, 21, 85", "meaning": "the numbers one backward step from 1 (with a up to 8)", "display": ""},
+    {"id": "tree_level2", "value": "3, 13, 53, 113, 213, 453, 1813, 7253", "meaning": "the new numbers two backward steps from 1", "display": ""},
+    {"id": "tree_level3_count", "value": "20", "meaning": "how many new numbers appear three backward steps from 1", "display": ""},
+    {"id": "tree_class1_seed", "value": "1", "meaning": "first tree number with remainder 1 modulo 9", "display": ""},
+    {"id": "tree_class1_path", "value": "1", "meaning": "backward path to remainder 1: the root itself", "display": ""},
+    {"id": "tree_class5_seed", "value": "5", "meaning": "first tree number with remainder 5 modulo 9", "display": ""},
+    {"id": "tree_class5_path", "value": "1, 5", "meaning": "backward path that lights remainder 5", "display": "1 \\to 5"},
+    {"id": "tree_class4_seed", "value": "85", "meaning": "first tree number with remainder 4 modulo 9", "display": ""},
+    {"id": "tree_class4_path", "value": "1, 85", "meaning": "backward path that lights remainder 4", "display": "1 \\to 85"},
+    {"id": "tree_class8_seed", "value": "53", "meaning": "first tree number with remainder 8 modulo 9", "display": ""},
+    {"id": "tree_class8_path", "value": "1, 5, 53", "meaning": "backward path that lights remainder 8", "display": "1 \\to 5 \\to 53"},
+    {"id": "tree_class7_seed", "value": "277", "meaning": "first tree number with remainder 7 modulo 9", "display": ""},
+    {"id": "tree_class7_path", "value": "1, 5, 13, 277", "meaning": "backward path that lights remainder 7", "display": "1 \\to 5 \\to 13 \\to 277"},
+    {"id": "tree_class2_seed", "value": "1109", "meaning": "first tree number with remainder 2 modulo 9", "display": ""},
+    {"id": "tree_class2_path", "value": "1, 5, 13, 1109", "meaning": "backward path that lights remainder 2", "display": "1 \\to 5 \\to 13 \\to 1109"},
+    {"id": "tree_units_lit_depth1", "value": "3", "meaning": "of the 6 remainders, how many are lit after one backward level", "display": ""},
+    {"id": "tree_units_lit_depth2", "value": "4", "meaning": "of the 6 remainders, how many are lit after two backward levels", "display": ""},
+    {"id": "tree_units_lit_depth3", "value": "6", "meaning": "of the 6 remainders, how many are lit after three backward levels: all", "display": ""},
+    {"id": "inv_1_a4", "value": "5", "meaning": "the backward step from 1 with a = 4: (16 - 1)/3", "display": ""},
+    {"id": "inv_5_a3", "value": "13", "meaning": "the backward step from 5 with a = 3: (40 - 1)/3", "display": ""},
+
+    {"id": "terms_target", "value": "48", "meaning": "the number written as sums of powers of two (film analogy)", "display": ""},
+    {"id": "terms_form1", "value": "32 + 16", "meaning": "48 with two terms", "display": ""},
+    {"id": "terms_count1", "value": "2", "meaning": "number of terms in 32 + 16", "display": ""},
+    {"id": "terms_weight1", "value": "1/4", "meaning": "illustrative weight of the two-term form (each term halves the weight)", "display": "\\tfrac{1}{4}"},
+    {"id": "terms_form2", "value": "16 + 16 + 8 + 8", "meaning": "48 with four terms", "display": ""},
+    {"id": "terms_count2", "value": "4", "meaning": "number of terms in 16 + 16 + 8 + 8", "display": ""},
+    {"id": "terms_weight2", "value": "1/16", "meaning": "illustrative weight of the four-term form", "display": "\\tfrac{1}{16}"},
+    {"id": "terms_form3", "value": "8 + 8 + 8 + 8 + 8 + 8", "meaning": "48 with six terms", "display": ""},
+    {"id": "terms_count3", "value": "6", "meaning": "number of terms in 8 + 8 + 8 + 8 + 8 + 8", "display": ""},
+    {"id": "terms_weight3", "value": "1/64", "meaning": "illustrative weight of the six-term form", "display": "\\tfrac{1}{64}"}
+  ],
+  "notes": "STATUS. k8_theorem, routing_theorem, weight, exponent_drop and ladder belong to 'announced' claims: captions say 'stated' or 'the author states', never 'proved' or 'verified' in our own voice. Lean: the repository states Solution.lean proves the K = 8 theorem; the attached Challenge.lean is the statement only and ends in sorry; we built nothing. The ladder rungs 94 and 72 are paper proofs with computer certificates, not Lean theorems. The rungs 163 to 72 count odd n < N with constants 10.46 and 3.4881; only the rungs 12 and 8 use the window N/5 < n < N and the constants 10.42818 and 3.47606. In the theorem 'ln' is the natural logarithm of the starting number n, both limits hold for the same n, and the window is open at both ends. ILLUSTRATIONS (status 'ours'). (1) Orbit of 7: 16 ordinary steps, 5 Syracuse steps; 7 is inside both limits (20 and 6); 27 needs 111 steps against a limit of 34, so it is an honest example of a number the theorem does not count. (2) window_fast_count = 236 of 400 for N = 1000 is a direct computation by film_numbers.py, not a statement of the paper; the theorem's own guarantee at N = 1000 is 0. (3) The tree picture uses modulus 9 = 3^2, backward steps with a from 1 to 8, three levels; 'first' seed of a class means fewest backward steps, then smallest number. The paper works at precision q near 2^121.58, not at 3^2, and the 62q / 252q^2 bounds are not visible at this scale. Numbers divisible by 3 (3, 21, 213, 453) are dead ends of the tree: no backward step leaves them. (4) Fewer terms: 48 = 32 + 16 etc. is an analogy. In the paper the sums have distinct positions and prescribed odd coefficients, taken modulo a power of two, and the weight is exp(-lambda r) with a small lambda chosen in the proof; the weights 1/4, 1/16, 1/64 use lambda = ln 2 only so that each extra term halves the weight. (5) Scale: 2^253 has 77 digits; the denominator 2^(2^253) has about 4.35 x 10^75 digits; the writing time assumes 10^9 digits per second and a 365.25-day year. Short forms cut the mantissa (1.44, 4.35, 1.38), they do not round up; say 'about'. No physical constant (atoms, age of the universe) is used because none was computed. CHECKS IN CODE. film_numbers.py verifies with the paper's own q = q_B + 1 that 2^121 < q < 2^122 and that the three integer comparisons of the proof of Theorem 1 hold (212 + 3*252*q^2 fits under 2^253 and not under 2^252); this checks arithmetic only, not the proof. Budget hint: 12 formulas is the ceiling, not a target; orbit_of_7 and syracuse_map can share one act, seed + inverse_step + routing_theorem one act, weight + exponent_drop one act."
+}
