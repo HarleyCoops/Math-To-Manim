@@ -15,6 +15,10 @@ Unified `verifiers.v1` (`verifiers>=0.5.0`) benchmark and RL environment extendi
 3. `visual_staging_and_repair` (weight `0.20`): Multi-act pacing, `FadeOut` transitions, safe viewport geometry, readable typography, and verified defect resolution (with strict no-op rejection in repair mode).
 4. `render_execution_and_telemetry` (weight `0.35`): Gated **single-sandbox** Manim render inside an ephemeral `prime/harleycooper/m2m-manim:v0.19.0` Prime VM (atomic compile + `manim -ql` + `ffprobe` + 3-keyframe visual telemetry: non-blank, margin safety, contrast, temporal motion). Since `0.3.0` the grader sends its own probe (`m2m_openai_math/render_probe.py`) with each rollout instead of using the copy baked in the image.
 
+## Family 382 tier (`v0.3.1`)
+
+`benchmark_tier = "family_382"` loads 8 synthesis tasks, one for each manuscript of openai/math family 382, *Arithmetic tensor geometry, periods and transcendence* (added 12 December 2026, commit `0a7d702`): 6 `train` (arithmetic tensor geometry, adelic comparison, monodromy, Schanuel, p-adic Schanuel, Leopoldt and Gross–Kuz'min) and 2 `val` (Mumford–Tate, odd zeta values). Each task has the family summary and the full abstract of its manuscript. The Lean status of each task follows the scope note `lean/docs/382.md`. Built by `scripts/build_family_382_tier.py`. Use it with `mode = "synthesis"`; the repair tasks belong to the other tiers. The other tiers and the grader are unchanged.
+
 ## Grader hardening (`v0.3.0`)
 
 The scene under test is untrusted code. `0.3.0` closes the routes the `0.2.2` review found:
