@@ -1,0 +1,3 @@
+can you research the openai math repo for the new transcendence update in family 382 and build a visually stunnning version?
+
+use the anthropic pipelines and mke it stunning

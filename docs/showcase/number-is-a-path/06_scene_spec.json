@@ -1,0 +1,1455 @@
+{
+  "scene_name": "NumberIsAPathSchanuelJourney",
+  "scene_class": "ThreeDScene",
+  "palette": {
+    "background": "#0c0c0b",
+    "text": "#faf9f5",
+    "coral_matter": "#d97757",
+    "blue_light": "#6a9bcc",
+    "olive_structure": "#788c5d",
+    "gold_interaction": "#d4a27f",
+    "gray_secondary": "#b0aea5",
+    "plate_fill": "#1a1a18",
+    "color_identity": {
+      "_rule": "Colour follows ROLE, not glyph. A number in the argument slot is coral; a number in the exponential slot is blue. So \u03c0 is coral as an argument and blue as exp(log \u03c0). Gray means algebraic or rational (worthless for the count) or secondary. Plain text and neutral punctuation are cream #faf9f5 on #0c0c0b.",
+      "arguments (z, z_j, z_1\u2026z_m, Lean z; 1, i\u03c0, \u03c0, log \u03c0, e\u00b7log \u03c0 in an argument row; the lifted path u=exp(sz) and its dot)": "coral #d97757",
+      "exponentials (e^{z}, e^{z_j}, exp(s z_j), cexp \u2218 z; e, e^\u03c0, \u03c0, \u03c0^e in an exponential row; the points u=1 and e^z; the helicoid surface in two close blues)": "blue #6a9bcc",
+      "verdicts and interaction (\u2265, \u2264, \u2260; \u03b8=2\u03c0i, the 2\u03c0 bar, ghost endpoints; the integral sign; 'exp' arcs; wire j, cost readouts 1, 3/2, n/2, gap bar; rings around the five constants)": "gold #d4a27f",
+      "structure (td_Q, Algebra.trdeg \u211a, rk_Q, counters 'at least m', 'rk = 2', 'at least five', LinearIndependent \u211a, Lean n, hull bands, triangle tower, 3n/2)": "olive #788c5d",
+      "algebraic or secondary (\u22121 after its collapse and for ever after, the peeled i, the rational 1, commas and dots, the \u221a2 example, `sorry`, o(n), provenance line, plumb lines)": "gray #b0aea5",
+      "neutral (\u211a( \u2026 ) fence, \u2102^m, du/u, P( , ), x_1y_1+x_2y_2, Lean keywords, captions, headlines)": "cream #faf9f5",
+      "dimmed state during zooms": "set_opacity about 0.28 (0.25 in the big zoom); every dimmed symbol returns to its own colour and full opacity on the pull-back"
+    }
+  },
+  "objects": [
+    {
+      "id": "a1_grid",
+      "kind": "VGroup of Line",
+      "spec": "Act 1. Faint floor grid on z=0, centred on the station, 12 wide x 7 high, lines every 1 unit, colour #b0aea5, stroke width 1, stroke opacity 0.12. Present from the first frame of the act."
+    },
+    {
+      "id": "a1_headline",
+      "kind": "Text",
+      "spec": "Act 1. 'Does any equation tie e to \u03c0?' font_size 68, cream #faf9f5, fixed in frame, frame centre."
+    },
+    {
+      "id": "a1_euler",
+      "kind": "MathTex",
+      "spec": "Act 1. World space on the floor z=0 at (0, 1.5, 0), scaled to about 4.2 units wide. Colours: part 0 blue, part 1 coral, part 2 cream, part 3 blue (becomes gray #b0aea5 in beat 5 and stays gray). Fallback if the bare superscript part misbehaves: MathTex('e^{i\\pi}','=','-1') with the exponent addressed as [0][1:3].",
+      "latex_parts": [
+        "e",
+        "^{i\\pi}",
+        "=",
+        "-1"
+      ]
+    },
+    {
+      "id": "a1_minus_glow",
+      "kind": "VMobject (stroke copy)",
+      "spec": "Act 1. Copy of a1_euler part 3 with fill opacity 0, blue stroke width 8, stroke opacity 0.25, placed exactly behind part 3. Faded out for good in beat 5."
+    },
+    {
+      "id": "a1_exp_glow",
+      "kind": "VMobject (stroke copy)",
+      "spec": "Act 1. Copy of a1_euler part 1 with fill opacity 0, coral stroke width 8, stroke opacity 0.3. Appears in beat 3, removed in beat 4."
+    },
+    {
+      "id": "a1_unit_circle",
+      "kind": "Circle",
+      "spec": "Act 1. Centre (0, -1.0, 0), radius R1 = 1.1, colour #b0aea5, stroke width 2, stroke opacity 0.35, on the floor."
+    },
+    {
+      "id": "a1_half_arc",
+      "kind": "ParametricFunction",
+      "spec": "Act 1. Coral #d97757, stroke width 4. Computed in the file from u(s) = cmath.exp(1j*math.pi*s), s in [0,1]: point = centre(0,-1.0,0) + R1*(u.real, u.imag, 0). Runs along the upper half of a1_unit_circle from the point 1 (right) to the point -1 (left). Unlabelled plant for Act 4."
+    },
+    {
+      "id": "a1_ripple",
+      "kind": "Circle",
+      "spec": "Act 1. A single gray #b0aea5 ring (stroke width 2, no fill) centred on a1_euler part 3, radius 0.2. In beat 5 it expands to radius 3.0 while its stroke opacity goes 0.5 to 0, in 1.0 s; at the same time a1_grid stroke opacity pulses 0.12 to 0.3 to 0.12. This is the 'ground goes soft' ripple."
+    },
+    {
+      "id": "a1_caption",
+      "kind": "Text",
+      "spec": "Act 1. Lower-third caption: italic (slant=ITALIC), font_size 30, cream, fixed in frame at the bottom edge (to_edge(DOWN, buff=0.45)). One caption at a time: a new caption replaces the old one with FadeOut/FadeIn of 0.3 s each inside the beat's time. Same pattern for every aN_caption."
+    },
+    {
+      "id": "a2_headline",
+      "kind": "Text",
+      "spec": "Act 2. 'Count the inputs too.' font_size 72, cream, fixed in frame, centre."
+    },
+    {
+      "id": "a2_args",
+      "kind": "MathTex",
+      "spec": "Act 2. Top ledger row, floor z=0. Spread the five parts as separate tiles centred at x = -4.6, -2.8, -1.0, 0.8, 2.6 on y = 1.9 (move each part, do not rely on inline spacing). Parts 0,1,2,4 coral; part 3 gray.",
+      "latex_parts": [
+        "z_1",
+        "z_2",
+        "z_3",
+        "\\dots",
+        "z_m"
+      ]
+    },
+    {
+      "id": "a2_exps",
+      "kind": "MathTex",
+      "spec": "Act 2. Bottom ledger row, each part directly beneath its a2_args part at y = 0.5 (same x values). Parts 0,1,2,4 entirely blue (including the small z); part 3 gray.",
+      "latex_parts": [
+        "e^{z_1}",
+        "e^{z_2}",
+        "e^{z_3}",
+        "\\dots",
+        "e^{z_m}"
+      ]
+    },
+    {
+      "id": "a2_arcs",
+      "kind": "VGroup of ArcBetweenPoints",
+      "spec": "Act 2. Four gold #d4a27f arcs (stroke width 2.5, angle -PI/3), one for each of columns 0,1,2,4, from the bottom of the a2_args tile to the top of the a2_exps tile, bulging to the right of the column. After the drop they fade to opacity 0.3."
+    },
+    {
+      "id": "a2_exp_tag",
+      "kind": "Text",
+      "spec": "Act 2. Tiny gold 'exp', font_size 20, beside the first arc only (column 0)."
+    },
+    {
+      "id": "a2_count",
+      "kind": "MathTex",
+      "spec": "Act 2. At (5.0, 1.2, 0), scale 0.9. Part 0 coral, part 2 blue, part 4 gold, parts 1 and 3 cream. Build part 4 in the file as f'{len(ROWS)}m' where ROWS = [argument_row, exponential_row].",
+      "latex_parts": [
+        "m",
+        "+",
+        "m",
+        "=",
+        "2m"
+      ]
+    },
+    {
+      "id": "a2_pair_box",
+      "kind": "SurroundingRectangle",
+      "spec": "Act 2. Thin gold rounded rectangle (corner_radius 0.15, stroke width 2, buff 0.2) around a2_args part 0 and a2_exps part 0 together."
+    },
+    {
+      "id": "a2_poly",
+      "kind": "MathTex",
+      "spec": "Act 2. At (-3.3, -1.5, 0), scale 1.1, all gray #b0aea5 at first. In beat 5 part 1 turns coral and part 3 turns blue.",
+      "latex_parts": [
+        "P(",
+        "x",
+        ",",
+        "y",
+        ")",
+        "=",
+        "0"
+      ]
+    },
+    {
+      "id": "a2_poly_neq",
+      "kind": "MathTex",
+      "spec": "Act 2. Twin of a2_poly at the same position and scale, used only as the Transform target for part 5; its part 5 is gold.",
+      "latex_parts": [
+        "P(",
+        "x",
+        ",",
+        "y",
+        ")",
+        "\\neq",
+        "0"
+      ]
+    },
+    {
+      "id": "a2_tie",
+      "kind": "MathTex",
+      "spec": "Act 2. At (3.2, -1.5, 0), scale 0.85, all gray #b0aea5; the final part 8 gets a short gold underline. Part 8 text is produced in the file as str(int(round(math.sqrt(2)**2 - 2, 12))). The film's own contrast example.",
+      "latex_parts": [
+        "x^2",
+        "-",
+        "y",
+        "=",
+        "(\\sqrt{2})^2",
+        "-",
+        "2",
+        "=",
+        "0"
+      ]
+    },
+    {
+      "id": "a2_merge_formula",
+      "kind": "MathTex",
+      "spec": "Act 2. At (-3.4, -0.6, 0), scale 0.6. RATIO = Fraction(5, 3); the coefficients 3 and 5 are RATIO.denominator and RATIO.numerator, and part 2 is built by f-string from RATIO. Parts 2 and 6 coral, part 8 olive, the rest cream.",
+      "latex_parts": [
+        "3",
+        "\\cdot",
+        "\\tfrac{5}{3}z",
+        "-",
+        "5",
+        "\\cdot",
+        "z",
+        "=",
+        "0"
+      ]
+    },
+    {
+      "id": "a2_arrows_dep",
+      "kind": "VGroup of Arrow",
+      "spec": "Act 2. Left mini-plane with origin (-3.4, -2.3, 0). Two coral arrows from the origin in the same direction (25 degrees above +x): length L = 0.9 for z and float(RATIO)*L for (5/3)z, the second offset 0.12 perpendicular so both are visible. Tiny coral labels 'z' and '(5/3)z' (MathTex, scale 0.5) at the tips. In beat 8 the offset closes and the two become one arrow."
+    },
+    {
+      "id": "a2_rk_left",
+      "kind": "MathTex",
+      "spec": "Act 2. Olive, scale 0.6, at (-1.6, -2.0, 0): reads 'rk = 2' then is replaced by 'rk = 1' when the arrows merge (the 1 is the number of merged arrows left, len of the merged list)."
+    },
+    {
+      "id": "a2_arrows_free",
+      "kind": "VGroup of Arrow",
+      "spec": "Act 2. Right mini-plane with origin (3.2, -2.3, 0), scale K = 0.45 scene units per unit. Coral arrow for the argument 1 along +x with length K*1, and a coral arrow for i\u03c0 along +y with length K*math.pi (both from ARGS_TWO = [1, 1j*math.pi]: tip = origin + K*(a.real, a.imag, 0)). Tiny coral MathTex labels '1' and 'i\\pi' (scale 0.5)."
+    },
+    {
+      "id": "a2_rk_right",
+      "kind": "MathTex",
+      "spec": "Act 2. Olive, scale 0.6, at (5.0, -2.0, 0): 'rk = 2' with the 2 from len(ARGS_TWO). It never changes."
+    },
+    {
+      "id": "a2_brace",
+      "kind": "Brace",
+      "spec": "Act 2. Olive brace under the ledger, from x = -4.9 to 2.9 at y = -0.2, opening downward."
+    },
+    {
+      "id": "a2_at_least_m",
+      "kind": "Text",
+      "spec": "Act 2. 'at least m', olive #788c5d, font_size 34, on the floor at (-1.0, -1.0, 0)."
+    },
+    {
+      "id": "a2_select_rings",
+      "kind": "VGroup of Circle",
+      "spec": "Act 2. Olive glow rings (radius 0.5, stroke width 4, stroke opacity 0.9, plus a wider copy of stroke width 10 at opacity 0.25). Four rings per selection, placed on ledger tiles. SELECTIONS (row, column), row 0 = arguments, row 1 = exponentials, columns from {0,1,2,4}: S1 = [(0,0),(1,1),(0,2),(1,4)]; S2 = [(1,0),(0,1),(1,2),(0,4)]; S3 = [(0,0),(1,0),(0,1),(1,4)]. Never a whole row alone; S3 takes both members of column 0 on purpose."
+    },
+    {
+      "id": "a2_caption",
+      "kind": "Text",
+      "spec": "Act 2 lower-third caption, same pattern as a1_caption."
+    },
+    {
+      "id": "a3_headline",
+      "kind": "Text",
+      "spec": "Act 3. Two lines, 'A claimed proof of' / 'Schanuel's conjecture', font_size 64, cream, fixed in frame, centre. The word 'claimed' is gold #d4a27f (t2c). The word must not be dropped."
+    },
+    {
+      "id": "a3_setup",
+      "kind": "MathTex",
+      "spec": "Act 3. Floor, at (0, 2.0, 0), scale 0.9. Parts 1 and 3 coral, the rest cream.",
+      "latex_parts": [
+        "\\text{For any }",
+        "z",
+        "=",
+        "(z_1,\\dots,z_m)",
+        "\\in",
+        "\\mathbb{C}^m"
+      ]
+    },
+    {
+      "id": "a3_theorem",
+      "kind": "MathTex",
+      "spec": "Act 3. Theorem 1 of the preprint, on the floor at (0, 0.5, 0), scaled to about 11.5 units wide. Colours: part 0 olive, parts 1 and 5 cream, part 2 coral, part 3 gray, part 4 blue, part 6 gold, part 7 olive, part 8 coral.",
+      "latex_parts": [
+        "\\operatorname{td}_{\\mathbb{Q}}",
+        "\\mathbb{Q}(",
+        "z_1,\\dots,z_m",
+        ",",
+        "e^{z_1},\\dots,e^{z_m}",
+        ")",
+        "\\ge",
+        "\\operatorname{rk}_{\\mathbb{Q}}",
+        "z"
+      ]
+    },
+    {
+      "id": "a3_ge_glow",
+      "kind": "VMobject (stroke copy)",
+      "spec": "Act 3. Copy of a3_theorem part 6, fill opacity 0, gold stroke width 8, opacity 0.25. It follows the theorem when the theorem moves."
+    },
+    {
+      "id": "a3_fence",
+      "kind": "SurroundingRectangle",
+      "spec": "Act 3. Thin cream rounded rectangle (stroke width 1.5, corner_radius 0.12, buff 0.12) around a3_theorem parts 1 to 5: the field \u211a( \u2026 )."
+    },
+    {
+      "id": "a3_rk_glow",
+      "kind": "VMobject (stroke copy)",
+      "spec": "Act 3. Copy of a3_theorem part 7, fill 0, olive stroke width 8, opacity 0.3."
+    },
+    {
+      "id": "a3_headline2",
+      "kind": "Text",
+      "spec": "Act 3. 'If so, e and \u03c0 share no equation.' font_size 64, cream, fixed in frame, centre. The conditional voice is mandatory."
+    },
+    {
+      "id": "a3_ledger",
+      "kind": "VGroup of MathTex",
+      "spec": "Act 3. A 2x2 grid centred at (0, 0.2, 0): columns x = -1.3 and 1.3, rows y = 1.0 (arguments) and -0.6 (exponentials), cell scale 1.5. Cells: MathTex('1') coral at top-left; MathTex('i','\\pi') coral at top-right (two parts so the i can peel off); MathTex('e') blue at bottom-left; MathTex('-1') blue at bottom-right. The dossier's cell order is given in latex_parts. ARGS_TWO = [1, 1j*math.pi]; assert abs(cmath.exp(ARGS_TWO[1]) + 1) < 1e-12.",
+      "latex_parts": [
+        "1",
+        "i",
+        "\\pi",
+        "e",
+        "-1"
+      ]
+    },
+    {
+      "id": "a3_grid_lines",
+      "kind": "VGroup of Line",
+      "spec": "Act 3. Thin gray lines (stroke width 1, opacity 0.5): one horizontal at y = 0.2 from x = -2.6 to 2.6, one vertical at x = 0 from y = -1.4 to 1.8."
+    },
+    {
+      "id": "a3_arcs",
+      "kind": "VGroup of ArcBetweenPoints",
+      "spec": "Act 3. Two gold arcs (angle -PI/3, stroke width 2.5), from each top cell to the cell beneath it, with a tiny gold Text 'exp' (font_size 20) on the first."
+    },
+    {
+      "id": "a3_strike",
+      "kind": "Line",
+      "spec": "Act 3. Gray #b0aea5 line, stroke width 3, diagonally through the '-1' cell."
+    },
+    {
+      "id": "a3_rank_two",
+      "kind": "MathTex",
+      "spec": "Act 3. At (4.6, 0.2, 0), scale 0.85. Parts 0 and 3 olive, part 1 coral, part 2 cream. Part 3 is str(len(ARGS_TWO)).",
+      "latex_parts": [
+        "\\operatorname{rk}_{\\mathbb{Q}}",
+        "(1,\\,i\\pi)",
+        "=",
+        "2"
+      ]
+    },
+    {
+      "id": "a3_td_two",
+      "kind": "MathTex",
+      "spec": "Act 3. At (4.4, 0.2, 0), scale 0.75; takes the place of a3_rank_two. Part 0 olive, parts 1, 3, 5 cream, part 2 coral, part 4 blue, parts 6 and 7 gold. Part 7 is str(len(ARGS_TWO)).",
+      "latex_parts": [
+        "\\operatorname{td}_{\\mathbb{Q}}",
+        "\\mathbb{Q}(",
+        "i\\pi",
+        ",",
+        "e",
+        ")",
+        "\\ge",
+        "2"
+      ]
+    },
+    {
+      "id": "a3_i_tag",
+      "kind": "Text",
+      "spec": "Act 3. 'i is algebraic', gray #b0aea5, font_size 24, on the floor just beneath the peeled i at (-3.6, 0.5, 0)."
+    },
+    {
+      "id": "a3_survivor_glows",
+      "kind": "VGroup (stroke copies)",
+      "spec": "Act 3. Stroke copies of the surviving \u03c0 (coral) and e (blue): fill 0, stroke width 8, opacity 0.3."
+    },
+    {
+      "id": "a3_caption",
+      "kind": "Text",
+      "spec": "Act 3 lower-third caption, same pattern as a1_caption."
+    },
+    {
+      "id": "a4_theorem",
+      "kind": "MathTex",
+      "spec": "Act 4. Theorem 1 rebuilt for this act, identical in construction and colours to Act 3, on the floor at (0, 0.4, 0), about 11.5 units wide: part 0 olive, parts 1 and 5 cream, part 2 coral, part 3 gray, part 4 blue, part 6 gold with a stroke-copy glow, part 7 olive, part 8 coral. The glyph z_1 is a4_theorem[2][0:2] (part 2 has 9 glyphs: z, 1, comma, three dots, comma, z, m).",
+      "latex_parts": [
+        "\\operatorname{td}_{\\mathbb{Q}}",
+        "\\mathbb{Q}(",
+        "z_1,\\dots,z_m",
+        ",",
+        "e^{z_1},\\dots,e^{z_m}",
+        ")",
+        "\\ge",
+        "\\operatorname{rk}_{\\mathbb{Q}}",
+        "z"
+      ]
+    },
+    {
+      "id": "a4_z1_glow",
+      "kind": "VMobject (stroke copy)",
+      "spec": "Act 4. Copy of a4_theorem[2][0:2], fill 0, coral stroke width 10, opacity 0.3."
+    },
+    {
+      "id": "a4_headline",
+      "kind": "Text",
+      "spec": "Act 4. 'A number is a journey.' font_size 72, cream, fixed in frame, centre."
+    },
+    {
+      "id": "a4_floor_integral",
+      "kind": "MathTex",
+      "spec": "Act 4. World space on z=0, centred on the old z_1 position, at most 3.6 units wide (the zoom-3 frame is about 4.7 x 2.7). Colours: part 0 coral, part 1 cream, part 2 gold, part 3 blue (upper limit), part 4 blue (lower limit), part 5 cream. The upper limit is listed before the lower on purpose (TeX glyph output order); if part 4 alone lights the wrong glyph, both limits are blue anyway, so nothing breaks.",
+      "latex_parts": [
+        "z",
+        "=",
+        "\\int",
+        "^{e^{z}}",
+        "_{1}",
+        "\\frac{du}{u}"
+      ]
+    },
+    {
+      "id": "a4_uplane",
+      "kind": "VGroup",
+      "spec": "Act 4. The complex u-plane on z=0, origin at the station centre. Two gray #b0aea5 axis lines (stroke width 1.5, opacity 0.5) from -3.2 to 3.2 along x and along y, with small gray Text labels 'Re u' at (3.4, -0.3, 0) and 'Im u' at (0.4, 3.3, 0), font_size 20; a gray unit circle (radius 1, opacity 0.4); a blue Dot at u = 1, that is (1, 0, 0), radius 0.08; the puncture at 0: a Dot of radius 0.2 filled #0c0c0b with a thin gold stroke of width 2."
+    },
+    {
+      "id": "a4_helicoid",
+      "kind": "Surface",
+      "spec": "Act 4. SET PIECE 1, the spiral surface of the logarithm. One function in the file: def helicoid(r, t): return np.array([r*math.cos(t), r*math.sin(t), C*t]) with C = 0.4 scene units per radian. Surface(lambda u, v: helicoid(u, v), u_range=[0.25, 2.6], v_range=[-math.tau, 2*math.tau], resolution=(5, 72)), checkerboard_colors ['#6a9bcc', '#5b88b5'], fill_opacity 0.28, stroke colour #6a9bcc, stroke width 0.5, stroke opacity 0.5. Total height 3*math.tau*C (about 7.5), from z = -math.tau*C to 2*math.tau*C. The ground sheet may be made brighter by adding a second Surface over v in [0, math.tau] at fill opacity 0.15."
+    },
+    {
+      "id": "a4_rungs",
+      "kind": "VGroup of Line",
+      "spec": "Act 4. Radial rungs: Line(helicoid(0.25, t), helicoid(2.6, t)) for t from -math.tau to 2*math.tau in steps of math.pi/6; blue #6a9bcc, stroke width 1.5, stroke opacity 0.6. A spiral staircase around the missing column."
+    },
+    {
+      "id": "a4_card",
+      "kind": "VGroup (MathTex on a plate)",
+      "spec": "Act 4. Fixed in frame at the top (to_edge(UP, buff=0.35)). Dark plate: RoundedRectangle, fill #0c0c0b at opacity 0.85, thin gray stroke, with the MathTex inside at scale 0.75. Colours: part 0 coral, part 2 gold, parts 3 and 4 blue, part 5 cream, part 9 blue with its z_j glyphs [9][5:7] coral, part 11 gray, the rest cream.",
+      "latex_parts": [
+        "z_j",
+        "=",
+        "\\int",
+        "^{e^{z_j}}",
+        "_{1}",
+        "\\frac{du}{u}",
+        ",\\quad",
+        "u",
+        "=",
+        "\\exp(s\\,z_j)",
+        ",\\quad",
+        "0\\le s\\le 1"
+      ]
+    },
+    {
+      "id": "a4_s_readout",
+      "kind": "VGroup (MathTex 's =' + DecimalNumber)",
+      "spec": "Act 4. Fixed in frame, just below the right end of the a4_card plate, gray, scale 0.6, two decimals. The DecimalNumber has an updater set_value(s_tracker.get_value()). Runs 0.00 to 1.00 during beat 6, then stays."
+    },
+    {
+      "id": "a4_path",
+      "kind": "ParametricFunction",
+      "spec": "Act 4. The film's example. Z_EX = complex(0.3, 7*math.pi/3) (the only free constants; b is a little over 2\u03c0). def u_path(s, z): return cmath.exp(s*z). def lift(s, z): u = u_path(s, z); return np.array([u.real, u.imag, C*s*z.imag]) with the same C as the helicoid, so the path lies exactly on the surface. a4_path = ParametricFunction(lambda s: lift(s, Z_EX), t_range=[0, 1, 0.01]), coral, stroke width 5. Drawn progressively as s_tracker goes 0 to 1 (Create with rate_func=linear in step with the tracker)."
+    },
+    {
+      "id": "a4_path_dot",
+      "kind": "Dot3D",
+      "spec": "Act 4. Coral, radius 0.09, with updater move_to(lift(s_tracker.get_value(), Z_EX))."
+    },
+    {
+      "id": "a4_path_shadow",
+      "kind": "ParametricFunction",
+      "spec": "Act 4. The same curve projected on the floor: (u.real, u.imag, 0) for s in [0,1]; coral, stroke width 2.5, opacity 0.4. A logarithmic spiral."
+    },
+    {
+      "id": "a4_plumb",
+      "kind": "DashedLine",
+      "spec": "Act 4. Gray #b0aea5 dashed vertical from lift(1, Z_EX) down to (Re e^z, Im e^z, 0), with END = cmath.exp(Z_EX). In beat 10 a fainter extension (opacity 0.4) runs from lift(1,Z_EX) - (0,0,C*math.tau) to lift(1,Z_EX) + (0,0,C*math.tau)."
+    },
+    {
+      "id": "a4_endpoint_dot",
+      "kind": "Dot3D",
+      "spec": "Act 4. Blue #6a9bcc, radius 0.09, at (END.real, END.imag, 0): the exponential e^z on the floor."
+    },
+    {
+      "id": "a4_climb_bracket",
+      "kind": "Line",
+      "spec": "Act 4. Thin coral vertical line (stroke width 3) beside the plumb line, offset 0.15 radially outward, from the floor to the height C*Z_EX.imag, with two short end ticks. No number is printed."
+    },
+    {
+      "id": "a4_tau_bar",
+      "kind": "Line (with glow copy)",
+      "spec": "Act 4. THE GASP. Gold #d4a27f, stroke width 7, from helicoid(2.2, math.pi/4) to helicoid(2.2, math.pi/4 + math.tau); its length is helicoid(\u2026, t+math.tau)[2] - helicoid(\u2026, t)[2] = C*math.tau, computed. Glow copy: same line, stroke width 16, opacity 0.25."
+    },
+    {
+      "id": "a4_tau_label",
+      "kind": "MathTex",
+      "spec": "Act 4. Gold '2\\pi' at scale 0.9, placed 0.45 radially outward from the bar's midpoint and registered with add_fixed_orientation_mobjects so it always faces the camera. It is the mathematical 2\u03c0 (math.tau in Im z), never the scene length."
+    },
+    {
+      "id": "a4_half_path",
+      "kind": "ParametricFunction",
+      "spec": "Act 4. The Act 1 payoff. lift(s, 1j*math.pi) for s in [0,1]: the unit half-circle (cos \u03c0s, sin \u03c0s) climbing to height C*math.pi directly above -1. Coral, stroke width 5."
+    },
+    {
+      "id": "a4_half_plumb",
+      "kind": "DashedLine",
+      "spec": "Act 4. Gray dashed vertical from (-1, 0, C*math.pi) to (-1, 0, 0)."
+    },
+    {
+      "id": "a4_minus_one",
+      "kind": "VGroup (Dot + MathTex)",
+      "spec": "Act 4. Gray #b0aea5 Dot (radius 0.08) at (-1, 0, 0) and a gray MathTex '-1' (scale 0.7) lying on the floor at (-1.45, -0.3, 0). Gray, as the collapsed exponential always is."
+    },
+    {
+      "id": "a4_ghosts",
+      "kind": "VGroup of Circle",
+      "spec": "Act 4. Two gold rings (radius 0.12, stroke width 3) at lift(1, Z_EX) + (0,0,C*math.tau) and lift(1, Z_EX) - (0,0,C*math.tau), registered as fixed-orientation so they read as rings from any angle. They stand for z + 2\u03c0i and z \u2212 2\u03c0i."
+    },
+    {
+      "id": "a4_spirals",
+      "kind": "VGroup of ParametricFunction",
+      "spec": "Act 4. Three tiny coral spiral glyphs on the floor (three-quarter turn, about 0.18 wide: (0.03+0.06*t/4.7)*(cos t, sin t) for t in [0, 1.5\u03c0]), stroke width 2, one 0.3 above each coral z of the theorem: above a4_theorem[2][0:2], above a4_theorem[2][7:9] and above part 8."
+    },
+    {
+      "id": "a4_caption",
+      "kind": "Text",
+      "spec": "Act 4 lower-third caption, same pattern as a1_caption."
+    },
+    {
+      "id": "a5_headline",
+      "kind": "Text",
+      "spec": "Act 5. Two lines, 'Five constants,' / 'no equation among them.' font_size 64, cream, fixed in frame, centre."
+    },
+    {
+      "id": "a5_args",
+      "kind": "MathTex",
+      "spec": "Act 5. The source line exactly as the paper sets it. Floor, y = 2.0. Place the value parts 0, 2, 4, 6, 8 as tiles centred at x = -4.8, -2.4, 0, 2.4, 4.8 and keep each gray comma part halfway between its neighbours, at baseline height. Value parts coral. ARGS_FIVE = [1, 1j*math.pi, math.pi, math.log(math.pi), math.e*math.log(math.pi)].",
+      "latex_parts": [
+        "1",
+        ",\\ {}",
+        "i\\pi",
+        ",\\ {}",
+        "\\pi",
+        ",\\ {}",
+        "\\log\\pi",
+        ",\\ {}",
+        "e\\log\\pi"
+      ]
+    },
+    {
+      "id": "a5_exps",
+      "kind": "MathTex",
+      "spec": "Act 5. Exponential row at y = 0.7, each value part directly beneath its argument tile, commas gray between. Value parts blue except part 2 ('-1'), which is gray #b0aea5 on arrival. EXPS_FIVE = [cmath.exp(a) for a in ARGS_FIVE]; assert abs(EXPS_FIVE[1] + 1) < 1e-12, abs(EXPS_FIVE[3] - math.pi) < 1e-12, abs(EXPS_FIVE[4] - math.pi**math.e) < 1e-9.",
+      "latex_parts": [
+        "e",
+        ",\\ {}",
+        "-1",
+        ",\\ {}",
+        "e^{\\pi}",
+        ",\\ {}",
+        "\\pi",
+        ",\\ {}",
+        "\\pi^{e}"
+      ]
+    },
+    {
+      "id": "a5_tile_outlines",
+      "kind": "VGroup of RoundedRectangle",
+      "spec": "Act 5. Ten thin outlines (width 1.9, height 0.9, corner_radius 0.12, stroke width 1.5, no fill), one behind each value tile, in the tile's own colour (coral on top, blue below, gray for -1)."
+    },
+    {
+      "id": "a5_arcs",
+      "kind": "VGroup of ArcBetweenPoints",
+      "spec": "Act 5. Five gold arcs (angle -PI/3, stroke width 2.5) from each argument tile down to its exponential tile, with a tiny gold Text 'exp' (font_size 20) on the first only."
+    },
+    {
+      "id": "a5_counter",
+      "kind": "Text",
+      "spec": "Act 5. Olive, font_size 34, at (0, -0.4, 0): 'at least ' + NUMBER_WORDS[len(ARGS_FIVE)], which reads 'at least five'."
+    },
+    {
+      "id": "a5_constants",
+      "kind": "MathTex",
+      "spec": "Act 5. The corollary's list in the paper's order. Harvest row at y = -1.3: value parts 0, 2, 4, 6, 8 at x = -4.8, -2.4, 0, 2.4, 4.8, cream glyphs; commas gray between.",
+      "latex_parts": [
+        "e",
+        ",\\ {}",
+        "\\pi",
+        ",\\ {}",
+        "\\log\\pi",
+        ",\\ {}",
+        "e^{\\pi}",
+        ",\\ {}",
+        "\\pi^{e}"
+      ]
+    },
+    {
+      "id": "a5_rings",
+      "kind": "VGroup of Circle",
+      "spec": "Act 5. Five gold rings, radius 0.62, stroke width 3, one around each value part of a5_constants."
+    },
+    {
+      "id": "a5_values",
+      "kind": "VGroup of MathTex",
+      "spec": "Act 5. Gray, scale 0.55, one 0.85 below each ring centre: f'\\\\approx {v:.4f}' for v in [math.e, math.pi, math.log(math.pi), math.exp(math.pi), math.pi**math.e]. Expected for checking only: 2.7183, 3.1416, 1.1447, 23.1407, 22.4592. Generated, never typed."
+    },
+    {
+      "id": "a5_numberline",
+      "kind": "VGroup",
+      "spec": "Act 5. True-scale window from 22 to 24: gray Line along y = -1.0 from x = -5 to x = 5; one scale K5 = 5 scene units per 1; def xpos(v): return -5 + K5*(v - 22). End ticks (height 0.25) at xpos(22) and xpos(24) with gray labels '22' and '24' (MathTex, scale 0.6) beneath."
+    },
+    {
+      "id": "a5_ticks",
+      "kind": "VGroup",
+      "spec": "Act 5. Blue ticks (height 0.4, stroke width 4) at xpos(math.exp(math.pi)) and xpos(math.pi**math.e), with small blue MathTex labels 'e^{\\pi}' and '\\pi^{e}' (scale 0.6) 0.45 beneath the line, so the space above is free."
+    },
+    {
+      "id": "a5_guides",
+      "kind": "VGroup of DashedLine",
+      "spec": "Act 5. Thin gray guides (opacity 0.4) from the bottoms of the e^\u03c0 and \u03c0^e rings (after the row has moved up) to the tops of their ticks."
+    },
+    {
+      "id": "a5_gap_arrow",
+      "kind": "DoubleArrow",
+      "spec": "Act 5. Gold, stroke width 3, buff 0, tip_length 0.15, spanning the two ticks at y = -0.6. Its length is K5*(math.exp(math.pi) - math.pi**math.e), about 3.4 units."
+    },
+    {
+      "id": "a5_gap_formula",
+      "kind": "MathTex",
+      "spec": "Act 5. Scale 0.5, centred above the arrow at y = -0.15. Parts 0 and 2 blue, parts 1 and 3 cream, part 4 gold. Part 4 is a TEMPLATE: generate it as f'{math.exp(math.pi) - math.pi**math.e:.4f}'.",
+      "latex_parts": [
+        "e^{\\pi}",
+        "-",
+        "\\pi^{e}",
+        "\\approx",
+        "0.6815"
+      ]
+    },
+    {
+      "id": "a5_caption",
+      "kind": "Text",
+      "spec": "Act 5 lower-third caption, same pattern as a1_caption. The gap caption is built by f-string from the computed difference to two decimals."
+    },
+    {
+      "id": "a6_headline",
+      "kind": "Text",
+      "spec": "Act 6. 'Sharing one bit has a price.' font_size 68, cream, fixed in frame, centre."
+    },
+    {
+      "id": "a6_tag",
+      "kind": "Text",
+      "spec": "Act 6. 'schematic of the cost function', gray #b0aea5, font_size 22, fixed in frame at the top-left corner (to_corner(UL, buff=0.35)). On screen from beat 2 to the end of beat 5."
+    },
+    {
+      "id": "a6_cost_functions",
+      "kind": "Python functions (no mobject)",
+      "spec": "Act 6. J_VALUES = (1, 2). UNIT_SEG = [(0,0),(1,0)]; UNIT_TRI = [(0,0),(1,0),(0.5, math.sqrt(3)/2)]; assert every side of UNIT_TRI has length 1 to 1e-12. def half_perimeter(points): the sum of the edge lengths around the hull, taken cyclically, divided by 2 (for two points the hull is traversed out and back, so the result is the distance). def cost(points, values): return half_perimeter(points)*math.log2(values). COST_SEG = cost(UNIT_SEG, len(J_VALUES)) = 1; COST_TRI = cost(UNIT_TRI, len(J_VALUES)) = 1.5; GAP = COST_TRI - COST_SEG. S = 2.4 is the screen scale, applied to positions only, never to displayed numbers."
+    },
+    {
+      "id": "a6_seg_dots",
+      "kind": "VGroup",
+      "spec": "Act 6. Cream Dots (radius 0.09) at x = (-4.2, -0.4, 0) and y = (-1.8, -0.4, 0), that is origin (-4.2, -0.4) + S*UNIT_SEG, with cream MathTex labels 'x' and 'y' (scale 0.7) 0.35 below each."
+    },
+    {
+      "id": "a6_wire",
+      "kind": "Line",
+      "spec": "Act 6. Gold solid line, stroke width 4, between the two segment dots."
+    },
+    {
+      "id": "a6_j_label",
+      "kind": "VGroup of MathTex",
+      "spec": "Act 6. Gold 'j' (scale 0.7) 0.3 above the wire midpoint, and beside it a tiny gold value (scale 0.5) that switches J_VALUES[0], J_VALUES[1], J_VALUES[0], J_VALUES[1]: one bit."
+    },
+    {
+      "id": "a6_form_segment",
+      "kind": "MathTex",
+      "spec": "Act 6. At (-3.0, 1.4, 0), cream; the subscript glyphs (indices 1 and 3 inside parts 0 and 2) are tinted gold.",
+      "latex_parts": [
+        "x_1y_1",
+        "+",
+        "x_2y_2"
+      ]
+    },
+    {
+      "id": "a6_hull_seg",
+      "kind": "RoundedRectangle",
+      "spec": "Act 6. Olive hull band: a thin olive capsule (height 0.36, corner_radius 0.18, stroke width 2, no fill) around the wire; it snaps in by scaling from 1.4 to 1."
+    },
+    {
+      "id": "a6_readout_seg",
+      "kind": "MathTex",
+      "spec": "Act 6. Gold, at (-3.0, -1.6, 0): '\\text{cost} = ' followed by str(Fraction(COST_SEG).limit_denominator(8)), which reads 1 (an integer, not 1.0)."
+    },
+    {
+      "id": "a6_tri_dots",
+      "kind": "VGroup",
+      "spec": "Act 6. Cream Dots at origin (1.8, -0.4, 0) + S*UNIT_TRI: x at (1.8, -0.4, 0), y at (4.2, -0.4, 0), w at (3.0, -0.4 + S*math.sqrt(3)/2, 0). Labels 'x', 'y' below and 'w' above (scale 0.7)."
+    },
+    {
+      "id": "a6_form_triangle",
+      "kind": "MathTex",
+      "spec": "Act 6. At (3.0, 2.7, 0), cream, subscripts tinted gold. Glyph order inside each term is x, 1, w, 1, y, 1; the w glyphs are term[2:4] and fade in with the dot w.",
+      "latex_parts": [
+        "x_1w_1y_1",
+        "+",
+        "x_2w_2y_2"
+      ]
+    },
+    {
+      "id": "a6_hull_tri",
+      "kind": "DashedVMobject",
+      "spec": "Act 6. The three edges of the scaled triangle as a DOTTED olive Polygon (DashedVMobject, num_dashes about 45, dashed_ratio 0.35, stroke width 3), as in the paper's figure: one index shared three ways, not three wires. A small gold 'j' (scale 0.7) sits at the centroid."
+    },
+    {
+      "id": "a6_readout_tri",
+      "kind": "MathTex",
+      "spec": "Act 6. Gold, at (3.0, -1.6, 0): '\\text{cost} = \\tfrac{p}{q}' built from Fraction(round(2*COST_TRI), 2), which reads 3/2. Glow copy for beat 4: stroke width 8, opacity 0.3."
+    },
+    {
+      "id": "a6_tower_seg",
+      "kind": "VGroup",
+      "spec": "Act 6. SET PIECE 2. N = 8 layers over the floor segment; H = 0.4 scene units per unit of cost. Layer n (1..N) is a copy of the gold wire with its two dots at height z = n*H*COST_SEG, opacity 0.8. Top at N*H*COST_SEG = 3.2. Thin gray vertical edges join the dots."
+    },
+    {
+      "id": "a6_tower_tri",
+      "kind": "VGroup",
+      "spec": "Act 6. N = 8 layers over the floor triangle: layer n is a Polygon of the scaled triangle at height z = n*H*COST_TRI, olive fill opacity 0.18, dotted olive edges and small gold vertex dots. Top at N*H*COST_TRI = 4.8. Both tower heights are the costs."
+    },
+    {
+      "id": "a6_card_counters",
+      "kind": "VGroup on a plate",
+      "spec": "Act 6. Fixed in frame at the top on a dark plate (fill #0c0c0b at opacity 0.85). Reading left to right: a small gray Text 'schematic' (font_size 20); then the legend from the latex_parts with live numbers driven by ValueTracker n_tracker (1 to N): 'n\u00b71 = ' Integer(n*COST_SEG) in gold; 'vs'; '3n/2 = ' DecimalNumber(n*COST_TRI, 1 decimal) in olive; ': gap n/2 = ' DecimalNumber(n*GAP, 1 decimal) in gold. Updaters read the tracker; n is rounded to an integer for display. At n = 8 it reads 8, 12.0, 4.0.",
+      "latex_parts": [
+        "n\\cdot 1",
+        "\\quad\\text{vs}\\quad",
+        "\\tfrac{3n}{2}",
+        ":\\quad\\text{gap}",
+        "\\tfrac{n}{2}"
+      ]
+    },
+    {
+      "id": "a6_gap_bar",
+      "kind": "Line (with glow copy)",
+      "spec": "Act 6. Vertical gold bar, stroke width 7, at (0, -0.4), from z = N*H*COST_SEG to z = N*H*COST_TRI (length N*H*GAP = 1.6, computed). Glow copy of stroke width 16 at opacity 0.25."
+    },
+    {
+      "id": "a6_leaders",
+      "kind": "VGroup of DashedLine",
+      "spec": "Act 6. Thin gray horizontal leaders: from the top of the segment tower (-1.8, -0.4, 3.2) to the bar's bottom end, and from the top of the triangle tower (1.8, -0.4, 4.8) to the bar's top end."
+    },
+    {
+      "id": "a6_card_bound",
+      "kind": "MathTex on a plate",
+      "spec": "Act 6. Replaces a6_card_counters on the same dark plate, fixed in frame at the top, scale 0.7. Parts 0, 2, 4 cream; part 1 olive; part 3 gray #b0aea5 at full opacity, never dimmed.",
+      "latex_parts": [
+        "\\text{at least }",
+        "3n/2",
+        "-",
+        "o(n)",
+        "\\text{ bits of wire capacity in some summand}"
+      ]
+    },
+    {
+      "id": "a6_ghost_spiral",
+      "kind": "ParametricFunction",
+      "spec": "Act 6. Fixed in frame at (-4.2, 0.6): a mini blue spiral icon about 0.9 wide ((0.1+0.35*t/(2*math.tau))*(cos t, sin t) for t in [0, 2*math.tau]), stroke width 3. It stands for the path picture."
+    },
+    {
+      "id": "a6_ghost_triangle",
+      "kind": "Polygon",
+      "spec": "Act 6. Fixed in frame at (4.2, 0.6): a mini olive equilateral triangle with side 0.9 built from UNIT_TRI, stroke width 3, no fill."
+    },
+    {
+      "id": "a6_broken_arc",
+      "kind": "VGroup of two DashedVMobject arcs",
+      "spec": "Act 6. Fixed in frame. Gray dashed arc rising from the spiral icon toward the triangle icon (ArcBetweenPoints from (-3.6, 0.8) to (3.6, 0.8), angle -PI/3), cut into two pieces that stop at x = -1.0 and x = +1.0: a visible break of 2 units at the centre. The arc must not close."
+    },
+    {
+      "id": "a6_break_tag",
+      "kind": "Text",
+      "spec": "Act 6. 'arithmetic estimates for periods: not shown', gray, font_size 24, fixed in frame, centred in the break at (0, 1.0)."
+    },
+    {
+      "id": "a6_caption",
+      "kind": "Text",
+      "spec": "Act 6 lower-third caption, same pattern as a1_caption."
+    },
+    {
+      "id": "a7_headline",
+      "kind": "Text",
+      "spec": "Act 7. 'What the repository states.' font_size 68, cream, fixed in frame, centre."
+    },
+    {
+      "id": "a7_plate",
+      "kind": "RoundedRectangle",
+      "spec": "Act 7. On the floor, centre (0, 0.7, 0), 13.4 wide x 3.0 high, corner_radius 0.15, fill #1a1a18 at opacity 1, gray stroke of width 1."
+    },
+    {
+      "id": "a7_lean1",
+      "kind": "MathTex",
+      "spec": "Act 7. Line 1 of the Lean statement, character for character: theorem schanuel (n : \u2115) (z : Fin n \u2192 \u2102) (h : LinearIndependent \u211a z) : . Left edge at x = -6.3, y = 1.5. Scale the three lines by ONE common factor so that the widest line, with its indent, is 12.4 units wide. Colours: parts 3 and 10 coral (z); parts 8 and 9 olive (LinearIndependent \u211a); the rest cream.",
+      "latex_parts": [
+        "\\texttt{theorem schanuel (n :\\ }",
+        "\\mathbb{N}",
+        "\\texttt{)\\ (}",
+        "\\texttt{z}",
+        "\\texttt{\\ : Fin n\\ }",
+        "\\to",
+        "\\ \\mathbb{C}",
+        "\\texttt{)\\ (h :\\ }",
+        "\\texttt{LinearIndependent\\ }",
+        "\\mathbb{Q}",
+        "\\texttt{\\ z}",
+        "\\texttt{)\\ :}"
+      ]
+    },
+    {
+      "id": "a7_lean2",
+      "kind": "MathTex",
+      "spec": "Act 7. Line 2: n \u2264 Algebra.trdeg \u211a (adjoin \u211a (Set.range z \u222a Set.range (cexp \u2218 z))) := by , at y = 0.7, indented four typewriter character widths from the left edge of line 1 (one character width = width of a7_lean3 / 5). Colours: part 0 olive (n); part 1 gold (\u2264); parts 2 and 3 olive (Algebra.trdeg \u211a); part 7 coral (z); parts 10, 11, 12 blue as a unit (cexp \u2218 z); the rest cream.",
+      "latex_parts": [
+        "\\texttt{n}",
+        "\\le",
+        "\\texttt{Algebra.trdeg\\ }",
+        "\\mathbb{Q}",
+        "\\texttt{\\ (adjoin\\ }",
+        "\\mathbb{Q}",
+        "\\texttt{\\ (Set.range\\ }",
+        "\\texttt{z}",
+        "\\cup",
+        "\\texttt{Set.range (}",
+        "\\texttt{cexp}",
+        "\\circ",
+        "\\texttt{z}",
+        "\\texttt{))) := by}"
+      ]
+    },
+    {
+      "id": "a7_lean3",
+      "kind": "MathTex",
+      "spec": "Act 7. Line 3: sorry, at y = -0.1, indented two character widths. Plain gray #b0aea5. No glow, no red, no shake.",
+      "latex_parts": [
+        "\\texttt{sorry}"
+      ]
+    },
+    {
+      "id": "a7_sorry_underline",
+      "kind": "Line",
+      "spec": "Act 7. Thin gold line (stroke width 1.5) 0.1 under a7_lean3, the same width as the word."
+    },
+    {
+      "id": "a7_provenance",
+      "kind": "Text",
+      "spec": "Act 7. On the floor at (0, -1.6, 0), gray #b0aea5, font_size 26, scaled down if needed to at most 12.5 units wide: 'openai/math \u00b7 family 382 \u00b7 added December 12, 2026 \u00b7 preprints dated December 11, 2026'. String constants copied from the source; the 12th is the repository entry and the 11th is on the preprints."
+    },
+    {
+      "id": "a7_final_z",
+      "kind": "VGroup (MathTex + ParametricFunction)",
+      "spec": "Act 7. A small coral MathTex 'z' (scale 0.9) with a tiny coral three-quarter-turn spiral glyph (0.18 wide, the same formula as in Act 4) 0.3 above it, on the floor 0.8 units to the right of the right edge of a7_lean3. The number that is a path, beside the gray sorry."
+    },
+    {
+      "id": "a7_caption",
+      "kind": "Text",
+      "spec": "Act 7 lower-third caption, same pattern as a1_caption."
+    }
+  ],
+  "acts": [
+    {
+      "act": 1,
+      "title": "The Exponential Cheats",
+      "seconds": 24.0,
+      "set_piece": "A flat station: the identity e^{i\u03c0} = \u22121 lies on a dark floor grid above a unit circle whose coral half-arc from 1 to \u22121 is computed as exp(i\u03c0s); the \u22121 collapses from glowing blue to flat gray.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3.6,
+          "do": "Rest pose (phi 0, theta -90, zoom 1) over the station. a1_grid is already on the floor. Write a1_headline (fixed in frame, centre) in 1.0 s, hold 1.8, FadeOut 0.8. No caption.",
+          "target": "a1_headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 3.6,
+          "do": "Write a1_euler at (0, 1.5, 0) in 1.6 s with a1_minus_glow behind part 3. At the same time one camera move drifts phi from 0 to 18 degrees (theta -90, zoom 1, frame centre on the station) in 2.0 s. During the drift Create a1_unit_circle (0.6 s), then a1_half_arc (0.8 s). Caption fades in at the start. Hold to fill 3.6 s.",
+          "target": "a1_euler (whole)",
+          "caption": "One famous identity seems to bind e and \u03c0."
+        },
+        {
+          "b": 3,
+          "verb": "ZOOM_IN",
+          "s": 3.2,
+          "do": "One camera move (1.6 s) to phi 0, theta -90, zoom 2.5, frame centre = a1_euler[1].get_center(). During the move dim parts 0, 2, 3, a1_minus_glow, a1_unit_circle and a1_half_arc to opacity 0.28 and fade in a1_exp_glow. Replace the caption. Hold 1.6.",
+          "target": "a1_euler part 1",
+          "caption": "Feed it i\u03c0, and the exponential returns plain \u22121."
+        },
+        {
+          "b": 4,
+          "verb": "PULL_BACK",
+          "s": 1.8,
+          "do": "Pull back in 1.8 s to zoom 1, top-down, station centre. Every dimmed object returns to its own colour and opacity; a1_exp_glow fades out. The caption stays.",
+          "target": "a1_euler (whole)",
+          "caption": "Feed it i\u03c0, and the exponential returns plain \u22121."
+        },
+        {
+          "b": 5,
+          "verb": "ZOOM_IN",
+          "s": 4.4,
+          "do": "Zoom in 1.5 s to zoom 2.5, top-down, frame centre = a1_euler[3].get_center(); dim parts 0, 1, 2, the circle and the arc to 0.28. Then the collapse in 1.3 s: FadeOut a1_minus_glow for good, recolour part 3 to gray #b0aea5, and play a1_ripple (ring expands to radius 3.0 and fades while a1_grid opacity pulses 0.12 to 0.3 to 0.12, 1.0 s). Replace the caption with the paper's own sentence as the collapse starts. Hold 1.6.",
+          "target": "a1_euler part 3",
+          "caption": "For arbitrary complex arguments even a single exponential can be algebraic."
+        },
+        {
+          "b": 6,
+          "verb": "PULL_BACK",
+          "s": 2.8,
+          "do": "Replace the caption as the move starts. Pull back in 1.6 s to zoom 1, station centre. Parts 0, 1, 2, the circle and the arc return to their colours; part 3 stays gray. Hold 1.2.",
+          "target": "a1_euler (whole)",
+          "caption": "An older theorem covers algebraic inputs only."
+        },
+        {
+          "b": 7,
+          "verb": "BEAT",
+          "s": 1.4,
+          "do": "In 0.6 s fade parts 0, 1, 2 and a1_unit_circle to opacity 0.35, so that the gray \u22121 and the coral half-arc are the last things read. Hold 0.8 in the rest pose.",
+          "target": "a1_euler part 3",
+          "caption": "An older theorem covers algebraic inputs only."
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "title": "Count the Inputs Too",
+      "seconds": 36.0,
+      "set_piece": "A flat station: a two-row ledger of coral arguments and blue exponentials whose count 2m is built from the ledger's own row list; coral arrows for 1 and i\u03c0 are drawn from their real and imaginary parts, and a dependent pair with the computed ratio 5/3 merges into one.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3.2,
+          "do": "Rest pose. Write a2_headline in 0.9 s, hold 1.6, FadeOut 0.7. No caption.",
+          "target": "a2_headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4.6,
+          "do": "LaggedStart FadeIn of the five a2_args tiles on y = 1.9 (1.0 s). Then LaggedStart (lag_ratio 0.25, 2.0 s): for columns 0, 1, 2, 4 Create the a2_arcs arc while a copy of the coral token travels down it and becomes the blue a2_exps tile (TransformFromCopy); the gray dots of a2_exps simply fade in; a2_exp_tag appears with the first arc. Arcs then fade to 0.3. Write a2_count at (5.0, 1.2, 0) in 0.8 s. Caption in at the start. Hold 0.8.",
+          "target": "a2_args, a2_exps, a2_count",
+          "caption": "Arguments on top, exponentials below: 2m numbers in all."
+        },
+        {
+          "b": 3,
+          "verb": "ZOOM_IN",
+          "s": 2.6,
+          "do": "Zoom in 1.3 s to zoom 2.0, top-down, frame centre = midpoint of a2_args[0] and a2_exps[0]. Dim the other columns, the arcs and a2_count to 0.28. Create a2_pair_box. Replace the caption. Hold 1.3.",
+          "target": "a2_exps part 0 (with a2_args part 0)",
+          "caption": "One argument, one exponential: the pair is the unit of account."
+        },
+        {
+          "b": 4,
+          "verb": "PULL_BACK",
+          "s": 1.4,
+          "do": "Pull back in 1.4 s to zoom 1, station centre. Restore all colours; FadeOut a2_pair_box. The caption stays.",
+          "target": "ledger (a2_args + a2_exps)",
+          "caption": "One argument, one exponential: the pair is the unit of account."
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 2.6,
+          "do": "Dim a2_args, a2_exps, a2_arcs, a2_exp_tag and a2_count to 0.35. FadeIn a2_poly (gray) at (-3.3, -1.5, 0) in 0.8 s. In 1.0 s a copy of a2_args[0] flies onto a2_poly part 1 and fades into it as part 1 turns coral, and a copy of a2_exps[1] flies onto part 3 as part 3 turns blue. Replace the caption. Hold 0.8 while part 5 flickers in opacity (1 to 0.4 to 1).",
+          "target": "a2_poly",
+          "caption": "Can some polynomial equation tie two numbers together?"
+        },
+        {
+          "b": 6,
+          "verb": "TRANSFORM",
+          "s": 3.0,
+          "do": "Why: the verdict flips, a relation fails to close. Transform a2_poly[5] into a2_poly_neq[5] (gold) in 0.9 s; a brief gold flash (Indicate, scale 1.3) for 0.5 s. Replace the caption. Hold 1.6.",
+          "target": "a2_poly part 5",
+          "caption": "Independent: no nonzero rational polynomial vanishes on them."
+        },
+        {
+          "b": 7,
+          "verb": "SHOW",
+          "s": 2.8,
+          "do": "Write a2_tie (gray, the gold underline on its last 0) at (3.2, -1.5, 0) in 1.2 s. Replace the caption. Hold 1.1. In the last 0.5 s FadeOut both a2_poly and a2_tie.",
+          "target": "a2_tie part 8",
+          "caption": "A tie: \u221a2 and 2 satisfy x\u00b2 \u2212 y = 0."
+        },
+        {
+          "b": 8,
+          "verb": "SHOW",
+          "s": 4.4,
+          "do": "The ledger stays dimmed at 0.35. Replace the caption at the start. Left (0.8 s): GrowArrow the two a2_arrows_dep arrows, FadeIn a2_merge_formula and a2_rk_left ('rk = 2'). Merge (1.0 s): the offset closes, the two arrows become one, and a2_rk_left becomes 'rk = 1'. Right (1.0 s): GrowArrow the two a2_arrows_free arrows with a2_rk_right ('rk = 2'). Refusal (0.8 s): the i\u03c0 arrow rotates 25 degrees toward the real axis and springs back (there_and_back); the counter stays 2. Hold 0.3; in the last 0.5 s FadeOut both mini-planes, the formula and the counters.",
+          "target": "a2_merge_formula part 8; a2_arrows_free",
+          "caption": "Rationally independent: no fraction recipe makes one from the others."
+        },
+        {
+          "b": 9,
+          "verb": "SHOW",
+          "s": 4.2,
+          "do": "Restore the ledger and a2_count to full colour (0.6 s). GrowFromCenter a2_brace and FadeIn a2_at_least_m (1.0 s). Replace the caption. Then three selection flickers of 0.7 s each: show the four rings of S1, replace them by S2, then by S3 (FadeIn 0.2, hold 0.3, FadeOut 0.2). Leave the S3 rings at opacity 0.5. Part 4 of a2_count brightens (scale 1.15) for the last 0.5 s.",
+          "target": "a2_count part 4; a2_select_rings",
+          "caption": "Among these 2m numbers, at least m are algebraically independent."
+        },
+        {
+          "b": 10,
+          "verb": "CAPTION",
+          "s": 2.6,
+          "do": "Cross-fade the caption (0.6 s). One soft Indicate (scale 1.08, coral) on the a2_args row. Hold 2.0 in all.",
+          "target": "a2_args",
+          "caption": "When the m arguments are linearly independent over the rationals."
+        },
+        {
+          "b": 11,
+          "verb": "BEAT",
+          "s": 1.4,
+          "do": "Rest pose. Nothing moves: the olive 'at least m' beside the gold 2m.",
+          "target": "a2_at_least_m",
+          "caption": "When the m arguments are linearly independent over the rationals."
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "title": "The Law, Exactly",
+      "seconds": 41.0,
+      "set_piece": "A flat station: Theorem 1 of the preprint lies on the floor and is toured term by term; beside it a 2x2 ledger built from the list [1, i\u03c0] and its computed exponentials [e, \u22121] loses its rational entries, and the 2 on both sides of the worked inequality is the length of that list.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3.2,
+          "do": "Rest pose. Write a3_headline (two lines, 'claimed' in gold) in 1.0 s, hold 1.5, FadeOut 0.7. No caption.",
+          "target": "a3_headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 5.0,
+          "do": "Write a3_setup at (0, 2.0, 0) in 1.0 s. Write a3_theorem at (0, 0.5, 0) left to right in 2.2 s, with a3_ge_glow fading in behind part 6. Caption in as the theorem starts. Hold 1.8.",
+          "target": "a3_theorem part 6",
+          "caption": "The preprint states: the left side never falls below the right."
+        },
+        {
+          "b": 3,
+          "verb": "ZOOM_IN",
+          "s": 4.0,
+          "do": "Tour stop A. Replace the caption. Zoom in 1.3 s to zoom 2.0, top-down, frame centre = centre of VGroup(a3_theorem[2], a3_theorem[3], a3_theorem[4]); dim the other parts, a3_ge_glow and a3_setup to 0.28. Hold 1.7. Pull back in 1.0 s to zoom 1 at the station centre, restoring the colours.",
+          "target": "a3_theorem parts 2 to 4",
+          "caption": "Arguments and exponentials, counted together: 2m numbers."
+        },
+        {
+          "b": 4,
+          "verb": "ZOOM_IN",
+          "s": 4.0,
+          "do": "Tour stop B. Replace the caption. Zoom in 1.3 s to zoom 2.5, frame centre = a3_theorem[0].get_center(); dim the rest to 0.28. Hold 1.7. Pull back in 1.0 s to zoom 1, restoring the colours, and Create a3_fence around parts 1 to 5 during the pull-back.",
+          "target": "a3_theorem part 0",
+          "caption": "td: the largest number of them no polynomial can tie."
+        },
+        {
+          "b": 5,
+          "verb": "ZOOM_IN",
+          "s": 3.0,
+          "do": "Tour stop C. Replace the caption. Zoom in 1.3 s to zoom 2.5, frame centre = a3_theorem[7].get_center(); dim the rest (and the fence) to 0.28; FadeIn a3_rk_glow. Hold 1.7.",
+          "target": "a3_theorem part 7",
+          "caption": "rk: how many arguments rational combinations cannot merge."
+        },
+        {
+          "b": 6,
+          "verb": "PULL_BACK",
+          "s": 1.6,
+          "do": "Replace the caption with the attributed line. Pull back in 1.1 s to zoom 1, station centre; all parts return to their colours; FadeOut a3_rk_glow. Then part 6 with a3_ge_glow pulses once (scale 1.25 and back, 0.5 s), like a balance.",
+          "target": "a3_theorem part 6",
+          "caption": "The preprint states: the left side never falls below the right."
+        },
+        {
+          "b": 7,
+          "verb": "HEADLINE",
+          "s": 3.0,
+          "do": "FadeOut the caption. Write a3_headline2 in 0.9 s, hold 1.4, FadeOut 0.7. While it is up: FadeOut a3_setup and a3_fence, and move a3_theorem (with its glow) to (0, 2.6, 0) at scale factor 0.6 and opacity 0.45.",
+          "target": "a3_headline2",
+          "caption": ""
+        },
+        {
+          "b": 8,
+          "verb": "SHOW",
+          "s": 4.2,
+          "do": "Create a3_grid_lines and FadeIn the top row of a3_ledger (coral '1' at (-1.3, 1.0), 'i\u03c0' at (1.3, 1.0)) in 0.9 s. Then in 1.5 s Create the two a3_arcs while copies of the top cells travel down and become the blue 'e' at (-1.3, -0.6) and '-1' at (1.3, -0.6). Caption in at the start. Hold 1.8.",
+          "target": "a3_ledger",
+          "caption": "Start with 1 and i\u03c0; their exponentials are e and \u22121."
+        },
+        {
+          "b": 9,
+          "verb": "TRANSFORM",
+          "s": 3.6,
+          "do": "Why: worthless entries leave the count. In 1.2 s Create a3_strike through '-1' and recolour '-1' and '1' to gray #b0aea5; the arcs fade to 0.3. Replace the caption. Write a3_rank_two at (4.6, 0.2, 0) in 1.0 s. Hold 1.4.",
+          "target": "a3_ledger cells '-1' and '1'; a3_rank_two",
+          "caption": "\u22121 and 1 are rational: worthless for the count."
+        },
+        {
+          "b": 10,
+          "verb": "TRANSFORM",
+          "s": 4.8,
+          "do": "Why: adjoining the algebraic number i does not change the transcendence degree. Peel (1.2 s): the 'i' part of the i\u03c0 cell moves to (-3.6, 1.0, 0) and turns gray; FadeIn a3_i_tag beneath it. Slide (1.4 s): the gray cells, the strike, the grid lines and the arcs fade to 0.25; \u03c0 (coral) and e (blue) move side by side to (0.5, 0.2, 0) and (-0.5, 0.2, 0) at scale 2.0 relative to MathTex default, with a3_survivor_glows. Replace the caption as the slide starts. Then (1.0 s) FadeOut a3_rank_two and Write a3_td_two at (4.4, 0.2, 0). Hold 1.2.",
+          "target": "a3_td_two part 6",
+          "caption": "If the theorem holds, two must survive: e and \u03c0."
+        },
+        {
+          "b": 11,
+          "verb": "BEAT",
+          "s": 1.4,
+          "do": "In 0.6 s fade the peeled i, its tag and a3_td_two to 0.4 and bring a3_theorem at (0, 2.6, 0) back to opacity 1, with its coral parts 2 and 8 slightly brightened. Hold 0.8 in the rest pose. The question planted: what is a z?",
+          "target": "a3_theorem part 2",
+          "caption": "If the theorem holds, two must survive: e and \u03c0."
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "title": "A Number Is a Journey",
+      "seconds": 45.0,
+      "set_piece": "The floor under the theorem becomes the complex u-plane, and the logarithm's helicoid (r cos t, r sin t, C\u00b7t) rises from it; the coral path u = exp(s\u00b7z) is lifted with the same C, the gold bar between sheets has the computed height C\u00b72\u03c0, and the half-circle for i\u03c0 climbs exactly half of it to land above \u22121.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "SHOW",
+          "s": 2.6,
+          "do": "Rest pose. FadeIn a4_theorem (full colours, the glow on \u2265) at (0, 0.4, 0) in 1.0 s. Caption in. Hold 1.6.",
+          "target": "a4_theorem (whole)",
+          "caption": "Arguments and exponentials, counted together."
+        },
+        {
+          "b": 2,
+          "verb": "ZOOM_IN",
+          "s": 4.2,
+          "do": "THE BIG ZOOM, the only zoom 3.0 of the film. Replace the caption. In the first 0.6 s dim every glyph except a4_theorem[2][0:2] to gray at opacity 0.25 and fade in a4_z1_glow. One smooth camera move of 3.0 s to zoom 3.0, top-down (phi 0, theta -90), frame centre = a4_theorem[2][0:2].get_center(). Hold 1.2 on the lone letter.",
+          "target": "a4_theorem part 2, glyphs [0:2]",
+          "caption": "What is one of these letters, really?"
+        },
+        {
+          "b": 3,
+          "verb": "HEADLINE",
+          "s": 3.0,
+          "do": "The camera stays at zoom 3.0. FadeOut the caption. Dim the lone z_1 and its glow to 0.15. Write a4_headline (fixed in frame) in 0.9 s, hold 1.4, FadeOut 0.7; z_1 returns to full coral as the headline fades.",
+          "target": "a4_headline",
+          "caption": ""
+        },
+        {
+          "b": 4,
+          "verb": "TRANSFORM",
+          "s": 3.6,
+          "do": "Why: the letter is shown to be an integral. Still at zoom 3.0. ReplacementTransform a4_theorem[2][0:2] into a4_floor_integral (centred on the same point, at most 3.6 wide) in 1.4 s; FadeOut a4_z1_glow and all the rest of a4_theorem during the morph. Keep a hidden copy of the full theorem for beat 11. Caption in. Hold 2.2.",
+          "target": "a4_floor_integral part 2",
+          "caption": "z is what you collect walking from 1 to exp(z)."
+        },
+        {
+          "b": 5,
+          "verb": "TILT_3D",
+          "s": 5.0,
+          "do": "SET PIECE 1. ONE camera move of 4.2 s: phi 65, theta -50, zoom 0.72, frame centre (0, 0, 1.2) relative to the station. This is also the pull-back from the dive. During the move: FadeOut a4_floor_integral in the first second; FadeIn a4_uplane (1.5 s); Create a4_helicoid from the bottom up together with a4_rungs (3.5 s); FadeIn a4_card (fixed in frame, top) and a4_s_readout in the last second. Replace the caption at the start. The moment the move ends call begin_ambient_camera_rotation(rate=0.1) and let it run for the remaining 0.8 s. From here to beat 11 the camera is never still.",
+          "target": "a4_helicoid; a4_card",
+          "caption": "The floor is the plane of u; the logarithm spirals above it."
+        },
+        {
+          "b": 6,
+          "verb": "ORBIT",
+          "s": 5.4,
+          "do": "Ambient rotation continues (rate 0.1, phi 65, zoom 0.72). Replace the caption. s_tracker goes 0 to 1 in 4.6 s (linear): a4_path_dot rides lift(s, Z_EX), a4_path and a4_path_shadow are created in step with it, and a4_s_readout counts 0.00 to 1.00. The path passes one full sheet and ends 60 degrees further on. Hold 0.8.",
+          "target": "a4_path; a4_card part 9",
+          "caption": "An example z, chosen by the film."
+        },
+        {
+          "b": 7,
+          "verb": "SHOW",
+          "s": 3.2,
+          "do": "Rotation continues. Create a4_plumb from the lifted endpoint down to the floor (1.2 s), FadeIn a4_endpoint_dot at its foot and a4_climb_bracket beside it. Replace the caption. Hold 2.0.",
+          "target": "a4_plumb; a4_endpoint_dot",
+          "caption": "Height is the angle turned: the imaginary part of z."
+        },
+        {
+          "b": 8,
+          "verb": "SHOW",
+          "s": 3.6,
+          "do": "THE GASP. Rotation continues. Create a4_tau_bar from the bottom up between two consecutive sheets (1.2 s) with its glow copy; FadeIn a4_tau_label (fixed orientation). Glow pulse: glow opacity 0.25 to 0.6 to 0.25 (0.6 s). Replace the caption as the bar starts. Hold 1.8: the central image of the film.",
+          "target": "a4_tau_bar; a4_tau_label",
+          "caption": "One full loop around zero adds 2\u03c0i."
+        },
+        {
+          "b": 9,
+          "verb": "SHOW",
+          "s": 4.4,
+          "do": "The Act 1 payoff. Rotation continues. Dim a4_path, a4_path_shadow, a4_path_dot and a4_climb_bracket to 0.4. FadeIn a4_minus_one on the floor (0.4 s, overlapping). Create a4_half_path in 2.0 s: the unit half-circle climbing to height C\u00b7\u03c0, visibly half the gold bar. Create a4_half_plumb down onto the gray \u22121 (0.9 s). Replace the caption as the path starts. Hold 1.5. The card stays.",
+          "target": "a4_half_path; a4_minus_one",
+          "caption": "exp(i\u03c0) lands on plain \u22121; the path remembers half a turn."
+        },
+        {
+          "b": 10,
+          "verb": "SHOW",
+          "s": 2.4,
+          "do": "Rotation continues. Restore a4_path and its dot to full opacity. FadeIn the faint extension of a4_plumb and the two a4_ghosts rings (0.6 s); one pulse (scale 1.4 and back, 0.8 s). Replace the caption. Hold 1.0. This beat is the first cut if a repair pass needs time.",
+          "target": "a4_ghosts",
+          "caption": "Same endpoint, different journeys: whole turns apart."
+        },
+        {
+          "b": 11,
+          "verb": "RETURN_2D",
+          "s": 3.6,
+          "do": "Call stop_ambient_camera_rotation, then ONE camera move of 2.6 s to phi 0, theta -90, zoom 1, frame centre = station centre. During the move FadeOut the helicoid, rungs, u-plane, both paths, dots, plumb lines, bar, label, ghosts, \u22121, card and readout completely, and FadeIn the full a4_theorem at (0, 0.4, 0) in its colours with the three a4_spirals above its coral z's. Replace the caption at the start. Hold 1.0.",
+          "target": "a4_theorem part 2; a4_spirals",
+          "caption": "The preprint reads each number as a path integral."
+        },
+        {
+          "b": 12,
+          "verb": "BEAT",
+          "s": 0.8,
+          "do": "Rest pose over the inequality with its spiral-marked z's. Nothing moves.",
+          "target": "a4_theorem (whole)",
+          "caption": "The preprint reads each number as a path integral."
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "title": "Five Constants, One Ledger",
+      "seconds": 28.0,
+      "set_piece": "A flat station: the paper's five arguments drop their exponentials, each computed as exp of the tile above; the five constants land in gold rings over values printed from math, and a true-scale number line from 22 to 24 shows the computed gap between e^\u03c0 and \u03c0^e.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3.0,
+          "do": "Rest pose. Write a5_headline (two lines) in 0.9 s, hold 1.4, FadeOut 0.7. No caption.",
+          "target": "a5_headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4.8,
+          "do": "FadeIn a5_args with its coral tile outlines along y = 2.0 (1.0 s), commas kept. LaggedStart (lag_ratio 0.2, 2.2 s): for each of the five columns Create the gold arc while a copy of the argument tile travels down and becomes the a5_exps tile at y = 0.7 with its outline; the '-1' arrives gray; a tiny gold 'exp' on the first arc; the commas of the lower row fade in. FadeIn a5_counter at (0, -0.4, 0) (0.7 s). Caption in at the start. Hold 0.9.",
+          "target": "a5_args; a5_exps",
+          "caption": "Five independent arguments in, at least five independent numbers out."
+        },
+        {
+          "b": 3,
+          "verb": "CAPTION",
+          "s": 2.4,
+          "do": "Cross-fade the caption (0.6 s). One soft Indicate (scale 1.06) on the coral argument row only. Hold 1.8 in all. The film does not demonstrate this check.",
+          "target": "a5_args",
+          "caption": "The paper checks that the five arguments are rationally independent."
+        },
+        {
+          "b": 4,
+          "verb": "TRANSFORM",
+          "s": 4.6,
+          "do": "Why: the scattered occurrences become the corollary's list. Sync pulse (1.0 s, Indicate scale 1.15): e (a5_exps part 0), \u03c0 in both rows together (a5_args part 4 and a5_exps part 6), log \u03c0 (a5_args part 6), e^\u03c0 (a5_exps part 4), \u03c0^e (a5_exps part 8). Replace the caption. Then LaggedStart (1.6 s): copies of those five fly down to the a5_constants positions on y = -1.3 in the paper's order e, \u03c0, log \u03c0, e^\u03c0, \u03c0^e, turning cream, each closed in its gold a5_rings ring; the gray commas of a5_constants fade in. The two ledger rows, outlines, arcs and counter dim to 0.3. FadeIn a5_values beneath the rings (0.8 s). Hold 1.2.",
+          "target": "a5_constants part 8",
+          "caption": "The preprint's corollary: no rational polynomial ties these five."
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 3.2,
+          "do": "In 0.8 s FadeOut the two ledger rows, outlines, arcs and a5_counter, and shift a5_constants with a5_rings up to y = 1.7 and a5_values with them (they sit at y = 0.85). Create a5_numberline along y = -1.0 (0.8 s). Create a5_ticks at the computed positions, with a5_guides dropping from the e^\u03c0 and \u03c0^e rings (0.8 s). Replace the caption at the start. Hold 0.8.",
+          "target": "a5_numberline; a5_ticks",
+          "caption": "Two of the five sit close together on a true-scale line."
+        },
+        {
+          "b": 6,
+          "verb": "ZOOM_IN",
+          "s": 3.4,
+          "do": "Zoom in 1.5 s to zoom 2.5, top-down, frame centre = midpoint of the two ticks raised by 0.25. GrowFromCenter a5_gap_arrow and Write a5_gap_formula above it (0.8 s). Replace the caption with the f-string built from the computed difference. Hold 1.1.",
+          "target": "a5_gap_formula part 4",
+          "caption": "Close is not a relation: the gap is \u2248 0.68."
+        },
+        {
+          "b": 7,
+          "verb": "PULL_BACK",
+          "s": 2.2,
+          "do": "Replace the caption as the move begins. Pull back in 1.4 s to zoom 1, station centre. Hold 0.8.",
+          "target": "a5_constants (whole)",
+          "caption": "The proof needs arithmetic estimates for periods. From where?"
+        },
+        {
+          "b": 8,
+          "verb": "BEAT",
+          "s": 1.2,
+          "do": "Rest pose on the gold-ringed five above their number line. Nothing moves.",
+          "target": "a5_rings",
+          "caption": "The proof needs arithmetic estimates for periods. From where?"
+        }
+      ]
+    },
+    {
+      "act": 6,
+      "title": "The Price of Sharing a Bit",
+      "seconds": 33.0,
+      "set_piece": "A schematic of the cost function: two towers rise over a unit segment and a unit equilateral triangle, layer n at height n times the cost returned by half_perimeter \u00d7 log2 for that shape (1 and 3/2), and a gold bar between them has the computed height of the gap n/2.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3.0,
+          "do": "Rest pose. Write a6_headline in 0.9 s, hold 1.4, FadeOut 0.7. No caption.",
+          "target": "a6_headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4.4,
+          "do": "FadeIn a6_tag (fixed, top-left). FadeIn a6_seg_dots and Write a6_form_segment at (-3.0, 1.4, 0) (1.0 s). Create a6_wire with a6_j_label (0.8 s). The tiny value beside j switches 1, 2, 1, 2 (0.8 s). a6_hull_seg snaps around the wire (0.6 s). FadeIn a6_readout_seg at (-3.0, -1.6, 0) (0.6 s). Caption in at the start. Hold 0.6.",
+          "target": "a6_form_segment; a6_readout_seg",
+          "caption": "One shared bit between two points costs their distance: 1."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 4.0,
+          "do": "The segment group stays at full brightness. FadeIn the x and y dots of a6_tri_dots (0.6 s). FadeIn the dot w while a6_form_triangle is written at (3.0, 2.7, 0) (0.9 s). Create a6_hull_tri, the DOTTED olive edges, with the gold j at the centroid (0.9 s). FadeIn a6_readout_tri at (3.0, -1.6, 0) (0.6 s). Replace the caption as w appears. Hold 1.0.",
+          "target": "a6_form_triangle part 2; a6_readout_tri",
+          "caption": "Shared by three corners: half the perimeter, 3/2."
+        },
+        {
+          "b": 4,
+          "verb": "ZOOM_IN",
+          "s": 2.4,
+          "do": "Zoom in 1.2 s to zoom 2.0, top-down, frame centre (3.0, -1.0, 0), so the readout and the triangle's base share the frame. Dim the segment group to 0.3. FadeIn the glow copy of a6_readout_tri. Hold 1.2. The caption stays.",
+          "target": "a6_readout_tri",
+          "caption": "Shared by three corners: half the perimeter, 3/2."
+        },
+        {
+          "b": 5,
+          "verb": "PULL_BACK",
+          "s": 1.4,
+          "do": "Pull back in 1.4 s to zoom 1, station centre. Restore the segment group; fade the readout glow. The 1 and the 3/2 are read together.",
+          "target": "a6_readout_seg; a6_readout_tri",
+          "caption": "Shared by three corners: half the perimeter, 3/2."
+        },
+        {
+          "b": 6,
+          "verb": "TILT_3D",
+          "s": 6.0,
+          "do": "SET PIECE 2. In the first 0.6 s FadeOut a6_tag, both forms, the j labels and both floor readouts; FadeIn a6_card_counters (fixed in frame, top, with its gray word 'schematic'). ONE camera move of 2.6 s: phi 65, theta -60, zoom 0.8, frame centre (0, 0, 1.8). Starting 0.6 s into the beat and running 4.4 s: n_tracker goes 1 to N = 8 while LaggedStart raises the layers of a6_tower_seg and a6_tower_tri (each layer fades in as it rises from the floor to its height); the counters tick with the layers. The moment the camera move ends call begin_ambient_camera_rotation(rate=0.1). Replace the caption at the start. The camera is moving for the whole beat.",
+          "target": "a6_tower_seg; a6_tower_tri; a6_card_counters",
+          "caption": "The gap grows by 1/2 with each additional tensor copy."
+        },
+        {
+          "b": 7,
+          "verb": "ORBIT",
+          "s": 4.2,
+          "do": "Ambient rotation continues (rate 0.1, phi 65, zoom 0.8). Create a6_leaders and grow a6_gap_bar with its glow from the bottom up (1.0 s). Replace the card: FadeOut a6_card_counters, FadeIn a6_card_bound on the same plate (0.8 s), the o(n) fully visible. Replace the caption as the card swaps. Hold 2.4 under rotation.",
+          "target": "a6_card_bound part 3; a6_gap_bar",
+          "caption": "Schematic of the cost, not of the proof."
+        },
+        {
+          "b": 8,
+          "verb": "RETURN_2D",
+          "s": 3.6,
+          "do": "Call stop_ambient_camera_rotation, then ONE camera move of 2.0 s to phi 0, theta -90, zoom 1, station centre. During the move FadeOut a6_card_bound, the gap bar and the leaders, and fade the towers and floor figures to opacity 0.25. Replace the caption at the start. In the last second of the move and 0.4 s after it (1.0 s in all): FadeIn a6_ghost_spiral and a6_ghost_triangle, Create the two pieces of a6_broken_arc toward the centre, stopping at the break, and FadeIn a6_break_tag in the break. Hold 0.6.",
+          "target": "a6_broken_arc; a6_break_tag",
+          "caption": "The film does not show how this yields period estimates."
+        },
+        {
+          "b": 9,
+          "verb": "BEAT",
+          "s": 0.8,
+          "do": "Rest pose on the broken arc. Nothing moves.",
+          "target": "a6_broken_arc",
+          "caption": "The film does not show how this yields period estimates."
+        }
+      ]
+    },
+    {
+      "act": 7,
+      "title": "What the Repository States",
+      "seconds": 24.0,
+      "set_piece": "A calm flat station: the three lines of the Lean statement from ComparatorChallenges/Schanuel.lean lie on a dark plate exactly as written, `sorry` included; nothing is computed here except the indents, taken from the typewriter character width.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.8,
+          "do": "Rest pose. Write a7_headline in 0.8 s, hold 1.3, FadeOut 0.7. No caption.",
+          "target": "a7_headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 3.4,
+          "do": "FadeIn a7_plate (0.5 s). FadeIn a7_lean1, then a7_lean2, then a7_lean3 with a7_sorry_underline, one at a time (1.9 s in all), in their colours. Nothing glows and nothing pulses in this act. Caption in with line 1. Hold 1.0.",
+          "target": "a7_lean1; a7_lean2; a7_lean3",
+          "caption": "The formal statement, from ComparatorChallenges/Schanuel.lean."
+        },
+        {
+          "b": 3,
+          "verb": "ZOOM_IN",
+          "s": 2.8,
+          "do": "Zoom in 1.2 s to zoom 2.2, top-down, frame centre = centre of VGroup(a7_lean2[0], a7_lean2[1], a7_lean2[2]). Dim the rest of the plate text to 0.3. Replace the caption. Hold 1.6.",
+          "target": "a7_lean2 parts 0 to 2",
+          "caption": "The same inequality: n independent inputs, degree at least n."
+        },
+        {
+          "b": 4,
+          "verb": "PULL_BACK",
+          "s": 1.2,
+          "do": "Pull back in 1.2 s to zoom 1, station centre. Restore the colours. The caption stays.",
+          "target": "a7_plate (whole statement)",
+          "caption": "The same inequality: n independent inputs, degree at least n."
+        },
+        {
+          "b": 5,
+          "verb": "ZOOM_IN",
+          "s": 2.8,
+          "do": "Zoom in 1.2 s to zoom 2.5, top-down, frame centre = a7_lean3.get_center(). Dim lines 1 and 2 to 0.3. The word stays plain gray with its gold underline: no red, no flash, no shake. Replace the caption. Hold 1.6.",
+          "target": "a7_lean3 part 0",
+          "caption": "A statement file: the proof body here is sorry."
+        },
+        {
+          "b": 6,
+          "verb": "PULL_BACK",
+          "s": 2.6,
+          "do": "Replace the caption as the move begins. Pull back in 1.2 s to zoom 1, station centre; all lines return to their colours. Hold 1.4.",
+          "target": "a7_plate (whole statement)",
+          "caption": "The repository's scope note says Lean proves it; not shown here."
+        },
+        {
+          "b": 7,
+          "verb": "SHOW",
+          "s": 4.0,
+          "do": "Dim lines 1 and 2 to 0.55 (0.6 s); a7_lean3 keeps full opacity. FadeIn a7_provenance at (0, -1.6, 0) (1.0 s). FadeIn a7_final_z to the right of 'sorry' (0.6 s). Replace the caption with the film's last sentence as the provenance appears. Hold 1.8. The optional roll-call ring is cut.",
+          "target": "a7_provenance; a7_final_z",
+          "caption": "This film shows the statement and one idea. It does not check the proof."
+        },
+        {
+          "b": 8,
+          "verb": "BEAT",
+          "s": 1.2,
+          "do": "Rest pose. Final stillness: the coral z with its spiral beside the gray sorry, the provenance line and the honesty line. Nothing moves.",
+          "target": "a7_final_z; a7_lean3",
+          "caption": "This film shows the statement and one idea. It does not check the proof."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    "Manim CE 0.19+, one ThreeDScene. No external assets, no file IO, no network. Only the default TeX template (amsmath, amssymb): \\operatorname, \\tfrac, \\text, \\mathbb, \\texttt.",
+    "Camera: move it only through the kit (self.cam for a combined phi/theta/zoom/frame_center move, self.zoom_to for a dive onto a mobject, self.pull_back for the return to zoom 1). Never call .animate on the camera. During the two set pieces, begin_ambient_camera_rotation(rate=0.1) starts the moment the tilt move ends and stop_ambient_camera_rotation is called just before the return move; the rate never exceeds 0.16.",
+    "Every act is self-contained: it builds every object it uses, and nothing persists from another act. All positions are relative to the centre of the act's station; add the station centre supplied by the runtime. The flight in (2.0 s) and the clear-out (1.2 s) are automatic; the beats of an act add up to its seconds minus 3.2 (Act 1: 20.8, Act 2: 32.8, Act 3: 37.8, Act 4: 41.8, Act 5: 24.8, Act 6: 29.8, Act 7: 20.8; film total 231.0 s).",
+    "Every act starts and ends in the rest pose: phi 0, theta -90 degrees, zoom 1, frame centred on the station.",
+    "Formulas that are zoomed live in world space on the floor z = 0. Headlines, captions, cards with their dark plates, the Act 6 tag and ghost icons are fixed in frame (add_fixed_in_frame_mobjects). 3D labels that must face the camera use add_fixed_orientation_mobjects.",
+    "Captions: italic Text, font_size 30, cream, lower third, at most 14 words, one at a time; a new caption replaces the old one, never stacked. No caption while a headline is up. Headlines are font_size 64 or more, alone on screen. At most two text blocks visible at once besides the formula card.",
+    "Build every formula from multi-argument MathTex with the latex_parts given, verbatim, as raw strings. No fragment contains '{{'. Where an integral has both limits the upper limit is listed first. Dim with set_opacity and restore the part's own colour on the pull-back.",
+    "Colour identity is fixed for the whole film: coral arguments, blue exponentials, gold verdicts and 2\u03c0i, olive td, rk and counters, gray for the algebraic. The \u22121 is gray from its collapse in Act 1 and gray wherever it appears later (Acts 3, 4, 5).",
+    "Geometry is computed in the file: the half-arc from exp(i\u03c0s); the helicoid from helicoid(r, t) with one constant C shared by the path lift; the 2\u03c0 bar from the difference of two surface heights; the triangle from (0,0), (1,0), (1/2, \u221a3/2) with an assertion that the sides are 1; the costs from half_perimeter \u00d7 log2; tower heights from the costs; number-line ticks from one scale.",
+    "No typed decimals: 2m from len(ROWS); the 2 of rk and td from len(ARGS_TWO); 'five' from len(ARGS_FIVE); the \u2248 values from math.e, math.pi, math.log(math.pi), math.exp(math.pi), math.pi**math.e; the gap from their difference (also in the caption); 3/2 from Fraction of the computed cost; the (\u221a2)\u00b2 \u2212 2 = 0 from a rounded computation; 5/3 from Fraction(5, 3). The only free constants are the example Z_EX = 0.3 + (7\u03c0/3)i and scene scales (C, S, H, K, K5), which are never displayed.",
+    "Keep every visible object within 20 units of the frame centre along the view axis; the helicoid spans about 7.5 units in height and the towers at most 4.8.",
+    "HONESTY, attribution: the film's own voice never says 'proved', 'solved', 'settled' or 'confirmed'. Every statement of proof is attributed ('the preprint states', 'a claimed proof', 'the preprint's corollary', 'the paper checks', 'the repository's scope note says'). The Act 3 headline keeps the word 'claimed'; the e-and-\u03c0 consequence is stated conditionally ('If so', 'If the theorem holds').",
+    "HONESTY, Lean: the Lean text is shown character for character with ':= by' and 'sorry'; it is captioned as the formal statement and as a statement file, never as a machine-checked proof. The scope note's claim is reported as the scope note's, 'not shown here'.",
+    "HONESTY, tensor picture: Act 6 is labelled 'schematic' on screen from its first picture to its last card. The o(n) in 'at least 3n/2 \u2212 o(n)' stays visible and undimmed. The broken arc must not close, and the caption says the film does not show how the cost bound yields period estimates.",
+    "HONESTY, logarithm surface: height is the imaginary part of z (the angle turned), not z; the example z is captioned 'chosen by the film'; the 2\u03c0 label is the mathematical quantity, not the scene length.",
+    "HONESTY, numbers: values carry \u2248; e^\u03c0 and \u03c0^e are shown at true scale with their gap printed, and the number line is a labelled window from 22 to 24. 'Independent' is always qualified in captions by 'polynomial' or 'rational'; rational independence is described as a 'fraction recipe' or 'rational combinations', never as 'directions'.",
+    "Not in the film: the proof machinery (2-adic homology, Galois translates, orbit estimates), the other family 382 papers beyond nothing at all (the roll-call is cut), families 383 and 384, decidability, any named individual other than Schanuel in the Act 3 headline, any claim about AI beyond the source."
+  ],
+  "acceptance": [
+    "Total running time is 231 s (at most 240), in 7 acts of 24, 36, 41, 45, 28, 33 and 24 s; every act opens and closes top-down at zoom 1 over its own station.",
+    "The camera reaches zoom 3.0 exactly once, in Act 4, into the single coral z_1; every other zoom is 2.0 to 2.5 and every zoom is followed by a pull-back to zoom 1 in which the part is seen inside the whole.",
+    "There are exactly two tilted 3D set pieces (the logarithm helicoid in Act 4 and the cost towers in Act 6), and from the tilt to the descent in each the camera is never still.",
+    "Every formula on screen has a one-line italic caption of at most 14 words; captions are replaced, never stacked; every act opens with a full-screen headline, or (Act 4) reaches one before any new mathematics.",
+    "Theorem 1 appears exactly as td_\u211a \u211a(z_1,\u2026,z_m, e^{z_1},\u2026,e^{z_m}) \u2265 rk_\u211a z, the five arguments as 1, i\u03c0, \u03c0, log \u03c0, e log \u03c0, and the Lean statement character for character, ending in ':= by' and a visible gray 'sorry'.",
+    "The \u22121 turns gray once in Act 1 and is gray in every later appearance; z's are coral, exponentials blue, \u2265 and 2\u03c0 gold, td and rk olive, throughout.",
+    "Printed numbers match computation: \u2248 2.7183, 3.1416, 1.1447, 23.1407, 22.4592; gap \u2248 0.6815 (caption \u2248 0.68); costs 1 and 3/2; counters 8, 12.0, 4.0 at n = 8; the half-turn path ends at half the height of the 2\u03c0 bar, directly above \u22121.",
+    "No frame, caption or headline says in the film's own voice that the conjecture is proved, solved or settled; 'claimed' is in the Act 3 headline; the word 'schematic' is on screen through Act 6's pictures; the o(n) is legible; the arc between the two ghost icons is broken; the last caption reads 'This film shows the statement and one idea. It does not check the proof.' above the provenance line with December 12 for the repository entry and December 11 for the preprints."
+  ]
+}

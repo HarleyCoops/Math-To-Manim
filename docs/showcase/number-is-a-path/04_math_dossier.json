@@ -1,0 +1,1533 @@
+{
+  "formulas": [
+    {
+      "id": "A1_euler_collapse",
+      "act_number": 1,
+      "latex_parts": [
+        "e",
+        "^{i\\pi}",
+        "=",
+        "-1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The base e: whatever sits above it gets exponentiated.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Feed it i\u03c0, and the exponential returns plain \u22121.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "For arbitrary complex arguments even a single exponential can be algebraic.",
+          "identity": "light",
+          "color_override": "#b0aea5 once it collapses (starts blue with a glow copy, ends flat gray)",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the preprint's own illustration, quoted in its introduction: 'For arbitrary complex arguments even a single exponential can be algebraic, as e^{i\u03c0} = \u22121 illustrates.' The argument i\u03c0 is transcendental, but its exponential is the integer \u22121, the root of x + 1 = 0. Lindemann\u2013Weierstrass covers only algebraic arguments, so it says nothing against this collapse. This is why Schanuel counts the arguments too.",
+      "common_misreading": "Newcomers read e^{i\u03c0} = \u22121 as an equation tying e to \u03c0, hence as evidence that they are algebraically dependent. It is not a polynomial relation between e and \u03c0: the exponent is not a rational power and i is involved. The captions should say the output collapsed, not that e and \u03c0 are tied. BUILD NOTE: the part '^{i\\pi}' compiles alone, since a superscript on an empty nucleus is legal. If the director prefers zero risk, build MathTex('e^{i\\pi}', '=', '-1') and address the exponent as formula[0][1:3] (glyphs i, \u03c0) and the base as formula[0][0]."
+    },
+    {
+      "id": "A2_arguments_row",
+      "act_number": 2,
+      "latex_parts": [
+        "z_1",
+        "z_2",
+        "z_3",
+        "\\dots",
+        "z_m"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "An argument: a complex number we feed to the exponential.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "And so on: m arguments in all.",
+          "identity": "matter",
+          "color_override": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The last of the m arguments.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the top row of Schanuel's ledger. The paper says: 'Stephen Schanuel proposed counting the arguments as well as their exponentials.' The parts are tokens to be spread out as tiles (arrange(RIGHT, buff\u22480.9)); they are not a comma-separated formula. Every z in the film is coral from here on.",
+      "common_misreading": "The viewer may think m = 4 because four tokens are visible. The \\dots token must be clearly present, and the count is the symbol m, not a number."
+    },
+    {
+      "id": "A2_exponentials_row",
+      "act_number": 2,
+      "latex_parts": [
+        "e^{z_1}",
+        "e^{z_2}",
+        "e^{z_3}",
+        "\\dots",
+        "e^{z_m}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Its exponential: the blue twin of the coral argument above.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Arguments on top, exponentials below: 2m numbers in all.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the bottom row of the ledger. Each token is the exponential of the token directly above it, so column j is the pair (z_j, e^{z_j}), which is the unit of account in the theorem. The whole token e^{z_j} is blue, including its little z, because the token plays the exponential role.",
+      "common_misreading": "Viewers think only this row matters, since that is the Lindemann\u2013Weierstrass habit. The Act 1 collapse showed this row alone can be worthless; the count is over both rows. For the column zoom (z_j over e^{z_j}), zoom onto column index 0 or 4. There is no literal z_j token."
+    },
+    {
+      "id": "A2_count_2m",
+      "act_number": 2,
+      "latex_parts": [
+        "m",
+        "+",
+        "m",
+        "=",
+        "2m"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "m arguments.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "m exponentials.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Arguments on top, exponentials below: 2m numbers in all.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The introduction says 'one can always find m algebraically independent numbers among the resulting 2m numbers.' The counter is symbolic. In the file, derive the factor 2 as the number of ledger rows (len(rows)), so the displayed '2m' is built from the ledger data structure.",
+      "common_misreading": "'At least m of 2m' sounds like 'half of them, chosen in advance'. The theorem does not say which m. Survivors can be any mix of arguments and exponentials, which is why the olive bracket must flicker across mixed selections."
+    },
+    {
+      "id": "A2_poly_template",
+      "act_number": 2,
+      "latex_parts": [
+        "P(",
+        "x",
+        ",",
+        "y",
+        ")",
+        "=",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "P: any nonzero polynomial with rational coefficients.",
+          "identity": "structure",
+          "color_override": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "A slot for the first number.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "A slot for the second number.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Independent: no nonzero rational polynomial vanishes on them.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Numbers a, b are algebraically independent over \u211a when P(a, b) \u2260 0 for every nonzero polynomial P with rational coefficients. To flip the verdict, build a twin MathTex('P(', 'x', ',', 'y', ')', '\\neq', '0') at the same position and Transform part 5 only. The template starts gray; the slots take coral and blue when tokens land.",
+      "common_misreading": "'Independent' gets heard as 'unrelated' or as statistical independence. It means exactly that no nonzero polynomial equation with rational coefficients holds between them. The picture shows a schematic single P failing; the definition quantifies over all P, so the caption must carry 'no nonzero rational polynomial'."
+    },
+    {
+      "id": "A2_tie_example",
+      "act_number": 2,
+      "latex_parts": [
+        "x^2",
+        "-",
+        "y",
+        "=",
+        "(\\sqrt{2})^2",
+        "-",
+        "2",
+        "=",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A tie looks like this: a polynomial that does vanish.",
+          "identity": "structure",
+          "color_override": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Put x = \u221a2: its square is 2.",
+          "identity": "structure",
+          "color_override": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "Dependent pair: \u221a2 and 2 satisfy x\u00b2 \u2212 y = 0.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the film's own contrast example and is not from the paper. The pair (\u221a2, 2) is algebraically dependent because P(x, y) = x\u00b2 \u2212 y vanishes on it. Compute the final 0 in the file as round(math.sqrt(2)**2 - 2, 12); the raw float is about 4.4e\u221216, so round before display or show the symbolic 0. The whole example stays gray, the film's colour for algebraic numbers.",
+      "common_misreading": "The viewer may think dependence needs a simple or linear relation. Any polynomial counts, of any degree. This beat is optional and is the first cut in Act 2 if beats run over."
+    },
+    {
+      "id": "A2_rational_merge",
+      "act_number": 2,
+      "latex_parts": [
+        "3",
+        "\\cdot",
+        "\\tfrac{5}{3}z",
+        "-",
+        "5",
+        "\\cdot",
+        "z",
+        "=",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "A second argument that is just a fraction times the first.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The first argument.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "A fraction recipe links them, so they count as one.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is rational dependence in its smallest form: z and (5/3)z satisfy 3\u00b7(5/3)z \u2212 5\u00b7z = 0, so their rational span has dimension 1 and rk drops from 2 to 1. In the file use Fraction(5, 3) and derive the integer coefficients 3 and 5 from its denominator and numerator. DIRECTOR'S CHANGE: the act sketch used the ratio 3/2. I replaced it with 5/3 because 3/2 is the triangle cost in Act 6, and an accidental echo of the same number would suggest a link that is not there.",
+      "common_misreading": "Viewers think 'independent' means pointing in different directions. Two real numbers like 1 and \u03c0 lie on one line and are still rationally independent. Say 'rational combinations', never 'directions'."
+    },
+    {
+      "id": "A2_rational_free",
+      "act_number": 2,
+      "latex_parts": [
+        "a",
+        "\\cdot 1",
+        "+",
+        "b",
+        "\\cdot i\\pi",
+        "=",
+        "0",
+        "\\;\\Rightarrow\\;",
+        "a=b=0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "a and b: any two fractions.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The argument 1.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The argument i\u03c0.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "Rationally independent: no fraction recipe makes one from the others.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "For rational a and b, the real part of a\u00b71 + b\u00b7i\u03c0 is a and the imaginary part is b\u03c0, so the sum vanishes only if a = b = 0. Hence 1 and i\u03c0 are linearly independent over \u211a and rk_\u211a(1, i\u03c0) = 2. These are the two arguments the paper feeds to the theorem in its corollary ('Start with 1, i\u03c0'). The equation is optional on screen; the two non-merging coral arrows may carry the beat alone.",
+      "common_misreading": "The viewer may think a and b can be any real or complex numbers, in which case b = i/\u03c0 and a = 1 would cancel. The coefficients are rational only, and the caption must say 'fraction'."
+    },
+    {
+      "id": "A3_setup_line",
+      "act_number": 3,
+      "latex_parts": [
+        "\\text{For any }",
+        "z",
+        "=",
+        "(z_1,\\dots,z_m)",
+        "\\in",
+        "\\mathbb{C}^m"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "z: the whole list of arguments, as one object.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "m complex numbers, with no restriction at all.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Any m complex numbers.",
+          "identity": "structure",
+          "color_override": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the hypothesis line of Theorem 1 in the preprint, verbatim: 'For any z=(z_1,\\dots,z_m)\\in\\C^m'. The theorem has no independence hypothesis; the rank on the right-hand side absorbs it. That is why the paper calls this form equivalent to the abstract's 'linearly independent' form.",
+      "common_misreading": "Viewers assume the theorem requires the z_j to be independent. In this form it does not: dependent arguments simply lower rk. Share one caption with A3_theorem (two text blocks at most)."
+    },
+    {
+      "id": "A3_theorem",
+      "act_number": 3,
+      "latex_parts": [
+        "\\operatorname{td}_{\\mathbb{Q}}",
+        "\\mathbb{Q}(",
+        "z_1,\\dots,z_m",
+        ",",
+        "e^{z_1},\\dots,e^{z_m}",
+        ")",
+        "\\ge",
+        "\\operatorname{rk}_{\\mathbb{Q}}",
+        "z"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "td: the largest number of them no polynomial can tie.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Everything you can build from them by arithmetic.",
+          "identity": "structure",
+          "color_override": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The m arguments.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Arguments and exponentials, counted together: 2m numbers.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The preprint states: the left side never falls below the right.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 7,
+          "plain_words": "rk: how many arguments rational combinations cannot merge.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The same list z of arguments.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is Theorem 1 of the preprint, verbatim in content: td_\u211a \u211a(z_1,\u2026,z_m,e^{z_1},\u2026,e^{z_m}) \u2265 rk_\u211a z, where rk_\u211a z is 'the dimension of the rational span of the entries of a tuple z'. For rationally independent z_j the bound is m; conversely, applying that case to a basis chosen from the z_j gives the general inequality. The paper's macro \\td is not expanded in the supplied text, so the film sets it as upright 'td' via \\operatorname; use that same spelling everywhere. For the Act 4 dive, the glyph z_1 is formula[2][0:2] (z and its subscript 1); part 2 has 9 glyphs: z, 1, comma, three dots, comma, z, m.",
+      "common_misreading": "There are three. (1) td counts all 2m numbers: it is the size of the largest polynomial-free subset, at most 2m. (2) The independent ones need not be the z's or the e^z's; they can be a mix. (3) \u2265 is a lower bound, not an equality. The theorem never says which numbers survive, only how many at least. Attribution is mandatory: 'The preprint states', never 'it is proved'."
+    },
+    {
+      "id": "A3_ledger_cells",
+      "act_number": 3,
+      "latex_parts": [
+        "1",
+        "i",
+        "\\pi",
+        "e",
+        "-1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The argument 1: rational, so worthless for the count.",
+          "identity": "matter",
+          "color_override": "starts coral, goes #b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "i is algebraic: it peels off without changing the count.",
+          "identity": "matter",
+          "color_override": "starts coral, goes #b0aea5 with tag 'i is algebraic'",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "\u03c0 survives.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "e survives: it is the exponential of 1.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "\u22121 is algebraic: struck out.",
+          "identity": "light",
+          "color_override": "#b0aea5 with a strike line",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the paper's first step in the proof of its corollary: 'Start with 1, i\u03c0. Their exponentials are e, \u22121, so the bound gives independence of e, \u03c0.' Build it as a 2\u00d72 grid: top row MathTex('1') and MathTex('i', '\\pi') in coral, bottom row MathTex('e') and MathTex('-1') in blue. The parts listed here are the grid cells, with i\u03c0 split into two parts so the i can peel off. They are not one inline formula. The four numbers generate \u211a(i\u03c0, e), whose transcendence degree is at least rk = 2. Adjoining or removing the algebraic number i does not change transcendence degree, so e and \u03c0 are algebraically independent over \u211a.",
+      "common_misreading": "The viewer may think the ledger proves e and \u03c0 independent on its own. It does so only if Theorem 1 holds, hence the conditional headline 'If so, e and \u03c0 share no equation.' The viewer may also think the survivors must be one per column; here they are i\u03c0 (an argument) and e (an exponential), from different columns."
+    },
+    {
+      "id": "A3_rank_two",
+      "act_number": 3,
+      "latex_parts": [
+        "\\operatorname{rk}_{\\mathbb{Q}}",
+        "(1,\\,i\\pi)",
+        "=",
+        "2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The rank: arguments that rational combinations cannot merge.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The two arguments, 1 and i\u03c0.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Two: one is real, the other imaginary.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "1 is real and i\u03c0 is purely imaginary and nonzero, so no rational combination of them vanishes except the trivial one (see A2_rational_free). The displayed 2 must be produced as len(arguments) from the file's argument list [1, i\u03c0], not typed.",
+      "common_misreading": "The viewer may think rk is simply 'how many arguments there are'. It equals the count only because these two are rationally independent."
+    },
+    {
+      "id": "A3_td_two",
+      "act_number": 3,
+      "latex_parts": [
+        "\\operatorname{td}_{\\mathbb{Q}}",
+        "\\mathbb{Q}(",
+        "i\\pi",
+        ",",
+        "e",
+        ")",
+        "\\ge",
+        "2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The count of numbers no polynomial can tie.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The surviving argument.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The surviving exponential.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Two independent numbers must survive: they are e and \u03c0.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 7,
+          "plain_words": "At least two, and only two candidates remain.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "\u211a(1, i\u03c0, e, \u22121) = \u211a(i\u03c0, e) because 1 and \u22121 are rational. Theorem 1 gives transcendence degree \u2265 2; a field generated by two numbers has degree at most 2, so i\u03c0 and e are algebraically independent, and therefore so are \u03c0 and e, since i is algebraic. The 2 is the same len(arguments) as in A3_rank_two. Show either this line or the bare gold '\u2265 2' counter, not both alongside A3_rank_two and the theorem; mind the two-text-block limit.",
+      "common_misreading": "'\u2265 2' may suggest there could be three or more. With two generators, 2 is also the ceiling, so here the bound is sharp. Independence is over \u211a, as the corollary says."
+    },
+    {
+      "id": "A4_floor_integral",
+      "act_number": 4,
+      "latex_parts": [
+        "z",
+        "=",
+        "\\int",
+        "^{e^{z}}",
+        "_{1}",
+        "\\frac{du}{u}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The same coral z the camera dived into.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "z is what you collect walking from 1 to e^z.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The walk ends at the exponential, e^z.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The walk starts at the point 1.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "At each step, collect the step divided by where you stand.",
+          "identity": "structure",
+          "color_override": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "From the preprint: 'we write z_j = \u222b_1^{e^{z_j}} du/u along the path u = exp(s z_j), 0 \u2264 s \u2264 1.' Check: on that path du = z\u00b7u ds, so du/u = z ds and the integral over s from 0 to 1 is exactly z. BUILD NOTE (important): the upper limit is listed before the lower limit on purpose. LaTeX accepts either order and typesets identically, but TeX writes the superscript glyphs to the output before the subscript glyphs, and Manim assigns glyphs to parts in output order. With the order given here, part 3 = (e, z) and part 4 = (1). Verify once at render time by colouring part 4 alone; if it lights the wrong glyph, swap the colours of parts 3 and 4.",
+      "common_misreading": "The viewer may think the integral depends only on the endpoints 1 and e^z. It depends on the path: going around zero an extra time adds 2\u03c0i. That is the whole point of the staircase, so the caption says 'walking', and the card names the path."
+    },
+    {
+      "id": "A4_card_path",
+      "act_number": 4,
+      "latex_parts": [
+        "z_j",
+        "=",
+        "\\int",
+        "^{e^{z_j}}",
+        "_{1}",
+        "\\frac{du}{u}",
+        ",\\quad",
+        "u",
+        "=",
+        "\\exp(s\\,z_j)",
+        ",\\quad",
+        "0\\le s\\le 1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Each argument z_j.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The preprint reads each number as a path integral.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Endpoint: the exponential.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Start: the point 1.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 9,
+          "plain_words": "The path: turn the dial s and u spirals out from 1.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 11,
+          "plain_words": "s runs from 0 to 1.",
+          "identity": "structure",
+          "color_override": "#b0aea5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the fixed-in-frame card for set piece 1 (dark plate, top of frame; never zoomed). It is the paper's sentence in symbols: z_j = \u222b_1^{e^{z_j}} du/u along u = exp(s z_j), 0 \u2264 s \u2264 1. At s = 0 the path is at u = 1 and at s = 1 it is at e^{z_j}; in between, for z = a + ib, u(s) = e^{sa}(cos sb + i sin sb), a logarithmic spiral when a \u2260 0. The same limit-order note as A4_floor_integral applies to parts 3 and 4. Inside part 9 the z_j glyphs may be recoloured coral: part 9 has 8 glyphs, e, x, p, (, s, z, j, ), so the z_j is formula[9][5:7].",
+      "common_misreading": "s may be read as time or as a new unknown. It is only a dial that draws the path. A second misreading is that the proof is this formula; it is only the proof's opening move."
+    },
+    {
+      "id": "A4_height_is_angle",
+      "act_number": 4,
+      "latex_parts": [
+        "\\text{height}",
+        "=",
+        "\\arg u",
+        "=",
+        "\\operatorname{Im}\\,\\log u"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "How high the path has climbed on the staircase.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Height is the angle turned: the imaginary part of z.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The imaginary part of the logarithm.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The helicoid point over u = r e^{it} is (r cos t, r sin t, c\u00b7t): height is c times the accumulated angle t, which is Im log u followed continuously. For the path u = exp(s z) with z = a + ib, the angle at s is s\u00b7b and the radius is e^{s a}. The final height is c\u00b7Im z, and Re z is recorded by the radius as log|u|. OPTIONAL as a formula: the caption alone can carry this beat. If shown, it replaces the card (one card at a time).",
+      "common_misreading": "'z is the height' overclaims. Only the imaginary part of z is height; the real part is the logarithm of the distance from the puncture. The on-screen height in scene units is c\u00b7Im z, so any displayed number must be Im z itself, with the scale c divided out."
+    },
+    {
+      "id": "A4_example_z",
+      "act_number": 4,
+      "latex_parts": [
+        "z",
+        "=",
+        "a",
+        "+",
+        "b",
+        "\\,i"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "An example z, chosen by the film.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Real part: how far the spiral moves out.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Imaginary part: how far around, and how high.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "TEMPLATE, not literal: replace parts 2 and 4 by DecimalNumber mobjects, or by MathTex built from f-strings, showing the file's constants. Recommended: A_EX = 0.3 and B_EX = 7*math.pi/3, one full turn plus a sixth, 'a little over 2\u03c0'. Then the endpoint is e^z = e^{0.3}(cos(\u03c0/3) + i sin(\u03c0/3)) \u2248 0.675 + 1.169i, comfortably off the axes. All positions come from one function u_path(s, z) = cmath.exp(s*z) and one lift (u.real, u.imag, C*s*z.imag). Do not print the letters a and b on screen unless they are replaced by their numbers.",
+      "common_misreading": "The viewer may think this z is special or comes from the paper. It is the film's illustrative choice, and the caption 'An example z, chosen by the film.' is required."
+    },
+    {
+      "id": "A4_loop_period",
+      "act_number": 4,
+      "latex_parts": [
+        "\\theta",
+        "=",
+        "2\\pi i"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "\u03b8: the loop period, the cost of one full turn.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "One full loop around zero adds 2\u03c0i.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "From the preprint: 'Adjoin the loop period \u03b8 = 2\u03c0i to the arguments.' Integrating du/u once counter-clockwise around zero gives 2\u03c0i; on the helicoid this is the vertical gap between consecutive sheets, c\u00b72\u03c0 in scene units. The gold bar's length is surface_height(t + math.tau) \u2212 surface_height(t) from the helicoid function. Its label is '2\u03c0' (the Im z it represents), optionally with the decimal f'{math.tau:.4f}'; do not print the scene length c\u00b72\u03c0.",
+      "common_misreading": "The bar may be read as a distance in the u-plane. It is a difference in z: the endpoint e^z is the same on both sheets and only the journey differs. Do not confuse this \u03b8 with a camera angle; it appears only on this label."
+    },
+    {
+      "id": "A4_half_turn",
+      "act_number": 4,
+      "latex_parts": [
+        "i\\pi",
+        "=",
+        "\\int",
+        "^{-1}",
+        "_{1}",
+        "\\frac{du}{u}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "i\u03c0: half a turn of the staircase.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "e^{i\u03c0} lands on plain \u22121; the path remembers half a turn.",
+          "identity": "light",
+          "color_override": "#b0aea5 (the algebraic \u22121 stays gray, as in Act 1)",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Start at 1.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Apply the paper's formula to z = i\u03c0: the path u = exp(s\u00b7i\u03c0), 0 \u2264 s \u2264 1, is the upper unit half-circle from 1 to \u22121, and \u222b du/u = \u222b_0^1 i\u03c0 ds = i\u03c0. Its lift climbs to height c\u00b7\u03c0, exactly half the gold 2\u03c0 bar; compute the height as C*math.pi from the same lift function. This pays off Act 1: the endpoint \u22121 is algebraic and forgets the climb, and the path keeps it. This card replaces A4_card_path for one beat; it is optional if the beat count is at 12, because the caption can carry it. The limit-order note of A4_floor_integral applies: part 3 has 2 glyphs (\u2212, 1) and part 4 has 1.",
+      "common_misreading": "The integral from 1 to \u22121 looks like a real integral through 0, which diverges. The path goes around the puncture along the upper half-circle; the coral arc must be visible while this is on screen."
+    },
+    {
+      "id": "A4_whole_turns",
+      "act_number": 4,
+      "latex_parts": [
+        "e^{z + 2\\pi i k}",
+        "=",
+        "e^{z}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Climb k extra whole turns\u2026",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Same endpoint, different journeys: whole turns apart.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Since e^{2\u03c0i} = 1, the arguments z + 2\u03c0ik for integer k all have the same exponential. On the helicoid they are stacked points directly above one another, c\u00b72\u03c0 apart. Place the gold ghost endpoints at heights lift(z) \u00b1 C*math.tau. OPTIONAL: this is the first cut in Act 4 (the 'ghost endpoints' beat); if shown, it replaces the card. Inside part 0 the glyphs 2\u03c0i may be coloured gold: part 0 has 7 glyphs, e, z, +, 2, \u03c0, i, k, so 2\u03c0i is formula[0][3:6].",
+      "common_misreading": "k may be taken for any number. It is an integer: whole turns only."
+    },
+    {
+      "id": "A5_five_arguments",
+      "act_number": 5,
+      "latex_parts": [
+        "1",
+        ",\\ {}",
+        "i\\pi",
+        ",\\ {}",
+        "\\pi",
+        ",\\ {}",
+        "\\log\\pi",
+        ",\\ {}",
+        "e\\log\\pi"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Argument 1: its exponential is e.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Argument i\u03c0: its exponential is the gray \u22121.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Argument \u03c0: its exponential is e^\u03c0.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Argument log \u03c0: its exponential is \u03c0 itself.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "Argument e\u00b7log \u03c0: its exponential is \u03c0^e.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the source line, verbatim from the proof of the corollary: 'Now use the five arguments 1, i\u03c0, \u03c0, log \u03c0, e log \u03c0.' The paper argues they are rationally independent: the imaginary part separates i\u03c0, and the four real entries are distinct monomials in the algebraically independent numbers e, \u03c0, log \u03c0. The film reports that the paper checks this and does not demonstrate it. The comma parts are written ',\\ {}' so that no fragment ends in a backslash-space, which whitespace stripping would turn into a line break; they render exactly as the paper's ',\\ '. Commas are gray. If the tiles are spread apart, keep the commas.",
+      "common_misreading": "The list looks arbitrary. It is engineered so the exponentials are exactly the wanted constants. A second misreading: log \u03c0 is the natural logarithm ('Here log \u03c0 is real'), not log base 10."
+    },
+    {
+      "id": "A5_five_exponentials",
+      "act_number": 5,
+      "latex_parts": [
+        "e",
+        ",\\ {}",
+        "-1",
+        ",\\ {}",
+        "e^{\\pi}",
+        ",\\ {}",
+        "\\pi",
+        ",\\ {}",
+        "\\pi^{e}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "exp(1) = e.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "exp(i\u03c0) = \u22121: algebraic, worthless for the count.",
+          "identity": "light",
+          "color_override": "#b0aea5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "exp(\u03c0) = e^\u03c0.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "exp(log \u03c0) = \u03c0: the argument \u03c0 returns as an exponential.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "exp(e\u00b7log \u03c0) = \u03c0^e.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "From the paper: 'Their exponentials are e, \u22121, e^\u03c0, \u03c0, \u03c0^e.' Each is exp of the tile above it, and \u03c0^e is defined as exp(e log \u03c0), as the corollary states. Together, arguments and exponentials generate the field of the five constants after adjoining i, and the theorem gives transcendence degree at least five, 'unchanged by adjoining i'. In the file, compute each numeric value as cmath.exp(argument) from the argument list, so the exponential row is derived from the argument row.",
+      "common_misreading": "Ten tiles may suggest ten independent numbers. The claim is at least five: \u22121 and 1 are rational, e and \u03c0 each appear twice, and e\u00b7log \u03c0 is a product of two others. Colour is by role: \u03c0 is coral in the top row and blue in the bottom row, and the sync pulse tells the viewer it is one number playing two roles."
+    },
+    {
+      "id": "A5_five_constants",
+      "act_number": 5,
+      "latex_parts": [
+        "e",
+        ",\\ {}",
+        "\\pi",
+        ",\\ {}",
+        "\\log\\pi",
+        ",\\ {}",
+        "e^{\\pi}",
+        ",\\ {}",
+        "\\pi^{e}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "e \u2248 computed value.",
+          "identity": "interaction",
+          "color_override": "#faf9f5 glyph inside a gold ring",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "\u03c0 \u2248 computed value.",
+          "identity": "interaction",
+          "color_override": "#faf9f5 glyph inside a gold ring",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "log \u03c0 \u2248 computed value.",
+          "identity": "interaction",
+          "color_override": "#faf9f5 glyph inside a gold ring",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "e^\u03c0 \u2248 computed value.",
+          "identity": "interaction",
+          "color_override": "#faf9f5 glyph inside a gold ring",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The preprint's corollary: no rational polynomial ties these five.",
+          "identity": "interaction",
+          "color_override": "#faf9f5 glyph inside a gold ring",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the corollary's list in the paper's own order, 'The numbers e, \u03c0, log \u03c0, e^\u03c0, \u03c0^e are algebraically independent over \u211a', and it is the same list as in the abstract. In the harvest ring the constants are no longer playing argument or exponential roles, so the glyphs are cream and the gold ring marks the harvest. Beneath each tile goes a '\u2248' value from math.e, math.pi, math.log(math.pi), math.exp(math.pi), math.pi**math.e, formatted to 4 decimals.",
+      "common_misreading": "'Jointly independent' is heard as 'each is transcendental'. It is far stronger: no nonzero rational polynomial in five variables vanishes on the five together. The caption must attribute it ('The preprint's corollary').",
+      "numeric_labels_latex": [
+        "\\approx 2.7183",
+        "\\approx 3.1416",
+        "\\approx 1.1447",
+        "\\approx 23.1407",
+        "\\approx 22.4592"
+      ],
+      "numeric_labels_note": "These strings show the expected output for checking only. Generate them in the file with f'\\\\approx {value:.4f}'; do not type them."
+    },
+    {
+      "id": "A5_td_five",
+      "act_number": 5,
+      "latex_parts": [
+        "\\operatorname{td}_{\\mathbb{Q}}",
+        "\\ge",
+        "5"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The count of numbers no polynomial can tie.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Five independent arguments in, at least five independent numbers out.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Five: the number of arguments in the list.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is Theorem 1 applied to the five arguments, whose rational rank is five according to the paper's argument: 'Theorem 1 gives transcendence degree at least five, unchanged by adjoining i.' The field is generated over \u211a(i) by the five constants, so its degree is also at most five. Build the '5' from len(arguments). It may be rendered as the olive text counter 'at least five' instead of this formula; do not show both.",
+      "common_misreading": "The viewer may think the film has shown the rank is five. It has not. The caption 'The paper checks that the five arguments are rationally independent.' carries the attribution."
+    },
+    {
+      "id": "A5_gap",
+      "act_number": 5,
+      "latex_parts": [
+        "e^{\\pi}",
+        "-",
+        "\\pi^{e}",
+        "\\approx",
+        "0.6815"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "e^\u03c0, about 23.14.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "\u03c0^e, about 22.46.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Close is not a relation: the gap is about 0.68.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the honest-pictures beat. e^\u03c0 \u2248 23.1407 and \u03c0^e \u2248 22.4592 sit close together, differing by about 0.6815, which is about 2.9% of e^\u03c0. Part 4 is a TEMPLATE: generate it as f'{math.exp(math.pi) - math.pi**math.e:.4f}'. The number line must be at true scale: tick positions x0 + k*(value \u2212 22) with a single scale k, so the gap on screen is the computed gap times k.",
+      "common_misreading": "Numerical closeness reads as a hidden relationship. Algebraic independence is about exact polynomial equations; nearness is no evidence either way. Also, the number line shows a schematic window from 22 to 24, not a line starting at zero; label the two end ticks."
+    },
+    {
+      "id": "A6_form_segment",
+      "act_number": 6,
+      "latex_parts": [
+        "x_1y_1",
+        "+",
+        "x_2y_2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The shared index j takes the value 1 here\u2026",
+          "identity": "structure",
+          "color_override": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "\u2026and the value 2 here: two values, one bit.",
+          "identity": "structure",
+          "color_override": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Verbatim from the figure in section 1.1 of 'Arithmetic tensor geometry': the sum x_1y_1 + x_2y_2, in which 'j takes the values 1, 2 and so carries one bit.' The inputs x and y sit at two points a unit apart, and the wire between them is the shared index j. The subscripts 1 and 2 (glyph index 1 and 3 inside each term) may be tinted gold to match the gold wire; they are the two values of j.",
+      "common_misreading": "x and y look like coordinates of the dots. They are inputs (vectors with two entries) placed at the dots; the picture is about which inputs share the summation index."
+    },
+    {
+      "id": "A6_form_triangle",
+      "act_number": 6,
+      "latex_parts": [
+        "x_1w_1y_1",
+        "+",
+        "x_2w_2y_2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "One and the same index now runs through three factors.",
+          "identity": "structure",
+          "color_override": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Shared by three corners: half the perimeter, 3/2.",
+          "identity": "structure",
+          "color_override": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Verbatim from the same figure: x_1w_1y_1 + x_2w_2y_2, with w 'at the third vertex of a unit equilateral triangle'. The paper says: 'On the right a single j is shared by all three factors, giving half the perimeter of the triangle, 3/2.' Glyph order inside each term is x, 1, w, 1, y, 1, so the new w is at term[2:4]; fade it in as the third dot appears.",
+      "common_misreading": "The viewer may think the triangle is three separate wires costing 3. It is one index shared three ways, costing half the hull's perimeter, 3/2. The paper draws its edges dotted for this reason; keep them dotted."
+    },
+    {
+      "id": "A6_cost_definition",
+      "act_number": 6,
+      "latex_parts": [
+        "\\text{cost}",
+        "=",
+        "\\tfrac{1}{2}\\,\\text{perimeter of hull}",
+        "\\times",
+        "\\log_2(\\text{number of values})"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The price of sharing one index among several points.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Half the perimeter of the rubber band around its points.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Times the number of bits the index carries.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "From the abstract: 'The cost of a shared index is half the perimeter of the convex hull of its points times the binary logarithm of the number of possible values. A wire shares an index between two points. In this case the half-perimeter is their distance.' For two points the hull is a segment traversed there and back, perimeter 2d, half d. In the file: cost(points, values) = half_perimeter(points) * math.log2(values), with the perimeter summed over hull edges from the vertex coordinates.",
+      "common_misreading": "'Cost' may be taken for money or for wire length. It is the paper's defined quantity. For one bit, log2(2) = 1, so the cost equals the half-perimeter, which is why the film can show bare geometry."
+    },
+    {
+      "id": "A6_cost_segment",
+      "act_number": 6,
+      "latex_parts": [
+        "\\tfrac{1}{2}(1+1)",
+        "\\times",
+        "\\log_2 2",
+        "=",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "There and back along the unit wire, halved.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Two values: one bit.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "One shared bit between two points costs their distance: 1.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the cost function evaluated on the points (0,0), (1,0) with 2 values: half-perimeter 1, log2(2) = 1, cost 1. The paper says: 'On the left this gives the segment length, 1.' The displayed 1 is the function's return value, formatted from the file (Fraction or :g) and divided by nothing: compute in unit coordinates and apply the screen scale only to positions. Showing this arithmetic line is optional; the readout '1' is required.",
+      "common_misreading": "The degenerate hull's perimeter may be read as 1, giving cost 1/2. The hull of two points has perimeter 2 (out and back), so half of it is the distance."
+    },
+    {
+      "id": "A6_cost_triangle",
+      "act_number": 6,
+      "latex_parts": [
+        "\\tfrac{1}{2}(1+1+1)",
+        "\\times",
+        "\\log_2 2",
+        "=",
+        "\\tfrac{3}{2}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Three unit sides, halved.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Still one bit.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Shared by three corners: half the perimeter, 3/2.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the same function on the vertices (0,0), (1,0), (1/2, \u221a3/2): each side has length 1 (check: (1/2)\u00b2 + (\u221a3/2)\u00b2 = 1), perimeter 3, half 3/2. The paper says: 'giving half the perimeter of the triangle, 3/2.' Compute the apex as (0.5, math.sqrt(3)/2), let the function return 1.5 up to float error, and display Fraction(round(cost*2), 2) as 3/2.",
+      "common_misreading": "3/2 may be compared with the cost 2 of two actual wires (x\u2013w and w\u2013y), as if the triangle were cheaper. The paper compares it with the segment's 1: adding a third sharer raises the price by 1/2 per bit."
+    },
+    {
+      "id": "A6_towers",
+      "act_number": 6,
+      "latex_parts": [
+        "n\\cdot 1",
+        "\\quad\\text{vs}\\quad",
+        "\\tfrac{3n}{2}",
+        ":\\quad\\text{gap}",
+        "\\tfrac{n}{2}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "n copies of the segment cost n.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "n copies of the triangle cost 3n/2.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The gap grows by 1/2 with each additional tensor copy.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "'Costs add under tensor product', so n copies cost n times one copy: n\u00b71 and n\u00b73/2, differing by n/2. The paper says: 'The gap grows by 1/2 with each additional tensor copy.' Prefer live counters over this static line: a ValueTracker n drives DecimalNumber or Integer readouts n*cost_segment, n*cost_triangle and their difference, all from the two computed costs. The vertical gold gap bar has height proportional to n*(cost_triangle \u2212 cost_segment) at the same layer spacing as the towers. Use this formula only as the symbolic legend for the counters.",
+      "common_misreading": "The towers look like physical stacks of wires. They are a bar chart of the cost function, labelled 'schematic of the cost function'. The stacking direction means 'another tensor copy', not height in any space."
+    },
+    {
+      "id": "A6_card_bound",
+      "act_number": 6,
+      "latex_parts": [
+        "\\text{at least }",
+        "3n/2",
+        "-",
+        "o(n)",
+        "\\text{ bits of wire capacity in some summand}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "Three halves of a bit of wire for every shared bit.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Minus a correction that becomes negligible next to n.",
+          "identity": "structure",
+          "color_override": "#b0aea5, but fully opaque and never dimmed",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Schematic of the cost, not of the proof.",
+          "identity": "interaction",
+          "color_override": "#faf9f5",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the abstract of 'Arithmetic tensor geometry', verbatim in substance: 'Thus sharing n bits among the vertices of a unit equilateral triangle requires at least 3n/2 \u2212 o(n) bits of wire capacity in some summand.' It is the conclusion of the paper's approximation theorem (dyadic tensor, two errors, subexponentially many wire-product summands). The film shows none of those hypotheses and must not suggest that the towers prove it. This is the fixed-in-frame card with a dark plate.",
+      "common_misreading": "Dropping the o(n) turns an asymptotic lower bound into the exact claim '3n/2'; the o(n) stays on screen. A second misreading is that this bound yields transcendence directly. The film says explicitly that it does not show how this yields period estimates."
+    },
+    {
+      "id": "A7_lean_line1",
+      "act_number": 7,
+      "latex_parts": [
+        "\\texttt{theorem schanuel (n :\\ }",
+        "\\mathbb{N}",
+        "\\texttt{)\\ (}",
+        "\\texttt{z}",
+        "\\texttt{\\ : Fin n\\ }",
+        "\\to",
+        "\\ \\mathbb{C}",
+        "\\texttt{)\\ (h :\\ }",
+        "\\texttt{LinearIndependent\\ }",
+        "\\mathbb{Q}",
+        "\\texttt{\\ z}",
+        "\\texttt{)\\ :}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The formal statement, named schanuel, for any count n.",
+          "identity": "structure",
+          "color_override": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "z: a list of n complex numbers, the arguments.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "Hypothesis: the arguments are linearly independent over the rationals.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 9,
+          "plain_words": "Over the rationals.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 10,
+          "plain_words": "The same coral z.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is line 1 of the Lean statement in lean/ComparatorChallenges/Schanuel.lean, reproduced character for character: 'theorem schanuel (n : \u2115) (z : Fin n \u2192 \u2102) (h : LinearIndependent \u211a z) :'. Typewriter text is set with \\texttt (legal inside MathTex), and the glyphs \u2115, \u2192, \u2102, \u211a are set in math so no font fallback can drop them. This is the abstract's form of the conjecture, with independent arguments, which the paper calls equivalent to Theorem 1's rank form. If the director uses a monospace Text() instead, the string must be exactly the one quoted here.",
+      "common_misreading": "The keyword 'theorem' may be read as 'proved'. In Lean, 'theorem' opens a statement; whether it is proved depends on the body, which in this file is `sorry`. Caption it as 'the formal statement'."
+    },
+    {
+      "id": "A7_lean_line2",
+      "act_number": 7,
+      "latex_parts": [
+        "\\texttt{n}",
+        "\\le",
+        "\\texttt{Algebra.trdeg\\ }",
+        "\\mathbb{Q}",
+        "\\texttt{\\ (adjoin\\ }",
+        "\\mathbb{Q}",
+        "\\texttt{\\ (Set.range\\ }",
+        "\\texttt{z}",
+        "\\cup",
+        "\\texttt{Set.range (}",
+        "\\texttt{cexp}",
+        "\\circ",
+        "\\texttt{z}",
+        "\\texttt{))) := by}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "n: the number of independent arguments (the rank).",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The same inequality: n independent inputs, degree at least n.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Lean's name for transcendence degree, td.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The field built from the numbers that follow.",
+          "identity": "structure",
+          "color_override": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 7,
+          "plain_words": "All the arguments.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "Together with.",
+          "identity": "interaction",
+          "color_override": "#faf9f5",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 10,
+          "plain_words": "cexp: the complex exponential.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 12,
+          "plain_words": "All their exponentials: cexp applied to z.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is line 2 of the Lean statement: 'n \u2264 Algebra.trdeg \u211a (adjoin \u211a (Set.range z \u222a Set.range (cexp \u2218 z))) := by', indented four spaces in the source; reproduce the indent by shifting this line right by four typewriter character widths. It reads right to left as Theorem 1 reads left to right: adjoin \u211a (\u2026) is \u211a(z_1,\u2026,z_n, e^{z_1},\u2026,e^{z_n}), Algebra.trdeg \u211a is td_\u211a, and n is the rank under the independence hypothesis h. Parts 10\u201312 (cexp \u2218 z) are blue as a unit, like e^{z} in the theorem; the z in part 7 is coral. For the first zoom, frame parts 0\u20132 together.",
+      "common_misreading": "'n \u2264 \u2026' seems to point the other way from the paper's '\u2265'. It is the same inequality written with the small side first. The ending ':= by' promises a proof to follow; what follows in this file is `sorry`."
+    },
+    {
+      "id": "A7_lean_line3",
+      "act_number": 7,
+      "latex_parts": [
+        "\\texttt{sorry}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A statement file: the proof body here is sorry.",
+          "identity": "structure",
+          "color_override": "#b0aea5 with a thin gold underline; no glow, no red",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is line 3 of the Lean statement, indented two spaces: `sorry`. In Lean, sorry is a placeholder that lets a statement compile without a proof; the supplied file is a Comparator statement file. The repository's scope note (lean/docs/382.md) says 'Lean proves Schanuel's conjecture over \u2102', but that proof is not in the material shown, so the follow-up caption is 'The repository's scope note says Lean proves it; not shown here.'",
+      "common_misreading": "There are two opposite errors. One is that `sorry` means the claim is fake or retracted; it does not, since this is a statement file. The other is that the Lean text on screen is a machine-checked proof; it is not, since the body is sorry. The film asserts neither."
+    }
+  ],
+  "color_identity": {
+    "_rule": "Colour follows ROLE in the ledger, not the glyph. A number in the argument slot is coral and a number in the exponential slot is blue. So \u03c0 is coral as the argument \u03c0 and blue as exp(log \u03c0), and the sync pulse in Act 5 tells the viewer it is one number in two roles. Gray #b0aea5 is the film's fifth, neutral colour: algebraic or rational, worthless for the count. Plain text and neutral punctuation are cream #faf9f5 on background #0c0c0b.",
+    "z, z_j, z_1\u2026z_m (any argument; also Lean z)": "matter: coral #d97757",
+    "i\\pi, 1, \\pi, \\log\\pi, e\\log\\pi when in the argument row": "matter: coral #d97757 (1 fades to gray in Act 3 when tagged rational; the i of i\u03c0 fades to gray when it peels off)",
+    "coral path u = exp(sz) lifted on the staircase, and its travelling dot": "matter: coral #d97757 (the path is the argument z made visible)",
+    "e^{z}, e^{z_j}, \\exp(s z_j), cexp \u2218 z (any exponential)": "light: blue #6a9bcc",
+    "e, e^{\\pi}, \\pi, \\pi^{e} when in the exponential row; the points u = 1 and e^z in the u-plane; the helicoid surface": "light: blue #6a9bcc (the surface in two close blues at low opacity)",
+    "-1 (the collapsed exponential), the peeled i, the rational 1, commas and \\dots, the example \\sqrt{2} and 2, `sorry`, o(n)": "neutral gray #b0aea5 (algebraic, or secondary). \u22121 starts blue in Act 1 and is gray from its collapse to the last frame, including on the floor of Act 4 and in the Act 5 row",
+    "\\ge, \\le, \\neq (the verdict of the law)": "interaction: gold #d4a27f, with a glow stroke copy on the theorem's \u2265",
+    "\\theta = 2\\pi i, the 2\u03c0 sheet-gap bar, ghost endpoints z \u00b1 2\u03c0i": "interaction: gold #d4a27f",
+    "\\int (the act of collecting along the path), the 'exp' arcs between ledger rows": "interaction: gold #d4a27f",
+    "the wire j and its values 1, 2; the cost readouts 1, 3/2 and n/2; the gap bar; the ring around the five constants": "interaction: gold #d4a27f",
+    "\\operatorname{td}_{\\mathbb{Q}}, Algebra.trdeg \u211a": "mass/structure: olive #788c5d",
+    "\\operatorname{rk}_{\\mathbb{Q}}, the counters 'at least m', 'rk = 2', 'at least five', LinearIndependent \u211a, Lean n": "mass/structure: olive #788c5d",
+    "convex hull band, triangle tower layers, 3n/2": "mass/structure: olive #788c5d (the segment tower is gold wire; the triangle tower is olive hull with gold vertices)",
+    "\\mathbb{Q}( \u2026 ) fence, \\mathbb{C}^m, \\frac{du}{u}, P( , ), x_1y_1+x_2y_2, plain Lean keywords": "text cream #faf9f5 (neutral, no identity)",
+    "dimmed state during zooms": "any colour interpolated toward #0c0c0b to about 25\u201330% opacity; a dimmed symbol returns to its own colour on the pull-back"
+  },
+  "numbers": [
+    {
+      "symbol": "e",
+      "value": "2.718281828459045\u2026",
+      "compute_as": "math.e",
+      "display": "\u2248 2.7183",
+      "why_each_decimal_matters": "Four decimals show it is not a short fraction, without inviting digit-reading. Always prefix \u2248."
+    },
+    {
+      "symbol": "\u03c0",
+      "value": "3.141592653589793\u2026",
+      "compute_as": "math.pi",
+      "display": "\u2248 3.1416",
+      "why_each_decimal_matters": "Use the same four-decimal format as e so the row of five reads uniformly. The half-turn height in Act 4 is C*math.pi."
+    },
+    {
+      "symbol": "log \u03c0 (natural logarithm, real)",
+      "value": "1.1447298858494002\u2026",
+      "compute_as": "math.log(math.pi)",
+      "display": "\u2248 1.1447",
+      "why_each_decimal_matters": "The paper specifies 'log \u03c0 is real'. If the file used log10 the value would be 0.4971, so 1.1447 is the check that the natural logarithm was used."
+    },
+    {
+      "symbol": "e^\u03c0",
+      "value": "23.140692632779267\u2026",
+      "compute_as": "math.exp(math.pi)",
+      "display": "\u2248 23.1407",
+      "why_each_decimal_matters": "Two decimals are needed to separate it from \u03c0^e on the number line; four keep the format uniform."
+    },
+    {
+      "symbol": "\u03c0^e = exp(e\u00b7log \u03c0)",
+      "value": "22.459157718361045\u2026",
+      "compute_as": "math.pi**math.e (assert it equals math.exp(math.e*math.log(math.pi)) to 1e-12)",
+      "display": "\u2248 22.4592",
+      "why_each_decimal_matters": "The paper defines \u03c0^e as exp(e log \u03c0). Computing both ways and asserting agreement ties the tile to the fifth argument."
+    },
+    {
+      "symbol": "e^\u03c0 \u2212 \u03c0^e",
+      "value": "0.681534914418222\u2026",
+      "compute_as": "math.exp(math.pi) - math.pi**math.e",
+      "display": "\u2248 0.6815 (caption: 'Close is not a relation: the gap is \u2248 0.68.')",
+      "why_each_decimal_matters": "The gap is small but not zero, about 2.9% of e^\u03c0. The number line is at true scale, so the zoom shows a real, measurable gap. The caption's two-decimal figure is also formatted from the computed value."
+    },
+    {
+      "symbol": "2\u03c0 (loop period \u03b8 = 2\u03c0i; sheet spacing in Im z)",
+      "value": "6.283185307179586\u2026",
+      "compute_as": "math.tau",
+      "display": "label '2\u03c0', optional '\u2248 6.2832'",
+      "why_each_decimal_matters": "The gold bar's scene length is C*math.tau, but the label is the mathematical quantity 2\u03c0. Never print the scaled scene length as if it were the number."
+    },
+    {
+      "symbol": "example z = a + ib (film's choice)",
+      "value": "a = 0.3, b = 7\u03c0/3 \u2248 7.3304; e^z \u2248 0.6749 + 1.1690i; |e^z| = e^{0.3} \u2248 1.3499",
+      "compute_as": "Z_EX = complex(0.3, 7*math.pi/3); endpoint = cmath.exp(Z_EX)",
+      "display": "optional readout 'z \u2248 0.30 + 7.33 i' and a live s readout from 0.00 to 1.00",
+      "why_each_decimal_matters": "b exceeds 2\u03c0 by \u03c0/3, so the path visibly passes one full sheet and ends 60\u00b0 further on; a > 0 makes the spiral open outward so it does not overlap itself. These are the only free constants typed in the scene. Caption them 'An example z, chosen by the film.'"
+    },
+    {
+      "symbol": "helicoid constants (scene scale, not mathematics)",
+      "value": "suggested C = 0.4 scene units per radian; t from \u22122\u03c0 to 4\u03c0 (three turns); total height 6\u03c0\u00b7C \u2248 7.54; sheet gap 2\u03c0\u00b7C \u2248 2.51; radii 0.25 to 2.6",
+      "compute_as": "surface(r, t) = (r cos t, r sin t, C*t); the path lift uses the same C",
+      "display": "never displayed",
+      "why_each_decimal_matters": "The surface and the path lift use one shared C, so the path lies exactly on the surface. The total height stays well inside the 20-unit focal limit."
+    },
+    {
+      "symbol": "unit triangle apex",
+      "value": "(1/2, \u221a3/2) with \u221a3/2 = 0.8660254037844386\u2026",
+      "compute_as": "(0.5, math.sqrt(3)/2); assert each side length equals 1 to 1e-12",
+      "display": "not displayed; drives geometry",
+      "why_each_decimal_matters": "The 3/2 on screen is honest only if the drawn triangle is equilateral with unit sides; the assertion guarantees the picture and the number agree."
+    },
+    {
+      "symbol": "cost of one shared bit on a unit segment",
+      "value": "1",
+      "compute_as": "half_perimeter([(0,0),(1,0)]) * math.log2(2)",
+      "display": "1",
+      "why_each_decimal_matters": "Exact. Display it as an integer; '1.0' would suggest measurement."
+    },
+    {
+      "symbol": "cost of one shared bit on the unit equilateral triangle",
+      "value": "3/2",
+      "compute_as": "half_perimeter(triangle_vertices) * math.log2(2), shown as Fraction(round(2*cost), 2)",
+      "display": "3/2 (as a fraction, matching the paper)",
+      "why_each_decimal_matters": "The paper writes 3/2. A decimal 1.5 is acceptable in live counters, but the static readout should be the fraction."
+    },
+    {
+      "symbol": "gap per tensor copy",
+      "value": "1/2",
+      "compute_as": "cost_triangle - cost_segment",
+      "display": "1/2; the towers show n, 3n/2 and n/2 for n = 1\u2026N (N = 8 gives 8, 12, 4)",
+      "why_each_decimal_matters": "'The gap grows by 1/2 with each additional tensor copy' is a quoted sentence; the counters must reproduce it from the two computed costs."
+    },
+    {
+      "symbol": "number of values of j",
+      "value": "2 (j takes the values 1, 2), so log2 = 1 bit",
+      "compute_as": "len(J_VALUES) with J_VALUES = (1, 2)",
+      "display": "the wire label j flickering between 1 and 2",
+      "why_each_decimal_matters": "It is the reason cost equals half-perimeter in this example; with more values the cost would scale by log2."
+    },
+    {
+      "symbol": "rk_\u211a(1, i\u03c0) and the bound for e, \u03c0",
+      "value": "2",
+      "compute_as": "len(ARGS_TWO) with ARGS_TWO = [1, 1j*math.pi]",
+      "display": "'rk = 2', '\u2265 2'",
+      "why_each_decimal_matters": "The same integer appears on both sides of the worked inequality; both come from the one list."
+    },
+    {
+      "symbol": "number of arguments in the ladder",
+      "value": "5",
+      "compute_as": "len(ARGS_FIVE) with ARGS_FIVE = [1, 1j*math.pi, math.pi, math.log(math.pi), math.e*math.log(math.pi)]; exponentials = [cmath.exp(a) for a in ARGS_FIVE]",
+      "display": "'at least five'",
+      "why_each_decimal_matters": "Sanity assertions for the file: exponentials[1] \u2248 \u22121 (imaginary part about 1.2e\u221216, so round before display), exponentials[3] \u2248 \u03c0, exponentials[4] \u2248 \u03c0^e."
+    },
+    {
+      "symbol": "dependent-pair ratio (Act 2)",
+      "value": "5/3",
+      "compute_as": "Fraction(5, 3); coefficients 3 and 5 from its denominator and numerator",
+      "display": "5/3",
+      "why_each_decimal_matters": "Chosen instead of the sketch's 3/2 so that it cannot be confused with the triangle cost 3/2 in Act 6. Any non-integer rational works; keep it away from 3/2 and 1/2."
+    },
+    {
+      "symbol": "dependent-pair check (Act 2)",
+      "value": "(\u221a2)\u00b2 \u2212 2 = 0",
+      "compute_as": "round(math.sqrt(2)**2 - 2, 12)",
+      "display": "0",
+      "why_each_decimal_matters": "The raw float is about 4.4e\u221216; unrounded it would print a spurious tiny number and contradict the 'tie' it illustrates."
+    },
+    {
+      "symbol": "manuscripts in family 382",
+      "value": "8",
+      "compute_as": "len(FAMILY_382_TITLES), the eight titles listed in the history entry",
+      "display": "'Family 382 lists eight manuscripts; this film read one.'",
+      "why_each_decimal_matters": "The December 12 history entry says 'a total of twelve new manuscripts' across families 382, 383 and 384; eight of them are in family 382. Do not print twelve for this family."
+    },
+    {
+      "symbol": "dates and identifiers",
+      "value": "family 382; added December 12, 2026; preprints dated December 11, 2026",
+      "compute_as": "string constants copied from the source",
+      "display": "'openai/math \u00b7 family 382 \u00b7 added December 12, 2026 \u00b7 preprints dated December 11, 2026'",
+      "why_each_decimal_matters": "The two dates differ by one day and must not be swapped: the 11th is on the preprints and the 12th is the repository entry."
+    },
+    {
+      "symbol": "LaTeX safety rules for every fragment above",
+      "value": "checked twice",
+      "compute_as": "n/a",
+      "display": "n/a",
+      "why_each_decimal_matters": "(1) No fragment contains '{{', which Manim treats as a split marker. (2) No fragment begins or ends with whitespace or ends in a backslash-space; the comma separators use ',\\ {}'. (3) Every fragment has balanced braces and compiles alone: bare '^{\u2026}' and '_{\u2026}' fragments are legal, and '\\mathbb{Q}(' and ')' are plain delimiters with no \\left or \\right. (4) Where an integral has both limits, the upper limit is listed first to match TeX's glyph output order. (5) Only amsmath and amssymb commands are used (\\operatorname, \\tfrac, \\text, \\mathbb, \\texttt), all in Manim's default template. (6) Strings shown here are JSON-escaped; in Python use raw strings, r'\\operatorname{td}_{\\mathbb{Q}}' with single backslashes."
+    }
+  ]
+}

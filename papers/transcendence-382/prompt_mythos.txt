@@ -1,0 +1,429 @@
+can you research the openai math repo for the new transcendence update in family 382 and build a visually stunnning version?
+
+use the anthropic pipelines and mke it stunning
+
+keep the core math but direct much richer viusals
+
+The source is https://github.com/openai/math (family 382, added December 12, 2026). The text below is copied from the repository: the history entry and catalogue entry for family 382, the abstract and introduction of the Schanuel paper, the abstract and first section of the arithmetic tensor geometry paper, the Lean scope note for family 382, and the Lean statement of Schanuel's conjecture. Take every statement, name and number from this material.
+
+===== history.md and CONTENTS.md, family 382 =====
+# openai/math family 382 at commit 0a7d702ba75db81ba09de7600adeefcd637588c1 (catalogue and history entries, copied unchanged)
+
+## history.md, December 12, 2026
+
+## December 12, 2026
+
+**New Results Added**
+
+We have added a total of twelve new manuscripts.
+
+*Transcendence* ([family 382](CONTENTS.md#family-382)). This family of manuscripts builds on the theory of the [Euclidean geometry of tensors](preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf) from our [November 24 announcement](history.md#november-24-2026), which contained results on the computational complexity of algorithms, including [matrix multiplication](preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf), [integer multiplication](preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/paper.pdf), and [finite Fourier transforms](preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf). Perhaps surprisingly, the Euclidean geometry of tensors developed into a theory of [arithmetic tensor geometry](preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) that turned out to be useful for studying transcendence.
+
+- [Arithmetic tensor geometry](preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf)
+- [Adelic comparison for tensors and Hodge filtrations](preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf)
+- [Monodromy and algebraic relations among periods](preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf)
+- [Schanuel’s conjecture](preprints/Schanuels-conjecture-December-11-2026/paper.pdf)
+- [The Mumford–Tate conjecture for abelian varieties](preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf)
+- [Algebraic independence of odd zeta values](preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf)
+- [The conjectures of Leopoldt and Gross–Kuz’min](preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf)
+- [The p-adic Schanuel conjecture](preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf)
+
+*Diophantine problems* ([family 383](CONTENTS.md#family-383)). Three manuscripts give an explicit bound for integer triples in the abc conjecture, an effective form of Vojta’s truncated height inequality for points of bounded degree with applications to strong Bombieri–Lang, and effective results on Zilber–Pink for mixed Shimura varieties.
+
+- [The abc conjecture](preprints/The-abc-conjecture-December-11-2026/paper.pdf)
+- [Vojta’s conjecture and strong Bombieri–Lang](preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf)
+- [Effective Zilber–Pink for mixed Shimura varieties](preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf)
+
+*[The extended Riemann hypothesis for Dedekind zeta functions](preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf)* ([family 384](CONTENTS.md#family-384)). For every number field, the nontrivial zeros of its Dedekind zeta function lie on the critical line. The case of the rational numbers gives the Riemann hypothesis.
+
+N.B. on December 7, 2026, Levent Alpöge [announced](https://x.com/__alpoge__/status/2130080183470411888) that he and a colleague had used Claude to obtain results on several of the problems treated here ([family 383](CONTENTS.md#family-383) and [family 384](CONTENTS.md#family-384)) by sharing their [formal problem statements in Lean](https://alpo.ge/statements_only.tar.gz). We wanted to share our own approach, especially the remarkable connection it reveals between number theory and the [Euclidean geometry of tensors](preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026).
+
+## December 4, 2026
+
+## CONTENTS.md, family 382
+
+<a name="family-382"></a>**382. Arithmetic tensor geometry, periods and transcendence.** Proves Schanuel’s conjecture over ℂ and its <i>p</i>-adic analogue for every prime. In particular, <i>e</i> and π are algebraically independent. The complex case also implies the four exponentials conjecture. The first-order theory of the real exponential field is decidable, answering Tarski’s question. The numbers π, ζ(3), ζ(5), … are algebraically independent, and Zagier’s dimension formula holds for multiple zeta values. The Mumford–Tate conjecture holds for abelian varieties and 1-motives over finitely generated subfields of ℂ. The conjectures of Leopoldt and Gross–Kuz’min hold for every number field and every prime. ([Lean](lean/docs/382.md))
+
+
+&emsp;[Arithmetic tensor geometry](preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf)
+
+We study how accurately an algebraic tensor can reproduce shared indices at one embedding of a number field when it admits simple approximations at other places. Place the tensor factors at points of a plane. The cost of a shared index is half the perimeter of the convex hull of its points times the binary logarithm of the number of possible values. A wire shares an index between two points. In this case the half-perimeter is their distance. Costs add under tensor product. Let <i>Y</i> be a product of shared indices of total cost <i>w</i>. Approximate <i>Y</i><sup>⊗<i>n</i></sup> by a dyadic tensor that is a sum of subexponentially many images of wire products under linear maps acting separately at each point. Allow two errors, one tending to zero in relative Euclidean norm and one with entries divisible by 2<sup><i>q</i></sup> for an integer <i>q</i> ≥ 1. If the dyadic tensor has <i>o</i>(<i>q</i>) binary fractional places, some wire product costs at least <i>nw</i> − <i>o</i>(<i>n</i>). Thus sharing <i>n</i> bits among the vertices of a unit equilateral triangle requires at least 3<i>n</i>/2 − <i>o</i>(<i>n</i>) bits of wire capacity in some summand. We apply the bound to limit the accuracy of simultaneous approximations at archimedean places and at places above a fixed prime.
+
+
+&emsp;[Adelic comparison for tensors and Hodge filtrations](preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf)
+
+We extend the product formula to a comparison of tensor measurements that are additive under tensor product. We place the factors of a tensor over a totally imaginary number field at points of a plane. For a nonzero matrix placed at two points a unit distance apart, the global measurement is the logarithm of its rank. For each λ &gt; 0 we construct a distribution of local measurements at each place. For a nonzero tensor the local value is at most the global value plus λ times the logarithm of the local coefficient norm. The weighted sum of the expected gaps in these bounds is at most λ times the logarithmic height of the tensor. We compare Hodge filtrations of polarized integral variations of weight zero on punctured lines. Fix two sets of embeddings and a bounded list of admissible tests. Under the hypotheses of Section H1, including a height bound, we choose one embedding from each set at each scale. The same pair works for every test in the list. For each test, the normalized squared displacements of the encoded filtration at the two embeddings have the same limit along a fixed nonprincipal ultrafilter.
+
+
+&emsp;[Monodromy and algebraic relations among periods](preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf)
+
+We study polynomial relations over the algebraic numbers among periods of smooth quasi-projective varieties over number fields, including periods relative to smooth divisors. We allow systems built from their cohomology and Tate lines by sums, tensor products and subquotients with compatible Betti, de Rham and 2-adic maps. We prove that the connected 2-adic algebraic monodromy group is defined over the rationals in Betti coordinates and that every such relation holds on the entire orbit of the period matrix under this group. The dimension of the group therefore gives a lower bound for the transcendence degree of the period matrix. For an elliptic curve over a number field with no geometric complex multiplication, the two periods and two quasiperiods are algebraically independent. In families we bound the mean order of vanishing of functions by studying the arithmetic translates of a single evaluation. We compare a finite list of filtrations simultaneously using the same embeddings.
+
+
+&emsp;[Schanuel’s conjecture](preprints/Schanuels-conjecture-December-11-2026/paper.pdf)
+
+We prove Schanuel’s conjecture. If <i>m</i> complex numbers are linearly independent over the rationals, then among these numbers and their exponentials at least <i>m</i> are algebraically independent over ℚ. In particular, <i>e</i>, π, log π, <i>e</i><sup>π</sup>, π<sup><i>e</i></sup> are jointly algebraically independent. We also prove the four exponentials conjecture and its strong form. By a theorem of Macintyre and Wilkie, Schanuel’s conjecture implies that the first-order theory of the real exponential field is decidable. The proof treats <i>z</i> as an integral of <i>du</i>/<i>u</i> along a path from 1 to <i>e</i><sup><i>z</i></sup> and uses arithmetic estimates for periods.
+
+
+&emsp;[The Mumford–Tate conjecture for abelian varieties](preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf)
+
+We prove the Mumford–Tate conjecture for abelian varieties over number fields at every prime. For such an abelian variety <i>A</i>, the full period matrix of <i>H</i><sup>1</sup>(<i>A</i>) has transcendence degree over the algebraic numbers equal to the dimension of the Mumford–Tate group of <i>A</i>. By specialization and Jossen’s reduction to the abelian case we obtain the conjecture for 1-motives over finitely generated subfields of ℂ.
+
+
+&emsp;[Algebraic independence of odd zeta values](preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf)
+
+We prove that π, ζ(3), ζ(5), … are algebraically independent over the algebraic numbers. We also prove that the multiple zeta values indexed by words in 2 and 3, including the empty word, form a basis for the algebra of multiple zeta values over either ℚ or the algebraic numbers. In particular, its dimension in weight <i>w</i> is the coefficient of <i>t</i><sup><i>w</i></sup> in 1/(1 − <i>t</i><sup>2</sup> − <i>t</i><sup>3</sup>), as Zagier conjectured over ℚ.
+
+
+&emsp;[The conjectures of Leopoldt and Gross–Kuz’min](preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf)
+
+Fix a prime <i>p</i> and normalize the <i>p</i>-adic logarithm by log<sub><i>p</i></sub> <i>p</i> = 0. Let <i>L</i><sub>1</sub>, …, <i>L</i><sub><i>s</i></sub> be <i>p</i>-adic logarithms of nonzero algebraic numbers. We prove that if the <i>L</i><sub><i>i</i></sub> are linearly independent over ℚ, then they are algebraically independent over the algebraic numbers. For an arbitrary list, the rational linear relations among the <i>L</i><sub><i>i</i></sub> generate the ideal of polynomial relations over the algebraic numbers. We deduce the regulator rank formulas conjectured by Leopoldt and Gross–Kuz’min for every number field and every prime. For totally odd Artin representations over totally real fields, we also prove Gross’s formulas for the order of vanishing and the leading term at zero of the associated <i>p</i>-adic <i>L</i>-functions. We prove the <i>p</i>-adic four exponentials conjecture on the disc of convergence of the exponential.
+
+
+&emsp;[The p-adic Schanuel conjecture](preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf)
+
+We prove the full <i>p</i>-adic Schanuel conjecture for every prime <i>p</i>. Let <i>z</i><sub>1</sub>, …, <i>z</i><sub><i>n</i></sub> lie in the open disk of convergence of the <i>p</i>-adic exponential in ℂ<sub><i>p</i></sub>. If the <i>z</i><sub><i>i</i></sub> are linearly independent over ℚ, at least <i>n</i> of the 2<i>n</i> numbers <i>z</i><sub><i>i</i></sub>, exp<sub><i>p</i></sub>(<i>z</i><sub><i>i</i></sub>) are algebraically independent over ℚ. For arbitrary <i>z</i><sub><i>i</i></sub> in the disk, the transcendence degree is the sum of two dimensions. One is the dimension of the rational span of the <i>z</i><sub><i>i</i></sub>. The other is the local dimension of the intersection of the exponential graph with the algebraic locus of the point over the algebraic numbers. On a fixed variety of dimension <i>D</i> over the algebraic numbers, only finitely many graph points have arguments spanning a rational vector space of dimension <i>D</i>.
+
+
+<a name="family-383"></a>**383. Diophantine problems.** Proves the <i>abc</i> conjecture over every number field and an effective form of Vojta’s truncated height conjecture. For coprime positive integers with <i>a</i> + <i>b</i> = <i>c</i>, the least constant <i>K</i><sub>ε</sub> in <i>c</i> ≤ <i>K</i><sub>ε</sub> rad(<i>abc</i>)<sup>1+ε</sup> is computable for rational ε &gt; 0. The papers also prove Lang’s geometric conjecture and strong Bombieri–Lang over finitely generated fields of characteristic zero. On smooth projective curves of genus at least two, the number of rational points is bounded in terms of the genus and the number field alone. A third paper proves effective Zilber–Pink for complex mixed Shimura varieties. ([Lean](lean/docs/383.md))
+
+===== Schanuel's conjecture (preprint), abstract and introduction =====
+\begin{abstract}
+We prove Schanuel's conjecture. If $m$ complex numbers are linearly
+independent over the rationals, then among these numbers and their
+exponentials at least $m$ are algebraically independent over $\Q$. In particular,
+$e,\pi,\log\pi,e^\pi,\pi^e$ are jointly algebraically independent.
+We also prove the four exponentials conjecture and its strong form.
+By a theorem of Macintyre and Wilkie, Schanuel's conjecture implies
+that the first-order theory of the real exponential field is decidable.
+The proof treats $z$ as an integral of $du/u$ along a path from $1$
+to $e^z$ and uses arithmetic estimates for periods.
+\end{abstract}
+\makeatletter
+\begingroup
+\let\uppercasenonmath\@gobble
+\maketitle
+\markboth{\shorttitle}{\shorttitle}
+\endgroup
+\makeatother
+
+\section{Introduction}
+
+The Lindemann--Weierstrass theorem asserts that the exponentials
+of rationally independent algebraic numbers are algebraically
+independent. For arbitrary complex arguments even a single
+exponential can be algebraic, as $e^{i\pi}=-1$ illustrates.
+Stephen Schanuel proposed counting the arguments as well as their
+exponentials. He conjectured that for $m$ rationally independent
+complex arguments one can always find $m$ algebraically independent
+numbers among the resulting $2m$ numbers. See Lang
+\cite[historical note to Chapter~III, pp.~30--31]{Lang} and Waldschmidt
+\cite[Conjecture~3.1]{Wal}.
+
+We prove the complex conjecture in the following equivalent form.
+Write $\operatorname{rk}_{\Q}z$ for the
+dimension of the rational span of the entries of a tuple $z$.
+
+\begin{theorem}[Schanuel's conjecture]\label{sc}
+For any $z=(z_1,\dots,z_m)\in\C^m$,
+\[
+    \td_{\Q}\Q(z_1,\dots,z_m,e^{z_1},\dots,e^{z_m})
+       \ \ge\ \operatorname{rk}_{\Q} z .
+\]
+\end{theorem}
+
+For rationally independent $z_j$ the lower bound is $m$.
+Conversely, applying this case to a basis chosen from the $z_j$
+gives the stated inequality.
+
+The theory of \emph{arithmetic tensor geometry}, developed with AI,
+enters this proof through estimates for periods. To apply them
+we write $z_j=\int_1^{e^{z_j}}du/u$ along the path
+$u=\exp(sz_j)$, $0\le s\le1$, and study how the integrals vary
+subject to the algebraic relations among the $z_j$ and $e^{z_j}$.
+Adjoin the loop period $\theta=2\pi i$ to the arguments and
+choose a rational basis of the enlarged span beginning with
+$\theta$ and completed from the $z_j$.
+
+Suppose first that all endpoints are algebraic. Work over a
+number field containing them and $i$. In $2$-adic relative
+homology, Galois scales the loop around zero and adds
+multiples of it to the remaining basis paths. Consider polynomials
+of bounded degree in the scaling and translation coordinates.
+The Galois translates of evaluation at the identity span their
+dual over $\Q_2$, even after any finite extension of the ground
+field. Under inverse period comparison this evaluation sends a
+polynomial to its value on the chosen integrals. The fixed line
+test of \emph{Monodromy and algebraic relations among periods}
+\cite[Corollary~7.2]{Est} therefore rules out any nonzero
+polynomial relation among these integrals over $\Qbar$
+(Section~\ref{sec:kummer}).
+
+When an endpoint is transcendental, we let it vary on an
+algebraic variety. We use nearby analytic branches and algebraic
+points with conjugates on specified lifts of those branches
+\cite[\S4, Lemmas~4.1--4.2]{Est}. The arithmetic orbit estimate
+\cite[Theorem~6.1]{Est} gives a rational basis of controlled
+height for the span of the translates. In degree one its
+annihilator gives small equations for the algebraic group
+describing the action on paths (Section~\ref{sec:sheets}).
+In higher degrees the estimate bounds the index of the module
+generated by the translates in its saturated $2$-adic lattice.
+Comparing the proposed periods with the path integrals gives
+a local map from the ambient variety to the space of scalings
+and translations, as we explain in the outline below.
+After translating the image of a point on the branch to the
+identity, we restrict polynomials on the group to its intersection
+with the local image. We measure their orders of vanishing at the
+identity. In a basis adapted to these orders, comparison at
+conjugate points bounds the mean truncated order by a constant
+times the degree, independently of the truncation
+\cite[Proposition~7.1]{Est}. For this comparison Section~\ref{sec:size}
+uses \cite[Theorems~5.2 and~5.5]{Est} with systems presented as
+in \cite[\S8.1]{Est}. If the local image failed to contain the
+group germ, truncation at a sufficiently large multiple of the
+degree would force the mean above this bound for all large degrees.
+
+\Needspace{5\baselineskip}
+\subsection*{Applications of Schanuel's conjecture}
+\subsubsection*{Algebraic independence of special values}
+The algebraic independence of $e$ and $\pi$ is a special case of a
+prediction of Gel'fond recorded by Waldschmidt \cite[\S3.1, p.~22]{Wal}.
+Nesterenko \cite[Corollary~5]{Nesterenko} proved the algebraic
+independence of $\pi$ and $e^\pi$.
+Ribenboim \cite[p.~326, (S7) and proof]{Ribenboim} deduced from
+Schanuel's conjecture the algebraic independence of seventeen
+numbers, including the five below and the examples following the
+proof. See also Kirby \cite[p.~974]{KirbyFields}.
+
+\begin{corollary}[Algebraic independence of five constants]\label{five}
+The numbers $e,\pi,\log\pi,e^\pi,\pi^e$ are algebraically independent
+over $\Q$. Here $\log\pi$ is real and $\pi^e=\exp(e\log\pi)$.
+\end{corollary}
+\begin{proof}
+Start with $1,i\pi$. Their exponentials are $e,-1$, so the bound
+gives independence of $e,\pi$. Thus $\log\pi$ is irrational,
+since $\log\pi=a/b$ with $a,b\in\Z$ and $b>0$ would give
+$\pi^b=e^a$. It follows that $1,i\pi,\log\pi$ have rational rank three.
+The arguments and exponentials for this triple generate
+$\Q(i,\pi,e,\log\pi)$ after adjoining $i$. Since $i$ is algebraic
+and the bound for the triple is three, $\log\pi$ is transcendental
+over $\Q(e,\pi)$.
+
+Now use the five arguments
+\[
+                       1,\ i\pi,\ \pi,\ \log\pi,\ e\log\pi .
+\]
+The imaginary part separates $i\pi$, and the four real entries
+are distinct monomials in the algebraically independent numbers
+$e,\pi,\log\pi$. Thus the five arguments are rationally independent. Their
+exponentials are $e,-1,e^\pi,\pi,\pi^e$. Together the arguments
+and exponentials generate the field of the five constants after
+adjoining $i$. Theorem~\ref{sc} gives transcendence degree at
+least five, unchanged by adjoining $i$.
+\end{proof}
+
+The arguments $i\pi,\log 2,\pi\log 2$ are linearly independent
+over $\Q$: taking imaginary parts removes $i\pi$, and dividing
+a relation among the other two by $\log 2$ gives a relation
+between $1$ and the irrational number $\pi$. Theorem~\ref{sc}
+therefore gives algebraic independence of $\pi,\log 2,2^\pi$
+over $\Q$. Applying it to $1,e$ gives
+algebraic independence of $e,e^e$ over $\Q$.
+
+\subsubsection*{Logarithms of algebraic numbers and four exponentials}
+
+===== Arithmetic tensor geometry (preprint), abstract and section 1 opening =====
+\begin{abstract}
+We study how accurately an algebraic tensor can reproduce shared
+indices at one embedding of a number field when it admits simple
+approximations at other places.
+
+Place the tensor factors at points of a plane. The cost of a shared
+index is half the perimeter of the convex hull of its points times
+the binary logarithm of the number of possible values. A wire shares
+an index between two points. In this case the half-perimeter is their
+distance. Costs add under tensor product.
+
+Let \(Y\) be a product of shared indices of total cost \(w\).
+Approximate \(Y^{\otimes n}\) by a dyadic tensor that is a sum of
+subexponentially many images of wire products under linear maps
+acting separately at each point. Allow two errors, one tending to
+zero in relative Euclidean norm and one with entries divisible by
+\(2^q\) for an integer \(q\ge1\). If the dyadic tensor has \(o(q)\)
+binary fractional places, some wire product costs at least \(nw-o(n)\).
+Thus sharing \(n\) bits among the vertices of a unit equilateral
+triangle requires at least \(3n/2-o(n)\) bits of wire capacity in
+some summand. We apply the bound to limit the accuracy of simultaneous
+approximations at archimedean places and at places above a fixed prime.
+\end{abstract}
+\section{Introduction}
+
+In Diophantine approximation one often takes a field trace to
+turn local estimates into a bound on an integer. For a tensor,
+some conjugates may have large entries even when they have a
+simple description as sums of products. Our trace argument uses
+bounds that hold uniformly as the coefficients in such a
+description vary. Its main ingredient is a lower bound on the weighted length
+of wires needed to share indices. The bound is stable under
+both a small error and an error divisible by a power of two.
+
+How much can an error that is small at one place change a bound
+obtained at another? This is a basic question in the theory of
+\emph{arithmetic tensor geometry}. One step in building the theory
+with AI was to extend a lower bound for exact tensor networks
+to the simultaneous approximations that arise in taking a field
+trace.
+
+\subsection{Copying an index in the plane}
+Consider the effect of using the same summation index in one more
+factor of a multilinear form. Place the inputs at points of an auxiliary Euclidean plane. In the two sums below, \(j\) takes the values \(1,2\)
+and so carries one bit. On the left the points \(x,y\) are a unit
+apart. On the right \(w\) is at the third vertex of a unit
+equilateral triangle.
+\[
+\setlength{\unitlength}{.8pt}
+\begin{picture}(270,96)(0,-17)
+  \put(65,73){\makebox(0,0){\(x_1y_1+x_2y_2\)}}
+  \put(205,73){\makebox(0,0){\(x_1w_1y_1+x_2w_2y_2\)}}
+  {\color{ink}\linethickness{.6pt}
+  \put(38,0){\line(1,0){54}}
+  %
+  \qbezier[43](178,0)(205,0)(232,0)
+  \qbezier[43](178,0)(191.5,23.383)(205,46.765)
+  \qbezier[43](205,46.765)(218.5,23.383)(232,0)
+  \put(38,0){\circle*{4}}
+  \put(92,0){\circle*{4}}
+  \put(178,0){\circle*{4}}
+  \put(232,0){\circle*{4}}
+  \put(205,46.765){\circle*{4}}
+  }
+  \put(38,-11){\makebox(0,0){\(x\)}}
+  \put(92,-11){\makebox(0,0){\(y\)}}
+  \put(178,-11){\makebox(0,0){\(x\)}}
+  \put(232,-11){\makebox(0,0){\(y\)}}
+  \put(205,57){\makebox(0,0){\(w\)}}
+  \put(65,10){\makebox(0,0){\(j\)}}
+  \put(205,15){\makebox(0,0){\(j\)}}
+\end{picture}
+\]
+For a shared bit, consider half the perimeter of the convex hull
+of the points that use it. On the left this gives the segment
+length, \(1\). On the right a single \(j\) is shared by all
+three factors, giving half the perimeter of the triangle, \(3/2\).
+The gap grows by \(1/2\) with each additional tensor copy.
+
+Linear maps acting separately at the points cannot increase the sum of these
+half-perimeters, counted once per bit, when they transform one
+product of shared indices into another. This
+follows from the planar case of the results on the asymptotic
+spectrum of tensors~\cite[Theorems~1.1 and~5.3]{OGeometry}. Let \(S\) be a nonempty finite
+set of points in the plane. A tensor has one finite-dimensional
+vector space at each point, with specified bases. A \emph{tensor restriction}
+applies a separate linear map at each point. All the factors at
+one point are grouped together, so the map there can act on them
+jointly. Use the same grouping for tensor products. In a direct sum
+use disjoint blocks at every point.
+
+For \(\varnothing\ne I\subseteq S\), let \(\Delta(I)\) be half the
+
+===== lean/docs/382.md =====
+# Arithmetic tensor geometry, periods and transcendence
+
+The following describes the scope of the Lean formalization related to the following accompanying paper(s):
+
+- [Arithmetic tensor geometry](../../preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf)
+- [Adelic comparison for tensors and Hodge filtrations](../../preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf)
+- [Monodromy and algebraic relations among periods](../../preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf)
+- [Schanuel’s conjecture](../../preprints/Schanuels-conjecture-December-11-2026/paper.pdf)
+- [The Mumford–Tate conjecture for abelian varieties](../../preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf)
+- [Algebraic independence of odd zeta values](../../preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf)
+- [The conjectures of Leopoldt and Gross–Kuz’min](../../preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf)
+- [The p-adic Schanuel conjecture](../../preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf)
+
+## Scope
+
+Lean proves Schanuel’s conjecture over $\mathbb C$ and, for every prime $p$, on the open disk of convergence of the $p$-adic exponential. The transcendence degree over $\mathbb Q$ of a finite tuple together with its exponentials is at least the rational rank of the tuple. That rank equals the dimension of the span of the differentials $dz-d(\exp z)/\exp z$. In particular, the complex conjecture gives algebraic independence of $e$ and $\pi$.
+
+Lean proves the four exponentials conjecture in its complex, strong complex, and $p$-adic forms. Rationally independent logarithms of nonzero algebraic numbers are algebraically independent over the algebraic numbers, for both complex and normalized $p$-adic logarithms. For every number field and every prime, Lean proves Leopoldt’s regulator rank formula and the Gross–Kuz’min formula for local norms of $p$-units.
+
+The numbers $\pi,\zeta(3),\zeta(5),\ldots$ are jointly algebraically independent over $\overline{\mathbb Q}$. Multiple zeta values indexed by words in $2$ and $3$, including the empty word, form a basis over both $\mathbb Q$ and $\overline{\mathbb Q}$, in each weight and across all weights. The dimension in weight $w$ is the coefficient of $t^w$ in $1/(1-t^2-t^3)$.
+
+Let $F$ be the field generated over $\overline{\mathbb Q}$ by iterated integrals along paths with algebraic endpoints on smooth affine curves over $\overline{\mathbb Q}$. Every irrational real element of $F$ has irrationality exponent two. For a transcendental real $x$ in $F$, including $x=\pi$, the minimum of $|P(x)|$ over nonzero integer polynomials of degree at most $d\ge1$ and coefficient height at most $H$ is $H^{-d+o(1)}$. The least simultaneous error in approximating $qx,\ldots,qx^d$ by integers with $1\le q\le H$ is $H^{-1/d+o(1)}$. Lean also proves the subspace theorem with coefficients in $F$ at the infinite places and algebraic coefficients at the selected finite places.
+
+The Comparator statements do not cover the papers’ general tensor bounds, adelic comparison of Hodge filtrations, monodromy theorem for period relations, or the Mumford–Tate conjecture for abelian varieties. They also do not state decidability of the real exponential field, Gross’s leading-term formula, or the $p$-adic exponential graph’s local dimension formula.
+
+## Comparator links
+
+| Result | Comparator statement |
+| --- | --- |
+| Complex Schanuel conjecture | [Schanuel.lean](../ComparatorChallenges/Schanuel.lean#L40-L41) |
+| Rank of the exponential differentials and realization of additive maps by derivations | [SchanuelDiscrepancies.lean](../ComparatorChallenges/SchanuelDiscrepancies.lean#L18-L26) |
+| $p$-adic Schanuel bound and rank of the exponential differentials | [PadicSchanuel.lean](../ComparatorChallenges/PadicSchanuel.lean#L29-L36) |
+| Algebraic independence of $e$ and $\pi$ | [AlgebraicIndependenceEPi.lean](../ComparatorChallenges/AlgebraicIndependenceEPi.lean#L31-L32) |
+| Algebraic independence of $e^\beta$ and $\pi$ for nonzero algebraic $\beta$, and of $e+\pi$ and $e\pi$ | [AlgebraicIndependenceExpPi.lean](../ComparatorChallenges/AlgebraicIndependenceExpPi.lean#L12-L17) |
+| Transcendence of $e^e$ | [TranscendentalExpExp.lean](../ComparatorChallenges/TranscendentalExpExp.lean#L31) |
+| Transcendence of $2^e$ and all nontrivial integer-power products of $e^e$ and $2^e$ | [ExponentialPowers.lean](../ComparatorChallenges/ExponentialPowers.lean#L9-L13) |
+| Complex four exponentials conjecture; transcendence of $2^t$ or $3^t$ for irrational real $t$ | [FourExponentials.lean](../ComparatorChallenges/FourExponentials.lean#L39-L49) |
+| Strong four exponentials theorem in logarithmic form | [ComplexFourExponentials.lean](../ComparatorChallenges/ComplexFourExponentials.lean#L12-L14) |
+| Algebraic independence of complex logarithms, and of $\pi$ together with the logarithms of all primes | [ComplexLogarithms.lean](../ComparatorChallenges/ComplexLogarithms.lean#L15-L23) |
+| Algebraic independence of $p$-adic logarithms and generators of their polynomial relations | [PadicLogarithms.lean](../ComparatorChallenges/PadicLogarithms.lean#L38-L50) |
+| Lower bound for nonzero integer polynomials evaluated at independent $p$-adic logarithms | [PadicLogarithms.lean](../ComparatorChallenges/PadicLogarithms.lean#L54-L60) |
+| $p$-adic four exponentials conjecture on the exponential disk | [PadicLogarithms.lean](../ComparatorChallenges/PadicLogarithms.lean#L64-L68) |
+| Leopoldt’s rank formula for fundamental units | [PadicLogarithms.lean](../ComparatorChallenges/PadicLogarithms.lean#L79-L84) |
+| Local norm logarithms of $p$-units span the sum-zero hyperplane | [PadicLogarithms.lean](../ComparatorChallenges/PadicLogarithms.lean#L93-L104) |
+| Joint algebraic independence of $\pi$ and all odd zeta values from $\zeta(3)$ onward | [HoffmanBasis.lean](../ComparatorChallenges/HoffmanBasis.lean#L56-L59) |
+| Hoffman basis over the rationals and the algebraic numbers | [HoffmanBasis.lean](../ComparatorChallenges/HoffmanBasis.lean#L62-L65) |
+| Zagier’s dimension formula over the rationals | [ZagierMZV.lean](../ComparatorChallenges/ZagierMZV.lean#L96-L97) |
+| Irrationality of every odd zeta value from $\zeta(3)$ onward and transcendence of $\zeta(3)$ | [RiemannZetaValues.lean](../ComparatorChallenges/RiemannZetaValues.lean#L37-L64) |
+| Irrationality exponent of irrational real curve periods | [CurvePeriodApproximation.lean](../ComparatorChallenges/CurvePeriodApproximation.lean#L37-L39) |
+| Polynomial and simultaneous approximation of transcendental real curve periods | [CurvePeriodApproximation.lean](../ComparatorChallenges/CurvePeriodApproximation.lean#L44-L61) |
+| Sharp approximation bounds for integer polynomials at $\pi$ and simultaneous rational approximations to its powers | [PiPolynomialApproximation.lean](../ComparatorChallenges/PiPolynomialApproximation.lean#L13-L28) |
+| Subspace theorem for projective points over number fields | [CurvePeriodSubspace.lean](../ComparatorChallenges/CurvePeriodSubspace.lean#L62-L79) |
+| Subspace theorem for integer vectors | [CurvePeriodSubspace.lean](../ComparatorChallenges/CurvePeriodSubspace.lean#L84-L94) |
+
+===== lean/ComparatorChallenges/Schanuel.lean =====
+/-
+Copyright 2025 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+This file was modified.
+-/
+module
+
+public import Mathlib
+
+/-!
+# Schanuel's Conjecture
+
+*Reference:* [Wikipedia](https://en.wikipedia.org/wiki/Schanuel%27s_conjecture)
+-/
+
+@[expose] public section
+
+open scoped Real Complex
+open IntermediateField
+
+namespace OAI.NumberTheory.Transcendence
+
+/--
+Given any set of $n$ complex numbers $\{z_1, ..., z_n\}$ that are linearly independent over
+$\mathbb{Q}$, the field extension $\mathbb{Q}(z_1, ..., z_n, e^{z_1}, ..., e^{z_n})$
+has transcendence degree at least $n$ over $\mathbb{Q}$.
+-/
+theorem schanuel (n : ℕ) (z : Fin n → ℂ) (h : LinearIndependent ℚ z) :
+    n ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (cexp ∘ z))) := by
+  sorry
+
+end OAI.NumberTheory.Transcendence

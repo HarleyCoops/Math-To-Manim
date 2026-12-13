@@ -1,0 +1,370 @@
+{
+  "target": "CORE CLAIM (restated precisely, with attribution). According to the preprint \"Schanuel's conjecture\" (dated December 11, 2026; openai/math family 382, added to the repository December 12, 2026), the paper claims to prove Theorem 1: for any z = (z_1, \u2026, z_m) \u2208 \u2102^m, td_\u211a \u211a(z_1, \u2026, z_m, e^{z_1}, \u2026, e^{z_m}) \u2265 rk_\u211a z, where rk_\u211a z is the dimension of the rational span of the entries of z. In the abstract's words: 'If m complex numbers are linearly independent over the rationals, then among these numbers and their exponentials at least m are algebraically independent over \u211a.' The first harvest: arguments 1 and i\u03c0 have exponentials e and \u22121, the bound is 2, so e and \u03c0 are algebraically independent over \u211a; the paper's corollary extends this to e, \u03c0, log \u03c0, e^\u03c0, \u03c0^e. The one idea of proof the film shows is the opening move only: z_j = \u222b_1^{e^{z_j}} du/u along the path u = exp(s z_j), 0 \u2264 s \u2264 1, with the loop period \u03b8 = 2\u03c0i adjoined. A number is read as a path on the spiral surface of the logarithm. The estimates for periods come from 'arithmetic tensor geometry', whose seed picture is a shared bit costing 1 on a unit segment and 3/2 on a unit equilateral triangle. The film shows both ends of that bridge and says plainly that it does not show the bridge. The viewer must leave with three things: (a) the statement, small enough to hold in one hand: count arguments AND exponentials, 2m numbers, at least m independent; (b) the image of z as height climbed on the logarithm's staircase; (c) exact knowledge of who claims the proof (the repository and its preprints), that the supplied Lean file is a statement ending in `sorry`, and that this film checks nothing. The film's own voice never says 'proved', 'solved' or 'settled'. EDGE CONVENTION for this map: each edge is [prerequisite_id, dependent_id]. BUDGET PLAN: 7 acts, 228 s total (25 + 35 + 38 + 45 + 30 + 33 + 22), each act including its 3.2 s of flight and clear-out; the visual_seed of each spine node names its act.",
+  "nodes": [
+    {
+      "id": "target",
+      "name": "The claimed theorem, its one filmable idea, and its provenance",
+      "why_needed": "This is the destination: the inequality td \u2265 rk as stated in the preprint, the number-as-path reading, and an honest account of who claims it.",
+      "depth": 0,
+      "assumed": false,
+      "visual_seed": "The final wide shot of the whole world seen from a high tilt. The coral inequality lies on its floor deck. Far behind it the blue spiral of the logarithm is still faintly visible within the 20-unit focal limit. A single fixed-in-frame card reads 'openai/math \u00b7 family 382 \u00b7 preprints dated December 11, 2026'. Colour identities are the same throughout the film: coral #d97757 for arguments z (matter), blue #6a9bcc for exponentials e^z, gold #d4a27f for \u2265 and for 2\u03c0i (interaction), olive #788c5d for rk and structure, gray #b0aea5 for anything algebraic or 'worthless'."
+    },
+    {
+      "id": "schanuel_inequality",
+      "name": "Theorem 1 exactly: td_\u211a \u211a(z_1,\u2026,z_m,e^{z_1},\u2026,e^{z_m}) \u2265 rk_\u211a z",
+      "why_needed": "The target is this inequality. The working mathematicians in the audience check one thing: that it appears exactly as in the preprint.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "ACT 3 (38 s), station 'The Law'. Headline first: 'A claimed proof of Schanuel's conjecture' (font \u2265 64), hold, fade. Then the formula is written on the floor at z = 0 and read from straight above (phi = 0, theta = \u221290\u00b0). Build it from multi-argument MathTex so each piece is addressable: \\mathrm{td}_{\\mathbb{Q}} | \\mathbb{Q}( | z_1,\\dots,z_m | , | e^{z_1},\\dots,e^{z_m} | ) | \\ge | \\operatorname{rk}_{\\mathbb{Q}} | z. Give it a 'For any z = (z_1,\u2026,z_m) \u2208 \u2102^m' line above. The z's are coral, the e^{z}'s blue, \u2265 gold with a glow stroke copy, rk olive. Three quick zooms (2x\u20132.5x), each pulling back to zoom 1. Zoom on the coral and blue block with caption 'Arguments and exponentials, counted together: 2m numbers.' Zoom on td with caption 'How many of them no polynomial can tie together.' Zoom on rk with caption 'How many arguments are truly different over the rationals.' The \u2265 pulses like a balance tipping left. Final caption: 'The preprint states: the left side never falls below the right.' The same floor formula is the launch pad for the Act 4 dive into z_1."
+    },
+    {
+      "id": "plain_reading_2m",
+      "name": "Schanuel's bookkeeping: count the arguments as well as the exponentials (2m numbers, at least m independent)",
+      "why_needed": "The symbols td \u2265 rk only land if the viewer already holds the plain accounting rule they abbreviate.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "ACT 2 (35 s), station 'The Ledger'. Headline: 'Count the inputs too.' Then a two-row ledger appears on the floor. The top row holds m coral tokens labelled z_1 \u2026 z_m (show m = 3 tokens and a \\dots). Each drops a blue twin e^{z_j} into the bottom row through a small arc, as if passing through an 'exp' gate. A counter computed in the file reads 2m. An olive bracket sweeps over the grid and lights up 'at least m' tokens, but it does NOT choose a fixed row: the lit set flickers between mixed selections (some coral, some blue), so the viewer sees that the m survivors may come from either row. Caption: 'Among these 2m numbers, at least m are algebraically independent.' Add the qualifier caption: 'when the m arguments are linearly independent over the rationals.' Source sentence for exact wording: 'Stephen Schanuel proposed counting the arguments as well as their exponentials.'"
+    },
+    {
+      "id": "exponential_collapse",
+      "name": "The exponential cheats: e^{i\u03c0} = \u22121, a single exponential can be algebraic",
+      "why_needed": "It is the reason outputs alone cannot be counted, so it motivates Schanuel's move of counting the arguments.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "ACT 1 (25 s), station 'The Collapse'. Open on a dark floor (#0c0c0b) with a single glowing e^{i\\pi} = -1 in world space, camera resting at phi \u2248 20\u00b0. Headline before it: 'Does any equation tie e to \u03c0?' Then go top-down and zoom 2.5x into the exponent i\u03c0 (coral) while the rest dims. Pull back, then zoom onto \u22121, which loses its glow and turns flat gray, like a coin that turned out to be a washer. Caption: 'Feed it i\u03c0, and the exponential returns plain \u22121.' Second caption, replacing the first: 'For arbitrary complex arguments even a single exponential can be algebraic.' (This is the paper's own sentence, at most 14 words, so quote it exactly.) Lindemann\u2013Weierstrass gets at most a half-line caption: 'An older theorem covers algebraic inputs only.' The ground should feel soft: floor grid lines under the formula sag or ripple once as \u22121 goes gray."
+    },
+    {
+      "id": "euler_identity",
+      "name": "e, \u03c0 and e^{i\u03c0} = \u22121",
+      "why_needed": "The collapse example is built from the one identity the audience already loves.",
+      "depth": 4,
+      "assumed": true,
+      "visual_seed": "A nod, not a lesson. The identity is simply there, glowing, at the opening of Act 1. Optionally a faint unit circle in the floor under it with a coral half-arc from 1 to \u22121. That arc is a deliberate plant: in Act 4 the very same half-turn reappears as a climb of height \u03c0 on the spiral surface."
+    },
+    {
+      "id": "polynomial_and_transcendental",
+      "name": "Polynomials with rational coefficients; 'transcendental' means the root of no such polynomial",
+      "why_needed": "Algebraic independence is the several-variable version of this one-variable idea, so it is the rung directly beneath it.",
+      "depth": 4,
+      "assumed": true,
+      "visual_seed": "A nod. A small gray polynomial template P(x) = 0 drifts over a single number and fails to latch, like a key that does not fit. One second, inside Act 2, as the lead-in to the two-variable version. No lesson."
+    },
+    {
+      "id": "algebraic_independence",
+      "name": "Algebraically independent over \u211a: no nonzero polynomial with rational coefficients vanishes on the numbers",
+      "why_needed": "It is the thing the theorem counts ('at least m are algebraically independent'), and most of the audience has never met the phrase.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "ACT 2, the second beat at the Ledger station. Headline: 'No polynomial ties them.' Then on the floor a generic P(x, y) = 0 in gray with two slots. Coral and blue tokens are dropped into the slots and the equation refuses to close: the '= 0' flickers and becomes '\u2260 0'. Caption: 'Independent: no nonzero rational polynomial vanishes on them.' Contrast in one beat with a DEPENDENT pair computed in the file, e.g. x = \u221a2 and y = 2 with x\u00b2 \u2212 y = 0 evaluated numerically to 0, so the viewer sees what a tie looks like. Never paraphrase as 'unrelated' without the qualifier 'by any polynomial equation with rational coefficients'."
+    },
+    {
+      "id": "rational_independence",
+      "name": "Rationally (linearly) independent over \u211a: no nontrivial rational linear combination vanishes; rk_\u211a z is the dimension of the rational span",
+      "why_needed": "It is the hypothesis of the theorem and the right-hand side rk_\u211a z, the amount of 'truly different input' the bound rewards.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "ACT 2, the third beat. Headline: 'No fraction recipe makes one from the others.' Picture: coral arrows in the complex plane on the floor. Two arguments that ARE dependent (say z and (3/2)\u00b7z, with the ratio computed in the file) lie on one line and merge into a single arrow, and an olive counter 'rk' drops from 2 to 1. Then 1 and i\u03c0: one arrow along the real axis, one up the imaginary axis; they cannot merge and rk = 2. Caption: 'rk counts the arguments that rational combinations cannot merge.' The honest footnote lives in the caption wording: the film says 'rational combinations', not 'directions', because two real numbers such as 1 and \u03c0 are also rationally independent while lying on one line. If time allows, show 1 and \u03c0 as two arrows on the same axis that still refuse to merge (tick marks never align)."
+    },
+    {
+      "id": "transcendence_degree",
+      "name": "Transcendence degree td_\u211a of the field generated by the numbers: the size of the largest algebraically independent subset",
+      "why_needed": "It is the left-hand side of the inequality. Without it 'td' is a wall of notation.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "Not a separate station: it is the td zoom inside Act 3. When the camera flies into \\mathrm{td}_{\\mathbb{Q}}, a small olive dial appears beside it on the floor with a needle that counts lit tokens from the Act 2 ledger (0, 1, 2, \u2026). Caption: 'td: the largest number of them no polynomial can tie.' The \u211a( \u2026 ) bracket is drawn as a fence around all 2m tokens with caption 'everything you can build from them by arithmetic'. Keep it to two beats."
+    },
+    {
+      "id": "ledger_e_pi",
+      "name": "First consequence: arguments 1, i\u03c0 with exponentials e, \u22121 give bound 2, so e and \u03c0 are algebraically independent over \u211a",
+      "why_needed": "It is the worked example that turns the abstract inequality into the famous fact the core claim promises.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "ACT 3, the second half, at the same station. Headline: 'So e and \u03c0 share no equation.' (This follows from the theorem as the preprint states it; the caption carries the attribution 'According to the preprint'.) A 2\u00d72 ledger on the floor: the top row holds coral 1 and i\u03c0, the bottom row blue e and \u22121. The \u22121 is struck through and goes gray with tag 'algebraic'; the 1 goes gray too, since it is rational. The surviving glow sits on i\u03c0 and e. An olive counter 'rk = 2' appears on the right and a gold '\u2265 2' on the left, both produced by code (len of the argument list), not typed. Then the i peels off i\u03c0 and turns gray with tag 'i is algebraic', leaving \u03c0 and e glowing side by side. Caption: 'Two independent numbers must survive: they are e and \u03c0.' Honest detail for the script: the four numbers generate \u211a(i\u03c0, e); the transcendence degree is unchanged by adjoining the algebraic number i, which is how the paper passes from i\u03c0 to \u03c0. The independence is over \u211a."
+    },
+    {
+      "id": "integral_du_over_u",
+      "name": "The logarithm as an integral: \u222b du/u from 1 to a point is log of that point",
+      "why_needed": "The proof's opening move writes z as exactly this integral, so the viewer needs the one-line reason that integrating du/u undoes the exponential.",
+      "depth": 3,
+      "assumed": true,
+      "visual_seed": "A nod at the bottom of the Act 4 dive. The coral letter z_1 morphs in place into the floor formula z = \\int_1^{e^{z}} \\frac{du}{u}, with the integral sign gold and the limits 1 and e^z blue. Caption: 'z is what you collect walking from 1 to e^z.' Engineers and undergraduates know \u222bdx/x = log x; do not teach it."
+    },
+    {
+      "id": "number_as_path",
+      "name": "The proof's opening move: z_j = \u222b_1^{e^{z_j}} du/u along the path u = exp(s z_j), 0 \u2264 s \u2264 1",
+      "why_needed": "It is the single idea of proof the film is allowed to show, and the REVELATION of the emotional arc: a number becomes a journey.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "ACT 4 (45 s), THE BIG ZOOM. From top-down over the Act 3 inequality, everything dims to gray except one coral z_1 with a glow stroke copy. move_camera(frame_center = z_1.get_center(), zoom = 3). Headline (fixed in frame, since it is not a zoomed formula): 'A number is a journey.' Hold, fade. The glyph is replaced in place by the world-space formula z = \u222b_1^{e^z} du/u. Then ONE move_camera pulls back and tilts to phi \u2248 65\u00b0 with theta sweeping. The floor is revealed as the complex u-plane with a puncture at 0 (a small dark hole with a gold rim), and the path is drawn. COMPUTED GEOMETRY: for the film's example z = a + ib (an illustrative choice, captioned 'an example z'), u(s) = exp(s\u00b7z) is the point (e^{sa} cos(sb), e^{sa} sin(sb)) and its lift to the surface has height c\u00b7s\u00b7b, where c is the film's vertical scale constant. With a \u2260 0 the plane curve is a logarithmic spiral. A coral dot travels it with a short tracer trail while a ValueTracker s runs from 0 to 1 and a readout shows s. The card at the top of the frame with a dark plate reads: z_j = \\int_1^{e^{z_j}} \\frac{du}{u}, \\quad u = \\exp(s z_j),\\ 0 \\le s \\le 1. Caption: 'The preprint reads each number as a path integral.' Suggested example: a small positive a and b a little over 2\u03c0, so the path visibly climbs past one full sheet and still fits the frame; choose it in the file and compute everything from it."
+    },
+    {
+      "id": "log_surface",
+      "name": "The spiral surface of the logarithm: a helicoid over the punctured u-plane with height arg u = Im log u",
+      "why_needed": "It is the stage on which 'z is a path' becomes visible: the path's endpoint e^z lives in the plane, while z itself lives up on the staircase.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "ACT 4, 3D SET PIECE #1. A blue wireframe helicoid computed as (r cos t, r sin t, c\u00b7t) for r from a small inner radius to an outer radius R and t over about three turns (for example \u22122\u03c0 to 4\u03c0), built with Surface and a checker of two close blues at low fill opacity, so the coral path reads through it. Radial rungs every \u03c0/6 make it look like a spiral staircase around a missing central column (the puncture at u = 0). The ground sheet (t in [0, 2\u03c0)) is slightly brighter. The point u = 1 is marked by a blue dot at (1, 0, 0) and the endpoint e^z by a blue dot on the floor plane, with a thin gray dashed vertical 'plumb line' from the lifted end of the coral path down to it: the shadow of the journey. The camera never rests: begin_ambient_camera_rotation(rate \u2264 0.16) or a continuous theta sweep through the whole set piece. Keep the vertical extent of the surface and the outer radius well inside the 20-unit focal limit (a total height of about 6 to 8 units works). Honest wording: height on the surface is the imaginary part of log u; the real part of z is log|u|, shown by the spiral's radius. So 'the height climbed' is Im z, and the caption says so: 'Height is the angle turned: the imaginary part of z.'"
+    },
+    {
+      "id": "loop_period",
+      "name": "The loop period \u03b8 = 2\u03c0i: one full turn around zero adds 2\u03c0i, so e^z forgets whole turns",
+      "why_needed": "It explains the collapse (e^{i\u03c0} = \u22121 is half a turn that the endpoint forgets) and is the quantity the paper adjoins to the arguments at the start of the proof.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "ACT 4, the final beats of the set piece. A gold vertical bar joins two consecutive sheets of the helicoid above the same plane point. Its length is c\u00b72\u03c0 from the surface function, and its label '2\u03c0' and decimal are produced from math.tau (never typed). Caption: 'One full loop around zero adds 2\u03c0i.' Then the PAYOFF OF ACT 1: a second coral path for z = i\u03c0, the unit half-circle u = exp(s\u00b7i\u03c0). It climbs from 1 to height c\u00b7\u03c0 directly above \u22121; its plumb line drops onto the gray \u22121 on the floor. Caption: 'e^{i\u03c0} lands on plain \u22121; the path remembers half a turn.' Ghost copies of the endpoint stacked at heights differing by c\u00b72\u03c0 (z, z + 2\u03c0i, z \u2212 2\u03c0i) blink in gold with caption 'Same endpoint, different journeys: whole turns apart.' Exit: one move_camera back to top-down, zoom 1, over the inequality, whose coral z's now each carry a tiny spiral glyph so the part is seen inside the whole."
+    },
+    {
+      "id": "five_ladder",
+      "name": "The five-constant harvest: arguments 1, i\u03c0, \u03c0, log \u03c0, e log \u03c0; exponentials e, \u22121, e^\u03c0, \u03c0, \u03c0^e; transcendence degree at least five",
+      "why_needed": "It is the AWE beat and the abstract's headline consequence: e, \u03c0, log \u03c0, e^\u03c0, \u03c0^e are jointly algebraically independent, obtained by the same accounting as the e, \u03c0 ledger.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "ACT 5 (30 s), station 'The Harvest'. Headline: 'Five constants, no equation among them.' (with the caption attribution 'the preprint's corollary'). On the floor, top-down, show the source line exactly as the paper sets it: 1,\\ i\\pi,\\ \\pi,\\ \\log\\pi,\\ e\\log\\pi as five coral tiles in a row. With LaggedStart each tile drops a blue exponential tile beneath it through a gold 'exp' arc: e, \u22121, e^{\\pi}, \\pi, \\pi^{e}. The \u22121 goes gray. An olive counter 'at least five' is computed as len(arguments). The five named constants e, \u03c0, log \u03c0, e^\u03c0, \u03c0^e then light up wherever they sit in the two rows (e and \u03c0 appear in both rows; the tiles pulse in sync to show they are the same number) and fly into a gold-ringed row of five. NUMBERS: beneath the tiles show values computed in the file with math: math.e, math.pi, math.log(math.pi), math.exp(math.pi), math.pi**math.e, each with \u2248. HONEST PICTURE: a short number line at true scale with ticks for e^\u03c0 and \u03c0^e. They are close (both between 22 and 24, and their difference, computed in the file, is under 1) but visibly distinct. Zoom 2.5x into the gap with caption 'Close is not a relation: the gap is \u2248 <computed difference>.' The ledger caption: 'Five independent arguments in, at least five independent numbers out.' The paper's proof first shows that the five arguments are rationally independent (using the e, \u03c0 step and that log \u03c0 is transcendental over \u211a(e, \u03c0)); the film may say 'the paper checks the five arguments are rationally independent' and must not pretend to demonstrate it."
+    },
+    {
+      "id": "wire_cost",
+      "name": "The cost of a shared index: half the perimeter of the convex hull of its points times the binary logarithm of the number of values; a wire between two points costs their distance",
+      "why_needed": "It is the definition from which the 1 versus 3/2 comparison is computed, the seed of the 'arithmetic tensor geometry' that the paper says supplies the period estimates.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "ACT 6 (33 s), the opening of station 'The Seed'. Headline: 'Sharing one bit has a price.' On the floor, top-down, two dots labelled x and y a unit apart are joined by a gold wire labelled j, with the paper's formula above: x_1y_1 + x_2y_2. Caption: 'One shared bit between two points costs their distance: 1.' The cost number comes from a function half_perimeter(points) \u00d7 log2(number_of_values), with number_of_values = 2 since j takes the values 1, 2; the displayed '1' is that function's output. A faint olive rubber band (the convex hull) snaps around the points and a readout shows 'half the perimeter'. Label the whole station with a small persistent tag: 'schematic of the cost function'."
+    },
+    {
+      "id": "triangle_gap",
+      "name": "Segment 1 versus triangle 3/2: the gap grows by 1/2 with each tensor copy; sharing n bits needs at least 3n/2 \u2212 o(n) bits of wire capacity in some summand",
+      "why_needed": "It is the exact, quotable statement from 'Arithmetic tensor geometry' that the film offers as the seed of the estimates behind the claimed proof: one end of the bridge.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "ACT 6, 3D SET PIECE #2. Beside the segment, a third dot w appears at the apex of a unit equilateral triangle with vertices computed as (0,0), (1,0), (1/2, \u221a3/2), scaled up uniformly for the screen with the scale factor divided out of every displayed number. The formula becomes x_1w_1y_1 + x_2w_2y_2. The hull band snaps to the triangle (dotted edges, as in the paper's figure) and the cost readout, from the same half_perimeter function, shows 3/2. Then tilt to phi \u2248 65\u00b0 and start ambient rotation (rate \u2264 0.16). Copies stack as translucent layers along z, n = 1 \u2026 N (N about 8, via LaggedStart): gold segments in one tower, olive and gold triangles in the other. Two live counters driven by a ValueTracker and computed from the coordinates: n\u00b71 and 3n/2. A vertical gold bar between the towers shows the gap n/2 at true proportional height. Caption: 'The gap grows by 1/2 with each additional tensor copy.' Card at the top with a dark plate (replacing any previous card): \\text{at least } 3n/2 - o(n) \\text{ bits of wire capacity in some summand}; keep the o(n) visible. Captions, replaced in sequence: 'Schematic of the cost, not of the proof.' then 'The film does not show how this yields period estimates.' Optional visual rhyme: for one beat the triangle's hull band echoes the blue of the helicoid, hinting that the two worlds are joined, with the caption admitting the bridge is unshown."
+    },
+    {
+      "id": "plane_geometry_bits",
+      "name": "Distance, perimeter of a triangle, and 'one bit' as a two-valued index",
+      "why_needed": "The wire-cost definition is assembled entirely from these everyday notions.",
+      "depth": 4,
+      "assumed": true,
+      "visual_seed": "A nod. The index j flickers between the values 1 and 2 on the wire like a tiny switch, and a ruler tick marks the unit length. Half a second each, inside Act 6."
+    },
+    {
+      "id": "bridge_unshown",
+      "name": "The declared gap: arithmetic estimates for periods connect tensor geometry to the path integrals, and the film does not show how",
+      "why_needed": "The target includes honesty about what was not demonstrated. Naming the bridge as unshown keeps the two set pieces from implying a proof.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "The last beat of Act 6, or the flight into Act 7. As the camera leaves the Seed station in one move_camera, the helicoid station and the triangle tower are momentarily both in frame, small, at opposite sides. A dashed gray arc is drawn between them and stops in the middle with a gap, and a gray tag at the break reads 'arithmetic estimates for periods: not shown'. Caption: 'The proof uses arithmetic estimates for periods. This film stops here.' Check that both stations are within 20 units of the frame center along the view axis for this shot. If they are not, draw small ghost icons (a mini spiral and a mini triangle) fixed in frame instead of the real stations."
+    },
+    {
+      "id": "lean_statement",
+      "name": "The formal statement: theorem schanuel in ComparatorChallenges/Schanuel.lean, with body `sorry`",
+      "why_needed": "It is the exact machine-readable form of the claim, and showing its `sorry` truthfully is how the film tells the viewer what the supplied material does and does not contain.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "ACT 7 (22 s), station 'The Record'. Headline: 'What the repository states.' On the floor, top-down, in a monospace face on a slightly lighter dark plate, show the text exactly:\ntheorem schanuel (n : \u2115) (z : Fin n \u2192 \u2102) (h : LinearIndependent \u211a z) :\n    n \u2264 Algebra.trdeg \u211a (adjoin \u211a (Set.range z \u222a Set.range (cexp \u2218 z))) := by\n  sorry\nColour identities carry over: z coral, cexp \u2218 z blue, \u2264 gold, LinearIndependent \u211a z olive, and the `sorry` in plain gray with a thin gold underline: not hidden, not alarmed. Zoom 2x into `n \u2264 Algebra.trdeg` with caption 'The same inequality: n independent inputs, degree at least n.' Pull back, then zoom onto `sorry` with caption 'A statement file: the proof body here is sorry.' Then the caption 'The repository's scope note says Lean proves it; not shown here.' Note for the script: the Lean statement is the rationally independent form (n \u2264 trdeg), which the paper calls equivalent to Theorem 1's rank form. If Text cannot render \u2115, \u211a, \u2102, \u2218, \u222a in the chosen font, build those glyphs with MathTex inside the line instead of dropping them."
+    },
+    {
+      "id": "provenance",
+      "name": "Provenance and limits: openai/math, family 382, added December 12, 2026; preprints dated December 11, 2026; theory 'developed with AI'; no independent verification cited",
+      "why_needed": "The core claim requires that the viewer know exactly who claims the proof and that the film is a reading of the statement, not a check of it.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "ACT 7, the closing beats. The camera lifts to a gentle tilt (phi \u2264 25\u00b0) and pulls back. Two text blocks at most are visible. Block one (provenance): 'openai/math \u00b7 family 382 \u00b7 added December 12, 2026 \u00b7 preprints dated December 11, 2026'. Block two (the honesty line, last thing on screen): 'This film shows the statement and one idea. It does not check the proof.' Before those, if time allows, the OPTIONAL roll-call ring (see family_rollcall). The mood is calm: glow layers fade to a steady low level and nothing pulses. The last image is the small coral z with its spiral glyph beside the gray `sorry`."
+    },
+    {
+      "id": "family_rollcall",
+      "name": "Optional roll-call of the rest of family 382 (name tags only)",
+      "why_needed": "It gives the target its context as one manuscript among eight, but it supports no step of the argument and is the first thing to cut.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "OPTIONAL, at most 4 s inside Act 7. One LaggedStart ring of at most five small gray name tags rises around the Lean plate and sinks again: 'p-adic Schanuel', 'four exponentials', '\u03c0, \u03b6(3), \u03b6(5), \u2026', 'Leopoldt and Gross\u2013Kuz'min', 'Mumford\u2013Tate'. Caption: 'Family 382 lists eight manuscripts; this film read one.' (The count eight is len() of the list of titles in the file.) No explanation and no claims about their content."
+    },
+    {
+      "id": "complex_plane",
+      "name": "Complex numbers as points of a plane; e^z turns the imaginary part into an angle",
+      "why_needed": "The logarithm surface sits over this plane, and the path u = exp(sz) is drawn in it.",
+      "depth": 3,
+      "assumed": true,
+      "visual_seed": "A nod. When the Act 4 floor is revealed as the u-plane, faint gray axes labelled Re u and Im u and a unit circle fade in under the helicoid; the point 1 is marked. No lesson. The audience owns e^{i\u03c0} = \u22121 and therefore owns rotation by an imaginary exponent."
+    }
+  ],
+  "edges": [
+    [
+      "euler_identity",
+      "exponential_collapse"
+    ],
+    [
+      "polynomial_and_transcendental",
+      "exponential_collapse"
+    ],
+    [
+      "polynomial_and_transcendental",
+      "algebraic_independence"
+    ],
+    [
+      "exponential_collapse",
+      "plain_reading_2m"
+    ],
+    [
+      "algebraic_independence",
+      "plain_reading_2m"
+    ],
+    [
+      "rational_independence",
+      "plain_reading_2m"
+    ],
+    [
+      "algebraic_independence",
+      "transcendence_degree"
+    ],
+    [
+      "plain_reading_2m",
+      "schanuel_inequality"
+    ],
+    [
+      "transcendence_degree",
+      "schanuel_inequality"
+    ],
+    [
+      "rational_independence",
+      "schanuel_inequality"
+    ],
+    [
+      "schanuel_inequality",
+      "ledger_e_pi"
+    ],
+    [
+      "exponential_collapse",
+      "ledger_e_pi"
+    ],
+    [
+      "ledger_e_pi",
+      "five_ladder"
+    ],
+    [
+      "schanuel_inequality",
+      "five_ladder"
+    ],
+    [
+      "integral_du_over_u",
+      "number_as_path"
+    ],
+    [
+      "complex_plane",
+      "number_as_path"
+    ],
+    [
+      "schanuel_inequality",
+      "number_as_path"
+    ],
+    [
+      "complex_plane",
+      "log_surface"
+    ],
+    [
+      "number_as_path",
+      "log_surface"
+    ],
+    [
+      "log_surface",
+      "loop_period"
+    ],
+    [
+      "euler_identity",
+      "loop_period"
+    ],
+    [
+      "exponential_collapse",
+      "loop_period"
+    ],
+    [
+      "plane_geometry_bits",
+      "wire_cost"
+    ],
+    [
+      "wire_cost",
+      "triangle_gap"
+    ],
+    [
+      "triangle_gap",
+      "bridge_unshown"
+    ],
+    [
+      "loop_period",
+      "bridge_unshown"
+    ],
+    [
+      "schanuel_inequality",
+      "lean_statement"
+    ],
+    [
+      "rational_independence",
+      "lean_statement"
+    ],
+    [
+      "lean_statement",
+      "provenance"
+    ],
+    [
+      "bridge_unshown",
+      "provenance"
+    ],
+    [
+      "family_rollcall",
+      "provenance"
+    ],
+    [
+      "schanuel_inequality",
+      "target"
+    ],
+    [
+      "ledger_e_pi",
+      "target"
+    ],
+    [
+      "number_as_path",
+      "target"
+    ],
+    [
+      "loop_period",
+      "target"
+    ],
+    [
+      "five_ladder",
+      "target"
+    ],
+    [
+      "triangle_gap",
+      "target"
+    ],
+    [
+      "bridge_unshown",
+      "target"
+    ],
+    [
+      "lean_statement",
+      "target"
+    ],
+    [
+      "provenance",
+      "target"
+    ]
+  ],
+  "spine": [
+    "euler_identity",
+    "exponential_collapse",
+    "algebraic_independence",
+    "rational_independence",
+    "plain_reading_2m",
+    "schanuel_inequality",
+    "ledger_e_pi",
+    "number_as_path",
+    "log_surface",
+    "loop_period",
+    "five_ladder",
+    "wire_cost",
+    "triangle_gap",
+    "bridge_unshown",
+    "lean_statement",
+    "provenance",
+    "target"
+  ]
+}
