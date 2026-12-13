@@ -7,13 +7,58 @@ package, locked Codex runtime manifests and a completed film with its evidence.
 write `runs/astra/` in the working directory and work outside a source checkout.
 An existing source install continues to use its matching `node_modules` runtime.
 
-Astra 6.3 owns the brief. It works backward from the conclusion to prerequisites,
-then orders those concepts for teaching. Each dependency must refer to an earlier
-concept. The approved brief records the learner, objective, three specialist
-assignments and acceptance checks. Astra invents visual conventions for each film
-and records its geometry, color meanings, typography, camera choices and pacing.
-Storyboard and scene specialists receive that same visual direction. Repairs to the brief invalidate downstream
-artifacts. Resuming a run authored by an older model regenerates its stages.
+## Act-by-act production
+
+The CLI, SDK request and MCP animation tool default to `production=film`.
+The baseline ports the Mythos planning roles and film kit from `e503cc4`.
+All six charters and the act coder live under `src/astra/film/agents/`.
+There is no runtime dependency on another provider. Every author and image
+inspector uses the Codex SDK with the cached ChatGPT login.
+
+| Planner | Output |
+| --- | --- |
+| Intent | Audience, central claim, scope and duration |
+| Cartographer | Prerequisite graph and teaching order |
+| Curriculum | Act structure, pacing and payoff |
+| Math director | Formula parts, symbols, numerical values |
+| Cinematographer | Shot list, camera movement and captions |
+| Scene composer | Resolved beats and objects for each act |
+
+```bash
+math-to-manim run "Explain the geometry of the Hopf fibration in 3D" -q h --review-mode off
+math-to-manim resume runs/astra/RUN_ID
+```
+
+The default planning budget is 240 seconds and eight acts. Change the limits
+with `--seconds` and `--acts`. They are budgets, not playback targets.
+The dossier passes forward in full. Three workers by default (`--workers`)
+code independent acts against the same kit. Read-only SDK sessions return
+source to the harness. The harness runs static checks and local 480p15 drafts,
+then sends six actual images per act for Astra inspection and bounded repairs.
+If a coder cannot finish, the run fails without substituting a placeholder.
+The assembler combines the validated functions into one scene, renders each
+act separately and removes the four setup frames per segment in the join.
+The final frame count must match the trimmed segments. The manifest retains
+the actual runtime, video hash, stage hashes and act records.
+
+The SDK saves traces under `attempts/` and `acts/act_NN/attempts/`.
+Resume reuses the checked plan, completed act sources and matching segments.
+Changing the original request or a retained plan requires a new run.
+Use the original quality on resume. A source-only run (`--no-render`) omits
+drafts, inspection and delivery. It does not create a video.
+
+The film path uses Jev on the final render only. Advisory is the default.
+A gated rejection stops delivery. Disabled Jev still leaves draft inspection
+and the final Astra evidence audit active. Sampled frames cannot certify
+continuous motion. The single-scene path remains available through
+`--production single`, for old requests without a production field and for
+factory tasks.
+
+The Linux launcher `bash scripts/astra_family382.sh` uses the local
+`papers/transcendence-382` source bundle and the activated project's
+Ubuntu environment at `~/.venvs/math-to-manim-astra63`. It records its run
+ID in `runs/astra/family382-film.id` for resumption. The bundle is local
+and is not distributed by the launcher.
 
 ## OpenAI math and Prime Model Factory
 
@@ -52,7 +97,7 @@ reasoning effort and local image attachments.
 [GPT-6.3 Astra model reference](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
 · [Agents SDK orchestration](https://openai.github.io/openai-agents-python/multi_agent/)
 
-The primary CLI runs `astra.pipeline.Pipeline`: brief → mathematics → storyboard
+The single-scene compatibility path runs `astra.pipeline.Pipeline`: brief → mathematics → storyboard
 → scene → local render. Default reviews are advisory: each checkpoint receives
 an Astra audit and one Jev evaluation, without Jev-triggered retries or extra
 investigations. `--review-mode gated` enables the strict [gate contract](JEV.md).
@@ -94,13 +139,13 @@ for this workflow; do not treat it as safe execution of arbitrary hostile code.
 A successful manifest binds the MP4 hash and review history. A source file,
 mock test, API smoke test or an interrupted run is not a completed animation.
 
-Before a requested full movie render, the harness executes each scene candidate
+For single-scene production, the harness executes each scene candidate
 to a final still with Manim. The scene audit receives that actual image and an
 execution record bound to the source hash. This supplies runtime and LaTeX
 evidence without claiming a movie exists. The later render gate still requires
 the full MP4 and sampled frames. `--no-render` does not execute this probe.
 
-Full local renders have a two-hour execution limit; final-still probes have a
+Single-scene renders have a two-hour execution limit; final-still probes have a
 ten-minute limit. Detailed 1080p/60 fps Cairo surfaces can take longer than the
 movie's playback duration by a substantial factor. These limits do not change
 the Jev acceptance criteria.

@@ -73,7 +73,7 @@ def fake_render(folder,source,quality,attempt,**options):
     return paths[0],[paths[1]],paths[2]
 
 def test_all_stages_and_render_require_jev(tmp_path):
-    client=FakeSDK();result=Pipeline(client,tmp_path,fake_render,jev=FakeJev(),prober=fake_probe).run(Request(review_mode='gated',prompt='Explain topology'))
+    client=FakeSDK();result=Pipeline(client,tmp_path,fake_render,jev=FakeJev(),prober=fake_probe).run(Request(production='single', review_mode='gated',prompt='Explain topology'))
     assert result['status']=='completed'
     assert len(result['events'])==5
     assert all(e['approved'] for e in result['events'])
@@ -83,7 +83,7 @@ def test_all_stages_and_render_require_jev(tmp_path):
 
 def test_advisory_rejection_does_not_retry_or_claim_approval(tmp_path):
     client=FakeSDK('scene')
-    result=Pipeline(client,tmp_path,fake_render,jev=FakeJev(),prober=fake_probe).run(Request(prompt='Explain topology'))
+    result=Pipeline(client,tmp_path,fake_render,jev=FakeJev(),prober=fake_probe).run(Request(production='single', prompt='Explain topology'))
     assert result['status']=='completed' and result['review_status']=='advisory'
     assert sum('scene-candidate' in c for c in client.calls)==1
     assert any(e.get('approved') is False for e in result['events'])
@@ -93,7 +93,7 @@ def test_jev_off_retains_astra_audits_without_constructing_jev(tmp_path,monkeypa
     monkeypatch.setattr('astra.pipeline.JevClient', lambda: pytest.fail('Jev must remain off'))
     client=FakeSDK()
     pipe=Pipeline(client,tmp_path,fake_render,prober=fake_probe)
-    result=pipe.run(Request(prompt='Explain topology',review_mode='off'))
+    result=pipe.run(Request(production='single', prompt='Explain topology',review_mode='off'))
     assert result['status']=='completed' and result['review_status']=='astra_only'
     assert len(client.calls)==9 and result['video_sha256']
     assert all(e['review']['evaluator']=='disabled' and not e['approved'] for e in result['events'])
@@ -109,7 +109,7 @@ def test_advisory_api_failure_is_recorded_without_retry(tmp_path):
             self.calls+=1
             raise ConnectionError('offline')
     jev=UnavailableJev()
-    result=Pipeline(FakeSDK(),tmp_path,fake_render,jev=jev,prober=fake_probe).run(Request(prompt='Explain topology'))
+    result=Pipeline(FakeSDK(),tmp_path,fake_render,jev=jev,prober=fake_probe).run(Request(production='single', prompt='Explain topology'))
     assert result['status']=='completed' and jev.calls==5
     assert all(e['review']['evaluator']=='unavailable' for e in result['events'])
     assert not any(e['approved'] for e in result['events'])
@@ -132,7 +132,7 @@ def test_local_render_never_constructs_model_clients(tmp_path,monkeypatch):
     assert result['video_sha256'] and result['duration_seconds']==90.0
 
 def test_rejection_invalidates_downstream_and_repairs_upstream(tmp_path):
-    client=FakeSDK('storyboard');result=Pipeline(client,tmp_path,fake_render,jev=FakeJev(),prober=fake_probe).run(Request(review_mode='gated',prompt='Explain topology'))
+    client=FakeSDK('storyboard');result=Pipeline(client,tmp_path,fake_render,jev=FakeJev(),prober=fake_probe).run(Request(production='single', review_mode='gated',prompt='Explain topology'))
     assert result['status']=='completed'
     assert sum('mathematics-candidate' in c for c in client.calls)==2
     assert sum('storyboard-candidate' in c for c in client.calls)==2
@@ -141,12 +141,12 @@ def test_rejection_invalidates_downstream_and_repairs_upstream(tmp_path):
 def test_exhausted_gate_fails_without_render(tmp_path):
     client=FakeSDK('brief')
     with pytest.raises(RuntimeError,match='budget'):
-        Pipeline(client,tmp_path,lambda *a:pytest.fail('must not render'),jev=FakeJev(),prober=fake_probe).run(Request(review_mode='gated',prompt='Explain topology',max_revisions=0))
+        Pipeline(client,tmp_path,lambda *a:pytest.fail('must not render'),jev=FakeJev(),prober=fake_probe).run(Request(production='single', review_mode='gated',prompt='Explain topology',max_revisions=0))
     assert json.loads(next(tmp_path.glob('*/manifest.json')).read_text())['status']=='failed'
 
 def test_resume_rechecks_render_and_changed_artifacts(tmp_path):
     client=FakeSDK();pipe=Pipeline(client,tmp_path,fake_render,jev=FakeJev(),prober=fake_probe)
-    first=pipe.run(Request(review_mode='gated',prompt='Explain topology'));folder=Path(first['run_dir'])
+    first=pipe.run(Request(production='single', review_mode='gated',prompt='Explain topology'));folder=Path(first['run_dir'])
     client.calls.clear();pipe.run(None,folder=folder)
     assert len(client.calls)==1 and 'render-astra-audit' in client.calls[0]
     (folder/'mathematics.json').write_text('{}')
@@ -163,7 +163,7 @@ def test_credentials_not_inherited(monkeypatch):
 def test_resume_rebuilds_an_older_models_brief(tmp_path):
     sdk = FakeSDK()
     pipe = Pipeline(sdk, tmp_path)
-    first = pipe.run(Request(prompt='Explain topology', review_mode='off', render=False))
+    first = pipe.run(Request(production='single', prompt='Explain topology', review_mode='off', render=False))
     folder = Path(first['run_dir'])
     manifest = folder/'manifest.json'
     first['model'] = 'gpt-6-astra'
@@ -188,7 +188,7 @@ def test_fallback_only_after_initial_catalog_rejection(monkeypatch, tmp_path):
             return super().call(prompt, **kw)
 
     monkeypatch.setattr(cli, 'Pipeline', lambda: Pipeline(CatalogSDK(), tmp_path))
-    args = ['run', 'Explain Gaussian primes', '--review-mode', 'off', '--no-render']
+    args = ['run', 'Explain Gaussian primes', '--production', 'single', '--review-mode', 'off', '--no-render']
     with pytest.raises(InitialModelUnavailable):
         cli.main(args)
     assert cli.main(args + ['--fallback-to-6-2']) == 0
@@ -203,7 +203,7 @@ def test_resume_quality_preserves_planning_but_rechecks_scene(tmp_path):
         qualities.append(quality)
         return fake_render(folder,source,quality,attempt)
     pipe=Pipeline(client,tmp_path,renderer,jev=FakeJev(),prober=fake_probe)
-    first=pipe.run(Request(review_mode='gated',prompt='Explain topology'));folder=Path(first['run_dir'])
+    first=pipe.run(Request(production='single', review_mode='gated',prompt='Explain topology'));folder=Path(first['run_dir'])
     client.calls.clear()
     result=pipe.run(None,folder=folder,render_quality='m')
     assert result['status']=='completed' and qualities==['h','m']
@@ -223,7 +223,7 @@ def test_invalid_citations_and_mutations_fail_closed(tmp_path):
             if isinstance(result,Assessment):result.evidence=['made-up.txt']
             return result
     with pytest.raises(RuntimeError,match='outside'):
-        Pipeline(BadSDK(),tmp_path,fake_render,jev=FakeJev(),prober=fake_probe).run(Request(review_mode='gated',prompt='Explain topology'))
+        Pipeline(BadSDK(),tmp_path,fake_render,jev=FakeJev(),prober=fake_probe).run(Request(production='single', review_mode='gated',prompt='Explain topology'))
 
 
 def test_one_reevaluation_requires_new_investigation_evidence(tmp_path):
@@ -238,7 +238,7 @@ def test_one_reevaluation_requires_new_investigation_evidence(tmp_path):
                 repair_stage='brief',feedback='Need evidence',defects=[],model='jev-test-fake',answers={})
     client=FakeSDK()
     result=Pipeline(client,tmp_path)._judge(InvestigatingJev(choice='clarify_definitions'),folder,
-        Request(review_mode='gated',prompt='Explain topology'),'brief',[candidate],[],1)
+        Request(production='single', review_mode='gated',prompt='Explain topology'),'brief',[candidate],[],1)
     assert result.approved and len(states)==2
     assert 'additional_astra_investigation' not in states[0]
     assert states[1]['additional_astra_investigation']['feedback']=='repair the named defect'
@@ -253,5 +253,5 @@ def test_wrong_delivery_profile_fails_without_spending_scene_repairs(tmp_path):
         raise DeliveryError('Wrong frame rate')
     client=FakeSDK()
     with pytest.raises(DeliveryError):
-        Pipeline(client,tmp_path,wrong_profile,prober=fake_probe).run(Request(prompt='Explain topology',review_mode='off'))
+        Pipeline(client,tmp_path,wrong_profile,prober=fake_probe).run(Request(production='single', prompt='Explain topology',review_mode='off'))
     assert sum('scene-candidate' in c for c in client.calls)==1
