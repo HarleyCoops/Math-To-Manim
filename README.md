@@ -75,7 +75,7 @@ This requests a 6–16 second local film using your Codex ChatGPT login. Astra s
 >
 > Explains the transcendence update that OpenAI added to [openai/math](https://github.com/openai/math) on 12 December 2026: family 382, *Arithmetic tensor geometry, periods and transcendence*, eight preprints. The headline preprint claims a proof of Schanuel's conjecture,
 >
-> $$\operatorname{td}_{\mathbb{Q}}\, \mathbb{Q}(z_1, \dots, z_m, e^{z_1}, \dots, e^{z_m}) \;\ge\; \operatorname{rk}_{\mathbb{Q}} z,$$
+> $$\mathrm{td}_{\mathbb{Q}}\, \mathbb{Q}(z_1, \dots, z_m, e^{z_1}, \dots, e^{z_m}) \;\ge\; \mathrm{rk}_{\mathbb{Q}} z,$$
 >
 > so that $e$ and $\pi$, and also $e, \pi, \log\pi, e^\pi, \pi^e$, are algebraically independent. The film starts from $e^{i\pi} = -1$, counts the arguments together with their exponentials, reads each $z$ as the path integral $\int_1^{e^z} du/u$ on the spiral surface of the logarithm, and shows the seed of *arithmetic tensor geometry*: one shared bit costs 1 on a segment and $3/2$ on the unit triangle.
 >

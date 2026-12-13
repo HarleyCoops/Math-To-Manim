@@ -4,7 +4,7 @@ A 3D Manim film about the transcendence update in the OpenAI math repository: fa
 *Arithmetic tensor geometry, periods and transcendence*, added on 12 December 2026.
 
 > **Schanuel's conjecture, as the preprint states it.** For any $z = (z_1, \dots, z_m) \in \mathbb{C}^m$,
-> $$\operatorname{td}_{\mathbb{Q}}\, \mathbb{Q}(z_1, \dots, z_m, e^{z_1}, \dots, e^{z_m}) \;\ge\; \operatorname{rk}_{\mathbb{Q}} z .$$
+> $$\mathrm{td}_{\mathbb{Q}}\, \mathbb{Q}(z_1, \dots, z_m, e^{z_1}, \dots, e^{z_m}) \;\ge\; \mathrm{rk}_{\mathbb{Q}} z .$$
 > If $m$ complex numbers are linearly independent over the rationals, then at least $m$ of these numbers and their
 > exponentials are algebraically independent over $\mathbb{Q}$. In particular, $e, \pi, \log\pi, e^\pi, \pi^e$ are
 > jointly algebraically independent.
