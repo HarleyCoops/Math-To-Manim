@@ -1,0 +1,129 @@
+﻿14:56:53    INFO Step 8 collecting for 10.4s | Train batch 0/16 (0.0%) (+6 buffered); 14 inflight episodes (train=14, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:57:03    INFO Step 8 collecting for 20.4s | Train batch 0/16 (0.0%) (+11 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:57:13    INFO Step 8 collecting for 30.4s | Train batch 0/16 (0.0%) (+12 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:57:23    INFO Step 8 collecting for 40.4s | Train batch 8/16 (50.0%) (+10 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:57:33    INFO Step 8 collecting for 50.4s | Train batch 8/16 (50.0%) (+14 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:57:35 SUCCESS Step 8 |   52.1s | Reward 0.5496 | Trainable 16/16 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%
+    {"module": "orchestrator", "function": "log_train_batch", "line": 1117}    
+14:57:43    INFO Step 9 collecting for 8.3s | Train batch 0/16 (0.0%) (+8 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:57:53    INFO Step 9 collecting for 18.4s | Train batch 8/16 (50.0%) (+2 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:58:03    INFO Step 9 collecting for 28.4s | Train batch 8/16 (50.0%) (+5 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:58:13    INFO Step 9 collecting for 38.4s | Train batch 8/16 (50.0%) (+9 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:58:19 SUCCESS Step 9 |   44.1s | Reward 0.6218 | Trainable 16/16 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%
+    {"module": "orchestrator", "function": "log_train_batch", "line": 1117}    
+14:58:23    INFO Step 10 collecting for 4.3s | Train batch 0/16 (0.0%) (+5 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:58:33    INFO Step 10 collecting for 14.3s | Train batch 0/16 (0.0%) (+7 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:58:43    INFO Step 10 collecting for 24.3s | Train batch 0/16 (0.0%) (+12 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:58:53    INFO Step 10 collecting for 34.3s | Train batch 0/16 (0.0%) (+16 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:59:03    INFO Step 10 collecting for 44.3s | Train batch 8/16 (50.0%) (+9 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:59:06 SUCCESS Step 10 |   47.2s | Reward 0.5397 | Trainable 16/16 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%
+    {"module": "orchestrator", "function": "log_train_batch", "line": 1117}    
+14:59:13    INFO Step 11 collecting for 7.2s | Train batch 0/16 (0.0%) (+6 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:59:23    INFO Step 11 collecting for 17.2s | Train batch 0/16 (0.0%) (+10 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:59:33    INFO Step 11 collecting for 27.2s | Train batch 0/16 (0.0%) (+12 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:59:43    INFO Step 11 collecting for 37.2s | Train batch 0/16 (0.0%) (+14 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+14:59:50    INFO Concurrency fast climb ended at 16 (held by the queue)
+    {"module": "concurrency", "function": "end_climb", "line": 663}            
+14:59:53    INFO Step 11 collecting for 47.2s | Train batch 0/16 (0.0%) (+17 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:00:03    INFO Step 11 collecting for 57.2s | Train batch 0/16 (0.0%) (+22 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:00:13    INFO Step 11 collecting for 1m 7s | Train batch 0/16 (0.0%) (+24 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:00:23    INFO Step 11 collecting for 1m 17s | Train batch 8/16 (50.0%) (+18 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:00:30 SUCCESS Step 11 |  1m 23s | Reward 0.5351 | Trainable 16/16 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.0% | Timeout 0.0%
+    {"module": "orchestrator", "function": "log_train_batch", "line": 1117}    
+15:00:33    INFO Step 12 collecting for 3.3s | Train batch 0/16 (0.0%) (+18 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:00:43    INFO Step 12 collecting for 13.3s | Train batch 8/16 (50.0%) (+14 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:00:53    INFO Step 12 collecting for 23.3s | Train batch 8/16 (50.0%) (+15 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:00:56 SUCCESS Step 12 |   25.9s | Reward 0.5558 | Trainable 16/16 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 6.2% | Timeout 0.0%
+    {"module": "orchestrator", "function": "log_train_batch", "line": 1117}    
+15:01:03    INFO Step 13 collecting for 7.4s | Train batch 8/16 (50.0%) (+3 buffered); 15 inflight episodes (train=15, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:01:13    INFO Step 13 collecting for 17.4s | Train batch 8/16 (50.0%) (+8 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:01:23    INFO Step 13 collecting for 27.4s | Train batch 8/16 (50.0%) (+12 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:01:33    INFO Step 13 collecting for 37.4s | Train batch 8/16 (50.0%) (+14 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:01:36 SUCCESS Step 13 |   40.0s | Reward 0.4666 | Trainable 16/16 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 4 | Truncation 0.0% | Timeout 0.0%
+    {"module": "orchestrator", "function": "log_train_batch", "line": 1117}    
+15:01:43    INFO Step 14 collecting for 7.4s | Train batch 0/16 (0.0%) (+14 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:01:53    INFO Step 14 collecting for 17.4s | Train batch 8/16 (50.0%) (+8 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:01:59 SUCCESS Step 14 |   23.8s | Reward 0.6210 | Trainable 16/16 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 3 | Truncation 0.0% | Timeout 0.0%
+    {"module": "orchestrator", "function": "log_train_batch", "line": 1117}    
+15:02:03    INFO Step 15 collecting for 3.6s | Train batch 0/16 (0.0%) (+3 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:02:13    INFO Step 15 collecting for 13.6s | Train batch 0/16 (0.0%) (+6 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:02:23    INFO Step 15 collecting for 23.6s | Train batch 0/16 (0.0%) (+10 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:02:33    INFO Step 15 collecting for 33.6s | Train batch 0/16 (0.0%) (+13 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:02:43    INFO Step 15 collecting for 43.6s | Train batch 8/16 (50.0%) (+9 buffered); 16 inflight episodes (train=16, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:02:43 SUCCESS Step 15 |   44.0s | Reward 0.6114 | Trainable 16/16 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%
+    {"module": "orchestrator", "function": "log_train_batch", "line": 1117}    
+15:02:43    INFO Waiting for inference to apply policy v15 before shutdown
+    {"module": "orchestrator", "function": "wait_for_version", "line": 634}    
+15:02:53    INFO Switching dispatcher mode to prefer eval episodes because eval was triggered at step 15
+    {"module": "dispatcher", "function": "switch_mode", "line": 561}           
+15:02:53    INFO Starting evals in m2m-openai-math-family382-val (16 total rollouts)
+    {"module": "orchestrator", "function": "trigger_eval", "line": 1019}       
+15:02:53    INFO Step 16 draining for 24ms | Train batch 0/16 (0.0%) (+2 buffered); 8 inflight episodes (train=0, eval=8)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:02:53 WARNING No admitted train payload after 16 finalized units (1 zero-output batch equivalents), by drop reason: cancelled=16
+    {"module": "train_sink", "function": "_warn_zero_output", "line": 587}     
+15:02:53    INFO Shipped the final batch — draining pipeline (cancelled 19 outstanding train episode(s); any in-flight evals will complete)
+    {"module": "orchestrator", "function": "start_draining", "line": 990}      
+15:03:03    INFO Step 16 draining for 10.0s | Train batch 0/16 (0.0%); 16 inflight episodes (train=0, eval=16)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:03:13    INFO Step 16 draining for 20.0s | Train batch 0/16 (0.0%); 16 inflight episodes (train=0, eval=16)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:03:17    INFO Switching dispatcher mode to prefer train episodes because the eval queue drained
+    {"module": "dispatcher", "function": "switch_mode", "line": 561}           
+15:03:23    INFO Step 16 draining for 30.0s | Train batch 0/16 (0.0%) | m2m-openai-math-family382-val 6/16 (37.5%); 10 inflight episodes (train=0, eval=10)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:03:32 SUCCESS Evaluated m2m-openai-math-family382-val | Policy v15 |   39.1s | Reward 0.2721 | Turns 1.0 | Branches 1.0 | Error 0.0% | Truncation 0.0% | Timeout 0.0%
+    {"module": "orchestrator", "function": "log_eval_batch", "line": 1167}     
+15:03:32    INFO Pipeline drained, exiting main loop
+    {"module": "orchestrator", "function": "collect", "line": 684}             
+15:03:32    INFO Saving final checkpoint at step 15
+    {"module": "orchestrator", "function": "start", "line": 599}               
+15:03:33    INFO Step 15 stopped for 914ms | Train batch 0/16 (0.0%); 0 inflight episodes (train=0, eval=0)
+    {"module": "periodic_logger", "function": "emit", "line": 46}              
+15:03:33    INFO Uploaded orchestrator step 15 to the remote in 1.0s
+    {"module": "ckpt_sync", "function": "upload_orchestrator_step_async",      
+    "line": 107}                                                               
+15:03:33 SUCCESS Orchestrator step loop done in 15m 40s
+    {"module": "orchestrator", "function": "start", "line": 605}               
+15:03:34    INFO Finalized metrics at /data/outputs/fft-k8oqkcibj6ji2ghqshf39zof/monitors/file/metrics.jsonl
+    {"module": "monitor", "function": "finalize", "line": 310}                 
+15:03:34    INFO Stopping orchestrator components
+    {"module": "orchestrator", "function": "stop", "line": 1683}               
+15:03:34 SUCCESS Orchestrator finished
+    {"module": "orchestrator", "function": "start", "line": 625}               

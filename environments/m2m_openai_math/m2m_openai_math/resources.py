@@ -9,7 +9,7 @@ from typing import Any, Literal
 DATA_DIR = Path(__file__).resolve().parent / "data"
 
 TaskMode = Literal["unified", "synthesis", "repair"]
-BenchmarkTier = Literal["core_60", "all_376"]
+BenchmarkTier = Literal["core_60", "all_376", "family_382"]
 SplitName = Literal["train", "val", "test", "all"]
 
 
@@ -51,7 +51,11 @@ def load_task_rows(
         root = Path(data_dir) if data_dir else DATA_DIR
         rows = []
         if mode in ("unified", "synthesis"):
-            synth_file = root / ("core_60_synthesis.jsonl" if benchmark_tier == "core_60" else "families_all.jsonl")
+            synth_file = root / {
+                "core_60": "core_60_synthesis.jsonl",
+                "all_376": "families_all.jsonl",
+                "family_382": "family_382_synthesis.jsonl",
+            }[benchmark_tier]
             rows.extend(load_jsonl(synth_file))
         if mode in ("unified", "repair"):
             repair_file = root / "repair_tasks.jsonl"

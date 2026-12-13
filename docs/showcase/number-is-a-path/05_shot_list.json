@@ -1,0 +1,1176 @@
+{
+  "shots": [
+    {
+      "beat": 1,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "Full-screen headline text: 'Does any equation tie e to \u03c0?'",
+      "params": {
+        "font_size": 68,
+        "color": "#faf9f5",
+        "fixed_in_frame": true,
+        "position": "frame centre",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "write 1.0, hold 1.8, fade 0.8",
+        "notes": "Start in rest pose over an empty dark floor (#0c0c0b). A faint gray floor grid (stroke opacity 0.12, about 12 x 7 units) is already present under the headline. Nothing else is on screen."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 2,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "A1_euler_collapse written on the floor, with a glow copy, a faint unit circle and a coral half-arc planted beneath it",
+      "params": {
+        "position": "formula at (0, 1.5, 0) on the floor z=0, scaled to about 4.2 units wide; unit circle centre (0, -1.0, 0), radius 1.1, gray #b0aea5 at opacity 0.35; coral half-arc along the upper half of that circle from the point 1 (right) to the point -1 (left), computed as exp(i*pi*s) for s in [0,1]",
+        "colors": "part 0 'e' blue #6a9bcc; part 1 exponent i-pi coral #d97757; part 2 '=' cream; part 3 '-1' blue with a glow stroke copy (stroke width 8, opacity 0.25)",
+        "phi": "drift from 0 to 18 during the write with one move_camera",
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "Write 1.6 together with the camera drift 2.0, then hold 1.6",
+        "notes": "The half-arc is a deliberate plant for Act 4. Draw it with Create after the formula; do not label it."
+      },
+      "caption_text": "One famous identity seems to bind e and \u03c0.",
+      "formula_id": "A1_euler_collapse",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 3,
+      "act_number": 1,
+      "verb": "ZOOM_IN",
+      "target": "The coral exponent i-pi of A1_euler_collapse",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "center of part 1",
+        "run_time": "move 1.6, hold 1.6",
+        "notes": "One move_camera takes the camera from the 18 degree drift to straight top-down while zooming. Dim parts 0, 2, 3, the circle and the arc to 28% opacity. Part 1 gains a coral glow stroke copy."
+      },
+      "caption_text": "Feed it i\u03c0, and the exponential returns plain \u22121.",
+      "formula_id": "A1_euler_collapse",
+      "part_index": 1,
+      "seconds": 3.2
+    },
+    {
+      "beat": 4,
+      "act_number": 1,
+      "verb": "PULL_BACK",
+      "target": "Whole identity at the station centre",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "station centre (0,0,0)",
+        "run_time": 1.8,
+        "notes": "Every dimmed part returns to its own colour during the pull-back. Keep the previous caption."
+      },
+      "caption_text": "Feed it i\u03c0, and the exponential returns plain \u22121.",
+      "formula_id": "A1_euler_collapse",
+      "part_index": null,
+      "seconds": 1.8
+    },
+    {
+      "beat": 5,
+      "act_number": 1,
+      "verb": "ZOOM_IN",
+      "target": "The '-1' of A1_euler_collapse, which collapses from glowing blue to flat gray",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "center of part 3",
+        "run_time": "move 1.5, collapse 1.3, hold 1.6",
+        "notes": "Dim the rest to 28%. At the bottom of the zoom, fade out the glow copy and recolour part 3 to #b0aea5. At the same moment the floor grid ripples once: a single radial wave through the grid lines, amplitude 0.08, lasting 1.0 s. The caption is the paper's own sentence, quoted exactly."
+      },
+      "caption_text": "For arbitrary complex arguments even a single exponential can be algebraic.",
+      "formula_id": "A1_euler_collapse",
+      "part_index": 3,
+      "seconds": 4.4
+    },
+    {
+      "beat": 6,
+      "act_number": 1,
+      "verb": "PULL_BACK",
+      "target": "Whole identity, with the gray -1 now permanently flat",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "station centre",
+        "run_time": "move 1.6, hold 1.2",
+        "notes": "The other parts return to their colours and the -1 stays gray. The caption is replaced as the move starts."
+      },
+      "caption_text": "An older theorem covers algebraic inputs only.",
+      "formula_id": "A1_euler_collapse",
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 7,
+      "act_number": 1,
+      "verb": "BEAT",
+      "target": "Stillness on the gray -1",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "notes": "Fade 'e', the exponent, '=' and the circle to 35% so the gray -1 and the coral half-arc are the last things read. End in rest pose."
+      },
+      "caption_text": "An older theorem covers algebraic inputs only.",
+      "formula_id": "A1_euler_collapse",
+      "part_index": 3,
+      "seconds": 1.4
+    },
+    {
+      "beat": 8,
+      "act_number": 2,
+      "verb": "HEADLINE",
+      "target": "Full-screen headline text: 'Count the inputs too.'",
+      "params": {
+        "font_size": 72,
+        "color": "#faf9f5",
+        "fixed_in_frame": true,
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "write 0.9, hold 1.6, fade 0.7"
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 9,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "The two-row ledger: A2_arguments_row on top, A2_exponentials_row dropping in beneath, and the counter A2_count_2m",
+      "params": {
+        "position": "argument tokens spread as tiles along y = 1.9, x from -4.6 to 2.6 (arrange RIGHT, buff about 0.9); exponential tokens directly beneath at y = 0.5; counter A2_count_2m at (5.0, 1.2, 0), scale 0.9",
+        "colors": "top row coral, its dots gray; bottom row blue, its dots gray; counter: first m coral, second m blue, 2m gold",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "top row LaggedStart 1.0; drops LaggedStart 2.0 (lag_ratio 0.25); counter 0.8; hold 0.8",
+        "notes": "Each coral token sends a blue twin down through a small gold arc (ArcBetweenPoints, angle -PI/3) tagged with a tiny gold 'exp' on the first arc only. The arcs fade to 30% after the drop. The factor 2 in the counter is len(rows) from the ledger data."
+      },
+      "caption_text": "Arguments on top, exponentials below: 2m numbers in all.",
+      "formula_id": "A2_arguments_row + A2_exponentials_row + A2_count_2m",
+      "part_index": null,
+      "seconds": 4.6
+    },
+    {
+      "beat": 10,
+      "act_number": 2,
+      "verb": "ZOOM_IN",
+      "target": "Column 0 of the ledger: z_1 above e^{z_1}",
+      "params": {
+        "zoom": 2.0,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "midpoint of arguments part 0 and exponentials part 0",
+        "run_time": "move 1.3, hold 1.3",
+        "notes": "Dim the other columns and the counter to 28%. A thin gold rounded rectangle is drawn around the pair."
+      },
+      "caption_text": "One argument, one exponential: the pair is the unit of account.",
+      "formula_id": "A2_exponentials_row",
+      "part_index": 0,
+      "seconds": 2.6
+    },
+    {
+      "beat": 11,
+      "act_number": 2,
+      "verb": "PULL_BACK",
+      "target": "Whole ledger",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "station centre",
+        "run_time": 1.4,
+        "notes": "Restore the colours and fade the gold rectangle."
+      },
+      "caption_text": "One argument, one exponential: the pair is the unit of account.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.4
+    },
+    {
+      "beat": 12,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "A2_poly_template, gray, below the ledger; a coral token and a blue token drop into its slots",
+      "params": {
+        "position": "template at (-3.3, -1.5, 0), scale 1.1",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "template 0.8, tokens drop 1.0, hold 0.8",
+        "notes": "The ledger rows and the counter dim to 35%. Copies of z_1 (coral) and e^{z_2} (blue) fly from the ledger and land on parts 1 and 3, which take coral and blue. The '= 0' starts to flicker."
+      },
+      "caption_text": "Can some polynomial equation tie two numbers together?",
+      "formula_id": "A2_poly_template",
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 13,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "Part 5 of A2_poly_template: '=' becomes the not-equal sign (gold)",
+      "params": {
+        "position": "in place",
+        "run_time": "transform 0.9, gold flash 0.5, hold 1.6",
+        "notes": "Why: the verdict flips so the viewer sees a relation fail to close. Transform part 5 only, using the twin formula built with the not-equal sign. The new sign is gold with a brief glow."
+      },
+      "caption_text": "Independent: no nonzero rational polynomial vanishes on them.",
+      "formula_id": "A2_poly_template",
+      "part_index": 5,
+      "seconds": 3.0
+    },
+    {
+      "beat": 14,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "A2_tie_example, all gray, beside the template: what a tie looks like",
+      "params": {
+        "position": "(3.2, -1.5, 0), scale 0.85",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "write 1.2, hold 1.6",
+        "notes": "The final 0 is round(math.sqrt(2)**2 - 2, 12) formatted as an integer. Everything is gray #b0aea5 except the last '= 0', whose 0 gets a gold tick underline. At the end of this shot fade out both the template and this example."
+      },
+      "caption_text": "A tie: \u221a2 and 2 satisfy x\u00b2 \u2212 y = 0.",
+      "formula_id": "A2_tie_example",
+      "part_index": 8,
+      "seconds": 2.8
+    },
+    {
+      "beat": 15,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "Rational dependence against independence, with coral arrows on two small floor planes",
+      "params": {
+        "position": "left mini-plane centre (-3.4, -1.5, 0): arrows z and (5/3)z along one direction, with A2_rational_merge above it at scale 0.6; right mini-plane centre (3.2, -1.5, 0): arrow '1' along the real axis and arrow 'i-pi' up the imaginary axis (lengths scaled by 0.45, computed from 1 and math.pi)",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "left arrows 0.8, merge 1.0, right arrows 1.0, refuse-to-merge wiggle 0.8, hold 0.8",
+        "notes": "Left: the two arrows slide together and merge into ONE arrow, and a small olive counter 'rk' ticks from 2 to 1. Use Fraction(5,3) for the ratio and its coefficients. Right: the two arrows attempt the same slide, bounce back, and the olive counter stays at 2 (len of the list [1, i*pi]). The ledger remains dimmed at 35%. The caption says 'fraction recipe', never 'directions'. At the end of the shot fade out both mini-planes."
+      },
+      "caption_text": "Rationally independent: no fraction recipe makes one from the others.",
+      "formula_id": "A2_rational_merge",
+      "part_index": 8,
+      "seconds": 4.4
+    },
+    {
+      "beat": 16,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "Olive bracket sweeping the restored ledger and lighting 'at least m' tokens in flickering mixed selections",
+      "params": {
+        "position": "olive brace under the ledger from x = -4.9 to 2.9 at y = -0.2, with olive text 'at least m' beneath it at (-1.0, -1.0, 0), font 34",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "ledger back to full colour 0.6, bracket sweep 1.0, three selection flickers of 0.7 each, hold 0.5",
+        "notes": "Each flicker lights a different set of m-many tokens with olive glow rings, MIXING rows: for example {z_1, e^{z_2}, z_3, ...}, then {e^{z_1}, z_2, e^{z_3}, ...}, then {z_1, z_2, e^{z_m}, ...}. Never light a whole row alone. The gold 2m counter brightens beside the olive 'at least m'."
+      },
+      "caption_text": "Among these 2m numbers, at least m are algebraically independent.",
+      "formula_id": "A2_count_2m",
+      "part_index": 4,
+      "seconds": 4.2
+    },
+    {
+      "beat": 17,
+      "act_number": 2,
+      "verb": "CAPTION",
+      "target": "Replace the caption with the hypothesis qualifier; the top row pulses coral once",
+      "params": {
+        "run_time": "cross-fade 0.6, hold 2.0",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "notes": "The coral argument row gets one soft Indicate (scale 1.08) so the qualifier is visibly about the inputs."
+      },
+      "caption_text": "When the m arguments are linearly independent over the rationals.",
+      "formula_id": "A2_arguments_row",
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 18,
+      "act_number": 2,
+      "verb": "BEAT",
+      "target": "Stillness: olive 'at least m' beside gold '2m'",
+      "params": {
+        "run_time": 1.4,
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "notes": "Rest pose. Nothing moves."
+      },
+      "caption_text": "When the m arguments are linearly independent over the rationals.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.4
+    },
+    {
+      "beat": 19,
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "Full-screen headline text, two lines: 'A claimed proof of' / 'Schanuel's conjecture'",
+      "params": {
+        "font_size": 64,
+        "color": "#faf9f5",
+        "fixed_in_frame": true,
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "write 1.0, hold 1.5, fade 0.7",
+        "notes": "The word 'claimed' is gold #d4a27f. That is the film's attribution and it must not be dropped."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 20,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "A3_setup_line, then A3_theorem beneath it, written on the floor",
+      "params": {
+        "position": "setup line at (0, 2.0, 0), scale 0.9; theorem at (0, 0.5, 0), scaled to about 11.5 units wide",
+        "colors": "theorem: td olive, 'Q(' and ')' cream, the z-list coral, the comma gray, the e^z list blue, the inequality sign gold with a glow stroke copy, rk olive, the final z coral; setup line: z and the tuple coral, the rest cream",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "setup line 1.0, theorem Write 2.2, hold 1.8",
+        "notes": "Floor formulas in world space at z = 0. Write the theorem left to right so the inequality sign lands last but one."
+      },
+      "caption_text": "The preprint states: the left side never falls below the right.",
+      "formula_id": "A3_theorem",
+      "part_index": 6,
+      "seconds": 5.0
+    },
+    {
+      "beat": 21,
+      "act_number": 3,
+      "verb": "TERM_TOUR",
+      "target": "Three zoom stops across A3_theorem: the arguments-and-exponentials block, then td, then rk",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "stops": [
+          {
+            "part_index": "2 to 4 (frame the centre of the group of parts 2, 3, 4)",
+            "zoom": 2.0,
+            "timing": "in 1.3, hold 1.7, out to zoom 1 at the station centre 1.0",
+            "caption": "Arguments and exponentials, counted together: 2m numbers.",
+            "extras": "dim the other parts to 28%"
+          },
+          {
+            "part_index": 0,
+            "zoom": 2.5,
+            "timing": "in 1.3, hold 1.7, out to zoom 1 in 1.0",
+            "caption": "td: the largest number of them no polynomial can tie.",
+            "extras": "dim the rest; a thin cream fence (rounded rectangle) is drawn around parts 1 to 5 as the camera leaves"
+          },
+          {
+            "part_index": 7,
+            "zoom": 2.5,
+            "timing": "in 1.3, hold 1.7 (the pull-back is the next shot)",
+            "caption": "rk: how many arguments rational combinations cannot merge.",
+            "extras": "dim the rest; rk gets an olive glow copy"
+          }
+        ],
+        "notes": "Each stop is its own move_camera(frame_center=part.get_center(), zoom=...). The caption is replaced at the start of each stop. Between stops the camera returns to zoom 1 so the part is seen inside the whole. The dial is cut for time; keep the fence."
+      },
+      "caption_text": "Arguments and exponentials, counted together: 2m numbers. \u2192 td: the largest number of them no polynomial can tie. \u2192 rk: how many arguments rational combinations cannot merge.",
+      "formula_id": "A3_theorem",
+      "part_index": "2-4, then 0, then 7",
+      "seconds": 11.0
+    },
+    {
+      "beat": 22,
+      "act_number": 3,
+      "verb": "PULL_BACK",
+      "target": "Whole theorem; the gold inequality sign pulses once like a balance",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "station centre",
+        "run_time": "move 1.1, pulse 0.5",
+        "notes": "All parts return to their colours. Part 6 scales to 1.25 and back with its glow copy brightening. The caption returns to the attributed line."
+      },
+      "caption_text": "The preprint states: the left side never falls below the right.",
+      "formula_id": "A3_theorem",
+      "part_index": 6,
+      "seconds": 1.6
+    },
+    {
+      "beat": 23,
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "Full-screen headline text: 'If so, e and \u03c0 share no equation.'",
+      "params": {
+        "font_size": 64,
+        "color": "#faf9f5",
+        "fixed_in_frame": true,
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "write 0.9, hold 1.4, fade 0.7",
+        "notes": "Conditional voice is mandatory. While the headline is up, fade out the setup line and the fence, and shrink the theorem to scale 0.6 at (0, 2.6, 0) at 45% opacity, hidden behind the headline. It is visible again when the headline fades."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 24,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "The 2x2 ledger A3_ledger_cells: coral '1' and 'i pi' on top, blue 'e' and '-1' below",
+      "params": {
+        "position": "grid centred at (0, 0.2, 0); columns at x = -1.3 and 1.3; rows at y = 1.0 and -0.6; cell scale 1.5",
+        "colors": "top row coral, bottom row blue; gold 'exp' arcs from each top cell down to the cell beneath it",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "top row 0.9, drops with arcs 1.5, hold 1.8",
+        "notes": "Build 'i pi' as two parts so the i can peel off later. Thin gray grid lines separate the cells."
+      },
+      "caption_text": "Start with 1 and i\u03c0; their exponentials are e and \u22121.",
+      "formula_id": "A3_ledger_cells",
+      "part_index": null,
+      "seconds": 4.2
+    },
+    {
+      "beat": 25,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "The '-1' is struck through and turns gray, the '1' turns gray, and A3_rank_two appears at the right",
+      "params": {
+        "position": "A3_rank_two at (4.6, 0.2, 0), scale 0.85, olive, with its '2' produced from len(ARGS_TWO)",
+        "run_time": "strike and gray 1.2, rank line 1.0, hold 1.4",
+        "notes": "Why: the worthless entries leave the count. The strike is a gray line through '-1'. No tags on screen; the caption carries the reason. Glow remains only on 'i pi' and 'e'."
+      },
+      "caption_text": "\u22121 and 1 are rational: worthless for the count.",
+      "formula_id": "A3_ledger_cells",
+      "part_index": "4 and 0",
+      "seconds": 3.6
+    },
+    {
+      "beat": 26,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "The 'i' peels off 'i pi' and turns gray; pi and e slide side by side and glow; A3_td_two replaces A3_rank_two",
+      "params": {
+        "position": "the peeled i drifts to (-3.6, 1.0, 0) with a small gray tag 'i is algebraic' (font 24) beneath it; pi and e meet at (0, 0.2, 0), scale 2.0; A3_td_two at (4.4, 0.2, 0), scale 0.75, takes the place of A3_rank_two",
+        "run_time": "peel 1.2, slide and glow 1.4, td line 1.0, hold 1.2",
+        "notes": "Why: adjoining the algebraic number i does not change the transcendence degree, so the survivors are pi and e. The '2' in A3_td_two is the same len(ARGS_TWO). pi stays coral (argument role), e stays blue (exponential role), and both get glow copies. Text budget: the caption plus the one tag."
+      },
+      "caption_text": "If the theorem holds, two must survive: e and \u03c0.",
+      "formula_id": "A3_td_two",
+      "part_index": 6,
+      "seconds": 4.8
+    },
+    {
+      "beat": 27,
+      "act_number": 3,
+      "verb": "BEAT",
+      "target": "Stillness; the small theorem at the top returns to full opacity and its coral z's glow softly",
+      "params": {
+        "run_time": 1.4,
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "notes": "Fade the ledger remnants to 40%, and bring the theorem at (0, 2.6, 0) to 100% with a soft coral glow on parts 2 and 8. This plants the question of what a z is. Rest pose."
+      },
+      "caption_text": "If the theorem holds, two must survive: e and \u03c0.",
+      "formula_id": "A3_theorem",
+      "part_index": 2,
+      "seconds": 1.4
+    },
+    {
+      "beat": 28,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "A3_theorem laid again on this station's floor, with identical construction and colours",
+      "params": {
+        "position": "(0, 0.4, 0), about 11.5 units wide",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "FadeIn 1.0, hold 1.6",
+        "notes": "Objects do not persist between acts, so rebuild the formula here. It sits flat on z = 0, which is the floor that becomes the u-plane."
+      },
+      "caption_text": "Arguments and exponentials, counted together.",
+      "formula_id": "A3_theorem",
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 29,
+      "act_number": 4,
+      "verb": "ZOOM_IN",
+      "target": "THE BIG ZOOM: the single coral z_1 (glyphs 0 and 1 of part 2 of A3_theorem)",
+      "params": {
+        "zoom": 3.0,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "center of formula[2][0:2]",
+        "run_time": "move 3.0 with a smooth rate function, the slowest move of the film; hold 1.2",
+        "notes": "Before the move, in 0.6 s overlapping its start, dim every other glyph to gray at 25% and add a coral glow stroke copy (stroke width 10, opacity 0.3) to z_1. Let the letter sit alone in the dark for the hold."
+      },
+      "caption_text": "What is one of these letters, really?",
+      "formula_id": "A3_theorem",
+      "part_index": "2 (glyphs 0:2)",
+      "seconds": 4.2
+    },
+    {
+      "beat": 30,
+      "act_number": 4,
+      "verb": "HEADLINE",
+      "target": "Full-screen headline text: 'A number is a journey.'",
+      "params": {
+        "font_size": 72,
+        "color": "#faf9f5",
+        "fixed_in_frame": true,
+        "zoom": "stays 3.0",
+        "phi": 0,
+        "theta": -90,
+        "run_time": "write 0.9, hold 1.4, fade 0.7",
+        "notes": "Fixed in frame, since it is not a zoomed formula. While it is up, the caption is hidden and the world is dimmed to 15%, so only the headline reads."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 31,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "The glyph z_1 morphs in place into the floor formula A4_floor_integral",
+      "params": {
+        "position": "centred on the old z_1 position, in world space on z = 0, at most 3.6 units wide so it fits the zoom-3 frame (about 4.7 x 2.7 units)",
+        "colors": "z coral, '=' cream, the integral sign gold, the upper limit e^z blue, the lower limit 1 blue, du/u cream",
+        "zoom": "stays 3.0",
+        "phi": 0,
+        "theta": -90,
+        "run_time": "ReplacementTransform 1.4, hold 2.2",
+        "notes": "Why: the letter is shown to be an integral. Fade the rest of the theorem fully out during the morph so nothing overlaps. Check the limit colouring per the dossier note (the upper limit is part 3)."
+      },
+      "caption_text": "z is what you collect walking from 1 to e^z.",
+      "formula_id": "A4_floor_integral",
+      "part_index": 2,
+      "seconds": 3.6
+    },
+    {
+      "beat": 32,
+      "act_number": 4,
+      "verb": "TILT_3D",
+      "target": "3D SET PIECE 1: one move_camera pulls back out of the formula and tilts; the floor becomes the u-plane and the logarithm's helicoid rises from it",
+      "params": {
+        "zoom": 0.72,
+        "phi": 65,
+        "theta": "-90 sweeping to -50",
+        "frame_center": "(0, 0, 1.2) relative to the station",
+        "run_time": "single move_camera 4.2, then 0.8 already under ambient rotation",
+        "pull_back_included": true,
+        "geometry": "helicoid surface(r, t) = (r cos t, r sin t, C*t) with C = 0.4, r from 0.25 to 2.6, t from -2*pi to 4*pi; Surface with a two-blue checker at fill opacity 0.28, plus radial rungs every pi/6 in blue at stroke opacity 0.6; the ground sheet t in [0, 2*pi) is slightly brighter; u-plane on z = 0: gray axes labelled Re u and Im u (small), a gray unit circle, a blue dot at u = 1 at (1,0,0), and the puncture at 0 as a dark disc with a thin gold rim",
+        "card": "A4_card_path fixed in frame at the top on a dark plate; z_j coral, the integral sign gold, limits blue, exp(s z_j) blue with its z_j coral, the range of s gray",
+        "notes": "This single move is also the pull-back from the zoom-3 dive. A4_floor_integral fades out in the first second of the move as the surface is created bottom to top (Create, run_time 3.5, concurrent with the move). From the end of the move until RETURN_2D the camera is never still: start begin_ambient_camera_rotation(rate=0.1) the moment move_camera finishes. The whole structure stays within about 6 units of the frame centre."
+      },
+      "caption_text": "The floor is the plane of u; the logarithm spirals above it.",
+      "formula_id": "A4_card_path",
+      "part_index": null,
+      "seconds": 5.0
+    },
+    {
+      "beat": 33,
+      "act_number": 4,
+      "verb": "ORBIT",
+      "target": "The coral path u = exp(s z) for the film's example z climbs the surface while the camera orbits",
+      "params": {
+        "rate": 0.1,
+        "phi": 65,
+        "zoom": 0.72,
+        "run_time": "path 4.6 driven by a ValueTracker s from 0 to 1 (linear), hold 0.8",
+        "geometry": "Z_EX = complex(0.3, 7*pi/3); u(s) = cmath.exp(s*Z_EX); lifted point (u.real, u.imag, C*s*Z_EX.imag); coral dot (radius 0.09) with a coral traced path of stroke width 5, plus a faint coral shadow of the same curve on the floor at z = 0 with opacity 0.4",
+        "readout": "a small live 's = 0.00 to 1.00' DecimalNumber inside the card plate, at its right end",
+        "notes": "Ambient rotation continues throughout and through the next four shots. The path passes one full sheet and ends 60 degrees further on. The card stays."
+      },
+      "caption_text": "An example z, chosen by the film.",
+      "formula_id": "A4_card_path",
+      "part_index": 9,
+      "seconds": 5.4
+    },
+    {
+      "beat": 34,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "Plumb line from the lifted end of the path down to the blue endpoint e^z on the floor",
+      "params": {
+        "position": "dashed gray vertical line from (Re e^z, Im e^z, C*Im z) down to (Re e^z, Im e^z, 0); blue dot at the foot, computed as cmath.exp(Z_EX)",
+        "run_time": "drop 1.2, hold 2.0",
+        "camera": "ambient rotation continues at rate 0.1, phi 65, zoom 0.72",
+        "notes": "A thin coral vertical bracket beside the plumb line marks the climb. No number is printed here."
+      },
+      "caption_text": "Height is the angle turned: the imaginary part of z.",
+      "formula_id": "A4_height_is_angle",
+      "part_index": 2,
+      "seconds": 3.2
+    },
+    {
+      "beat": 35,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "THE GASP: a gold vertical bar joining two consecutive sheets, labelled 2-pi",
+      "params": {
+        "position": "at the plane point r = 2.2, angle pi/4, from height C*(pi/4) up to C*(pi/4 + tau), with the length computed as surface_height(t + math.tau) - surface_height(t); gold, stroke width 7, with a glow copy; a gold label '2\u03c0' (A4_loop_period part 2 without the i is acceptable as a label) billboarded beside the bar",
+        "run_time": "GrowFromEdge 1.2, glow pulse 0.6, hold 1.8",
+        "camera": "ambient rotation continues at rate 0.1",
+        "notes": "Hold longer than feels comfortable: this is the film's central image. The label is the mathematical 2-pi produced from math.tau, never the scene length."
+      },
+      "caption_text": "One full loop around zero adds 2\u03c0i.",
+      "formula_id": "A4_loop_period",
+      "part_index": 2,
+      "seconds": 3.6
+    },
+    {
+      "beat": 36,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "The Act 1 payoff: a second coral path for z = i*pi, the unit half-circle, climbing to height C*pi directly above -1",
+      "params": {
+        "position": "path (cos(pi s), sin(pi s), C*pi*s) for s from 0 to 1; a gray dashed plumb line from (-1, 0, C*pi) to (-1, 0, 0); a gray dot and a small gray '-1' label lying on the floor at (-1.35, 0, 0)",
+        "run_time": "path 2.0, plumb line 0.9, hold 1.5",
+        "camera": "ambient rotation continues at rate 0.1",
+        "notes": "The first example path dims to 40% so the half-turn reads. The half-turn height is visibly half the gold bar. The -1 is gray, as it has been since Act 1. The card A4_card_path remains; do not add the optional A4_half_turn card."
+      },
+      "caption_text": "e^{i\u03c0} lands on plain \u22121; the path remembers half a turn.",
+      "formula_id": "A4_half_turn",
+      "part_index": 3,
+      "seconds": 4.4
+    },
+    {
+      "beat": 37,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "Gold ghost endpoints stacked above and below the example endpoint, whole turns apart",
+      "params": {
+        "position": "gold rings (radius 0.12) at (Re e^z, Im e^z, C*Im z + C*tau) and (Re e^z, Im e^z, C*Im z - C*tau), on the same vertical as the example plumb line, which extends faintly through them",
+        "run_time": "blink in 0.6, pulse 0.8, hold 1.0",
+        "camera": "ambient rotation continues at rate 0.1",
+        "notes": "First cut if a repair pass needs time. No extra card."
+      },
+      "caption_text": "Same endpoint, different journeys: whole turns apart.",
+      "formula_id": "A4_whole_turns",
+      "part_index": 2,
+      "seconds": 2.4
+    },
+    {
+      "beat": 38,
+      "act_number": 4,
+      "verb": "RETURN_2D",
+      "target": "One move_camera descends to top-down over the inequality, which returns to the floor",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "station centre (0,0,0)",
+        "run_time": "move 2.6, hold 1.0",
+        "notes": "Call stop_ambient_camera_rotation first, then a single move_camera. During the move, fade the helicoid, the paths, the bar and the card out completely, and fade A3_theorem back in at (0, 0.4, 0) in full colour. Each coral z of parts 2 and 8 now carries a tiny coral spiral glyph (three-quarter turn, 0.18 wide) above it, so the part is seen inside the whole."
+      },
+      "caption_text": "The preprint reads each number as a path integral.",
+      "formula_id": "A3_theorem",
+      "part_index": 2,
+      "seconds": 3.6
+    },
+    {
+      "beat": 39,
+      "act_number": 4,
+      "verb": "BEAT",
+      "target": "Stillness over the inequality with its spiral-marked z's",
+      "params": {
+        "run_time": 0.8,
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "notes": "Rest pose."
+      },
+      "caption_text": "The preprint reads each number as a path integral.",
+      "formula_id": "A3_theorem",
+      "part_index": null,
+      "seconds": 0.8
+    },
+    {
+      "beat": 40,
+      "act_number": 5,
+      "verb": "HEADLINE",
+      "target": "Full-screen headline text, two lines: 'Five constants,' / 'no equation among them.'",
+      "params": {
+        "font_size": 64,
+        "color": "#faf9f5",
+        "fixed_in_frame": true,
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "write 0.9, hold 1.4, fade 0.7"
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 41,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "A5_five_arguments as five coral tiles, each dropping its blue exponential (A5_five_exponentials) through a gold arc; olive counter 'at least five'",
+      "params": {
+        "position": "argument row along y = 2.0, tiles centred at x = -4.8, -2.4, 0, 2.4, 4.8 with gray commas kept between them; exponential row directly beneath at y = 0.7; olive counter text 'at least five' at (0, -0.4, 0), font 34, built from len(ARGS_FIVE)",
+        "colors": "arguments coral; exponentials blue except '-1', which is gray on arrival; arcs gold",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "argument row 1.0, LaggedStart drops 2.2 (lag_ratio 0.2), counter 0.7, hold 0.9",
+        "notes": "Show the source line exactly: 1, i-pi, pi, log pi, e log pi. Each tile sits on a thin rounded-rectangle outline in its own colour. A tiny gold 'exp' sits on the first arc only."
+      },
+      "caption_text": "Five independent arguments in, at least five independent numbers out.",
+      "formula_id": "A5_five_arguments + A5_five_exponentials",
+      "part_index": null,
+      "seconds": 4.8
+    },
+    {
+      "beat": 42,
+      "act_number": 5,
+      "verb": "CAPTION",
+      "target": "Replace the caption with the attribution for the rank check; the argument row pulses once",
+      "params": {
+        "run_time": "cross-fade 0.6, hold 1.8",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "notes": "The film does not demonstrate the check. One soft Indicate on the coral row only."
+      },
+      "caption_text": "The paper checks that the five arguments are rationally independent.",
+      "formula_id": "A5_five_arguments",
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 43,
+      "act_number": 5,
+      "verb": "TRANSFORM",
+      "target": "The five named constants pulse where they sit, then fly into a gold-ringed row A5_five_constants with computed values beneath",
+      "params": {
+        "position": "harvest row along y = -1.3, tiles at x = -4.8, -2.4, 0, 2.4, 4.8, each inside a gold ring (radius 0.62); the approximate values (font 24, gray) beneath each at y = -2.15",
+        "run_time": "sync pulse 1.0, flights LaggedStart 1.6, values 0.8, hold 1.2",
+        "notes": "Why: the scattered occurrences become the corollary's list. Pulse e (exponential row) and pi (both rows, in sync), log pi (argument row), and e^pi and pi^e (exponential row). Copies fly down and turn cream inside the gold rings, in the paper's order e, pi, log pi, e^pi, pi^e. The values are f-strings from math.e, math.pi, math.log(math.pi), math.exp(math.pi), math.pi**math.e to four decimals, with the approximately-equal sign. The two ledger rows and the olive counter dim to 30%."
+      },
+      "caption_text": "The preprint's corollary: no rational polynomial ties these five.",
+      "formula_id": "A5_five_constants",
+      "part_index": 8,
+      "seconds": 4.6
+    },
+    {
+      "beat": 44,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "A true-scale number line from 22 to 24 with ticks for e^pi and pi^e",
+      "params": {
+        "position": "first clear the two ledger rows and the counter (fade 0.5) and shift the ringed row with its values up to y = 1.7 and 0.85; number line along y = -1.0 from x = -5 (value 22) to x = 5 (value 24), with the single scale k = 5 units per 1; tick positions x = -5 + k*(value - 22), computed; end ticks labelled 22 and 24 in gray; blue ticks with small labels e^pi and pi^e above them",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "clear and shift 0.8, line 0.8, ticks 0.8, hold 0.8",
+        "notes": "Thin gray guide lines drop from the e^pi and pi^e rings to their ticks. The on-screen gap is the computed difference times k, about 3.4 units."
+      },
+      "caption_text": "e^\u03c0 and \u03c0^e sit close together on a true-scale line.",
+      "formula_id": "A5_gap",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 45,
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "The gap between the two ticks, with a gold double arrow and the computed difference",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "midpoint of the two ticks on the number line, raised 0.25",
+        "run_time": "move 1.5, arrow and number 0.8, hold 1.1",
+        "notes": "A gold double-headed arrow spans the gap just above the line. Above it sits A5_gap at scale 0.5, its part 4 generated as the f-string of math.exp(math.pi) - math.pi**math.e to four decimals. The caption's two-decimal figure is formatted from the same computed value."
+      },
+      "caption_text": "Close is not a relation: the gap is \u2248 0.68.",
+      "formula_id": "A5_gap",
+      "part_index": 4,
+      "seconds": 3.4
+    },
+    {
+      "beat": 46,
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "The ring of five above its number line",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "station centre",
+        "run_time": "move 1.4, hold 0.8",
+        "notes": "The caption is replaced as the move begins. It plants the next act."
+      },
+      "caption_text": "The proof needs arithmetic estimates for periods. From where?",
+      "formula_id": "A5_five_constants",
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 47,
+      "act_number": 5,
+      "verb": "BEAT",
+      "target": "Stillness on the gold-ringed five",
+      "params": {
+        "run_time": 1.2,
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "notes": "Rest pose."
+      },
+      "caption_text": "The proof needs arithmetic estimates for periods. From where?",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.2
+    },
+    {
+      "beat": 48,
+      "act_number": 6,
+      "verb": "HEADLINE",
+      "target": "Full-screen headline text: 'Sharing one bit has a price.'",
+      "params": {
+        "font_size": 68,
+        "color": "#faf9f5",
+        "fixed_in_frame": true,
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "write 0.9, hold 1.4, fade 0.7"
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 49,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "The segment: dots x and y a unit apart, gold wire j, the form A6_form_segment, an olive hull band and the cost readout 1",
+      "params": {
+        "position": "screen scale S = 2.4 units per unit length; x at (-4.2, -0.4, 0), y at (-1.8, -0.4, 0); form at (-3.0, 1.4, 0); gold wire between the dots with a small gold 'j' above its midpoint; readout 'cost = 1' at (-3.0, -1.6, 0) in gold; persistent tag 'schematic of the cost function' fixed in frame at top-left, gray, font 22",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "dots and form 1.0, wire 0.8, j flicker 1 to 2 to 1 to 2 over 0.8, hull band snap 0.6, readout 0.6, hold 0.6",
+        "notes": "The readout value is half_perimeter([(0,0),(1,0)]) * math.log2(len(J_VALUES)), shown as an integer, with S applied to positions only. Beside the 'j' a tiny value flickers between 1 and 2. The subscripts in the form are tinted gold. Text budget: the caption plus the schematic tag."
+      },
+      "caption_text": "One shared bit between two points costs their distance: 1.",
+      "formula_id": "A6_form_segment",
+      "part_index": null,
+      "seconds": 4.4
+    },
+    {
+      "beat": 50,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "The triangle: a third dot w at the apex of a unit equilateral triangle, the form A6_form_triangle, a dotted hull and the readout 3/2",
+      "params": {
+        "position": "vertices from (0,0), (1,0), (0.5, sqrt(3)/2) scaled by S = 2.4 and placed with x at (1.8, -0.4, 0) and y at (4.2, -0.4, 0), so w is at (3.0, -0.4 + S*sqrt(3)/2, 0); form at (3.0, 2.7, 0); a small gold 'j' at the centroid; readout 'cost = 3/2' at (3.0, -1.6, 0) in gold",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "dots x and y 0.6, w with its glyphs in the form 0.9, dotted olive edges 0.9, readout 0.6, hold 1.0",
+        "notes": "The edges are DOTTED, as in the paper's figure: one index shared three ways, not three wires. The readout is Fraction(round(2*cost), 2) from the same half_perimeter function. Assert that each side has length 1. The segment group stays on the left at full brightness."
+      },
+      "caption_text": "Shared by three corners: half the perimeter, 3/2.",
+      "formula_id": "A6_form_triangle",
+      "part_index": 2,
+      "seconds": 4.0
+    },
+    {
+      "beat": 51,
+      "act_number": 6,
+      "verb": "ZOOM_IN",
+      "target": "The readout 3/2 under the triangle",
+      "params": {
+        "zoom": 2.0,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "(3.0, -1.0, 0), so the readout and the triangle's base edge share the frame",
+        "run_time": "move 1.2, hold 1.2",
+        "notes": "Dim the segment group to 30%. The readout gets a gold glow copy."
+      },
+      "caption_text": "Shared by three corners: half the perimeter, 3/2.",
+      "formula_id": "A6_cost_triangle",
+      "part_index": 4,
+      "seconds": 2.4
+    },
+    {
+      "beat": 52,
+      "act_number": 6,
+      "verb": "PULL_BACK",
+      "target": "Segment and triangle side by side",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "station centre",
+        "run_time": 1.4,
+        "notes": "Restore the segment group to full colour: the 1 and the 3/2 are read together."
+      },
+      "caption_text": "Shared by three corners: half the perimeter, 3/2.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.4
+    },
+    {
+      "beat": 53,
+      "act_number": 6,
+      "verb": "TILT_3D",
+      "target": "3D SET PIECE 2: one move_camera tilts as copies stack into two towers whose heights are the costs",
+      "params": {
+        "zoom": 0.8,
+        "phi": 65,
+        "theta": "-90 sweeping to -60",
+        "frame_center": "(0, 0, 1.8)",
+        "run_time": "move 2.6, overlapping LaggedStart stacking 4.4 with N = 8 layers, total 6.0",
+        "geometry": "layer height unit h = 0.4 scene units per unit of cost; segment tower: layer n at height n*h*cost_segment (gold segments with their two dots); triangle tower: layer n at height n*h*cost_triangle (translucent olive triangles at fill opacity 0.18, with dotted olive edges and gold vertices); final heights N*h*1 = 3.2 and N*h*1.5 = 4.8, both computed from the two cost values",
+        "card": "fixed in frame at the top on a dark plate: the legend A6_towers with live numbers driven by a ValueTracker n from 1 to N: 'n\u00b71 = (n)   vs   3n/2 = (n*cost_triangle)   : gap n/2 = (difference)'; n\u00b71 gold, 3n/2 olive, gap gold",
+        "notes": "Fade out the two forms, the j labels and the floor readouts as the tilt begins. Fixed-in-frame text is the card, the caption and the schematic tag only. The counters tick in step with the layers landing. The camera is moving for the whole shot: move_camera first, then begin_ambient_camera_rotation(rate=0.1) immediately."
+      },
+      "caption_text": "The gap grows by 1/2 with each additional tensor copy.",
+      "formula_id": "A6_towers",
+      "part_index": 4,
+      "seconds": 6.0
+    },
+    {
+      "beat": 54,
+      "act_number": 6,
+      "verb": "ORBIT",
+      "target": "Ambient orbit around the towers; a gold gap bar grows; the card is replaced by A6_card_bound",
+      "params": {
+        "rate": 0.1,
+        "phi": 65,
+        "zoom": 0.8,
+        "run_time": "gap bar 1.0, card swap 0.8, hold under rotation 2.4",
+        "position": "vertical gold bar at (0, -0.4, z) between the towers, from height N*h*cost_segment to N*h*cost_triangle (length N*h*(cost_triangle - cost_segment) = 1.6, computed), with thin gray horizontal leaders from each tower top to the bar ends",
+        "card": "A6_card_bound replaces the counter card on the same dark plate: 'at least' cream, 3n/2 olive, the minus sign cream, o(n) gray but fully opaque, the trailing words cream",
+        "notes": "Remove the schematic tag when the card swaps, because the caption now carries the word 'schematic'. The o(n) must stay visible and undimmed."
+      },
+      "caption_text": "Schematic of the cost, not of the proof.",
+      "formula_id": "A6_card_bound",
+      "part_index": 3,
+      "seconds": 4.2
+    },
+    {
+      "beat": 55,
+      "act_number": 6,
+      "verb": "RETURN_2D",
+      "target": "One move_camera back to top-down; the declared gap appears as two ghost icons joined by a broken arc",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "station centre",
+        "run_time": "move 2.0 (stop the ambient rotation first), icons and arc 1.0 overlapping the last second, hold 0.6",
+        "position": "fixed in frame: a mini blue spiral icon at left (-4.2, 0.6), a mini olive triangle icon at right (4.2, 0.6), and a dashed gray arc between them that stops on both sides of a visible break at the centre; a gray tag at the break reads 'arithmetic estimates for periods: not shown' (font 24)",
+        "notes": "During the move, fade out the card and shrink and fade the towers to 25%, flat under the icons. Text budget: the tag plus the caption. The arc must not close."
+      },
+      "caption_text": "The film does not show how this yields period estimates.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 56,
+      "act_number": 6,
+      "verb": "BEAT",
+      "target": "Stillness on the broken arc",
+      "params": {
+        "run_time": 0.8,
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "notes": "Rest pose."
+      },
+      "caption_text": "The film does not show how this yields period estimates.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 0.8
+    },
+    {
+      "beat": 57,
+      "act_number": 7,
+      "verb": "HEADLINE",
+      "target": "Full-screen headline text: 'What the repository states.'",
+      "params": {
+        "font_size": 68,
+        "color": "#faf9f5",
+        "fixed_in_frame": true,
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "write 0.8, hold 1.3, fade 0.7"
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 58,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "The Lean statement on a floor plate: A7_lean_line1, A7_lean_line2 (indented four characters) and A7_lean_line3 (indented two characters)",
+      "params": {
+        "position": "plate (rounded rectangle, fill #1a1a18, thin gray stroke) centred at (0, 0.7, 0), about 13 x 3 units; the three lines left-aligned inside it at y = 1.5, 0.7 and -0.1, scaled together so line 1 is about 12.2 units wide",
+        "colors": "keywords cream; z coral (line 1 parts 3 and 10, line 2 part 7); 'cexp', the composition sign and its z blue as a unit (line 2 parts 10 to 12); the inequality sign gold; 'LinearIndependent', its Q and 'n' olive; 'Algebra.trdeg' and its Q olive; 'sorry' gray #b0aea5 with a thin gold underline, no glow",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "plate 0.5, lines one at a time 1.9, hold 1.0",
+        "notes": "Reproduce the text exactly, character for character, including ':= by' and 'sorry'. Glow layers sit at a low steady level and nothing pulses in this act."
+      },
+      "caption_text": "The formal statement, from ComparatorChallenges/Schanuel.lean.",
+      "formula_id": "A7_lean_line1 + A7_lean_line2 + A7_lean_line3",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 59,
+      "act_number": 7,
+      "verb": "ZOOM_IN",
+      "target": "'n \u2264 Algebra.trdeg' at the start of line 2",
+      "params": {
+        "zoom": 2.2,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "centre of the group of parts 0 to 2 of A7_lean_line2",
+        "run_time": "move 1.2, hold 1.6",
+        "notes": "Dim the rest of the plate text to 30%."
+      },
+      "caption_text": "The same inequality: n independent inputs, degree at least n.",
+      "formula_id": "A7_lean_line2",
+      "part_index": "0-2",
+      "seconds": 2.8
+    },
+    {
+      "beat": 60,
+      "act_number": 7,
+      "verb": "PULL_BACK",
+      "target": "Whole plate",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "station centre",
+        "run_time": 1.2,
+        "notes": "Restore the colours."
+      },
+      "caption_text": "The same inequality: n independent inputs, degree at least n.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.2
+    },
+    {
+      "beat": 61,
+      "act_number": 7,
+      "verb": "ZOOM_IN",
+      "target": "The word 'sorry' on line 3",
+      "params": {
+        "zoom": 2.5,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "centre of A7_lean_line3",
+        "run_time": "move 1.2, hold 1.6",
+        "notes": "Dim the other lines to 30%. The word stays plain gray with its gold underline: no red, no flash, no shake."
+      },
+      "caption_text": "A statement file: the proof body here is sorry.",
+      "formula_id": "A7_lean_line3",
+      "part_index": 0,
+      "seconds": 2.8
+    },
+    {
+      "beat": 62,
+      "act_number": 7,
+      "verb": "PULL_BACK",
+      "target": "Whole plate, with the scope-note attribution in the caption",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "frame_center": "station centre",
+        "run_time": "move 1.2, hold 1.4",
+        "notes": "The caption is replaced as the move begins. All lines return to their colours."
+      },
+      "caption_text": "The repository's scope note says Lean proves it; not shown here.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 63,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "The provenance block and the closing honesty line; a small coral z with its spiral glyph settles beside 'sorry'",
+      "params": {
+        "position": "provenance text block on the floor at (0, -1.5, 0), gray #b0aea5, font 26: 'openai/math \u00b7 family 382 \u00b7 added December 12, 2026 \u00b7 preprints dated December 11, 2026'; a small coral z with a tiny spiral glyph above it at the right of 'sorry' on line 3 (about 0.8 units to its right)",
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": "plate text dims to 55% in 0.6, provenance 1.0, coral z 0.6, hold 1.8",
+        "notes": "Two text blocks only: the provenance block and the caption, which is the last sentence of the film. The dates must not be swapped: the 12th is the repository entry and the 11th is on the preprints. The optional roll-call ring is cut."
+      },
+      "caption_text": "This film shows the statement and one idea. It does not check the proof.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 64,
+      "act_number": 7,
+      "verb": "BEAT",
+      "target": "Final stillness: the coral z with its spiral beside the gray 'sorry', the provenance line and the honesty line",
+      "params": {
+        "run_time": 1.2,
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "notes": "Rest pose. Nothing moves."
+      },
+      "caption_text": "This film shows the statement and one idea. It does not check the proof.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.2
+    }
+  ],
+  "camera_score": "Seven stations, 231 seconds in all (24 + 36 + 41 + 45 + 28 + 33 + 24, each including its 3.2 s of flight and clear-out), played as slow\u2013quick\u2013slow. Acts 1 to 3 are chamber music: the camera stays top-down and speaks in short dives of 2x to 2.5x that always come home to zoom 1. The first act is two unhurried zooms and a held stillness on the gray \u22121. The second is nearly static, so the ledger's flickering selections carry the motion. The third quickens into a three-stop term tour across the inequality and then settles over the e-and-\u03c0 ledger. Act 4 is the summit and gets the slowest, deepest move of the film: a three-second glide to zoom 3 into a single coral z_1, a held breath for the headline, then one continuous pull-back and tilt to phi 65 that turns the floor into the u-plane. From that move until the descent the camera never rests; it orbits at rate 0.1 while the path climbs, and the longest hold of the film is on the gold 2\u03c0 bar and the half-turn that lands on \u22121 (about 59 to 62% of the running time). Act 5 is a calm top-down exhale with one honest 2.5x zoom into the true-scale gap between e^\u03c0 and \u03c0^e. Act 6 rises once more: a flat opening, one zoom on 3/2, then a tilt and orbit around the cost towers, and a descent onto the deliberately broken arc. Act 7 is the coda, with no tilt and no pulse: two quiet zooms on the Lean text, one into the inequality and one into `sorry`, then stillness on the provenance and the closing line. Every zoom is paid back with a pull-back, every act begins and ends in the rest pose, the camera accelerates only when it is about to reveal space (the two tilts), and it holds still only on the things the viewer must take home: the gray \u22121, 'at least m', the surviving e and \u03c0, and the final sentence that the film does not check the proof. The optional roll-call ring, the td dial and the optional cards A4_half_turn and A4_whole_turns are cut to stay inside the budget; if a repair pass needs more time, cut the ghost-endpoint shot in Act 4 first, then the tie example in Act 2."
+}

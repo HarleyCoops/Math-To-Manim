@@ -125,3 +125,22 @@ Or invoke trace mining directly through the `math-to-manim-prime` CLI:
 ```bash
 math-to-manim-prime traces mine --threshold 0.80 --merge-env
 ```
+
+---
+
+## 5. Experiment Log: Looking for a Real Learning Signal
+
+We keep running the loop and record every run here, the weak ones too, until a run shows a learning signal that also holds on tasks the model did not train on. A signal comes either from better data (tasks, rewards, samples we can inspect) or from longer runs. Each entry links its full record.
+
+| Date | Run | Model, steps, GPUs | Tasks | Held-out result | Train result | Cost | Record |
+|---|---|---|---|---|---|---:|---|
+| 2026-12-13 | `k8oqkcibj6ji2ghqshf39zof` | Qwen3.5-9B LoRA, 15 GRPO steps, 2× H100 | `family_382` tier of `m2m-openai-math@0.3.1` (6 train, 2 val) | reward `0.262 → 0.272`, MP4s `0/16 → 0/16`, `ast_safe` `43.8%` both | reward `~0.54 → ~0.61`, MP4 rate `0%` (steps 1–7) → `0–20%` (steps 8–15) | \$3.11 | [family382-qwen35-9b](prime_rl_runs/family382-qwen35-9b/README.md) |
+
+### 2026-12-13: family 382 (transcendence), Qwen3.5-9B, 15 steps
+
+- **Why:** the film [The Number Is a Path](showcase/number-is-a-path/README.md) explained family 382 of openai/math (added 12 December 2026). This run asks whether the Model Factory loop can learn to make scenes for the same material.
+- **Data:** family 382 is newer than the pinned 376-family curriculum, so `m2m-openai-math@0.3.1` adds a `family_382` tier: one synthesis task for each of its 8 manuscripts, from openai/math at `0a7d702`, built by [`scripts/build_family_382_tier.py`](../scripts/build_family_382_tier.py). The required formulas are set by hand from each abstract. The Lean status follows the scope note `lean/docs/382.md`. Train: arithmetic tensor geometry, adelic comparison, monodromy, Schanuel, p-adic Schanuel, Leopoldt and Gross–Kuz'min. Val: Mumford–Tate, odd zeta values.
+- **Config:** [`m2m-openai-math-rl-qwen35-9b-family382-h100.toml`](../configs/prime_factory/m2m-openai-math-rl-qwen35-9b-family382-h100.toml), the recipe of the 9 December 9B run (LoRA rank 32, lr `2e-5`, batch 16, group 8) with eval `group_size = 8`.
+- **Result:** some learning on the 6 training tasks, none on the 2 held-out tasks. No held-out scene rendered before or after training, and more than half of the held-out rollouts failed the AST safety check. Output length fell from 3955 to 1994 tokens.
+- **What we could not see:** Prime stored no rollout samples for this run, so the scenes (for example for the Schanuel task) cannot be inspected.
+- **Next:** turn on sample logging so failures can be read; find out why `ast_safe` is low on the held-out tasks; more tasks per family or more families in each split; longer runs once the wallet allows (the 30-step 30B recipe costs about \$23).
