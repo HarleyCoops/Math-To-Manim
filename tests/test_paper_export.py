@@ -2,7 +2,7 @@
 import json
 import pytest
 
-from astra.models import STAGES
+from astra.models import MODEL, STAGES
 from astra.pipeline import digest, save
 from scripts.export_paper_candidate import export_candidate
 
@@ -27,10 +27,10 @@ def authored_run(tmp_path):
         audit = run / f'attempts/001-{stage}-astra-audit.json'
         save(audit, {'evidence': [candidate.relative_to(run).as_posix()]})
         save(audit.with_suffix('.record.json'), {
-            'model': 'gpt-6-astra', 'role': 'astra-evidence-auditor',
+            'model': MODEL, 'role': 'astra-evidence-auditor',
             'input_hashes': {candidate.relative_to(run).as_posix(): digest(candidate)},
         })
-    save(run / 'manifest.json', {'status': 'completed', 'model': 'gpt-6-astra',
+    save(run / 'manifest.json', {'status': 'completed', 'model': MODEL,
          'stages': stages, 'review_mode': 'off', 'review_status': 'astra_only'})
     return tmp_path, paper, run
 
@@ -41,6 +41,7 @@ def test_export_preserves_exact_scene_without_claiming_a_film(authored_run):
     assert (paper / 'candidate.json').read_bytes() == (run / 'scene.json').read_bytes()
     assert result['candidate_sha256'] == digest(run / 'scene.json')
     record = json.loads((paper / 'production.json').read_text(encoding='utf-8'))
+    assert record['model'] == MODEL
     assert record['film_status'] == 'pending_cloud_render'
     assert record['review_status'] == 'astra_only'
     assert 'video' not in record
@@ -67,5 +68,19 @@ def test_export_rejects_an_unbound_scene_audit(authored_run):
     root, paper, run = authored_run
     (run / 'attempts/001-scene-candidate.json').write_text('{}', encoding='utf-8')
     with pytest.raises(ValueError, match='audit evidence'):
+        export_candidate(paper, run, root=root)
+    assert not (paper / 'candidate.json').exists()
+
+
+@pytest.mark.parametrize('path, error', [
+    ('manifest.json', 'completed Astra'),
+    ('attempts/001-scene-astra-audit.record.json', 'Unexpected audit model'),
+])
+def test_export_rejects_mismatched_model(authored_run, path, error):
+    root, paper, run = authored_run
+    record = json.loads((run / path).read_text(encoding='utf-8'))
+    record['model'] = 'unrelated-model'
+    save(run / path, record)
+    with pytest.raises(ValueError, match=error):
         export_candidate(paper, run, root=root)
     assert not (paper / 'candidate.json').exists()
