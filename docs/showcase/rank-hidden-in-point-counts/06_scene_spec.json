@@ -1,0 +1,1962 @@
+{
+  "scene_name": "RankHiddenInPointCountsJourney",
+  "scene_class": "ThreeDScene",
+  "palette": {
+    "background": "#0c0c0b",
+    "background_note": "Never flat black on screen: every act builds the object `world` (dark glass floor, star field with parallax, indigo-to-teal haze with a warm edge).",
+    "text": "#faf9f5",
+    "secondary_text": "#b0aea5",
+    "floor": "#11131c",
+    "haze_indigo": "#1b1f4a",
+    "haze_teal": "#12403f",
+    "haze_warm_edge": "#d4a27f",
+    "glass_plate_fill": "#14161f",
+    "glass_plate_edge": "#faf9f5",
+    "color_identity": {
+      "curve_11a3_rank0": "#c8d4e6",
+      "curve_37a1_rank1": "#35d6e6",
+      "curve_389a1_rank2": "#f0c64a",
+      "curve_5077a1_rank3": "#d97757",
+      "rational_point_sparks (P, Q, R, nP, P_i, E(Q) as a set, m, 2m)": "#ffe9b0",
+      "O_point_at_infinity": "#faf9f5",
+      "r_alg": "#faf9f5 when generic; the colour of the curve on stage; cycles through the four curve colours in the dive of act 6; #ffe9b0 in the bare conjecture r_alg = r_an",
+      "r_an_and_ord": "#faf9f5 when generic; curve colour on a dial or graph label; #6a9bcc on the Theorem 1.1 plate and in r_alg = r_an",
+      "prime (p, p^j, log p, prime lights, a_p, L(E,s) in formulas)": "#6a9bcc",
+      "count_#E(F_p)": "the colour of the curve being counted (cyan #35d6e6 for 37a1)",
+      "A_positive (fewer points than p^j + 1, lowers the sum)": "#ff8c1a",
+      "A_negative (more points than p^j + 1, raises the sum)": "#9a6bff",
+      "A_zero": "#b0aea5 at 40% opacity (a dim stub)",
+      "triangle_weight ((L - j log p), (T - j log p), (L - |u|)_+, the interval I, T_L as a vessel)": "#a8e6a1",
+      "L_and_T_outside_the_weight (T^2, 2/L^2)": "#faf9f5",
+      "Q (prime-power correction)": "#6a9bcc with flecks of #ff8c1a and #9a6bff; turns #a8e6a1 when it flows into the triangle",
+      "W": "#faf9f5",
+      "structure (e_i, t, height pairing, Z)": "#9fb37a",
+      "constants_and_errors (C, c_j, N, N_E, gamma_Euler, O_E(.), 2/L^2)": "#b0aea5"
+    },
+    "rule": "A symbol keeps its colour for the whole film. Only r_alg and r_an change: neutral when generic, a curve's colour when that curve is on stage. Never colour the L of L(E, s) green."
+  },
+  "objects": [
+    {
+      "id": "world",
+      "kind": "VGroup (backdrop, built in every act)",
+      "spec": "Built first in every act, centred on the station centre C. (1) Floor: Rectangle 30 x 20 at z = -0.02, fill #11131c opacity 0.55, no stroke, plus a faint grid of 15 + 11 lines (stroke #b0aea5, opacity 0.06, width 1). (2) Star field: 140 Dots, radius 0.02 to 0.05, colours #faf9f5 / #c8d4e6 / #d4a27f, opacity 0.25 to 0.8, positions from numpy.random.RandomState(7): x in [-14, 14], y in [-9, 9], z in [-7, -2.5] (below the translucent floor, so they show parallax when the camera tilts or zooms). Every star within 20 units of C. (3) Haze: three large Circles at z = -2.2 with no stroke: radius 9 fill #1b1f4a opacity 0.10 at C + (-4, 2), radius 8 fill #12403f opacity 0.09 at C + (5, -2), and an Annulus (inner 10.5, outer 12) fill #d4a27f opacity 0.05 centred at C. (4) Life: one updater on the star group that shifts it by 0.03 units per second in +x, so something moves in every second, also during camera holds. No external assets."
+    },
+    {
+      "id": "headline",
+      "kind": "Text (fixed in frame)",
+      "spec": "Full-screen plain-language statement. Text, font_size 64 to 68 as given in the beat, colour #faf9f5, weight MEDIUM, centred at the frame centre, scaled down if wider than 12.4. add_fixed_in_frame_mobjects. Timing: Write 0.8 s, hold, FadeOut 0.8 s. While a headline is up no caption and no card is visible."
+    },
+    {
+      "id": "caption",
+      "kind": "Text (fixed in frame, lower third)",
+      "spec": "One line, slant=ITALIC, font_size 30, colour #faf9f5, at most 14 words, centred at frame (0, -3.5), on a plate: RoundedRectangle (corner 0.12, fill #14161f opacity 0.8, stroke #faf9f5 opacity 0.25 width 1) 0.25 wider than the text. Scale down if wider than 12.6. Fixed in frame. A new caption REPLACES the old one (FadeOut old and FadeIn new together in 0.35 s, inside the beat's seconds). Never two captions at once. When consecutive beats carry the same caption, leave it up."
+    },
+    {
+      "id": "card_plate",
+      "kind": "VGroup (fixed in frame, top of frame)",
+      "spec": "The single formula card. RoundedRectangle (corner 0.15, fill #14161f opacity 0.85, stroke #faf9f5 opacity 0.45 width 1.5, plus an outer glow copy stroke width 5 opacity 0.08), centred at frame (0, 3.05), fitted to its content with a margin of 0.25, at most 12.6 wide and 1.5 tall unless the beat says otherwise. Content: one MathTex (default font size 44, scaled to fit) and optionally one small header line (Text font_size 20, #b0aea5) inside the same plate. Fixed in frame. A new card REPLACES the old one. Card + caption are the two text blocks allowed at once."
+    },
+    {
+      "id": "data_curves",
+      "kind": "Data (python dict in the act file)",
+      "spec": {
+        "form": "y^2 + y = x^3 + a2 x^2 + a4 x + a6",
+        "curves": {
+          "11a3": {
+            "a2": -1,
+            "a4": 0,
+            "a6": 0,
+            "N": 11,
+            "rank": 0,
+            "colour": "#c8d4e6",
+            "equation": "y^2 + y = x^3 - x^2"
+          },
+          "37a1": {
+            "a2": 0,
+            "a4": -1,
+            "a6": 0,
+            "N": 37,
+            "rank": 1,
+            "colour": "#35d6e6",
+            "equation": "y^2 + y = x^3 - x"
+          },
+          "389a1": {
+            "a2": 1,
+            "a4": -2,
+            "a6": 0,
+            "N": 389,
+            "rank": 2,
+            "colour": "#f0c64a",
+            "equation": "y^2 + y = x^3 + x^2 - 2x"
+          },
+          "5077a1": {
+            "a2": 0,
+            "a4": -7,
+            "a6": 6,
+            "N": 5077,
+            "rank": 3,
+            "colour": "#d97757",
+            "equation": "y^2 + y = x^3 - 7x + 6"
+          }
+        },
+        "helper_count_points": "count(curve, p) = 1 + number of (x, y) in range(p)^2 with (y*y + y - (x**3 + a2*x*x + a4*x + a6)) % p == 0. Use it only at good primes (p != N). a_p = p + 1 - count.",
+        "helper_A": "A(p, 0) = 2, A(p, 1) = a_p, A(p, j) = a_p*A(p, j-1) - p*A(p, j-2).",
+        "check_counts_37a1": {
+          "primes": [
+            2,
+            3,
+            5,
+            7,
+            11,
+            13,
+            17,
+            19
+          ],
+          "counts": [
+            5,
+            7,
+            8,
+            9,
+            17,
+            16,
+            18,
+            20
+          ],
+          "a_p": [
+            -2,
+            -3,
+            -2,
+            -1,
+            -5,
+            -2,
+            0,
+            0
+          ]
+        },
+        "status": "Table curves (Cremona, LMFDB), ranks known before the paper. Not from the paper. Everything computed from them is 'computed for this film'."
+      }
+    },
+    {
+      "id": "data_hasse_check",
+      "kind": "Data (two lists of 25 floats, for assertion only)",
+      "spec": {
+        "primes_below_100": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61,
+          67,
+          71,
+          73,
+          79,
+          83,
+          89,
+          97
+        ],
+        "37a1": [
+          -0.71,
+          -0.87,
+          -0.45,
+          -0.19,
+          -0.75,
+          -0.28,
+          0.0,
+          0.0,
+          0.21,
+          0.56,
+          -0.36,
+          -0.08,
+          -0.7,
+          0.15,
+          -0.66,
+          0.07,
+          0.52,
+          -0.51,
+          0.49,
+          0.53,
+          -0.06,
+          0.23,
+          -0.82,
+          0.21,
+          0.2
+        ],
+        "5077a1": [
+          -0.71,
+          -0.87,
+          -0.89,
+          -0.76,
+          -0.9,
+          -0.55,
+          -0.49,
+          -0.8,
+          -0.63,
+          -0.56,
+          -0.18,
+          0.0,
+          0.0,
+          -0.61,
+          -0.66,
+          -0.62,
+          -0.72,
+          -0.13,
+          -0.73,
+          -0.47,
+          -0.82,
+          0.51,
+          -0.11,
+          0.58,
+          0.3
+        ],
+        "use": "The scene computes a_p / (2 sqrt p) from its own point counts and asserts abs(value - row) < 0.006 at every good prime. Index 11 of the 37a1 row (p = 37) is the bad prime: skip it, draw no light for it. Correction of the dossier: the 5077a1 row has 20 negative values, 2 zeros and 3 positive ones (not 21 negative). Any count shown is computed with sum(v < 0), never typed."
+      }
+    },
+    {
+      "id": "data_lattices",
+      "kind": "Data (lattice vectors, rows; lengths and angles are real)",
+      "spec": {
+        "37a1": [
+          [
+            0.2261
+          ]
+        ],
+        "389a1": [
+          [
+            0.5718,
+            0.0
+          ],
+          [
+            -0.4695,
+            0.6828
+          ]
+        ],
+        "5077a1": [
+          [
+            1.1699,
+            0.0,
+            0.0
+          ],
+          [
+            -0.5931,
+            0.9237,
+            0.0
+          ],
+          [
+            -0.0341,
+            -0.7953,
+            0.5977
+          ]
+        ],
+        "11a3": "no vector; five torsion points O, (0,0), (0,-1), (1,0), (1,-1)",
+        "crystal_points": "n1*v1 + n2*v2 + n3*v3 for n_i in {-2,...,2}: 125 points. Its x-width in lattice units is W3 = 2*2*(1.1699 + 0.5931 + 0.0341), computed in the file.",
+        "note": "Cholesky rows of the canonical height pairing matrices, computed for this film. Within one act all lattices share one scale factor."
+      }
+    },
+    {
+      "id": "data_products",
+      "kind": "Data (BSD partial products, computed for this film)",
+      "spec": {
+        "x_grid": [
+          10,
+          30,
+          100,
+          300,
+          1000,
+          3000,
+          10000,
+          30000,
+          100000,
+          300000
+        ],
+        "11a3": [
+          5.95,
+          6.38,
+          6.49,
+          6.1,
+          5.73,
+          6.75,
+          6.24,
+          6.49,
+          6.12,
+          6.14
+        ],
+        "37a1": [
+          12.0,
+          20.14,
+          30.57,
+          46.48,
+          45.68,
+          60.29,
+          74.75,
+          89.79,
+          92.32,
+          100.31
+        ],
+        "389a1": [
+          16.71,
+          53.55,
+          151.43,
+          186.21,
+          328.63,
+          375.51,
+          637.89,
+          665.9,
+          827.97,
+          825.34
+        ],
+        "5077a1": [
+          20.0,
+          134.93,
+          435.74,
+          623.11,
+          1829.64,
+          2086.8,
+          3096.49,
+          5244.28,
+          6800.69,
+          9819.88
+        ],
+        "use": "Polylines through exactly these ten points per curve. The dips are real and stay. No fitted curve."
+      }
+    },
+    {
+      "id": "data_Lgraph",
+      "kind": "Data (L(E, 1 + t) on the real segment, computed for this film)",
+      "spec": {
+        "t_grid": "numpy.arange(-8, 17) / 10 (25 values, -0.8 to 1.6)",
+        "11a3": [
+          0.036,
+          0.0577,
+          0.0817,
+          0.1074,
+          0.1347,
+          0.1633,
+          0.1929,
+          0.2231,
+          0.2538,
+          0.2848,
+          0.3158,
+          0.3466,
+          0.377,
+          0.407,
+          0.4364,
+          0.4651,
+          0.4929,
+          0.52,
+          0.546,
+          0.5712,
+          0.5953,
+          0.6185,
+          0.6406,
+          0.6618,
+          0.6819
+        ],
+        "37a1": [
+          -0.0586,
+          -0.0768,
+          -0.0869,
+          -0.089,
+          -0.0836,
+          -0.0712,
+          -0.0526,
+          -0.0286,
+          0.0,
+          0.0323,
+          0.0676,
+          0.1051,
+          0.1441,
+          0.184,
+          0.2243,
+          0.2645,
+          0.3044,
+          0.3435,
+          0.3816,
+          0.4185,
+          0.4541,
+          0.4882,
+          0.5208,
+          0.5518,
+          0.5812
+        ],
+        "389a1": [
+          0.3417,
+          0.3374,
+          0.2831,
+          0.21,
+          0.1376,
+          0.077,
+          0.0333,
+          0.008,
+          0.0,
+          0.0071,
+          0.0267,
+          0.056,
+          0.0925,
+          0.1338,
+          0.1781,
+          0.2239,
+          0.2701,
+          0.3157,
+          0.3601,
+          0.4028,
+          0.4436,
+          0.4823,
+          0.5188,
+          0.553,
+          0.585
+        ],
+        "5077a1": [
+          -2.1155,
+          -1.5384,
+          -0.936,
+          -0.4921,
+          -0.2206,
+          -0.0797,
+          -0.0199,
+          -0.0021,
+          0.0,
+          0.0014,
+          0.0096,
+          0.0268,
+          0.0531,
+          0.0868,
+          0.1261,
+          0.1691,
+          0.2142,
+          0.26,
+          0.3056,
+          0.3503,
+          0.3934,
+          0.4346,
+          0.4738,
+          0.5109,
+          0.5457
+        ],
+        "window": "vertical window [LMIN, LMAX] = [-0.45, 0.75]; clip each curve to it (the coral curve leaves at the left). Smooth curve: set_points_smoothly through the 25 data points only; never extrapolate outside t in [-0.8, 1.6]. Real s only."
+      }
+    },
+    {
+      "id": "data_TL",
+      "kind": "Data (the paper's sum T_L over good primes, computed for this film)",
+      "spec": {
+        "L_grid": "numpy.arange(4, 27) / 2 (23 values, 2 to 13)",
+        "11a3": [
+          0.57,
+          0.584,
+          0.532,
+          0.524,
+          0.479,
+          0.453,
+          0.415,
+          0.398,
+          0.37,
+          0.353,
+          0.331,
+          0.317,
+          0.299,
+          0.289,
+          0.274,
+          0.262,
+          0.25,
+          0.241,
+          0.23,
+          0.223,
+          0.214,
+          0.207,
+          0.199
+        ],
+        "37a1": [
+          1.081,
+          1.08,
+          1.149,
+          1.147,
+          1.143,
+          1.143,
+          1.133,
+          1.128,
+          1.124,
+          1.111,
+          1.11,
+          1.102,
+          1.101,
+          1.096,
+          1.091,
+          1.09,
+          1.082,
+          1.083,
+          1.077,
+          1.076,
+          1.073,
+          1.07,
+          1.069
+        ],
+        "389a1": [
+          1.009,
+          1.256,
+          1.48,
+          1.585,
+          1.604,
+          1.633,
+          1.723,
+          1.749,
+          1.766,
+          1.775,
+          1.802,
+          1.829,
+          1.839,
+          1.834,
+          1.851,
+          1.868,
+          1.873,
+          1.879,
+          1.878,
+          1.89,
+          1.9,
+          1.9,
+          1.901
+        ],
+        "5077a1": [
+          1.23,
+          1.418,
+          1.649,
+          1.885,
+          2.033,
+          2.226,
+          2.288,
+          2.291,
+          2.342,
+          2.411,
+          2.477,
+          2.51,
+          2.538,
+          2.56,
+          2.579,
+          2.591,
+          2.629,
+          2.654,
+          2.67,
+          2.671,
+          2.684,
+          2.698,
+          2.712
+        ],
+        "use": "Needles and readouts. The last entry of each row (L = 13) is where the needle stops. Never derive T_L from S(T): T_L leaves out the bad prime."
+      }
+    },
+    {
+      "id": "data_S",
+      "kind": "Data (left side of Corollary 16.1 over all primes, computed for this film)",
+      "spec": {
+        "T_grid": "numpy.arange(4, 27) / 2 (23 values, 2 to 13)",
+        "11a3": [
+          1.14,
+          1.8,
+          2.26,
+          2.97,
+          3.48,
+          4.13,
+          4.62,
+          5.32,
+          5.85,
+          6.54,
+          7.06,
+          7.75,
+          8.28,
+          9.05,
+          9.57,
+          10.16,
+          10.74,
+          11.4,
+          11.94,
+          12.61,
+          13.19,
+          13.78,
+          14.36
+        ],
+        "37a1": [
+          2.16,
+          3.37,
+          5.17,
+          7.03,
+          9.18,
+          11.66,
+          14.29,
+          17.24,
+          20.47,
+          23.76,
+          27.52,
+          31.37,
+          35.65,
+          40.05,
+          44.72,
+          49.74,
+          54.69,
+          60.38,
+          65.88,
+          71.9,
+          78.09,
+          84.41,
+          91.25
+        ],
+        "389a1": [
+          2.02,
+          3.93,
+          6.66,
+          9.71,
+          12.83,
+          16.53,
+          21.54,
+          26.45,
+          31.79,
+          37.5,
+          44.12,
+          51.4,
+          58.82,
+          66.22,
+          74.92,
+          84.23,
+          93.59,
+          103.52,
+          113.56,
+          124.87,
+          136.68,
+          148.33,
+          160.49
+        ],
+        "5077a1": [
+          2.46,
+          4.43,
+          7.42,
+          11.55,
+          16.26,
+          22.53,
+          28.6,
+          34.66,
+          42.16,
+          50.93,
+          60.69,
+          70.6,
+          81.22,
+          92.46,
+          104.46,
+          116.9,
+          131.45,
+          146.28,
+          161.51,
+          176.63,
+          193.25,
+          210.76,
+          229.21
+        ],
+        "ghost": "ghost_r(T) = (r/2)*T**2 + (numpy.log(2*numpy.pi/numpy.sqrt(N)) + numpy.euler_gamma)*T with N = 11, 37, 389, 5077 and r = 0, 1, 2, 3. Remainder = S - ghost on the grid; its overall minimum and maximum are computed in the file (about -1.5 and 0.5) and formatted with one decimal."
+      }
+    },
+    {
+      "id": "a1_curve",
+      "kind": "VGroup of 2 VMobjects (oval, branch) + glow copies + faint axes + mirror line",
+      "spec": "The real picture of 37a1. Map curve coordinates to the station: w(x, y) = C + 0.95*(x - 0.4, y + 0.5, 0), lifted to z = 0.05. Roots of 4x^3 - 4x + 1 by numpy.roots, sorted: x1 < x2 < x3 (about -1.107, 0.270, 0.838). Oval: x in [x1, x2], sampled x = x1 + (x2 - x1)*(1 - cos(pi*u))/2, u in 60 steps; upper half y = (-1 + sqrt(max(1 + 4(x^3 - x), 0)))/2, then the lower half reversed; closed, set_points_smoothly. Branch: x = x3 + (2.4 - x3)*u^2, 60 steps, lower half reversed then upper half, one open VMobject. Stroke #35d6e6 width 9; two glow copies (width 20 opacity 0.18, width 34 opacity 0.07); a mirrored 'reflection' copy at opacity 0.12 shifted by (0.06, -0.06). The two ends of the branch fade (last 8% at opacity 0.3): the point O is indicated, not drawn. Axes: two thin lines through curve (0, 0) with integer ticks x = -1..2, y = -3..2 (stroke #b0aea5, opacity 0.25). Mirror line: DashedLine along curve y = -1/2 from x = -1.6 to 2.5, #b0aea5 opacity 0.4, tiny tag 'mirror: y = -1/2' (font 16)."
+    },
+    {
+      "id": "a1_eq_card",
+      "kind": "MathTex on card_plate (f01_curve_37a1)",
+      "spec": {
+        "latex_parts": [
+          "y^2",
+          "+",
+          "y",
+          "=",
+          "x^3",
+          "-",
+          "x"
+        ],
+        "style": "whole formula #35d6e6; plate fixed in frame at the top LEFT (frame (-4.2, 3.1)), small header '37a1 (table curve, LMFDB)' in #b0aea5"
+      }
+    },
+    {
+      "id": "a1_multiples",
+      "kind": "Data + VGroup of sparks and tags",
+      "spec": "Compute P..8P with fractions.Fraction on y^2 + y = x^3 - x: doubling slope (3x^2 - 1)/(2y + 1), chord slope (y2 - y1)/(x2 - x1), third point x3 = s^2 - x1 - x2, y3 = y1 + s(x3 - x1), then mirror (x, y) -> (x, -1 - y). Build nP as (n-1)P + P. Assert the list equals [(0,0), (1,0), (-1,-1), (2,-3), (1/4,-5/8), (6,14), (-5/9,8/27), (21/25,-69/125)]. Spark = Dot radius 0.09 colour #ffe9b0 with two glow Dots (radius 0.2 opacity 0.25, radius 0.34 opacity 0.1) at w(x, y), z = 0.08. Tag = MathTex built from the Fractions, e.g. '2P = (1,\\ 0)', '5P = \\left(\\tfrac{1}{4},\\ -\\tfrac{5}{8}\\right)', '7P = \\left(-\\tfrac{5}{9},\\ \\tfrac{8}{27}\\right)', '8P = \\left(\\tfrac{21}{25},\\ -\\tfrac{69}{125}\\right)'; large state: height 0.42, #ffe9b0; small state: height 0.24, #b0aea5. Tags lie on the floor next to their sparks, pushed away from the curve (P: up-left; 2P: right; 3P: left; 4P: right; 5P: below-right into the gap between oval and branch; 7P: above-left; 8P: right-below) so no two overlap. 6P = (6, 14) is NOT drawn as a spark on frame: see a1_arrow_6P."
+    },
+    {
+      "id": "a1_spark_P",
+      "kind": "Dot + glow (the carried object)",
+      "spec": "The spark of P = (0, 0) from a1_multiples with tag 'P = (0,\\ 0)'. It pulses for the whole act (updater: glow radius scale 1 + 0.15 sin(2.5 t))."
+    },
+    {
+      "id": "a1_beam_tangent",
+      "kind": "Line + glow + Dot + short Line",
+      "spec": "The tangent at P: slope computed as (3*0 - 1)/(2*0 + 1) = -1, the line y = -x. Beam = Line from w(-1.3, 1.3) to w(1.9, -1.9), stroke #faf9f5 width 6, glow copy width 16 opacity 0.2, z = 0.1. Third point (1, -1) computed from the formulas: gray Dot (#b0aea5, radius 0.07). Drop = Line from w(1, -1) to w(1, 0), stroke #ffe9b0 width 7 with glow: the mirror step across y = -1/2."
+    },
+    {
+      "id": "a1_beam_chord",
+      "kind": "Line + glow + Dot + short Line",
+      "spec": "The chord through P and 2P: the line y = 0. Beam from w(-1.6, 0) to w(2.4, 0), same style as a1_beam_tangent. Third point (-1, 0): gray Dot. Drop from w(-1, 0) to w(-1, -1) in #ffe9b0."
+    },
+    {
+      "id": "a1_arrow_6P",
+      "kind": "Arrow + MathTex tag",
+      "spec": "6P = (6, 14) is beyond the frame. An Arrow of light (#ffe9b0, stroke 6, glow) along the upper branch from w(2.0, y_up(2.0)) to w(2.35, y_up(2.35)), y_up computed from the curve formula, pointing outward, with the tag MathTex '6P = (6,\\ 14)' and under it Text 'off frame' (font 16, #b0aea5). No coordinate is moved."
+    },
+    {
+      "id": "a2_spark_P",
+      "kind": "Dot + glow",
+      "spec": "White-gold spark #ffe9b0 (radius 0.1, two glow layers) at the station centre C, z = 0.08, re-created as the carried object. Pulses."
+    },
+    {
+      "id": "a2_scale",
+      "kind": "Data (one common scale)",
+      "spec": "S = 4.0 / W3 with W3 from data_lattices (about 0.556). All four lattices of act 2 use this S, so lengths and angles are true relative to each other."
+    },
+    {
+      "id": "a2_space_tag",
+      "kind": "Text (world, small)",
+      "spec": "'height space (abstract): E(Q) \u2297 R', font 18, #b0aea5, flat on the floor at C + (-4.6, 3.3)."
+    },
+    {
+      "id": "a2_beads",
+      "kind": "VGroup of 25 Dots + thin axis line",
+      "spec": "Rank 1, 37a1. Beads at C + (-4.2, n * 0.2261 * S, 0.05) for n = -12..12: Dot radius 0.05, #35d6e6, glow Dot radius 0.11 opacity 0.2; the bead n = 0 is white-gold #ffe9b0, slightly larger. A thin cyan line (opacity 0.3) through them. One basis arrow from bead 0 to bead 1 (thick, cyan, short tip). Tag under the row at C + (-4.2, -2.2): '37a1 \u00b7 rank 1' (font 18, cyan)."
+    },
+    {
+      "id": "a2_rank0",
+      "kind": "VGroup of 5 Dots -> 1 Dot",
+      "spec": "Rank 0, 11a3. Five silver-blue (#c8d4e6) sparks start on a small ring of radius 0.5 around C + (-5.9, 0) (the five torsion points: schematic positions) and collapse into ONE Dot (radius 0.09, glow) at C + (-5.9, 0, 0.05) with a light pool (Circle radius 0.5, fill #c8d4e6 opacity 0.06). Tag at C + (-5.9, -2.2): '11a3 \u00b7 rank 0'."
+    },
+    {
+      "id": "a2_grid2",
+      "kind": "VGroup of 49 Dots + 2 Arrows",
+      "spec": "Rank 2, 389a1. Points C + (-1.2, 0, 0.05) + S*(n1*v1 + n2*v2), n_i in -3..3, with v1, v2 from data_lattices. Dot radius 0.06, #f0c64a, glow on the origin and the two basis points only. Thin grid lines along both directions (opacity 0.2). Two thick basis Arrows from the origin (stroke 6, #f0c64a, buff 0). Light pool under it. Tag at C + (-1.2, -2.2): '389a1 \u00b7 rank 2'."
+    },
+    {
+      "id": "a2_crystal",
+      "kind": "VGroup of 125 Dot3D + 3 Arrow3D (heavy: build once)",
+      "spec": "Rank 3, 5077a1. Points C + (3.6, 0, 1.0) + S*(n1*v1 + n2*v2 + n3*v3), n_i in -2..2. Dot3D radius 0.06, resolution (6, 6), colour #d97757; group the dots in 5 layer VGroups by n3. The origin dot is white-gold #ffe9b0, radius 0.09. Three thick basis arrows from the origin to S*v1, S*v2, S*v3 (Arrow3D or Line3D with thickness 0.035, colour #ffb59c). Faint bonds: Lines along the v3 direction only (opacity 0.15), so depth reads. Light pool on the floor under it (Circle radius 2.2, fill #d97757 opacity 0.07). Tag at C + (3.6, -2.2, 0): '5077a1 \u00b7 rank 3'. Never rebuilt within the act."
+    },
+    {
+      "id": "a2_card_mw",
+      "kind": "MathTex on card_plate (f03_mordell_weil) + counter",
+      "spec": {
+        "latex_parts": [
+          "E(\\mathbb{Q})",
+          "\\simeq",
+          "E(\\mathbb{Q})_{\\mathrm{tors}}",
+          "\\oplus",
+          "\\mathbb{Z}",
+          "^{r_{\\mathrm{alg}}}"
+        ],
+        "style": "parts 0 and 2 #ffe9b0, part 4 #9fb37a, parts 1 and 3 #faf9f5, part 5 (the exponent) #faf9f5 until a lattice colours it. At the right end of the same plate a counter: Text 'rank' (font 20, #b0aea5) and an Integer (font 40) that takes the lattice colour: 0, 1, 2, 3. Header: 'Mordell\u2013Weil (known before the paper)'."
+      }
+    },
+    {
+      "id": "a3_curve_ghost",
+      "kind": "VGroup (same construction as the act 1 curve)",
+      "spec": "The real curve 37a1 re-created as the carried object: same formulas as in act 1 (roots by numpy.roots, y = (-1 \u00b1 sqrt(1 + 4(x^3 - x)))/2), map w(x, y) = C + 0.95*(x - 0.4, y + 0.5, 0), stroke #35d6e6 width 9 with one glow copy, opacity 0.35 under the headline, then 1.0."
+    },
+    {
+      "id": "a3_grid7",
+      "kind": "VGroup: 49 dim Dots + 14 grid-line VMobjects + ticks",
+      "spec": "The 7 by 7 grid for p = 7. Cell 0.8. Flat position of (x, y): F(x, y) = C + ((x - 3)*0.8, (y - 3)*0.8 + 0.2, 0.03). 49 dim Dots (radius 0.04, #b0aea5 opacity 0.35). 14 grid lines: for each x in 0..6 the line y -> F(x, y) for y in [0, 7] and for each y the line x -> F(x, y) for x in [0, 7], each a VMobject with 29 sample points (stroke #6a9bcc opacity 0.25 width 2). Ticks 0..6 along the bottom and left edges (font 16, #b0aea5). Torus position of (x, y): G(x, y) = C + ((2.0 + 0.9 cos(2\u03c0y/7)) cos(2\u03c0x/7), (2.0 + 0.9 cos(2\u03c0y/7)) sin(2\u03c0x/7), 1.6 + 0.9 sin(2\u03c0y/7)). Each grid line has a torus twin sampled with the same 29 parameters through G (they are closed circles there)."
+    },
+    {
+      "id": "a3_sparks7",
+      "kind": "VGroup of 8 Dots + glow",
+      "spec": "The affine solutions of y^2 + y = x^3 - x modulo 7 from a double loop over x, y in range(7) (data_curves helper). Assert len == 8 and len + 1 == 9 == check_counts_37a1 at p = 7. Each a cyan (#35d6e6) Dot radius 0.11 with glow (radius 0.24, opacity 0.25) at F(x, y), z = 0.08. In the torus beat each moves to G(x, y)."
+    },
+    {
+      "id": "a3_O",
+      "kind": "Dot + tag",
+      "spec": "The point O: neutral white (#faf9f5) spark with glow at C + (0, 3.45, 0.08) above the top edge of the grid, tag 'O' (font 22) and tiny note 'the point at infinity' (font 14, #b0aea5). In the torus beat it hovers at C + (0, 0, 3.3) above the torus, not on it."
+    },
+    {
+      "id": "a3_walker",
+      "kind": "Dot",
+      "spec": "A small white Dot (radius 0.07) that walks along the row y = 5 from F(4, 5) to F(6, 5), fades out as it passes the right edge and fades in at F(0, 5), ending at F(1, 5): the grid wraps around."
+    },
+    {
+      "id": "a3_counter",
+      "kind": "Integer (world, large)",
+      "spec": "Integer, font 72, #35d6e6, at C + (5.4, 0.2, 0), with a small label under it 'points' (font 18, #b0aea5). Its values come from the loop: it ticks 1..8 as the sparks flash in turn, then 9 on O. Never typed."
+    },
+    {
+      "id": "a3_card_ap",
+      "kind": "MathTex on card_plate (f05_ap_definition)",
+      "spec": {
+        "latex_parts": [
+          "a_p",
+          "=",
+          "p",
+          "+",
+          "1",
+          "-",
+          "\\#E(\\mathbb{F}_p)"
+        ],
+        "style": "part 0 #6a9bcc, part 2 #6a9bcc, part 6 #35d6e6, the rest #faf9f5. Header: 'at a good prime p'."
+      }
+    },
+    {
+      "id": "a3_card_a7",
+      "kind": "MathTex on card_plate (f06_ap_instance_p7)",
+      "spec": {
+        "latex_parts": [
+          "a_7",
+          "=",
+          "7",
+          "+",
+          "1",
+          "-",
+          "9",
+          "=",
+          "-1"
+        ],
+        "style": "The strings for parts 0, 2, 6, 8 are built in the file: p = 7, n = computed count, a = p + 1 - n; parts = [f'a_{p}', '=', str(p), '+', '1', '-', str(n), '=', str(a)]. Assert n == 9 and a == -1. Part 6 #35d6e6, parts 0, 2 and 8 #6a9bcc, part 8 with a glow copy."
+      }
+    },
+    {
+      "id": "a3_torus",
+      "kind": "Surface + reuse of a3_grid7 lines and a3_sparks7",
+      "spec": "A real 3D torus: Surface(lambda u, v: G(7u/(2\u03c0), 7v/(2\u03c0))) with u, v in [0, 2\u03c0], resolution (28, 14), fill #1b1f4a opacity 0.35, checkerboard off, stroke #6a9bcc opacity 0.25 width 0.5. Major radius 2.0, minor radius 0.9, centre C + (0, 0, 1.6). The 14 grid lines Transform from their flat samples to their torus twins and the 8 sparks move from F to G in the same play; the Surface fades in during the last third. Honest label lives in the caption: a picture of the grid Z/7 x Z/7 with edges glued, not the group of E."
+    },
+    {
+      "id": "a3_wall",
+      "kind": "VGroup of 8 tiles",
+      "spec": "Primes [2, 3, 5, 7, 11, 13, 17, 19]. Tile = Square of side 2.2 (fill #14161f opacity 0.7, stroke #6a9bcc opacity 0.5 width 1.5) with the solutions modulo p as cyan Dots at ((x + 0.5)/p - 0.5)*2.0, ((y + 0.5)/p - 0.5)*2.0 inside it (radius min(0.09, 0.7/p)), computed by the double loop; no per-cell background dots. O as a tiny white Dot just above the tile's top edge. Under each tile a tag built from the computed count: MathTex f'p = {p}' in #6a9bcc and Text f'{n} points' in #35d6e6 (font 18). Tile centres: x = -4.8, -1.6, 1.6, 4.8; rows y = 1.55 (p = 2, 3, 5, 7) and y = -1.45 (p = 11, 13, 17, 19), relative to C. Assert the eight counts equal [5, 7, 8, 9, 17, 16, 18, 20]."
+    },
+    {
+      "id": "a3_band",
+      "kind": "VGroup: glass band + lights",
+      "spec": "The Hasse band. Rectangle 12 wide, 4.4 tall, centred C + (0, -0.45, 0.02), fill #a8c4e6 opacity 0.07, edges at value +1 (top) and -1 (bottom) as bright lines (#faf9f5 opacity 0.7, width 3) tagged '1' and '\u22121' at the left; faint zero line. Value v maps to y = -0.45 + 2.2 v. Lights: for the 25 primes below 100 in order, slot x = -5.6 + 11.2*i/24. Cyan lights for 37a1 (24 lights: p = 37 is the bad prime and is omitted, its slot left empty with a tiny gray tag '37: bad prime') and coral lights (#d97757) for 5077a1 (25 lights), each a Dot radius 0.08 with glow, the coral one offset by +0.12 in x. Values computed as a_p / (2 sqrt p) from the scene's point counts (double loop, p up to 97) and asserted against data_hasse_check. Lights twinkle (opacity updater). Small tag at the right end: 'cyan: 37a1 (rank 1) \u00b7 coral: 5077a1 (rank 3) \u00b7 computed for this film' (font 14)."
+    },
+    {
+      "id": "a3_card_hasse",
+      "kind": "MathTex on card_plate (f07_hasse)",
+      "spec": {
+        "latex_parts": [
+          "|a_p|",
+          "\\le",
+          "2\\sqrt{p}"
+        ],
+        "style": "part 0 #6a9bcc, part 2 #9fb37a with its p glyph #6a9bcc if addressable, header 'Hasse (known before the paper)'."
+      }
+    },
+    {
+      "id": "a4_prime_lights",
+      "kind": "VGroup of 25 Dots",
+      "spec": "The carried object: prime lights on a logarithmic axis. Primes below 100; x = -6 + 12*log(p)/log(100), y = -2.85 relative to C, z = 0.05. Dot radius 0.07, #6a9bcc, glow. Thin axis line under them. Tiny tags for 2, 3, 5, 7, 11 (font 14)."
+    },
+    {
+      "id": "a4_plot",
+      "kind": "VGroup: axes + 4 polylines + end tags",
+      "spec": "The experiment, flat on the floor. Box 12 wide by 4.2 tall centred C + (0, -0.4): x = -6 + 12*(log x - log 10)/(log 300000 - log 10); y = -2.5 + 4.2*(log v - log 4)/(log 12000 - log 4). Thin gray axes with tags 'log x' (right end) and 'product (log scale)' (left, font 14). Four polylines (VMobject.set_points_as_corners, NOT smoothed) through exactly the ten values per curve of data_products, stroke width 7 in the four curve colours with a glow copy (width 16, opacity 0.18) and a Dot at each data point. End tags at the right ends, formatted from the arrays' last entries with two decimals (6.14, 100.31, 825.34, 9819.88), in the curve colours (font 18), each with its curve name. Tiny tag bottom left: 'computed for this film'."
+    },
+    {
+      "id": "a4_f08",
+      "kind": "MathTex in WORLD space on a floor plate (f08_bsd_product)",
+      "spec": {
+        "latex_parts": [
+          "\\prod_{p \\le x,\\ p \\nmid N}",
+          "\\frac{\\#E(\\mathbb{F}_p)}{p}",
+          "\\sim",
+          "C",
+          "(\\log x)",
+          "^{r_{\\mathrm{alg}}}",
+          "\\quad (C > 0)"
+        ],
+        "style": "Flat on the floor at C + (0, 2.85, 0.04), scaled to width 8. Floor plate: RoundedRectangle fill #14161f opacity 0.8 with a thin bright edge, in world space. Heading on the same plate above the formula, Text font 18 #b0aea5: 'conjectured from experiment (Birch and Swinnerton-Dyer)'. Part 0 #6a9bcc, part 1 #6a9bcc, parts 3 and 6 #b0aea5, part 5 #faf9f5 (it flickers through the curve colours in the zoom). Not fixed in frame: it is zoomed."
+      }
+    },
+    {
+      "id": "a4_f09",
+      "kind": "MathTex in WORLD space on the same floor plate (f09_euler_product)",
+      "spec": {
+        "latex_parts": [
+          "L(E, s)",
+          "=",
+          "\\prod_{p \\nmid N}",
+          "\\left(1 - a_p p^{-s} + p^{1-2s}\\right)^{-1}",
+          "\\prod_{p \\mid N}",
+          "\\left(1 - a_p p^{-s}\\right)^{-1}"
+        ],
+        "style": "At C + (0, 2.85, 0.04), scaled to width 11. All parts #6a9bcc except '=' #faf9f5; part 3 has a glow copy when lit. Tiny heading: 'for Re s > 3/2'. It replaces a4_f08 by FadeOut/FadeIn (not TransformMatchingTex)."
+      }
+    },
+    {
+      "id": "a4_f10",
+      "kind": "MathTex in WORLD space on the same floor plate (f10_factor_at_one)",
+      "spec": {
+        "latex_parts": [
+          "1",
+          "-",
+          "a_p/p",
+          "+",
+          "1/p",
+          "=",
+          "\\#E(\\mathbb{F}_p)/p"
+        ],
+        "style": "At C + (0, 2.85, 0.04), scaled to width 7. Parts 0 to 4 #6a9bcc, part 6 #35d6e6 with a glow copy. Tiny heading: 'the reciprocal factor at s = 1'. Made by ReplacementTransform of a copy of a4_f09[3] into this line while the rest of a4_f09 fades."
+      }
+    },
+    {
+      "id": "a4_threads",
+      "kind": "VGroup of 25 Lines",
+      "spec": "Thin threads of light (stroke #6a9bcc, width 1.5, opacity 0.35) from each prime light up to the bottom edge of a4_f09[3]. Created by LaggedStart, then faded."
+    },
+    {
+      "id": "a4_Lplane",
+      "kind": "VGroup: glass plane + axes + 4 curves + legend (stands up and folds down)",
+      "spec": "Build FLAT on the floor first: box x in [-5.5, 5.5], y in [-2.5, 2.0] relative to C. t maps to x = -5.5 + 11*(t + 0.8)/2.4; L-value maps to y = -2.5 + 4.5*(v - LMIN)/(LMAX - LMIN) with the window of data_Lgraph. Glass: Rectangle fill #a8c4e6 opacity 0.06 with a bright rim. Zero line (gray, width 2) and the vertical thread at s = 1 (t = 0; #faf9f5 width 3 with glow), tag 's = 1' at its foot, tag 'real s only \u00b7 computed for this film' at the lower right corner (font 14). Four curves through the 25 data values each, clipped to the window, stroke width 8 in the curve colours with a glow copy. Legend (world space, on the plane, in the empty region below zero and right of s = 1): four rows centred at t = 0.38, values v = -0.115, -0.185, -0.255, -0.325, text height 0.16: 'order 0 \u00b7 L(E,1) = ' + f'{row11a3[8]:.4f}' (silver-blue), 'order 1' (cyan), 'order 2' (gold), 'order 3' (coral); rows start hidden. STAND UP: group.rotate(PI/2, axis=RIGHT, about_point=C + (0, -2.5, 0)), so it stands in the vertical plane y = -2.5 with height 4.5. Do this before adding it; the fold-down in the return beat is Rotate(group, -PI/2, axis=RIGHT, about_point=C + (0, -2.5, 0)). Contact point for the zoom: K = the standing position of (t = 0, v = 0.1)."
+    },
+    {
+      "id": "a4_card_ran",
+      "kind": "MathTex on card_plate (f11_analytic_rank)",
+      "spec": {
+        "latex_parts": [
+          "r_{\\mathrm{an}}",
+          "=",
+          "\\mathrm{ord}_{s=1}",
+          "L(E, s)"
+        ],
+        "style": "part 0 #faf9f5, part 2 #faf9f5 with glow, part 3 #6a9bcc. Header: 'the analytic rank'."
+      }
+    },
+    {
+      "id": "a4_card_conj",
+      "kind": "MathTex on card_plate (f12_rank_conjecture)",
+      "spec": {
+        "latex_parts": [
+          "r_{\\mathrm{alg}}",
+          "=",
+          "r_{\\mathrm{an}}"
+        ],
+        "style": "part 0 #ffe9b0, part 1 #faf9f5, part 2 #6a9bcc; font size 56. Header: 'rank conjecture (Birch and Swinnerton-Dyer)'. It replaces a4_card_ran."
+      }
+    },
+    {
+      "id": "a5_prime_lights",
+      "kind": "VGroup of Dots",
+      "spec": "The carried object. Scale k = 1.2 world units per unit of u; origin u = 0 at x = 0. Good primes of 37a1 below e^4.5 (all primes up to 89 except 37): Dot radius 0.07, #6a9bcc, glow, at C + (k*log p, -2.6, 0.05). Thin axis line from x = 0 to 5.5 with tag 'u = log p' (font 14)."
+    },
+    {
+      "id": "a5_f13",
+      "kind": "MathTex in WORLD space on a floor plate (f13_TL)",
+      "spec": {
+        "latex_parts": [
+          "T_L",
+          ":=",
+          "-\\frac{2}{L^2}",
+          "\\sum_{p \\nmid N,\\ j \\ge 1,\\ p^j < e^L}",
+          "(L - j \\log p)",
+          "\\,\\frac{A(p^j) \\log p}{p^j}",
+          "=",
+          "r_{\\mathrm{an}}",
+          "+",
+          "O_E(L^{-1})"
+        ],
+        "style": "Flat on the floor at C + (0, 1.2, 0.04), scaled to width 12.5, on a floor glass plate with a thin bright edge and the small heading 'the paper's sum (section 1.3.1)'. Colours: part 0 #a8e6a1; part 2 #b0aea5; part 3 #6a9bcc; part 4 #a8e6a1 (the weight); part 5 #6a9bcc, with its first five glyphs 'A(p^j)' pulsing between #ff8c1a and #9a6bff (address a5_f13[5][0:5]; guard: if the part has fewer than 12 glyphs, pulse the whole part instead); part 7 #faf9f5; part 9 #b0aea5. Not fixed in frame: it is zoomed. The subscript is not edited."
+      }
+    },
+    {
+      "id": "a5_card_tri",
+      "kind": "MathTex on card_plate (f14_triangle_weight)",
+      "spec": {
+        "latex_parts": [
+          "|I \\cap (I - u)|",
+          "=",
+          "\\int_I 1_I(x + u)\\, dx",
+          "=",
+          "(L - |u|)_+"
+        ],
+        "style": "parts 0, 2, 4 #a8e6a1, the equals signs #faf9f5. Header: 'the triangular weight'."
+      }
+    },
+    {
+      "id": "a5_bar_I",
+      "kind": "Line (thick) + glow + ghost + overlap",
+      "spec": "L = 4.5 for the whole act (so e^L is about 90). Bar I: Line on the floor from C + (-2.7, -2.75, 0.06) to C + (2.7, -2.75, 0.06) (length k*L = 5.4), stroke #a8e6a1 width 12, glow copy width 26 opacity 0.2, tag 'I, length L' (font 16). Ghost: a translucent copy (stroke #faf9f5 opacity 0.35, width 12) at z = 0.12, shifted by k*u in x, driven by ValueTracker u. Overlap: a bright Line (stroke #d8ffd0 width 14, glow) redrawn by always_redraw over the common part [max(-2.7, -2.7 + k u), min(2.7, 2.7 + k u)], absent when |u| >= L."
+    },
+    {
+      "id": "a5_tri_plane",
+      "kind": "VGroup: upright glass plane with axis, traced triangle, dot (stands up and folds down)",
+      "spec": "Build FLAT first in the box x in [-5.4, 6.6], y in [-2.0, 3.4] relative to C; base line y = -2.0. Horizontal axis u from -L to L at x = k*u (k = 1.2), ticks at -L, 0, L. Vertical scale equals the horizontal scale: height of the weight w is k*w above the base, so the apex is k*L = 5.4 high (the lifted overlap bar then fits the triangle exactly). Glass: Polygon/Rectangle fill #a8e6a1 opacity 0.04, bright rim. Triangle: Polygon through (-k L, 0), (0, k L), (k L, 0) above the base, fill #a8e6a1 opacity 0.16, stroke #a8e6a1 width 6 with glow; it is revealed by the moving dot (TracedPath or Create in step with u). Dot: radius 0.1, #d8ffd0, at (k u, k*max(L - |u|, 0)) above the base, driven by the same ValueTracker u. STAND UP by group.rotate(PI/2, axis=RIGHT, about_point=C + (0, -2.0, 0)): it stands in the vertical plane y = -2.0. Fold-down in the return beat: Rotate by -PI/2 about the same line. a5_posts, a5_ladder, a5_columns and a5_vessel are children of this plane (built in the same flat coordinates before the stand-up), so they fold with it."
+    },
+    {
+      "id": "a5_posts",
+      "kind": "VGroup of 4 Lines + tags (children of a5_tri_plane)",
+      "spec": "For (p, j) in [(2, 1), (3, 1), (2, 2), (5, 1)]: u = j*numpy.log(p); a post = Line from the base at x = k u up to height k*(L - u), stroke #a8e6a1 width 7 with glow; a prime light (#6a9bcc Dot) at its foot with tag str(p**j) (font 16). All positions computed with numpy; no typed decimals."
+    },
+    {
+      "id": "a5_ladder",
+      "kind": "VGroup of 3 Dots + tags (children of a5_tri_plane)",
+      "spec": "The light of p = 2 splits into three lights at u = log 2, 2 log 2, 3 log 2 on the base (equal spacing), tagged 2, 4, 8, joined by a thin arc of light."
+    },
+    {
+      "id": "a5_card_Ap2",
+      "kind": "MathTex on card_plate (f15_A_p_squared)",
+      "spec": {
+        "latex_parts": [
+          "A(p^2)",
+          "=",
+          "a_p^2",
+          "-",
+          "2p"
+        ],
+        "style": "all #6a9bcc except '=' and '-' #faf9f5. Header: 'one count per prime fixes all its powers'. It replaces a5_card_tri."
+      }
+    },
+    {
+      "id": "a5_columns",
+      "kind": "VGroup of Rectangles (children of a5_tri_plane)",
+      "spec": "Curve 37a1, L = 4.5. For every good prime p (p != 37) and j >= 1 with p**j < numpy.exp(L): a_p from the double-loop count (primes up to 89), A from the recurrence of data_curves. Assert A(2)=-2, A(4)=0, A(8)=4, A(9)=3, A(25)=-6, A(49)=-13. Raw height h = |A|*log(p)/p**j; scale c = 1.5 / max(h). Column = Rectangle of width 0.07 standing on the base at x = k*j*log(p), height c*h, fill and stroke #9a6bff if A < 0, #ff8c1a if A > 0, with a glow copy; if A == 0 a stub of height 0.05 in #b0aea5 at 40% opacity. Weighted state (for the pour): height c*h*(L - u)/L, which always lies under the hypotenuse. Sort by u."
+    },
+    {
+      "id": "a5_vessel",
+      "kind": "VGroup: glass outline + level + readout (child of a5_tri_plane)",
+      "spec": "A glass vessel drawn in the same plane at the right end: Rectangle outline 0.7 wide, 2.6 tall, base on the base line, centred at x = 6.15 (stroke #a8e6a1 width 3, fill opacity 0.05). Partial sums in order of u: s_n = -(2/L**2) * sum over the first n prime powers of (L - u)*A*log(p)/p**j. Assert abs(s_final - data_TL['37a1'][5]) < 0.003 (the data value at L = 4.5 is 1.143). Level = filled Rectangle #a8e6a1 opacity 0.55 of height 2.4*s_n/max(s), driven by a ValueTracker through the partial sums (it rises on violet drops and falls a little on orange ones). Readout above the vessel: MathTex 'T_L' and DecimalNumber (3 places) showing the running s_n, ending on the computed final value; tiny tag 'L = 4.5 \u00b7 37a1 \u00b7 computed for this film'."
+    },
+    {
+      "id": "a6_triangle_ghost",
+      "kind": "Polygon",
+      "spec": "The carried object: the pale green triangle flat on the floor, vertices C + (-5, -1.6), C + (0, 2.2), C + (5, -1.6), fill #a8e6a1 opacity 0.12, stroke #a8e6a1 width 5 at opacity 0.3. Fades out when the weight of a6_f17 turns green."
+    },
+    {
+      "id": "a6_f17",
+      "kind": "MathTex in WORLD space on a floor plate (f17_corollary_16_1)",
+      "spec": {
+        "latex_parts": [
+          "-",
+          "\\sum_{p^j < e^T}",
+          "\\frac{A(p^j) \\log p}{p^j}",
+          "(T - j \\log p)",
+          "=",
+          "\\frac{r_{\\mathrm{alg}}}{2}",
+          "T^2",
+          "+",
+          "\\left(\\log \\frac{2\\pi}{\\sqrt{N_E}} + \\gamma_{\\mathrm{Euler}}\\right)",
+          "T",
+          "+",
+          "O_E(1)"
+        ],
+        "style": "Flat on the floor at C + (0, 0.3, 0.04), scaled to width 12.8, on a floor glass plate with a thin bright edge and the small heading 'Corollary 16.1, as the paper states it' (font 18, #b0aea5) above the formula. Colours: parts 1 and 2 #6a9bcc; part 3 #a8e6a1; part 5 #faf9f5 (neutral before the dive); parts 6, 9 #faf9f5; parts 8 and 11 #b0aea5. Address parts by index only (two '+', two parts with T). DIVE TARGET: the glyph r of part 5. Find it robustly: among the submobjects of a6_f17[5] whose centre lies above the centre of the part (the numerator), take the leftmost; call it R. The numerator group (r with its subscript a, l, g) = all numerator glyphs; they recolour together. Glow: two stroke copies of the numerator (width 6 opacity 0.35, width 14 opacity 0.12) that recolour with it. Not fixed in frame."
+      }
+    },
+    {
+      "id": "a6_stamps",
+      "kind": "VGroup of 4 small world-space labels",
+      "spec": "For (name, rank, colour) in data_curves order: MathTex f'r = {rank}' (height 0.3) with Text name (font 14, #b0aea5) to its right, in the curve colour, placed at R.get_center() + UP*0.62 in world space (above the fraction, where nothing else is). Each replaces the last. The numerals come from the rank list."
+    },
+    {
+      "id": "a6_crystal",
+      "kind": "VGroup of 125 Dot3D + 3 arrows (heavy: build once)",
+      "spec": "The rank 3 crystal of 5077a1 again, from data_lattices: points C + (-4.4, -0.3, 1.25) + S6*(n1 v1 + n2 v2 + n3 v3), n_i in -2..2, S6 = 3.4 / W3. Dot3D radius 0.055, resolution (6, 6), #d97757; origin dot #ffe9b0; three thick basis arrows (#ffb59c); light pool on the floor. Built before the tilt at opacity 0 and faded in during it."
+    },
+    {
+      "id": "a6_sum_plane",
+      "kind": "VGroup: glass plane + 4 curves + 4 ghosts + labels + remainder tag (stands up, folds down)",
+      "spec": "Build FLAT in the box x in [-1.4, 6.3], y in [-1.2, 2.6] relative to C; base y = -1.2. T maps to x = -1.4 + 7.0*(T - 0)/13 (origin T = 0 at x = -1.4); value maps to height 3.7*v/max(S) with max(S) taken from data_S (the coral value at T = 13). Glass rectangle with bright rim; axis tags 'T' and 'S(T)' (font 14). Four curves through the 23 data values each (set_points_smoothly), stroke width 8 in the curve colours with glow copies, drawn from T = 2. Four ghosts: ghost_r(T) from data_S sampled on the same grid, DashedVMobject, same colour at opacity 0.45, width 2. Leading-term labels at the right ends (f19 instances, built from the rank): 11a3: MathTex ['0']; 37a1: ['\\frac{1}{2}', 'T^2']; 389a1: ['T^2']; 5077a1: ['\\frac{3}{2}', 'T^2'], each in its curve colour, height about 0.34, with a tiny gray 'bend' tag over the column. Remainder tag (font 14, #b0aea5) at the upper left of the plane: f'remainder between {min:.1f} and {max:.1f} on this grid \u00b7 computed for this film', min and max computed from S - ghost over all four curves. STAND UP: rotate(PI/2, axis=RIGHT, about_point=C + (0, -1.2, 0)). Fold-down: Rotate by -PI/2 about the same line."
+    },
+    {
+      "id": "a6_dials",
+      "kind": "VGroup of 4 dials (stand up, fold down)",
+      "spec": "Build FLAT, base y = -2.8 relative to C, centres x = -0.6, 1.4, 3.4, 5.4, radius 0.75. Dial = semicircular Arc above the base (stroke in the curve colour, width 5), scale from -0.2 to 3.2: angle(v) = PI*(1 - (v + 0.2)/3.4). Ticks at 0, 1, 2, 3 (small numerals, font 12); the curve's own rank tick is a bright long tick with the tiny tag 'stated limit' (font 11, #b0aea5). Needle: Line from the hub to radius 0.68 at angle(v), #faf9f5 width 4 with glow, driven by a ValueTracker i in [0, 22] through numpy.interp over the T_L row of data_TL. Readout: DecimalNumber with 3 places inside the arc above the hub (font 22, curve colour), same tracker; it ends on the L = 13 entry of the row. Under-tag: curve name (font 12). One more shared readout at the left of the dials: 'L = ' + DecimalNumber (1 place) from the same tracker. STAND UP: rotate(PI/2, axis=RIGHT, about_point=C + (0, -2.8, 0)). Fold-down: the reverse Rotate."
+    },
+    {
+      "id": "a6_card_TL",
+      "kind": "MathTex on card_plate (f18_TL_limit_card)",
+      "spec": {
+        "latex_parts": [
+          "T_L",
+          "=",
+          "r_{\\mathrm{an}}",
+          "+",
+          "O_E(L^{-1})"
+        ],
+        "style": "part 0 #a8e6a1, part 2 #faf9f5, part 4 #b0aea5. Header: 'the paper states (section 1.3.1)'."
+      }
+    },
+    {
+      "id": "a7_carried",
+      "kind": "VGroup: small green triangle + schematic dial (stand up at the right)",
+      "spec": "Triangle: Polygon with base 3.0 and height 1.5, base centre at C + (4.6, 1.6, 0), fill #a8e6a1 opacity 0.2, stroke #a8e6a1 width 5 with glow, tag MathTex 'T_L' (#a8e6a1) beside it; built flat (pointing +y), stands up by rotate(PI/2, axis=RIGHT, about_point=C + (4.6, 1.6, 0)). Dial: a schematic semicircular dial of radius 0.8 at C + (4.6, -2.0, 0), neutral stroke #faf9f5, NO numerals and NO decimals, a needle that starts low, tag MathTex 'r_{\\mathrm{an}}' above it; built flat, stands up about its base line y = -2.0. Both at opacity 0.35 under the headline, 1.0 from the tilt on."
+    },
+    {
+      "id": "a7_header",
+      "kind": "Text inside card_plate (stays the whole act)",
+      "spec": "Header strip on every card of act 7: 'schematic of the paper's sketch, errors suppressed' (font 20, #d4a27f). It appears with the first card and stays on the plate (also when the plate is otherwise empty) until the clear-out."
+    },
+    {
+      "id": "a7_gold_patch",
+      "kind": "VGroup: lattice patch + 2 orthonormal arrows + 2 squares",
+      "spec": "A patch of the rank 2 lattice of 389a1: points C + (-2.6, -0.1, 0.04) + 0.8*(n1 v1 + n2 v2), n_i in -3..3, from data_lattices; gold Dots radius 0.06; the two skew basis vectors as thin gold lines (opacity 0.4). Two arrows e_1, e_2 from the origin point: equal length t = 0.9, at right angles (directions (cos 20\u00b0, sin 20\u00b0) and (-sin 20\u00b0, cos 20\u00b0), computed), colour #9fb37a, stroke 6, tags MathTex 't e_1', 't e_2' (height 0.25): visibly NOT the lattice basis. Each arrow throws a Square of side t (fill #9fb37a opacity 0.3, bright rim) beside it; the two squares then slide to C + (-3.05, -2.4) and C + (-2.15, -2.4): a strip of m = 2 squares, tagged MathTex 'm = 2' (#ffe9b0)."
+    },
+    {
+      "id": "a7_card_mt2",
+      "kind": "MathTex on card_plate (f20_m_t_squared)",
+      "spec": {
+        "latex_parts": [
+          "\\sum_{i=1}^{m}",
+          "\\| t e_i \\|^2",
+          "=",
+          "m",
+          "t^2"
+        ],
+        "style": "parts 1 and 4 #9fb37a, part 3 #ffe9b0, part 0 #faf9f5 with a7_header above it."
+      }
+    },
+    {
+      "id": "a7_cells",
+      "kind": "VGroup of 30 tiles (6 rows x 5 columns)",
+      "spec": "Floor grid centred C + (-1.2, 0, 0.03): columns at x = -3.2, -2.2, -1.2, -0.2, 0.8; rows at y = 2.0, 1.2, 0.4, -0.4, -1.2, -2.0. Tile = Rectangle 0.9 x 0.7, fill #a8c4e6 opacity 0.08, stroke #faf9f5 opacity 0.5 width 1.5. Lit state: fill #ffe9b0 opacity 0.45. Tiny axis tags: 'rows: short intervals' along the right side, 'columns: rounds of translation' along the back (font 13, #b0aea5). The numbers 6 and 5 have no meaning and are never shown."
+    },
+    {
+      "id": "a7_bars",
+      "kind": "VGroup of Prisms + tags",
+      "spec": "Bar 2m: Prism(dimensions=[0.5, 0.5, 2.4]) with its base on the floor at C + (-5.4, 0), fill #ffe9b0 opacity 0.6, tag MathTex '2m' on top. Bar m + Q at C + (-4.5, 0): lower segment m, Prism height 1.2, #ffe9b0 opacity 0.6; upper segment Q, Prism height 1.8, fill #6a9bcc opacity 0.6 with six small flecks (Dots #ff8c1a and #9a6bff) on its front face; tags 'm' and 'Q'. Heights are schematic and consistent: 2.4 <= 3.0, and after removing one m from each, 1.2 <= 1.8."
+    },
+    {
+      "id": "a7_card_two",
+      "kind": "MathTex on card_plate (f21_two_estimates)",
+      "spec": {
+        "latex_parts": [
+          "2m",
+          "\\le",
+          "W",
+          "\\le",
+          "m",
+          "+",
+          "Q"
+        ],
+        "style": "part 0 #ffe9b0, part 2 #faf9f5, part 4 #ffe9b0, part 6 #6a9bcc, with a7_header."
+      }
+    },
+    {
+      "id": "a7_card_Qm",
+      "kind": "MathTex on card_plate (f22_Q_ge_m)",
+      "spec": {
+        "latex_parts": [
+          "Q",
+          "\\ge",
+          "m"
+        ],
+        "style": "part 0 #6a9bcc, part 2 #ffe9b0, with a7_header. Reached by TransformMatchingTex from a7_card_two."
+      }
+    },
+    {
+      "id": "a7_channel",
+      "kind": "VMobject (floor polyline) + moving liquid",
+      "spec": "Channel: polyline on the floor through C + (-4.5, -0.4), (-4.5, -2.7), (2.6, -2.7), (2.6, 1.6), (3.1, 1.6) (the triangle's base corner), drawn as a dim groove (stroke #b0aea5 opacity 0.25 width 8). Second leg: from C + (4.6, 1.6) down to the dial at C + (4.6, -1.9). Liquid: a bright copy of each leg revealed with Create: first leg stroke #6a9bcc turning #a8e6a1 over its last quarter (use two overlapping strokes), second leg #a8e6a1 then #faf9f5 at the dial."
+    },
+    {
+      "id": "a7_card_chain",
+      "kind": "MathTex on card_plate (f23_chain)",
+      "spec": {
+        "latex_parts": [
+          "m",
+          "\\le",
+          "\\liminf_{L \\to \\infty} \\inf Q",
+          "\\le",
+          "\\lim_{L \\to \\infty} \\mathbb{E} Q",
+          "=",
+          "\\lim_{L \\to \\infty} T_L",
+          "=",
+          "r_{\\mathrm{an}}"
+        ],
+        "style": "scaled to 11.5 wide in frame, never broken. Part 0 #ffe9b0, parts 2 and 4 #6a9bcc, part 6 #faf9f5 turning #a8e6a1, part 8 #faf9f5 with a glow when lit. With a7_header. Tiny note at the right inside the plate: 'E Q: the mean of Q' (font 14)."
+      }
+    },
+    {
+      "id": "a7_converse",
+      "kind": "VGroup: upright graph plane + 3 arrows + 3 beams + cubic outline + 3 sparks",
+      "spec": "Graph plane: build FLAT in the box x in [-4.6, 1.6], y in [1.0, 4.6] relative to C, base y = 1.0: the coral graph of L(E, 1 + t) for 5077a1 through its 25 values of data_Lgraph, clipped to the window [-0.45, 0.75], t mapped to x in [-4.6, 1.6], value mapped to height 3.6*(v + 0.45)/1.2; zero line; thread at s = 1; stroke #d97757 width 8 with glow; tag 'order 3 at s = 1 (5077a1, computed for this film)' (font 13). Stand up by rotate(PI/2, axis=RIGHT, about_point=C + (0, 1.0, 0)). Contact point K7 = standing position of (t = 0, v = 0). Arrows: three mutually orthogonal unit directions from numpy.linalg.qr of [[1, 0.4, 0.3], [-0.5, -1, 0.4], [0.2, -0.3, 1]] (columns, signs flipped so each has negative y, i.e. points toward the camera side); Arrow3D or Line3D of length 1.4 from K7, colour #9fb37a, tags 'e_1', 'e_2', 'e_3' (MathTex, height 0.22). Cubic outline: the real curve y^2 + y = x^3 - 7x + 6 drawn from y = (-1 \u00b1 sqrt(1 + 4(x^3 - 7x + 6)))/2 (roots by numpy.roots), scale 0.32, centred C + (-1.5, -1.6), stroke #b0aea5 width 4 with glow (neutral, not a curve colour). Sparks P_1, P_2, P_3: white-gold Dots with glow at three points of the outline at x = -2.5, -0.5, 2.6 on the upper halves (computed; these are not the generators and carry NO coordinates), tags 'P_1', 'P_2', 'P_3'. Beams: Lines from the arrow tips to the three sparks (#ffe9b0, width 3, opacity 0.7)."
+    },
+    {
+      "id": "a7_card_thm13",
+      "kind": "MathTex on card_plate (f25_thm13_short)",
+      "spec": {
+        "latex_parts": [
+          "r_{\\mathrm{an}}",
+          "\\le",
+          "r_{\\mathrm{alg}}"
+        ],
+        "style": "part 0 #6a9bcc, part 2 #ffe9b0; a7_header plus the small label 'Theorem 1.3, as the paper states it' (font 16, #b0aea5) under it."
+      }
+    },
+    {
+      "id": "a7_card_thm12",
+      "kind": "MathTex on card_plate (f24_thm12_short)",
+      "spec": {
+        "latex_parts": [
+          "r_{\\mathrm{alg}}",
+          "\\le",
+          "r_{\\mathrm{an}}"
+        ],
+        "style": "part 0 #ffe9b0, part 2 #6a9bcc; small label 'Theorem 1.2, as the paper states it'. It slides in at the left half of the plate to face a7_card_thm13, which moves to the right half."
+      }
+    },
+    {
+      "id": "a7_card_equal",
+      "kind": "MathTex on card_plate (f12_rank_conjecture)",
+      "spec": {
+        "latex_parts": [
+          "r_{\\mathrm{alg}}",
+          "=",
+          "r_{\\mathrm{an}}"
+        ],
+        "style": "part 0 #ffe9b0, part 1 #faf9f5 with a glow copy, part 2 #6a9bcc, font size 56; a7_header stays, plus the small label 'the paper states (Theorems 1.2 and 1.3 together)'. Both inequality cards merge into it (ReplacementTransform of each)."
+      }
+    },
+    {
+      "id": "a8_crystal",
+      "kind": "VGroup of 125 Dot3D + 3 arrows (heavy: build once)",
+      "spec": "The rank 3 crystal of 5077a1 from data_lattices: points C + (0, 0.9, 1.3) + S8*(n1 v1 + n2 v2 + n3 v3), n_i in -2..2, S8 = 4.2 / W3. Dot3D radius 0.06, resolution (6, 6), #d97757; origin dot #ffe9b0; three thick basis arrows (#ffb59c); light pool on the floor (Circle radius 2.4, fill #d97757 opacity 0.07). Sparks twinkle by a cheap opacity updater on the 5 layer groups (not per dot). Opacity 0.5 under the headline, then 1.0."
+    },
+    {
+      "id": "a8_dials",
+      "kind": "VGroup of 4 dials (static needles; stand up, fold down)",
+      "spec": "Same dial design as act 6 (semicircular Arc in the curve colour, scale -0.2 to 3.2, angle(v) = PI*(1 - (v + 0.2)/3.4), ticks 0..3, the curve's rank tick marked 'stated limit', needle, DecimalNumber readout with 3 places, curve name under it). Radius 0.75; built flat with base y = -2.6 relative to C, centres x = -3.6, -1.2, 1.2, 3.6. Needle values = the L = 13 entries of the T_L rows, held as data in the file: TL13 = {'11a3': 0.199, '37a1': 1.069, '389a1': 1.901, '5077a1': 2.712} (these are the last entries of the computed T_L data rows; the gaps |TL13 - rank| are computed in the file). Tiny shared tag: 'T_L at L = 13 \u00b7 computed for this film'. Stand up by rotate(PI/2, axis=RIGHT, about_point=C + (0, -2.6, 0)); fold down with the reverse Rotate."
+    },
+    {
+      "id": "a8_plate_thm",
+      "kind": "VGroup on a large card_plate (f26_theorem_1_1)",
+      "spec": {
+        "latex_parts": [
+          "\\mathrm{rank}\\,",
+          "E(\\mathbb{Q})",
+          "=",
+          "\\mathrm{ord}_{s=1}",
+          "L(E, s)"
+        ],
+        "style": "The great plate: fixed in frame, about 10.5 wide and 2.3 tall, centred at frame (0, 2.5). Heading (Text, font 24, #b0aea5): 'Theorem 1.1, as the paper states it. For every elliptic curve E/Q:'. Formula at font size 64 under it: parts 0 and 1 #d97757, part 2 #faf9f5 with a glow copy, parts 3 and 4 #6a9bcc. Written part by part."
+      }
+    },
+    {
+      "id": "a8_known1",
+      "kind": "VGroup of Text on the same plate",
+      "spec": "Replaces the theorem on the plate (same place and size). Title 'Known before the paper' (font 22, #d4a27f). Three lines, font 26, #faf9f5: 'Mordell\u2013Weil: the rational points are finitely generated.' / 'Hasse: |a_p| \u2264 2\u221ap.' / 'Modularity: Wiles; Taylor\u2013Wiles; Breuil\u2013Conrad\u2013Diamond\u2013Taylor.'"
+    },
+    {
+      "id": "a8_known2",
+      "kind": "VGroup of Text on the same plate",
+      "spec": "Replaces a8_known1. Title 'Known before the paper' (font 22, #d4a27f). Three lines, font 24, #faf9f5, each scaled to fit 10 units: 'Gross\u2013Zagier, Kolyvagin: the two ranks are equal when the analytic rank is \u2264 1.' / 'Bhargava\u2013Skinner\u2013Zhang: equal for a majority of curves ordered by height.' / 'Goldfeld: the product asymptotic implies rank equality and the Riemann hypothesis for L(E, s).'"
+    },
+    {
+      "id": "a8_status",
+      "kind": "VGroup of Text + one inline MathTex on a plate",
+      "spec": "The status plate: fixed in frame, about 10.5 wide and 3.0 tall, centred at frame (0, 2.1), dark glass with a thin bright edge. Rows (font 26, #faf9f5, left-aligned, 0.5 apart): (1) 'Preprint. Author line: OpenAI.' (2) 'Not refereed, as far as we know.' (3) 'The paper states only the rank equality:' (4) a row arranged RIGHT with buff 0.12: Text '\u201cWe do not determine', MathTex 'c_{r_{\\mathrm{alg}}}', Text 'in general.\u201d' (5) 'This film proves nothing.' at font 34, weight BOLD, #faf9f5. It replaces a8_known2 and stays to the end of the act."
+    }
+  ],
+  "acts": [
+    {
+      "act": 1,
+      "title": "A curve. Some of its points are fractions.",
+      "seconds": 25.0,
+      "set_piece": "The chord law as light on the real curve 37a1: the curve is computed from y = (-1 \u00b1 sqrt(1 + 4(x^3 - x)))/2, the tangent and chord beams from the slope formulas, and the multiples P..8P with exact fractions asserted against the data list.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3.0,
+          "do": "Rest pose (phi 0, theta -90, zoom 1, centred on C). `world` is already alive (stars drifting). `headline`, font 68: 'A curve. Some of its points are fractions.' Write 0.8, hold 1.4, FadeOut 0.8. No caption.",
+          "target": "headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 3.0,
+          "do": "Top-down. Create `a1_curve` in 2.2 s: axes and mirror line fade in (0.4), oval first then the branch (Create, left to right), glow copies follow. At the same time `a1_eq_card` writes at the top left (0.8). Caption in. Wait the rest.",
+          "target": "a1_curve; a1_eq_card (whole formula)",
+          "caption": "A cubic curve: y\u00b2 + y = x\u00b3 \u2212 x."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 1.6,
+          "do": "`a1_spark_P` flashes on at curve point (0, 0) (Flash + FadeIn, 0.6) with its tag 'P = (0, 0)' in the large state; its pulse updater starts. Replace caption. Wait the rest.",
+          "target": "a1_spark_P",
+          "caption": "The sparks are points with rational coordinates."
+        },
+        {
+          "b": 4,
+          "verb": "TILT_3D",
+          "s": 3.2,
+          "do": "One kit camera move (2.2 s): phi 55, theta -105, zoom 1.15, centre = w(0.5, -0.5). `a1_eq_card` fades out as the move starts. During the move Create the tangent beam of `a1_beam_tangent` (1.2 s). Then (1.0 s): the third point (1, -1) flashes gray, the drop of light runs from (1, -1) across the mirror line to (1, 0), the spark 2P ignites with its tag (large; P's tag shrinks to the small state). Replace caption at the start.",
+          "target": "a1_beam_tangent; a1_multiples[2P]",
+          "caption": "Two rational points give a third. Here the tangent at P gives 2P."
+        },
+        {
+          "b": 5,
+          "verb": "ORBIT",
+          "s": 2.8,
+          "do": "Start ambient camera rotation, rate 0.1 (theta drifts from -105 toward -68 over beats 5 and 6; phi stays 55). The tangent beam dims to 25%. Create the chord beam of `a1_beam_chord` (1.0 s), the third point (-1, 0) flashes gray, the drop runs to (-1, -1), the spark 3P ignites with its tag (large; 2P's tag shrinks). Replace caption.",
+          "target": "a1_beam_chord; a1_multiples[3P]",
+          "caption": "The line through P and 2P gives 3P."
+        },
+        {
+          "b": 6,
+          "verb": "SHOW",
+          "s": 3.6,
+          "do": "Ambient rotation continues. LaggedStart (lag 0.6, total 3.0 s) of the sparks 4P, 5P, 7P, 8P of `a1_multiples`, each at its true position with its exact tag in the large state for about 0.6 s, then the small state. Then `a1_arrow_6P` runs up the branch with its tag '6P = (6, 14)' and 'off frame' (0.6). Both beams fade to faint traces. Replace caption at the start.",
+          "target": "a1_multiples[4P, 5P, 7P, 8P]; a1_arrow_6P",
+          "caption": "From P = (0, 0): 2P, 3P, ... The multiples never repeat."
+        },
+        {
+          "b": 7,
+          "verb": "RETURN_2D",
+          "s": 2.6,
+          "do": "Stop ambient rotation. One kit move back to the rest pose (phi 0, theta -90, zoom 1, centre C) in 2.0 s. During it the tags of 5P, 7P, 8P return to the large state and brighten together (their fractions are the point). Replace caption. Wait 0.6.",
+          "target": "a1_multiples (tags of 5P, 7P, 8P)",
+          "caption": "The fractions grow, and the list never ends."
+        },
+        {
+          "b": 8,
+          "verb": "BEAT",
+          "s": 2.0,
+          "do": "Camera still. `a1_curve` dims to 50%; `a1_spark_P` swells (scale 1.6) and lifts to z = 0.6 (0.8 s), hovering: the carried object. Stars drift. Replace caption. Hold to the end of the beat. The act ends in the rest pose.",
+          "target": "a1_spark_P",
+          "caption": "Does this endless list have a shape?"
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "title": "The rank is the number of directions.",
+      "seconds": 28.0,
+      "set_piece": "Four real lattices at one common scale, built from the height-pairing lattice vectors: a point, a bead row (step 0.2261), a skew grid, and a 125-point crystal that the camera flies down to and circles.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3.0,
+          "do": "Rest pose. `a2_spark_P` glows alone at C (re-created). `headline`, font 68: 'The rank is the number of directions.' Write 0.8, hold 1.4, FadeOut 0.8.",
+          "target": "headline; a2_spark_P",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "TRANSFORM",
+          "s": 3.0,
+          "do": "Top-down. `a2_space_tag` fades in. `a2_spark_P` splits: 25 copies fly from C to the bead positions of `a2_beads` (LaggedStart, 2.2 s; the bead n = 0 keeps the white-gold of P), the cyan axis line and the basis arrow appear. Scale from `a2_scale`, vectors from `data_lattices`. Caption in.",
+          "target": "a2_beads",
+          "caption": "Size of the fractions becomes distance (the canonical height)."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 3.2,
+          "do": "`a2_space_tag` fades. `a2_card_mw` writes part by part on `card_plate` (1.6 s). At the same time `a2_rank0`: five silver-blue sparks appear on their ring and collapse into one point (1.2 s). Then part 5 of the card (the exponent) turns #c8d4e6 and the counter shows 0 (0.5 s). Replace caption.",
+          "target": "a2_card_mw part 5; a2_rank0",
+          "caption": "Finitely many generators. The rank counts the independent ones. (Known since the 1920s.)"
+        },
+        {
+          "b": 4,
+          "verb": "SHOW",
+          "s": 3.4,
+          "do": "`a2_beads` pulses once, exponent turns cyan #35d6e6, counter 1 (0.8 s). Then `a2_grid2` builds from its origin outward (LaggedStart by distance from the origin, 1.6 s) with its two thick basis arrows; exponent turns gold #f0c64a, counter 2. Replace caption.",
+          "target": "a2_card_mw part 5; a2_beads; a2_grid2",
+          "caption": "One direction: a row of beads. Two directions: a skew grid."
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 2.4,
+          "do": "`a2_crystal` builds once: LaggedStart over its 5 layer groups (FadeIn with a small upward shift, 1.6 s), then the three basis arrows grow (0.4 s). Exponent turns coral #d97757, counter 3. Replace caption.",
+          "target": "a2_card_mw part 5; a2_crystal",
+          "caption": "Three directions: a crystal."
+        },
+        {
+          "b": 6,
+          "verb": "TILT_3D",
+          "s": 2.4,
+          "do": "One kit move (2.4 s): phi 62, theta -110, zoom 1.7, centre = C + (3.6, 0, 1.0) (the crystal centre). The card stays fixed at the top; the gold grid is the far layer; stars show parallax. Caption stays.",
+          "target": "a2_crystal",
+          "caption": "Three directions: a crystal."
+        },
+        {
+          "b": 7,
+          "verb": "ORBIT",
+          "s": 4.0,
+          "do": "Ambient rotation, rate 0.1 (theta from -110 to about -87). The three basis arrows flash one after another (Indicate, 0.9 s apart) while the counter steps 1, 2, 3 again in coral. The crystal fills more than half the frame height. Replace caption at the start.",
+          "target": "a2_crystal (basis arrows)",
+          "caption": "Rank = number of independent directions. Curves and ranks: table values (LMFDB)."
+        },
+        {
+          "b": 8,
+          "verb": "RETURN_2D",
+          "s": 2.2,
+          "do": "Stop ambient rotation. One kit move to the rest pose (2.0 s). The four name tags under the lattices fade in ('11a3 \u00b7 rank 0', '37a1 \u00b7 rank 1', '389a1 \u00b7 rank 2', '5077a1 \u00b7 rank 3'); the exponent on the card returns to #faf9f5. Replace caption.",
+          "target": "a2_rank0; a2_beads; a2_grid2; a2_crystal",
+          "caption": "A point, a row, a grid, a crystal: rank 0, 1, 2, 3."
+        },
+        {
+          "b": 9,
+          "verb": "BEAT",
+          "s": 1.2,
+          "do": "Camera still. The four lattices breathe (glow scale). `a2_card_mw` fades out during the beat. Replace caption. Rest pose at the end.",
+          "target": "a2_crystal",
+          "caption": "Is there another place where the rank leaves a trace?"
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "title": "Now solve the same equation modulo p.",
+      "seconds": 30.0,
+      "set_piece": "The curve shatters onto the computed solutions modulo 7 and the 7 by 7 grid rolls into a real torus (parametrised by 2\u03c0x/7 and 2\u03c0y/7) carrying the same points; then a wall of eight computed constellations and the Hasse band with computed values a_p/(2\u221ap).",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.8,
+          "do": "Rest pose. `a3_curve_ghost` lies on the floor at 35% opacity (re-created carried object). `headline`, font 68: 'Now solve the same equation modulo p.' Write 0.8, hold 1.2, FadeOut 0.8.",
+          "target": "headline; a3_curve_ghost",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "TRANSFORM",
+          "s": 3.2,
+          "do": "Top-down. `a3_curve_ghost` brightens to full (0.3), then shatters (2.1 s): `a3_grid7` (dim dots, lines, ticks) fades in while 8 copies of short pieces of the curve fly and shrink onto the 8 positions of `a3_sparks7` (ReplacementTransform of 8 curve fragments into the 8 sparks; the rest of the curve fades). `a3_O` appears above the top edge. Points from the double loop of `data_curves`; assert 8 affine points. Caption in.",
+          "target": "a3_sparks7; a3_grid7",
+          "caption": "Modulo 7 the curve becomes a finite set of points."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 3.2,
+          "do": "`a3_walker` walks off the right edge and re-enters at the left (0.9 s). `a3_card_ap` writes on `card_plate` (1.0 s) while `a3_counter` ticks 1..8 as the sparks flash in turn (Succession of 8 quick Indicates, 1.3 s), then 9 as `a3_O` flashes. Replace caption at the start.",
+          "target": "a3_card_ap part 6; a3_counter",
+          "caption": "Count the points. Compare with p + 1."
+        },
+        {
+          "b": 4,
+          "verb": "TRANSFORM",
+          "s": 2.2,
+          "do": "TransformMatchingTex `a3_card_ap` -> `a3_card_a7` on the same plate (1.2 s); the 9 is cyan, the result \u22121 glows prime blue. Strings built from the computed count. Replace caption. Wait the rest.",
+          "target": "a3_card_a7 part 8",
+          "caption": "Nine points, one more than p + 1: the error is \u22121."
+        },
+        {
+          "b": 5,
+          "verb": "TILT_3D",
+          "s": 3.0,
+          "do": "One kit move (3.0 s): phi 60, theta -105, zoom 1.2, centre = C + (0, 0, 1.6). In the same play: the 14 grid lines of `a3_grid7` Transform into their torus twins, the 8 sparks move from F(x, y) to G(x, y), `a3_O` rises to C + (0, 0, 3.3), the dim dots, ticks and `a3_counter` fade out, and the Surface of `a3_torus` fades in over the last second. If the kit cannot take added animations, play the roll (1.6 s) just before the move (1.4 s). Card `a3_card_a7` stays. Replace caption.",
+          "target": "a3_torus",
+          "caption": "Modulo p the grid wraps around. (A picture of the grid, not the group.)"
+        },
+        {
+          "b": 6,
+          "verb": "ORBIT",
+          "s": 2.6,
+          "do": "Ambient rotation, rate 0.1 (theta from -105 to -90) around the torus with its eight sparks and O above it; the sparks pulse in a wave. Caption stays.",
+          "target": "a3_torus",
+          "caption": "Modulo p the grid wraps around. (A picture of the grid, not the group.)"
+        },
+        {
+          "b": 7,
+          "verb": "RETURN_2D",
+          "s": 2.0,
+          "do": "Stop ambient rotation. One kit move to the rest pose (2.0 s). During it `a3_torus`, its lines, sparks and `a3_O` shrink and fade toward C + (4.8, 1.55) (FadeOut with scale 0.3 and target_position = the slot of the tile p = 7), and `a3_card_a7` fades out. Replace caption.",
+          "target": "a3_torus",
+          "caption": "One prime, one count. Now many primes."
+        },
+        {
+          "b": 8,
+          "verb": "SHOW",
+          "s": 3.2,
+          "do": "`a3_wall`: the eight tiles appear by LaggedStart (lag 0.2, 2.4 s), the p = 7 tile first, each with its computed constellation and its tag 'p = \u2026' / '\u2026 points'. Assert the counts [5, 7, 8, 9, 17, 16, 18, 20]. Replace caption.",
+          "target": "a3_wall",
+          "caption": "Eight primes, eight counts. Computed for this film."
+        },
+        {
+          "b": 9,
+          "verb": "TRANSFORM",
+          "s": 3.4,
+          "do": "The tiles collapse (each tile shrinks to a light, 0.8 s) and fly into `a3_band`, which fades in with its edges '1' and '\u22121'. Then the cyan lights (37a1, 24 lights, the slot of the bad prime 37 left empty and tagged) and the coral lights (5077a1, 25 lights) arrive by LaggedStart left to right (1.6 s) and twinkle. `a3_card_hasse` appears on `card_plate`. Values from the scene's own counts, asserted against `data_hasse_check`. Replace caption at the start.",
+          "target": "a3_band; a3_card_hasse",
+          "caption": "The error a_p never leaves this band (Hasse). It looks like noise."
+        },
+        {
+          "b": 10,
+          "verb": "BEAT",
+          "s": 1.2,
+          "do": "Camera still. The lights twinkle; the coral lights with value below \u22120.6 pulse once together. `a3_card_hasse` stays until the clear-out. Replace caption. Rest pose.",
+          "target": "a3_band",
+          "caption": "What could this noise know about the crystal?"
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "title": "The counts carry a signal.",
+      "seconds": 29.0,
+      "set_piece": "Four real graphs of L(E, 1 + t) on an upright glass plane, drawn from the 25 computed values per curve; the camera pushes in on s = 1 with a theta sweep to compare the contacts of order 0, 1, 2, 3. Before it, the four ragged product curves from the ten computed values each.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.8,
+          "do": "Rest pose. `a4_prime_lights` glow along the bottom (re-created carried object). `headline`, font 68: 'The counts carry a signal.' Write 0.8, hold 1.2, FadeOut 0.8.",
+          "target": "headline; a4_prime_lights",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 3.6,
+          "do": "Top-down. `a4_plot`: axes fade in, then the four polylines are Created together left to right (2.2 s) from `data_products`, raw and ragged, end tags appear. At the same time `a4_f08` writes on its floor plate with its heading (1.6 s). Caption in.",
+          "target": "a4_plot; a4_f08",
+          "caption": "An experiment: higher rank, more points modulo p. Computed for this film."
+        },
+        {
+          "b": 3,
+          "verb": "ZOOM_IN",
+          "s": 1.8,
+          "do": "The rest of `a4_f08` dims to 30%; part 5 (the exponent r_alg) gains a glow. Kit zoom (1.4 s): zoom 2.0, phi 0, theta -90, centre = a4_f08[5].get_center(). During the move and the 0.4 s after it the exponent flickers silver-blue, cyan, gold, coral while the matching polyline pulses. The top of the fan stays visible at the lower edge. Replace caption.",
+          "target": "a4_f08 part 5",
+          "caption": "Conjectured from experiment: that power is the rank."
+        },
+        {
+          "b": 4,
+          "verb": "PULL_BACK",
+          "s": 1.4,
+          "do": "Kit pull-back to the rest pose (1.2 s); `a4_f08` returns to full brightness, the exponent to #faf9f5. Caption stays.",
+          "target": "a4_f08 part 5",
+          "caption": "Conjectured from experiment: that power is the rank."
+        },
+        {
+          "b": 5,
+          "verb": "TRANSFORM",
+          "s": 2.4,
+          "do": "`a4_f08` fades out and `a4_f09` fades in on the same floor plate (0.8 s); `a4_plot` dims to 40%. `a4_threads` rise from the prime lights to part 3 of `a4_f09` (LaggedStart, 0.9 s), and part 3 glows. Replace caption.",
+          "target": "a4_f09 part 3",
+          "caption": "One function built from all the point counts."
+        },
+        {
+          "b": 6,
+          "verb": "TRANSFORM",
+          "s": 2.2,
+          "do": "The lit factor (a copy of a4_f09[3]) becomes the line `a4_f10` (ReplacementTransform, 1.4 s) while the rest of `a4_f09` and the threads fade. The right side #E(F_p)/p glows cyan. No product is shown converging at s = 1. Replace caption.",
+          "target": "a4_f10 part 6",
+          "caption": "At s = 1 each factor is a point count over p."
+        },
+        {
+          "b": 7,
+          "verb": "TILT_3D",
+          "s": 3.0,
+          "do": "`a4_plot` and `a4_f10` (with its plate) fade out. One kit move (2.4 s): phi 58, theta -72, zoom 1.1, centre = C + (0, -2.5, 2.2). During it `a4_Lplane` (already standing in the plane y = -2.5) fades in and its four curves are Created left to right from `data_Lgraph`. `a4_card_ran` appears on `card_plate`. Replace caption.",
+          "target": "a4_Lplane; a4_card_ran",
+          "caption": "Four real graphs of L(E, s) near s = 1. Computed for this film."
+        },
+        {
+          "b": 8,
+          "verb": "ZOOM_IN",
+          "s": 2.6,
+          "do": "One kit move with zoom and theta together (2.6 s): zoom 2.2, phi 58, theta -100, centre = K (the standing point t = 0, value 0.1 of `a4_Lplane`). During it the four legend rows of `a4_Lplane` land one by one (order 0 with the value from the array, order 1, order 2, order 3) and the matching curve pulses at s = 1. Replace caption.",
+          "target": "a4_Lplane (legend, s = 1); a4_card_ran part 2",
+          "caption": "Order 0, 1, 2, 3: each touches zero flatter than the last."
+        },
+        {
+          "b": 9,
+          "verb": "ORBIT",
+          "s": 1.2,
+          "do": "Ambient rotation, rate 0.08, held close on the four contacts; the coral inflection glows. Replace caption.",
+          "target": "a4_Lplane (s = 1); a4_card_ran part 2",
+          "caption": "The order of the zero at s = 1 is the analytic rank."
+        },
+        {
+          "b": 10,
+          "verb": "PULL_BACK",
+          "s": 1.6,
+          "do": "Stop ambient rotation. One kit move (1.4 s): zoom 1.1, phi 58, theta -80, centre = C + (0, -2.5, 2.2): the four contacts seen inside the four full graphs. Caption stays.",
+          "target": "a4_Lplane",
+          "caption": "The order of the zero at s = 1 is the analytic rank."
+        },
+        {
+          "b": 11,
+          "verb": "RETURN_2D",
+          "s": 3.2,
+          "do": "One kit move to the rest pose (2.0 s) while `a4_Lplane` folds down flat onto the floor (Rotate -PI/2 about its base line) and dims to 40%, still readable under the card. `a4_card_ran` is replaced by `a4_card_conj` (FadeOut/FadeIn, 0.8 s, overlapping the move). Then a 1.2 s still beat: the prime lights pulse in a wave from left to right. Replace caption at the start. Rest pose.",
+          "target": "a4_card_conj (whole)",
+          "caption": "Birch and Swinnerton-Dyer conjectured: the two ranks are equal."
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "title": "Weigh every prime power with a triangle.",
+      "seconds": 34.0,
+      "set_piece": "An interval I of length L = 4.5 and its shifted ghost on the floor; the overlap length, computed as max(L \u2212 |u|, 0), draws the triangle on an upright plane; then every good prime power of 37a1 below e^L stands as a column at u = j log p with height |A(p^j)| log p / p^j, is weighed by the triangle and poured into a vessel whose level is the running sum, ending on the computed T_L.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.8,
+          "do": "Rest pose. `a5_prime_lights` glow on their log axis (re-created carried object). `headline`, font 66: 'Weigh every prime power with a triangle.' Write 0.8, hold 1.2, FadeOut 0.8.",
+          "target": "headline; a5_prime_lights",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4.0,
+          "do": "Top-down. `a5_f13` writes on its floor plate in this order, in step with the picture (3.4 s): part 0 (T_L) and part 1; part 3 (the sum; the prime lights flash); part 5 (the counts; A(p^j) starts pulsing orange/violet); part 4 (the weight, pale green); part 2 (the factor); then parts 6 to 9 ('= r_an + O_E(L^{-1})'). Caption in at the start.",
+          "target": "a5_f13 (whole)",
+          "caption": "The paper's sum: point counts at prime powers, each with a weight."
+        },
+        {
+          "b": 3,
+          "verb": "ZOOM_IN",
+          "s": 2.6,
+          "do": "REHEARSAL ZOOM. The rest of `a5_f13` dims to 25%; part 4 gains a glow layer (stroke copy). Kit zoom (1.6 s): zoom 2.0, phi 0, theta -90, centre = a5_f13[4].get_center(). Hold 1.0 s with the glow breathing. Replace caption.",
+          "target": "a5_f13 part 4",
+          "caption": "Where does this weight come from?"
+        },
+        {
+          "b": 4,
+          "verb": "PULL_BACK",
+          "s": 1.4,
+          "do": "Kit pull-back to the rest pose (1.2 s); the formula returns to full brightness and parts 6 to 9 brighten once. Replace caption.",
+          "target": "a5_f13 part 7",
+          "caption": "The paper states: its limit is the analytic rank."
+        },
+        {
+          "b": 5,
+          "verb": "TILT_3D",
+          "s": 3.0,
+          "do": "`a5_f13` and its plate fade out; `a5_prime_lights` fade out. One kit move (2.4 s): phi 55, theta -107, zoom 1.0, centre = C + (0, -1.6, 2.5). During it `a5_bar_I` appears on the floor with its ghost exactly on top (u = 0), and the glass and axis of `a5_tri_plane` (standing in the plane y = -2.0) fade in, without the triangle yet. `a5_card_tri` appears on `card_plate`. Replace caption.",
+          "target": "a5_bar_I; a5_card_tri part 0",
+          "caption": "The weight is the overlap of an interval with its own shift."
+        },
+        {
+          "b": 6,
+          "verb": "ORBIT",
+          "s": 3.6,
+          "do": "Start ambient rotation, rate 0.04 (it runs through beat 10: theta from -107 to about -73). ValueTracker u: jump to -1.15 L (0.3 s), then run linearly to +1.15 L (3.0 s). The ghost slides, the overlap glows, the dot on the plane sits at height k*max(L \u2212 |u|, 0) and draws the triangle with apex at u = 0; beyond |u| = L the overlap is gone and the dot runs along zero. The triangle stays as a translucent green face with a bright rim. Caption stays.",
+          "target": "a5_tri_plane (triangle); a5_card_tri part 4",
+          "caption": "The weight is the overlap of an interval with its own shift."
+        },
+        {
+          "b": 7,
+          "verb": "SHOW",
+          "s": 2.8,
+          "do": "Ambient rotation continues. u snaps in turn to log 2, log 3, 2 log 2, log 5 (0.6 s each, computed with numpy). At each stop a copy of the overlap bar is lifted upright onto the plane at x = k u and fits the triangle's height there exactly (it becomes the post of `a5_posts`), and a prime light with tag 2, 3, 4, 5 marks the foot. Replace caption at the start.",
+          "target": "a5_posts; a5_card_tri part 4",
+          "caption": "At shift j log p the overlap is exactly L \u2212 j log p."
+        },
+        {
+          "b": 8,
+          "verb": "SHOW",
+          "s": 2.2,
+          "do": "Ambient rotation continues. `a5_bar_I`, its ghost and overlap fade out. `a5_ladder`: the light at log 2 splits into lights at log 2, 2 log 2, 3 log 2 tagged 2, 4, 8 (1.0 s). `a5_card_Ap2` replaces `a5_card_tri` (0.6 s). Replace caption.",
+          "target": "a5_ladder; a5_card_Ap2",
+          "caption": "One count per prime fixes the counts at all its powers."
+        },
+        {
+          "b": 9,
+          "verb": "SHOW",
+          "s": 3.2,
+          "do": "Ambient rotation continues. `a5_posts` and `a5_ladder` fade to 20%. `a5_columns` stand up under the right half of the triangle by LaggedStart from left to right (GrowFromEdge DOWN, 2.4 s): violet for A < 0, orange for A > 0, dim stubs where A = 0 (for example 4 and 27), all computed and asserted. `a5_card_Ap2` fades out; the outline of `a5_vessel` fades in. Replace caption at the start.",
+          "target": "a5_columns",
+          "caption": "Each prime power adds one column. The triangle sets its weight."
+        },
+        {
+          "b": 10,
+          "verb": "TRANSFORM",
+          "s": 3.0,
+          "do": "Ambient rotation continues. The pour (2.6 s): in order of u, a green tick slides down the hypotenuse over each column, the column shrinks to its weighted height c\u00b7h\u00b7(L \u2212 u)/L and a small drop of its colour flies into `a5_vessel` (LaggedStart). The level and the readout follow the running partial sums: up on violet drops, a little down on orange ones, ending on the computed T_L for L = 4.5 (asserted against `data_TL`). Replace caption at the start.",
+          "target": "a5_vessel; a5_columns",
+          "caption": "Violet: more points than expected. Those columns raise the level."
+        },
+        {
+          "b": 11,
+          "verb": "RETURN_2D",
+          "s": 2.2,
+          "do": "Stop ambient rotation. One kit move to the rest pose (1.8 s) while `a5_tri_plane` with columns and vessel folds down flat onto the floor (Rotate -PI/2 about its base line y = -2.0): the green triangle lies on the floor with the column feet as lights along its base and the vessel beside it. Replace caption. Rest pose.",
+          "target": "a5_tri_plane",
+          "caption": "If the triangle grows, how fast does the level rise?"
+        }
+      ]
+    },
+    {
+      "act": 6,
+      "title": "The paper states: the sum grows like (rank / 2) T\u00b2.",
+      "seconds": 34.0,
+      "set_piece": "The dive into the letter r of Corollary 16.1, then the coral rank 3 crystal (from the lattice vectors), four S(T) curves through the 23 computed values each with their computed ghosts (r/2)T\u00b2 + (log(2\u03c0/\u221aN) + \u03b3)T, and four dials whose needles run through the 23 computed T_L values and stop short of 0, 1, 2, 3.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3.0,
+          "do": "Rest pose. `a6_triangle_ghost` lies dimly on the floor (re-created carried object). `headline`, font 64, two lines: 'The paper states: the sum grows' / 'like (rank / 2) T\u00b2.' Write 0.8, hold 1.4, FadeOut 0.8.",
+          "target": "headline; a6_triangle_ghost",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 3.6,
+          "do": "Top-down. `a6_f17` writes on its floor plate left to right (3.0 s): parts 0 and 1, part 2 (the counts), part 3 (the weight, green; `a6_triangle_ghost` fades out as it turns green), part 4, then parts 5 to 11 with part 5 neutral white. Caption in at the start.",
+          "target": "a6_f17 (whole)",
+          "caption": "The paper states: the weighted count is a parabola in T."
+        },
+        {
+          "b": 3,
+          "verb": "ZOOM_IN",
+          "s": 3.6,
+          "do": "THE BIG ZOOM. Everything of `a6_f17` except the numerator of part 5 dims to 25% (0.4 s, overlapping); the numerator r_alg gains its two glow layers. One kit zoom with a smooth rate function (3.4 s, the slowest move of the film, no cut): zoom 3.0, phi 0, theta -90, centre = R.get_center() (the glyph r found by the rule in `a6_f17`). Stars keep drifting at the edges. Caption stays.",
+          "target": "a6_f17 part 5, glyph r",
+          "caption": "The paper states: the weighted count is a parabola in T."
+        },
+        {
+          "b": 4,
+          "verb": "TRANSFORM",
+          "s": 3.6,
+          "do": "Camera holds at zoom 3.0 on R. Four steps of 0.9 s: the numerator r_alg and its glow layers take #c8d4e6, #35d6e6, #f0c64a, #d97757 in turn, and with each colour the matching stamp of `a6_stamps` ('r = 0 11a3', 'r = 1 37a1', 'r = 2 389a1', 'r = 3 5077a1') replaces the last above the fraction. Replace caption at the start.",
+          "target": "a6_f17 part 5; a6_stamps",
+          "caption": "This r counts independent rational points."
+        },
+        {
+          "b": 5,
+          "verb": "BEAT",
+          "s": 1.4,
+          "do": "Hold inside at zoom 3.0 on coral with the stamp 'r = 3'. The glow breathes once. Caption stays.",
+          "target": "a6_f17 part 5",
+          "caption": "This r counts independent rational points."
+        },
+        {
+          "b": 6,
+          "verb": "PULL_BACK",
+          "s": 2.4,
+          "do": "Kit pull-back to the rest pose (2.0 s): the coral r seen inside the whole corollary, whose other terms return to full brightness; the stamp shrinks away during the move. Caption stays.",
+          "target": "a6_f17 part 5",
+          "caption": "This r counts independent rational points."
+        },
+        {
+          "b": 7,
+          "verb": "TILT_3D",
+          "s": 2.6,
+          "do": "`a6_f17` and its plate fade out as the camera tilts. One kit move (2.6 s): phi 62, theta -105, zoom 1.0, centre = C + (0.6, -1.0, 1.8). During it `a6_crystal` (built beforehand at opacity 0) fades in at the left with its basis arrows, and the glass of `a6_sum_plane` (standing in the plane y = -1.2) fades in. Replace caption.",
+          "target": "a6_crystal; a6_sum_plane",
+          "caption": "The same r: the directions of the crystal, the bend of the sum."
+        },
+        {
+          "b": 8,
+          "verb": "ORBIT",
+          "s": 3.6,
+          "do": "Start ambient rotation, rate 0.06 (it runs through beat 9: theta from -105 to about -77). On `a6_sum_plane` the four S(T) curves rise together from the origin (Create, 2.4 s) from `data_S`, their dashed ghosts follow (0.6 s), then the four leading-term labels (0, \u00bdT\u00b2, T\u00b2, 3/2 T\u00b2) and the remainder tag appear. Replace caption at the start.",
+          "target": "a6_sum_plane (curves, labels: f19 instances, part 0)",
+          "caption": "Four sums, bends 0, \u00bd, 1, 3/2. Remainder bounded here. Computed for this film."
+        },
+        {
+          "b": 9,
+          "verb": "SHOW",
+          "s": 4.6,
+          "do": "Ambient rotation continues. `a6_dials` (standing in the plane y = -2.8) rise in front (0.8 s). `a6_card_TL` appears on `card_plate`. The shared tracker runs through the 23 values of `data_TL` (L = 2 to 13) in 3.0 s, rate linear: needles and readouts move together and stop at the L = 13 entries, visibly short of the ticks marked 'stated limit'. Hold. Replace caption at the start.",
+          "target": "a6_dials; a6_card_TL part 2",
+          "caption": "Computed for this film. The paper states the limit; needles show true values."
+        },
+        {
+          "b": 10,
+          "verb": "RETURN_2D",
+          "s": 2.4,
+          "do": "Stop ambient rotation. One kit move to the rest pose (2.0 s) while `a6_sum_plane` and `a6_dials` fold down flat onto the floor (Rotate -PI/2 about their base lines), so the four sums and the four needles with their readouts stay readable; the crystal is seen from above at the left. `a6_card_TL` stays until the clear-out. Replace caption. Rest pose.",
+          "target": "a6_dials; a6_card_TL part 4",
+          "caption": "At L = 13 the needles stop short of 0, 1, 2, 3."
+        }
+      ]
+    },
+    {
+      "act": 7,
+      "title": "The paper traps one sum between two ranks.",
+      "seconds": 30.0,
+      "set_piece": "A schematic of the paper's sketch: a floor grid of cells tallied by rows (2m) and by columns (m + Q), the correction Q flowing into the green triangle and a dial, then the coral graph of L(E, 1 + t) for 5077a1 (from the 25 computed values) with three orthonormal arrows (computed by QR) and three recovered sparks.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.8,
+          "do": "Rest pose. `a7_carried` (green triangle and schematic dial, flat, 35% opacity) at the right (re-created carried objects). `headline`, font 66: 'The paper traps one sum between two ranks.' Write 0.8, hold 1.2, FadeOut 0.8.",
+          "target": "headline; a7_carried",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 3.0,
+          "do": "Top-down. `a7_gold_patch`: the lattice patch fades in (0.6 s), the two orthonormal arrows grow (0.5 s), each throws its square (0.5 s), the two squares slide into the strip tagged 'm = 2' (0.8 s). `a7_card_mt2` appears on `card_plate` with `a7_header`, which stays for the whole act. Caption in.",
+          "target": "a7_card_mt2 part 3; a7_gold_patch",
+          "caption": "Each independent direction contributes one unit."
+        },
+        {
+          "b": 3,
+          "verb": "TILT_3D",
+          "s": 2.4,
+          "do": "`a7_gold_patch` dissolves and `a7_cells` fades in (crossfade inside the move). `a7_card_mt2` fades, leaving `a7_header` on the plate. One kit move (2.4 s): phi 60, theta -110, zoom 1.0, centre = C + (0, 0, 1.2). `a7_carried` stands up at the right (triangle and dial rotate upright) and brightens to full. Replace caption.",
+          "target": "a7_cells; a7_carried",
+          "caption": "Schematic: rows are short intervals, columns are rounds of translation."
+        },
+        {
+          "b": 4,
+          "verb": "SHOW",
+          "s": 2.6,
+          "do": "Start ambient rotation, rate 0.04 (it runs through beat 8: theta from -110 to about -76). The six rows of `a7_cells` light one after another (LaggedStart, each row sweeps left to right, 1.4 s); their light gathers at the left into the bar 2m of `a7_bars`, which grows from the floor (0.8 s). `a7_card_two` begins on the plate: parts 0, 1, 2 ('2m \u2264 W'). Replace caption at the start.",
+          "target": "a7_card_two part 0; a7_bars (2m)",
+          "caption": "The paper states: two estimates of one change of height."
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 2.6,
+          "do": "Ambient rotation continues. The row light dims to 20%, then the five columns light one after another (each sweeps front to back, 1.4 s); their light gathers into the bar m + Q beside the first bar (segment m, then segment Q with its flecks, 0.8 s). `a7_card_two` completes: parts 3 to 6 ('\u2264 m + Q'). The same tiles glow in both tallies. Caption stays.",
+          "target": "a7_card_two part 6; a7_bars (m + Q)",
+          "caption": "The paper states: two estimates of one change of height."
+        },
+        {
+          "b": 6,
+          "verb": "TRANSFORM",
+          "s": 1.8,
+          "do": "Ambient rotation continues. TransformMatchingTex `a7_card_two` -> `a7_card_Qm` (1.0 s). On the floor the bar 2m slides beside the bar m + Q; one m of each fades (the lower half of 2m and the segment m), leaving a bar m (1.2 high) next to Q (1.8 high) (1.2 s, overlapping). Replace caption.",
+          "target": "a7_card_Qm part 0",
+          "caption": "So Q is at least m."
+        },
+        {
+          "b": 7,
+          "verb": "TRANSFORM",
+          "s": 4.0,
+          "do": "Ambient rotation continues. `a7_card_chain` replaces `a7_card_Qm` and writes left to right in step with the flow (3.4 s in all): parts 0 to 2 at once; the Q segment liquefies and runs along the first leg of `a7_channel` (1.4 s) while parts 3 and 4 write; when the liquid reaches the triangle of `a7_carried` it turns green, the triangle brightens, parts 5 and 6 write and part 6 turns #a8e6a1; the second leg runs down to the dial (0.8 s), the needle rises, parts 7 and 8 write and part 8 lights. The dial carries no decimal. Replace caption at the start.",
+          "target": "a7_card_chain part 6; a7_channel",
+          "caption": "The paper states: m independent points force the sum up to m."
+        },
+        {
+          "b": 8,
+          "verb": "SHOW",
+          "s": 4.0,
+          "do": "Ambient rotation continues. The other direction, in one shot. `a7_cells`, `a7_bars` and `a7_channel` sink and fade (0.6 s). The graph plane of `a7_converse` rises (standing in the plane y = 1.0) and its coral graph is Created (0.9 s); from the contact point at s = 1 the three orthonormal arrows e_1, e_2, e_3 unfold one after another (0.9 s); each sends a beam to the neutral cubic outline, which fades in at the front, and ignites one white-gold spark P_1, P_2, P_3 without coordinates (1.0 s). `a7_card_thm13` replaces the chain on the plate (header and label 'Theorem 1.3, as the paper states it'). Replace caption at the start.",
+          "target": "a7_converse; a7_card_thm13",
+          "caption": "The paper states: a zero of order r gives r independent rational points."
+        },
+        {
+          "b": 9,
+          "verb": "RETURN_2D",
+          "s": 2.6,
+          "do": "Stop ambient rotation. One kit move to the rest pose (2.0 s) while the graph plane of `a7_converse` and the upright parts of `a7_carried` fold down flat. On the plate `a7_card_thm13` moves to the right half and `a7_card_thm12` slides in from the left to face it (0.8 s); then both merge into `a7_card_equal` (0.8 s): the two inequality signs close into one equals sign. The three sparks and the green triangle remain on the floor. Replace caption at the start.",
+          "target": "a7_card_thm12; a7_card_thm13; a7_card_equal",
+          "caption": "The paper states both inequalities. Together: the two ranks are equal."
+        },
+        {
+          "b": 10,
+          "verb": "BEAT",
+          "s": 1.0,
+          "do": "Camera still. The equals sign of `a7_card_equal` glows once; the three sparks pulse. Caption stays. Rest pose.",
+          "target": "a7_card_equal part 1",
+          "caption": "The paper states both inequalities. Together: the two ranks are equal."
+        }
+      ]
+    },
+    {
+      "act": 8,
+      "title": "A preprint states: the two ranks are equal.",
+      "seconds": 28.4,
+      "set_piece": "A slow orbit of the coral rank 3 crystal (from the lattice vectors) with the four dials at their computed L = 13 values, under Theorem 1.1 as the paper states it, the known-before plates and the status plate.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3.0,
+          "do": "Rest pose. `a8_crystal` glows on the deck at 50% opacity, seen from above (re-created carried object). `headline`, font 66: 'A preprint states: the two ranks are equal.' Write 0.8, hold 1.4, FadeOut 0.8.",
+          "target": "headline; a8_crystal",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "TILT_3D",
+          "s": 2.6,
+          "do": "`a8_crystal` to full opacity. One kit move (2.4 s): phi 62, theta -110, zoom 1.0, centre = C + (0, -0.4, 1.9). During it `a8_dials` (standing in the plane y = -2.6, in front of the crystal) fade in with needles and readouts at the L = 13 values, short of their ticks. At the end of the move start ambient rotation, rate 0.04 (it runs through beat 6: theta from -110 to about -71). Caption in.",
+          "target": "a8_crystal; a8_dials",
+          "caption": "Four table curves, computed for this film."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 3.8,
+          "do": "Ambient rotation continues. `a8_plate_thm`: the great plate fades in with its heading (0.6 s), then the formula writes part by part (2.0 s): 'rank E(Q)' in coral, '=' neutral with glow, 'ord_{s=1} L(E, s)' in prime blue. Replace caption at the start. Hold.",
+          "target": "a8_plate_thm part 2",
+          "caption": "The lattice's dimension equals the order of the zero."
+        },
+        {
+          "b": 4,
+          "verb": "SHOW",
+          "s": 3.0,
+          "do": "Ambient rotation continues. `a8_known1` replaces the theorem on the same plate (0.8 s). Replace caption. Hold 2.2 s.",
+          "target": "a8_known1",
+          "caption": "Known before the paper, as the paper itself recalls."
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 3.4,
+          "do": "Ambient rotation continues. `a8_known2` replaces `a8_known1` (0.8 s). The gold and coral dials pulse twice: ranks 2 and 3, beyond the earlier general theorems. Replace caption. Hold.",
+          "target": "a8_known2; a8_dials (gold, coral)",
+          "caption": "Before: equality known for analytic rank 0 or 1. The paper states: every curve."
+        },
+        {
+          "b": 6,
+          "verb": "SHOW",
+          "s": 7.0,
+          "do": "Ambient rotation continues. `a8_status` replaces `a8_known2` (0.8 s) and is held 6.2 s over the turning crystal; the last line 'This film proves nothing.' fades in last and largest. The sparks twinkle. No other text enters. Replace caption at the start.",
+          "target": "a8_status",
+          "caption": "Four table curves, ranks known before. These numbers cannot test the theorem."
+        },
+        {
+          "b": 7,
+          "verb": "RETURN_2D",
+          "s": 2.4,
+          "do": "Stop ambient rotation. One kit move to the rest pose (2.2 s) while `a8_dials` fold down flat. `a8_status` and the caption stay in frame to the end; the crystal's sparks keep glowing on the floor. The automatic clear-out ends the film. Rest pose.",
+          "target": "a8_status; a8_crystal",
+          "caption": "Four table curves, ranks known before. These numbers cannot test the theorem."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    "Manim CE 0.19+, scene class ThreeDScene, top-down stage pattern: rest pose phi = 0, theta = -90 degrees, zoom 1, centred on the station centre C. Every act starts and ends in the rest pose. All positions in this spec are offsets from C; the runtime owns C. Never hard-code station coordinates.",
+    "Camera moves only through the kit (`self.cam` for a general move with phi / theta / zoom / centre / run time, `self.zoom_to` for a zoom onto a mobject or point, `self.pull_back` for the return to the rest pose), using the kit's own signatures; the numbers in the beats are the arguments. Never call .animate on self.camera. Ambient rotation (self.begin_ambient_camera_rotation, rate <= 0.16; this spec uses 0.04 to 0.1) only inside set pieces; stop it before any kit move. Each camera move in a beat is ONE call (frame centre, phi, theta and zoom together). If the kit cannot take added animations, play the listed animation directly before the move and keep the beat's total seconds.",
+    "Timing: the beats of each act add up to its `seconds` minus 3.2 (flight 2.0 s and clear-out 1.2 s are automatic). Act seconds: 25.0, 28.0, 30.0, 29.0, 34.0, 34.0, 30.0, 28.4; total 238.4 <= 240. Inside a beat, play the listed animations and then self.wait for the rest so the beat lasts exactly `s`. Do not add beats or seconds.",
+    "Self-contained acts: every act builds `world`, its own data and its own objects; nothing persists between acts. 'Carried' objects are re-created.",
+    "Text discipline: at most ONE headline, or TWO text blocks (one card + one caption), visible at once. Headlines, captions and cards are fixed in frame (add_fixed_in_frame_mobjects). Captions are italic, font 28 to 32, at most 14 words, replaced and never stacked. Small tags attached to objects (font <= 22) are labels, not text blocks, and must not overlap anything. Formulas that are zoomed (a4_f08, a5_f13, a6_f17) lie in world space on the floor and are never fixed in frame.",
+    "Safe areas in the top-down frame (14 x 8): world content stays within |x| <= 6.6 and y in [-2.9, 3.7]; while a card is up, world content that must be read stays below y = 2.5; the caption owns y < -3.0. If two objects still touch, nudge the smaller one by at most 0.4.",
+    "Every visible object within 20 units of the frame centre along the view axis. Upright planes are built flat, rotated up about their base line (rotate(PI/2, axis=RIGHT, about_point=base)) and folded down with the reverse Rotate.",
+    "MathTex: use the `latex_parts` verbatim as separate arguments; address parts by index, never by tex string. Glyph-level colouring uses the guarded rules in the object specs; if a guard fails, colour the whole part. Formulas from the paper are shown exactly as given; do not edit subscripts or reorder terms.",
+    "Geometry is computed: curves from y = (-1 \u00b1 sqrt(1 + 4 f(x)))/2, multiples of P with fractions.Fraction, points modulo p by the double loop plus O (good primes only), a_p, A(p^j) by the recurrence, positions j log p and triangle heights with numpy, linear coefficients with numpy.log and numpy.euler_gamma, lattice points from the given vectors. Data rows (products, L graphs, T_L, S(T), lattice vectors) are used verbatim as arrays. Every number on screen is formatted from a computed value or an array entry; no typed decimal. Keep the listed assertions.",
+    "Never run the point-count loop at a bad prime (37 for 37a1, 11 for 11a3, 389, 5077) and never caption a bad prime's entry as a count. The 37a1 Hasse light at p = 37 is omitted. T_L is never derived from S(T).",
+    "Craft: thick strokes (width >= 6 for main curves) with glow copies instead of hairlines; LaggedStart for ensembles; heavy objects (the 125-dot crystal, the torus) are built once per act with low resolution (Dot3D resolution (6, 6), torus (28, 14)) and never rebuilt; something moves in every second (star drift, pulses, twinkles). No external assets, no file IO, no network, no images, no sound.",
+    "Colour: use the palette exactly. One colour per curve for the whole film; rational points white-gold; primes blue; A > 0 orange, A < 0 violet; the triangle weight pale green everywhere. Only r_alg and r_an change colour, as specified.",
+    "Honesty, status of the paper: it is a preprint with the author line OpenAI, not refereed as far as we know. Theorem 1.1, 1.2, 1.3, the limit of T_L, Corollary 16.1 and every step of the proof sketch appear only with 'the paper states' (in the caption, the headline or the card header). The film never says proved, solved, settled or confirmed in its own voice. The status plate of act 8 is held at least 6 s and says: preprint; author line OpenAI; not refereed as far as we know; the paper states only the rank equality ('We do not determine c_{r_alg} in general.'); this film proves nothing.",
+    "Honesty, what was known: Mordell\u2013Weil, Hasse, modularity, Gross\u2013Zagier and Kolyvagin (equality when r_an <= 1), Bhargava\u2013Skinner\u2013Zhang (a majority of curves), Goldfeld (the product asymptotic implies rank equality and the Riemann hypothesis for L(E, s)) are stated as known before the paper. The product asymptotic of act 4 is 'conjectured from experiment'; the paper does not state it as proved, and no fitted power law is drawn over the ragged data.",
+    "Honesty, numbers: the four curves and their ranks are table values (Cremona, LMFDB), known before the paper and not from it. All numbers are 'computed for this film'; they show what the statement says and cannot test the theorem (said in the caption of act 8). The needles stop at the true values at L = 13 (0.199, 1.069, 1.901, 2.712 from the arrays), visibly short of 0, 1, 2, 3. 'Remainder bounded here' means on this grid for these four curves, not a proof of O_E(1). L(E, s) is drawn only for real s on the computed segment; no complex plane.",
+    "Honesty, schematics: act 7 carries the header 'schematic of the paper's sketch, errors suppressed' on every card; its grid size, bar heights and dial carry no data and no decimals; the three sparks P_1, P_2, P_3 have no coordinates and are not the known generators. The torus is captioned as a picture of the grid, not of the group. Height space is labelled abstract. The point O is indicated, never drawn as a finite point of the real curve. No coordinate of any multiple of P is moved; 6P = (6, 14) is marked 'off frame'.",
+    "Out of scope, do not add: the refined BSD formula, periods, Tamagawa numbers, Sha formulas, modular forms, quaternions, Gram-matrix estimates, the 98% test, Frobenius roots as complex numbers, prize talk, portraits, Example 16.2 (dropped for time), the cards P + Q + R = O and the height pairing (dropped for time)."
+  ],
+  "acceptance": [
+    "Duration and structure: 8 acts, total 238.4 s (<= 240); each act opens with a full-screen headline (font >= 64) that is held and faded before any formula appears, and starts and ends top-down at zoom 1.",
+    "The camera reaches zoom 3.0 exactly once (act 6, into the letter r of Corollary 16.1), holds there while r takes the four curve colours with the stamps r = 0, 1, 2, 3, and pulls back to zoom 1; the smaller zooms (2.0 in acts 4 and 5, 2.2 on s = 1) are each followed by a pull-back.",
+    "Every formula on screen has a one-line italic caption of at most 14 words; never more than one headline or two text blocks (card + caption) at once; no overlapping text; captions are replaced, never stacked.",
+    "Each act has a 3D set piece during which the camera is never still (kit move or ambient rotation), and the background is never flat black (floor, drifting stars, haze visible in every frame).",
+    "Numbers check against the data: the multiples of P read (1, 0), (-1, -1), (2, -3), (1/4, -5/8), (-5/9, 8/27), (21/25, -69/125) with 6P = (6, 14) marked off frame; modulo 7 the counter reaches 9 and the card reads a_7 = 7 + 1 \u2212 9 = \u22121; the wall shows 5, 7, 8, 9, 17, 16, 18, 20; the product end tags read 6.14, 100.31, 825.34, 9819.88; the vessel ends at 1.143; the dials stop at 0.199, 1.069, 1.901, 2.712, visibly short of the ticks marked 'stated limit'.",
+    "Colour identity holds throughout: silver-blue / cyan / gold / coral for ranks 0 / 1 / 2 / 3, white-gold rational points, blue primes, orange and violet columns for A > 0 and A < 0, pale green for the triangle weight in both formulas and geometry.",
+    "Status is in plain view: every claim from the preprint carries 'the paper states' (acts 5 to 8); act 4 labels the product law 'conjectured from experiment'; act 7 shows the header 'schematic of the paper's sketch, errors suppressed' on every card; act 8 shows the known-before plates and holds the status plate (preprint, author line OpenAI, not refereed as far as we know, only the rank equality, 'This film proves nothing.') for at least 6 seconds, with the caption that the numbers cannot test the theorem.",
+    "Honest pictures: the four product curves are ragged polylines with their real dips and no fitted curve; the L graphs are real-s only and the coral curve is truly flat at s = 1; no light leaves the Hasse band and the bad prime 37 has no light; the torus caption says it is a picture of the grid, not the group."
+  ]
+}

@@ -1,0 +1,1384 @@
+{
+  "shots": [
+    {
+      "beat": 1,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'A curve. Some of its points are fractions.'",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "position": "station centre (0, 0), fixed in frame",
+        "font_size": 68,
+        "color": "#faf9f5",
+        "timing": "write 0.8, hold 1.4, fade 0.8",
+        "world": "Mirrored floor, star field and indigo-to-teal haze are already alive and drifting behind the words. No flat black."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 2,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "The real curve 37a1 as a thick cyan (#35d6e6) glowing tube: oval and infinite branch from y = (-1 +- sqrt(1 + 4(x^3 - x)))/2, with faint integer-tick axes and the dashed mirror line y = -1/2. Equation card f01 on a glass plate.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.2,
+        "position": "The curve lies in the floor plane, lifted to z = 0.15 with a light pool and reflection under it. Scale about 1.2 world units per curve unit, computed so that x in [-1.7, 2.6] and y in [-4.3, 3.3] fill at least 80% of the frame height. Curve point (0.4, -0.5) sits at the station centre. Equation card fixed in frame, top left, whole formula cyan. The tube is drawn with Create from left to right, oval first, then the branch.",
+        "note": "The curve is a true planar picture. The point O is not drawn; the two ends of the branch fade upward and downward out of frame."
+      },
+      "caption_text": "A cubic curve: y\u00b2 + y = x\u00b3 \u2212 x.",
+      "formula_id": "f01_curve_37a1",
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 3,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "White-gold spark (#ffe9b0) P at (0, 0) on the curve, with glow layers and the tag 'P = (0, 0)'.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 1.0,
+        "position": "curve coordinates (0, 0) mapped by the scene's scale function",
+        "note": "Flash and settle. The spark keeps a slow pulse for the whole act so that something moves every second."
+      },
+      "caption_text": "The sparks are points with rational coordinates.",
+      "formula_id": "f01_curve_37a1",
+      "part_index": null,
+      "seconds": 1.6
+    },
+    {
+      "beat": 4,
+      "act_number": 1,
+      "verb": "TILT_3D",
+      "target": "Set piece 1 begins: the chord law as light. During the tilt the tangent beam at P (the line y = -x) shoots along the curve plane, strikes the cubic at (1, -1), then a vertical drop of light crosses the mirror line y = -1/2 and ignites 2P = (1, 0).",
+      "params": {
+        "phi": 55,
+        "theta": -70,
+        "zoom": 1.15,
+        "run_time": 2.2,
+        "frame_center": "curve point (0.5, -0.5)",
+        "position": "The beam is a thick white tube with a glow copy, drawn by Create over 1.2 s. The third point flashes dim gray. The drop is a short bright segment from (1, -1) to (1, 0).",
+        "note": "One move_camera call. The equation card fades out as the tilt starts. Slope and points are computed with fractions.Fraction: slope (3x^2 - 1)/(2y + 1) = -1 at P. Tag '2P = (1, 0)' appears at the spark."
+      },
+      "caption_text": "Two rational points give a third.",
+      "formula_id": "f02_chord_law",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 5,
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "Ambient rotation while the chord beam through P and 2P (the line y = 0) strikes the cubic at (-1, 0) and drops across the mirror line to 3P = (-1, -1).",
+      "params": {
+        "phi": 55,
+        "rate": 0.1,
+        "zoom": 1.15,
+        "run_time": 2.8,
+        "position": "Beam from (-1.6, 0) to (2.4, 0) in curve coordinates. Third point (-1, 0) flashes gray, drop to (-1, -1), spark and tag '3P = (-1, -1)'.",
+        "note": "The optional card f02 (P + Q + R = O) is dropped; the beam carries the law."
+      },
+      "caption_text": "Two rational points give a third.",
+      "formula_id": "f02_chord_law",
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 6,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "The ensemble 4P, 5P, 7P, 8P as sparks lit one by one (LaggedStart, lag 0.6), each with its exact coordinate tag built from Fractions: 4P = (2, -3), 5P = (1/4, -5/8), 7P = (-5/9, 8/27), 8P = (21/25, -69/125). For 6P = (6, 14), an arrow of light runs up the infinite branch to the frame edge with the tag '6P = (6, 14), off frame'.",
+      "params": {
+        "phi": 55,
+        "rate": 0.1,
+        "zoom": 1.15,
+        "run_time": 3.4,
+        "position": "Each spark at its true curve position. Each tag flares at full size for 0.8 s, then shrinks to a small secondary-gray tag (#b0aea5) so that only the newest tag is large. The 6P arrow sits near the upper right frame edge on the branch.",
+        "note": "Ambient rotation continues. All eight multiples are computed by the addition formulas and asserted against the data list. No coordinate is moved."
+      },
+      "caption_text": "From P = (0, 0): 2P, 3P, ... The multiples never repeat.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 7,
+      "act_number": 1,
+      "verb": "RETURN_2D",
+      "target": "The camera rises back to straight above. The whole chain of sparks is seen at once on the glowing curve; the fraction tags of 5P, 7P, 8P brighten together.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.0,
+        "frame_center": "station centre",
+        "note": "One move_camera call; stop ambient rotation first. Beams fade to faint traces."
+      },
+      "caption_text": "The fractions grow, and the list never ends.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 8,
+      "act_number": 1,
+      "verb": "BEAT",
+      "target": "Stillness of the camera. The spark P swells, lifts 0.6 units off the curve and hovers; this is the object carried to act 2. Stars drift.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "hold": 1.2,
+        "note": "The curve dims to 50% while P brightens."
+      },
+      "caption_text": "Does this endless list have a shape?",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.0
+    },
+    {
+      "beat": 1,
+      "act_number": 2,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'The rank is the number of directions.' The carried spark P glows alone at the station centre beneath the words.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "position": "centre, fixed in frame",
+        "font_size": 68,
+        "timing": "write 0.8, hold 1.4, fade 0.8",
+        "note": "P is re-created here; objects do not persist between acts."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 2,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "The spark P multiplies into sparks P, 2P, 3P, ... which line up as equally spaced cyan beads at the real step 0.2261 times the common scale S. Why: the size of the fractions (the canonical height) becomes distance.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.2,
+        "position": "A vertical row centred at (-3.6, 0), beads n = -12 .. 12. A small tag 'height space (abstract): E(Q) \u2297 R' sits top left in secondary gray.",
+        "note": "S is computed in the file so that the rank 3 crystal (|n_i| <= 2) is about 4 units wide. The same S is used for all four lattices so lengths and angles are true. The optional card f04 is dropped; the caption carries it."
+      },
+      "caption_text": "Size of the fractions becomes distance (the canonical height).",
+      "formula_id": "f04_height_pairing",
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 3,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "Mordell-Weil card f03 written term by term on a dark glass plate with a bright edge, and the rank 0 lattice: five silver-blue (#c8d4e6) torsion sparks of 11a3 collapse into one lone point. The exponent r_alg (part 5) turns silver-blue and a counter beside the card reads 0.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.4,
+        "position": "Card fixed in frame, top centre. Lone point at (-5.8, 0) with a light pool. The 'height space' tag fades as the card arrives.",
+        "note": "E(Q) in white-gold, Z in olive #9fb37a, exponent neutral until coloured."
+      },
+      "caption_text": "Finitely many generators. The rank counts the independent ones. (Known since the 1920s.)",
+      "formula_id": "f03_mordell_weil",
+      "part_index": 5,
+      "seconds": 3.2
+    },
+    {
+      "beat": 4,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "Rank 1: the cyan bead row pulses and the exponent turns cyan, counter 1. Rank 2: the skew gold (#f0c64a) grid of 389a1 from the vectors (0.5718, 0) and (-0.4695, 0.6828), |n_i| <= 3, built by LaggedStart from the origin outward with two thick basis arrows; exponent gold, counter 2.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.8,
+        "position": "Gold grid centred at (-0.6, 0). Each lattice has its own light pool on the mirrored floor.",
+        "note": "Lattice points computed as n1 v1 + n2 v2, scaled by S."
+      },
+      "caption_text": "One direction: a row of beads. Two directions: a skew grid.",
+      "formula_id": "f03_mordell_weil",
+      "part_index": 5,
+      "seconds": 3.4
+    },
+    {
+      "beat": 5,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "Rank 3: the coral (#d97757) crystal of 5077a1 from the vectors (1.1699, 0, 0), (-0.5931, 0.9237, 0), (-0.0341, -0.7953, 0.5977), points n1 v1 + n2 v2 + n3 v3 with |n_i| <= 2 (125 sparks), three thick glowing basis arrows. Exponent coral, counter 3.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.0,
+        "position": "Crystal centred at (4.0, 0, 1.4), lifted so its lowest layer clears the floor. Built once by LaggedStart layer by layer.",
+        "note": "Heavy object: build it once as a VGroup of Dot3D with one glow copy and never rebuild it within the act."
+      },
+      "caption_text": "Three directions: a crystal.",
+      "formula_id": "f03_mordell_weil",
+      "part_index": 5,
+      "seconds": 2.4
+    },
+    {
+      "beat": 6,
+      "act_number": 2,
+      "verb": "TILT_3D",
+      "target": "Set piece 2: fly down beside the coral crystal.",
+      "params": {
+        "phi": 62,
+        "theta": -60,
+        "zoom": 1.7,
+        "run_time": 2.4,
+        "frame_center": "crystal centre (4.0, 0, 1.4)",
+        "note": "One move_camera call. The card stays fixed in frame at the top. The gold grid stays in the far layer and the star field shows parallax."
+      },
+      "caption_text": "Three directions: a crystal.",
+      "formula_id": "f03_mordell_weil",
+      "part_index": 5,
+      "seconds": 2.4
+    },
+    {
+      "beat": 7,
+      "act_number": 2,
+      "verb": "ORBIT",
+      "target": "Ambient rotation around the crystal. The three basis arrows flash one after another (1, 2, 3) and the counter steps with them.",
+      "params": {
+        "phi": 62,
+        "rate": 0.1,
+        "zoom": 1.7,
+        "run_time": 4.0,
+        "note": "The crystal fills more than half the frame height. Sparks twinkle with a slow random phase."
+      },
+      "caption_text": "Rank = number of independent directions. Curves and ranks: table values (LMFDB).",
+      "formula_id": "f03_mordell_weil",
+      "part_index": 5,
+      "seconds": 4.0
+    },
+    {
+      "beat": 8,
+      "act_number": 2,
+      "verb": "RETURN_2D",
+      "target": "Rise back to straight above. All four lattices are seen together in one line: point, row, grid, crystal, each in its colour.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.0,
+        "frame_center": "station centre",
+        "note": "Stop ambient rotation, then one move_camera call. The exponent on the card returns to neutral white."
+      },
+      "caption_text": "A point, a row, a grid, a crystal: rank 0, 1, 2, 3.",
+      "formula_id": "f03_mordell_weil",
+      "part_index": 5,
+      "seconds": 2.2
+    },
+    {
+      "beat": 9,
+      "act_number": 2,
+      "verb": "BEAT",
+      "target": "Stillness. The four lattices breathe. The card fades during the beat.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "hold": 1.2
+      },
+      "caption_text": "Is there another place where the rank leaves a trace?",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.2
+    },
+    {
+      "beat": 1,
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'Now solve the same equation modulo p.' The cyan curve of 37a1 glows dimly on the floor behind the words (re-created, carried object).",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "font_size": 68,
+        "timing": "write 0.8, hold 1.2, fade 0.8",
+        "position": "centre, fixed in frame; curve at 35% opacity filling the frame height"
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 2,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "The shatter: the cyan tube breaks into particles that snap onto the solutions of y\u00b2 + y = x\u00b3 \u2212 x modulo 7 on a 7 by 7 grid of dim dots. Why: the same equation, solved in a finite world.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.4,
+        "position": "Grid centred at (0, 0.2), cell size 0.8, so the grid is 5.6 units square (70% of frame height). Axis ticks 0..6 in gray. The point O is a neutral white spark above the top edge at (0, 3.5) with the tag 'O'.",
+        "note": "Points from a double loop over x, y in 0..6. Assert 8 affine points and 9 with O. Each point is a cyan spark with glow."
+      },
+      "caption_text": "Modulo 7 the curve becomes a finite set of points.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 3,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "A dot walks off the right edge of the grid and re-enters on the left. A counter ticks 1 .. 8 as the points flash in turn, then 9 on the spark O. Card f05 writes on a glass plate with p in prime blue (#6a9bcc) and #E(F_p) in cyan.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.6,
+        "position": "Card fixed in frame, top centre. Counter as a large numeral at the right of the grid (5.4, 0).",
+        "note": "The counter value comes from the loop, not from typed text."
+      },
+      "caption_text": "Count the points. Compare with p + 1.",
+      "formula_id": "f05_ap_definition",
+      "part_index": 6,
+      "seconds": 3.2
+    },
+    {
+      "beat": 4,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "Card f05 morphs into its instance f06: a_7 = 7 + 1 \u2212 9 = \u22121. Why: put the counted number into the definition.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 1.2,
+        "position": "same card plate",
+        "note": "TransformMatchingTex. The strings 7, 9 and \u22121 are built from the computed count. The 9 is cyan, the result \u22121 is prime blue with a glow."
+      },
+      "caption_text": "Nine points, one more than p + 1: the error is \u22121.",
+      "formula_id": "f06_ap_instance_p7",
+      "part_index": 8,
+      "seconds": 2.2
+    },
+    {
+      "beat": 5,
+      "act_number": 3,
+      "verb": "TILT_3D",
+      "target": "Set piece 3: the camera drops while the square grid rolls up, left edge to right and bottom to top, into a real 3D torus (angles 2\u03c0x/7 and 2\u03c0y/7) that carries the same nine sparks.",
+      "params": {
+        "phi": 60,
+        "theta": -50,
+        "zoom": 1.2,
+        "run_time": 3.0,
+        "frame_center": "torus centre (0, 0, 1.6)",
+        "position": "Torus with major radius 2.0 and minor radius 0.9, a translucent indigo surface with a bright rim and the 7 by 7 grid lines on it.",
+        "note": "One move_camera call, played together with the surface morph. The counter fades. Card f06 stays at the top."
+      },
+      "caption_text": "Modulo p the grid wraps around. (A picture of the grid, not the group.)",
+      "formula_id": "f06_ap_instance_p7",
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 6,
+      "act_number": 3,
+      "verb": "ORBIT",
+      "target": "Ambient rotation around the torus with its nine sparks.",
+      "params": {
+        "phi": 60,
+        "rate": 0.1,
+        "zoom": 1.2,
+        "run_time": 2.6,
+        "note": "The torus itself also turns slowly about its axis so the sparks pass in front and behind."
+      },
+      "caption_text": "Modulo p the grid wraps around. (A picture of the grid, not the group.)",
+      "formula_id": "f06_ap_instance_p7",
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 7,
+      "act_number": 3,
+      "verb": "RETURN_2D",
+      "target": "The camera rises to straight above while the torus unrolls and shrinks into a small 7 by 7 tile at its slot in the coming wall.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.0,
+        "frame_center": "station centre",
+        "note": "Stop ambient rotation first. Card f06 fades out during the move."
+      },
+      "caption_text": "One prime, one count. Now many primes.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.0
+    },
+    {
+      "beat": 8,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "The wall of primes: eight tiles for p = 2, 3, 5, 7, 11, 13, 17, 19, each a p by p grid with its computed cyan constellation, and beneath each a tag 'p = 11: 17 points'. Counts 5, 7, 8, 9, 17, 16, 18, 20, asserted against the data row.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.4,
+        "position": "Two rows of four tiles, tile side 2.2, centres at x = -4.8, -1.6, 1.6, 4.8 and y = 1.7, -1.7. LaggedStart, lag 0.2.",
+        "note": "Tags are small labels attached to tiles, p in prime blue and the count in cyan. All eight primes are good for 37a1."
+      },
+      "caption_text": "Eight primes, eight counts. Computed for this film.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 9,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "The tiles collapse into lights that fly into the Hasse band, a pale glass band between \u22121 and 1. The values a_p/(2\u221ap) for the primes below 100 appear as lights: cyan for 37a1 (the bad prime 37 omitted) and coral for 5077a1 (25 lights, 21 of them below zero). Card f07 appears. Why: every count becomes one bounded error.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.4,
+        "position": "Band 12 units wide and 5 units tall, centred at (0, -0.2), edges at y = \u00b12.5 marked '1' and '\u22121', a faint zero line. Lights placed left to right in order of p. Card fixed in frame, top centre.",
+        "note": "Values computed as a_p / (2 sqrt p) from the scene's own point counts for both curves. Lights arrive by LaggedStart and keep twinkling. The coral lights crowd toward the lower edge."
+      },
+      "caption_text": "The error a_p never leaves this band (Hasse). It looks like noise.",
+      "formula_id": "f07_hasse",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 10,
+      "act_number": 3,
+      "verb": "BEAT",
+      "target": "Stillness. The lights twinkle inside the band. The coral ones near \u22121 pulse once together.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "hold": 1.2,
+        "note": "Card f07 stays until the clear-out."
+      },
+      "caption_text": "What could this noise know about the crystal?",
+      "formula_id": "f07_hasse",
+      "part_index": null,
+      "seconds": 1.2
+    },
+    {
+      "beat": 1,
+      "act_number": 4,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'The counts carry a signal.' A row of prime lights on a logarithmic axis glows along the bottom of the station (re-created, carried object).",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "font_size": 68,
+        "timing": "write 0.8, hold 1.2, fade 0.8",
+        "position": "Headline at centre. Prime lights at y = -3.3 at x proportional to log p, in prime blue #6a9bcc."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 2,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "The experiment: four luminous polylines of the product of #E(F_p)/p against log x, through exactly the ten data values per curve (x = 10 .. 300000), on a logarithmic vertical axis, drawn left to right together. Silver-blue jitters near 6, cyan reaches 100.31, gold reaches 825.34 with its real dip, coral reaches 9819.88. Formula f08 lies on the floor above the plot with the heading 'conjectured from experiment (Birch and Swinnerton-Dyer)'.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.8,
+        "position": "Plot on the floor, 12 wide by 5 tall, centred at (0, -0.6). Formula f08 in world space on a floor glass plate at (0, 3.0), width about 8, with the heading in small gray type on the same plate. End tags 6.14, 100.31, 825.34, 9819.88 taken from the arrays.",
+        "note": "Raw polylines, as ragged as the data, with no fitted curve. Axis tags 'log x' and 'product (log scale)'."
+      },
+      "caption_text": "An experiment: higher rank, more points modulo p. Computed for this film.",
+      "formula_id": "f08_bsd_product",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 3,
+      "act_number": 4,
+      "verb": "ZOOM_IN",
+      "target": "The exponent r_alg of f08 (part 5). The rest of the formula dims to 30%. The exponent gains a glow and flickers through the four curve colours as the four polylines pulse in turn.",
+      "params": {
+        "zoom": 2.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "frame_center": "f08[5].get_center()",
+        "note": "One move_camera call. The top of the fan of curves stays visible at the lower edge of the frame."
+      },
+      "caption_text": "Conjectured from experiment: that power is the rank.",
+      "formula_id": "f08_bsd_product",
+      "part_index": 5,
+      "seconds": 1.8
+    },
+    {
+      "beat": 4,
+      "act_number": 4,
+      "verb": "PULL_BACK",
+      "target": "Back to the whole station: the exponent seen inside the product formula, above the four ragged curves.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "frame_center": "station centre"
+      },
+      "caption_text": "Conjectured from experiment: that power is the rank.",
+      "formula_id": "f08_bsd_product",
+      "part_index": 5,
+      "seconds": 1.4
+    },
+    {
+      "beat": 5,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "f08 morphs into the Euler product f09 on the same floor plate. Each prime light at the bottom sends a thin thread of light up into the good factor (part 3), which glows. Why: the same counts, packed into one function of s.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 1.6,
+        "position": "f09 at (0, 3.0), width about 11. The plot dims to 40%.",
+        "note": "L(E, s) and a_p in prime blue. Threads by LaggedStart."
+      },
+      "caption_text": "One function built from all the point counts.",
+      "formula_id": "f09_euler_product",
+      "part_index": 3,
+      "seconds": 2.4
+    },
+    {
+      "beat": 6,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "The lit factor (part 3 of f09) leaves the product and becomes the line f10: 1 \u2212 a_p/p + 1/p = #E(F_p)/p. The rest of f09 fades. Why: at s = 1 the reciprocal factor is the point count over p.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 1.4,
+        "position": "f10 at (0, 3.0), width about 7",
+        "note": "The right side #E(F_p)/p in cyan with a glow. No infinite product is shown converging at s = 1."
+      },
+      "caption_text": "At s = 1 each factor is a point count over p.",
+      "formula_id": "f10_factor_at_one",
+      "part_index": 6,
+      "seconds": 2.2
+    },
+    {
+      "beat": 7,
+      "act_number": 4,
+      "verb": "TILT_3D",
+      "target": "Set piece 4, the zero. The product plot fades and a glass plane stands up from the floor carrying the four real graphs of L(E, 1 + t), t from \u22120.8 to 1.6, as thick tubes in the four curve colours through the 25 data values each. The line f10 fades and card f11 appears fixed in frame.",
+      "params": {
+        "phi": 58,
+        "theta": -72,
+        "zoom": 1.1,
+        "run_time": 2.4,
+        "frame_center": "(0, 0, 2.2)",
+        "position": "Glass plane upright in the x-z plane at y = 0, 11 wide and 5 tall. The s axis is horizontal, with s = 1 at x = -1.8 marked by a vertical thread of light. Vertical window about [\u22120.45, 0.75], computed in the file; the coral tube leaves the window at the left. Card f11 top centre.",
+        "note": "One move_camera call. Tubes drawn left to right. Axis tag 'real s only'."
+      },
+      "caption_text": "Four real graphs of L(E, s) near s = 1. Computed for this film.",
+      "formula_id": "f11_analytic_rank",
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 8,
+      "act_number": 4,
+      "verb": "ZOOM_IN",
+      "target": "The point s = 1 on the glass plane, where the four graphs meet the zero line: push in with a theta sweep. The tags 'order 0', 'order 1', 'order 2', 'order 3' land one by one in the curve colours.",
+      "params": {
+        "zoom": 2.2,
+        "phi": 58,
+        "theta": -100,
+        "run_time": 2.6,
+        "frame_center": "the point (s = 1, L = 0.1) on the plane",
+        "note": "One move_camera call with zoom and theta together. Silver-blue passes at height 0.2538 (tag from the array), cyan crosses, gold touches as a bowl, coral lies flat."
+      },
+      "caption_text": "Order 0, 1, 2, 3: each touches zero flatter than the last.",
+      "formula_id": "f11_analytic_rank",
+      "part_index": 2,
+      "seconds": 2.6
+    },
+    {
+      "beat": 9,
+      "act_number": 4,
+      "verb": "ORBIT",
+      "target": "A short ambient rotation, held close on the four contacts at s = 1. The coral inflection glows.",
+      "params": {
+        "phi": 58,
+        "rate": 0.08,
+        "zoom": 2.2,
+        "run_time": 1.2
+      },
+      "caption_text": "The order of the zero at s = 1 is the analytic rank.",
+      "formula_id": "f11_analytic_rank",
+      "part_index": 2,
+      "seconds": 1.2
+    },
+    {
+      "beat": 10,
+      "act_number": 4,
+      "verb": "PULL_BACK",
+      "target": "Back to the whole glass plane: the four contacts seen inside the four full graphs.",
+      "params": {
+        "zoom": 1.1,
+        "phi": 58,
+        "theta": -80,
+        "run_time": 1.4,
+        "frame_center": "(0, 0, 2.2)",
+        "note": "Stop ambient rotation first, then one move_camera call."
+      },
+      "caption_text": "The order of the zero at s = 1 is the analytic rank.",
+      "formula_id": "f11_analytic_rank",
+      "part_index": null,
+      "seconds": 1.6
+    },
+    {
+      "beat": 11,
+      "act_number": 4,
+      "verb": "RETURN_2D",
+      "target": "The camera rises to straight above while the glass plane folds down flat onto the floor, so the four graphs remain readable, dimmed to 40%. Card f11 morphs into the rank conjecture f12: r_alg = r_an.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.0,
+        "frame_center": "station centre",
+        "note": "r_alg in white-gold, r_an in prime blue, the equals sign neutral. The prime lights at the bottom stay lit."
+      },
+      "caption_text": "Birch and Swinnerton-Dyer conjectured: the two ranks are equal.",
+      "formula_id": "f12_rank_conjecture",
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 12,
+      "act_number": 4,
+      "verb": "BEAT",
+      "target": "Stillness. The prime lights on the logarithmic axis pulse in a wave from left to right.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "hold": 0.8
+      },
+      "caption_text": "Birch and Swinnerton-Dyer conjectured: the two ranks are equal.",
+      "formula_id": "f12_rank_conjecture",
+      "part_index": null,
+      "seconds": 0.8
+    },
+    {
+      "beat": 1,
+      "act_number": 5,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'Weigh every prime power with a triangle.' The prime lights on the logarithmic axis glow below (re-created, carried object).",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "font_size": 66,
+        "timing": "write 0.8, hold 1.2, fade 0.8",
+        "position": "Headline at centre. Log axis along y = -2.2 from x = -6 to 6, with u = 0 at x = -6."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 2,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "The paper's sum f13 written on the floor in world space, term by term in step with the picture: T_L, the sum sign (the prime lights flash), the counts (part 5), the weight (part 4, pale green #a8e6a1), the factor (part 2), then '= r_an + O_E(L^{-1})'.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 3.4,
+        "position": "Floor glass plate at (0, 1.4), formula scaled to 12.5 units wide. Prime lights stay on the axis at y = -2.2.",
+        "note": "Colours: p glyphs prime blue, A(p^j) pulsing between orange #ff8c1a and violet #9a6bff, r_an neutral, 2/L\u00b2 gray. Glyphs inside part 5 addressed by index after an index_labels check. The subscript is not edited."
+      },
+      "caption_text": "The paper's sum: point counts at prime powers, each with a weight.",
+      "formula_id": "f13_TL",
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 3,
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "Rehearsal zoom into the weight (L \u2212 j log p), part 4 of f13. The rest dims to 25%; the green factor gains a glow layer.",
+      "params": {
+        "zoom": 2.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "frame_center": "f13[4].get_center()",
+        "note": "One move_camera call, then a 1.0 s hold with the glow breathing."
+      },
+      "caption_text": "Where does this weight come from?",
+      "formula_id": "f13_TL",
+      "part_index": 4,
+      "seconds": 2.6
+    },
+    {
+      "beat": 4,
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "Back to zoom 1: the green weight seen inside the whole sum. The right end '= r_an + O_E(L^{-1})' brightens once.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "frame_center": "station centre"
+      },
+      "caption_text": "The paper states: its limit is the analytic rank.",
+      "formula_id": "f13_TL",
+      "part_index": 7,
+      "seconds": 1.4
+    },
+    {
+      "beat": 5,
+      "act_number": 5,
+      "verb": "TILT_3D",
+      "target": "Set piece 5, the triangle. The floor formula fades out. On the axis x = log(frequency) a bright pale green bar I of length L appears with a translucent ghost copy on top of it. Card f14 appears fixed in frame.",
+      "params": {
+        "phi": 55,
+        "theta": -75,
+        "zoom": 1.05,
+        "run_time": 2.4,
+        "frame_center": "(0, -0.5, 1.6)",
+        "position": "Bar I on the floor along y = -2.2 from x = -3 to 3 (L drawn as 6 units), thick tube with glow. A second axis for u runs along y = 0.6, from u = \u2212L at x = -6 to u = L at x = 6, with an upright glass plane above it for the triangle. Card f14 top centre, green except the equals signs.",
+        "note": "One move_camera call."
+      },
+      "caption_text": "The weight is the overlap of an interval with its own shift.",
+      "formula_id": "f14_triangle_weight",
+      "part_index": 0,
+      "seconds": 3.0
+    },
+    {
+      "beat": 6,
+      "act_number": 5,
+      "verb": "ORBIT",
+      "target": "Ambient rotation while the ghost slides from shift u = \u2212L to u = L. The overlap of bar and ghost glows bright green, and a green dot above the slider on the upright plane records the overlap length, drawing the triangle (L \u2212 |u|)_+ with apex L at u = 0. Beyond |u| = L the overlap is gone and the dot runs along zero.",
+      "params": {
+        "phi": 55,
+        "rate": 0.08,
+        "zoom": 1.05,
+        "run_time": 3.6,
+        "note": "A ValueTracker for u; the dot height is computed as max(L \u2212 |u|, 0). The traced triangle remains as a translucent green surface with a bright rim, apex about 3.2 units high."
+      },
+      "caption_text": "The weight is the overlap of an interval with its own shift.",
+      "formula_id": "f14_triangle_weight",
+      "part_index": 4,
+      "seconds": 3.6
+    },
+    {
+      "beat": 7,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "The ghost snaps to u = log 2, log 3, 2 log 2, log 5 in turn. At each stop the overlap bar is lifted upright and fits the triangle's height there exactly; a prime light marks the foot with its tag (2, 3, 4, 5).",
+      "params": {
+        "phi": 55,
+        "rate": 0.08,
+        "zoom": 1.05,
+        "run_time": 2.8,
+        "position": "Feet at u = j log p on the right half of the u axis, computed with numpy.",
+        "note": "Ambient rotation continues. Four snaps of about 0.6 s each; the upright bars remain as green posts."
+      },
+      "caption_text": "At shift j log p the overlap is exactly L \u2212 j log p.",
+      "formula_id": "f14_triangle_weight",
+      "part_index": 4,
+      "seconds": 2.8
+    },
+    {
+      "beat": 8,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "One prime's light (p = 2) splits into a ladder of lights at log 2, 2 log 2, 3 log 2 on the u axis, equally spaced, tagged 2, 4, 8. Card f15 replaces card f14.",
+      "params": {
+        "phi": 55,
+        "rate": 0.08,
+        "zoom": 1.05,
+        "run_time": 1.6,
+        "position": "card top centre",
+        "note": "Ambient rotation continues. The optional Example 16.2 (f16) is dropped for time."
+      },
+      "caption_text": "The count over F_p fixes the counts over F_{p^j}.",
+      "formula_id": "f15_A_p_squared",
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 9,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "The columns: the u axis rescales to the right half only (0 to L, L = 4.5, curve 37a1) under the triangle's sloping edge. Every good prime power p^j < e^L stands as a column of light at u = j log p, of height proportional to |A(p^j)| log p / p^j: violet #9a6bff for A < 0, orange #ff8c1a for A > 0, a dim stub for A = 0 (4 and 27). A green tick slides down the hypotenuse over each column.",
+      "params": {
+        "phi": 55,
+        "rate": 0.08,
+        "zoom": 1.05,
+        "run_time": 2.6,
+        "position": "u = 0 at x = -5, u = L at x = 5, triangle from height 3.2 down to 0. Columns by LaggedStart from left to right. Card f15 fades out.",
+        "note": "A(p) from the scene's point counts, higher powers from A(p^j) = a_p A(p^{j\u22121}) \u2212 p A(p^{j\u22122}). Assert A(2) = \u22122, A(4) = 0, A(8) = 4, A(9) = 3, A(25) = \u22126. The prime 37 is bad and is left out. Column height scale computed from the maximum."
+      },
+      "caption_text": "Each prime power adds one column. The triangle sets its weight.",
+      "formula_id": "f13_TL",
+      "part_index": 5,
+      "seconds": 3.2
+    },
+    {
+      "beat": 10,
+      "act_number": 5,
+      "verb": "TRANSFORM",
+      "target": "The pour: each column, scaled by the triangle's height at its foot, becomes a drop of light and flows into one glass vessel. The level rises on violet drops and falls a little on orange ones. Why: the sum carries a minus sign, so more points than expected push it up.",
+      "params": {
+        "phi": 55,
+        "rate": 0.08,
+        "zoom": 1.05,
+        "run_time": 2.6,
+        "position": "Vessel at (5.6, -1.6), a pale green glass cylinder 2.6 tall. The level is driven by the running partial sum, computed in the file.",
+        "note": "LaggedStart of drops in order of u. Ambient rotation continues."
+      },
+      "caption_text": "Violet: more points than expected. Those columns raise the level.",
+      "formula_id": "f13_TL",
+      "part_index": 5,
+      "seconds": 3.0
+    },
+    {
+      "beat": 11,
+      "act_number": 5,
+      "verb": "RETURN_2D",
+      "target": "The camera rises to straight above while the green triangle folds down flat onto the floor, with the column feet as lights along its base and the vessel glowing beside it.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 1.8,
+        "frame_center": "station centre",
+        "note": "Stop ambient rotation first. The triangle is the carried object."
+      },
+      "caption_text": "If the triangle grows, how fast does the level rise?",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 1,
+      "act_number": 6,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'The paper states: the sum grows like (rank / 2) T\u00b2.' The pale green triangle lies dimly on the floor behind the words (re-created, carried object).",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "font_size": 64,
+        "timing": "write 0.8, hold 1.4, fade 0.8",
+        "position": "Headline at centre on two lines; the triangle at 30% opacity."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 2,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "Corollary 16.1 (f17) written on the floor in world space, left to right, on a floor glass plate with a bright edge: the minus sign and sum, the counts, the green weight (T \u2212 j log p), then the right side with (r_alg / 2) T\u00b2 still neutral white. The triangle fades out as the weight turns green.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 3.0,
+        "position": "Formula centred at (0, 0.3), scaled to 12.8 units wide.",
+        "note": "p glyphs prime blue, part 3 green, parts 8 and 11 gray, part 5 neutral. Parts addressed by index, never by tex string."
+      },
+      "caption_text": "The paper states: the weighted count is a parabola in T.",
+      "formula_id": "f17_corollary_16_1",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 3,
+      "act_number": 6,
+      "verb": "ZOOM_IN",
+      "target": "THE BIG ZOOM. Everything except r_alg dims to 25%. The glyph r of part 5 gains two glow layers. The camera dives straight down into it, slowly, until the single letter fills the frame.",
+      "params": {
+        "zoom": 3.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.4,
+        "frame_center": "f17[5][0].get_center() (the glyph r, confirmed with index_labels)",
+        "note": "The slowest move of the film: one move_camera call with a smooth rate function, no cut. The stars keep drifting at the edges."
+      },
+      "caption_text": "The paper states: the weighted count is a parabola in T.",
+      "formula_id": "f17_corollary_16_1",
+      "part_index": 5,
+      "seconds": 3.6
+    },
+    {
+      "beat": 4,
+      "act_number": 6,
+      "verb": "TRANSFORM",
+      "target": "Inside the letter: r and its subscript cycle through the four curve identities, and with each colour the rank is stamped beside it: silver-blue 0, cyan 1, gold 2, coral 3. Why: the same letter is the rank of each curve.",
+      "params": {
+        "zoom": 3.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.6,
+        "position": "Stamps appear just to the right of the letter in world space, about 0.25 units high, each replacing the last.",
+        "note": "Four steps of 0.9 s. Stamp numerals come from the rank list in the file. The glow layers recolour with the glyph."
+      },
+      "caption_text": "This r counts independent rational points.",
+      "formula_id": "f17_corollary_16_1",
+      "part_index": 5,
+      "seconds": 3.6
+    },
+    {
+      "beat": 5,
+      "act_number": 6,
+      "verb": "BEAT",
+      "target": "Hold inside the letter on coral, stamp 3. The glow breathes once.",
+      "params": {
+        "zoom": 3.0,
+        "phi": 0,
+        "theta": -90,
+        "hold": 1.4
+      },
+      "caption_text": "This r counts independent rational points.",
+      "formula_id": "f17_corollary_16_1",
+      "part_index": 5,
+      "seconds": 1.4
+    },
+    {
+      "beat": 6,
+      "act_number": 6,
+      "verb": "PULL_BACK",
+      "target": "Back to zoom 1: the coral r seen inside the whole corollary, whose other terms return to full brightness.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0,
+        "frame_center": "station centre",
+        "note": "The stamp 3 shrinks away during the move."
+      },
+      "caption_text": "This r counts independent rational points.",
+      "formula_id": "f17_corollary_16_1",
+      "part_index": 5,
+      "seconds": 2.4
+    },
+    {
+      "beat": 7,
+      "act_number": 6,
+      "verb": "TILT_3D",
+      "target": "Set piece 6. The floor formula fades as the camera tilts. On the same deck the coral rank 3 crystal of 5077a1 rises (same lattice vectors as act 2, |n_i| <= 2, three basis arrows). A glass plane stands up behind it for the four sums.",
+      "params": {
+        "phi": 62,
+        "theta": -60,
+        "zoom": 1.0,
+        "run_time": 2.6,
+        "frame_center": "(0, 0, 2.0)",
+        "position": "Crystal centred at (-4.2, -0.4, 1.8), about 3.2 units tall. Glass plane upright in the x-z plane at y = 2.6, from x = -1.6 to 6, height 5.",
+        "note": "One move_camera call. The crystal is built once, before the move, at zero opacity, and fades in during it."
+      },
+      "caption_text": "The same r: the directions of the crystal, the bend of the sum.",
+      "formula_id": "f17_corollary_16_1",
+      "part_index": 5,
+      "seconds": 2.6
+    },
+    {
+      "beat": 8,
+      "act_number": 6,
+      "verb": "ORBIT",
+      "target": "Ambient rotation while four thick tubes S(T) rise from one origin on the glass plane, through the 23 data values each (T = 2 .. 13), in the four curve colours. Each has a faint ghost of (r/2) T\u00b2 + (log(2\u03c0/\u221aN) + \u03b3) T, and each carries its leading-term label: 0, \u00bd T\u00b2, T\u00b2, 3/2 T\u00b2.",
+      "params": {
+        "phi": 62,
+        "rate": 0.1,
+        "zoom": 1.0,
+        "run_time": 3.6,
+        "position": "Vertical scale computed from the maximum (229.21 at T = 13) so the coral tube reaches the top of the plane. Labels at the right ends of the tubes, in their colours (f19 instances built from the rank).",
+        "note": "Linear coefficients computed with numpy.log and numpy.euler_gamma. The remainder range (minimum and maximum over the four arrays) is computed in the file and shown as one small tag on the plane: 'remainder between a and b'."
+      },
+      "caption_text": "Four sums, bends 0, \u00bd, 1, 3/2. Remainder bounded here. Computed for this film.",
+      "formula_id": "f19_leading_terms",
+      "part_index": 0,
+      "seconds": 3.6
+    },
+    {
+      "beat": 9,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "Four dials in the curve colours rise on the floor in front, each with ticks at 0, 1, 2, 3 and its own integer marked 'stated limit'. The needles run through the 23 computed T_L values (L = 2 .. 13) and stop at 0.199, 1.069, 1.901, 2.712, visibly short. Card f18 appears fixed in frame.",
+      "params": {
+        "phi": 62,
+        "rate": 0.1,
+        "zoom": 1.0,
+        "run_time": 4.0,
+        "position": "Dials upright at y = -2.4, x = -0.6, 1.4, 3.4, 5.4, radius 0.85, each with a numeric readout under it driven by the same ValueTracker. Card f18 top centre.",
+        "note": "Ambient rotation continues. Needle values come from the T_L arrays, not from S(T). The readouts end on the L = 13 entries of the arrays."
+      },
+      "caption_text": "Computed for this film. The paper states the limit; needles show true values.",
+      "formula_id": "f18_TL_limit_card",
+      "part_index": 2,
+      "seconds": 4.6
+    },
+    {
+      "beat": 10,
+      "act_number": 6,
+      "verb": "RETURN_2D",
+      "target": "The camera rises to straight above. The glass plane and the dials fold down flat onto the floor so the four sums and four needles stay readable. The crystal is seen from above at the left.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.0,
+        "frame_center": "station centre",
+        "note": "Stop ambient rotation first. Card f18 stays until the clear-out."
+      },
+      "caption_text": "At L = 13 the needles stop short of 0, 1, 2, 3.",
+      "formula_id": "f18_TL_limit_card",
+      "part_index": 4,
+      "seconds": 2.4
+    },
+    {
+      "beat": 1,
+      "act_number": 7,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'The paper traps one sum between two ranks.' The pale green triangle and one dial marked r_an glow dimly at the right edge of the station (re-created, carried objects).",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "font_size": 66,
+        "timing": "write 0.8, hold 1.2, fade 0.8",
+        "position": "Headline at centre. Triangle at (4.6, 1.6), dial at (4.6, -2.0), both at 35% opacity."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 2,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "The count m. A patch of the gold rank 2 grid appears with two short arrows of equal length t at right angles (olive #9fb37a, visibly not the skew lattice basis). Each arrow throws a square of area t\u00b2 onto the floor; the two squares slide together into a strip of m = 2 squares. Card f20 appears, with the header strip 'schematic of the paper's sketch, errors suppressed'.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.4,
+        "position": "Gold grid centred at (-2.6, -0.2), about 5 units across. Strip at (-2.6, -3.0). Card fixed in frame at the top centre; the schematic header is part of the card plate and stays for the whole act, on every card.",
+        "note": "m in white-gold. Lattice points from the real 389a1 vectors."
+      },
+      "caption_text": "Each independent direction contributes one unit.",
+      "formula_id": "f20_m_t_squared",
+      "part_index": 3,
+      "seconds": 3.0
+    },
+    {
+      "beat": 3,
+      "act_number": 7,
+      "verb": "TILT_3D",
+      "target": "Set piece 7, the trap. The gold grid dissolves into a floor grid of glowing cells, 6 rows by 5 columns. The camera drops beside it. The triangle and the dial stand up at the right and brighten.",
+      "params": {
+        "phi": 60,
+        "theta": -110,
+        "zoom": 1.0,
+        "run_time": 2.4,
+        "frame_center": "(0, 0, 1.2)",
+        "position": "Cell grid centred at (-2.0, 0), cells 1.0 by 0.8 with small gaps, translucent glass tiles with bright rims. Card f20 fades; the header strip remains on an empty plate.",
+        "note": "One move_camera call. The grid size has no meaning and gets no number."
+      },
+      "caption_text": "Schematic: rows are short intervals, columns are rounds of translation.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 4,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "The rows sweep alight one after another, left to right, in white-gold, and their light gathers at the left of the grid into a standing bar tagged 2m. Card f21 begins: '2m \u2264 W'.",
+      "params": {
+        "phi": 60,
+        "rate": 0.08,
+        "zoom": 1.0,
+        "run_time": 2.2,
+        "position": "Bar 2m at (-5.6, 0), height 2.4. Card top centre with the schematic header.",
+        "note": "Ambient rotation starts here and runs through beat 8. Rows by LaggedStart."
+      },
+      "caption_text": "The paper states: two estimates of one change of height.",
+      "formula_id": "f21_two_estimates",
+      "part_index": 0,
+      "seconds": 2.6
+    },
+    {
+      "beat": 5,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "The columns sweep alight front to back and their light gathers beside the first bar into a taller bar: a white-gold segment m and above it a segment Q in prime blue with orange and violet flecks. Card f21 completes: '2m \u2264 W \u2264 m + Q'.",
+      "params": {
+        "phi": 60,
+        "rate": 0.08,
+        "zoom": 1.0,
+        "run_time": 2.2,
+        "position": "Bar m + Q at (-4.6, 0), height 3.0 (segment m 1.2, segment Q 1.8). Heights are schematic.",
+        "note": "Ambient rotation continues. The same sheet of cells glows throughout: one light, tallied two ways."
+      },
+      "caption_text": "The paper states: two estimates of one change of height.",
+      "formula_id": "f21_two_estimates",
+      "part_index": 6,
+      "seconds": 2.6
+    },
+    {
+      "beat": 6,
+      "act_number": 7,
+      "verb": "TRANSFORM",
+      "target": "Card f21 morphs into f22: Q \u2265 m. On the floor the bar 2m slides under the bar m + Q and its top presses against it; the m segments cancel, leaving Q standing over one m. Why: subtract m from both ends.",
+      "params": {
+        "phi": 60,
+        "rate": 0.08,
+        "zoom": 1.0,
+        "run_time": 1.4,
+        "note": "TransformMatchingTex keeps Q and m. Ambient rotation continues."
+      },
+      "caption_text": "So Q is at least m.",
+      "formula_id": "f22_Q_ge_m",
+      "part_index": 0,
+      "seconds": 1.8
+    },
+    {
+      "beat": 7,
+      "act_number": 7,
+      "verb": "TRANSFORM",
+      "target": "The Q segment liquefies and flows along a floor channel into the green triangle, turning green as it enters, then from the triangle into the dial marked r_an, whose needle rises. Card f22 is replaced by the chain f23, written left to right in step with the flow: part 6 turns green when the liquid reaches the triangle, part 8 lights when it reaches the dial. Why: the paper states that the mean of Q tends to T_L, and T_L to r_an.",
+      "params": {
+        "phi": 60,
+        "rate": 0.08,
+        "zoom": 1.0,
+        "run_time": 3.4,
+        "position": "Channel from (-4.6, 0) across the front of the grid to the triangle at (4.6, 1.6), then to the dial at (4.6, -2.0). Chain card scaled to 11.5 units wide in frame.",
+        "note": "Ambient rotation continues. The dial is schematic here and carries no decimal."
+      },
+      "caption_text": "The paper states: m independent points force the sum up to m.",
+      "formula_id": "f23_chain",
+      "part_index": 6,
+      "seconds": 4.0
+    },
+    {
+      "beat": 8,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "The other direction, in one shot. The cell grid sinks into the floor and an upright glass plane rises with the coral graph of L(E, 1 + t) for 5077a1, flat at s = 1. From the point of contact three arrows e_1, e_2, e_3 unfold at right angles (olive). Each extends into a beam that ignites one white-gold spark, P_1, P_2, P_3, without coordinates. Card f25 replaces the chain, with the small label 'Theorem 1.3, as the paper states it' under the schematic header.",
+      "params": {
+        "phi": 60,
+        "rate": 0.08,
+        "zoom": 1.0,
+        "run_time": 3.4,
+        "position": "Glass plane at y = 1.0, x from -5 to 2, graph from the 25 data values clipped to the same window as act 4. Arrows 1.4 long from the contact point. Sparks land on a small glowing cyan-free neutral cubic outline at (-1.5, -2.2).",
+        "note": "Ambient rotation continues. Sparks are schematic and are not the known generators."
+      },
+      "caption_text": "The paper states: a zero of order r gives r independent rational points.",
+      "formula_id": "f25_thm13_short",
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 9,
+      "act_number": 7,
+      "verb": "RETURN_2D",
+      "target": "The camera rises to straight above. On the card f24 (r_alg \u2264 r_an) slides in from the left to face f25 (r_an \u2264 r_alg); the two inequality signs close into the equals sign of r_alg = r_an. On the floor the three sparks and the green triangle remain.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.0,
+        "frame_center": "station centre",
+        "note": "Stop ambient rotation first. The glass plane folds flat. The schematic header stays."
+      },
+      "caption_text": "The paper states both inequalities. Together: the two ranks are equal.",
+      "formula_id": "f24_thm12_short",
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 10,
+      "act_number": 7,
+      "verb": "BEAT",
+      "target": "Stillness. The equals sign on the card glows once.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "hold": 1.0
+      },
+      "caption_text": "The paper states both inequalities. Together: the two ranks are equal.",
+      "formula_id": "f12_rank_conjecture",
+      "part_index": 1,
+      "seconds": 1.0
+    },
+    {
+      "beat": 1,
+      "act_number": 8,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'A preprint states: the two ranks are equal.' The coral crystal glows on the floor beneath the words (re-created, carried object).",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "font_size": 66,
+        "timing": "write 0.8, hold 1.4, fade 0.8",
+        "position": "Headline at centre. Crystal at (0, 0, 1.8), seen from above at 50% opacity."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 2,
+      "act_number": 8,
+      "verb": "TILT_3D",
+      "target": "Set piece 8. The camera drops beside the coral rank 3 crystal. Behind it stand the four dials, their needles at the L = 13 values from the arrays (0.199, 1.069, 1.901, 2.712), short of their ticks.",
+      "params": {
+        "phi": 62,
+        "theta": -60,
+        "zoom": 1.1,
+        "run_time": 2.4,
+        "frame_center": "(0, 0, 1.8)",
+        "position": "Crystal about 3.4 units tall at the centre. Dials upright at y = 3.0, x = -3.6, -1.2, 1.2, 3.6, radius 0.8, with readouts.",
+        "note": "One move_camera call. Ambient rotation starts at the end of the move and runs through beat 6."
+      },
+      "caption_text": "Four table curves, computed for this film.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 3,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "The great plate: a dark glass plate with a thin bright edge, fixed in frame, with the heading 'Theorem 1.1, as the paper states it. For every elliptic curve E/Q:' and the formula f26 written term by term. 'rank E(Q)' takes the crystal's coral, 'ord L(E, s)' takes prime blue, and the equals sign is neutral with a glow layer.",
+      "params": {
+        "phi": 62,
+        "rate": 0.1,
+        "zoom": 1.1,
+        "run_time": 2.6,
+        "position": "Plate in the upper third of the frame, about 10 units wide in frame. Heading in gray small type, formula large.",
+        "note": "Ambient rotation continues around the crystal beneath the plate."
+      },
+      "caption_text": "The lattice's dimension equals the order of the zero.",
+      "formula_id": "f26_theorem_1_1",
+      "part_index": 2,
+      "seconds": 3.8
+    },
+    {
+      "beat": 4,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "The plate's content is replaced by 'Known before the paper', block one: 'Mordell\u2013Weil. Hasse. Modularity: Wiles; Taylor\u2013Wiles; Breuil\u2013Conrad\u2013Diamond\u2013Taylor.'",
+      "params": {
+        "phi": 62,
+        "rate": 0.1,
+        "zoom": 1.1,
+        "run_time": 0.8,
+        "position": "Same plate, same place. Three short lines, font size about 30.",
+        "note": "Ambient rotation continues. One text block plus the caption."
+      },
+      "caption_text": "Known before the paper, as the paper itself recalls.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 5,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "Block two replaces block one on the plate: 'Gross\u2013Zagier, Kolyvagin: r_alg = r_an when r_an \u2264 1. Bhargava\u2013Skinner\u2013Zhang: a majority of curves. Goldfeld: the product asymptotic implies r_an = r_alg and the Riemann hypothesis for L(E, s).' The gold and coral dials pulse: ranks 2 and 3.",
+      "params": {
+        "phi": 62,
+        "rate": 0.1,
+        "zoom": 1.1,
+        "run_time": 0.8,
+        "position": "same plate",
+        "note": "Ambient rotation continues."
+      },
+      "caption_text": "Before: equality known when r_an \u2264 1. The paper states it for every curve.",
+      "formula_id": "f12_rank_conjecture",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 6,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "The status plate replaces the known-before block and is held. Four lines: 'Preprint. Author line: OpenAI.' / 'Not refereed, as far as we know.' / 'The paper states only the rank equality: \"We do not determine c_{r_alg} in general.\"' / 'This film proves nothing.'",
+      "params": {
+        "phi": 62,
+        "rate": 0.1,
+        "zoom": 1.1,
+        "run_time": 0.8,
+        "hold": 6.2,
+        "position": "Same plate, centred in the upper half. The last line is larger and in neutral white; c_{r_alg} is an inline MathTex.",
+        "note": "Ambient rotation continues around the crystal for the whole hold. The sparks twinkle. No other text enters."
+      },
+      "caption_text": "Four table curves, ranks known before. These numbers cannot test the theorem.",
+      "formula_id": "f26_theorem_1_1",
+      "part_index": null,
+      "seconds": 7.0
+    },
+    {
+      "beat": 7,
+      "act_number": 8,
+      "verb": "RETURN_2D",
+      "target": "The camera rises to straight above the crystal and the four dials. The status plate stays in frame until the end.",
+      "params": {
+        "phi": 0,
+        "theta": -90,
+        "zoom": 1,
+        "run_time": 2.2,
+        "frame_center": "station centre",
+        "note": "Stop ambient rotation first. The crystal's sparks keep glowing on the mirrored floor; the automatic clear-out ends the film."
+      },
+      "caption_text": "Four table curves, ranks known before. These numbers cannot test the theorem.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.4
+    }
+  ],
+  "camera_score": "The film is 238.4 seconds: eight acts of 25.0, 28.0, 30.0, 29.0, 34.0, 34.0, 30.0 and 28.6 seconds, each including the 3.2 seconds of automatic flight and clear-out, and no act has more than 12 shots. Every act runs on one breath: a headline read from straight above, a flat stage where the formula or picture is laid out, one descent into a 3D set piece where the camera never stops turning, and a rise back to the top-down rest pose with the upright planes folding flat so nothing is lost on the way up. The first half moves briskly. Act 1 tilts at once into the beams of the chord law, act 2 flies down beside the coral crystal and circles it, act 3 rolls the grid into a torus and circles that, and act 4 makes one quick 2x zoom into the conjectured exponent before pushing in on s = 1 with a theta sweep to compare the four contacts. Act 5 slows down: a 2x rehearsal zoom into the green weight, a pull-back, then a long unhurried sweep while the ghost interval draws the triangle and the columns pour. Act 6 is the still centre, beginning about 153 seconds in. The dive into the letter r is the slowest and deepest move of the film: 3.4 seconds down to zoom 3, then five seconds held inside the letter while it takes the four colours, then a pull-back and a tilt onto the crystal, the four sums and the four dials that stop short. Three dropped options keep this time free: the P + Q + R = O card, the height pairing card and Example 16.2. Act 7 keeps a steady ambient turn over the trap so that the two tallies, the flow of Q and the converse read as one continuous schematic, with the schematic header on every card. Act 8 turns slowly around the crystal and lets the plates do the talking; the status plate is held for seven seconds and stays through the final rise. The camera accelerates on discoveries (beams, shatter, push-in on the zero), holds still only on headlines, on the questions that end the acts and inside the letter r, and every zoom is followed by a pull-back before the next idea."
+}

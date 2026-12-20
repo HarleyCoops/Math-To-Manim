@@ -1,0 +1,407 @@
+{
+  "target": "Count the points of an elliptic curve E/Q over the finite fields F_{p^j}, form A(p^j) = 1 + p^j - #E(F_{p^j}), and weigh each prime power with the triangle (T - j log p). The preprint 'On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q' (author line OpenAI, about 895 pages, not refereed as far as we know) states: (i) T_L := -(2/L^2) sum_{p\u2224N, j>=1, p^j<e^L} (L - j log p) A(p^j) log p / p^j = r_an + O_E(1/L); (ii) Theorem 1.1: rank E(Q) = ord_{s=1} L(E,s) for every elliptic curve over Q, obtained by two independent inequalities (Theorem 1.2: m independent points force c_j = 0 for j < m, so r_alg <= r_an, via 2m <= W <= m + Q, Q >= m, lim E Q = lim T_L = r_an; Theorem 1.3: a zero of order r yields r orthonormal directions and one rational point from each, so r_an <= r_alg); hence (iii) Corollary 16.1: -sum_{p^j<e^T} A(p^j) log p / p^j (T - j log p) = (r_alg/2) T^2 + (log(2\u03c0/\u221aN_E) + \u03b3_Euler) T + O_E(1). In plain words: the coefficient of T^2 in a sum made only of finite-field point counts is half the dimension of the Euclidean lattice E(Q)/torsion. The film shows what this says on four table curves (11a3, 37a1, 389a1, 5077a1; ranks 0, 1, 2, 3 known before the paper) with numbers computed for this film (T_L at L = 13: 0.199, 1.069, 1.901, 2.712, visibly short of the stated limits). It proves nothing and cannot test the theorem. The paper states only the rank equality: 'We do not determine c_{r_alg} in general.'",
+  "nodes": [
+    {
+      "id": "target",
+      "name": "The rank is hidden in the point counts (Corollary 16.1 + Theorem 1.1, as the paper states them)",
+      "why_needed": "This is the core claim: the T^2 coefficient of the triangle-weighted finite-field count is r/2, and the paper states r_alg = r_an for every E/Q.",
+      "depth": 0,
+      "assumed": false,
+      "visual_seed": "THE BIG ZOOM. Corollary 16.1 lies on the floor as multi-argument MathTex, read top-down: weight (T - j log p) pale green, p in the prime colour, \\frac{r_{\\mathrm{alg}}}{2} T^2 neutral. Everything dims to 25%, r gains a glow, the camera dives (zoom 3) until the letter fills the frame; r cycles silver-blue 0, cyan 1, gold 2, coral 3. Pull back and tilt into 3D in one move: the coral rank 3 crystal stands on the same deck, four parabolas rise behind it, four dials stop short of 0, 1, 2, 3. Captions: 'The paper states: the weighted count is a parabola in T.' then 'This r counts independent rational points.' Final act: Theorem 1.1 on a great glass plate over the orbiting crystal, then the status plate."
+    },
+    {
+      "id": "status",
+      "name": "Status: preprint, what was known before, what is not claimed",
+      "why_needed": "The target is a statement of an unrefereed preprint; without its status in plain view the film would claim more than the mathematics it shows.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "A dark glass plate with a thin bright edge, fixed in frame over the slowly orbiting coral crystal and the four dials. Four short lines, held at least 6 s: 'Preprint. Author line: OpenAI.' / 'Not refereed, as far as we know.' / 'The paper states only the rank equality: \"We do not determine c_{r_alg} in general.\"' / 'This film proves nothing.' Before it, one compact 'known before' card, at most two text blocks at a time: Mordell-Weil; Hasse; modularity (Wiles, Taylor-Wiles, Breuil-Conrad-Diamond-Taylor); Gross-Zagier and Kolyvagin: r_alg = r_an when r_an <= 1; Bhargava-Skinner-Zhang: a majority of curves; Goldfeld: the product asymptotic implies r_an = r_alg and the Riemann hypothesis for L(E, s). Optional small line: 'Neither proof uses finiteness of the Tate-Shafarevich group.' Curves and ranks: 'table values (Cremona, LMFDB), known before the paper'. Numbers: 'computed for this film; they cannot test the theorem'."
+    },
+    {
+      "id": "thm11",
+      "name": "Theorem 1.1 (as the paper states it): rank E(Q) = ord_{s=1} L(E, s)",
+      "why_needed": "Corollary 16.1 has r_alg in it only because the paper replaces r_an by r_alg using Theorem 1.1 ('By Theorem 1.1 the quadratic coefficient is r_an/2 = r_alg/2').",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "Two worlds joined by one equals sign: on the left the lattice (crystal of white-gold sparks), on the right a graph touching zero. The formula \\mathrm{rank}\\, E(\\mathbb{Q}) = \\mathrm{ord}_{s=1} L(E, s) writes term by term on a great plate; 'rank' takes the crystal's coral, 'ord' takes the colour of the L-graph. Heading on the plate: 'Theorem 1.1, as the paper states it. For every elliptic curve E/Q.' The two inequalities appear as two arrows closing a gap from both sides: r_alg <= r_an (Theorem 1.2, Vanishing from points) and r_an <= r_alg (Theorem 1.3, Points from vanishing)."
+    },
+    {
+      "id": "trap",
+      "name": "The trap of Theorem 1.2: 2m <= W <= m + Q, so Q >= m, and m <= liminf inf Q <= lim E Q = lim T_L = r_an",
+      "why_needed": "This is the paper's stated route to r_alg <= r_an, and it is the reason the sum T_L, not the raw product, is the object trapped between the two ranks.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "SCHEMATIC OF THE PAPER'S SKETCH (labelled so on screen, with 'errors suppressed'). A floor grid of glowing cells, about 6 rows by 5 columns: rows = short intervals J inside I, columns = rounds of translation. Rows sweep alight left to right in white-gold and deposit a tall bar labelled 2m (two units per direction; m sparks from the lattice fly in and double). Columns sweep alight top to bottom and deposit a bar labelled m + Q, with Q a segment in the prime colours. The two bars stand side by side and the lower bound presses up under the upper one: 2m \\le W \\le m + Q, then Q \\ge m. Then the Q segment liquefies and flows along a channel into the pale green triangle carried from the previous act (the mean of Q tends to T_L), and from the triangle into a dial marked r_an. Card: m \\le \\liminf_{L \\to \\infty} \\inf Q \\le \\lim_{L \\to \\infty} \\mathbb{E} Q = \\lim_{L \\to \\infty} T_L = r_{\\mathrm{an}}. Camera: slow theta sweep at phi about 60 degrees. Caption: 'The paper states: m independent points force the sum up to m.'"
+    },
+    {
+      "id": "two_estimates",
+      "name": "Two estimates of one change of height (rows and columns)",
+      "why_needed": "The inequality 2m <= W <= m + Q is two bounds on the same weighted sum W, and the viewer must see that it is one quantity measured two ways.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "One sheet of cells, the same light counted twice: along rows (each row contributes m times the integral of f over J, and f has average 2/L on I, so the rows total 2m) and down columns (translating the reference flag contributes m, coincidences modulo primes add the correction Q). Picture it as a spreadsheet of light with a row total and a column total that must agree. No flags, bundles or common quotients are drawn; only the two tallies."
+    },
+    {
+      "id": "mt2",
+      "name": "Orthonormal translations: sum ||t e_i||^2 = m t^2",
+      "why_needed": "The 'm' in both estimates comes from translating by length t in m orthonormal directions of the height lattice; dividing by t^2 counts the independent points.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "Inside the lattice, m short arrows of equal length t along orthonormal axes e_1, ..., e_m (shown on the gold rank 2 grid with m = 2, or the coral crystal with m = 3). Each arrow throws a small square of area t^2 onto the floor; the squares slide together into a strip of m squares. Card: \\sum_{i=1}^{m} \\| t e_i \\|^2 = m t^2. Caption: 'Each independent direction contributes one unit.' At most one beat."
+    },
+    {
+      "id": "converse",
+      "name": "The other direction (Theorem 1.3, as the paper sketches it): from a zero of order r, r orthonormal directions and a rational point from each",
+      "why_needed": "Without r_an <= r_alg the trap closes from one side only and Theorem 1.1 would not be stated as an equality.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "ONE SHOT, SCHEMATIC OF THE PAPER'S SKETCH. Start from the coral L-graph with its flat cubic touch at s = 1 (order r = 3). From the point of contact three orthonormal arrows e_1, e_2, e_3 unfold into space (the paper builds them from a random Gram matrix of rank 4r; show only the arrows). Each arrow extends into a beam that lands on the glowing cubic curve and ignites one white-gold spark: P_1, P_2, P_3. The three sparks rise and become the three generating directions of the crystal. Caption: 'The paper states: a zero of order r gives r independent rational points.' Card: Theorem 1.3 in short form, r_{\\mathrm{an}} \\le r_{\\mathrm{alg}}. No quaternions, no eigenvalue estimate, no 98% test."
+    },
+    {
+      "id": "TL",
+      "name": "The paper's sum T_L and its stated limit r_an + O_E(1/L)",
+      "why_needed": "T_L is the single quantity that the trap squeezes and that Corollary 16.1 rescales; it is the bridge from point counts to the analytic rank.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "The formula on the floor, top-down, written term by term in step with the picture: T_L := -\\frac{2}{L^2} \\sum_{p \\nmid N,\\ j \\ge 1,\\ p^j < e^L} (L - j \\log p)\\, \\frac{A(p^j) \\log p}{p^j} = r_{\\mathrm{an}} + O_E(L^{-1}). The factor (L - j \\log p) is pale green, p is the prime colour, A(p^j) glows in the two sign colours, r_an is neutral until the dials colour it. REHEARSAL ZOOM (2x) into the green factor, which opens into the interval and its ghost. Then four dials, one per curve colour, with tick marks at 0, 1, 2, 3 marked 'stated limit'; needles animate through the 23 computed values for L = 2 ... 13 and stop at 0.199, 1.069, 1.901, 2.712, visibly short. Caption: 'The paper states the limit. The needles show the true values at L = 13.'"
+    },
+    {
+      "id": "cor161_shape",
+      "name": "Four parabolas: S(T) with curvature r/2 and a bounded remainder",
+      "why_needed": "Corollary 16.1 is T_L without the factor 2/L^2, and its picture (a parabola whose curvature is the rank) is what the viewer can hold in the eye.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "Four thick luminous tubes rising from one origin on a glass axis plane, plotted from the 23 data values each for T = 2 ... 13: silver-blue nearly straight (14.36 at T = 13), cyan (91.25), gold (160.49), coral (229.21). Use a vertical scale computed from the maximum so coral fills the frame height. Beside each, a faint ghost of (r/2)T^2 + (linear coefficient)T computed in the file (coefficients 1.2161, 0.6096, -0.5667, -1.8511 from log(2\u03c0/\u221aN) + \u03b3, computed with numpy), with the gap between tube and ghost staying a thin constant ribbon: 'remainder bounded here' (about -1.5 to 0.5). Labels 0, T^2/2, T^2, 3T^2/2 for the leading terms. Camera rises and sweeps theta. Label: 'computed for this film'."
+    },
+    {
+      "id": "columns",
+      "name": "Prime powers as columns of light under the triangle",
+      "why_needed": "T_L is a sum over prime powers p^j < e^L, and the viewer must see what is being added: one column per prime power at u = j log p, sized by A(p^j) log p / p^j and scaled by the triangle.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "A logarithmic axis u on the floor, 0 to L (take L about 4 to 4.5 for the close-up so the columns at log 2, log 3, 2 log 2, log 5, log 7, 3 log 2, 2 log 3, log 11, log 13, 4 log 2, log 17, ... are separable). Each prime power is a column of light at u = j log p, height proportional to |A(p^j)| log p / p^j, one fixed colour for A(p^j) > 0 (warm amber) and another for A(p^j) < 0 (violet-blue), A from A(p) = a_p, A(p^2) = a_p^2 - 2p and the recurrence, all computed in the file from the curve by counting points. Above them the pale green triangle slopes from height L at u = 0 down to 0 at u = L; each column is multiplied by the triangle's height at its foot (a green tick slides down the hypotenuse to it) and then poured, LaggedStart, into one vessel. Because the sum carries a minus sign, negative-A columns raise the level: for 37a1 the first columns (a_2 = -2, a_3 = -3, a_5 = -2) are all negative, and the level climbs. Show the curve of rank 3 next to the curve of rank 0: the coral curve has almost all columns negative (a_p = -2, -3, -4, -4, -6, -4, -4, -7, ...), the silver-blue one is mixed. Caption: 'Fewer... no: more points than expected, prime after prime, push the sum up.' Safer caption: 'Each prime power adds one column. The triangle sets its weight.'"
+    },
+    {
+      "id": "triangle",
+      "name": "The triangular weight: |I \u2229 (I - u)| = (L - |u|)_+",
+      "why_needed": "The weight L - j log p in T_L is not arbitrary: it is the length of the overlap of an interval of length L with its own shift by u = j log p.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "On the axis x = log(frequency), a bright bar I of length L lies on the floor. A translucent ghost copy slides sideways by u. The overlap glows pale green, and above the slider position a green dot records the overlap length; as u runs from -L to L the dot draws the triangle (L - |u|)_+ with its apex L at u = 0. Then the ghost snaps to u = log 2, log 3, 2 log 2, log 5 and at each the overlap bar is lifted upright to become the height of the triangle there: exactly L - j log p. Card: |I \\cap (I - u)| = \\int_I 1_I(x + u)\\, dx = (L - |u|)_+. Caption: 'The weight is the overlap of an interval with its own shift.' The triangle keeps this pale green for the rest of the film and is the object carried into the trap act."
+    },
+    {
+      "id": "Apj",
+      "name": "Prime powers: A(p^j) = 1 + p^j - #E(F_{p^j}), fixed by a_p alone",
+      "why_needed": "The sum runs over prime powers, and the viewer must know that the count over F_p already determines all the counts over F_{p^j}.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "One prime's light splits into a ladder of fainter lights at u = log p, 2 log p, 3 log p along the log axis, equally spaced: p, p^2, p^3. A small card: A(p^2) = a_p^2 - 2p. The paper's own example as one caption-sized moment: 'The paper's example: y^2 = x^3 - 34^2 x at p = 5 has eight points, A(5) = -2, A(25) = -6', with (-2)^2 - 2\u00b75 = -6 computed in the file. Do not show Frobenius roots as complex numbers; say 'the count over F_p fixes all the others'."
+    },
+    {
+      "id": "bsd_experiment",
+      "name": "What Birch and Swinnerton-Dyer saw: the product of #E(F_p)/p grows like C (log x)^r (a conjecture from experiment)",
+      "why_needed": "It is the historical and logical first hint that point counts carry the rank, and its raggedness motivates replacing the raw product by the triangle-weighted sum.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "Four luminous polylines against log x (x = 10, 30, 100, ..., 300000; ten real values each), drawn on a log vertical axis so all four are visible: silver-blue flat and jittery near 6 (5.95, 6.38, 6.49, 6.10, 5.73, 6.75, 6.24, 6.49, 6.12, 6.14), cyan climbing to 100.31, gold to 825.34 with its real dip from 827.97, coral to 9819.88. On log-log axes the slopes fan out like 0, 1, 2, 3: draw them as ragged as the data, no fitted power law. Card: \\prod_{p \\le x,\\ p \\nmid N} \\frac{\\#E(\\mathbb{F}_p)}{p} \\sim C (\\log x)^{r_{\\mathrm{alg}}} \\quad (C > 0), headed 'conjectured from experiment (Birch and Swinnerton-Dyer)'. Caption: 'An experiment: more rational points, more points modulo p.' Labels: 'computed for this film'. The film must not say this asymptotic is stated as proved by the paper."
+    },
+    {
+      "id": "euler_factor",
+      "name": "The Euler product and its factor at s = 1: 1 - a_p/p + 1/p = #E(F_p)/p",
+      "why_needed": "It is the hinge between the experiment's product and the L-function: the same point counts, packaged as one function of s.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "The wall of primes from the reduction act collapses into a single row of lights on the log axis; each light emits one factor that threads into a long product. Card: L(E, s) = \\prod_{p \\nmid N} \\left(1 - a_p p^{-s} + p^{1-2s}\\right)^{-1} \\prod_{p \\mid N} \\left(1 - a_p p^{-s}\\right)^{-1}. Then one factor is lit, s is set to 1 and it morphs to \\#E(\\mathbb{F}_p)/p. Caption: 'One function built from all the point counts.' Modularity gets a single line later, on the 'known before' card, as the reason L(E, s) exists at s = 1. Keep this to one or two beats."
+    },
+    {
+      "id": "analytic_rank",
+      "name": "The analytic rank: r_an = ord_{s=1} L(E, s), four real graphs touching zero to order 0, 1, 2, 3",
+      "why_needed": "T_L is stated to tend to r_an, and Theorem 1.1 equates r_an with the lattice dimension, so the viewer must see what 'order of vanishing at s = 1' looks like.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "One axis through s = 1 (t from -0.8 to 1.6, 25 real values per curve). Four thick tubes: silver-blue crosses t = 0 at height 0.2538 (no zero); cyan crosses zero with slope 0.306 (simple crossing); gold touches zero as a tangent bowl (0.0080, 0.0000, 0.0071); coral lies flat through a cubic inflection (-0.0021, 0.0000, 0.0014). Clip the vertical window (coral falls to -2.1155 at t = -0.8; let it leave the frame or use a window about [-0.45, 0.75] computed in the file). The camera pushes in on s = 1 so the four kinds of contact are compared, each flatter than the last. Card: r_{\\mathrm{an}} = \\mathrm{ord}_{s=1} L(E, s). Then the rank conjecture as a headline: 'r_alg = r_an' with caption 'Birch and Swinnerton-Dyer conjectured: the two ranks are equal.' Real s only; no complex plane."
+    },
+    {
+      "id": "hasse",
+      "name": "Hasse's bound: |a_p| <= 2 sqrt(p)",
+      "why_needed": "It tells the viewer that a_p is a small, noise-like error around p + 1, which is why the rank must be extracted by a careful weighted sum.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "A horizontal band of pale glass between -1 and 1. The 25 values a_p/(2\u221ap) for p < 100 fly in as lights for each curve colour (at least 37a1 in cyan and 5077a1 in coral): the coral lights crowd toward -1 (-0.71, -0.87, -0.89, -0.76, -0.90, ...), the silver-blue ones scatter evenly. None leaves the band. Card: |a_p| \\le 2\\sqrt{p}. Caption: 'The error a_p never leaves this band (Hasse).' The crowding of coral toward the bottom is a first visible hint: negative a_p means more points than p + 1."
+    },
+    {
+      "id": "ap",
+      "name": "The count #E(F_p) and the error a_p = p + 1 - #E(F_p)",
+      "why_needed": "Every later object (Euler factor, A(p^j), T_L) is built from a_p, the deviation of the point count from p + 1.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "A counter ticks as each point of the constellation lights: for 37a1 at p = 7, 8 affine points plus O gives 9, so a_7 = 7 + 1 - 9 = -1 (computed in the file and asserted against the data row: 5, 7, 8, 9, 17, 16, ...). Card: a_p = p + 1 - \\#E(\\mathbb{F}_p), with p in the prime colour. Then a wall of small primes (2, 3, 5, 7, 11, 13, 17, 19), each a little grid with its constellation and its count beneath, built by LaggedStart. Caption: 'Count the points. Compare with p + 1.'"
+    },
+    {
+      "id": "reduction",
+      "name": "Reduction modulo p: the curve becomes a finite constellation on a p by p grid that wraps around",
+      "why_needed": "The whole claim is about counts over finite fields, so the viewer must see the same equation solved modulo p as a finite set.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "SET PIECE. The smooth cyan curve of 37a1 shatters: its glow breaks into particles that snap onto the solutions of y^2 + y = x^3 - x modulo p on a p by p lattice of dim dots (p = 7 or 11 in close-up; points computed by a double loop, plus O drawn as a spark above the grid, count asserted). Then the square grid rolls up, left edge to right and bottom to top, into a real 3D torus (parametrised with angles 2\u03c0x/p, 2\u03c0y/p) carrying the same points; the camera orbits. Caption: 'Modulo p the grid wraps around. The curve is a finite set.' Honest label: the torus is the grid Z/p x Z/p with edges glued, not the group of E. The constellation is the object carried into the next act."
+    },
+    {
+      "id": "modp",
+      "name": "Arithmetic modulo p",
+      "why_needed": "Reduction needs clock arithmetic, which this audience already owns.",
+      "depth": 7,
+      "assumed": true,
+      "visual_seed": "A nod only: the grid's edges glow and a dot that walks off the right edge re-enters on the left."
+    },
+    {
+      "id": "primes",
+      "name": "Primes and logarithms",
+      "why_needed": "Prime powers sit at u = j log p on the axis; the audience knows primes and log.",
+      "depth": 7,
+      "assumed": true,
+      "visual_seed": "Lights on a logarithmic axis at log 2, log 3, log 5, log 7, ..., getting denser to the right; this axis recurs in every act after reduction."
+    },
+    {
+      "id": "rank_lattice",
+      "name": "The rank: E(Q) modulo torsion is a Euclidean lattice, and the rank is its dimension",
+      "why_needed": "The left side of Theorem 1.1 and the r in Corollary 16.1 are this number; the viewer must own it as a picture before point counts can 'know' it.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "SET PIECE. The camera rises from the curve into 'height space'. Four lattices at one common scale (unit computed so the crystal fills half the frame): rank 0, 11a3, a lone silver-blue spark (five torsion points collapse into it; no direction); rank 1, 37a1, a row of cyan beads at step 0.2261; rank 2, 389a1, a skew gold grid from (0.5718, 0) and (-0.4695, 0.6828); rank 3, 5077a1, a coral crystal from (1.1699, 0, 0), (-0.5931, 0.9237, 0), (-0.0341, -0.7953, 0.5977), points n1 v1 + n2 v2 + n3 v3 for |n_i| <= 2 or 3, with thick glowing basis arrows. The camera orbits the crystal. Headline first: 'The rank is the number of directions.' Card: E(\\mathbb{Q}) \\simeq E(\\mathbb{Q})_{\\mathrm{tors}} \\oplus \\mathbb{Z}^{r_{\\mathrm{alg}}}. Caption: 'The canonical height gives the lengths and angles.' The crystal is the film's recurring emblem: it returns in the big zoom and under Theorem 1.1."
+    },
+    {
+      "id": "height",
+      "name": "The canonical height pairing gives lengths and angles",
+      "why_needed": "Without a notion of length the group Z^r is only a list; the height makes it a lattice with a true shape, and the trap measures translations in it.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "The multiples P, 2P, 4P, 8P of 37a1 have coordinates whose digits grow ((0,0), (1,0), (2,-3), (21/25, -69/125)); the number of digits is a bar that grows like n^2, and the bar's square root is the bead position n \u00b7 0.2261 on a line. One beat: the sparks leave the curve and line up as equally spaced beads. Optional small card: \\langle P, Q \\rangle_{\\hat h} = \\frac{1}{2}\\left(\\hat h(P + Q) - \\hat h(P) - \\hat h(Q)\\right). Caption: 'Size of the fractions becomes distance.' Label 'height space' as abstract: E(Q) \u2297 R."
+    },
+    {
+      "id": "mordell_weil",
+      "name": "Mordell-Weil: E(Q) = torsion + Z^r (known since the 1920s)",
+      "why_needed": "It guarantees the rank is a finite number, so that 'the dimension of the lattice' makes sense.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "Finitely many generator sparks pulse, and every other rational point on the curve is reached from them by chords: lines of light fan out from the generators to the rest. Shown as the formula card inside the lattice act, not a separate lesson."
+    },
+    {
+      "id": "group_law",
+      "name": "The chord and tangent law and the multiples of P",
+      "why_needed": "The lattice is made of sums of points, so the viewer must see that points on the cubic can be added and that P, 2P, 3P, ... never repeat.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "SET PIECE. A beam of light through P and Q strikes the cubic at a third point and drops vertically to its mirror image (for y^2 + y = f(x) the mirror is y -> -1 - y, the line y = -1/2). Starting at P = (0, 0) on 37a1: the tangent at P gives 2P = (1, 0), then 3P = (-1, -1), 4P = (2, -3), 5P = (1/4, -5/8), 6P = (6, 14) far up the infinite branch (camera pulls back or an arrow marks it off frame; no coordinate moved), 7P = (-5/9, 8/27), 8P = (21/25, -69/125). Each lights as a white-gold spark with its coordinates, computed in the file by the addition formulas with fractions and asserted against the list. Caption: 'Two rational points give a third. The multiples never repeat.' The spark P is the object carried into the lattice act."
+    },
+    {
+      "id": "curve",
+      "name": "An elliptic curve and its rational points: y^2 + y = x^3 - x (37a1)",
+      "why_needed": "It is the object whose points are counted both ways, over Q and over F_p.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "Opening shot: a thick glowing cyan tube on a dark mirrored floor, the oval and the infinite branch drawn from y = (-1 \u00b1 sqrt(1 + 4(x^3 - x)))/2, reflected in the floor, star field behind. The equation on a glass card. White-gold sparks at the rational points. Headline before it: 'A curve. Some of its points are fractions.'"
+    },
+    {
+      "id": "cubic_graph",
+      "name": "The graph of a cubic equation; rational numbers",
+      "why_needed": "The audience can read a plane curve and knows what a fraction is; this is the ground the film stands on.",
+      "depth": 6,
+      "assumed": true,
+      "visual_seed": "A nod only: faint axes with integer ticks under the glowing curve."
+    },
+    {
+      "id": "parabola",
+      "name": "A parabola and its curvature",
+      "why_needed": "The payoff picture is 'curvature = r/2', which the audience reads at once.",
+      "depth": 2,
+      "assumed": true,
+      "visual_seed": "A nod only: the four S(T) tubes bend upward by different amounts; the silver-blue one is nearly a straight line."
+    }
+  ],
+  "edges": [
+    [
+      "cubic_graph",
+      "curve"
+    ],
+    [
+      "curve",
+      "group_law"
+    ],
+    [
+      "group_law",
+      "mordell_weil"
+    ],
+    [
+      "group_law",
+      "height"
+    ],
+    [
+      "mordell_weil",
+      "rank_lattice"
+    ],
+    [
+      "height",
+      "rank_lattice"
+    ],
+    [
+      "curve",
+      "reduction"
+    ],
+    [
+      "modp",
+      "reduction"
+    ],
+    [
+      "reduction",
+      "ap"
+    ],
+    [
+      "ap",
+      "hasse"
+    ],
+    [
+      "ap",
+      "euler_factor"
+    ],
+    [
+      "ap",
+      "bsd_experiment"
+    ],
+    [
+      "rank_lattice",
+      "bsd_experiment"
+    ],
+    [
+      "euler_factor",
+      "analytic_rank"
+    ],
+    [
+      "bsd_experiment",
+      "analytic_rank"
+    ],
+    [
+      "ap",
+      "Apj"
+    ],
+    [
+      "primes",
+      "Apj"
+    ],
+    [
+      "primes",
+      "columns"
+    ],
+    [
+      "Apj",
+      "columns"
+    ],
+    [
+      "triangle",
+      "columns"
+    ],
+    [
+      "hasse",
+      "columns"
+    ],
+    [
+      "columns",
+      "TL"
+    ],
+    [
+      "analytic_rank",
+      "TL"
+    ],
+    [
+      "TL",
+      "cor161_shape"
+    ],
+    [
+      "parabola",
+      "cor161_shape"
+    ],
+    [
+      "height",
+      "mt2"
+    ],
+    [
+      "rank_lattice",
+      "mt2"
+    ],
+    [
+      "mt2",
+      "two_estimates"
+    ],
+    [
+      "two_estimates",
+      "trap"
+    ],
+    [
+      "TL",
+      "trap"
+    ],
+    [
+      "analytic_rank",
+      "converse"
+    ],
+    [
+      "rank_lattice",
+      "converse"
+    ],
+    [
+      "trap",
+      "thm11"
+    ],
+    [
+      "converse",
+      "thm11"
+    ],
+    [
+      "rank_lattice",
+      "thm11"
+    ],
+    [
+      "analytic_rank",
+      "thm11"
+    ],
+    [
+      "thm11",
+      "target"
+    ],
+    [
+      "cor161_shape",
+      "target"
+    ],
+    [
+      "TL",
+      "target"
+    ],
+    [
+      "thm11",
+      "status"
+    ],
+    [
+      "status",
+      "target"
+    ]
+  ],
+  "spine": [
+    "curve",
+    "group_law",
+    "rank_lattice",
+    "reduction",
+    "ap",
+    "hasse",
+    "bsd_experiment",
+    "euler_factor",
+    "analytic_rank",
+    "triangle",
+    "columns",
+    "TL",
+    "cor161_shape",
+    "trap",
+    "converse",
+    "thm11",
+    "status",
+    "target"
+  ]
+}

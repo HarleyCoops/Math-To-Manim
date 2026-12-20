@@ -1,0 +1,1024 @@
+{
+  "formulas": [
+    {
+      "id": "f01_curve_37a1",
+      "act_number": 1,
+      "latex_parts": [
+        "y^2",
+        "+",
+        "y",
+        "=",
+        "x^3",
+        "-",
+        "x"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The left side: y squared plus y.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The right side is a cubic in x: this makes the curve.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the Weierstrass equation of the curve 37a1 (conductor 37, rank 1), exactly as in the data section. It is a table curve from Cremona and LMFDB, not from the paper. Solving the quadratic in y gives the real picture y = (-1 \u00b1 sqrt(1 + 4(x^3 - x)))/2, drawn where 1 + 4(x^3 - x) >= 0: an oval and an infinite branch. Card on a glass plate, whole formula in the 37a1 cyan. Caption: 'A cubic curve. The sparks are points with rational coordinates.'",
+      "common_misreading": "Newcomers think 'elliptic curve' means an ellipse, or that the curve is symmetric about the x-axis. Because of the '+ y' term the mirror line is y = -1/2: the mirror image of (x, y) is (x, -1 - y). The chord law must drop across y = -1/2, not across y = 0. A second misreading is that all points on the curve are rational; only the sparks are."
+    },
+    {
+      "id": "f02_chord_law",
+      "act_number": 1,
+      "latex_parts": [
+        "P",
+        "+",
+        "Q",
+        "+",
+        "R",
+        "=",
+        "O"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A rational point on the curve.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The third point where the line through P and Q strikes the curve.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "O is the point at infinity: the zero of the addition.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "OPTIONAL card; drop it first if act 1 is tight, since the beam already shows the law. Three points of the cubic on one line sum to O, so P + Q is the mirror image of the third point R, by (x, y) -> (x, -1 - y). This is the standard group law, known long before the paper and not taken from it. Checked for this film: the tangent at P = (0, 0) has slope (3x^2 - 1)/(2y + 1) = -1, so it is the line y = -x, which meets the curve again at (1, -1), and the mirror gives 2P = (1, 0). The chord through P and 2P is y = 0, which meets the curve at (-1, 0), and the mirror gives 3P = (-1, -1). Caption: 'Two rational points give a third.'",
+      "common_misreading": "The viewer assumes the sum is the third intersection point itself. It is the mirror image of that point. Also '+' here is not addition of coordinates: (0,0) + (1,0) is (-1,-1), not (1,0)."
+    },
+    {
+      "id": "f03_mordell_weil",
+      "act_number": 2,
+      "latex_parts": [
+        "E(\\mathbb{Q})",
+        "\\simeq",
+        "E(\\mathbb{Q})_{\\mathrm{tors}}",
+        "\\oplus",
+        "\\mathbb{Z}",
+        "^{r_{\\mathrm{alg}}}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "All rational points of the curve, with the chord law as addition.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Torsion: finitely many points whose multiples come back to O.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Each copy of Z is one endless row of multiples.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The rank: how many independent directions the points have.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The Mordell-Weil theorem (1920s, known before the paper, recalled in its first lines): E(Q) is finitely generated, so it is a finite torsion group plus r_alg copies of Z. The canonical height turns the Z^r part into a Euclidean lattice with true lengths and angles. Fixed-in-frame card over the lattice set piece, written term by term. Part 5 (the exponent r_alg) stays neutral #faf9f5 and takes each lattice colour in turn as the counter steps 0, 1, 2, 3: silver-blue, cyan, gold, coral. Caption: 'Finitely many generators. The rank counts the independent ones. (Known since the 1920s.)'",
+      "common_misreading": "The viewer reads r_alg as the number of rational points, or thinks rank 0 means no points. 11a3 has rank 0 and five rational points; the rank counts independent directions of infinite order, not points. Part 5 is a superscript-only fragment: it compiles alone as a superscript on an empty base, and its glyphs are r, a, l, g."
+    },
+    {
+      "id": "f04_height_pairing",
+      "act_number": 2,
+      "latex_parts": [
+        "\\langle P, Q \\rangle_{\\hat h}",
+        "=",
+        "\\frac{1}{2}",
+        "\\left(\\hat h(P + Q) - \\hat h(P) - \\hat h(Q)\\right)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "An inner product of two rational points: it gives lengths and angles.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The height measures how large the fractions of a point are.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "OPTIONAL small card; drop it if act 2 is tight and keep only the caption 'Size of the fractions becomes distance (the canonical height).' The canonical height h-hat is a quadratic form on E(Q) modulo torsion, and the pairing is its polarization, as written in section 1.3.2 of the paper citing Silverman. For this film the heights were computed as the limit of log max(|num x|, |den x|) of 2^n P divided by 4^n. For 37a1, h-hat(P) = 0.0511 and the bead step is sqrt(0.0511114) = 0.2261.",
+      "common_misreading": "The viewer thinks the lattice is a picture of where the points sit on the curve. It is not. 'Height space' is the abstract space E(Q) tensor R; distance there is the growth rate of the fractions, not distance in the (x, y) plane. Label it 'abstract'."
+    },
+    {
+      "id": "f05_ap_definition",
+      "act_number": 3,
+      "latex_parts": [
+        "a_p",
+        "=",
+        "p",
+        "+",
+        "1",
+        "-",
+        "\\#E(\\mathbb{F}_p)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The error: how far the count is from p + 1.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "p + 1 is the count you would expect for a line.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The number of solutions modulo p, plus the point O.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The paper's definition at a prime of good reduction (p not dividing N). A projective line has p + 1 points over F_p, and a_p is the deviation of the curve's count from that. Every later object (the Euler factor, A(p^j), T_L) is built from a_p. Card over the torus set piece: p in the prime colour, #E(F_p) in the curve's cyan. Caption: 'Count the points. Compare with p + 1.'",
+      "common_misreading": "Sign: a NEGATIVE a_p means MORE points than p + 1. The captions of act 5 depend on this. Also #E(F_p) includes the point O at infinity: for 37a1 at p = 7 there are 8 affine solutions plus O, which is 9. The formula holds only at good primes; at a bad prime the paper sets a_p = 1, -1 or 0 by reduction type, and 'p + 1 - a_p' is then not a point count. Never caption a bad prime's row entry as a count."
+    },
+    {
+      "id": "f06_ap_instance_p7",
+      "act_number": 3,
+      "latex_parts": [
+        "a_7",
+        "=",
+        "7",
+        "+",
+        "1",
+        "-",
+        "9",
+        "=",
+        "-1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 6,
+          "plain_words": "Nine points modulo 7: eight on the grid, plus O.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "One more point than p + 1, so the error is minus one.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Instance of f05 for 37a1 at p = 7. Verified by hand for this film: solutions of y^2 + y = x^3 - x modulo 7 are (0,0), (0,6), (1,0), (1,6), (6,0), (6,6), (2,2), (2,4), eight in all, and none at x = 3, 4, 5. With O the count is 9, matching the data row (5, 7, 8, 9, ...), so a_7 = -1, matching the a_p row. The scene must build the strings '7', '9', '-1' from the double-loop count rather than typing them, and assert the count is 9. It may replace f05 by TransformMatchingTex or sit below it; never show both plus another text block.",
+      "common_misreading": "The viewer may forget O and count 8, getting a_7 = 0. Show O as a spark above the grid and let the counter tick from 8 to 9 on it."
+    },
+    {
+      "id": "f07_hasse",
+      "act_number": 3,
+      "latex_parts": [
+        "|a_p|",
+        "\\le",
+        "2\\sqrt{p}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The size of the error at the prime p.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The limit: twice the square root of p.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Hasse's theorem (1930s, known before the paper, recalled in its section 1.1) for good primes. Dividing by 2 sqrt p puts every value in [-1, 1]; this is the band of the set piece, with the 25 values per curve for p < 100 from the data section (the scene should recompute them as a_p / (2 sqrt p) from its own counts). Caption: 'The error a_p never leaves this band (Hasse). It looks like noise.'",
+      "common_misreading": "The viewer thinks the bound makes a_p negligible, so that it could carry no information. It is small relative to p but not zero, and its sign pattern is the whole signal: the coral lights of 5077a1 crowd toward -1, with 21 of the 25 listed values negative. A second point: 37 is a bad prime of 37a1; its listed value -0.08 is a_37 = -1 by the paper's convention, not a Hasse-bounded point count. Either omit that one light or tag it 'bad prime'. 5077a1 has no bad prime below 100."
+    },
+    {
+      "id": "f08_bsd_product",
+      "act_number": 4,
+      "latex_parts": [
+        "\\prod_{p \\le x,\\ p \\nmid N}",
+        "\\frac{\\#E(\\mathbb{F}_p)}{p}",
+        "\\sim",
+        "C",
+        "(\\log x)",
+        "^{r_{\\mathrm{alg}}}",
+        "\\quad (C > 0)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Multiply over all good primes up to x.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Points modulo p, divided by p: a little above or below one.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The product should grow like a power of log x.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Conjectured: that power is the rank.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The original observation of Birch and Swinnerton-Dyer from computer experiments in the 1960s, in the form with bad primes omitted that the paper writes in section 1.1. It is a CONJECTURE FROM EXPERIMENT. The paper does not state it as proved; by Goldfeld (as the paper recalls) it would imply both r_an = r_alg and the Riemann hypothesis for L(E, s). Card heading, in words on the card: 'conjectured from experiment (Birch and Swinnerton-Dyer)'. Caption: 'An experiment: higher rank, more points modulo p. Computed for this film.'",
+      "common_misreading": "The viewer assumes this product formula is what the paper proves. It is not; the paper states the triangle-weighted formula (Corollary 16.1) instead. A second misreading is that '~' means the four data curves should look like smooth power laws. They are ragged (389a1 goes from 827.97 down to 825.34), and no fitted curve may be drawn. Part 5 is a superscript-only fragment with glyphs r, a, l, g; part 6 begins with \\quad but contains glyphs, so it compiles alone."
+    },
+    {
+      "id": "f09_euler_product",
+      "act_number": 4,
+      "latex_parts": [
+        "L(E, s)",
+        "=",
+        "\\prod_{p \\nmid N}",
+        "\\left(1 - a_p p^{-s} + p^{1-2s}\\right)^{-1}",
+        "\\prod_{p \\mid N}",
+        "\\left(1 - a_p p^{-s}\\right)^{-1}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "One function of s, built from all the point counts.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "One factor for each good prime, made from its error a_p.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Finitely many bad primes get a simpler factor.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The Hasse-Weil L-function exactly as the paper defines it for Re s > 3/2, where Hasse's bound makes the product converge. That it makes sense at s = 1 at all is the modularity theorem (Wiles, Taylor-Wiles, Breuil-Conrad-Diamond-Taylor), known before the paper; this gets one line in act 8, not here. This is a fixed card, one beat, with part 3 lit as the factor that each prime light emits. Caption: 'One function built from all the point counts.'",
+      "common_misreading": "The viewer thinks one can set s = 1 in the product and multiply. The product converges only for Re s > 3/2; the value at s = 1 exists by continuation (modularity). The film may say 'the factor at s = 1' as the paper does, but it must not show the infinite product converging at s = 1. \\nmid needs amssymb, which is in Manim's default template. Each \\left...\\right pair is closed inside its own part."
+    },
+    {
+      "id": "f10_factor_at_one",
+      "act_number": 4,
+      "latex_parts": [
+        "1",
+        "-",
+        "a_p/p",
+        "+",
+        "1/p",
+        "=",
+        "\\#E(\\mathbb{F}_p)/p"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "Set s = 1 in one factor and turn it over.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "It is exactly the count modulo p, divided by p.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Set s = 1 in the reciprocal good factor 1 - a_p p^{-s} + p^{1-2s}: it becomes 1 - a_p/p + 1/p = (p + 1 - a_p)/p = #E(F_p)/p. Written with slashes exactly as the paper writes it. This is the hinge: the experiment's product is the L-function's Euler product read at s = 1. Morph part 3 of f09 into this line, or replace the card. Caption: 'At s = 1 each factor is a point count over p.'",
+      "common_misreading": "The viewer misses the word 'reciprocal': L has the factor to the power -1, so many points (large #E(F_p)/p) make L(E, 1) SMALL. That is why high rank goes with a zero at s = 1. If one more caption is affordable: 'Many points modulo p push L(E, 1) toward zero.'"
+    },
+    {
+      "id": "f11_analytic_rank",
+      "act_number": 4,
+      "latex_parts": [
+        "r_{\\mathrm{an}}",
+        "=",
+        "\\mathrm{ord}_{s=1}",
+        "L(E, s)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The analytic rank: a number read off the graph.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "How flat the graph is where it touches zero at s = 1.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The paper's definition. In the Taylor expansion L(E, s) = sum of c_j (s - 1)^j, r_an is the index of the first nonzero c_j. The four real graphs show orders 0, 1, 2, 3, with first nonzero coefficients c_0 = 0.2538, c_1 = 0.3060, c_2 = 0.7593, c_3 = 1.7318 (computed for this film, agreeing with the table values). Card over the L-graph set piece; the labels 'order 0, 1, 2, 3' land in the curve colours. Caption: 'The order of the zero at s = 1 is the analytic rank.'",
+      "common_misreading": "The viewer thinks 'order 0' means L is zero. Order 0 means L(E, 1) is NOT zero (11a3: 0.2538). Also the viewer may think the flatness is drawn for effect; the numbers are the true ones (5077a1: -0.0021, 0.0000, 0.0014 at t = -0.1, 0, 0.1). Only real s was computed; no complex plane."
+    },
+    {
+      "id": "f12_rank_conjecture",
+      "act_number": 4,
+      "latex_parts": [
+        "r_{\\mathrm{alg}}",
+        "=",
+        "r_{\\mathrm{an}}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The rank of the lattice of rational points.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The order of the zero built from counts modulo p.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The rank conjecture of Birch and Swinnerton-Dyer in the paper's words: for every elliptic curve over Q the algebraic rank equals the analytic rank. It replaces f11 as the last card of act 4. In act 4 it is a conjecture; in act 8 it returns as Theorem 1.1 'as the paper states it'. Caption: 'Birch and Swinnerton-Dyer conjectured: the two ranks are equal.'",
+      "common_misreading": "The viewer takes this for the full BSD conjecture. It is the rank part only. The refined conjecture also gives the value of the leading coefficient, and the paper says 'We do not determine c_{r_alg} in general.'"
+    },
+    {
+      "id": "f13_TL",
+      "act_number": 5,
+      "latex_parts": [
+        "T_L",
+        ":=",
+        "-\\frac{2}{L^2}",
+        "\\sum_{p \\nmid N,\\ j \\ge 1,\\ p^j < e^L}",
+        "(L - j \\log p)",
+        "\\,\\frac{A(p^j) \\log p}{p^j}",
+        "=",
+        "r_{\\mathrm{an}}",
+        "+",
+        "O_E(L^{-1})"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The paper's sum. L is how far along the primes we look.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "A scale factor, so the answer stays a plain number.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Add over every prime power below e to the L.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The weight. Where does it come from?",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The point count at the prime power, as an error from p^j + 1.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 7,
+          "plain_words": "The paper states: the limit is the analytic rank.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 9,
+          "plain_words": "An error that shrinks like one over L: slowly.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The sum of section 1.3.1 of the paper, in the dossier's LaTeX (one-line subscript; the dossier takes precedence over the flattened excerpt). It comes from the explicit formula for L(E, s): -A(p^j) log p is the coefficient of p^{-js} in L'/L, and a sum over prime powers against a triangular test function equals a sum over zeros, in which a zero of order r at s = 1 contributes r. The paper cites its companion [36, Corollary 1.4] for the limit, so say 'the paper states'. The formula lies on the floor in world space and is read top-down. Write it in this order, in step with the picture: T_L, the sum, the counts (part 5), the weight (part 4, pale green), the factor (part 2), then '= r_an + O_E(L^{-1})'. REHEARSAL ZOOM 2x into part 4. Colours: part 4 triangle green; the p glyphs in the prime colour; A(p^j) in part 5 pulsing between the two sign colours; r_an neutral.",
+      "common_misreading": "(1) The minus sign: more points than p^j + 1 means A is negative, and the leading minus turns it into a positive contribution, so many points push T_L UP. (2) The '=' with O_E(L^{-1}) is not an identity for finite L. At L = 13 the computed values are 0.199, 1.069, 1.901, 2.712, off by 0.07 to 0.29. (3) T_L sums over GOOD primes only, while Corollary 16.1 sums over all primes; they differ by a bad-prime term, so the dials must not be computed as (2/L^2) S(L). CRAFT: parts 2 and 5 are fractions and cannot be split further without breaking the paper's form. To colour p or A(p^j) inside part 5, slice the glyphs by index (expected glyph order A ( p j ) l o g p, then bar and denominator p j; check with index_labels once, do not hardcode blindly). Part 5 begins with \\, and compiles alone. The one-line subscript makes the sum wide; scale the whole formula to about 12.5 units and do not edit the subscript."
+    },
+    {
+      "id": "f14_triangle_weight",
+      "act_number": 5,
+      "latex_parts": [
+        "|I \\cap (I - u)|",
+        "=",
+        "\\int_I 1_I(x + u)\\, dx",
+        "=",
+        "(L - |u|)_+"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The length shared by an interval and its copy shifted by u.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Measure the positions where both x and x + u lie inside.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "A triangle: L at no shift, falling to zero at shift L.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "From section 1.3.1 of the paper: on the axis x = log(frequency), take an interval I of length L; the set of x with both x and x + u in I has length (L - |u|)_+, the positive part. A prime power p^j relates frequencies s and p^j s, a shift u = j log p, so its weight is L - j log p. Fixed-in-frame card over the interval-and-ghost set piece, entirely in triangle green except '='. Caption: 'The weight is the overlap of an interval with its own shift.'",
+      "common_misreading": "The viewer thinks the triangle is an arbitrary smoothing choice. In the paper's sketch it is forced: it counts the positions where a pair of frequencies fits in the window. A second misreading is that the '+' subscript is a typo; it means 'zero when negative', and the film can show this by the overlap vanishing once |u| > L. The triangle lives on [-L, L]; the prime powers use only the right half, u > 0."
+    },
+    {
+      "id": "f15_A_p_squared",
+      "act_number": 5,
+      "latex_parts": [
+        "A(p^2)",
+        "=",
+        "a_p^2",
+        "-",
+        "2p"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The error of the count over the field with p squared elements.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "It is fixed by the count over F_p alone.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "A(p^j) = 1 + p^j - #E(F_{p^j}) is the sum of the j-th powers of the two Frobenius roots, whose sum is a_p and whose product is p (section 16.1). So A(p^2) = a_p^2 - 2p, and in general A(p^j) = a_p A(p^{j-1}) - p A(p^{j-2}) with A(p^0) = 2 and A(p^1) = a_p. The scene computes every column from this recurrence. Small card on the ladder beat. Caption: 'The count over F_p fixes the counts over F_{p^j}.'",
+      "common_misreading": "The viewer assumes A(p^2) = a_p^2, or that each prime power needs a new point count. One count per prime is enough. Do not show the Frobenius roots as complex numbers. Note A(p^j) can be exactly zero: for 37a1, A(4) = (-2)^2 - 2*2 = 0 and A(27) = 0, so those columns have height zero and take neither sign colour."
+    },
+    {
+      "id": "f16_example_16_2",
+      "act_number": 5,
+      "latex_parts": [
+        "A(25)",
+        "=",
+        "A(5)^2",
+        "-",
+        "2 \\cdot 5",
+        "=",
+        "-6"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The paper's example: eight points modulo 5, so A(5) = -2.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Minus six: the square of 5 adds a positive term to the sum.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "OPTIONAL; drop first if act 5 is tight. Example 16.2 of the paper, in the paper's own line: for E: y^2 = x^3 - 34^2 x and p = 5, the abscissas 0, 1, 4 give one point each and 2, 3 give two each; with O that is eight points, so A(5) = 5 + 1 - 8 = -2 and A(25) = A(5)^2 - 2*5 = -6. Checked for this film: 34^2 = 1156 is 1 modulo 5, so the equation is y^2 = x^3 - x modulo 5, giving 1 + 1 + 2 + 2 + 1 = 7 affine points. The scene should compute 8, -2 and -6 by its own loop and recurrence. If the curve is named, write it as the companion MathTex ['y^2', '=', 'x^3', '-', '34^2', 'x'] (multiplication of 34^2 and x by juxtaposition, as in the paper). Caption: 'The paper's example: eight points modulo 5, so A(5) = -2, A(25) = -6.'",
+      "common_misreading": "The viewer confuses this curve with the four table curves. It is a fifth curve, the paper's own (a congruent number curve for 34), used only here. Tag it 'the paper's example' and give it none of the four curve colours; neutral text colour."
+    },
+    {
+      "id": "f17_corollary_16_1",
+      "act_number": 6,
+      "latex_parts": [
+        "-",
+        "\\sum_{p^j < e^T}",
+        "\\frac{A(p^j) \\log p}{p^j}",
+        "(T - j \\log p)",
+        "=",
+        "\\frac{r_{\\mathrm{alg}}}{2}",
+        "T^2",
+        "+",
+        "\\left(\\log \\frac{2\\pi}{\\sqrt{N_E}} + \\gamma_{\\mathrm{Euler}}\\right)",
+        "T",
+        "+",
+        "O_E(1)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "Add over every prime power below e to the T.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The point counts over finite fields.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The triangle weight again, now of width T.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "This r counts independent rational points.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "T squared: the sum is a parabola, and r/2 is how sharply it bends.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "A known slope, fixed by the conductor of the curve.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 11,
+          "plain_words": "A remainder that stays bounded.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Corollary 16.1 as the paper states it: T_L without the factor 2/L^2, over all primes (at a bad prime A(p^j) = a_p^j), with the linear term made explicit. The paper derives it from its companion's explicit-formula corollary, then replaces r_an by r_alg using Theorem 1.1; that replacement is the content. THE BIG ZOOM: the formula lies on the floor and is read top-down; everything dims to about 25% opacity; the glyph r in part 5 gains a glow; one move_camera to that glyph at zoom about 3. Inside, r cycles silver-blue, cyan, gold, coral with the stamps 0, 1, 2, 3 beside it. Before the dive, part 3 is triangle green, the p glyphs are in the prime colour, and part 5 is neutral. Captions: 'The paper states: the weighted count is a parabola in T.' then 'This r counts independent rational points.'",
+      "common_misreading": "(1) The viewer takes r_alg here for a fitted parameter. It is the lattice dimension from act 2, the same letter. (2) The viewer reads the formula as an established theorem; with r_alg in it, it rests on the paper's Theorem 1.1, so keep 'the paper states'. (3) O_E(1) does not mean small; it means bounded. On the four curves the remainder ranges over about -1.46 to 0.49, and the film says 'bounded here', not 'proved bounded'. (4) The log is the natural log. CRAFT: the dive target is the single glyph r, expected at formula[5][0], with a, l, g at [5][1:4], then the bar and the 2; confirm with index_labels and use that glyph's get_center() for frame_center. Colour r and its subscript together. Part 0 is a lone minus sign and compiles alone. Parts 7 and 10 are both '+', and parts 6 and 9 both contain T: address them by index, never by tex string."
+    },
+    {
+      "id": "f18_TL_limit_card",
+      "act_number": 6,
+      "latex_parts": [
+        "T_L",
+        "=",
+        "r_{\\mathrm{an}}",
+        "+",
+        "O_E(L^{-1})"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The same sum, scaled so it should settle on a whole number.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The paper states the limit: the analytic rank.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The gap closes only like one over L.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The two ends of f13 with the sum left out, as a fixed card over the dials. It is the same statement of the paper (section 1.3.1), not a new one. The dials show the 23 computed values per curve for L = 2 to 13 and stop at 0.199, 1.069, 1.901, 2.712; the ticks 0, 1, 2, 3 are marked 'stated limit'. Caption: 'Computed for this film. The paper states the limit; the needles show the true values.'",
+      "common_misreading": "The viewer expects the needles to land on the integers and reads the shortfall as a failure, or reads the approach as a confirmation. It is neither: an error of order 1/L at L = 13 is about this size, and four curves whose ranks were already known cannot test a theorem about all curves."
+    },
+    {
+      "id": "f19_leading_terms",
+      "act_number": 6,
+      "latex_parts": [
+        "\\frac{r}{2}",
+        "T^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Half the rank is the bend of the parabola.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Label template for the four S(T) tubes. The four instances, each a separate small MathTex in its curve colour: ['0'] for 11a3; ['\\frac{1}{2}', 'T^2'] for 37a1; ['T^2'] for 389a1; ['\\frac{3}{2}', 'T^2'] for 5077a1. They are the leading terms (r/2) T^2 of Corollary 16.1 with r = 0, 1, 2, 3. Build the coefficient strings from the rank in the file. These are labels attached to the tubes, not cards.",
+      "common_misreading": "The viewer thinks the silver-blue curve should be flat because its leading term is 0. It is not flat: it rises almost linearly with slope near 1.2161, the linear term of the corollary (14.36 at T = 13). The label 0 refers to the T^2 term only; say 'no bend', not 'no growth'."
+    },
+    {
+      "id": "f20_m_t_squared",
+      "act_number": 7,
+      "latex_parts": [
+        "\\sum_{i=1}^{m}",
+        "\\| t e_i \\|^2",
+        "=",
+        "m",
+        "t^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "A step of length t along each independent direction.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Each independent direction contributes one unit.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "From section 1.3.2 of the paper (citing its Corollary 7.32): with e_1, ..., e_m an orthonormal basis of E(Q) tensor R for the canonical height pairing, translating by length t in each direction raises the limiting height by m t^2 in total, and dividing by t^2 counts the independent points. This is where the letter m in the trap comes from. One beat on the gold rank 2 grid with m = 2. Caption: 'Each independent direction contributes one unit.'",
+      "common_misreading": "The viewer assumes the e_i are the lattice generators. They are not: the generators of 389a1 are skew (angle about 124.5 degrees, lengths 0.5718 and 0.8287), while the e_i are orthonormal axes of the plane the lattice spans. Draw the two arrows at right angles with equal length t, visibly different from the lattice's own basis arrows."
+    },
+    {
+      "id": "f21_two_estimates",
+      "act_number": 7,
+      "latex_parts": [
+        "2m",
+        "\\le",
+        "W",
+        "\\le",
+        "m",
+        "+",
+        "Q"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Counting along the rows: two units for each independent point.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "One change of height, measured two ways.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Q: a correction made of sums over prime powers.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Section 1.3.2 of the paper, 'suppressing the errors': W is a weighted sum of height decreases over a table with a row per short interval and a column per round of translation. Along the rows the paper's lower bound is m times the integral of a weight f with average 2/L over I, which is 2m. Down the columns the upper bound is m (translating a reference flag) plus Q (coincidences of conditions modulo primes). The card is written in step with the grid: '2m' when the rows have lit, 'W' at the middle, 'm + Q' when the columns have lit. The tag 'schematic of the paper's sketch, errors suppressed' stays on screen. Caption: 'The paper states: two estimates of one change of height.'",
+      "common_misreading": "The viewer reads this as an exact inequality. The paper writes it 'to leading order', with errors that it says tend to zero; the tag 'errors suppressed' must be visible. The film shows only the two tallies, not why either bound holds, and must not animate anything that looks like a derivation."
+    },
+    {
+      "id": "f22_Q_ge_m",
+      "act_number": 7,
+      "latex_parts": [
+        "Q",
+        "\\ge",
+        "m"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "So the prime-power correction is at least the number of points.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Subtract m from both ends of f21: 2m <= m + Q gives Q >= m. The paper writes: 'Thus, to leading order, 2m <= m + Q, so Q >= m.' Show it by transforming f21 (TransformMatchingTex keeps Q and m), or as a second line that replaces the first. Caption: 'So Q is at least m.'",
+      "common_misreading": "The viewer has not yet seen why Q should have anything to do with T_L. The next beat (Q flowing into the green triangle) answers this; do not hold this card long."
+    },
+    {
+      "id": "f23_chain",
+      "act_number": 7,
+      "latex_parts": [
+        "m",
+        "\\le",
+        "\\liminf_{L \\to \\infty} \\inf Q",
+        "\\le",
+        "\\lim_{L \\to \\infty} \\mathbb{E} Q",
+        "=",
+        "\\lim_{L \\to \\infty} T_L",
+        "=",
+        "r_{\\mathrm{an}}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The number of independent rational points.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Even the smallest Q stays above m in the limit.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The average of Q over the auxiliary choices.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The paper states: that average tends to the triangle sum.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "And the triangle sum tends to the analytic rank.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The closing chain of section 1.3.2, as asserted in the paper for Theorem 1.2. The smallest value is at most the mean; the paper states that the mean of Q over its auxiliary choices has the same limit as T_L (each prime power contributes exactly the term of T_L, half its power of p from the common quotient and half from the Frobenius correlation); and T_L tends to r_an by the explicit formula. Hence m <= r_an. Fixed card, written left to right while the Q segment flows into the triangle (part 6 turns green when the liquid reaches the triangle) and then into the dial (part 8). Caption: 'The paper states: m independent points force the sum up to m.'",
+      "common_misreading": "The viewer reads E as the elliptic curve. Here the blackboard-bold E is an expectation, the mean over the auxiliary choices; if a caption is affordable say 'E Q: the mean of Q'. Another misreading: that the chain shows T_L >= m at every finite L. It is a statement about limits only. The film must say 'the paper states' for every link; the middle two links are the 895 pages. This formula is long: scale it to the card width (about 11.5 units in frame) and do not break it."
+    },
+    {
+      "id": "f24_thm12_short",
+      "act_number": 7,
+      "latex_parts": [
+        "r_{\\mathrm{alg}}",
+        "\\le",
+        "r_{\\mathrm{an}}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Points force zeros: the lattice rank is at most the order of the zero.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The conclusion of Theorem 1.2 ('Vanishing from points') as the paper states it: if E(Q) contains m independent points then c_j = 0 for 0 <= j < m; thus r_alg <= r_an. It is the chain f23 with m = r_alg. Used in the last beat as the left arrow of the closing pair, facing f25. A small label on the card: 'Theorem 1.2, as the paper states it'.",
+      "common_misreading": "The viewer may think this direction was known before. In general neither inequality was known; equality was known only when r_an <= 1 (Gross-Zagier, Kolyvagin)."
+    },
+    {
+      "id": "f25_thm13_short",
+      "act_number": 7,
+      "latex_parts": [
+        "r_{\\mathrm{an}}",
+        "\\le",
+        "r_{\\mathrm{alg}}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Zeros give points: the order of the zero is at most the lattice rank.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The conclusion of Theorem 1.3 ('Points from vanishing') as the paper states it: if c_j = 0 for 0 <= j < m then E(Q) contains m independent points; thus r_an <= r_alg. In the sketch (section 1.3.3) a zero of order r yields a random real Gram matrix whose rank the paper states is 4r with positive probability, then r orthonormal vectors e_1, ..., e_r, and one rational point P_i recovered from each. The film shows only three arrows and three sparks on the coral order 3 graph, labelled schematic. Caption: 'The paper states: a zero of order r gives r independent rational points.' In the last beat f24 and f25 face each other, and the two inequality signs close into the '=' of f12.",
+      "common_misreading": "The viewer imagines the three sparks are the known generators (-2, 3), (-1, 3), (0, 2) of 5077a1 found by this method. The film does not show that; the paper's points P_i are produced abstractly. Draw the sparks without coordinates and keep the schematic tag. The arrows e_i are orthonormal directions in an abstract space, not tangent vectors to the L-graph."
+    },
+    {
+      "id": "f26_theorem_1_1",
+      "act_number": 8,
+      "latex_parts": [
+        "\\mathrm{rank}\\,",
+        "E(\\mathbb{Q})",
+        "=",
+        "\\mathrm{ord}_{s=1}",
+        "L(E, s)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The number of directions of the lattice of rational points.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The paper states: these two numbers are equal, for every curve.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The order of the zero of the function built from point counts.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Theorem 1.1 exactly as the paper states it: 'For every elliptic curve E/Q, rank E(Q) = ord_{s=1} L(E, s).' The paper obtains it from Theorems 1.2 and 1.3, which it proves independently. It sits on the great fixed plate over the orbiting crystal; the heading on the plate, in words, is 'Theorem 1.1, as the paper states it. For every elliptic curve E/Q:'. Parts 0 and 1 are in the crystal's coral; parts 3 and 4 in the L-function blue; the equals sign neutral with a glow layer. Caption: 'The lattice's dimension equals the order of the zero.' Status line for the closing plate, as Text with one inline MathTex: 'The paper states only the rank equality: \"We do not determine' + MathTex('c_{r_{\\mathrm{alg}}}') + 'in general.\"'. The fragment c_{r_{\\mathrm{alg}}} compiles alone (glyphs c, r, a, l, g).",
+      "common_misreading": "The viewer reads the plate as 'the Birch and Swinnerton-Dyer conjecture is proved'. Three corrections must be on screen in this act: it is a preprint's statement, not refereed as far as we know; it is the rank equality only, not the refined formula for the leading coefficient; and before the paper the equality was known in general only when r_an <= 1, so ranks 2 and 3 (gold and coral) are exactly where the claim is new. Part 0 ends with a thin space and still contains glyphs, so it compiles alone."
+    }
+  ],
+  "color_identity": {
+    "_note": "The user's art direction overrides the house palette (charter rule 6), so each entry gives the charter identity and the hex to use. The background is not flat black: mirrored floor, star field, indigo-to-teal haze with a warm edge. Neutral text is #faf9f5, secondary text #b0aea5. A symbol keeps its colour for the whole film; the only symbols that change are r_alg and r_an, which are neutral when generic and take a curve's colour when that curve is on stage. That change is the film's statement.",
+    "curve 11a3 and everything of rank 0 (lattice point, product line, L-graph, S(T) tube, dial, the stamp 0)": {
+      "identity": "matter",
+      "hex": "#c8d4e6",
+      "note": "Silver-blue, kept very light so it does not read as the prime blue."
+    },
+    "curve 37a1 and everything of rank 1 (the cubic tube, beads, constellation mod p, L-graph, tube, dial, the stamp 1)": {
+      "identity": "matter",
+      "hex": "#35d6e6",
+      "note": "Cyan. The equation y^2 + y = x^3 - x is in this colour."
+    },
+    "curve 389a1 and everything of rank 2 (skew grid, graphs, dial, the stamp 2)": {
+      "identity": "matter",
+      "hex": "#f0c64a",
+      "note": "Gold, kept yellow so it stays apart from the orange of positive A."
+    },
+    "curve 5077a1 and everything of rank 3 (crystal, graphs, dial, the stamp 3)": {
+      "identity": "matter",
+      "hex": "#d97757",
+      "note": "Coral. The crystal is the film's emblem; 'rank E(Q)' on the Theorem 1.1 plate takes this colour."
+    },
+    "P, Q, R, 2P ... 8P, P_i, E(\\mathbb{Q}) as a set of points (rational point sparks)": {
+      "identity": "matter",
+      "hex": "#ffe9b0",
+      "note": "White-gold sparks, in every act."
+    },
+    "O (point at infinity)": {
+      "identity": "structure",
+      "hex": "#faf9f5",
+      "note": "Neutral white spark above the grid; indicated, never drawn as a finite point of the real curve."
+    },
+    "r_{\\mathrm{alg}}": {
+      "identity": "matter",
+      "hex": "#faf9f5 when generic; the curve's colour when a curve is on stage",
+      "note": "Neutral in Mordell-Weil and in Corollary 16.1 until coloured; it cycles through the four curve colours in the dive of act 6."
+    },
+    "r_{\\mathrm{an}}, \\mathrm{ord}_{s=1}": {
+      "identity": "light",
+      "hex": "#faf9f5 when generic; the curve's colour on a dial or graph label; #6a9bcc on the Theorem 1.1 plate",
+      "note": "On the closing plate the right side takes the L-function blue: the number that comes from the prime lights."
+    },
+    "p, p^j, \\log p, the prime lights on the logarithmic axis": {
+      "identity": "light",
+      "hex": "#6a9bcc",
+      "note": "The prime colour. Every p glyph in f05, f13, f17 takes it."
+    },
+    "a_p, L(E, s), \\#E(\\mathbb{F}_p) as a number": {
+      "identity": "light",
+      "hex": "#6a9bcc for a_p and L(E, s) in formulas; the count \\#E(\\mathbb{F}_p) takes the colour of the curve being counted",
+      "note": "L is built from the prime lights, so it shares their colour in formulas. The graphs of L are drawn in the four curve colours."
+    },
+    "A(p^j) > 0": {
+      "identity": "light",
+      "hex": "#ff8c1a",
+      "note": "Fixed orange-amber: fewer points than p^j + 1. It lowers the sum."
+    },
+    "A(p^j) < 0": {
+      "identity": "light",
+      "hex": "#9a6bff",
+      "note": "Fixed violet: more points than p^j + 1. It raises the sum. A(p^j) = 0 is a dim neutral stub."
+    },
+    "the triangle weight: (L - j \\log p), (T - j \\log p), (L - |u|)_+, the interval I, T_L as a vessel": {
+      "identity": "interaction",
+      "hex": "#a8e6a1",
+      "note": "Always the same pale green, in formulas and in geometry."
+    },
+    "L, T (the width of the triangle)": {
+      "identity": "interaction",
+      "hex": "#a8e6a1 inside the weight; #faf9f5 elsewhere (T^2, 2/L^2)",
+      "note": "Do not colour the L of L(E, s) green: that is a different letter, and it is #6a9bcc."
+    },
+    "Q (the prime-power correction in the trap)": {
+      "identity": "light",
+      "hex": "#6a9bcc with flecks of #ff8c1a and #9a6bff in its geometry",
+      "note": "Q is a sum over prime powers; it turns green as it flows into the triangle."
+    },
+    "m (number of independent points), 2m": {
+      "identity": "matter",
+      "hex": "#ffe9b0",
+      "note": "m counts rational point sparks, so it has their white-gold."
+    },
+    "W": {
+      "identity": "structure",
+      "hex": "#faf9f5",
+      "note": "Neutral: one quantity measured two ways."
+    },
+    "e_i, t, \\hat h, the height pairing": {
+      "identity": "structure",
+      "hex": "#788c5d brightened to #9fb37a for readability on the dark floor",
+      "note": "The olive of structure: axes and lengths of height space."
+    },
+    "C, c_j, N, N_E, \\gamma_{\\mathrm{Euler}}, O_E(\\cdot), 2/L^2": {
+      "identity": "structure",
+      "hex": "#b0aea5",
+      "note": "Secondary gray: constants and error terms that the film does not explain."
+    }
+  },
+  "numbers": {
+    "_rules": "Every number below is from the data section or follows from the stated formulas. The scene file should compute what it can (point counts, a_p, A(p^j), multiples of P, lattice points, the linear coefficients, the positions j log p, the heights of the triangle) and use the data rows as arrays for what it cannot recompute in reasonable time (T_L, S(T), the products, L(E, 1 + t), the height vectors). Label all of it 'computed for this film'. The four curves and their ranks are table values (Cremona, LMFDB), not from the paper. The numbers cannot test the theorem.",
+    "multiples_of_P_on_37a1": {
+      "values": "P = (0, 0), 2P = (1, 0), 3P = (-1, -1), 4P = (2, -3), 5P = (1/4, -5/8), 6P = (6, 14), 7P = (-5/9, 8/27), 8P = (21/25, -69/125)",
+      "why": "Exact rational coordinates; compute with fractions.Fraction by the chord and tangent formulas (slope (3x^2 - 1)/(2y + 1) for doubling, mirror (x, y) -> (x, -1 - y)) and assert against this list. The growth of numerators and denominators is the height. 6P = (6, 14) is far out; show its true position or an 'off frame' arrow with the true coordinates.",
+      "label_latex_examples": [
+        "2P = (1,\\ 0)",
+        "5P = \\left(\\tfrac{1}{4},\\ -\\tfrac{5}{8}\\right)",
+        "7P = \\left(-\\tfrac{5}{9},\\ \\tfrac{8}{27}\\right)",
+        "8P = \\left(\\tfrac{21}{25},\\ -\\tfrac{69}{125}\\right)"
+      ],
+      "geometry_check": "Tangent at P: line y = -x, third point (1, -1), mirror gives (1, 0). Chord through P and 2P: line y = 0, third point (-1, 0), mirror gives (-1, -1). Mirror line: y = -1/2."
+    },
+    "lattice_vectors": {
+      "values": "37a1: (0.2261). 389a1: (0.5718, 0.0000), (-0.4695, 0.6828). 5077a1: (1.1699, 0.0000, 0.0000), (-0.5931, 0.9237, 0.0000), (-0.0341, -0.7953, 0.5977). 11a3: no vector, five torsion points O, (0,0), (0,-1), (1,0), (1,-1).",
+      "why": "These are Cholesky rows of the canonical height pairing matrices, so lengths and angles are real. Use one common scale factor for all four lattices. The four decimals matter because the shape (skewness) is the picture. Checks: 0.2261^2 = 0.0511; 0.5718^2 = 0.3270; -0.4695 * 0.5718 = -0.2685; 0.4695^2 + 0.6828^2 = 0.6867.",
+      "pairing_matrices": "37a1: [0.0511]. 389a1: [0.3270, -0.2685]; [-0.2685, 0.6867]. 5077a1: [1.3686, -0.6939, -0.0398]; [-0.6939, 1.2051, -0.7145]; [-0.0398, -0.7145, 0.9909].",
+      "regulators": "0.05111, 0.15246, 0.41714 (determinants of the pairing matrices; the cell volume of each lattice is the square root of its regulator). Show them only if a beat has room; they are not needed."
+    },
+    "point_counts_37a1": {
+      "values": "#E(F_p) for p = 2, 3, 5, 7, 11, 13, 17, 19: 5, 7, 8, 9, 17, 16, 18, 20. a_p: -2, -3, -2, -1, -5, -2, 0, 0.",
+      "why": "The wall of primes. Compute by the double loop over x, y in 0..p-1 plus O and assert against these. All eight primes are good for 37a1 (the only bad prime is 37). At p = 7: 8 affine points, (0,0), (0,6), (1,0), (1,6), (6,0), (6,6), (2,2), (2,4), plus O.",
+      "warning": "Do not use the double loop at a bad prime (37 for 37a1, 11 for 11a3, 389, 5077): there the paper sets a_p = 1, -1 or 0 by reduction type, and the row entry p + 1 - a_p is not a point count."
+    },
+    "hasse_band": {
+      "values": "37a1, 25 primes below 100: -0.71, -0.87, -0.45, -0.19, -0.75, -0.28, 0.00, 0.00, 0.21, 0.56, -0.36, -0.08, -0.70, 0.15, -0.66, 0.07, 0.52, -0.51, 0.49, 0.53, -0.06, 0.23, -0.82, 0.21, 0.20. 5077a1: -0.71, -0.87, -0.89, -0.76, -0.90, -0.55, -0.49, -0.80, -0.63, -0.56, -0.18, 0.00, 0.00, -0.61, -0.66, -0.62, -0.72, -0.13, -0.73, -0.47, -0.82, 0.51, -0.11, 0.58, 0.30.",
+      "why": "Each is a_p / (2 sqrt p) and lies in [-1, 1]. The band edges are exactly -1 and 1. The twelfth value of 37a1 (-0.08, at p = 37) belongs to the bad prime: omit it or tag it. For 5077a1, 21 of 25 are negative: the visible hint that rank 3 has more points modulo p."
+    },
+    "bsd_products": {
+      "x_grid": "10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000, 300000",
+      "values": "11a3: 5.95, 6.38, 6.49, 6.10, 5.73, 6.75, 6.24, 6.49, 6.12, 6.14. 37a1: 12.00, 20.14, 30.57, 46.48, 45.68, 60.29, 74.75, 89.79, 92.32, 100.31. 389a1: 16.71, 53.55, 151.43, 186.21, 328.63, 375.51, 637.89, 665.90, 827.97, 825.34. 5077a1: 20.00, 134.93, 435.74, 623.11, 1829.64, 2086.80, 3096.49, 5244.28, 6800.69, 9819.88.",
+      "why": "Plot against log x on a logarithmic vertical axis, as polylines through exactly these ten points per curve. The dips are real and must stay: 37a1 from 46.48 to 45.68, 389a1 from 827.97 to 825.34, 11a3 wandering between 5.73 and 6.75. No fitted power law. End labels, if shown: 6.14, 100.31, 825.34, 9819.88."
+    },
+    "L_graphs": {
+      "t_grid": "t = -0.8 to 1.6 in steps of 0.1 (25 values), s = 1 + t",
+      "values": "Use the four data rows of L(E, 1 + t) verbatim as arrays.",
+      "key_values": "At t = 0: 0.2538 (11a3), 0.0000, 0.0000, 0.0000. Near t = 0 at t = -0.1, 0, 0.1: 37a1: -0.0286, 0.0000, 0.0323. 389a1: 0.0080, 0.0000, 0.0071. 5077a1: -0.0021, 0.0000, 0.0014. First nonzero Taylor coefficients: c_0 = 0.2538, c_1 = 0.3060, c_2 = 0.7593, c_3 = 1.7318.",
+      "why": "The four contacts: crossing height, simple crossing, tangent bowl, flat cubic inflection. The fourth decimal matters for coral: its true values around s = 1 are thousandths, and that is the flatness. 5077a1 falls to -2.1155 at t = -0.8; clip to a window of about [-0.45, 0.75] and let the tube leave the frame. Real s only. If a smooth tube is wanted, interpolate through the 25 points and do not extrapolate outside [-0.8, 1.6]."
+    },
+    "triangle_and_columns": {
+      "L_closeup": "L = 4.5 for 37a1 (e^4.5 is about 90.02, so the prime powers below it are the primes up to 89 and 4, 8, 16, 32, 64, 9, 27, 81, 25, 49). The prime 37 is bad for 37a1 and is not in T_L.",
+      "positions": "u = j log p, computed with numpy: log 2, log 3, 2 log 2, log 5, log 7, 3 log 2, 2 log 3, log 11, ... Do not type decimals.",
+      "column_heights": "|A(p^j)| log p / p^j, with A(p) = a_p from the counted points, A(p^0) = 2 and A(p^j) = a_p A(p^{j-1}) - p A(p^{j-2}).",
+      "checked_values_37a1": "A(2) = -2, A(4) = 0, A(8) = 4, A(16) = -8, A(3) = -3, A(9) = 3, A(27) = 0, A(5) = -2, A(25) = -6, A(7) = -1, A(49) = -13.",
+      "why": "The first three primes all have negative A, so the level rises at once; A(4) = 0 and A(27) = 0 are honest empty columns; A(8) and A(9) are positive (orange) and lower the level. The weight at each column is the height of the triangle there, L - j log p, computed in the file."
+    },
+    "example_16_2": {
+      "values": "E: y^2 = x^3 - 34^2 x, p = 5: eight points over F_5 (abscissas 0, 1, 4 give one point each; 2, 3 give two each; plus O). A(5) = -2. A(25) = (-2)^2 - 2*5 = -6. The term in the sum for 25 < e^T, as the paper writes it: \\frac{6 \\log 5}{25}(T - 2 \\log 5).",
+      "why": "The only worked example taken from the paper. Compute 8, -2 and -6 in the file (34^2 = 1156 is 1 modulo 5) and assert. Optional beat."
+    },
+    "T_L_dials": {
+      "L_grid": "2, 2.5, 3, ..., 13 (23 values)",
+      "values": "Use the four T_L data rows verbatim as arrays. At L = 13: 0.199 (11a3), 1.069 (37a1), 1.901 (389a1), 2.712 (5077a1). At L = 2: 0.570, 1.081, 1.009, 1.230.",
+      "why": "The needles run through the 23 values and stop at the L = 13 values, visibly short of the ticks 0, 1, 2, 3 marked 'stated limit'. The gaps, computed in the file as |T_L - r|, are 0.199, 0.069, 0.099, 0.288. Three decimals matter: they show that the rank 0 dial is at 0.199 and not at 0, and that rank 3 is still 0.288 short. This is the size an error of order 1/L allows at L = 13 and says nothing about whether the theorem is true. At L = 2 the three positive-rank dials start close together (1.081, 1.009, 1.230) and separate only as L grows; that is a true feature of the data.",
+      "warning": "T_L sums over good primes only. Do not derive the dials from S(T) by multiplying by 2/L^2: for 11a3 at L = 13 that would give about 0.170, not 0.199, because S includes the bad prime 11."
+    },
+    "S_T_parabolas": {
+      "T_grid": "2, 2.5, 3, ..., 13 (23 values)",
+      "values": "Use the four S(T) data rows verbatim as arrays. At T = 13: 14.36, 91.25, 160.49, 229.21.",
+      "linear_coefficients": "log(2 pi / sqrt N) + gamma for N = 11, 37, 389, 5077: 1.2161, 0.6096, -0.5667, -1.8511. Compute as numpy.log(2*numpy.pi/numpy.sqrt(N)) + numpy.euler_gamma; gamma is Euler's constant 0.5772156649.",
+      "ghosts": "(r/2) T^2 + (linear coefficient) T, computed in the file. At T = 13 the quadratic parts alone are 0, 84.5, 169, 253.5.",
+      "remainders": "S(T) minus the ghost, on the grid: 11a3 between -1.46 and -1.24; 37a1 between -1.40 and -1.06; 389a1 between -1.21 and -0.52; 5077a1 between -0.89 and 0.49. Compute from the arrays, do not type.",
+      "why": "The curvature r/2 is the picture. The vertical scale comes from the maximum, 229.21. The remainder ribbon is thin against that scale (about 1 part in 150); if it is drawn, say 'remainder bounded here' and state its range, since a ribbon of true size will be nearly invisible. Honesty: bounded on this grid for these four curves is not a proof of O_E(1). The silver-blue tube is nearly a straight line of slope about 1.2, not flat."
+    },
+    "trap_schematic": {
+      "values": "m = 2 on the gold grid for the m t^2 beat. Grid of about 6 rows by 5 columns. Bars: 2m and m + Q. The converse shot uses r = 3 on the coral graph.",
+      "why": "These are schematic counts, not data. The grid size has no meaning and must not be captioned as one. The only numbers that may appear are m, 2m, r and the letter Q; no decimal belongs in this act except on the carried dial."
+    },
+    "status_plate_facts": {
+      "values": "Paper: 'On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q'. Author line: OpenAI. About 895 pages. Read on alphaXiv on 19 December 2026. Preprint; not refereed as far as we know.",
+      "known_before": "Mordell-Weil. Hasse: |a_p| <= 2 sqrt p. Modularity (Wiles, Taylor-Wiles, Breuil-Conrad-Diamond-Taylor). Gross-Zagier and Kolyvagin: r_alg = r_an when r_an <= 1. Bhargava-Skinner-Zhang: rank equality for a majority of curves ordered by height. Goldfeld: the product asymptotic implies r_an = r_alg and the Riemann hypothesis for L(E, s).",
+      "quotes": "'We do not determine c_{r_alg} in general.' 'Neither proof uses finiteness of the Tate-Shafarevich group.'",
+      "why": "Every claim from the paper carries 'the paper states'. The closing plate says: preprint; author line OpenAI; not refereed as far as we know; this film proves nothing. The bound 'r_an <= 1' is the number that tells the viewer where the claim is new: ranks 2 and 3."
+    },
+    "conductors": {
+      "values": "N = 11, 37, 389, 5077",
+      "why": "Needed for the linear coefficients, and to know the bad primes: each N is prime, so each curve has exactly one bad prime, N itself."
+    }
+  }
+}

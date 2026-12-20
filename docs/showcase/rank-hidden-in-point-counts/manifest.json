@@ -1,0 +1,212 @@
+{
+  "run_id": "20261220-022135-lets-use-the-latest-and-greates-manim-pipeline-t",
+  "prompt": "lets use the latest and greates manim pipeline to build a stunning animation of an interesting aspect of this paper\n\nhttps://www.alphaxiv.org/pdf/2612.birch-and-swinnerton-dyer-rank-conjecture\n\nThe paper is \"On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q\". The author line is \"OpenAI\". It was read on alphaXiv on 19 December 2026 and has about 895 pages. Below are: the aspect to film, the status rules, the formulas of the paper in LaTeX, numbers computed for this film, the look, and the text of the introduction and of section 16.1 of the paper.\n\n===== THE ASPECT: THE RANK IS HIDDEN IN THE POINT COUNTS =====\n\nMake one film about one idea of the paper. The idea:\n\nCount the points of an elliptic curve over the finite fields. Weigh the counts at the prime powers p^j with a triangle. The weighted sum grows like (rank / 2) T^2. So the counts over finite fields know how many independent rational points the curve has. The paper states a proof of this for every elliptic curve over Q, by trapping the same sum between the two ranks.\n\nThe viewer must leave with three things: what the rank of E(Q) is (the dimension of a lattice of rational points), what the sum T_L is (a triangle-weighted count over finite fields), and that the paper states T_L tends to the analytic rank and that the analytic rank equals the algebraic rank.\n\nA suggested order. You may change it, but keep every item.\n\n1. A cubic curve and its rational points. The curve y^2 + y = x^3 - x (37a1). The chord and tangent law. Start at P = (0, 0) and make 2P, 3P, ... with the real multiples given below. The points never repeat.\n2. The rank. E(Q) = torsion + Z^r (Mordell-Weil). The canonical height makes E(Q) modulo torsion a Euclidean lattice. Show the real lattices: a point alone (rank 0), a row of beads (rank 1, 37a1), a skew plane grid (rank 2, 389a1), a 3D crystal (rank 3, 5077a1), built from the lattice vectors given below. The rank is the dimension.\n3. The same curve over F_p. Reduce modulo p: the curve becomes a finite set of points on a p by p grid, and the grid closes into a torus. Count them: #E(F_p). Define a_p = p + 1 - #E(F_p). Hasse: |a_p| <= 2 sqrt(p). Use real counts.\n4. What Birch and Swinnerton-Dyer saw. The product of #E(F_p)/p over p <= x grows like C (log x)^r. Show the four real products. Then the L-function: the Euler product, the fact that its reciprocal factor at s = 1 is #E(F_p)/p, and the four real graphs of L(E, s) near s = 1, which touch zero to order 0, 1, 2, 3. The rank conjecture: r_alg = r_an.\n5. The triangle. The paper's sum T_L. Where the weight L - j log p comes from: an interval I of length L on the axis x = log(frequency) and its shift by u = j log p overlap in length (L - u)_+. Place each prime power as a column of light at u = j log p under the triangle. Add the columns. Show the four real sums: S(T) are four parabolas with curvature r/2, and T_L drifts to 0, 1, 2, 3 with an error of order 1/L.\n6. The trap, as the paper sketches it. From m independent points: two estimates of one change of height, 2m <= W <= m + Q, so Q >= m, and the mean of Q tends to T_L, which tends to r_an. So m <= r_an. Then the other direction in one shot: from a zero of order r the paper builds r orthonormal directions of translation and recovers one rational point from each. So r_an <= r_alg.\n7. The statement and its status. Theorem 1.1 as the paper states it. What was known before. What the paper does not do.\n\nBudget: at most 240 seconds and at most 8 acts.\n\n===== STATUS RULES (keep them in every stage) =====\n\n- The paper is a preprint. We know of no peer review. Say \"the paper states\" or \"the preprint states\" for Theorem 1.1, 1.2, 1.3, the limit of T_L, Corollary 16.1 and every step of the proof sketch. The closing act carries a plate that says: preprint, author line OpenAI, not refereed as far as we know, this film proves nothing.\n- Known before the paper, as the paper itself recalls: Mordell-Weil; Hasse's bound; modularity (Wiles, Taylor-Wiles, Breuil-Conrad-Diamond-Taylor) and so the continuation of L(E, s); Gross-Zagier and Kolyvagin: r_alg = r_an when r_an <= 1; Bhargava-Skinner-Zhang: rank equality for a majority of curves ordered by height; Goldfeld: the product asymptotic implies r_an = r_alg and the Riemann hypothesis for L(E, s).\n- The paper states only the rank equality. It says: \"We do not determine c_{r_alg} in general.\" The refined conjecture (the value of the leading coefficient) is not claimed. The paper also says: \"Neither proof uses finiteness of the Tate-Shafarevich group.\"\n- The four curves 11a3, 37a1, 389a1, 5077a1 and their ranks 0, 1, 2, 3 are standard table values (Cremona's tables, LMFDB). They are not from the paper. Their ranks were known before the paper. The numbers in the data section were computed for this film from the four equations. Label them \"computed for this film\". They show what the statement says. They cannot test the theorem.\n- The paper's own worked example is y^2 = x^3 - 34^2 x at p = 5: eight points over F_5, A(5) = -2, A(25) = -6 (Example 16.2). You may use it.\n- Do not invent numbers. Every number on screen comes from the formulas or the data section below. Do not draw L(E, s) for complex s: only the real graph was computed.\n\n===== THE FORMULAS OF THE PAPER (LaTeX; these take precedence over the flattened excerpt) =====\n\nMordell-Weil:  E(\\mathbb{Q}) \\simeq E(\\mathbb{Q})_{\\mathrm{tors}} \\oplus \\mathbb{Z}^{r_{\\mathrm{alg}}}\n\nPoint counts:  a_p = p + 1 - \\#E(\\mathbb{F}_p) at a good prime; a_p = 1, -1, 0 at a bad prime (split multiplicative, nonsplit multiplicative, additive). Hasse:  |a_p| \\le 2\\sqrt{p}.\n\nThe L-function, for \\Re s > 3/2:\nL(E, s) = \\prod_{p \\nmid N} \\left(1 - a_p p^{-s} + p^{1-2s}\\right)^{-1} \\prod_{p \\mid N} \\left(1 - a_p p^{-s}\\right)^{-1}\n\nAt a good prime the reciprocal Euler factor at s = 1 is  1 - a_p/p + 1/p = \\#E(\\mathbb{F}_p)/p.\n\nCompleted function:  \\Lambda(E, s) = \\left(\\frac{\\sqrt{N}}{2\\pi}\\right)^{s} \\Gamma(s) L(E, s),  \\Lambda(E, s) = \\epsilon \\Lambda(E, 2 - s),  \\epsilon = \\pm 1.\n\nAnalytic rank:  r_{\\mathrm{an}} = \\mathrm{ord}_{s=1} L(E, s).  Taylor expansion:  L(E, s) = \\sum_{j \\ge 0} c_j (s - 1)^j.\n\nThe Birch and Swinnerton-Dyer product (bad primes omitted):  \\prod_{p \\le x,\\ p \\nmid N} \\frac{\\#E(\\mathbb{F}_p)}{p} \\sim C (\\log x)^{r_{\\mathrm{alg}}}  (C > 0).\n\nTheorem 1.1 (as the paper states it). For every elliptic curve E/\\mathbb{Q}:  \\mathrm{rank}\\, E(\\mathbb{Q}) = \\mathrm{ord}_{s=1} L(E, s).\nTheorem 1.2 (Vanishing from points). If E(\\mathbb{Q}) contains m independent points, then c_j = 0 for 0 \\le j < m. Thus r_{\\mathrm{alg}} \\le r_{\\mathrm{an}}.\nTheorem 1.3 (Points from vanishing). If c_j = 0 for 0 \\le j < m, then E(\\mathbb{Q}) contains m independent points. Thus r_{\\mathrm{an}} \\le r_{\\mathrm{alg}}.\n\nPrime powers:  A(p^j) = 1 + p^j - \\#E(\\mathbb{F}_{p^j}) at a good prime, so A(p) = a_p. A(p^j) is the sum of the j-th powers of the two Frobenius roots, whose sum is a_p and whose product is p. So A(p^2) = a_p^2 - 2p and A(p^j) = a_p A(p^{j-1}) - p A(p^{j-2}). The coefficient of p^{-js} in L'(E, s)/L(E, s) is -A(p^j) \\log p.\n\nThe sum of the paper (section 1.3.1), as L \\to \\infty:\nT_L := -\\frac{2}{L^2} \\sum_{p \\nmid N,\\ j \\ge 1,\\ p^j < e^L} (L - j \\log p)\\, \\frac{A(p^j) \\log p}{p^j} = r_{\\mathrm{an}} + O_E(L^{-1})\n\nThe triangular weight:  |I \\cap (I - u)| = \\int_I 1_I(x + u)\\, dx = (L - |u|)_+ . At u = j \\log p < L it is L - j \\log p.\n\nCorollary 16.1 (A weighted count over finite fields; as the paper states it). For T > 0:\n-\\sum_{p^j < e^T} \\frac{A(p^j) \\log p}{p^j} (T - j \\log p) = \\frac{r_{\\mathrm{alg}}}{2} T^2 + \\left(\\log \\frac{2\\pi}{\\sqrt{N_E}} + \\gamma_{\\mathrm{Euler}}\\right) T + O_E(1)\nThe sum is over all primes p and positive integers j; at a bad prime A(p^j) = a_p^j.\n\nThe canonical height pairing:  \\langle P, Q \\rangle_{\\hat h} = \\frac{1}{2}\\left(\\hat h(P + Q) - \\hat h(P) - \\hat h(Q)\\right). With an orthonormal basis e_1, ..., e_m of E(\\mathbb{Q}) \\otimes \\mathbb{R}:  \\sum_{i=1}^{m} \\| t e_i \\|^2 = m t^2.\n\nThe two estimates (section 1.3.2), errors suppressed:  2m \\le W \\le m + Q,  hence Q \\ge m.\nThe chain of Theorem 1.2:  m \\le \\liminf_{L \\to \\infty} \\inf Q \\le \\lim_{L \\to \\infty} \\mathbb{E} Q = \\lim_{L \\to \\infty} T_L = r_{\\mathrm{an}}.\n\nOne prime power in Q. Write a_p = 2\\sqrt{p} \\cos\\theta_p. The normalized rates U_i at the frequencies p^i s satisfy U_{i+2} - 2\\cos\\theta_p\\, U_{i+1} + U_i = 0 and \\mathbb{E}[U_i U_{i+j}] = 2\\cos(j\\theta_p) = p^{-j/2} A(p^j). The term is\n-\\frac{1}{2}\\left(\\frac{2}{L}\\right)^2 (L - j \\log p)\\, \\frac{\\log p}{p^{j/2}}\\, \\frac{A(p^j)}{p^{j/2}} = -\\frac{2}{L^2} (L - j \\log p)\\, \\frac{A(p^j) \\log p}{p^j}.\n\nThe other direction (section 1.3.3). With a zero of order r at s = 1 and mixed degree q, the limiting dimension is w_1 w_2 - r|q|^2. The paper builds a random real Gram matrix of rank at most 4r, shows the rank is 4r with positive probability from \\mathbb{E} \\sum_{i=1}^{4r} (\\lambda_i - 1/4)^2 = O(1/n), takes r orthonormal vectors e_1, ..., e_r, and recovers a rational point P_i from each.\n\n===== NUMBERS COMPUTED FOR THIS FILM (not in the paper) =====\n\nComputed from the four Weierstrass equations: point counts for every prime p < e^13 = 442413, the sums above, L(E, s) from the a_n series with the functional equation, and heights by repeated doubling. Checks: the leading Taylor coefficients agree with the table values 0.2538418609, 0.3059997738, 0.7593165003, 1.7318499001, and the regulators with 0.0511114, 0.1524602, 0.4171436 to five digits.\n\nHow to read the data. T_L = r + O(1/L): the four rows drift to 0, 1, 2, 3 slowly; at L = 13 they are still off by 0.1 to 0.3, and that is what the paper's error term O_E(1/L) allows. S(T) is the sum of Corollary 16.1 without the factor 2/L^2: four parabolas with leading terms 0, T^2/2, T^2, 3T^2/2. The remainder rows stay bounded: this is the O_E(1) of the corollary, on these four curves.\n\nPoints over F_p for the pictures: compute them in the act code by a double loop over x, y in 0..p-1 with the equation modulo p, add the point O, and check the count against the #E(F_p) row.\n\nReal picture of a curve y^2 + y = f(x): y = (-1 +- sqrt(1 + 4 f(x)))/2 where 1 + 4 f(x) >= 0. 37a1 has an oval and an infinite branch.\n\n--- 11a3:  y^2 + y = x^3 - x^2   conductor N = 11   rank 0   colour silver-blue\nE(Q) is finite: five points, O, (0, 0), (0, -1), (1, 0), (1, -1). No point of infinite order.\na_p for p = 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59:  -2, -1, 1, -2, 1, 4, -2, 0, -1, 0, 7, 3, -8, -6, 8, -6, 5\n#E(F_p) = p + 1 - a_p for the same p:  5, 5, 5, 10, 11, 10, 20, 20, 25, 30, 25, 35, 50, 50, 40, 60, 55\na_p / (2 sqrt p) for the 25 primes p < 100 (each lies in [-1, 1], Hasse):  -0.71, -0.29, 0.22, -0.38, 0.15, 0.55, -0.24, 0.00, -0.10, 0.00, 0.63, 0.25, -0.62, -0.46, 0.58, -0.41, 0.33, 0.77, -0.43, -0.18, 0.23, -0.56, -0.33, 0.79, -0.36\nproduct of #E(F_p)/p over good primes p <= x:  x=10: 5.95, x=30: 6.38, x=100: 6.49, x=300: 6.10, x=1000: 5.73, x=3000: 6.75, x=10000: 6.24, x=30000: 6.49, x=100000: 6.12, x=300000: 6.14\nT_L (the paper's sum over good primes), L = 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13:\n   0.570, 0.584, 0.532, 0.524, 0.479, 0.453, 0.415, 0.398, 0.370, 0.353, 0.331, 0.317, 0.299, 0.289, 0.274, 0.262, 0.250, 0.241, 0.230, 0.223, 0.214, 0.207, 0.199\nS(T) (left side of Corollary 16.1, all primes), T on the same grid:\n   1.14, 1.80, 2.26, 2.97, 3.48, 4.13, 4.62, 5.32, 5.85, 6.54, 7.06, 7.75, 8.28, 9.05, 9.57, 10.16, 10.74, 11.40, 11.94, 12.61, 13.19, 13.78, 14.36\nlinear coefficient log(2 pi / sqrt N) + gamma = 1.2161;  remainder S(T) - (r/2) T^2 - (that coefficient) T on the same grid:\n   -1.29, -1.24, -1.38, -1.29, -1.38, -1.34, -1.46, -1.36, -1.45, -1.37, -1.45, -1.37, -1.44, -1.29, -1.37, -1.40, -1.42, -1.37, -1.44, -1.38, -1.40, -1.42, -1.45\nL(E, 1 + t) for t = -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6:\n   0.0360, 0.0577, 0.0817, 0.1074, 0.1347, 0.1633, 0.1929, 0.2231, 0.2538, 0.2848, 0.3158, 0.3466, 0.3770, 0.4070, 0.4364, 0.4651, 0.4929, 0.5200, 0.5460, 0.5712, 0.5953, 0.6185, 0.6406, 0.6618, 0.6819\nTaylor coefficients c_0, c_1, ... of L(E, s) at s = 1:  0.25384, 0.30871, 0.01133, -0.03671   (first nonzero: c_0 = 0.253842)\n\n--- 37a1:  y^2 + y = x^3 - x   conductor N = 37   rank 1   colour cyan\ngenerators of E(Q) modulo torsion: (0, 0)\na_p for p = 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59:  -2, -3, -2, -1, -5, -2, 0, 0, 2, 6, -4, -1, -9, 2, -9, 1, 8\n#E(F_p) = p + 1 - a_p for the same p:  5, 7, 8, 9, 17, 16, 18, 20, 22, 24, 36, 39, 51, 42, 57, 53, 52\na_p / (2 sqrt p) for the 25 primes p < 100 (each lies in [-1, 1], Hasse):  -0.71, -0.87, -0.45, -0.19, -0.75, -0.28, 0.00, 0.00, 0.21, 0.56, -0.36, -0.08, -0.70, 0.15, -0.66, 0.07, 0.52, -0.51, 0.49, 0.53, -0.06, 0.23, -0.82, 0.21, 0.20\nproduct of #E(F_p)/p over good primes p <= x:  x=10: 12.00, x=30: 20.14, x=100: 30.57, x=300: 46.48, x=1000: 45.68, x=3000: 60.29, x=10000: 74.75, x=30000: 89.79, x=100000: 92.32, x=300000: 100.31\nT_L (the paper's sum over good primes), L = 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13:\n   1.081, 1.080, 1.149, 1.147, 1.143, 1.143, 1.133, 1.128, 1.124, 1.111, 1.110, 1.102, 1.101, 1.096, 1.091, 1.090, 1.082, 1.083, 1.077, 1.076, 1.073, 1.070, 1.069\nS(T) (left side of Corollary 16.1, all primes), T on the same grid:\n   2.16, 3.37, 5.17, 7.03, 9.18, 11.66, 14.29, 17.24, 20.47, 23.76, 27.52, 31.37, 35.65, 40.05, 44.72, 49.74, 54.69, 60.38, 65.88, 71.90, 78.09, 84.41, 91.25\nlinear coefficient log(2 pi / sqrt N) + gamma = 0.6096;  remainder S(T) - (r/2) T^2 - (that coefficient) T on the same grid:\n   -1.06, -1.28, -1.16, -1.23, -1.26, -1.21, -1.26, -1.24, -1.19, -1.33, -1.25, -1.33, -1.23, -1.25, -1.27, -1.18, -1.40, -1.15, -1.32, -1.24, -1.22, -1.33, -1.17\nL(E, 1 + t) for t = -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6:\n   -0.0586, -0.0768, -0.0869, -0.0890, -0.0836, -0.0712, -0.0526, -0.0286, 0.0000, 0.0323, 0.0676, 0.1051, 0.1441, 0.1840, 0.2243, 0.2645, 0.3044, 0.3435, 0.3816, 0.4185, 0.4541, 0.4882, 0.5208, 0.5518, 0.5812\nTaylor coefficients c_0, c_1, ... of L(E, s) at s = 1:  0.00000, 0.30600, 0.18655, -0.13679, 0.01611   (first nonzero: c_1 = 0.306000)\ncanonical height pairing matrix of the generators (the height is log max(|num x|, |den x|) of 2^n P over 4^n in the limit): [0.0511]\nthe same generators as vectors of a Euclidean lattice (rows; lengths and angles are real): (0.2261)\nregulator (determinant of the pairing matrix) = 0.05111\nmultiples P, 2P, ..., 8P of P = (0, 0):  (0, 0), (1, 0), (-1, -1), (2, -3), (1/4, -5/8), (6, 14), (-5/9, 8/27), (21/25, -69/125)\n\n--- 389a1:  y^2 + y = x^3 + x^2 - 2x   conductor N = 389   rank 2   colour gold\ngenerators of E(Q) modulo torsion: (0, 0), (-1, 1)\na_p for p = 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59:  -2, -2, -3, -5, -4, -3, -6, 5, -4, -6, 4, -8, -3, 12, -2, -6, 3\n#E(F_p) = p + 1 - a_p for the same p:  5, 6, 9, 13, 16, 17, 24, 15, 28, 36, 28, 46, 45, 32, 50, 60, 57\na_p / (2 sqrt p) for the 25 primes p < 100 (each lies in [-1, 1], Hasse):  -0.71, -0.58, -0.67, -0.94, -0.60, -0.42, -0.73, 0.57, -0.42, -0.56, 0.36, -0.66, -0.23, 0.91, -0.15, -0.41, 0.20, -0.51, -0.31, -0.59, -0.41, -0.73, -0.66, -0.42, -0.46\nproduct of #E(F_p)/p over good primes p <= x:  x=10: 16.71, x=30: 53.55, x=100: 151.43, x=300: 186.21, x=1000: 328.63, x=3000: 375.51, x=10000: 637.89, x=30000: 665.90, x=100000: 827.97, x=300000: 825.34\nT_L (the paper's sum over good primes), L = 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13:\n   1.009, 1.256, 1.480, 1.585, 1.604, 1.633, 1.723, 1.749, 1.766, 1.775, 1.802, 1.829, 1.839, 1.834, 1.851, 1.868, 1.873, 1.879, 1.878, 1.890, 1.900, 1.900, 1.901\nS(T) (left side of Corollary 16.1, all primes), T on the same grid:\n   2.02, 3.93, 6.66, 9.71, 12.83, 16.53, 21.54, 26.45, 31.79, 37.50, 44.12, 51.40, 58.82, 66.22, 74.92, 84.23, 93.59, 103.52, 113.56, 124.87, 136.68, 148.33, 160.49\nlinear coefficient log(2 pi / sqrt N) + gamma = -0.5667;  remainder S(T) - (r/2) T^2 - (that coefficient) T on the same grid:\n   -0.85, -0.91, -0.64, -0.56, -0.90, -1.17, -0.63, -0.68, -0.81, -1.07, -0.91, -0.60, -0.64, -1.21, -0.98, -0.64, -0.75, -0.78, -1.20, -0.86, -0.52, -0.83, -1.15\nL(E, 1 + t) for t = -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6:\n   0.3417, 0.3374, 0.2831, 0.2100, 0.1376, 0.0770, 0.0333, 0.0080, 0.0000, 0.0071, 0.0267, 0.0560, 0.0925, 0.1338, 0.1781, 0.2239, 0.2701, 0.3157, 0.3601, 0.4028, 0.4436, 0.4823, 0.5188, 0.5530, 0.5850\nTaylor coefficients c_0, c_1, ... of L(E, s) at s = 1:  0.00000, 0.00000, 0.75932, -0.43030, -0.19351, 0.45997   (first nonzero: c_2 = 0.759317)\ncanonical height pairing matrix of the generators (the height is log max(|num x|, |den x|) of 2^n P over 4^n in the limit): [0.3270, -0.2685]; [-0.2685, 0.6867]\nthe same generators as vectors of a Euclidean lattice (rows; lengths and angles are real): (0.5718, 0.0000); (-0.4695, 0.6828)\nregulator (determinant of the pairing matrix) = 0.15246\n\n--- 5077a1:  y^2 + y = x^3 - 7x + 6   conductor N = 5077   rank 3   colour coral\ngenerators of E(Q) modulo torsion: (-2, 3), (-1, 3), (0, 2)\na_p for p = 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59:  -2, -3, -4, -4, -6, -4, -4, -7, -6, -6, -2, 0, 0, -8, -9, -9, -11\n#E(F_p) = p + 1 - a_p for the same p:  5, 7, 10, 12, 18, 18, 22, 27, 30, 36, 34, 38, 42, 52, 57, 63, 71\na_p / (2 sqrt p) for the 25 primes p < 100 (each lies in [-1, 1], Hasse):  -0.71, -0.87, -0.89, -0.76, -0.90, -0.55, -0.49, -0.80, -0.63, -0.56, -0.18, 0.00, 0.00, -0.61, -0.66, -0.62, -0.72, -0.13, -0.73, -0.47, -0.82, 0.51, -0.11, 0.58, 0.30\nproduct of #E(F_p)/p over good primes p <= x:  x=10: 20.00, x=30: 134.93, x=100: 435.74, x=300: 623.11, x=1000: 1829.64, x=3000: 2086.80, x=10000: 3096.49, x=30000: 5244.28, x=100000: 6800.69, x=300000: 9819.88\nT_L (the paper's sum over good primes), L = 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13:\n   1.230, 1.418, 1.649, 1.885, 2.033, 2.226, 2.288, 2.291, 2.342, 2.411, 2.477, 2.510, 2.538, 2.560, 2.579, 2.591, 2.629, 2.654, 2.670, 2.671, 2.684, 2.698, 2.712\nS(T) (left side of Corollary 16.1, all primes), T on the same grid:\n   2.46, 4.43, 7.42, 11.55, 16.26, 22.53, 28.60, 34.66, 42.16, 50.93, 60.69, 70.60, 81.22, 92.46, 104.46, 116.90, 131.45, 146.28, 161.51, 176.63, 193.25, 210.76, 229.21\nlinear coefficient log(2 pi / sqrt N) + gamma = -1.8511;  remainder S(T) - (r/2) T^2 - (that coefficient) T on the same grid:\n   0.16, -0.32, -0.53, -0.35, -0.34, 0.49, 0.35, -0.54, -0.73, -0.41, 0.15, 0.11, 0.03, -0.18, -0.38, -0.89, -0.04, 0.34, 0.37, -0.46, -0.53, -0.48, -0.22\nL(E, 1 + t) for t = -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6:\n   -2.1155, -1.5384, -0.9360, -0.4921, -0.2206, -0.0797, -0.0199, -0.0021, 0.0000, 0.0014, 0.0096, 0.0268, 0.0531, 0.0868, 0.1261, 0.1691, 0.2142, 0.2600, 0.3056, 0.3503, 0.3934, 0.4346, 0.4738, 0.5109, 0.5457\nTaylor coefficients c_0, c_1, ... of L(E, s) at s = 1:  0.00000, 0.00000, 0.00000, 1.73185, -3.20591, 2.80009, -0.82752   (first nonzero: c_3 = 1.731850)\ncanonical height pairing matrix of the generators (the height is log max(|num x|, |den x|) of 2^n P over 4^n in the limit): [1.3686, -0.6939, -0.0398]; [-0.6939, 1.2051, -0.7145]; [-0.0398, -0.7145, 0.9909]\nthe same generators as vectors of a Euclidean lattice (rows; lengths and angles are real): (1.1699, 0.0000, 0.0000); (-0.5931, 0.9237, 0.0000); (-0.0341, -0.7953, 0.5977)\nregulator (determinant of the pairing matrix) = 0.41714\n\n===== THE LOOK =====\n\nThe film must be visually stunning. Treat every frame as a picture that a person would stop to look at.\n\n- Fill the frame. The main subject takes at least half the frame height. No frame is mostly empty black. If the subject is small, move the camera close or build the world around it.\n- A world, not a void. A dark mirrored floor to the horizon, a deep star field with parallax, a faint indigo-to-teal haze with a warm edge. The background is never flat black.\n- One colour per curve for the whole film: rank 0 silver-blue (11a3), rank 1 cyan (37a1), rank 2 gold (389a1), rank 3 coral (5077a1). Rational points are white-gold sparks. Primes are lights on a logarithmic axis; a positive A(p^j) and a negative A(p^j) have two different, fixed colours. The triangle weight is always the same pale green.\n- Thick, luminous geometry: tubes with glow, shaded translucent surfaces with bright rims, light pools on the floor. No hairlines.\n- Depth in every shot: something near the camera, the subject, a far layer.\n- A camera that flies: push in on a discovery, pull back and rise for a reveal, orbit a finished structure. Carry one object across each act boundary (the point P, the lattice, the constellation of points modulo p, the triangle).\n- Formulas large, in full LaTeX, on a dark glass plate with a thin bright edge. Colour the symbols like their objects (r in the curve's colour, p in the prime colour, the weight L - j log p in the triangle's green). Write them term by term in step with the picture.\n- One short plain-language caption at the bottom. No overlapping text. Everything inside the frame with a margin.\n- Something moves in every second. Prefer fewer, larger, richer objects. Build heavy objects once and move the camera.\n\nSet pieces (use these or beat them):\n\n- The chord law as light: a beam through P and Q strikes the cubic at a third point and drops to its mirror image. The multiples of P light up one by one along the glowing curve.\n- The lattice: the camera rises from the curve into \"height space\". A bead on a line, then a skew grid of lights on a plane, then a crystal of lights in space, each from the real lattice vectors. The camera orbits the rank 3 crystal. The word \"rank\" is the number of directions.\n- Reduction: the smooth curve shatters into a p by p constellation; the square grid rolls into a torus with the points on it (a real 3D torus, orbiting camera). Do it for a small prime in close-up, then show a wall of many primes at once, each with its count.\n- The Hasse band: the 25 values a_p / (2 sqrt p) as lights that stay between -1 and 1.\n- The experiment: four luminous curves of the product against log x, fanning out by rank.\n- The zero: four graphs of L(E, s) on one axis through s = 1; each touches zero flatter than the last: crossing height, simple crossing, tangent bowl, flat cubic inflection.\n- The triangle: on the axis x = log s, a bright interval I of length L and its ghost shifted by j log p; their overlap glows; its length draws the triangle (L - |u|)_+ . Then the prime powers stand as columns of light under the triangle at u = log 2, log 3, 2 log 2, log 5, ... and are poured into a sum. Four parabolas rise; their curvatures are r/2; four dials settle near 0, 1, 2, 3.\n- The trap: a grid of cells, rows for short intervals and columns for rounds of translation. The rows light up and give 2m. The columns light up and give m + Q. The two meet: Q >= m. Then Q's mean flows into T_L and into r_an.\n- The end: Theorem 1.1 on a great plate over the rank 3 crystal and the four dials, then the status plate, held long enough to read.\n\n===== THE PAPER: ABSTRACT AND INTRODUCTION, AND SECTION 16.1 =====\n\n[Not reproduced here. In the run, 37860 characters of plain text extracted from the paper followed at this place: the abstract and the introduction (pages 1 to 12) and section 16.1 (page 889). We do not know the licence of the paper, so this copy of the prompt leaves its text out. SHA-256 of the whole prompt as the run received it: 5b6790a1f25c6506cb98513b2d45c326656a7cf464dbbfc0d13282f3a8ba4ab2]\n",
+  "model": "claude-fable-5-2",
+  "command": "claude",
+  "offline": false,
+  "created_utc": "2026-12-20T02:21:35.968447+00:00",
+  "stages": [
+    {
+      "stage": "intent",
+      "artifact": "01_intent.json",
+      "seconds": 86.4
+    },
+    {
+      "stage": "cartographer",
+      "artifact": "02_knowledge_map.json",
+      "seconds": 108.13
+    },
+    {
+      "stage": "curriculum",
+      "artifact": "03_curriculum.json",
+      "seconds": 109.35
+    },
+    {
+      "stage": "math-director",
+      "artifact": "04_math_dossier.json",
+      "seconds": 293.05
+    },
+    {
+      "stage": "cinematographer",
+      "artifact": "05_shot_list.json",
+      "seconds": 281.21
+    },
+    {
+      "stage": "scene-composer",
+      "artifact": "06_scene_spec.json",
+      "seconds": 663.94
+    },
+    {
+      "stage": "codegen",
+      "artifact": "mythos_scene.py",
+      "acts": 8,
+      "seconds": 1797.84
+    },
+    {
+      "stage": "codegen",
+      "artifact": "mythos_scene.py",
+      "acts": 8,
+      "seconds": 38.2
+    }
+  ],
+  "schema_version": 2,
+  "artifacts": {
+    "intent": "01_intent.json",
+    "knowledge_map": "02_knowledge_map.json",
+    "curriculum": "03_curriculum.json",
+    "math_dossier": "04_math_dossier.json",
+    "shot_list": "05_shot_list.json",
+    "scene_spec": "06_scene_spec.json",
+    "scene": "mythos_scene.py",
+    "manifest": "manifest.json",
+    "validation": "validation.json"
+  },
+  "status": {
+    "validation": "complete",
+    "run": "completed",
+    "render": "complete",
+    "outcome": "film_ready"
+  },
+  "error": "RenderError: path escapes run directory: .\\media\\act_03",
+  "failed_utc": "2026-12-20T03:45:48.763514+00:00",
+  "resumes": [
+    "2026-12-20T02:44:58.509640+00:00",
+    "2026-12-20T03:46:23.505090+00:00"
+  ],
+  "static_check": {
+    "passed": true,
+    "detail": null
+  },
+  "acts": [
+    {
+      "act": 1,
+      "title": "A curve. Some of its points are fractions.",
+      "seconds": 25.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "reused": true,
+      "draft_seconds": 23.866,
+      "build_seconds": 368.2,
+      "sha256": "1100ab831ecf22e9fa404cd6292b264d9ed1a8614dca5bc3ca6926f14b8fe3ac"
+    },
+    {
+      "act": 2,
+      "title": "The rank is the number of directions.",
+      "seconds": 28.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "reused": true,
+      "draft_seconds": 28.333,
+      "build_seconds": 483.4,
+      "sha256": "1355f7eefecbc6a6da1162e7014315b8cbbd968eec1056128d8494801aef5e46"
+    },
+    {
+      "act": 3,
+      "title": "Now solve the same equation modulo p.",
+      "seconds": 30.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "reused": true,
+      "draft_seconds": 30.266,
+      "build_seconds": 578.1,
+      "sha256": "584850c667dd8905e0c86ea4409ef8f1d2fb59f8689d899d0d96679bf7e34a10"
+    },
+    {
+      "act": 4,
+      "title": "The counts carry a signal.",
+      "seconds": 29.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "reused": true,
+      "draft_seconds": 29.266,
+      "build_seconds": 441.0,
+      "sha256": "6abc5ba958ca0d514d0b8296b05e1e7008739cb8b48d90adf9ef44062a945f63"
+    },
+    {
+      "act": 5,
+      "title": "Weigh every prime power with a triangle.",
+      "seconds": 34.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "reused": true,
+      "draft_seconds": 34.333,
+      "build_seconds": 626.0,
+      "sha256": "f4a64a4a6a90610f624b1c9b73164f7b90f95ce61d6bc257361d5dac5f3c9494"
+    },
+    {
+      "act": 6,
+      "title": "The paper states: the sum grows like (rank / 2) T².",
+      "seconds": 34.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "reused": true,
+      "draft_seconds": 34.267,
+      "build_seconds": 880.6,
+      "sha256": "5fefd19c4375ccc1f1738fa09718b9ae95ec5f25a4127e6a07a9cd81c9e9d111"
+    },
+    {
+      "act": 7,
+      "title": "The paper traps one sum between two ranks.",
+      "seconds": 30.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "reused": true,
+      "draft_seconds": 30.333,
+      "build_seconds": 720.1,
+      "sha256": "dade14c515b34185ad0f649da7149642a7534c93d0765b25a572ea43a9b65215"
+    },
+    {
+      "act": 8,
+      "title": "A preprint states: the two ranks are equal.",
+      "seconds": 28.4,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "reused": true,
+      "draft_seconds": 28.733,
+      "build_seconds": 647.8,
+      "sha256": "71aa4794fd3e144f023340d9c6df9cd17aff1fa09032d566c43d8b027cfc0bd2"
+    }
+  ],
+  "film_plan": {
+    "scene_name": "RankHiddenInPointCountsJourney",
+    "acts": 8,
+    "seconds": 238.4
+  },
+  "film": {
+    "file": "RankHiddenInPointCountsJourney.mp4",
+    "seconds": 236.867,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "quality": "h"
+  },
+  "renders": [
+    {
+      "attempt": 0,
+      "log": "render_0.log",
+      "acts": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "film": "RankHiddenInPointCountsJourney.mp4",
+      "exit_code": 0
+    }
+  ],
+  "scene_file": ".\\mythos_scene.py",
+  "scene_name": "RankHiddenInPointCountsJourney",
+  "completed_utc": "2026-12-20T03:51:38.769939+00:00"
+}
