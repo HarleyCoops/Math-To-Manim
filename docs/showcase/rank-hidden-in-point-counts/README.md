@@ -5,11 +5,15 @@ A 3D Manim film about one idea of the preprint *On the Birch and Swinnerton-Dyer
 [alphaXiv](https://www.alphaxiv.org/pdf/2612.birch-and-swinnerton-dyer-rank-conjecture) on 19 December 2026.
 
 > **Theorem 1.1, as the preprint states it.** For every elliptic curve $E/\mathbb{Q}$,
-> $$\mathrm{rank}\, E(\mathbb{Q}) \;=\; \mathrm{ord}_{s=1} L(E, s).$$
+> ```math
+> \mathrm{rank}\, E(\mathbb{Q}) \;=\; \mathrm{ord}_{s=1} L(E, s).
+> ```
 >
 > **The idea the film follows (section 1.3.1 of the preprint).** Count the points of $E$ over the finite fields, put
-> $A(p^j) = 1 + p^j - \#E(\mathbb{F}_{p^j})$, and weigh the prime powers with a triangle. The preprint states that
-> $$T_L := -\frac{2}{L^2} \sum_{p \nmid N,\ j \ge 1,\ p^j < e^L} (L - j \log p)\, \frac{A(p^j) \log p}{p^j} \;=\; r_{\mathrm{an}} + O_E(L^{-1}),$$
+> $`A(p^j) = 1 + p^j - \#E(\mathbb{F}_{p^j})`$, and weigh the prime powers with a triangle. The preprint states that
+> ```math
+> T_L := -\frac{2}{L^2} \sum_{p \nmid N,\ j \ge 1,\ p^j < e^L} (L - j \log p)\, \frac{A(p^j) \log p}{p^j} \;=\; r_{\mathrm{an}} + O_E(L^{-1}),
+> ```
 > and that the same sum is trapped between the two ranks.
 
 - **Film:** [720p](https://github.com/HarleyCoops/Math-To-Manim/releases/download/rank-hidden-in-point-counts-film-2026-12-19/rank-hidden-in-point-counts-720p.mp4)
@@ -31,9 +35,9 @@ A 3D Manim film about one idea of the preprint *On the Birch and Swinnerton-Dyer
    The canonical height makes the points a Euclidean lattice: a point (rank 0), a row of beads (rank 1), a skew grid
    (rank 2), a crystal (rank 3), drawn from the height pairing of the generators.
 3. **Now solve the same equation modulo p.** The nine points of 37a1 over $\mathbb{F}_7$ on a 7 by 7 grid, the grid
-   wrapped into a torus (a picture of the grid, not of the group), $a_p = p + 1 - \#E(\mathbb{F}_p)$, and Hasse's band
+   wrapped into a torus (a picture of the grid, not of the group), $`a_p = p + 1 - \#E(\mathbb{F}_p)`$, and Hasse's band
    $|a_p| \le 2\sqrt{p}$ for the 25 primes below 100.
-4. **The counts carry a signal.** The product of $\#E(\mathbb{F}_p)/p$ over $p \le x$ for four curves, which Birch and
+4. **The counts carry a signal.** The product of $`\#E(\mathbb{F}_p)/p`$ over $p \le x$ for four curves, which Birch and
    Swinnerton-Dyer conjectured grows like $C (\log x)^{r}$. The Euler product of $L(E, s)$. Four real graphs of
    $L(E, s)$ near $s = 1$, which vanish to order 0, 1, 2, 3. The rank conjecture $r_{\mathrm{alg}} = r_{\mathrm{an}}$.
 5. **Weigh every prime power with a triangle.** The weight $L - j \log p$ is the overlap of an interval of length $L$
@@ -51,7 +55,7 @@ The preprint has no numerical tables. The numbers were computed for this film fr
 [`papers/bsd-rank/anc/bsd_numbers.py`](../../../papers/bsd-rank/anc/bsd_numbers.py); the output is
 [`numbers.json`](../../../papers/bsd-rank/anc/numbers.json).
 
-| curve | equation | conductor | rank | $T_L$ at $L = 13$ | $\prod \#E(\mathbb{F}_p)/p$, $p \le 300000$ |
+| curve | equation | conductor | rank | $T_L$ at $L = 13$ | $`\prod \#E(\mathbb{F}_p)/p`$, $p \le 300000$ |
 |---|---|---|---|---|---|
 | 11a3 | $y^2 + y = x^3 - x^2$ | 11 | 0 | 0.199 | 6.14 |
 | 37a1 | $y^2 + y = x^3 - x$ | 37 | 1 | 1.069 | 100.31 |

@@ -75,11 +75,15 @@ This requests a 6–16 second local film using your Codex ChatGPT login. Astra s
 >
 > Follows one idea of the preprint *On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q* (author line "OpenAI", about 895 pages, read on alphaXiv on 19 December 2026). The preprint states the rank equality for every elliptic curve $E/\mathbb{Q}$,
 >
-> $$\mathrm{rank}\, E(\mathbb{Q}) \;=\; \mathrm{ord}_{s=1} L(E, s),$$
+> ```math
+> \mathrm{rank}\, E(\mathbb{Q}) \;=\; \mathrm{ord}_{s=1} L(E, s),
+> ```
 >
-> and traps one sum between the two ranks. With $A(p^j) = 1 + p^j - \#E(\mathbb{F}_{p^j})$, the triangle-weighted count over finite fields
+> and traps one sum between the two ranks. With $`A(p^j) = 1 + p^j - \#E(\mathbb{F}_{p^j})`$, the triangle-weighted count over finite fields
 >
-> $$T_L = -\frac{2}{L^2} \sum_{p \nmid N,\ p^j < e^L} (L - j \log p)\, \frac{A(p^j) \log p}{p^j}$$
+> ```math
+> T_L = -\frac{2}{L^2} \sum_{p \nmid N,\ p^j < e^L} (L - j \log p)\, \frac{A(p^j) \log p}{p^j}
+> ```
 >
 > tends to the rank. The film shows the rank as the dimension of a lattice of rational points, the same curve modulo $p$, the triangle, and $T_L$ on four table curves of rank 0, 1, 2, 3: at $L = 13$ it reads 0.199, 1.069, 1.901, 2.712.
 >
