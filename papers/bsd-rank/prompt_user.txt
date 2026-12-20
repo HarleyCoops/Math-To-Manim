@@ -1,0 +1,3 @@
+lets use the latest and greates manim pipeline to build a stunning animation of an interesting aspect of this paper
+
+https://www.alphaxiv.org/pdf/2612.birch-and-swinnerton-dyer-rank-conjecture
