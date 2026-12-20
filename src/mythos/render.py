@@ -12,6 +12,7 @@ vector, and a wall-clock timeout. It does not give Manim a full OS sandbox.
 from __future__ import annotations
 
 import importlib.util
+import os
 import re
 from functools import partial as _bind
 import shutil
@@ -31,6 +32,12 @@ _SCENE_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 _QUALITY = re.compile(r"^[lmhpk]$")
 _TEX_BINARIES = frozenset({"latex", "pdflatex", "xelatex", "lualatex", "tectonic", "dvisvgm"})
 _RENDER_BINARIES = _TEX_BINARIES | {"ffmpeg"}
+
+
+def child_environment() -> dict[str, str]:
+    """This process's environment without API credentials, for model-written code."""
+    return {k: v for k, v in os.environ.items()
+            if not re.search(r"(API_?KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL)", k, re.IGNORECASE)}
 
 
 def resolve_manim() -> list[str]:
@@ -126,11 +133,21 @@ def missing_render_dependencies(output: str) -> tuple[str, ...]:
     return tuple(missing)
 
 
+def _plain(path: Path) -> Path:
+    """Drop the ``\\\\?\\`` prefix from a drive path.
+
+    Windows returns it from ``resolve`` when another thread creates a parent
+    folder at that moment, and the same folder then compares as different.
+    """
+    text = str(path)
+    return Path(text[4:]) if re.match(r"\\\\\?\\[A-Za-z]:\\", text) else path
+
+
 def resolve_inside(run_dir: Path, path: Path | str) -> Path:
     """Resolve ``path`` and reject anything that escapes ``run_dir``."""
-    root = Path(run_dir).resolve()
+    root = _plain(Path(run_dir).resolve())
     candidate = Path(path)
-    resolved = candidate.resolve() if candidate.is_absolute() else (root / candidate).resolve()
+    resolved = _plain((candidate if candidate.is_absolute() else root / candidate).resolve())
     if resolved != root and root not in resolved.parents:
         raise RenderError(f"path escapes run directory: {path}")
     return resolved

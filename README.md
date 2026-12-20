@@ -33,8 +33,10 @@
 **Math-To-Manim** turns frontier mathematical papers, Lean 4 statements, and research questions into verified 3D **Manim** and **Blender EEVEE** films—and trains open coding models to render better math films end-to-end via a closed-loop **Prime Intellect Model Factory** RL environment (`harleycooper/m2m-openai-math@0.3.0`).
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/Math-To-Manim/blob/main/notebooks/math_to_manim_neon_colab.ipynb)
+[![OpenEnv Cookbook in Colab](https://img.shields.io/badge/OpenEnv%20Cookbook-Open%20in%20Colab-f9ab00?logo=googlecolab)](https://colab.research.google.com/github/HarleyCoops/Math-To-Manim/blob/main/notebooks/math_to_manim_openenv_cookbook.ipynb)
 [![Playable Gallery](https://img.shields.io/badge/Playable%20Gallery-GitHub%20Pages-38bdf8?logo=github)](https://harleycoops.github.io/Math-To-Manim/)
 [![Prime Hub Env](https://img.shields.io/badge/Prime%20Hub-m2m--openai--math%400.3.0-6366f1)](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math)
+[![HF Repo OpenEnv Space](https://img.shields.io/badge/HF%20Repo%20OpenEnv-math--to--manim--repo--openenv-38bdf8?logo=huggingface)](https://huggingface.co/spaces/HarleyCooper/math-to-manim-repo-openenv)
 [![HF OpenEnv Space](https://img.shields.io/badge/HF%20OpenEnv-math--to--manim--openenv-34d399?logo=huggingface)](https://huggingface.co/spaces/HarleyCooper/math-to-manim-openenv)
 [![HF RL Traces](https://img.shields.io/badge/HF%20Datasets-math--to--manim--rl--traces-eab308?logo=huggingface)](https://huggingface.co/datasets/HarleyCooper/math-to-manim-rl-traces)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34d399.svg)](LICENSE)
@@ -200,6 +202,57 @@ python scripts/prime_factory_pipeline.py push-env --run-id team-qwen30b --allow-
 
 ---
 
+## Repo-Grounded OpenEnv Space & Parallel Colab Cookbook
+
+> **Live Hugging Face OpenEnv Space:** **[`HarleyCooper/math-to-manim-repo-openenv`](https://huggingface.co/spaces/HarleyCooper/math-to-manim-repo-openenv)** (`https://harleycooper-math-to-manim-repo-openenv.hf.space`)
+>
+> **Parallel Google Colab Cookbook:** **[`notebooks/math_to_manim_openenv_cookbook.ipynb`](notebooks/math_to_manim_openenv_cookbook.ipynb)** · [![OpenEnv Cookbook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/Math-To-Manim/blob/main/notebooks/math_to_manim_openenv_cookbook.ipynb)
+>
+> **Package & Corpus Builder:** [`environments/m2m_repo_openenv/`](environments/m2m_repo_openenv/README.md) · [`scripts/build_repo_openenv_corpus.py`](scripts/build_repo_openenv_corpus.py)
+
+Unlike synthetic RL gyms or external benchmarks, **`HarleyCooper/math-to-manim-repo-openenv`** is an OpenEnv (`MCPEnvironment` + `TaskProvider`) Docker Space built **solely** from the real content, prompts, tools, and documented outcomes committed inside this repository:
+
+```mermaid
+flowchart LR
+    REPO["Math-To-Manim Repo\n18 Real Showcase Cases\n63 Agent Charters\n10 Verification Tools\nDocumented Defects & Outcomes"] --> CORPUS["Bundled Corpus\n54 Tasks (42 train / 12 eval)\nsynthesis · defect_repair · audit_and_verify"]
+    CORPUS --> SPACE["HF OpenEnv Space\nHarleyCooper/math-to-manim-repo-openenv\n/ws · /mcp · /web · /m2m_repo_openenv/splits"]
+    SPACE --> MANIM["Dual-Mode Manim CE 0.19\nFast deterministic checks default\n+ Live render_scene & 3-keyframe telemetry"]
+    SPACE --> COLAB["Parallel Colab Cookbook\nnotebooks/math_to_manim_openenv_cookbook.ipynb\nInteractive tools, stress test & TRL GRPO"]
+```
+
+| Pillar | Extracted Strictly From Math-To-Manim | Exposed in OpenEnv |
+|---|---|---|
+| **Content** | 18 real showcase films & production prompts across all 11 silos (`docs/showcase/*`, `docs/prompts/*`, `examples/**/*.py`) | 54 tasks split with zero film leakage into `train` (42 tasks, 14 films) and `eval` (12 tasks, 4 held-out films) via `TaskProvider` |
+| **Prompts** | All 59 `src/*/agents/*.md` agent prompts + 4 core charters (`astra`, `mythos`, `neon`, `prime`) | Bundled `corpus/charters.json` with SHA-256 provenance via `list_charters` & `get_charter` |
+| **Tools** | `verify_math`, `validate_latex`, `check_scene`, `run_numbers`, `audit_epistemic_honesty`, `check_layout`, dual-mode `render_scene` | 10 tools served over both `M2MRepoAction(op="call_tool")` (`/ws`, `/step`) and FastMCP JSON-RPC 2.0 (`/mcp`) |
+| **Outcomes** | Real `manifest.json`, `validation.json`, `08_review.json`, documented README defects, and Lean/preprint epistemic status plates | Deterministic RLVR rubric (`[0.0, 1.0]`) across `synthesis`, `defect_repair` (no-op = `0.0`), and `audit_and_verify` |
+
+Connect directly from Google Colab or Python with zero API keys:
+
+```bash
+pip install "openenv>=0.16.0" "fastmcp>=4.0.10,<5.0.0"
+git clone --depth 1 https://huggingface.co/spaces/HarleyCooper/math-to-manim-repo-openenv /tmp/m2m_repo_openenv
+pip install --no-deps /tmp/m2m_repo_openenv
+```
+
+```python
+from m2m_repo_openenv import M2MRepoAction, M2MRepoEnv
+
+SPACE_URL = "https://harleycooper-math-to-manim-repo-openenv.hf.space"
+with M2MRepoEnv(base_url=SPACE_URL).sync() as env:
+    obs = env.reset(task_id="yamabe-exotic-four-sphere.synthesis")
+    check = env.step(
+        M2MRepoAction(
+            op="call_tool",
+            tool_name="verify_math",
+            tool_args={"expression": "round(-8 * sqrt(2) * pi, 5)"},
+        )
+    )
+    print(check.observation.tool_output)
+```
+
+---
+
 ## Generation Pipelines & Hugging Face RL Silo
 
 ![Math-To-Manim End-to-End Architecture: Gemini 4 Neon single-call pipeline, M2M Studio Blender EEVEE + Manim dual-engine renderer, and Prime Intellect + Hugging Face OpenEnv RL silos.](docs/showcase/assets/pipeline-overview.png)
@@ -213,6 +266,7 @@ Every provider lives in an isolated package under `src/` with zero cross-silo im
 | **Mythos Act-by-Act** (`src/mythos/`) | `math-to-manim-mythos` | Claude Fable 5.2 six-stage plan → parallel per-act coders with frame inspection → FFmpeg join + paper/Lean companions | [`docs/MYTHOS_PIPELINE.md`](docs/MYTHOS_PIPELINE.md) |
 | **Gemini 4 Neon** (`src/neon/`) | `math-to-manim-neon` | Single stateful Interactions API loop (`verify_math`, `check_scene`, `render_scene`, Decisions API visual audit, dual RL export) | [`src/neon/`](src/neon/) |
 | **M2M Studio** (`src/studio/`) | `math-to-manim-studio` | Typed `SceneSpec` with AST-safe math expressions → unified-camera **Blender EEVEE** 3D + **Manim** LaTeX HUD | [`docs/SHOWCASE.md`](docs/SHOWCASE.md#studio-from-a-question-to-an-mp4) |
+| **Repo-Grounded OpenEnv + MCP** | `environments/m2m_repo_openenv` | OpenEnv `MCPEnvironment` + `TaskProvider` Docker Space (`HarleyCooper/math-to-manim-repo-openenv`, 18 real films, 63 charters, 10 repo tools, dual-mode Manim CE 0.19) + parallel Colab cookbook | [`environments/m2m_repo_openenv/README.md`](environments/m2m_repo_openenv/README.md) · [`notebooks/math_to_manim_openenv_cookbook.ipynb`](notebooks/math_to_manim_openenv_cookbook.ipynb) |
 | **100% Hugging Face RL Silo** | `scripts/hf_visual_experiment.py` | OpenEnv Docker Space (`HarleyCooper/math-to-manim-openenv`), TRL GRPO, Trackio telemetry, live traces dataset | [`docs/HUGGINGFACE_RL.md`](docs/HUGGINGFACE_RL.md) · [`environments/hf_manim_openenv/README.md`](environments/hf_manim_openenv/README.md) |
 
 Additional explicit provider silos: `math-to-manim-argon`, `math-to-manim-sol`, `math-to-manim-grok`, `math-to-manim-glm`, and `math-to-manim-mimo`.
@@ -279,6 +333,7 @@ python -m pytest tests/test_silo_boundaries.py tests/test_prime_silo.py tests/te
 python -m pytest experiments/prime_rl/tests environments/hf_manim_openenv/tests experiments/hf_rl/tests
 python -m pytest -c environments/m2m_openai_math/pyproject.toml environments/m2m_openai_math/tests
 uv run --project environments/m2m2_visual_improvement --extra test pytest environments/m2m2_visual_improvement/tests -m "not render"
+uv run --project environments/m2m_repo_openenv --extra dev pytest environments/m2m_repo_openenv/tests
 ```
 
 ---

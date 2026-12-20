@@ -2,7 +2,7 @@
 
 Three ways to reach a reasoning model, one call signature:
 
-- ``claude`` (default): the Claude CLI, ``claude -p --model claude-fable-5-2``
+- ``claude`` (default): the Claude CLI, ``claude -p --model claude-opus-5-6``
 - ``codex``: the Codex CLI, ``codex exec --model <model> -``
 - ``fugu-api``: any OpenAI-compatible chat endpoint (Sakana Fugu Ultra)
 
@@ -28,6 +28,7 @@ from urllib.request import Request, urlopen
 from mythos import trace
 from mythos.settings import (
     DEFAULT_COMMAND,
+    DEFAULT_EFFORT,
     DEFAULT_MODEL,
     DEFAULT_TIMEOUT,
     FUGU_API_KEY_ENV_CANDIDATES,
@@ -181,6 +182,7 @@ def claude_cli_command(
     os_name: str = os.name,
     output_format: str = "text",
     isolate: bool = False,
+    effort: str | None = None,
 ) -> tuple[list[str], str | None]:
     """Build the ``claude -p`` argv and decide how the prompt travels.
 
@@ -193,6 +195,8 @@ def claude_cli_command(
     :func:`isolation_flags`).
     """
     cmd = [executable, "-p", "--output-format", output_format, "--model", model]
+    if effort:
+        cmd += ["--effort", effort]
     if isolate:
         cmd += isolation_flags(executable)
     if system_extra:
@@ -310,7 +314,7 @@ def _run_claude(executable: str, prompt: str, *, system_extra: str | None,
     cmd, stdin_prompt = claude_cli_command(
         executable, model=model, system_extra=system_extra, prompt=prompt,
         output_format="json" if usage is not None else "text",
-        isolate=claude_isolation_enabled())
+        isolate=claude_isolation_enabled(), effort=DEFAULT_EFFORT)
     # This repo runs the chain on the Claude CLI's subscription login.
     # A stray ANTHROPIC_API_KEY in the environment would silently
     # override that login (and 401 if stale), so scrub it.

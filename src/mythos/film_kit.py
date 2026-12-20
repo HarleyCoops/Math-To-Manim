@@ -21,6 +21,8 @@ join removes them.
 """
 
 from manim import *
+from manim.utils.exceptions import EndSceneEarlyException
+from manim.utils.rate_functions import squish_rate_func
 import os
 import numpy as np
 
@@ -45,6 +47,8 @@ STATION_GAP = 18.0
 FLY_TIME = 2.0
 CLEAR_TIME = 1.2
 SETUP_FRAMES = 4
+#: ``M2M_STILL_AT``: stop at the first animation that ends at or after this act time.
+STILL_AT = float(os.environ["M2M_STILL_AT"]) if os.environ.get("M2M_STILL_AT") else None
 LIGHT_DIR = np.array([-0.55, -0.65, 0.52])
 MONO_FONTS = ["Cascadia Mono", "DejaVu Sans Mono", "Consolas", "Liberation Mono", "Courier New"]
 
@@ -149,6 +153,89 @@ def glow(mob, color=None, widths=((6, 0.25), (12, 0.10))):
         layers.add(copy)
     layers.shift(IN * 0.01)
     return layers
+
+
+
+def _rgb(color):
+    return np.array(ManimColor(color).to_rgb(), dtype=float)
+
+
+def _ramp(colors, t):
+    stops = [_rgb(c) for c in colors]
+    if len(stops) == 1:
+        return stops[0]
+    x = float(np.clip(t, 0.0, 1.0)) * (len(stops) - 1)
+    i = min(int(x), len(stops) - 2)
+    return stops[i] + (x - i) * (stops[i + 1] - stops[i])
+
+
+def _light_faces(faces, colors, value, opacity, ambient=0.5):
+    """Colour each face by ``value`` and light it by the angle to LIGHT_DIR."""
+    light = LIGHT_DIR / np.linalg.norm(LIGHT_DIR)
+    centres = [f.get_center() for f in faces]
+    values = np.array([float(value(c)) for c in centres])
+    low, span = values.min(), max(float(np.ptp(values)), 1e-9)
+    for face, v in zip(faces, values):
+        a = face.get_anchors()
+        normal = np.cross(a[2] - a[0], a[len(a) // 2 + 1] - a[1])
+        size = np.linalg.norm(normal)
+        lit = abs(float(np.dot(normal / size, light))) if size > 1e-12 else 0.5
+        rgb = _ramp(colors, (v - low) / span) * (1.2 * (ambient + (1.0 - ambient) * lit))
+        face.self_lit = True  # Manim's own shading would wash the colour out
+        color = ManimColor(tuple(np.clip(rgb + 0.22 * lit ** 12, 0.0, 1.0)))
+        face.set_fill(color, opacity=opacity)
+        # A stroke in the colour of the face closes the hairline between faces.
+        face.set_stroke(color, width=0.7, opacity=opacity)
+
+
+def lit_surface(func, u_range, v_range, colors=None, resolution=(28, 20), value=None, opacity=1.0):
+    """A smooth, lit surface: ``func(u, v)`` gives a world point (use ``self.at``).
+
+    ``colors`` is a ramp from the lowest to the highest ``value(point)``; the
+    default value is the height z. Keep ``resolution`` at 600 faces or fewer.
+    """
+    s = Surface(func, u_range=list(u_range), v_range=list(v_range), resolution=resolution,
+                checkerboard_colors=False, stroke_width=0)
+    _light_faces(list(s), colors or (BLUE, GOLD, CORAL), value or (lambda p: p[2]), opacity)
+    return s
+
+
+def glow_tube(func, t_range, color=None, radius=0.05, samples=48, sides=6, halo=True):
+    """A lit tube along the space curve ``func(t)``, in a soft halo.
+
+    The tube is depth-sorted with other solids: lift a curve on a surface about
+    0.15 above it. The halo is not: it shines
+    through them. ``tube.core`` is the solid part, ``tube.halo`` the glow.
+    """
+    color = color or GOLD
+    ts = np.linspace(t_range[0], t_range[1], samples + 1)
+    pts = np.array([func(t) for t in ts], dtype=float)
+    tangents = np.gradient(pts, axis=0)
+    tangents /= np.maximum(np.linalg.norm(tangents, axis=1, keepdims=True), 1e-9)
+    normal = np.cross(tangents[0], OUT if abs(tangents[0][2]) < 0.9 else RIGHT)
+    rings = []
+    for p, tangent in zip(pts, tangents):
+        normal = normal - np.dot(normal, tangent) * tangent
+        normal = normal / max(np.linalg.norm(normal), 1e-9)
+        other = np.cross(tangent, normal)
+        rings.append([p + radius * (np.cos(a) * normal + np.sin(a) * other)
+                      for a in np.linspace(0, TAU, sides, endpoint=False)])
+    core = VGroup()
+    for a, b in zip(rings, rings[1:]):
+        for k in range(sides):
+            m = (k + 1) % sides
+            face = VMobject(shade_in_3d=True)
+            face.set_points_as_corners([a[k], b[k], b[m], a[m], a[k]])
+            core.add(face)
+    _light_faces(list(core), (color,), lambda p: 0.0, 1.0, ambient=0.6)
+    glow_lines = VGroup()
+    if halo:
+        for width, opacity in ((9, 0.22), (20, 0.09), (36, 0.04)):
+            line = VMobject().set_points_smoothly(list(pts))
+            glow_lines.add(line.set_stroke(color, width=width, opacity=opacity))
+    tube = VGroup(glow_lines, core)
+    tube.core, tube.halo = core, glow_lines
+    return tube
 
 
 _MONO = []
@@ -262,6 +349,10 @@ class MythosKit:
     # ------------------------------------------------------------ film loop
     def construct(self):
         self.camera.background_color = BG
+        shade = self.camera.modified_rgbas
+        self.camera.modified_rgbas = lambda m, rgbas: (
+            rgbas if getattr(m, "self_lit", False) else shade(m, rgbas))
+        self._t0 = None
         self._cap = None
         self._card = None
         self._ambient = False
@@ -275,6 +366,8 @@ class MythosKit:
             order = _act_order(n)
             self._begin_act(act, cold=previous is None or order != previous + 1)
             self.ACT_FUNCS[n](self)
+            if STILL_AT is not None:
+                raise EndSceneEarlyException()
             self._end_act(act)
             previous = order
 
@@ -297,6 +390,8 @@ class MythosKit:
             start = station(PLAN["acts"][order - 1]["n"]) if order > 0 else self.S
             anchor = Dot(ORIGIN, radius=0.02, color=BG, fill_opacity=0.05)
             self.add(anchor)
+            if STILL_AT is not None:
+                self.renderer.update_frame(self, ignore_skipping=True)
             self.wait(2.0 / config.frame_rate)
             self.remove(anchor)
             self.move_camera(phi=0, theta=-90 * DEGREES, gamma=0, zoom=1.0,
@@ -351,6 +446,11 @@ class MythosKit:
                          frame_center=self.S, run_time=half)
 
     # ------------------------------------------------------------ clock
+    def play(self, *args, **kwargs):
+        super().play(*args, **kwargs)
+        if STILL_AT is not None and self._t0 is not None and self.now() >= STILL_AT:
+            raise EndSceneEarlyException()
+
     def now(self):
         """The act clock in seconds. It shows FLY_TIME when the act function starts."""
         return self.renderer.time - self._t0
@@ -404,7 +504,38 @@ class MythosKit:
             self.stop_ambient_camera_rotation()
             self._ambient = False
 
+    def depth_fade(self, mob, strength=0.6, reach=5.0):
+        """Aerial perspective: faces far from the camera sink toward the background.
+
+        ``strength`` is the most colour a face loses and ``reach`` the distance
+        behind and before the station centre over which it is lost. It follows
+        the camera. Use it on one large lit surface, not on text.
+        """
+        faces = [f for f in mob.family_members_with_points() if f.shade_in_3d]
+        base = [(f.fill_rgbas.copy(), f.stroke_rgbas.copy()) for f in faces]
+        back = _rgb(BG)
+
+        def fade(_m):
+            view = self.camera.get_rotation_matrix()[2]
+            for f, (fill, stroke) in zip(faces, base):
+                depth = float(np.dot(f.get_center() - self.S, view))
+                k = strength * float(np.clip(0.5 - depth / (2.0 * reach), 0.0, 1.0))
+                f.fill_rgbas[:, :3] = fill[:, :3] * (1 - k) + back * k
+                f.stroke_rgbas[:, :3] = stroke[:, :3] * (1 - k) + back * k
+
+        mob.add_updater(fade, call_updater=True)
+        return mob
+
     # ------------------------------------------------------------ fixed-in-frame text
+    @staticmethod
+    def _after(old, new):
+        """Old text leaves in the first half, new text comes in the second."""
+        for a in old:
+            a.set_rate_func(squish_rate_func(smooth, 0.0, 0.5))
+        for a in new:
+            a.set_rate_func(squish_rate_func(smooth, 0.5, 1.0) if old else smooth)
+        return old + new
+
     def fixed(self, mob):
         """Register ``mob`` as fixed in frame, not yet visible. FadeIn it afterwards."""
         self.add_fixed_in_frame_mobjects(mob)
@@ -445,7 +576,7 @@ class MythosKit:
             group = VGroup(plate, words)
             group.to_edge(DOWN, buff=0.35)
             new = self.fixed(group)
-            anims = [FadeIn(new)] + anims
+            anims = self._after(anims, [FadeIn(new)])
             self._cap = new
         anims += list(added)
         if anims:
@@ -476,7 +607,7 @@ class MythosKit:
             group = VGroup(plate, body)
             group.to_edge(UP, buff=0.35)
             new = self.fixed(group)
-            anims = anims + [FadeIn(new)]
+            anims = self._after(anims, [FadeIn(new)])
             self._card = new
         anims += list(added)
         if anims:

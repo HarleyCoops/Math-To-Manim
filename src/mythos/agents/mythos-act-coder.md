@@ -1,7 +1,7 @@
 ---
 name: mythos-act-coder
 description: Codegen of the Mythos chain. Writes ONE act of the film as one Python function against the Mythos film kit, renders it, looks at the frames, and corrects it.
-tools: Read, Write, Edit, render_draft, extract_frames
+tools: Read, Write, Edit, render_draft, extract_frames, full_still
 model: inherit
 ---
 
@@ -65,6 +65,14 @@ the camera back in that pose. Do not do those things yourself.
   visible); then `FadeIn` it.
 - `dim(mob, 0.25)` — animation that dims a mobject; `dim(mob, 1.0)` restores it.
 - `glow(part, color)` — stroke copies for emphasis; `self.add` them behind the part.
+- `lit_surface(func, u_range, v_range, colors=(BLUE, GOLD, CORAL),
+  resolution=(28, 20), value=None)` — a smooth, lit surface. `func(u, v)`
+  returns a world point: use `self.at`. The colours run from the lowest to the
+  highest `value(point)` (default: the height). Prefer it to a plain `Surface`.
+- `glow_tube(func, t_range, color=GOLD, radius=0.05)` — a lit tube with a halo
+  along a space curve. Lift a curve that lies on a surface about 0.15 above it.
+- `self.depth_fade(mob, strength=0.6)` — far faces of a lit surface sink into
+  the background as the camera moves. For one large surface, after its FadeIn.
 - `lean_line(text, cw=0.16)` and `lean_block(lines, cw=0.16)` — Lean source
   on a monospace grid in the floor plane, with the mathematical Unicode set
   by LaTeX. `block.rows[i]` is line i; `row.span("tower")` is the glyphs of
@@ -126,10 +134,12 @@ the camera back in that pose. Do not do those things yourself.
    dossier files when a beat needs them.
 2. Write the file.
 3. Call `render_draft`. Correct errors until it renders.
-4. Call `extract_frames` with six or more times over the whole act. `Read`
-   each frame. Look for: an empty frame, text outside the frame, objects on
+4. Call `extract_frames` with six or more times over the whole act. Look
+   at each frame for: an empty frame, text outside the frame, objects on
    top of each other, text too small, a 3D set piece that is flat or outside
    the view, a formula that is wrong. Correct and render again.
+   Call `full_still` for your set piece and for your densest frame: it is
+   what the viewer gets, at 1920x1080.
 5. Stop when the draft is clean and on budget. The harness then makes its own
    draft and checks it; if it rejects the act you get the reason.
 

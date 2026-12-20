@@ -1,4 +1,4 @@
-"""Mythos harness: the 6-agent reasoning chain, driven through Claude Fable 5.2.
+"""Mythos harness: the 6-agent reasoning chain, driven through Claude.
 
 The agent charters ship with the package in ``src/mythos/agents/*.md``. This
 harness reads them and drives them headlessly through the configured model
@@ -9,10 +9,13 @@ Chain (:data:`mythos.stages.STAGES`):
            -> cinematographer -> scene-composer
            -> acts: one coder for each act (write -> draft render -> look -> repair)
            -> assemble -> verify -> render each act -> join
+           -> watch the film -> correct the acts with faults (:mod:`mythos.film_check`)
            -> [paper] -> [lean]            (companions, :mod:`mythos.companions`)
 
 Each reasoning stage receives the user prompt, every earlier artifact and the
-film budget, and must return one JSON object. The stage calls have no tools.
+film budget, and must return one JSON object. The math director, the
+cinematographer and the scene composer check their work with tools
+(:mod:`mythos.stage_agent`); the other stage calls have none.
 Codegen is done one act at a time (:mod:`mythos.acts`); an act coder is an
 agent session with tools (:mod:`mythos.act_agent`) or, on a backend with no
 agent runtime, one text call. Artifacts land in
@@ -31,8 +34,10 @@ Usage: ``math-to-manim-mythos run "explain quantum field theory" --render -q m``
 from __future__ import annotations
 
 import json
+import shutil
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -517,8 +522,8 @@ class MythosHarness:
     # Film, act by act                                                    #
     # ------------------------------------------------------------------ #
 
-    def _agent_runner(self) -> acts_mod.AgentRunner | None:
-        """The tool-using act coder, when this backend and install have one."""
+    def _agent_config(self) -> Any:
+        """Settings of the sessions with tools, or None: this backend or install has none."""
         if self.act_driver == "text" or not self.draft_renders:
             return None
         available = (is_claude_cli_command(self.command)
@@ -528,14 +533,23 @@ class MythosHarness:
 
             if act_agent.sdk_available():
                 fallback = next((m for m in self.model_fallbacks if m != self.model), None)
-                return act_agent.make_agent_runner(act_agent.AgentConfig(
+                return act_agent.AgentConfig(
                     model=self.model, fallback_model=fallback,
-                    config_dir=agent_config_dir(), session_timeout=self.codegen_timeout))
+                    config_dir=agent_config_dir(), session_timeout=self.codegen_timeout)
         if self.act_driver == "agent":
             raise RuntimeError(
                 "act_driver='agent' needs the Claude CLI backend and the "
                 "claude-agent-sdk package (pip install -e '.[studio]')")
         return None
+
+    def _agent_runner(self) -> acts_mod.AgentRunner | None:
+        """The tool-using act coder, when this backend and install have one."""
+        config = self._agent_config()
+        if config is None:
+            return None
+        from mythos import act_agent
+
+        return act_agent.make_agent_runner(config)
 
     def _act_builder(self, run_dir: Path, plan: acts_mod.FilmPlan, prompt: str,
                      max_repairs: int, *, drafts: bool) -> acts_mod.ActBuilder:
@@ -604,7 +618,91 @@ class MythosHarness:
                 code_path, check = self._assemble(run_dir, plan, builder, prompt, manifest)
                 if not check.ok:
                     break
+            if outcome.exit_code == 0:
+                code_path = self._film_check(run_dir, prompt, manifest, plan, builder,
+                                             quality, code_path)
         return code_path, plan.scene_name
+
+    def _film_check(self, run_dir: Path, prompt: str, manifest: dict, plan: acts_mod.FilmPlan,
+                    builder: acts_mod.ActBuilder, quality: str, code_path: Path) -> Path:
+        """Watch the joined film, correct the acts with faults, join, watch once more.
+
+        The film on disk is good at every point: a check that cannot run is
+        recorded in ``manifest["film_check"]`` and the film stays.
+        """
+        config = self._agent_config()
+        if config is None:
+            return code_path
+        from mythos import film_check
+
+        film = run_dir / manifest["film"]["file"]
+        if (manifest.get("film_check") or {}).get("film_sha256") == film_check.film_key(film):
+            return code_path  # a resumed run whose film did not change
+        rounds: list[dict] = []
+        record: dict[str, Any] = {"status": "running", "rounds": rounds}
+        manifest["film_check"] = record
+        starts = film_check.act_starts(plan)
+        by_number = {act.n: act for act in plan.acts}
+        first_film = run_dir / film_check.CHECK_DIR / "before_correction.mp4"
+        in_film = builder.snapshot()
+        try:
+            for attempt in (1, 2):
+                enter_stage(manifest, "film-check")
+                self._save(run_dir, manifest)
+                started = time.time()
+                report = film_check.watch_film(
+                    film, plan, read_dossier(run_dir), prompt,
+                    work=run_dir / film_check.CHECK_DIR / f"round_{attempt}", config=config)
+                rounds.append(report)
+                manifest["stages"].append({"stage": "film-check", "artifact": film.name,
+                                           "seconds": round(time.time() - started, 2)})
+                self.log(f"{'film-check':<16} -> {len(report['faults'])} faults")
+                if not report["faults"] or attempt == 2:
+                    break
+                faulty = sorted({fault["act"] for fault in report["faults"]})
+
+                def correct(n: int) -> acts_mod.ActRecord:
+                    mine = [f for f in report["faults"] if f["act"] == n]
+                    return builder.correct_act(
+                        by_number[n], film_check.fault_text(mine, starts[n]))
+
+                with ThreadPoolExecutor(max_workers=self.workers) as pool:
+                    records = list(pool.map(correct, faulty))
+                fixed = {r.act: r for r in records if r.ok}
+                report["corrected_acts"] = sorted(fixed)
+                if not fixed:
+                    break
+                code_path, check = self._assemble(run_dir, plan, builder, prompt, manifest)
+                outcome = None
+                if check.ok:
+                    shutil.copy2(film, first_film)
+                    outcome, _ = self._render_acts(run_dir, manifest, plan, builder, quality,
+                                                   attempt=len(manifest.get("renders", [])))
+                if outcome is None or outcome.exit_code != 0:
+                    report["corrected_acts"] = []
+                    report["note"] = "the corrected acts did not render; the first film stays"
+                    builder.restore(in_film)
+                    if first_film.is_file():
+                        shutil.copy2(first_film, film)
+                    code_path, _ = self._assemble(run_dir, plan, builder, prompt, manifest)
+                    manifest.pop("render_error", None)
+                    manifest.pop("render_timed_out", None)
+                    manifest["status"]["render"] = "complete"
+                    break
+                in_film = builder.snapshot()
+                manifest["acts"] = [fixed[a["act"]].to_dict() if a["act"] in fixed else a
+                                    for a in manifest["acts"]]
+            left = rounds[-1]["faults"]
+            record["status"] = "faults_left" if left else "passed"
+            record["film_sha256"] = film_check.film_key(film)
+        except Exception as exc:  # noqa: BLE001 - the film is finished; never lose it here
+            record["status"] = "not_finished"
+            record["problem"] = f"{type(exc).__name__}: {str(exc)[:400]}"
+            self.log(f"film check not finished: {record['problem']}")
+            builder.restore(in_film)
+            code_path, _ = self._assemble(run_dir, plan, builder, prompt, manifest)
+        self._save(run_dir, manifest)
+        return code_path
 
     def _assemble(self, run_dir: Path, plan: acts_mod.FilmPlan, builder: acts_mod.ActBuilder,
                   prompt: str, manifest: dict) -> tuple[Path, SceneCheck]:
@@ -702,6 +800,28 @@ class MythosHarness:
             problem = acts_mod.spec_problem(artifact, self.budget, prompt or "")
         return problem
 
+    def _stage_reply(self, stage: Stage, prompt: str, run_dir: Path) -> str:
+        """The stage's reply: a session with tools for the stages that have them."""
+        from mythos import stage_agent
+
+        if stage.slug not in stage_agent.STAGE_TOOLS:
+            return self._model(prompt, system_extra=CINEMATIC_CHARTER)
+        config = self._agent_config()
+        if config is not None:
+            try:
+                reply = stage_agent.run_stage_agent(
+                    stage.slug, prompt, system=CINEMATIC_CHARTER,
+                    work=run_dir / "stages" / stage.slug, config=config)
+                extract_json_object(reply)
+                return reply
+            except (BackendAuthError, BackendLimitError):
+                raise
+            except Exception as exc:  # noqa: BLE001 - the text call is the fallback
+                self.log(f"{stage.slug}: session with tools failed ({type(exc).__name__}: "
+                         f"{str(exc)[:200]}); using one text call")
+        return self._model(f"{prompt}\n\n{stage_agent.NO_TOOLS_NOTE}",
+                           system_extra=CINEMATIC_CHARTER)
+
     def _run_stage(self, stage: Stage, prior: dict, run_dir: Path, *,
                    prompt: str | None = None) -> tuple[dict, bool]:
         """Run one reasoning stage; retry once if the artifact is degenerate
@@ -710,7 +830,7 @@ class MythosHarness:
                    if STAGES_BY_FILE[name] < STAGES.index(stage) - 1}
         base_prompt = stage_prompt(stage, prior, user_prompt=prompt, earlier=earlier,
                                    budget=self.budget.text())
-        raw = self._model(base_prompt, system_extra=CINEMATIC_CHARTER)
+        raw = self._stage_reply(stage, base_prompt, run_dir)
         (run_dir / f"{stage.stem}.raw.txt").write_text(raw, encoding="utf-8")
         artifact = extract_json_object(raw)
         problem = self._stage_problem(stage, artifact, prompt)
@@ -718,7 +838,7 @@ class MythosHarness:
             return artifact, False
 
         self.log(f"{stage.slug}: degenerate output ({problem}); retrying")
-        raw = self._model(retry_prompt(base_prompt, problem), system_extra=CINEMATIC_CHARTER)
+        raw = self._stage_reply(stage, retry_prompt(base_prompt, problem), run_dir)
         (run_dir / f"{stage.stem}.retry.raw.txt").write_text(raw, encoding="utf-8")
         artifact = extract_json_object(raw)
         problem = validate_stage_artifact(stage.slug, artifact)

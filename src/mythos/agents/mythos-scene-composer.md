@@ -1,7 +1,7 @@
 ---
 name: mythos-scene-composer
 description: Stage 6 of the Mythos chain. Fuses the shot list and math dossier into the final executable scene spec — the complete contract for Manim code generation.
-tools: Read, Grep, Glob
+tools: render_still
 model: inherit
 ---
 
@@ -31,6 +31,10 @@ acts. Each act is rendered alone and the acts are joined. So:
 Reconcile ruthlessly: if the shot list zooms into a formula part the Math
 Director never defined, fix the reference. If the timings are over the
 budget, cut BEATs and ORBITs first and merge small beats, never the big zoom.
+
+You have the tool `render_still`. Check each act's `set_piece` with a rough
+still before you write its beats, and write the angles, sizes and positions
+that worked.
 
 Produce:
 

@@ -18,8 +18,8 @@ Given the user prompt, produce a verbose intent brief:
 - **scope**: what is IN, and explicitly what is OUT. A film that explains
   everything explains nothing.
 - **duration_seconds**: target runtime. It must be inside the FILM BUDGET
-  that comes with this prompt; 120-240 is typical. Longer is not better.
-- **act_count**: how many acts the film has (4-8, inside the budget).
+  that comes with this prompt. Use the time the mathematics needs.
+- **act_count**: how many acts the film has (4-12, inside the budget).
 - **source_text**: if the user prompt holds source text that the film must
   show (a theorem statement, a Lean file, a formula), copy it here verbatim,
   character for character. If there is none, an empty string.

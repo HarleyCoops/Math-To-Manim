@@ -33,7 +33,7 @@ class CodexSDK:
                                 env=clean_environment(), timeout=1830)
         if result.returncode:
             message = f"Codex SDK failed: {result.stderr[-3000:]}"
-            if output.name == "001-brief-candidate.json" and "model_not_in_accessible_catalog" in result.stderr:
+            if (output.name == "001-brief-candidate.json" or output.name.startswith("01_intent-")) and "model_not_in_accessible_catalog" in result.stderr:
                 raise InitialModelUnavailable(message)
             raise RuntimeError(message)
         if not output.is_file():

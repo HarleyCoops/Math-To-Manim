@@ -91,16 +91,15 @@ class CoderUnavailable(RuntimeError):
 class FilmBudget:
     """Operator limits for one film. The stages are told; the harness checks."""
 
-    seconds: float = 240.0
-    acts: int = 8
+    seconds: float = 480.0
+    acts: int = 12
     beats_per_act: int = 12
 
     def text(self) -> str:
         return (f"FILM BUDGET (a hard limit): at most {self.seconds:.0f} seconds in total, "
                 f"at most {self.acts} acts, at most {self.beats_per_act} beats in one act. "
                 f"Each act is 15 to 45 seconds; {FLY_TIME + CLEAR_TIME:.1f} s of each act "
-                "are used by the flight to its station and the clear-out. "
-                "A shorter film that is finished is better than a long one.")
+                "are used by the flight to its station and the clear-out.")
 
 
 @dataclass
@@ -498,16 +497,21 @@ def act_prompt(plan: FilmPlan, act: Act, dossier: dict[str, Any], prompt: str, *
             "act alone; do not edit), dossier/ (the six stage artifacts). Read "
             "dossier/04_math_dossier.json before you write a formula or a number.\n"
             "WORK LOOP: write the file, call render_draft, call extract_frames with at "
-            "least six times spread over the act, Read the frames, correct what is wrong "
+            "least six times spread over the act, look at the frames, correct what is wrong "
             "(error, empty frame, text outside the frame, overlap, text too small to "
             "read, wrong mathematics), and render again. Stop when a draft renders, lasts "
-            "the budget, and its frames are clean. Then answer with a three-line report.")
+            "the budget, and its frames are clean. The harness does not accept a version "
+            "whose frames you have not looked at. Then answer with a three-line report.")
     else:
         parts.append("MATH DOSSIER (the formulas and numbers are law):\n"
                      + json.dumps(dossier.get("04_math_dossier.json"), indent=1))
         parts.append("Respond with exactly one fenced python block: the complete "
                      f"{act.name}.py. Nothing else.")
     return "\n\n".join(parts)
+
+
+CONTINUE_NOTE = ("{name}.py ALREADY EXISTS: a coder wrote it before you. Read it, keep what "
+                 "works, and call render_draft and extract_frames before you change it.")
 
 
 def act_repair_prompt(act: Act, problem: str, *, code: str | None = None) -> str:
@@ -689,7 +693,12 @@ class ActBuilder:
             (work / f"{act.name}.py").unlink()
             self._state_path(act).unlink()
         record = ActRecord(act.n, act.title, act.seconds)
-        if self.source_path(act).is_file():
+        task = act_prompt(self.plan, act, self.dossier, self.prompt, tools=True)
+        if (self.source_path(act).is_file() and self.agent_runner is not None
+                and not self._looked(act)):
+            # An interrupted coder wrote this file and never looked at it.
+            task += "\n\n" + CONTINUE_NOTE.format(name=act.name)
+        elif self.source_path(act).is_file():
             # A coder wrote the act and the run was interrupted before the
             # harness recorded its verdict. Check that file before any coder
             # writes the act again.
@@ -702,9 +711,7 @@ class ActBuilder:
                 return self._save(act, record)
         if self.agent_runner is not None:
             try:
-                record = self.agent_runner(
-                    self, act, work, act_prompt(self.plan, act, self.dossier, self.prompt,
-                                                tools=True))
+                record = self.agent_runner(self, act, work, task)
             except (RenderEnvironmentError, *_BACKEND_DOWN):
                 raise
             except Exception as exc:  # noqa: BLE001 - the text driver is the fallback
@@ -730,6 +737,44 @@ class ActBuilder:
                  f"in {record.build_seconds:.0f}s"
                  + (" (fallback act)" if record.fallback else ""))
         return self._save(act, record)
+
+    def _looked(self, act: Act) -> bool:
+        from mythos.act_agent import was_looked_at
+
+        return was_looked_at(act_dir(self.run_dir, act), act)
+
+    def snapshot(self) -> dict[Path, bytes]:
+        """The source and the state of every act, to put back with :meth:`restore`."""
+        paths = [p for act in self.plan.acts for p in (self.source_path(act), self._state_path(act))]
+        return {path: path.read_bytes() for path in paths if path.is_file()}
+
+    @staticmethod
+    def restore(files: dict[Path, bytes]) -> None:
+        for path, data in files.items():
+            path.write_bytes(data)
+
+    def correct_act(self, act: Act, faults: str) -> ActRecord:
+        """Send the faults seen in the joined film to a coder of this act.
+
+        The act that was in the film stays if the corrected one does not pass.
+        """
+        started = time.time()
+        work = prepare_workspace(self.run_dir, self.plan, act, self.dossier)
+        before = {p: p.read_bytes() for p in (self.source_path(act), self._state_path(act))}
+        record = ActRecord(act.n, act.title, act.seconds)
+        try:
+            record = self.agent_runner(
+                self, act, work, act_prompt(self.plan, act, self.dossier, self.prompt, tools=True)
+                + "\n\n" + CONTINUE_NOTE.format(name=act.name) + "\n\n" + faults)
+        except (RenderEnvironmentError, *_BACKEND_DOWN):
+            raise
+        except Exception as exc:  # noqa: BLE001 - the film keeps the act it has
+            record.problem = f"agent session: {exc}"[:500]
+        finally:
+            if not record.ok:
+                self.restore(before)
+        record.build_seconds = round(time.time() - started, 1)
+        return self._save(act, record) if record.ok else record
 
     def _text_driver(self, act: Act, work: Path, record: ActRecord) -> ActRecord:
         """One text call for the act, then harness-run draft and act-only repairs."""

@@ -129,3 +129,31 @@ def test_formula_card_and_lean_grid_render_in_a_draft(tmp_path):
         run_dir / "acts" / "act_01" / "state.json").read_text()
     row = (run_dir / "acts" / "act_01" / "verify_frames")
     assert len(list(row.glob("*.png"))) == 6
+
+
+KIT_ACT = '''from mythos_kit import *
+
+
+def act_01(self):
+    def height(u, v):
+        return self.at(u, v, 1.0 + np.cos(u) * np.cos(v))
+    hill = lit_surface(height, (-3, 3), (-2, 2), resolution=(10, 8))
+    self.add(hill, glow_tube(lambda u: height(u, 0) + 0.15 * OUT, (-3, 3), samples=12))
+    self.depth_fade(hill)
+    self.caption("First line.")
+    self.caption("Second line.")
+    self.cam(phi=60, theta=-60, run_time=0.4)
+'''
+
+
+def test_a_still_of_the_3d_helpers_has_a_lit_picture(tmp_path):
+    from PIL import Image
+
+    from mythos import stage_agent
+
+    message, picture = stage_agent.render_still(tmp_path / "still", KIT_ACT)
+    assert picture is not None, message
+    with Image.open(picture) as image:
+        assert image.size == stage_agent.STILL_SIZE
+        middle = image.convert("RGB").crop((320, 180, 960, 540))
+        assert len(set(middle.getdata())) > 100

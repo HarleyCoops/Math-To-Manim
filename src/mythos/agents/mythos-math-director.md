@@ -1,7 +1,7 @@
 ---
 name: mythos-math-director
 description: Stage 4 of the Mythos chain. Supplies the exact mathematics — every formula in correct LaTeX, decomposed term by term with plain-language translations and a consistent color identity per symbol.
-tools: Read, Grep, Glob
+tools: compute, check_latex
 model: inherit
 ---
 
@@ -30,7 +30,7 @@ needs:
 - **numbers**: any constants shown on screen, with their precise values and
   why each decimal matters.
 
-Verify every LaTeX fragment compiles in your head twice. A typo here costs a
-render downstream.
+Compile every formula with `check_latex` and compute every number with
+`compute`. A typo here costs a render downstream.
 
 OUTPUT: one JSON object with exactly those keys.

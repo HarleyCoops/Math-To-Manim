@@ -5,15 +5,17 @@ Values come from the process environment or from a local (gitignored)
 imported (existing environment variables win). Nothing else in the silo
 calls ``os.getenv``.
 
-    M2M_MODEL                 baseline model id            default claude-fable-5-2
+    M2M_MODEL                 baseline model id            default claude-opus-5-6
+    M2M_EFFORT                effort of every Claude call (low|medium|high|xhigh|max;
+                              '' = the CLI's default)       default high
     M2M_COMMAND               backend: claude | codex | fugu-api | <cli path>
                                                            default claude
     M2M_TIMEOUT               seconds per model call       default 900
     M2M_CODEGEN_TIMEOUT       seconds for one act coder (agent session or text call)
                                                            default 2400
     M2M_WORKERS               acts written and rendered at the same time   default 3
-    M2M_FILM_SECONDS          film budget: most seconds of film            default 240
-    M2M_FILM_ACTS             film budget: most acts                       default 8
+    M2M_FILM_SECONDS          film budget: most seconds of film            default 480
+    M2M_FILM_ACTS             film budget: most acts                       default 12
     M2M_CLAUDE_ISOLATE        0/false: do not isolate `claude -p` stage calls
                               (default: tools, MCP servers, skills and settings off)
     M2M_MODEL_FALLBACKS       comma-separated Anthropic models tried, in order,
@@ -66,7 +68,8 @@ def load_env_file(path: Path | None = None) -> None:
 
 load_env_file()
 
-DEFAULT_MODEL = os.getenv("M2M_MODEL") or "claude-fable-5-2"
+DEFAULT_MODEL = os.getenv("M2M_MODEL") or "claude-opus-5-6"
+DEFAULT_EFFORT = os.getenv("M2M_EFFORT", "high").strip() or None
 DEFAULT_COMMAND = os.getenv("M2M_COMMAND", "claude")
 #: Where the defaults above came from, for ``doctor``'s configuration report.
 SETTING_SOURCES = {
@@ -78,8 +81,8 @@ DEFAULT_RENDER_TIMEOUT = float(os.getenv("M2M_RENDER_TIMEOUT", "1800"))
 #: One act coder: an agent session that writes, renders and looks, or a text call.
 DEFAULT_CODEGEN_TIMEOUT = float(os.getenv("M2M_CODEGEN_TIMEOUT", "2400"))
 DEFAULT_WORKERS = max(1, int(os.getenv("M2M_WORKERS", "3")))
-DEFAULT_FILM_SECONDS = float(os.getenv("M2M_FILM_SECONDS", "240"))
-DEFAULT_FILM_ACTS = max(1, int(os.getenv("M2M_FILM_ACTS", "8")))
+DEFAULT_FILM_SECONDS = float(os.getenv("M2M_FILM_SECONDS", "480"))
+DEFAULT_FILM_ACTS = max(1, int(os.getenv("M2M_FILM_ACTS", "12")))
 MANIM_COMMAND_OVERRIDE = os.getenv("M2M_MANIM") or None
 
 #: Anthropic models tried, in order, when the primary fails for a

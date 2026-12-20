@@ -56,7 +56,8 @@ def test_current_tree_shows_the_silos_and_matching_mythos_stops():
         for entity in extraction["entities"]
         if entity["id"].startswith("stage:astra:")
     ]
-    assert astra == ["brief", "mathematics", "storyboard", "scene", "render"]
+    assert astra == ["intent", "cartographer", "curriculum", "math-director",
+                     "cinematographer", "scene-composer"]
     modes = {
         entity["label"]: entity["data"].get("default", False)
         for entity in extraction["entities"]

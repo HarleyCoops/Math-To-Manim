@@ -1,6 +1,6 @@
-# The Mythos chain on Claude Fable 5.2
+# The Mythos chain
 
-`src/mythos` · `math-to-manim-mythos` · model `claude-fable-5-2`
+`src/mythos` · `math-to-manim-mythos` · model `claude-opus-5-6` at effort `high`
 
 One prompt goes in. One 3D Manim film comes out, with the six stage artifacts,
 the scene source and a manifest. This page describes the chain as it is after
@@ -21,6 +21,8 @@ prompt
   ├─ 8 assemble + verify mythos_scene.py         kit + acts in one self-contained file; static checks
   ├─ 9 render            media/act_NN/…          one Manim process for each act, in parallel
   ├─ 10 join             <SceneName>.mp4         frame-exact ffmpeg join
+  ├─ 11 film check       film_check/             one session watches the film; the coders of the
+  │                                              acts with faults correct them, once
   └─ companions          paper.tex, Companion.lean   (optional, `--companions paper,lean`)
 ```
 
@@ -30,7 +32,7 @@ prompt
 # Preflight: login, Manim, TeX, ffmpeg
 math-to-manim-mythos doctor --ping
 
-# A film: 1080p, 30 fps, at most 4 minutes and 8 acts (the defaults)
+# A film: 1080p, 30 fps, at most 8 minutes and 12 acts (the defaults)
 math-to-manim-mythos run --brief-file prompt.txt --render -q h --fps 30
 
 # The run stopped (closed laptop, expired login, time limit)? Continue it.
@@ -53,13 +55,26 @@ of each stage is in `src/mythos/agents/mythos-*.md`.
 (verbatim), every earlier artifact, and the artifact of the stage before it.
 The Cinematic Charter (`src/mythos/charter.py`) is the system text.
 
-**Tools: none.** A stage is a function from its prompt to JSON. The call runs
+**Tools.** Three stages check their own work in a session with tools
+(`mythos.stage_agent`, logged in `stages/<stage>/session.jsonl`):
+
+| Stage | Tool | What it does |
+| --- | --- | --- |
+| math-director | `compute` | runs a short Python calculation |
+| math-director | `check_latex` | compiles the formulas |
+| cinematographer, scene-composer | `render_still` | draws one picture of a 3D set piece with the film kit |
+
+The scripts are screened and run without API credentials and with a time limit;
+that is not a sandbox. If the session fails, or the backend has no agent
+sessions, the stage is one text call.
+
+The other stages have no tools: they are functions from a prompt to JSON. A text call runs
 with `--tools "" --strict-mcp-config --setting-sources "" --disable-slash-commands
 --no-session-persistence`: no built-in tools, no MCP servers, no skills, no
 `CLAUDE.md`, no session file. The login stays in force. Set
 `M2M_CLAUDE_ISOLATE=0` to switch this off for an old CLI.
 
-**The film budget.** `--seconds` (default 240) and `--acts` (default 8), and
+**The film budget.** `--seconds` (default 480) and `--acts` (default 12), and
 at most 12 beats in an act. Each stage is told the budget. The harness checks
 the scene spec against it: a spec that is over the budget goes back to the
 scene composer once, with the reason. If the second spec is still over, the
@@ -90,14 +105,15 @@ continuous world.
 
 **Tool calling.** With the Claude CLI backend and `claude-agent-sdk`
 installed (`pip install -e ".[studio]"`), each act has its own agent session
-(`mythos.act_agent`) with five tools:
+(`mythos.act_agent`) with six tools:
 
 | Tool | What it does |
 | --- | --- |
-| `Read` | reads the kit, the dossier files and the frames; limited to the act folder |
+| `Read` | reads the kit and the dossier files; limited to the act folder |
 | `Write`, `Edit` | writes `act_NN.py`; no other file |
 | `render_draft` | renders the act alone at 854x480, 15 fps; returns the error tail or the duration |
-| `extract_frames` | PNG frames of the latest draft at given times; the agent opens them with `Read` |
+| `extract_frames` | pictures of the latest draft at given times |
+| `full_still` | one 1920x1080 picture of the act at a given time |
 
 The agent writes the act, renders it, looks at the frames and corrects it.
 User settings, skills and other MCP servers are not loaded. Each tool call is
@@ -107,7 +123,8 @@ logged in `acts/act_NN/session.jsonl`.
 act itself: the file contract (only `act_NN` and `aNN_` names at top level,
 allowed imports, no file IO), the static scene and LaTeX checks, a fresh
 draft render, the duration against the budget of the act, and that the frames
-are not empty. A rejection goes back into the same session.
+are not empty. An act does not pass until its coder has looked at frames of
+its last version. A rejection goes back into the same session.
 
 **Other backends.** `--act-driver text` (and the codex and fugu backends)
 use one text call for each act; the harness renders the draft and sends
@@ -125,6 +142,16 @@ run stops, the manifest records the reason and the resume command
 (`manifest["stopped"]`), the CLI exits with code 3, and `--resume` continues
 after the reset. Finished stages and acts are kept. A usage limit is not
 retried on the fallback models: they are on the same login.
+
+## The film check
+
+After the join, one session (`mythos.film_check`, charter
+`mythos-film-checker.md`) watches the film with the tool `look`. It goes
+through the `acceptance` list of the scene spec and names each visible fault
+with its act and time. The faults go back to a coder of that act; the changed
+acts are rendered again, the film is joined again and watched once more. A
+correction that fails leaves the first film in place. The result is in
+`manifest["film_check"]`: `passed`, `faults_left` or `not_finished`.
 
 ## Render and join
 
@@ -152,7 +179,8 @@ M2M_ACT=3 manim -qh --disable_caching runs/mythos/<run>/mythos_scene.py <SceneNa
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `M2M_MODEL` | `claude-fable-5-2` | model of every stage and act coder |
+| `M2M_MODEL` | `claude-opus-5-6` | model of every stage, act coder and the film check (`claude-fable-5-2` still works) |
+| `M2M_EFFORT` | `high` | effort of every Claude call; empty: the CLI's default |
 | `M2M_MODEL_FALLBACKS` | `claude-opus-5-5,claude-sonnet-5-5` | tried in order when the model fails; `''` disables |
 | `M2M_TIMEOUT` | 900 | seconds for one stage call |
 | `M2M_CODEGEN_TIMEOUT` | 2400 | seconds for one act coder |

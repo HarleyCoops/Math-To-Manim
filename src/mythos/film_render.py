@@ -13,7 +13,6 @@ media inside the run directory, an argument vector, no shell, a time limit.
 from __future__ import annotations
 
 import json
-import os
 import shutil
 import subprocess
 import time
@@ -24,6 +23,7 @@ from typing import Callable
 
 from mythos.render import (
     RenderEnvironmentError,
+    child_environment,
     find_final_video,
     missing_render_dependencies,
     resolve_inside,
@@ -66,8 +66,9 @@ class Probe:
 def run_manim(work_dir: Path, *, scene_file: str, scene_name: str, media_subdir: str,
               timeout: float, quality: str | None = None,
               size: tuple[int, int] | None = None, fps: float | None = None,
-              act: int | None = None) -> RenderRun:
+              act: int | None = None, still_at: float | None = None) -> RenderRun:
     """One Manim process. ``act`` sets ``M2M_ACT`` (render that act alone).
+    ``still_at`` renders one PNG at that act time; it is returned as ``video``.
 
     Raises :class:`RenderEnvironmentError` when the output names a missing
     render tool: no code repair can help then.
@@ -87,8 +88,12 @@ def run_manim(work_dir: Path, *, scene_file: str, scene_name: str, media_subdir:
         command += ["--frame_rate", f"{fps:g}"]
     command += ["--media_dir", str(media), "--progress_bar", "none", "--disable_caching",
                 scene_path.name, validate_scene_name(scene_name)]
-    env = dict(os.environ)
+    env = child_environment()
     env.pop("M2M_ACT", None)
+    env.pop("M2M_STILL_AT", None)
+    if still_at is not None:
+        command.insert(len(command) - 2, "-s")
+        env["M2M_STILL_AT"] = f"{still_at:g}"
     if act is not None:
         env["M2M_ACT"] = str(act)
     started = time.perf_counter()
@@ -109,7 +114,10 @@ def run_manim(work_dir: Path, *, scene_file: str, scene_name: str, media_subdir:
         missing = missing_render_dependencies(output)
         if missing:
             raise RenderEnvironmentError(missing, output=output, exit_code=completed.returncode)
-    video = find_final_video(media) if completed.returncode == 0 else None
+    if still_at is not None:
+        video = next(iter(media.glob("images/**/*.png")), None)
+    else:
+        video = find_final_video(media) if completed.returncode == 0 else None
     exit_code = completed.returncode
     if exit_code == 0 and video is None:
         exit_code, output = 1, output + "\nManim exited 0 but wrote no video (no animation played?)."
@@ -122,6 +130,14 @@ def render_draft(work_dir: Path, *, scene_file: str, scene_name: str, timeout: f
     return run_manim(work_dir, scene_file=scene_file, scene_name=scene_name,
                      media_subdir="draft_media", timeout=timeout,
                      size=(DRAFT_WIDTH, DRAFT_HEIGHT), fps=DRAFT_FPS, act=act)
+
+
+def render_still(work_dir: Path, *, scene_file: str, scene_name: str, at: float,
+                 timeout: float, size: tuple[int, int] = (1920, 1080)) -> RenderRun:
+    """One full-resolution PNG at act time ``at``; the animations are skipped."""
+    return run_manim(work_dir, scene_file=scene_file, scene_name=scene_name,
+                     media_subdir="still_media", timeout=timeout, size=size,
+                     fps=DRAFT_FPS, still_at=at)
 
 
 def probe(video: Path) -> Probe:
