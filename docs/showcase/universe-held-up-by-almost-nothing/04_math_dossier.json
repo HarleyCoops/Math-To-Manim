@@ -1,0 +1,1178 @@
+{
+  "formulas": [
+    {
+      "id": "F2a_nil_gluing",
+      "act_number": 2,
+      "latex_parts": [
+        "(x,y,t)",
+        "\\sim",
+        "(x+1,",
+        "\\,y,",
+        "\\,t-",
+        "4",
+        "y)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Three of the seven hidden directions: a ring x and a torus (y, t).",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "These two points are the same point of the space.",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Go once around the ring.",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Four units of twist: the grid slips by four cells.",
+          "identity": "structure",
+          "film_color": "#f5a623 amber (curvature)",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The slip grows with y, so the grid shears instead of sliding.",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the identification that defines the nilmanifold (twisted torus) in the paper: carry the (y,t) torus once around the x circle and it comes back sheared by a modular transformation. The integer 4 is the twist N of the final model (the first AI-proposed variant had N = 24; the film shows only 4 here). In the scene the shear is computed, not drawn by hand: at ring position x in [0,1] the t-grid line is offset by 4*x*y cells, so at x = 1 the offset across one y period is exactly 4 cells and the grid closes. This is a card formula (fixed in frame over set piece 1); it is not zoomed, so colour part 5 amber and pulse it while the count 1, 2, 3, 4 runs.",
+      "common_misreading": "A newcomer reads 't - 4y' as the whole torus rigidly sliding by 4. It is a shear: the shift depends on y, zero at y = 0 and four full cells at y = 1. The minus sign is only a direction convention; do not caption it as 'negative'. Also the tilde means 'is identified with', not 'approximately'."
+    },
+    {
+      "id": "F2b_curvature",
+      "act_number": 2,
+      "latex_parts": [
+        "R",
+        "=",
+        "-\\tfrac12",
+        "a^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The curvature of the twisted torus.",
+          "identity": "structure",
+          "film_color": "#f5a623 amber",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Negative curvature, and negative curvature stores positive energy.",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "a is the twist's strength: four times F over X times Y.",
+          "identity": "structure",
+          "film_color": "#f5a623 amber",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The scalar curvature of the three-dimensional twisted torus in an orthonormal frame is minus one half of the square of the fibration's curvature scale a = 4F/(XY). The paper states that this negative curvature contributes positively to the four-dimensional potential; that is the amber tower of act 3. Card formula, replaces F2a on the same plate. The symbol a keeps amber for the whole film: it is the side of the amber square in act 3.",
+      "common_misreading": "Two traps. (1) 'Negative curvature means negative energy': the reverse holds here, and the caption must say 'stores positive energy'. (2) The letter a is not a length; it is an inverse length (a curvature scale, about 3.57e-7 per l_11 at the minimum). Do not caption it as 'the length a' when its value is implied; 'the twist scale a' is safe. In the act 3 square picture it is drawn as a rod, which is fine as a picture of a number."
+    },
+    {
+      "id": "F3a_scales",
+      "act_number": 3,
+      "latex_parts": [
+        "a",
+        "=",
+        "\\frac{4F}{XY}",
+        ",\\qquad",
+        "\\ell_B",
+        "=",
+        "\\frac{8q}{UVFZ}",
+        ",\\qquad",
+        "q",
+        "=",
+        "(2\\pi)^3\\ell_{11}^3"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The twist scale: how strongly the torus shears.",
+          "identity": "structure",
+          "film_color": "#f5a623 amber",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Four units of twist, on the twisted circle F, spread over the long directions X and Y.",
+          "identity": "structure",
+          "film_color": "#f5a623 amber",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The flux scale: how dense the field lines are.",
+          "identity": "light",
+          "film_color": "#3fd8e8 cyan",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Eight flux units, set by the planes' charge, spread over four short directions.",
+          "identity": "light",
+          "film_color": "#3fd8e8 cyan",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 10,
+          "plain_words": "One unit of flux, in eleven-dimensional Planck lengths.",
+          "identity": "light",
+          "film_color": "#3fd8e8 cyan",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "These are the paper's orthonormal-frame curvature scale of the fibration and the magnitude of the OM5-sourced magnetic flux; q is one unit of M5 magnetic flux. They are the two numbers whose squares are the amber and cyan towers. The scene file must compute them from the seven lengths with l_11 = 1: q = (2*pi)**3 = 248.050, a = 4*F/(X*Y) = 3.5724e-7, l_B = 8*q/(U*V*F*Z) = 3.5743e-7, and a/l_B = 0.99946. If the act is short of time this formula may be a card shown for one beat only, or folded into the square picture as the two rod labels; the floor formula of the act is F3b.",
+      "common_misreading": "The viewer assumes a and l_B are unrelated things that happen to be nearly equal by luck. The caption must prepare the next beat: one charge sets the 8q in l_B and the tension. Also note that F appears in both: upstairs in a, downstairs in l_B. W does not appear in either. Do not caption the 8 as 'eight planes'; there are four planes."
+    },
+    {
+      "id": "F3b_first_balance",
+      "act_number": 3,
+      "latex_parts": [
+        "\\frac{A}{L^9}",
+        "-",
+        "\\frac{2\\sqrt{AB}}{L^{12}}",
+        "+",
+        "\\frac{B}{L^{15}}",
+        "=",
+        "\\frac{1}{L^7}",
+        "\\left(\\frac{\\sqrt A}{L}-\\frac{\\sqrt B}{L^4}\\right)^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Curvature energy: positive, and the slowest to fade as the space grows.",
+          "identity": "structure",
+          "film_color": "#f5a623 amber (whole term, including Latin A)",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Tension of the four sheets: negative, exactly twice the geometric mean.",
+          "identity": "mass",
+          "film_color": "#9b6dff violet (whole term)",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Energy of the field lines the sheets demand: positive, fastest to fade.",
+          "identity": "light",
+          "film_color": "#3fd8e8 cyan (whole term, including Latin B)",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "A common factor: everything thins out as the volume grows.",
+          "identity": "structure",
+          "film_color": "#aeb6c2 gray",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 7,
+          "plain_words": "One difference, squared: it can never be negative, and it can nearly vanish.",
+          "identity": "interaction",
+          "film_color": "#e6ebf2 off-white while it is a formula; only the ember object is white-gold",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "L is the overall size at fixed shape, Vol_7^(1/7) in l_11. Curvature falls as 1/L^2, tension per unit volume as 1/L^5, flux energy density as 1/L^8, and the Einstein-frame factor adds the common inverse powers, giving 9, 12 and 15 (the film does not derive these; one caption phrase at most). The middle coefficient is exactly 2*sqrt(AB) because the Bianchi identity ties twist times flux to the total plane charge and local supersymmetry ties each plane's charge to its tension: in film words, one charge sets both the flux and the tension. This is the world-space floor formula of act 3 (z = 0, read top-down). The single budgeted zoom goes to part 2 (the violet middle term), then pulls back to zoom 1; later the dive of act 4 goes into part 7 or into F3c. Tint parts 0, 2, 4 like their towers. The paper's underbrace labels (curvature, OM5 tension, OM5-sourced flux) become tower labels and captions, not part of the MathTex. The source line ends with sentence punctuation that is not part of the equation; it is omitted.",
+      "common_misreading": "(1) 'Three unrelated big numbers were tuned to cancel.' No: the left side is identically the right side for every L, A and B; only the smallness of the square at the minimum is a property of the solution. (2) 'A perfect square means the sum is zero.' No: a square is zero only when the two things inside are equal; here they differ by 0.054 percent, and the square of that is 2.9e-7 of the curvature energy. (3) These Latin A and B are not the calligraphic letters of act 5. They are shape-dependent coefficients and carry the colours of their towers (amber, cyan), which are never used for the calligraphic letters."
+    },
+    {
+      "id": "F3c_square_of_difference",
+      "act_number": 3,
+      "latex_parts": [
+        "\\tfrac14",
+        "(",
+        "a",
+        "-",
+        "\\ell_B",
+        ")^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A fixed normalisation; it changes nothing in the story.",
+          "identity": "structure",
+          "film_color": "#aeb6c2 gray",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The twist scale: its square is the curvature tower.",
+          "identity": "structure",
+          "film_color": "#f5a623 amber",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The dive goes here: the gap between twist and flux.",
+          "identity": "interaction",
+          "film_color": "#fff1c2 white-gold glow layer allowed here only during the dive, as the ember's seat",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The flux scale: its square is the flux tower.",
+          "identity": "light",
+          "film_color": "#3fd8e8 cyan",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The paper states that, up to a common normalisation, the square of F3b is (a - l_B)^2; the user's formula sheet gives it as one quarter of that. It lies on the floor directly under or beside the right side of F3b (world space, z = 0) and is the target of the big zoom: dim everything else, fly into part 3. Write it with TransformMatchingTex or a ReplacementTransform from part 7 of F3b, with the caption 'The same square, in the shape's own numbers.' The words 'the same as' between F3b and F3c are a caption or a small Text, not LaTeX.",
+      "common_misreading": "The viewer may think a - l_B is a subtraction of two lengths in space. It is the difference of two field strengths (both inverse lengths). Also the 1/4 invites 'a quarter is left'; pre-empt by keeping the 1/4 gray and unremarked. Do not print an equals sign between F3b and F3c with numbers attached: the identification is up to the common normalisation, as the paper says."
+    },
+    {
+      "id": "F3d_binomial_tiles",
+      "act_number": 3,
+      "latex_parts": [
+        "a^2",
+        "-",
+        "2\\,a\\,\\ell_B",
+        "+",
+        "\\ell_B^2",
+        "=",
+        "(a-\\ell_B)^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Curvature is a squared: the amber square.",
+          "identity": "structure",
+          "film_color": "#f5a623 amber",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Tension is minus twice their product: two violet rectangles.",
+          "identity": "mass",
+          "film_color": "#9b6dff violet",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Flux is l_B squared: the cyan square.",
+          "identity": "light",
+          "film_color": "#3fd8e8 cyan",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "What is left uncovered: the small corner square.",
+          "identity": "interaction",
+          "film_color": "#e6ebf2 off-white; the corner tile itself becomes the white-gold ember",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the school identity that the geometric set piece draws; it is the film's own bridge between F3b and F3c and is not a displayed equation of the paper, so it is optional and, if shown, sits as small tile labels on the square picture rather than as a plate formula. Honest geometry: with side a for the large square and l_B for the overlaid one, the two a-by-l_B rectangles overlap in the l_B square, which is why l_B^2 is added back. Because in the true model l_B is slightly LARGER than a (a/l_B = 0.99946), the builder should either draw the picture with the larger rod as the outer square (outer = l_B, cyan; inner = a, amber) or keep the illustration generic; the algebra is symmetric and the corner square has side |a - l_B| either way.",
+      "common_misreading": "That the violet area is 'removed energy that is gone'. It is a negative energy that is present; draw it sinking below the floor, not erased. And the illustration with visibly different rods must be labelled 'illustration': at the true ratio the corner is 0.054 percent of the side and cannot be seen without the zoom."
+    },
+    {
+      "id": "F4a_casimir_sum",
+      "act_number": 4,
+      "latex_parts": [
+        "\\rho_{\\rm Cas}",
+        "=",
+        "-",
+        "\\frac{256\\,\\Gamma(11/2)}{2\\pi^{11/2}}",
+        "\\sum_{j\\in(\\mathbb Z+1/2)^5}",
+        "\\frac{1}{|b_j|^{11}}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The quantum vacuum energy density of the finite hidden space.",
+          "identity": "interaction",
+          "film_color": "#2f7bff electric blue",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Negative: this tower hangs below the floor.",
+          "identity": "interaction",
+          "film_color": "#2f7bff electric blue",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "A fixed number, about twelve: counting the fields of eleven dimensions.",
+          "identity": "structure",
+          "film_color": "#aeb6c2 gray",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Add up closed paths that wind the five short directions.",
+          "identity": "interaction",
+          "film_color": "#2f7bff electric blue; the exponent 5 pulses",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Each path counts as one over its length to the eleventh power.",
+          "identity": "interaction",
+          "film_color": "#2f7bff electric blue",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The quotient includes a translation under which bosons are periodic and fermions antiperiodic; that breaks supersymmetry and the one-loop vacuum energy of the eleven-dimensional fields no longer cancels. The result is a sum over winding paths of length |b_j|, with half-integer windings j in (Z + 1/2)^5 over the five short directions, each weighted by 1/|b_j|^11 (eleven because the energy density lives in eleven dimensions). The prefactor simplifies exactly: Gamma(11/2) = 945*sqrt(pi)/32, so 256*Gamma(11/2)/(2*pi^(11/2)) = 3780/pi^5 = 12.352; the scene file may compute it with math.gamma and show 'about 12' only if a number is wanted. Card formula over the loop set piece; written term by term: sign first as the tower drops, then the sum as loops appear, then the power as the long loops dim. The film follows the paper's statement of the sign and does not derive it.",
+      "common_misreading": "(1) This rho with the subscript Cas is an energy density; it is NOT the breathing factor rho of act 5. Keep rho_Cas electric blue and the breathing rho pale steel so no viewer links them, and never show both on one plate. (2) 'Negative energy is impossible': it is negative relative to the vacuum of infinite space, a measured kind of effect. (3) 'The sum has infinitely many terms so it is huge': the eleventh power makes it converge at once; a path twice as long contributes 1/2048. (4) The loop lengths drawn are schematic multiples of 187; only 187 l_11 and the power law come from the paper."
+    },
+    {
+      "id": "F5a_breathing",
+      "act_number": 5,
+      "latex_parts": [
+        "(X,Y)",
+        "\\propto",
+        "\\rho^{5/2}",
+        ",\\quad",
+        "(U,V,F,W,Z)",
+        "\\propto",
+        "\\rho"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The two very long directions.",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "They grow faster: as rho to the power five halves.",
+          "identity": "structure",
+          "film_color": "#9fb3c8 pale steel (breathing rho)",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The five short directions.",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "They grow in step with rho, the breathing factor.",
+          "identity": "structure",
+          "film_color": "#9fb3c8 pale steel",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Scale U, V, F, W, Z by rho: then l_B = 8q/(UVFZ) scales as rho^-4. For a = 4F/(XY) to scale the same way, XY must scale as rho^5; holding X/Y fixed gives rho^(5/2) each. So a/l_B, and with it the first cancellation, is unchanged along this direction. The volume scales as rho^10 (two lengths at 5/2, five at 1). The scene should compute the bar lengths from these powers so the amber and cyan rods visibly shrink by the same factor rho^-4 and stay locked. Card formula. The source writes it on one line with a \\quad; keep that form.",
+      "common_misreading": "That 'breathing' means all seven lengths grow equally. That is the fixed-shape variation of act 3, which does break the square. Here the shape changes as it grows, and that is the point. Also the proportionality sign is not 'approximately equal'."
+    },
+    {
+      "id": "F5b_second_balance",
+      "act_number": 5,
+      "latex_parts": [
+        "\\frac{V}{M_4^2}",
+        "=",
+        "\\frac{\\mathcal A}{\\rho^{18}}",
+        "-",
+        "\\frac{\\mathcal B}{\\rho^{21}}",
+        "+",
+        "\\frac{\\mathcal C}{\\rho^{24}}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The energy of the hidden shape, in four-dimensional Planck units.",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white (not white-gold: only the leftover is white-gold)",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "First term: pushes outward. The square's remainder plus the wall's magnetic field.",
+          "identity": "matter",
+          "film_color": "calligraphic A #f48fb1 rose; ingredient strip: white-gold sliver + coral + gray hair of shears",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Middle term, negative: pulls back in. Casimir energy minus two fluxes.",
+          "identity": "interaction",
+          "film_color": "calligraphic B #c5e063 lime; ingredient strip: electric blue partly offset by mint",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Last term: stops the collapse. The flux through both long directions.",
+          "identity": "light",
+          "film_color": "calligraphic C #a9c4e8 ice; ingredient strip: mint",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Along the breathing direction of F5a the Einstein-frame factor scales as rho^-10. The remainder of the square and the wall's magnetic energy then fall as rho^-18; the Casimir energy (paths of length proportional to rho) and the two fluxes V_1, V_2 that each thread one long direction fall as rho^-21; the flux V_3 that threads both long directions falls as rho^-24, since each replacement of a short direction by a long one costs another rho^-3. In units of the vacuum energy with rho = 1 at the minimum the film uses calA = 333.1789, calB = 658.3576, calC = 326.1787; the scene defines one function V(rho) = calA*rho**-18 - calB*rho**-21 + calC*rho**-24 and draws every curve and number from it. Checks the builder can assert: V(1) = 1.0000; 6*calA - 7*calB + 8*calC = 0 (stationary at rho = 1); the maximum is at rho = (8*calC/(6*calA))**(1/3) = 1.093 with V = 4.09. Card formula over the curve set; the left side is kept exactly as the supplied sheet gives it.",
+      "common_misreading": "(1) 'A minus term means the energy is negative': the sum stays positive everywhere when the ratio is in the window. (2) The three terms look comparable to the sum; in fact each is 326 to 658 vacuum energies at rho = 1 and they cancel to 1, so the single curves leave the frame and the sum is drawn in a magnified layer with a stated scale. (3) Calligraphic A, B, C are not the Latin A, B of act 3: different quantities, different colours. (4) The supplied sheet prints the left side as V over M_4 squared, while the numbers of the film (7.02e-35) are V/M_4^4; show the formula as given and never attach a numerical value to this left side on screen. (5) Larger rho is to the right and means a larger space; the steepest power, 24, rules at small rho."
+    },
+    {
+      "id": "F5c_window",
+      "act_number": 5,
+      "latex_parts": [
+        "\\frac14",
+        "<",
+        "\\frac{\\mathcal A\\mathcal C}{\\mathcal B^2}",
+        "<",
+        "\\frac{49}{192}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Below one quarter the floor of the well sinks under zero.",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "One number decides everything. In the paper's model it is 0.2507.",
+          "identity": "interaction",
+          "film_color": "letters in their own colours: rose, ice over lime",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Above 49 over 192, about 0.2552, the well vanishes.",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Put u = rho^-3. Then V = rho^-18 (calA - calB u + calC u^2). The bracket has no real root, so V stays positive, exactly when calB^2 < 4 calA calC: ratio above 1/4. The slope vanishes where 6 calA - 7 calB u + 8 calC u^2 = 0, which has two real roots (a minimum and a maximum) exactly when 49 calB^2 > 192 calA calC: ratio below 49/192. The scene computes 49/192 = 0.2552 and calA*calC/calB**2 = 0.25073 from the constants. Dial morph, as an illustration: hold calA and calB and set calC = r*calB**2/calA for dial value r; the minimum sits at u = (7 calB + sqrt(49 calB^2 - 192 calA calC))/(16 calC). At r = 0.248 the floor is near -2.6 vacuum energies; at r = 0.257 there is no stationary point at all. Card formula; it replaces F5b on the plate.",
+      "common_misreading": "(1) That the window is wide: it is 0.2500 to 0.2552, about 2 percent of the ratio, and the model sits at 0.2507, close to the lower edge. Show the track honestly with a magnified arc. (2) That the model was continuously tuned: fluxes are integers, the dial has detents, and the caption says the integers were chosen. (3) Off-window curves are illustrations of the criterion, not other solutions in the paper. (4) calligraphic B squared is in the denominator: the square applies to B only."
+    },
+    {
+      "id": "F5d_ingredients_optional",
+      "act_number": 5,
+      "latex_parts": [
+        "V_{\\rm ref}",
+        "\\simeq",
+        "V_{\\rm rem}",
+        "+",
+        "V_{\\rm wall}",
+        "+",
+        "\\bigl(",
+        "V_1",
+        "+",
+        "V_2",
+        "-",
+        "|V_{\\rm Cas}|",
+        "\\bigr)",
+        "+",
+        "V_3"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "What is left of the perfect square.",
+          "identity": "interaction",
+          "film_color": "#fff1c2 white-gold (this symbol is the leftover of tier one)",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The magnetic energy on the E8 wall.",
+          "identity": "matter",
+          "film_color": "#ff6f59 coral",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 7,
+          "plain_words": "A flux through one long direction; here it is tiny.",
+          "identity": "light",
+          "film_color": "#7fe3b0 mint",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 9,
+          "plain_words": "A flux through the other long direction.",
+          "identity": "light",
+          "film_color": "#7fe3b0 mint",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 11,
+          "plain_words": "The size of the negative Casimir energy: the unit of the film.",
+          "identity": "interaction",
+          "film_color": "#2f7bff electric blue",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 14,
+          "plain_words": "The flux through both long directions.",
+          "identity": "light",
+          "film_color": "#7fe3b0 mint",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "OPTIONAL. This is the paper's introduction equation for the second balance with its three underbraces removed (the paper labels the groups as proportional to +rho^-18, -rho^-21, +rho^-24). It says in symbols what the ingredient colour strips under F5b say in colour. Because the underbraces are dropped it is not a verbatim display of the paper's equation; prefer the colour strips with word labels (remainder, wall, Casimir, flux 1, flux 2, flux 3) and use this MathTex only if a station needs symbols. In |Casimir| units: V_rem 0.00035801, V_wall 0.33547, V_1 0.000018544, V_2 0.33549, V_Cas -1, V_3 0.32922, plus shears 0.00045144 which the paper's equation sets aside.",
+      "common_misreading": "That V_wall is the canyon wall of act 6. It is the energy of the E8 wall, the coral object. The canyon's steep sides are never called V_wall in this film. Also V_1 is not comparable to V_2 here: it is about 18000 times smaller."
+    },
+    {
+      "id": "F6a_canyon_wall",
+      "act_number": 6,
+      "latex_parts": [
+        "\\Delta V",
+        "\\approx",
+        "1.226\\times10^{6}",
+        "\\left(1-\\frac{a}{\\ell_B}\\right)^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Extra energy for leaving the canyon floor, in vacuum energies.",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "About 1.2 million: the curvature energy over the vacuum energy.",
+          "identity": "structure",
+          "film_color": "#aeb6c2 gray",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The mismatch between twist and flux, squared: the first balance again.",
+          "identity": "interaction",
+          "film_color": "a amber, l_B cyan by glyph; rest off-white",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Computed for this film from the paper's formulas (tag it so): the first-tier square, expressed in units of the vacuum energy, is the curvature energy times (1 - a/l_B)^2 to leading order, and curvature over vacuum energy is about 1.2 million (1236/0.0010093 with the rounded tower gives 1.2246e6; the supplied coefficient 1.226e6 uses unrounded values and is the one to use). The scene keeps WALL = 1.226e6 as a named constant, builds the mantissa string from it, and computes the tag WALL*0.01**2 = 122.6, shown as 'about 123'. At the true mismatch 1 - a/l_B = 0.00054 the cost is about 0.35 to 0.36 vacuum energies, which is the remainder of the square seen again (0.00035801/0.0010093 = 0.3547). Card formula over set piece 2. The symbol Delta V and this arrangement are the film's shorthand, not a displayed equation of the paper.",
+      "common_misreading": "(1) That the drawn walls are to scale: at the floor's vertical scale a 1 percent mismatch would rise 123 floor heights; the on-screen line 'Walls drawn far less steep than they are' is mandatory. (2) That the ball sits exactly on the centre line: it sits at mismatch 0.00054, a hair off, and that offset is the 0.36 of the floor energy that comes from the square. (3) Do not name this V_wall."
+    },
+    {
+      "id": "F7a_ripple_gate",
+      "act_number": 7,
+      "latex_parts": [
+        "k",
+        "\\le",
+        "0.12",
+        "/\\ell_{11}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The momentum of a ripple across the hidden space.",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The paper's direct check stops at 12 percent of the Planck scale.",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white, bright gate",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Measured against the eleven-dimensional Planck length.",
+          "identity": "structure",
+          "film_color": "#aeb6c2 gray",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The paper varies the eleven stabilized mean fields together with all allowed scalar and pseudoscalar Kaluza-Klein modes up to total proper momentum 0.12/l_11, bounding the residual forces from above and the Hessian from below. The inequality with the letter k is the film's shorthand for 'up to'; it is a small gate label, not a plate formula, and may be replaced by plain text '0.12 in Planck units'. Act 7 has no formula from the supplied sheet; its mathematics is numbers (eleven eigenvalues, 279 and 405) drawn from constants.",
+      "common_misreading": "That ripples finer than the gate are unstable or ignored. The paper treats them with a separate effective-field-theory argument; the film's tag is 'beyond this resolution: EFT estimates'. Also 0.12 is not a probability or an error."
+    },
+    {
+      "id": "F8a_result",
+      "act_number": 8,
+      "latex_parts": [
+        "\\Lambda",
+        "/M_4^2",
+        "\\simeq",
+        "7\\times10^{-35}",
+        ",\\qquad",
+        "H_4",
+        "/M_4",
+        "\\simeq",
+        "5\\times10^{-18}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The cosmological constant: the leftover energy, positive.",
+          "identity": "interaction",
+          "film_color": "#fff1c2 white-gold, the only white-gold symbol in the film",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Measured in four-dimensional Planck units.",
+          "identity": "structure",
+          "film_color": "#aeb6c2 gray",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Thirty-five zeros small, and above zero.",
+          "identity": "interaction",
+          "film_color": "#e6ebf2 off-white",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The expansion rate of the four-dimensional universe.",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "A very slow expansion, in Planck units.",
+          "identity": "structure",
+          "film_color": "#e6ebf2 off-white",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The paper's leading values: V/M_4^4 = 7.02e-35 at the minimum, which is Lambda/M_4^2, and H_4/M_4 = sqrt(V/(3 M_4^4)) = 4.84e-18 from the Friedmann equation of de Sitter space. The scene keeps V_OVER_M4 = 7.02e-35, computes H = sqrt(V_OVER_M4/3) = 4.84e-18, and builds the two displayed mantissas by rounding to one digit (7 and 5), so the plate agrees with the source string exactly. If the plate lies on the floor it may be zoomed (part 0, the white-gold Lambda, then pull back); if it is a fixed-in-frame great plate over the canyon it is not zoomed and the camera keeps rotating. The paper says 'at this order'; the caption says 'the paper finds'.",
+      "common_misreading": "(1) 'This is the dark energy of our universe': it is not; the observed value is far smaller and the paper does not match it. The status plate says so; do not print the observed number. (2) 'Ten to the minus 35 is zero': the whole film is about it being small and not zero. (3) Lambda over M_4 squared and V over M_4 to the fourth are the same number; show only the form given in the source."
+    }
+  ],
+  "color_identity": {
+    "_rule": "The user's art direction overrides the house palette (charter rule 6). Each entry gives the charter identity class for bookkeeping and the hex the film actually uses. A symbol keeps its colour for the entire film. White-gold belongs to the leftover alone.",
+    "_background_and_text": {
+      "background": "never flat black: deep navy-black #07080f with star field and violet-to-teal haze",
+      "reading_text": "#e6ebf2 cool off-white for captions, plates, neutral symbols (L, x, y, t, X, Y, U, V, F, W, Z, H_4)",
+      "secondary": "#aeb6c2 gray for normalisations, M_4, l_11, prefactors, the three flat angles, shears"
+    },
+    "a": {
+      "identity": "structure",
+      "film_color": "amber",
+      "hex": "#f5a623",
+      "meaning": "twist scale; its square is the curvature energy. Also R, the twist integer 4, the amber tower, Latin A and the whole term A/L^9, one canyon wall."
+    },
+    "R": {
+      "identity": "structure",
+      "film_color": "amber",
+      "hex": "#f5a623",
+      "meaning": "curvature of the twisted torus"
+    },
+    "A (Latin, act 3)": {
+      "identity": "structure",
+      "film_color": "amber",
+      "hex": "#f5a623",
+      "meaning": "coefficient of the curvature term; tinted with its tower. Never used for a calligraphic letter."
+    },
+    "\\ell_B": {
+      "identity": "light",
+      "film_color": "cyan",
+      "hex": "#3fd8e8",
+      "meaning": "OM5-sourced flux scale; its square is the flux tower. Also q, Latin B and the term B/L^15, the cyan tower, the other canyon wall."
+    },
+    "B (Latin, act 3)": {
+      "identity": "light",
+      "film_color": "cyan",
+      "hex": "#3fd8e8",
+      "meaning": "coefficient of the OM5-sourced flux term. Never used for a calligraphic letter."
+    },
+    "q": {
+      "identity": "light",
+      "film_color": "cyan",
+      "hex": "#3fd8e8",
+      "meaning": "one unit of M5 magnetic flux, (2 pi)^3 l_11^3"
+    },
+    "2\\sqrt{AB} term / 2 a \\ell_B / OM5 tension": {
+      "identity": "mass",
+      "film_color": "violet",
+      "hex": "#9b6dff",
+      "meaning": "negative tension of the four OM5 planes; the violet sheets, the violet tower going down, the violet rectangles. Violet is never used for anything positive."
+    },
+    "\\rho_{\\rm Cas}, |b_j|, V_{\\rm Cas}": {
+      "identity": "interaction",
+      "film_color": "electric blue",
+      "hex": "#2f7bff",
+      "meaning": "Casimir energy: the downward tower at -1, the loops, the unit stick of the scale bar, the sum and the power 11."
+    },
+    "V_{\\rm wall} / E8 wall": {
+      "identity": "matter",
+      "film_color": "coral",
+      "hex": "#ff6f59",
+      "meaning": "magnetic energy of the E8 wall gauge field; the coral wall and coral tower (+0.3355)."
+    },
+    "V_1, V_2, V_3 / other fluxes": {
+      "identity": "light",
+      "film_color": "mint",
+      "hex": "#7fe3b0",
+      "meaning": "the three additional bulk fluxes; mint towers and mint field-line bundles. Mint is distinct from the cyan OM5 flux."
+    },
+    "\\Lambda, V_{\\rm rem}, the ember, the ball": {
+      "identity": "interaction",
+      "film_color": "white-gold",
+      "hex": "#fff1c2",
+      "meaning": "the leftover: the remainder of the square (0.00036), then the vacuum energy (+0.0010), the ball in the canyon, Lambda on the result plate. Nothing else is white-gold: no text, no axis, no highlight glow on other objects."
+    },
+    "\\mathcal A": {
+      "identity": "matter",
+      "film_color": "rose",
+      "hex": "#f48fb1",
+      "meaning": "coefficient of the outward term of the second balance (remainder + wall + shears). Its own colour, different from Latin A."
+    },
+    "\\mathcal B": {
+      "identity": "interaction",
+      "film_color": "lime",
+      "hex": "#c5e063",
+      "meaning": "coefficient of the negative middle term (Casimir minus fluxes 1 and 2). Its own colour, different from Latin B."
+    },
+    "\\mathcal C": {
+      "identity": "light",
+      "film_color": "ice",
+      "hex": "#a9c4e8",
+      "meaning": "coefficient of the last term (flux 3 through both long directions)."
+    },
+    "\\rho (breathing factor, act 5)": {
+      "identity": "structure",
+      "film_color": "pale steel",
+      "hex": "#9fb3c8",
+      "meaning": "the breathing factor. Deliberately not electric blue, so it is never confused with rho_Cas."
+    },
+    "L": {
+      "identity": "structure",
+      "film_color": "off-white",
+      "hex": "#e6ebf2",
+      "meaning": "overall size at fixed shape"
+    },
+    "X, Y, U, V, F, W, Z": {
+      "identity": "structure",
+      "film_color": "off-white",
+      "hex": "#e6ebf2",
+      "meaning": "the seven lengths; X and Y may carry a brighter stroke as 'long', the five short ones glow together when the Casimir loops arrive. Note the clash: the length V and the potential V share a letter; never show the length V and the potential V on one plate."
+    },
+    "M_4, \\ell_{11}": {
+      "identity": "structure",
+      "film_color": "gray",
+      "hex": "#aeb6c2",
+      "meaning": "units: reduced four-dimensional Planck mass and eleven-dimensional Planck length"
+    },
+    "H_4": {
+      "identity": "structure",
+      "film_color": "off-white",
+      "hex": "#e6ebf2",
+      "meaning": "Hubble scale of the four-dimensional de Sitter space"
+    },
+    "shears": {
+      "identity": "structure",
+      "film_color": "gray",
+      "hex": "#aeb6c2",
+      "meaning": "small shear displacement energy, +0.00045 in Casimir units"
+    },
+    "illustration / off-window curves": {
+      "identity": "structure",
+      "film_color": "dull red-gray",
+      "hex": "#8a6f72",
+      "meaning": "curves that are illustrations and not the paper's model; the part of a curve below zero"
+    }
+  },
+  "numbers": [
+    {
+      "name": "act_1_note",
+      "value": "no formula",
+      "why": "Act 1 shows no mathematics from the source. Its curve and well are schematics and carry the label 'schematic'; no number appears. The pale ball is gray #aeb6c2, never white-gold."
+    },
+    {
+      "name": "seven_lengths_in_l11",
+      "value": {
+        "X": 1682360.0,
+        "Y": 8276.37,
+        "U": 185.307,
+        "V": 122.617,
+        "F": 1243.52,
+        "W": 93.2368,
+        "Z": 196.492
+      },
+      "why": "From the paper. Six significant digits are needed because a/l_B differs from 1 by only 5.4e-4; with fewer digits the mismatch would be noise. Type these seven and compute everything else. Display them rounded (X = 1.68 million, Y = 8276, U = 185, V = 123, F = 1244, W = 93, Z = 196) with str formatting from the constants."
+    },
+    {
+      "name": "X_over_Y",
+      "value": 203.27,
+      "computed_as": "X / Y",
+      "why": "Shown as 'X is about 203 times Y'. Three digits; the paper says 203."
+    },
+    {
+      "name": "q",
+      "value": 248.05,
+      "computed_as": "(2*pi)**3 with l_11 = 1",
+      "why": "Needed to compute l_B. Not shown as a decimal."
+    },
+    {
+      "name": "a",
+      "value": 3.5724e-07,
+      "computed_as": "4*F/(X*Y)",
+      "why": "Twist scale per l_11. Not shown; used for the ratio."
+    },
+    {
+      "name": "l_B",
+      "value": 3.5743e-07,
+      "computed_as": "8*q/(U*V*F*Z)",
+      "why": "Flux scale per l_11. Not shown; used for the ratio."
+    },
+    {
+      "name": "a_over_lB",
+      "value": 0.99946,
+      "computed_as": "a / l_B from the lengths; the paper prints 0.99946",
+      "why": "Five digits are the whole story: the first four are 0.9994 and the departure from 1 is 0.00054. Show five digits. The supplied lengths fix 1 - a/l_B only to about two or three digits, so do not display the mismatch squared from this route as a precise number; use it as a cross-check that it is of order 3e-7."
+    },
+    {
+      "name": "twist_N",
+      "value": 4,
+      "why": "Integer; the count 1, 2, 3, 4 on the torus. The first AI-proposed version had 24; that number appears only on the status plate if at all."
+    },
+    {
+      "name": "tier_one_energies_in_Casimir_units",
+      "value": {
+        "curvature": 1236,
+        "om5_tension": -2473.4,
+        "om5_flux": 1237.4
+      },
+      "why": "Computed for this film; tag them so. Tower heights are these constants times one scale factor. The labels are rounded, and their printed sum (0.0) does not give the remainder, so never animate label arithmetic. The decimals .4 matter: they show tension is twice curvature plus a little and flux is curvature plus a little, which is the footprint of l_B being slightly larger than a."
+    },
+    {
+      "name": "square_remainder",
+      "value": 0.00035801,
+      "display": "0.00036",
+      "why": "Computed for this film. The first leftover, in Casimir units. Shown as its own stated value. It is about 1/2800 of the Casimir unit, so at tier-two scale it is a true-height glint."
+    },
+    {
+      "name": "remainder_over_curvature",
+      "value": 2.9e-07,
+      "computed_as": "0.00035801 / 1236 = 2.8965e-7; the fixed-shape table gives 2.896e-07",
+      "why": "Shown as 2.9 x 10^-7 and as 'less than one part in a million'. Two digits; both routes agree."
+    },
+    {
+      "name": "fixed_shape_functions",
+      "value": "with x = L/L_0 and r = l_B/a: curvature = x**-9, tension = -2*r*x**-12, flux = r**2*x**-15, sum = their total; at x = 1 the sum is (r-1)**2",
+      "why": "Reproduces the supplied table (r = 1.00054 gives 2.001 and 1.001; at x = 0.9: 2.581, -7.085, 4.862, sum 0.358; at x = 1.2: 0.1938, -0.2244, 0.06498, sum 0.0344). Units: the curvature term at the minimum. For the tower animation use r from the table-consistent mismatch m = sqrt(0.00035801/1236) = 5.38e-4, r = 1/(1-m). Tag 'computed for this film'."
+    },
+    {
+      "name": "scale_bar_stops",
+      "value": [
+        1000,
+        1,
+        0.001
+      ],
+      "why": "Units of the Casimir energy at the minimum; the bar text says '1 = the Casimir energy'. The stops are orders of magnitude, not measured values; they change in step with the camera. Tier one is about 1236 units tall, tier two is 1 unit, the vacuum energy is 0.0010093."
+    },
+    {
+      "name": "tier_two_energies_in_Casimir_units",
+      "value": {
+        "wall": 0.33547,
+        "V2_flux2": 0.33549,
+        "V3_flux3": 0.32922,
+        "shear": 0.00045144,
+        "V1_flux1": 1.8544e-05,
+        "casimir": -1,
+        "square_remainder": 0.00035801,
+        "net": 0.0010093
+      },
+      "display": {
+        "wall": "+0.3355",
+        "flux 2": "+0.3355",
+        "flux 3": "+0.3292",
+        "shears": "+0.0005",
+        "flux 1": "0.00002",
+        "Casimir": "-1",
+        "remainder": "0.00036",
+        "net": "+0.0010"
+      },
+      "why": "Computed for this film; tag them so. Wall and flux 2 agree to four digits (0.33547 against 0.33549): that near-equality is the X/Y stabilisation and should look level on screen. The printed five-digit entries sum to 0.001008 and the stated net is 0.0010093; the difference is last-digit rounding, so show the net as its own value and never as on-screen arithmetic."
+    },
+    {
+      "name": "net_over_curvature",
+      "value": 8.2e-07,
+      "computed_as": "0.0010093 / 1236 = 8.17e-7",
+      "display": "8 x 10^-7",
+      "why": "The headline ratio of the film. One digit, as in the brief."
+    },
+    {
+      "name": "shortest_closed_path",
+      "value": 187,
+      "unit": "l_11",
+      "why": "From the paper (approximately 187). Shown as '187 Planck lengths'. It is the reference length for every loop brightness."
+    },
+    {
+      "name": "loop_brightness_law",
+      "value": "(187/b)**11",
+      "examples": {
+        "b = 187": 1.0,
+        "b = 1.1*187": 0.3505,
+        "b = 2*187": 0.000488,
+        "b = Y = 8276.37": 7.8e-19,
+        "b = X = 1.68236e6": 3e-44
+      },
+      "why": "Computed in the file. 1.1**-11 = 0.35 shows that ten percent longer already loses two thirds; 2**-11 = 1/2048 is the ghost loop, drawn at true brightness with its number stated; the long-direction values are stated as numbers because nothing can be drawn at 1e-18. Loop lengths other than 187 are the film's choice: label 'schematic, lengths chosen as multiples of 187'."
+    },
+    {
+      "name": "casimir_prefactor",
+      "value": 12.352,
+      "computed_as": "256*gamma(5.5)/(2*pi**5.5) = 3780/pi**5",
+      "why": "Only if a caption wants 'about twelve'. Otherwise not shown."
+    },
+    {
+      "name": "calA_calB_calC",
+      "value": {
+        "calA": 333.1789,
+        "calB": 658.3576,
+        "calC": 326.1787
+      },
+      "why": "Units of the vacuum energy, rho = 1 at the minimum; computed for this film. Seven digits are required: the three terms cancel from about 658 down to 1, so a change in the fourth digit moves the floor by tens of percent. Type them exactly. Checks: sum A - B + C = 1.0000; 6A - 7B + 8C = 0.000 within rounding."
+    },
+    {
+      "name": "straight_slice",
+      "value": "V(rho) = calA*rho**-18 - calB*rho**-21 + calC*rho**-24",
+      "samples": {
+        "0.95": 22.73,
+        "1": 1.0,
+        "1.05": 3.268,
+        "1.093": 4.09,
+        "1.2": 2.307,
+        "1.5": 0.117,
+        "1.95": 0.001506
+      },
+      "why": "All curve points come from the function; the supplied table is the check. Maximum 4.09 at rho = (8*calC/(6*calA))**(1/3) = 1.093. Used only for the plus, minus, plus curves and the dial. At rho = 1 the single terms are +333.2, -658.4, +326.2, so they need the stated magnified layer."
+    },
+    {
+      "name": "window_edges_and_model",
+      "value": {
+        "lower": 0.25,
+        "upper": 0.2552,
+        "model": 0.25073
+      },
+      "computed_as": "1/4; 49/192 = 0.255208; calA*calC/calB**2 = 108675.9/433434.7 = 0.250732",
+      "why": "Four digits are the minimum that separates the model (0.2507) from the lower edge (0.2500); show 0.2507 and 0.2552. The model sits 14 percent of the way across the window from the lower edge. Illustration detents: r = 0.248 (floor near -2.6 vacuum energies, with calC = r*calB**2/calA) and r = 0.257 (no well); label both 'illustration'."
+    },
+    {
+      "name": "flux_integers",
+      "value": "(p1, p2, p1', p2', p3', g) = (4, 4, -4, -4, 20/3, 79968)",
+      "why": "From the paper. Show exactly, including the fraction 20/3 (it is a quantised value, not an error). One step g = 79968 -> 79976 raises V/M_4^4 by 4.55e-36, which is 4.55e-36/7.02e-35 = 6.5 percent of the vacuum energy: optional needle click."
+    },
+    {
+      "name": "valley_floor_table",
+      "value": [
+        [
+          0.67,
+          5.037
+        ],
+        [
+          0.705,
+          3.772
+        ],
+        [
+          0.741,
+          2.825
+        ],
+        [
+          0.779,
+          2.136
+        ],
+        [
+          0.819,
+          1.651
+        ],
+        [
+          0.861,
+          1.328
+        ],
+        [
+          0.905,
+          1.131
+        ],
+        [
+          0.951,
+          1.029
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1.051,
+          1.023
+        ],
+        [
+          1.105,
+          1.083
+        ],
+        [
+          1.162,
+          1.168
+        ],
+        [
+          1.221,
+          1.266
+        ],
+        [
+          1.284,
+          1.371
+        ],
+        [
+          1.35,
+          1.476
+        ],
+        [
+          1.419,
+          1.576
+        ],
+        [
+          1.492,
+          1.67
+        ],
+        [
+          1.649,
+          1.827
+        ],
+        [
+          1.822,
+          1.936
+        ],
+        [
+          2.014,
+          1.996
+        ],
+        [
+          2.226,
+          2.011
+        ],
+        [
+          2.46,
+          1.987
+        ],
+        [
+          2.718,
+          1.93
+        ],
+        [
+          3.004,
+          1.848
+        ],
+        [
+          3.32,
+          1.748
+        ],
+        [
+          3.669,
+          1.635
+        ],
+        [
+          4.055,
+          1.516
+        ],
+        [
+          4.482,
+          1.393
+        ],
+        [
+          4.953,
+          1.271
+        ]
+      ],
+      "why": "(volume ratio, V in vacuum energies), computed for this film; the only data for the canyon floor. Interpolate in log of the volume ratio. Beyond 4.953 the floor keeps falling toward 0 and stays positive: fade into haze, do not extrapolate numbers. Never plot against the straight slice."
+    },
+    {
+      "name": "pass",
+      "value": {
+        "volume_ratio": 2.19,
+        "V_table": 2.01,
+        "rise_paper": 1.02
+      },
+      "why": "The table gives V = 2.01 at the pass; the paper prints a rise of 1.02 vacuum energies above the minimum. Both are supplied; show 'pass at 2.19 times the volume' and 'about one vacuum energy above the floor', or quote 1.02 as the paper's number. Do not print 2.01 - 1 = 1.02 as arithmetic. For reference only: the straight-slice maximum at rho = 1.093 corresponds to volume ratio 1.093**10 = 2.43, a different point on a different path."
+    },
+    {
+      "name": "canyon_wall_coefficient",
+      "value": 1226000.0,
+      "derived": {
+        "one_percent_cost": 122.6,
+        "cost_at_true_mismatch": 0.355,
+        "true_mismatch": 0.00054
+      },
+      "why": "Computed for this film. 1.226e6*0.01**2 = 122.6, shown as 'about 123'. At the ball's position the wall cost equals the square's remainder in vacuum-energy units, 0.00035801/0.0010093 = 0.355: one third of the floor's height is the first leftover."
+    },
+    {
+      "name": "hessian_eigenvalues",
+      "value": [
+        16.3,
+        109,
+        853,
+        2050,
+        2700,
+        5920,
+        7440,
+        2400000.0,
+        2450000.0,
+        2510000.0,
+        22100000.0
+      ],
+      "why": "From the paper, units of the vacuum energy. Exactly eleven, all positive. They span log10 from 1.21 to 7.34, so rib opening is computed from log10 and the ruler says 'log scale'. Three further angles are flat at this order and are drawn flat in gray. Show at most the smallest and largest as numbers (16.3 and 2.2 x 10^7)."
+    },
+    {
+      "name": "ripple_gate",
+      "value": 0.12,
+      "unit": "1/l_11",
+      "why": "From the paper: Kaluza-Klein modes up to total proper momentum 0.12/l_11, that is 12 percent of the eleven-dimensional Planck scale. Optional: the lowest ripple momentum is about 4e4 times the Hubble scale."
+    },
+    {
+      "name": "error_band",
+      "value": {
+        "estimated_ppm": 279,
+        "allowed_ppm": 405,
+        "half_width_estimated": 0.276,
+        "half_width_allowed": 0.401
+      },
+      "computed_as": "279e-6/0.0010093 and 405e-6/0.0010093, in vacuum energies",
+      "why": "Parts per million of the Casimir energy. In the plot's units the estimated band is about 0.28 of the floor height and the survivable one 0.40; draw both at true size. The band is fat on purpose: the honest picture is a floor of 1 with an uncertainty of 0.28, still above zero. Tag 'schematic band, true width at the floor'; verbs 'the paper estimates'."
+    },
+    {
+      "name": "result",
+      "value": {
+        "V_over_M4_4": 7.02e-35,
+        "H_over_M4": 4.84e-18
+      },
+      "computed_as": "H = sqrt(7.02e-35/3) = 4.837e-18",
+      "display": "Lambda/M_4^2 simeq 7 x 10^-35, H_4/M_4 simeq 5 x 10^-18",
+      "why": "Plate shows the one-digit forms exactly as the source string; the mantissas 7 and 5 come from rounding the computed values. Optional texture: M_4 l_11 = 1.93e7, so 1/l_11 = 5.2e-8 M_4."
+    },
+    {
+      "name": "om5_metric_dip_optional",
+      "value": {
+        "r = 7 l_11": 0.00916,
+        "r = 16 l_11": 0.000767
+      },
+      "computed_as": "pi/r**3 from K = 1 - pi*(l_11/r)**3",
+      "why": "0.92 percent and 0.077 percent. Optional dimple near a violet sheet; if drawn larger, label 'exaggerated'."
+    },
+    {
+      "name": "credits_and_ids",
+      "value": "arXiv:2612.30255, 18 December 2026; G. Bruno De Luca, Eva Silverstein, Gonzalo Torroba; github.com/gbdl/ds-frontier",
+      "why": "Plain Text, not MathTex. Exact quotation for the status plate: 'The degree of control is numerical rather than parametric.'"
+    },
+    {
+      "name": "latex_build_notes",
+      "value": "Every part above compiles alone: braces balance inside each part, each \\left has its \\right in the same part, no part starts with a bare ^ or _. Needs only amsmath and amssymb (\\tfrac, \\mathbb, \\mathcal, \\bigl), which are in the default Manim template. Parts made only of punctuation and space (',\\qquad' and ',\\quad') are separators: never index them for zooms. To colour a single letter inside a fraction (for example the 4 in 4F/(XY), or a and l_B inside F6a part 3) address the glyph by submobject index after checking it in a test render; do not split a \\frac across parts.",
+      "why": "A typo or an unbalanced part costs a render downstream."
+    }
+  ]
+}

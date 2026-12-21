@@ -1,0 +1,620 @@
+{
+  "target": "The paper (arXiv:2612.30255, a preprint by De Luca, Silverstein and Torroba, constructed together with an OpenAI model) finds a metastable de Sitter minimum in an explicit M-theory compactification on a seven-dimensional twisted torus with four OM5 planes and one E8 wall. Stated precisely for the film: (i) at fixed shape, three enormous energies, curvature A/L^9, OM5 tension -2 sqrt(AB)/L^12 and OM5-sourced flux B/L^15, form an exact perfect square, the same as (1/4)(a - l_B)^2, because the charge of the OM5 planes fixes both the flux and the tension. In units of the Casimir energy at the minimum they are +1236, -2473.4 and +1237.4, and they leave 0.00036, which is 2.9 x 10^-7 of the curvature energy. (ii) Along the breathing direction that keeps the square, (X,Y) scaling as rho^(5/2) and (U,V,F,W,Z) as rho, a second balance appears, calA/rho^18 - calB/rho^21 + calC/rho^24, whose negative middle term is supplied by Casimir energy. In the same units: wall +0.3355, flux 2 +0.3355, flux 3 +0.3292, shears +0.0005, Casimir -1, which together with the first remainder leave +0.0010. (iii) Because calA calC / calB^2 = 0.2507 lies inside the window between 1/4 and 49/192 = 0.2552, that leftover is positive and sits at the bottom of a real well, separated by a pass (volume ratio 2.19, rising 1.02 vacuum energies) from infinite size. It is the vacuum energy of a four-dimensional de Sitter universe, Lambda/M_4^2 about 7 x 10^-35 and H_4/M_4 about 5 x 10^-18, with net energy over curvature energy 8 x 10^-7. (iv) The paper finds that the eleven stabilized directions curve upward, bounds the ripples up to momentum 0.12 in eleven-dimensional Planck units, and estimates corrections of at most 279 parts per million of the Casimir energy where 405 would still leave a positive well. All of this is conditional on the matching to the local OM5 solutions, the response of the sources and M-theory effective field theory power counting: 'The degree of control is numerical rather than parametric.' The paper does not claim that this is our universe, computes no lifetime, and has no peer review that we know of. The film shows the mechanism and the reported numbers and verifies none of the stability analysis.",
+  "nodes": [
+    {
+      "id": "target",
+      "name": "A universe held up by almost nothing: a positive leftover at the bottom of a real well (the paper finds, conditionally)",
+      "why_needed": "This is the core claim that every other node exists to make legible: two near-perfect cancellations, a positive remainder, a well with a pass, and an honest account of what the claim rests on.",
+      "depth": 0,
+      "assumed": false,
+      "visual_seed": "ACT 8 closing image (about 22 s). The canyon seen from high above, a thin luminous groove in the dark reflective floor, the white-gold ember resting in its basin as the only white-gold light in the frame. One continuous pull-back passes through both scales: the ember inside the second tier of small towers inside the first tier of colossal towers, with the scale bar running 0.001 -> 1 -> 1000. A great glass plate lowers with the result, then the status plate replaces it. The last light on screen is the ember. Tone is respect, not triumph."
+    },
+    {
+      "id": "status_conditional",
+      "name": "Status: preprint, conditional, numerical control, not our universe, exact role of AI",
+      "why_needed": "The target is only true as a statement about what the paper finds under stated assumptions, so the claim cannot land honestly without its conditions on screen.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "ACT 8, final 10-12 s, held long enough to read. One fixed-in-frame dark glass status plate with a thin bright edge over the slowly rotating canyon (ambient rotation at rate 0.16 or less, so the camera is never still). At most two text blocks at a time, shown as two successive plates if needed. Plate 1: 'arXiv preprint 2612.30255. No peer review that we know of. Conditional on: matching to the local OM5 solutions, the response of the sources, M-theory EFT power counting.' followed by the exact quotation 'The degree of control is numerical rather than parametric.' Plate 2: 'Not claimed to be our universe: the vacuum energy is not matched to the observed one. Metastable; the paper computes no lifetime. Constructed by the authors together with an OpenAI model, from ingredients in many earlier papers. This film shows the mechanism and the reported numbers; it does not verify the stability analysis.' Optional single line, used exactly or omitted: 'Lean checks only statements about the E8 wall gauge field. It does not check the vacuum or its stability.' Small credit text: G. Bruno De Luca, Eva Silverstein, Gonzalo Torroba; github.com/gbdl/ds-frontier. No white-gold in the text; plate text is the off-white reading colour, clearly cooler than the ember."
+    },
+    {
+      "id": "role_of_ai",
+      "name": "Who made it: authors and an OpenAI model, in exact roles",
+      "why_needed": "The audience arrives having seen the news, and the status plate must replace hype with the precise division of labour.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "Texture inside the status plate, not its own beat. If a picture is wanted: three thin strands of light braiding into the canyon from far away, one for 'twist 24 proposed by an OpenAI model from the authors' prompt', one for 'authors checked the main mechanism and supplied strategies for the stability analysis', one for 'twist 4 from further runs with that input', all fed by a faint field of many small sparks labelled 'many earlier human papers'. Never a single strand. Never say that the AI did it alone or that the authors did it without it."
+    },
+    {
+      "id": "result_numbers",
+      "name": "The result: Lambda/M_4^2 about 7 x 10^-35 and H_4/M_4 about 5 x 10^-18",
+      "why_needed": "The target's 'vacuum energy of a four-dimensional expanding universe' needs its two reported numbers, so the leftover is a quantity and not a metaphor.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "ACT 8, first 8-10 s. The camera rises and pulls back from the canyon while the ember stays centred. A great glass plate at the top of the frame shows the result formula exactly as in source_text (Lambda/M_4^2 simeq 7 x 10^-35, H_4/M_4 simeq 5 x 10^-18), with Lambda in white-gold and nothing else white-gold. Caption: 'The paper finds a tiny positive vacuum energy: a slowly expanding universe.' Computable in the file: V/M_4^4 = 7.02e-35 is given, and H/M_4 = sqrt(V/(3 M_4^4)) = 4.84e-18 reproduces the paper's value, so the displayed mantissas come from one function. Optional texture: around the ember, a faint grid of four-dimensional space drifts gently apart, labelled schematic."
+    },
+    {
+      "id": "error_band",
+      "name": "The error band: corrections of at most 279 ppm of the Casimir energy, where 405 would still keep a positive well",
+      "why_needed": "The leftover is so small that the viewer must see the estimated corrections are smaller than what the well can survive, or the positive floor means nothing.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "ACT 7, last 8 s. The well curve returns as a thick white-gold-floored tube with a translucent haze band around it. Two brackets beside the floor of the well: an inner bracket labelled 279 (estimated, parts per million of the Casimir energy) nested inside an outer bracket labelled 405 (still a positive well). The file computes the true half-widths in the plot's own units: 279e-6 / 0.0010093 = 0.28 vacuum energies and 405e-6 / 0.0010093 = 0.40 vacuum energies, compared with a floor of 1 and a pass 1.02 above it. So the band is drawn at its true size, visibly fat, with the floor still above zero. The material does not say how the corrections are distributed along the curve, so label the band 'schematic band, true width at the floor'. Caption: 'The paper estimates corrections of 279 parts per million; 405 would still leave a positive well.'"
+    },
+    {
+      "id": "ripples_kk",
+      "name": "Ripples across the hidden space (Kaluza-Klein modes) up to momentum 0.12: forces bounded above, stiffness bounded below",
+      "why_needed": "Curving upward in eleven mean directions is not enough; the shape can also ripple internally, and the stability claim covers those ripples only up to a stated resolution.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "ACT 7, middle 8 s. The schematic internal shape from act 2 returns small beside the canyon and its surface shimmers with standing ripples of increasing fineness. A comb of wavelengths sweeps from coarse to fine and stops at a bright gate labelled 0.12 (momentum in eleven-dimensional Planck units). Two opposed arrows on one ripple: a short push arrow labelled 'force: bounded from above' and a long thick spring arrow labelled 'stiffness: bounded from below'. The ripple barely moves. Finer ripples beyond the gate fade to gray with the small label 'beyond this resolution: EFT estimates', so the film does not claim more than the paper. Optional caption texture: the lowest ripple momentum is about 4 x 10^4 times the Hubble scale. Use the phrase 'ripples across the hidden space' before, or instead of, the name."
+    },
+    {
+      "id": "hessian_eleven",
+      "name": "Does every direction curve upward? Eleven stabilized directions do; three angles stay flat at this order",
+      "why_needed": "A well must be a well in every direction the shape can wobble, not only along the volume, before the ball can be said to rest.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "ACT 7, first 8 s. The ember sits at a hub and eleven luminous parabolic ribs fan out around it like the ribs of a bowl, built with LaggedStart, each curving upward. Their steepness is taken from the eleven Hessian eigenvalues in units of the vacuum energy (16.3, 109, 853, 2050, 2700, 5920, 7440, 2.40e6, 2.45e6, 2.51e6, 2.21e7). They span more than six decades, so the rib opening is drawn from log10 of the eigenvalue and a small log ruler states this ('log scale'). The softest rib, 16.3, is visibly the widest. Three more ribs lie flat on the floor in gray, labelled 'three angles: flat at this order'. Draw exactly eleven upward and three flat. The camera orbits the bowl in a theta sweep. Caption: 'The paper finds all eleven stabilized directions curve upward.'"
+    },
+    {
+      "id": "metastable_pass",
+      "name": "Metastable: a well with a pass beside it, then a long slope to infinite size",
+      "why_needed": "The target says 'separated by a pass from infinite size'; the viewer must see that the well is local, shallow and real, and that the runaway from act 1 still exists beyond the pass.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "ACT 6, second half. From the basin the camera looks down the canyon floor: the floor rises gently to a saddle at volume ratio 2.19 (V = 2.01 in the valley-floor table; the paper's number for the rise is 1.02 vacuum energies above the minimum) and then descends for a very long way, staying positive and falling toward zero at infinite volume. The far end dissolves into the haze with the label 'infinite size'. The ball trembles slightly but stays. Do not animate it crossing. Caption options, one at a time: 'A shallow well, a pass, then the long slope to infinite size.' and 'Metastable: quantum mechanics may let it through one day. The paper computes no lifetime.' Echo of act 1: the lattice shapes that swelled and thinned are the far end of this slope."
+    },
+    {
+      "id": "canyon",
+      "name": "The landscape in 3D: a canyon with mismatch across and volume along",
+      "why_needed": "The two balances are two directions of one landscape, and only a single surface lets the viewer see the steep first balance and the shallow second balance as one object holding the ball.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "ACT 6 (about 34 s), 3D set piece 2, the largest object of the film, built once. A long translucent surface with bright rims. Along its axis: log of volume ratio from 0.67 to 4.953, with height interpolated from the VALLEY FLOOR table only (minimum 1 at ratio 1, pass about 2.01 near 2.19, 1.271 at 4.953). Across it: the mismatch 1 - a/l_B, with wall height 1.226e6 x mismatch^2 in vacuum-energy units. The walls are amber on one side blending to cyan on the other (curvature too big versus flux too big), since the wall is the first-tier square reappearing. The file computes 1.226e6 x 0.01^2 = 123 and shows 'a 1 percent mismatch costs about 123 vacuum energies'. On-screen honesty line: 'Walls drawn far less steep than they are.' A true-height marker can show how tall the 1 percent wall would be at the floor's vertical scale, about 123 times the well floor height, disappearing off the top of the frame. The camera flies along the floor from the small-volume end, settles over the basin, then orbits. The ember arrives from act 5 and becomes the white-gold ball in the basin. Texture computable from the given lengths: at the minimum the mismatch is not zero but 1 - 0.99946 = 0.00054, so the ball sits a hair off the centre line and the wall cost there is 1.226e6 x 0.00054^2, about 0.36 vacuum energies, which is the remainder of the square seen again. Label the tables 'computed for this film'. Do not mix in the straight slice."
+    },
+    {
+      "id": "slice_vs_floor",
+      "name": "Two different cuts: the straight slice (peak 4.09) and the valley floor (pass 2.01)",
+      "why_needed": "The plus-minus-plus curves and the canyon use different data, and the viewer or a later agent will otherwise notice two different barrier heights and lose trust.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "Texture, one caption at most, at the hand-over from act 5 to act 6: 'Along a straight path the barrier is 4.09. The shape adjusts on the way, so the true pass is lower.' Picture: a hiker's straight line over a ridge shoulder versus the path that bends through the saddle. The two are never in one plot. The straight slice is plotted against rho, with its maximum 4.09 at rho = 1.093. The valley floor is plotted against volume ratio. From the stated scaling the volume goes as rho^10 (two lengths as rho^(5/2), five as rho), which a later agent may use only to explain why the axes differ, not to overlay the curves."
+    },
+    {
+      "id": "second_zoom",
+      "name": "The second zoom, scale bar 1 to 0.001: the vacuum energy +0.0010, 8 x 10^-7 of the curvature energy",
+      "why_needed": "The target's 'tiny positive leftover' must be seen at its own scale as the floor of the well, after the second cancellation, for 'almost nothing' to be felt.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "ACT 5, last 6-7 s. The second-tier towers (wall, flux 2, flux 3 up; Casimir down) slide together and cancel to a speck, exactly as the first tier did. The camera dives into the floor of the little well on the sum curve while the scale bar counts 1 -> 0.001, and the ember fills the frame at its own size with the label +0.0010 (0.0010093, computed for this film). Caption: 'Net energy over curvature energy: 8 x 10^-7.' The file computes 0.0010093 / 1236 = 8.2e-7. Honesty note for the builder: the printed five-digit second-tier entries sum to 0.001008, and the stated net is 0.0010093. The difference is rounding in the last digit, so show the net as its own stated value and do not present it as on-screen arithmetic of rounded labels. Then one continuous pull-back to zoom 1."
+    },
+    {
+      "id": "window",
+      "name": "The window: a positive well exists only when calA calC / calB^2 lies between 1/4 and 49/192; here 0.2507",
+      "why_needed": "It answers the fear that the second cancellation is sleight of hand: the well with a positive floor is a narrow, stated criterion, and the flux integers were openly chosen to meet it.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "ACT 5, about 9 s. A large luminous dial or slider on the floor beside the curve. Its track runs from just below 0.25 to just above 49/192 (0.2552, computed), with the window lit as a bright arc and a needle. The curve is redrawn from the dial value. A clean way to morph: hold calA and calB, scale calC so the ratio equals the dial value, and plot calA rho^-18 - calB rho^-21 + calC rho^-24. With the needle below 1/4 the floor of the well sinks under the zero line and the part under zero turns dull red-gray. With the needle above 49/192 the dip and the bump merge and the well vanishes into a plain slope. The needle clicks home at 0.25073 (computed in the file from 333.1789 x 326.1787 / 658.3576^2): a well with a positive floor, and the ember lights at its bottom. Label the off-window curves 'illustration' and the home position 'the paper's model'. The window formula appears on the card exactly as in source_text, with calligraphic letters in their own colours. Caption: 'The flux integers were chosen to land in this window.' The window is narrow, about 2 percent wide in the ratio, and the dial should show that truthfully with a magnified inset arc. Optional texture: one flux step, g = 79968 -> 79976, raises V/M_4^4 by 4.55e-36, a visible click of the needle."
+    },
+    {
+      "id": "flux_integers_chosen",
+      "name": "Quantized fluxes are integers that were chosen",
+      "why_needed": "The window is hit by a discrete choice and not by continuous tuning, which is what makes 'chosen to land in the window' an honest statement.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "Texture on the dial: the track has discrete detents rather than a smooth sweep, and the needle clicks between them. A small tag lists (p1, p2, p1', p2', p3', g) = (4, 4, -4, -4, 20/3, 79968). One click of g to 79976 lifts the floor of the well by 4.55e-36 in V/M_4^4, which is about 6.5 percent of 7.02e-35 (computed). Fold into the window caption if time is short."
+    },
+    {
+      "id": "plus_minus_plus",
+      "name": "The second balance: V = calA/rho^18 - calB/rho^21 + calC/rho^24, three curves and their sum",
+      "why_needed": "This is the mechanism that turns the remainder into a well: the plus term favours expansion, the negative middle term reverses it, and the last plus term resists further contraction.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "ACT 5 (about 34 s), main beat of about 12 s, after a full-screen headline such as 'Plus, minus, plus: a well'. Formula from source_text on the card, written term by term in step with the curves, keeping the left side V/M_4^2 exactly as given. Three thick glowing tubes over a reflective floor, plotted from calA = 333.1789, calB = 658.3576, calC = 326.1787 (units of the vacuum energy, rho = 1 at the minimum), the STRAIGHT SLICE: a positive curve calA rho^-18, a negative curve -calB rho^-21 hanging below the floor, and a positive curve calC rho^-24. Each of the three is hundreds of vacuum energies tall at rho = 1 (333, -658, 326) and their sum is 1 there, so the individual curves leave the frame and the sum is drawn in a magnified layer with its own stated scale. This is the same honest scale-bar device as the towers. The sum curve: 22.73 at 0.95, minimum 1 at 1, maximum 4.09 at 1.093, then decay (0.0015 at 1.95), always positive. Colour identity: calA, calB, calC get three colours of their own, distinct from the Latin A and B of act 3 and from the energy colours. Under each term a strip of ingredient colours says what it is made of. Plus term: white-gold sliver (remainder of the square), coral (E8 wall magnetic field) and a hair of shears. Minus term: electric blue (Casimir) partly offset by mint (two fluxes, V_1 and V_2). Last plus term: mint (the flux through both long directions, V_3). Check a builder can run: calA x 0.0010093 = 0.3363, which is remainder + wall + shears; calB x 0.0010093 = 0.6645 = 1 - V2 - V1; calC x 0.0010093 = 0.3292 = V3. Captions: 'First term: pushes outward.' 'Middle term, negative: pulls back in.' 'Last term: stops the collapse.' Label the data 'computed for this film'."
+    },
+    {
+      "id": "power_law_ordering",
+      "name": "Steeper inverse powers win when the space is small and lose when it is large",
+      "why_needed": "Both balances work only because their three terms fall off at different rates, so each term rules a different range of sizes.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "Texture, a 3-second gesture reused in acts 3 and 5 rather than a lesson: three ribbons falling away from the camera at different steepness. As the camera slides toward small size the steepest ribbon (power 15, or 24) shoots up past the others. As it slides to large size the gentlest (9, or 18) is the last one standing. In act 3 it explains why the towers change rank as L breathes (fixed-shape table: at L/L_0 = 0.9 the towers are 2.581, -7.085, 4.862; at 1.2 they are 0.1938, -0.2244, 0.06498). No derivation of the powers 9, 12, 15 or 18, 21, 24 beyond one caption-level phrase."
+    },
+    {
+      "id": "breathing_direction",
+      "name": "The breathing that keeps the square: (X,Y) scale as rho^(5/2), the other five lengths as rho",
+      "why_needed": "The second balance lives along the one way the space can grow or shrink without re-opening the first cancellation, so the viewer must see that such a direction exists.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "ACT 5, opening 5-6 s. The schematic shape from act 2 breathes: its five short bars swell by a factor rho while the two long bars swell faster, by rho^(5/2). Above it the two lengths a and l_B from act 3 (amber and cyan rods, a = 4F/(XY) and l_B = 8q/(UVFZ)) both shrink by the same factor rho^-4 and stay locked end to end, so the ember between them does not reopen. Scaling formula on the card exactly as in source_text. Caption: 'The shape can breathe and keep the first cancellation.' Why it matters, as a picture: under this breathing the flux lines through a long direction thin out faster, which is what reorders the three terms. One clause only: 'each long direction a flux threads dilutes it faster'."
+    },
+    {
+      "id": "short_loops_dominate",
+      "name": "Casimir energy falls as 1/|b|^11, so the shortest closed paths dominate; the shortest is 187 l_11",
+      "why_needed": "It explains why only the five short directions set the Casimir energy, and so why that energy scales simply with rho in the second balance.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "ACT 4, about 8 s. Closed loops of electric-blue light wind around the five short directions of the schematic shape, built with LaggedStart. Brightness and tube thickness are computed as (187 / |b|)^11. The shortest loop, tagged '187 Planck lengths', blazes. A loop 10 percent longer is at 1/1.1^11 = 0.35 of it, and a loop twice as long is at 1/2048 and is drawn as a ghost with its number stated, since 'small but not zero' must be shown at its true size. A loop attempted around a long direction (Y is 8276 l_11, X is 1.68 million) is not visible at all, and its brightness ratio is given as a number. The material gives the shortest length, 187 l_11, and the law, but not the individual path lengths b_j, so the set of loops is a schematic, labelled so, with lengths chosen by the film as multiples of 187. The Casimir sum formula sits on the card exactly as in source_text, the sum over (Z + 1/2)^5 and 1/|b_j|^11 highlighted in electric blue, the '5' glowing as the five short directions. Caption: 'Short paths dominate: the energy falls as one over length to the eleventh.'"
+    },
+    {
+      "id": "casimir_negative",
+      "name": "Casimir energy: the quantum vacuum energy of a finite space, here negative",
+      "why_needed": "The second balance needs a negative middle term, and this is its source; without it the remainder has nothing to be balanced against.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "ACT 4, about 8 s, after a full-screen headline such as 'A finite space has quantum vacuum energy. Here it is negative.' Picture: around one closed path, a wave drawn twice. A boson wave returns to itself after one lap (periodic). A fermion wave returns flipped (antiperiodic). The two no longer cancel each other around the loop, and the electric-blue tower grows DOWNWARD from the floor to -1, the measuring stick of the whole film. Caption: 'Bosons return unchanged, fermions flipped: the vacuum energy is negative.' Follow the paper's statement and do not derive the sign. Electric blue is Casimir's colour everywhere afterward, including the minus curve's ingredient strip and the canyon basin glow."
+    },
+    {
+      "id": "second_tier_inventory",
+      "name": "The second set of towers inside the ember: wall +0.3355, flux 2 +0.3355, flux 3 +0.3292, shears +0.0005, Casimir -1",
+      "why_needed": "The viewer must see what lives at the scale of the remainder before the plus-minus-plus formula groups those same objects into three terms.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "ACT 4, about 6 s, on arrival from the dive. At scale bar = 1 a second complete set of thick glowing towers stands on a small deck: coral wall +0.33547, mint flux 2 +0.33549, mint flux 3 +0.32922, all rising. Electric-blue Casimir -1 hangs below the floor and is the tallest thing in the room. The remainder of the square, 0.00035801, is a white-gold sliver at its true height here, about a three-thousandth of the Casimir tower and barely a glint, with its number stated. Shears +0.00045 is a similar glint in gray. V_1 = 1.85e-5 is folded into a caption or a tag ('flux 1: 0.00002'). Heights are computed in the file from the listed values and labelled 'computed for this film'. The fact that the three positive towers are each almost exactly one third of the Casimir tower is a picture in itself: three up and one down, nearly level."
+    },
+    {
+      "id": "first_zoom",
+      "name": "The first zoom, scale bar 1000 to 1: the speck is a world",
+      "why_needed": "It carries the viewer across a factor of a thousand truthfully, so that a Casimir energy 1200 times smaller than the curvature can become the main actor.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "END OF ACT 3 INTO ACT 4, the big zoom, about 6 s. Top-down stage (phi = 0, theta = -90 degrees) over the world-space floor formula, in which everything is dimmed except the difference symbol (a - l_B)^2 glowing white-gold. move_camera into the minus sign of the difference at zoom 2x to 3x, and the world hands over during the flight between stations (one move_camera with frame_center, phi, theta and zoom together). The amber, violet and cyan towers stream past as walls of colour, kept within 20 units along the view axis. A fixed-in-frame scale bar at the side counts 1000 -> 1 in step with the camera. The ember opens instead of staying a point. Caption: 'Zoom in a thousandfold.' The scale bar is in units of the Casimir energy, and the bar itself says so ('1 = the Casimir energy')."
+    },
+    {
+      "id": "ember_remainder",
+      "name": "The remainder of the square: 0.00036 in Casimir units, 2.9 x 10^-7 of the curvature energy",
+      "why_needed": "The whole film is a zoom into this remainder; it must be born visibly from the square as a named, numbered, white-gold object before the camera dives into it.",
+      "depth": 9,
+      "assumed": false,
+      "visual_seed": "ACT 3, last 6 s. As the lengths a and l_B slide into each other the small corner square of their difference shrinks to a single white-gold ember. It is the first white-gold object in the film, and nothing else is ever white-gold. At the scale of the towers (bar = 1000) its true size is far below a pixel, so it is drawn as a glow point and the number is stated: 'what remains: 0.00036 (2.9 x 10^-7 of the curvature energy)'. The file computes 0.00035801 / 1236 = 2.9e-7. The fixed-shape table gives 2.896e-07 at L/L_0 = 1. A third route from the lengths: (1 - a/l_B)^2 with a/l_B = 0.99946, of order 3e-7, to be computed in the file and not typed. Caption: 'Less than one part in a million remains.' The frame holds for a breath, towers enormous and ember a speck. From here the ember is carried across every act boundary: into the dive, onto the floor of the well, into the canyon as the ball, under the status plate as the last light."
+    },
+    {
+      "id": "perfect_square",
+      "name": "The first balance is a perfect square: A/L^9 - 2 sqrt(AB)/L^12 + B/L^15 = (1/L^7)(sqrt(A)/L - sqrt(B)/L^4)^2, the same as (1/4)(a - l_B)^2",
+      "why_needed": "It shows the first cancellation is algebra and not luck: three giant energies are the square of one small difference, so they can nearly vanish together.",
+      "depth": 10,
+      "assumed": false,
+      "visual_seed": "ACT 3 (about 34 s), central beat of about 12 s, after a full-screen headline such as 'Three giant energies are one perfect square'. The geometric completion of the square, top-down on the floor. A big square of side a is the amber area a^2 (curvature). A cyan square of side l_B is laid over it from the same corner (flux). The two violet rectangles a x l_B, taken away, are the double product (tension, negative, so they are drawn sinking below the floor as violet pits). What is left uncovered is the little square of side (a - l_B). The film must show the rod lengths honestly: a/l_B = 0.99946, computed in the file from a = 4F/(XY) and l_B = 8q/(UVFZ) with q = (2 pi)^3 and the seven listed lengths, so the two rods differ by 0.054 percent. That is invisible at full view, which is why a magnifier inset or the camera push is needed to see the corner. For teaching, the first pass may use visibly different rods labelled 'illustration', and then the rods slide to their true ratio and the corner collapses. Formula: the floor formula in world space, multi-argument MathTex. Latin A and B have their own two colours, distinct from the calligraphic letters of act 5. The three left-hand terms are tinted amber, violet and cyan like their towers. Zoom into each term in turn, with a pull-back to zoom 1. Captions, one at a time: 'Curvature is a squared.' 'Flux is l_B squared.' 'Tension is minus twice their product.' Optional motion from the fixed-shape table (computed in the file as x^-9, -2.001 x^-12, 1.001 x^-15 in units of the curvature term at the minimum): as L/L_0 breathes from 0.9 to 1.6 the towers change, and their sum touches almost zero only at L = L_0."
+    },
+    {
+      "id": "charge_fixes_both",
+      "name": "Why it is a square: the charge of the OM5 planes fixes both the flux and the tension",
+      "why_needed": "Without a reason, the exact coefficient 2 sqrt(AB) looks like fine-tuning; this single fact removes the suspicion of a trick.",
+      "depth": 11,
+      "assumed": false,
+      "visual_seed": "ACT 3, about 5 s, just before or during the completion of the square. One violet OM5 sheet with a single bright knob on it labelled 'charge'. Two luminous cords run from that one knob: one to the cyan flux tower (field lines, with the twist, must add up to the charge) and one to the violet tension tower (the sheet's negative tension is set by the same charge). Turn the knob and both towers move together in lockstep, so the middle term is always exactly the double product. Caption: 'One charge sets both the flux and the tension.' No Bianchi identity as an equation, no supersymmetry algebra. The plain statement only."
+    },
+    {
+      "id": "binomial_square",
+      "name": "(a - b)^2 = a^2 - 2ab + b^2",
+      "why_needed": "Recognising the pattern plus, minus twice, plus as a square is what lets the three towers collapse into one difference.",
+      "depth": 12,
+      "assumed": true,
+      "visual_seed": "A nod, not a lesson: the school picture of a square cut into a big square, a small square and two rectangles, flashed for a second as the floor tiling before it takes on the amber, violet and cyan colours."
+    },
+    {
+      "id": "three_towers",
+      "name": "Three towers in units of the Casimir energy: curvature +1236, OM5 tension -2473.4, OM5 flux +1237.4",
+      "why_needed": "The square can only astonish if the viewer has first felt how large the three energies are and that they come with signs.",
+      "depth": 11,
+      "assumed": false,
+      "visual_seed": "ACT 3, opening 8 s. Three colossal glowing towers on a reflective deck: amber curvature rising to +1236, cyan flux rising to +1237.4, violet tension plunging below the floor to -2473.4, twice as deep as the others are tall. The four violet OM5 sheets from act 2 are seen pulling the violet tower down. Positive is up and negative is down, here and everywhere. A fixed-in-frame scale bar reads 1000 with the note 'units: the Casimir energy, introduced next'. The camera starts low near the base, so the towers leave the top of the frame, then rises. Heights are computed from the listed values and labelled 'computed for this film'. The printed labels are rounded, so the remainder is shown as its own stated value 0.00036 and not as the sum of the three labels. Caption: 'Three energies, each over a thousand units. Far too big to balance anything delicate?'"
+    },
+    {
+      "id": "units_of_casimir",
+      "name": "One measuring stick for the whole film: the size of the Casimir energy at the minimum",
+      "why_needed": "The double zoom from 1000 to 1 to 0.001 only makes sense if every tower in every act is measured in the same unit.",
+      "depth": 12,
+      "assumed": false,
+      "visual_seed": "Texture carried by the scale bar: a short electric-blue stick of length 1 standing beside the fixed-in-frame scale bar from act 3 on. In act 3 it is a speck beside the towers (1 against 1236). In act 4 it is the biggest thing in the room. In act 5, after the second dive, it towers out of the frame above the ember (1 against 0.0010). The same stick at three magnifications is the viewer's thread across scales."
+    },
+    {
+      "id": "om5_and_wall",
+      "name": "Four OM5 planes (sheets with negative tension) and one E8 wall",
+      "why_needed": "The negative middle tower of the first balance and the coral tower of the second need physical owners that the viewer has already met inside the shape.",
+      "depth": 12,
+      "assumed": false,
+      "visual_seed": "ACT 2, last 8 s. Inside the opened schematic shape, four translucent violet sheets with bright rims slide into place, each wrapped on the (t, s) torus and drawn as a small violet torus-sheet. Each is tagged once with the plain phrase 'a sheet with negative tension', then the name 'OM5 plane'. Where a sheet sits, the surrounding grid dimples slightly. If a stage wants it, the dimple is K = 1 - pi (l_11 / r)^3, a dip of 0.92 percent at r = 7 l_11 and 0.077 percent at r = 16 l_11, computed and shown at true size or labelled as exaggerated. It is optional and never a required beat. At one end of one short direction, an interval, stands a single coral wall with faint coral field lines across it: 'one wall carrying a magnetic field', then 'the E8 wall'. Violet and coral keep these identities for the rest of the film. Label: 'schematic: seven dimensions cannot be drawn'."
+    },
+    {
+      "id": "flux_field_lines",
+      "name": "Flux: field lines threading the shape, counted in whole units",
+      "why_needed": "Three of the film's energies (the cyan OM5 flux and the mint fluxes) are energies of field lines, and the viewer needs one picture for the word before it is used six times.",
+      "depth": 13,
+      "assumed": false,
+      "visual_seed": "Texture in act 2 and act 4: bundles of thin bright lines threading through the directions of the schematic shape, cyan for the flux that answers the OM5 charge and mint for the others. Mint bundles thread one long direction (V_1, V_2) or both long directions (V_3). When the shape breathes outward the lines spread apart and dim. The bundle through both long directions dims fastest, which is the picture behind the last plus term turning the potential back up on contraction. The plain phrase 'field lines threading the shape' comes before, or instead of, the word flux."
+    },
+    {
+      "id": "long_short_directions",
+      "name": "Two very long directions X and Y (X about 203 times Y) and five short ones",
+      "why_needed": "The split into long and short directions is what later decides which paths carry Casimir energy and which fluxes dilute fastest.",
+      "depth": 12,
+      "assumed": false,
+      "visual_seed": "ACT 2, middle 8 s. The twisted torus opens like a fan into seven glowing bars on the floor, each labelled with its letter and its length in l_11: X = 1.68236e6, Y = 8276.37, U = 185.307, V = 122.617, F = 1243.52, W = 93.2368, Z = 196.492. Honest picture: on a linear scale X is 203 times Y (X/Y computed in the file) and about 18,000 times W, so the bars are drawn on a log ruler that is stated on screen ('log scale'). Then one true-scale gesture: the camera pulls back along X and Y shrinks to a tick while X still runs out of frame, with the tag 'X is about 203 times Y'. The five short bars glow as a group, and they are where the Casimir loops will live in act 4. Caption: 'Two very long directions, five short ones.' The X/Y hierarchy formula is out; only the number is used."
+    },
+    {
+      "id": "twisted_torus",
+      "name": "The nilmanifold: a torus that shears by four units of twist as it is carried once around a ring, (x,y,t) ~ (x+1, y, t-4y)",
+      "why_needed": "The twist is the source of the negative curvature whose energy is the amber tower, and it defines the curvature length a = 4F/(XY).",
+      "depth": 13,
+      "assumed": false,
+      "visual_seed": "ACT 2 (about 30 s), 3D set piece 1, first 12 s, after a full-screen headline such as 'A torus that twists as it travels'. A real glowing torus with a bright square grid of lines on it, the (y, t) torus, is carried around a large ring, the x circle, while the camera sweeps in theta. As it travels its grid lines shear steadily. After one full lap the grid has slipped by exactly four cells and closes up on itself, and the four cells are counted on screen: 1, 2, 3, 4. The gluing formula sits on the card exactly as in source_text, with the 4 in amber. Then the amber glow of the sheared grid lifts off as a sheet of amber light: 'The twist gives the space negative curvature', with R = -(1/2) a^2 on the card and a caption that a = 4F/(XY) is the twist's length scale. Amber is curvature's colour from here on. Label: 'schematic of three of the seven dimensions'. The geometry is computed in the file: the grid line at ring angle 2 pi x is drawn with slope offset 4 x cells, so the shear is the formula."
+    },
+    {
+      "id": "negative_curvature_energy",
+      "name": "Negative curvature of the hidden space counts as positive energy",
+      "why_needed": "It links the twist to the first tower: the viewer has to accept that a property of the shape is an energy with a sign, the amber one, pushing outward.",
+      "depth": 12,
+      "assumed": false,
+      "visual_seed": "Texture inside act 2 and the first seconds of act 3: the amber sheet that lifted off the sheared torus rolls up into the amber tower. A one-second saddle-shaped amber patch (a surface that curves opposite ways) can flash as the icon of negative curvature. Caption-level only: 'Negative curvature stores positive energy.' No derivation."
+    },
+    {
+      "id": "positive_well_is_de_sitter",
+      "name": "What is needed: a well whose floor is above zero, which is de Sitter space",
+      "why_needed": "It turns the unease of the runaway into the precise goal of the film, and defines what the leftover will have to be: positive, and at a minimum.",
+      "depth": 14,
+      "assumed": false,
+      "visual_seed": "ACT 1, last 7 s. Over the lattice a single luminous landscape curve is drawn in the air with a clearly marked zero line as a glowing horizontal plane. First it is a plain slope (runaway). Then it is redrawn with a dip whose floor sits visibly above the zero plane, with a small gap marked 'above zero', and the lattice shapes stop swelling and breathe quietly at a fixed size. The curve here is labelled 'schematic'. The real curves come in acts 5 and 6. Caption: 'We need a well whose floor is above zero: de Sitter space.' The floor is NOT yet white-gold, since white-gold is reserved for the leftover born in act 3. Use a neutral pale gray here."
+    },
+    {
+      "id": "runaway_landscape",
+      "name": "The size has an energy landscape, and most landscapes slope away: the hidden dimensions grow without end",
+      "why_needed": "It is the problem the whole construction answers; the viewer must feel that nothing holds the hidden shape up by default.",
+      "depth": 15,
+      "assumed": false,
+      "visual_seed": "ACT 1, middle 8 s. The floor plane under the lattice tilts into a long downhill slope leading away into the haze. All the little shapes swell together and thin out, their glow diluting like smoke, while the parallax star field slides. The viewer should feel it in the body. A dial labelled 'size of the hidden dimensions' spins upward without stopping. Caption: 'Most landscapes slope away: the hidden dimensions grow without end.' This same slope returns in act 6 as the far side of the pass."
+    },
+    {
+      "id": "size_is_field",
+      "name": "At every point of space sits a tiny seven-dimensional shape, and its size is a field",
+      "why_needed": "The landscape is a landscape of this size, so the viewer needs the object and its dial before hearing that the dial has an energy.",
+      "depth": 16,
+      "assumed": false,
+      "visual_seed": "ACT 1 (about 24 s), opening 9 s, with a full-screen headline first: 'At every point of space hides a tiny seven-dimensional shape'. Then a dark reflective plane of space receding to the horizon with a lattice of small glowing knotted shapes, one at each grid point, built with LaggedStart, all breathing in unison, with near ones large in the foreground, far ones fading into the violet-to-teal haze, and the star field behind. The camera drifts low across them. One shape is picked out and a dial beside it tracks its breathing: 'its size is a field'. Label the shapes 'schematic'. Prefer 'a four-dimensional universe' to 'our universe' in captions. The lattice is built once and reused."
+    },
+    {
+      "id": "extra_dimensions_exist",
+      "name": "String and M theory have extra hidden dimensions",
+      "why_needed": "The film starts from the premise that there is a hidden shape to stabilize at all.",
+      "depth": 17,
+      "assumed": true,
+      "visual_seed": "A nod inside the act 1 headline: the words 'M theory: eleven dimensions; four we see, seven hidden' as a subtitle under the headline, then gone. No history."
+    },
+    {
+      "id": "ball_in_dip",
+      "name": "A ball rolls downhill and rests in a dip",
+      "why_needed": "Every landscape picture in the film, from the runaway to the canyon, rests on this physical intuition.",
+      "depth": 17,
+      "assumed": true,
+      "visual_seed": "A nod: in act 1 a small pale ball on the schematic landscape curve rolls away down the slope, and when the dip is drawn it settles. The same gesture is paid off in act 6 when the white-gold ball rests in the canyon basin."
+    },
+    {
+      "id": "expanding_universe",
+      "name": "The universe expands, and positive vacuum energy drives expansion",
+      "why_needed": "It gives meaning to 'de Sitter' and to why the sign of the leftover matters.",
+      "depth": 15,
+      "assumed": true,
+      "visual_seed": "A nod: when the phrase 'de Sitter space' first appears in act 1, the lattice plane itself stretches very slightly, grid points drifting apart, and the same gentle stretch returns in act 8 under the result plate. One clause in a caption: 'positive vacuum energy: an expanding universe'."
+    },
+    {
+      "id": "torus_doughnut",
+      "name": "A torus is a doughnut surface with two circular directions",
+      "why_needed": "The twisted torus and the wrapped OM5 sheets are built from this familiar object.",
+      "depth": 14,
+      "assumed": true,
+      "visual_seed": "A nod: the act 2 torus appears first as a plain glowing doughnut with its two circles traced by two running lights, for one second, before the grid and the ring arrive."
+    }
+  ],
+  "edges": [
+    [
+      "ball_in_dip",
+      "runaway_landscape"
+    ],
+    [
+      "ball_in_dip",
+      "positive_well_is_de_sitter"
+    ],
+    [
+      "extra_dimensions_exist",
+      "size_is_field"
+    ],
+    [
+      "size_is_field",
+      "runaway_landscape"
+    ],
+    [
+      "runaway_landscape",
+      "positive_well_is_de_sitter"
+    ],
+    [
+      "expanding_universe",
+      "positive_well_is_de_sitter"
+    ],
+    [
+      "positive_well_is_de_sitter",
+      "twisted_torus"
+    ],
+    [
+      "torus_doughnut",
+      "twisted_torus"
+    ],
+    [
+      "size_is_field",
+      "twisted_torus"
+    ],
+    [
+      "twisted_torus",
+      "negative_curvature_energy"
+    ],
+    [
+      "twisted_torus",
+      "long_short_directions"
+    ],
+    [
+      "long_short_directions",
+      "om5_and_wall"
+    ],
+    [
+      "torus_doughnut",
+      "om5_and_wall"
+    ],
+    [
+      "long_short_directions",
+      "flux_field_lines"
+    ],
+    [
+      "negative_curvature_energy",
+      "three_towers"
+    ],
+    [
+      "om5_and_wall",
+      "three_towers"
+    ],
+    [
+      "flux_field_lines",
+      "three_towers"
+    ],
+    [
+      "units_of_casimir",
+      "three_towers"
+    ],
+    [
+      "om5_and_wall",
+      "charge_fixes_both"
+    ],
+    [
+      "flux_field_lines",
+      "charge_fixes_both"
+    ],
+    [
+      "three_towers",
+      "charge_fixes_both"
+    ],
+    [
+      "three_towers",
+      "perfect_square"
+    ],
+    [
+      "charge_fixes_both",
+      "perfect_square"
+    ],
+    [
+      "binomial_square",
+      "perfect_square"
+    ],
+    [
+      "power_law_ordering",
+      "perfect_square"
+    ],
+    [
+      "twisted_torus",
+      "perfect_square"
+    ],
+    [
+      "perfect_square",
+      "ember_remainder"
+    ],
+    [
+      "ember_remainder",
+      "first_zoom"
+    ],
+    [
+      "units_of_casimir",
+      "first_zoom"
+    ],
+    [
+      "first_zoom",
+      "second_tier_inventory"
+    ],
+    [
+      "om5_and_wall",
+      "second_tier_inventory"
+    ],
+    [
+      "flux_field_lines",
+      "second_tier_inventory"
+    ],
+    [
+      "second_tier_inventory",
+      "casimir_negative"
+    ],
+    [
+      "casimir_negative",
+      "short_loops_dominate"
+    ],
+    [
+      "long_short_directions",
+      "short_loops_dominate"
+    ],
+    [
+      "perfect_square",
+      "breathing_direction"
+    ],
+    [
+      "long_short_directions",
+      "breathing_direction"
+    ],
+    [
+      "short_loops_dominate",
+      "breathing_direction"
+    ],
+    [
+      "breathing_direction",
+      "plus_minus_plus"
+    ],
+    [
+      "second_tier_inventory",
+      "plus_minus_plus"
+    ],
+    [
+      "casimir_negative",
+      "plus_minus_plus"
+    ],
+    [
+      "power_law_ordering",
+      "plus_minus_plus"
+    ],
+    [
+      "ember_remainder",
+      "plus_minus_plus"
+    ],
+    [
+      "plus_minus_plus",
+      "window"
+    ],
+    [
+      "flux_field_lines",
+      "flux_integers_chosen"
+    ],
+    [
+      "flux_integers_chosen",
+      "window"
+    ],
+    [
+      "window",
+      "second_zoom"
+    ],
+    [
+      "units_of_casimir",
+      "second_zoom"
+    ],
+    [
+      "positive_well_is_de_sitter",
+      "second_zoom"
+    ],
+    [
+      "second_zoom",
+      "canyon"
+    ],
+    [
+      "perfect_square",
+      "canyon"
+    ],
+    [
+      "plus_minus_plus",
+      "slice_vs_floor"
+    ],
+    [
+      "slice_vs_floor",
+      "canyon"
+    ],
+    [
+      "canyon",
+      "metastable_pass"
+    ],
+    [
+      "runaway_landscape",
+      "metastable_pass"
+    ],
+    [
+      "metastable_pass",
+      "hessian_eleven"
+    ],
+    [
+      "hessian_eleven",
+      "ripples_kk"
+    ],
+    [
+      "ripples_kk",
+      "error_band"
+    ],
+    [
+      "second_zoom",
+      "error_band"
+    ],
+    [
+      "casimir_negative",
+      "error_band"
+    ],
+    [
+      "error_band",
+      "result_numbers"
+    ],
+    [
+      "expanding_universe",
+      "result_numbers"
+    ],
+    [
+      "result_numbers",
+      "status_conditional"
+    ],
+    [
+      "role_of_ai",
+      "status_conditional"
+    ],
+    [
+      "metastable_pass",
+      "status_conditional"
+    ],
+    [
+      "error_band",
+      "status_conditional"
+    ],
+    [
+      "result_numbers",
+      "target"
+    ],
+    [
+      "status_conditional",
+      "target"
+    ],
+    [
+      "metastable_pass",
+      "target"
+    ],
+    [
+      "second_zoom",
+      "target"
+    ]
+  ],
+  "spine": [
+    "ball_in_dip",
+    "size_is_field",
+    "runaway_landscape",
+    "positive_well_is_de_sitter",
+    "twisted_torus",
+    "long_short_directions",
+    "om5_and_wall",
+    "three_towers",
+    "charge_fixes_both",
+    "perfect_square",
+    "ember_remainder",
+    "first_zoom",
+    "second_tier_inventory",
+    "casimir_negative",
+    "short_loops_dominate",
+    "breathing_direction",
+    "plus_minus_plus",
+    "window",
+    "second_zoom",
+    "canyon",
+    "metastable_pass",
+    "hessian_eleven",
+    "ripples_kk",
+    "error_band",
+    "result_numbers",
+    "status_conditional",
+    "target"
+  ]
+}

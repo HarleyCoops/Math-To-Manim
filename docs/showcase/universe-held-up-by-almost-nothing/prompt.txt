@@ -1,0 +1,102 @@
+Make a visually stunning 3D film about the new paper "A Frontier de Sitter model in M theory" by G. Bruno De Luca, Eva Silverstein and Gonzalo Torroba (arXiv:2612.30255, 18 December 2026; code at github.com/gbdl/ds-frontier). An OpenAI model produced the construction together with the authors.
+
+Below are: the story, the status rules, the formulas, the numbers, the look, and the text of the paper's introduction. Take every statement, name and number from this material.
+
+===== THE STORY: A UNIVERSE HELD UP BY ALMOST NOTHING =====
+
+One idea. Seven hidden dimensions store enormous energies. Those energies cancel almost perfectly, twice. The tiny amount left over is positive, and it sits at the bottom of a real well. That leftover is the vacuum energy of a four-dimensional expanding (de Sitter) universe.
+
+The spine of the film is a ZOOM. In units of the Casimir energy at the minimum:
+   first tier:   curvature +1236,  OM5 tension -2473.4,  flux +1237.4   -> they leave 0.00036
+   second tier:  wall +0.3355,  flux 2 +0.3355,  flux 3 +0.3292,  shears +0.0005,  Casimir -1   -> with the first remainder they leave +0.0010
+So the picture zooms in a thousandfold, finds a second balance, zooms in a thousandfold again, and finds the vacuum energy. Net energy over curvature energy: 8 x 10^-7.
+
+The viewer must leave with three things: (1) why extra dimensions want to run away and what a well does; (2) that the first cancellation is a perfect square, (a - l_B)^2, because the charge of the OM5 planes fixes both the flux and the tension; (3) that inside the remainder a +, -, + balance with negative Casimir energy makes a small well with positive energy, separated by a pass from infinite size.
+
+A suggested order. You may change it, but keep every item.
+
+1. The problem. At every point of our space there is a tiny seven-dimensional shape. Its size is a field, and its energy is a landscape. Most landscapes slope away: the hidden dimensions grow without end. We need a well whose floor is above zero: de Sitter space.
+2. The seven dimensions. The nilmanifold: go once around the x circle and the (y, t) torus shears by four units of twist. That gives negative curvature. Two very long directions X and Y (X is about 203 times Y), five short ones. Four OM5 planes with negative tension, each wrapped on the (t, s) torus. One interval with one E8 wall.
+3. The first balance. Three towers: curvature, tension, flux. They are A/L^9, -2 sqrt(AB)/L^12, B/L^15: a perfect square. Show the square being completed, geometrically if possible. At L = L_0 the square is almost zero. Less than one part in a million of the curvature energy remains (2.9 x 10^-7).
+4. Zoom in a thousandfold. Casimir energy: bosons are periodic and fermions antiperiodic around closed paths, so the quantum vacuum energy is negative. The shortest path is 187 eleven-dimensional Planck lengths. Show closed paths winding the five short directions, and that the energy falls like 1/|b|^11, so the short paths dominate.
+5. The second balance. Keep the first cancellation while the space breathes: (X, Y) scale as rho^(5/2), the other five lengths as rho. Now V = A/rho^18 - B/rho^21 + C/rho^24. Draw the three curves and their sum from the numbers below. The well exists with positive energy only when AC/B^2 lies between 1/4 and 49/192 = 0.2552. Here it is 0.2507. The flux integers were chosen to land in that window.
+6. The landscape in 3D. A canyon: across it, the mismatch 1 - a/l_B, with walls so steep that a one percent mismatch costs about 123 times the vacuum energy; along it, the volume, with the shallow well, the pass at 2.19 times the volume, and the long slope down to infinity. Use the valley floor numbers. A ball rests in the well. It is metastable: quantum mechanics may let it through one day. The paper computes no lifetime.
+7. Does it hold? The shape has many ways to wobble. All eleven stabilized directions curve upward (three angles stay flat at this order). Then ripples across the internal space, up to a momentum of 0.12 in eleven-dimensional Planck units: the paper bounds the forces from above and the stiffness from below. Error band: the corrections are estimated at no more than 279 parts per million of the Casimir energy; 405 is still enough to keep a positive well. Show the band around the curve and the well inside it.
+8. The result and its status. Lambda / M_4^2 = 7 x 10^-35 and H / M_4 = 5 x 10^-18. Who made it, what it assumes, what it does not claim.
+
+Budget: at most 240 seconds and at most 8 acts.
+
+===== STATUS RULES (keep them in every stage) =====
+
+- This is an arXiv preprint. We know of no peer review. Say "the paper finds" for the minimum and its stability.
+- The result is conditional. The paper assumes the matching to the local OM5 solutions, the response of the sources, and M-theory effective field theory power counting. Its own words: "The degree of control is numerical rather than parametric." The closing act must say so on screen.
+- The paper does not claim that this is our universe. Its vacuum energy is not matched to the observed one, and realistic particle physics is left for future work.
+- Lean checks only statements about the E8 wall gauge field. It does not check the vacuum or its stability. If the film mentions Lean, it says exactly that.
+- Role of AI, exactly: an OpenAI model proposed a version with twist 24 from the authors' prompt; the authors checked the main mechanism, supplied strategies for the stability analysis, and the version with twist 4 came from further runs with that input. Do not say that the AI did it alone. Do not say that the authors did it without it. The ingredients come from many earlier human papers.
+- "Metastable" is the paper's word. Do not state a lifetime.
+- De Sitter constructions in string theory are debated. Do not say that the question is settled.
+
+===== THE FORMULAS (LaTeX, from the paper; l_11 is the eleven-dimensional Planck length) =====
+
+Twist and flux scales:  a=\frac{4F}{XY},\qquad \ell_B=\frac{8q}{UVFZ},\qquad q=(2\pi)^3\ell_{11}^3
+Curvature of the twisted torus:  R=-\tfrac12 a^2
+The first balance (fixed shape, L = overall size):
+  \frac{A}{L^9}-\frac{2\sqrt{AB}}{L^{12}}+\frac{B}{L^{15}}=\frac{1}{L^7}\left(\frac{\sqrt A}{L}-\frac{\sqrt B}{L^4}\right)^2 ,   the same as  \tfrac14(a-\ell_B)^2
+The scaling that keeps the first balance:  (X,Y)\propto\rho^{5/2},\quad (U,V,F,W,Z)\propto\rho
+The second balance:  \frac{V}{M_4^2}=\frac{\mathcal A}{\rho^{18}}-\frac{\mathcal B}{\rho^{21}}+\frac{\mathcal C}{\rho^{24}}
+   (+ term: what is left of the square, and the magnetic field on the E8 wall; - term: Casimir energy minus two fluxes, V_1 and V_2; last + term: the flux through both long directions, V_3)
+The window:  \frac14<\frac{\mathcal A\mathcal C}{\mathcal B^2}<\frac{49}{192}
+Casimir energy:  \rho_{\rm Cas}=-\frac{256\,\Gamma(11/2)}{2\pi^{11/2}}\sum_{j\in(\mathbb Z+1/2)^5}\frac{1}{|b_j|^{11}}
+The nilmanifold gluing:  (x,y,t)\sim(x+1,\,y,\,t-4y)
+The result:  \Lambda/M_4^2\simeq 7\times10^{-35},\qquad H_4/M_4\simeq 5\times10^{-18}
+
+The letters A, B in the first balance and calligraphic A, B, C in the second are different quantities. Give them different colours.
+
+===== THE NUMBERS =====
+
+From the paper: V/M_4^4 = 7.02e-35, H/M_4 = 4.84e-18. Lengths at the minimum in l_11: X = 1.68236e6, Y = 8276.37, U = 185.307, V = 122.617, F = 1243.52, W = 93.2368, Z = 196.492. a/l_B = 0.99946. Twist N = 4. Flux integers (p1, p2, p1', p2', p3', g) = (4, 4, -4, -4, 20/3, 79968). M_4 l_11 = 1.93e7. The lowest ripple momentum is about 4e4 times the Hubble scale. Pass: volume ratio 2.19; it rises 1.02 times the vacuum energy above the minimum. Hessian eigenvalues (units of the vacuum energy): 16.3, 109, 853, 2050, 2700, 5920, 7440, 2.40e6, 2.45e6, 2.51e6, 2.21e7.
+One flux step, g = 79968 -> 79976, raises V/M_4^4 by 4.55e-36.
+
+Computed for this film from the paper's formulas (label them "computed for this film" if they appear as data; they agree with the paper's printed values):
+Energies at the minimum in units of |Casimir|: curvature 1236, tension -2473.4, om5_flux 1237.4, shear 0.00045144, V1 1.8544e-05, V2 0.33549, V3 0.32922, wall 0.33547, casimir -1, square_remainder 0.00035801, net 0.0010093
+First balance at fixed shape, (L/L_0, curvature, tension, flux, sum) in units of the curvature term at the minimum:
+   (0.9, 2.581, -7.085, 4.862, 0.3581); (1, 1, -2.001, 1.001, 2.896e-07); (1.1, 0.4241, -0.6376, 0.2396, 0.02614); (1.2, 0.1938, -0.2244, 0.06498, 0.03435); (1.3, 0.0943, -0.08589, 0.01956, 0.02797); (1.4, 0.0484, -0.0353, 0.006435, 0.01954); (1.5, 0.02601, -0.01542, 0.002286, 0.01288); (1.6, 0.01455, -0.007109, 0.0008683, 0.008311)
+Second balance in units of the vacuum energy, rho = 1 at the minimum: calA = 333.1789, calB = 658.3576, calC = 326.1787; calA calC / calB^2 = 0.25073. V(rho) = calA rho^-18 - calB rho^-21 + calC rho^-24:
+   (0.95, 22.73), (0.975, 4.034), (1, 1), (1.025, 1.982), (1.05, 3.268), (1.075, 3.966), (1.1, 4.076), (1.125, 3.803), (1.15, 3.338), (1.175, 2.814), (1.2, 2.307), (1.225, 1.855), (1.25, 1.47), (1.275, 1.154), (1.3, 0.899), (1.35, 0.5386), (1.45, 0.1897), (1.55, 0.06746), (1.65, 0.02468), (1.75, 0.009355), (1.85, 0.003684), (1.95, 0.001506)
+   This straight slice has its maximum 4.09 at rho = 1.093. The true pass is lower, because the shape adjusts on the way:
+The valley floor (volume / volume at the minimum, V / vacuum energy), every other metric field at its best value:
+   (0.67, 5.037), (0.705, 3.772), (0.741, 2.825), (0.779, 2.136), (0.819, 1.651), (0.861, 1.328), (0.905, 1.131), (0.951, 1.029), (1, 1), (1.051, 1.023), (1.105, 1.083), (1.162, 1.168), (1.221, 1.266), (1.284, 1.371), (1.35, 1.476), (1.419, 1.576), (1.492, 1.67), (1.649, 1.827), (1.822, 1.936), (2.014, 1.996), (2.226, 2.011), (2.46, 1.987), (2.718, 1.93), (3.004, 1.848), (3.32, 1.748), (3.669, 1.635), (4.055, 1.516), (4.482, 1.393), (4.953, 1.271)
+   pass at volume ratio 2.19, V = 2.01. V falls to 0 at infinite volume and stays positive.
+   Use the valley floor for the canyon, and the straight slice for the +, -, + curves. Do not mix them in one plot.
+Canyon wall: V rises by 1.226e6 (1 - a/l_B)^2 in units of the vacuum energy, so a 1 percent mismatch costs about 123.
+The wall field amplitude b: V(b) in units of the vacuum energy: (-0.35, 1.996), (-0.28, 1.637), (-0.21, 1.358), (-0.14, 1.159), (-0.07, 1.04), (0, 1), (0.07, 1.04), (0.14, 1.159), (0.21, 1.358), (0.28, 1.637), (0.35, 1.996)
+Shortest closed path: 187 l_11. X/Y = 203.
+Near an OM5 plane the metric function is K = 1 - pi (l_11/r)^3: it dips by 0.92 percent at r = 7 l_11 and 0.077 percent at r = 16 l_11.
+
+===== THE LOOK =====
+
+The film must be visually stunning. Treat every frame as a picture that a person would stop to look at.
+
+- Fill the frame. The main subject takes at least half the frame height. No frame is mostly empty black. If the subject is small, move the camera close or build the world around it.
+- A world, not a void: a deep star field with parallax, a faint violet-to-teal haze with a warm edge, a dark reflective floor where it helps. The background is never flat black.
+- One colour for each energy in the whole film: curvature amber, OM5 tension violet, OM5 flux cyan, Casimir energy electric blue, the E8 wall coral, the other fluxes mint. The leftover vacuum energy is always white-gold, and nothing else is white-gold. Positive energy goes up, negative energy goes down.
+- Thick, luminous geometry: tubes with glow, shaded translucent surfaces with bright rims, light pools. No hairlines.
+- Depth in every shot: something near the camera, the subject, a far layer.
+- A camera that flies: push in on a discovery, pull back and rise for a reveal, orbit a finished structure. The white-gold ember (the leftover) is carried across every act boundary from act 3 on.
+- Formulas large, in full LaTeX, on a dark glass plate with a thin bright edge. Colour the symbols like their objects. Write them term by term in step with the picture.
+- One short plain-language caption at the bottom. No overlapping text. Everything inside the frame with a margin.
+- Something moves in every second. Prefer fewer, larger, richer objects. Build heavy objects once and move the camera.
+
+Set pieces (use these or beat them):
+
+- A lattice of small glowing seven-dimensional shapes, one at each point of a dark plane of space, all breathing together; when the landscape slopes away they swell and thin out.
+- The twist: a real torus carried around a ring; its grid of lines shears by four cells and closes up again. Then the shape opens to show two very long directions and five short ones.
+- The four OM5 planes as violet sheets that pull the towers down.
+- The perfect square: the amber and cyan towers are the squares of two lengths a and l_B, the violet tower is the double product. The two lengths slide into each other; the square of their difference shrinks to an ember.
+- The double zoom: the camera dives into the ember, the scale bar changes from 1000 to 1, and a second set of towers appears inside it. Later it dives again, from 1 to 0.001.
+- Casimir: closed loops of light winding around the short directions, short loops bright and long loops dim, as 1/|b|^11.
+- The window: a dial that runs from below 0.25 to above 0.2552. Below it the floor of the well sinks under zero; above it the well vanishes; at 0.2507 there is a well with a positive floor. Morph the real curve as the dial turns.
+- The canyon: one large 3D surface with steep glowing walls and a shallow basin on its floor, the pass, and the long descent into the distance. The camera flies along the floor. The white-gold ball rests in the basin. State on screen that the walls are drawn far less steep than they are.
+- The end: the canyon from high above, the result on a great plate, then the status plate, held long enough to read.
+
+[31,264 characters of the paper's introduction followed here in the run. The paper's arXiv licence does not clearly allow reposting, so this copy leaves them out. SHA-256 of the whole prompt: 77c72c1de4eadea9350c89d8e356bdc54158259cba99a8db543c2133610abc31]

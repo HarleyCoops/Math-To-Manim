@@ -1,0 +1,1077 @@
+{
+  "scene_name": "FrontierDeSitterJourney",
+  "scene_class": "ThreeDScene",
+  "palette": {
+    "background": "#07080f",
+    "text": "#e6ebf2",
+    "house_default_overridden": "The house palette (background #0c0c0b, text #faf9f5) is overridden by the user's art direction, as charter rule 6 allows. The background is deep navy-black #07080f and is never left flat: every act carries bg_stars_far, bg_stars_near and bg_haze.",
+    "secondary_gray": "#aeb6c2",
+    "haze": {
+      "violet": "#5b3fa8",
+      "teal": "#1f7f86",
+      "warm_edge": "#c97a4a",
+      "opacity": "0.05 to 0.10 each, large soft blobs"
+    },
+    "plate": {
+      "fill": "#0b0e18 at opacity 0.82",
+      "edge": "#cfd8e6, stroke 1.5, opacity 0.7"
+    },
+    "color_identity": {
+      "curvature / a / R / Latin A / twist integer 4 / amber tower / one canyon wall": "#f5a623 amber",
+      "OM5 tension / 2 sqrt(AB) term / 2 a l_B / violet sheets, tower and rectangles": "#9b6dff violet (never used for anything positive)",
+      "OM5 flux / l_B / q / Latin B / cyan tower / other canyon wall": "#3fd8e8 cyan",
+      "Casimir / rho_Cas / |b_j| / V_Cas / loops / unit stick": "#2f7bff electric blue",
+      "E8 wall / V_wall": "#ff6f59 coral",
+      "other fluxes V_1, V_2, V_3": "#7fe3b0 mint",
+      "leftover / ember / ball / Lambda / V_rem": "#fff1c2 white-gold (nothing else is white-gold: no text, no axis, no highlight)",
+      "calligraphic A": "#f48fb1 rose",
+      "calligraphic B": "#c5e063 lime",
+      "calligraphic C": "#a9c4e8 ice",
+      "breathing rho (act 5)": "#9fb3c8 pale steel (never electric blue)",
+      "L, x, y, t, X, Y, U, V, F, W, Z, H_4, captions, plates": "#e6ebf2 cool off-white",
+      "M_4, l_11, normalisations, prefactors, shears, three flat angles, the act 1 ball": "#aeb6c2 gray",
+      "illustration / off-window curves / part of a curve below zero": "#8a6f72 dull red-gray"
+    },
+    "rules": "One colour for each energy in the whole film. Positive energy goes up (+z), negative goes down (-z). Latin A, B (amber, cyan) and calligraphic A, B, C (rose, lime, ice) never share a colour."
+  },
+  "objects": [
+    {
+      "id": "consts",
+      "kind": "Constants (module-level Python, repeated in every act file that needs them)",
+      "spec": "Type ONLY these and compute everything else. LENGTHS = dict(X=1.68236e6, Y=8276.37, U=185.307, V=122.617, F=1243.52, W=93.2368, Z=196.492) in l_11. q = (2*pi)**3. a = 4*F/(X*Y). lB = 8*q/(U*V*F*Z). RATIO = a/lB (displays as 0.99946). XY = X/Y (displays as 203). TIER1 = dict(curv=1236, tens=-2473.4, flux=1237.4). TIER2 = dict(wall=0.33547, V2=0.33549, V3=0.32922, shear=0.00045144, V1=1.8544e-05, cas=-1, rem=0.00035801, net=0.0010093), all in units of |Casimir|, 'computed for this film'. REM_OVER_CURV = TIER2['rem']/TIER1['curv'] (2.9e-7). NET_OVER_CURV = TIER2['net']/TIER1['curv'] (8e-7). Fixed-shape functions with m = sqrt(REM_OVER_CURV), r = 1/(1-m): curv(x)=x**-9, tens(x)=-2*r*x**-12, flux(x)=r*r*x**-15. calA, calB, calC = 333.1789, 658.3576, 326.1787 (vacuum-energy units); Vslice(rho, C=calC) = calA*rho**-18 - calB*rho**-21 + C*rho**-24; RHO_MAX = (8*calC/(6*calA))**(1/3) (1.093); Vslice(RHO_MAX) (4.09); WINDOW = (1/4, 49/192); MODEL_R = calA*calC/calB**2 (0.2507). FLOOR_TABLE = the 29 (volume ratio, V) pairs of the dossier entry 'valley_floor_table', typed exactly; Vfloor(s) = numpy.interp(s, log(ratios), values) with s = ln(volume ratio). PASS_RATIO = 2.19, PASS_RISE = 1.02 (the paper's numbers). WALL = 1.226e6; ONE_PCT = WALL*0.01**2 (about 123). HESS = [16.3, 109, 853, 2050, 2700, 5920, 7440, 2.40e6, 2.45e6, 2.51e6, 2.21e7]. SHORTEST = 187; bright(b) = (SHORTEST/b)**11. PPM_EST, PPM_OK = 279, 405; half-widths PPM*1e-6/TIER2['net'] (0.28 and 0.40 vacuum energies). V_OVER_M4 = 7.02e-35; H = sqrt(V_OVER_M4/3) (4.84e-18). Every number that appears on screen is formatted from these. Do not type a derived decimal."
+    },
+    {
+      "id": "bg_stars_far",
+      "kind": "VGroup of Dot (fixed in frame)",
+      "spec": "About 90 dots, radius 0.012 to 0.03, off-white at opacity 0.25 to 0.6, seeded random over a 16 x 9.5 area, behind everything. An updater drifts the layer at 0.02 units/s and wraps it. Present in every act from the first frame."
+    },
+    {
+      "id": "bg_stars_near",
+      "kind": "VGroup of Dot (fixed in frame)",
+      "spec": "About 35 dots, radius 0.03 to 0.05, opacity 0.5 to 0.85, a few tinted teal or warm. Drifts at 0.07 units/s for parallax, and gets an extra shift opposite to each camera move (0.5 to 1.5 units) so that depth is felt. Present in every act."
+    },
+    {
+      "id": "bg_haze",
+      "kind": "VGroup of blurred Ellipse (fixed in frame)",
+      "spec": "Three or four very large ellipses, stroke 0, fill opacity 0.05 to 0.10: violet #5b3fa8 upper left, teal #1f7f86 lower right, a thin warm band #c97a4a along one edge. Each is built as 3 nested copies of falling opacity for a soft edge. It breathes slowly (scale 1 to 1.04, period 6 s). Present in every act, behind the stars' near layer."
+    },
+    {
+      "id": "headline",
+      "kind": "Text (fixed in frame)",
+      "spec": "Full-screen plain statement, font_size 64 to 84 as the beat says, colour #e6ebf2, weight bold, at most 3 lines, max width 12 units, centred. Write, hold, fade. While it is up no caption and no card is visible."
+    },
+    {
+      "id": "caption",
+      "kind": "Text (fixed in frame)",
+      "spec": "One line lower third, italic, font_size 30 (28 if longer than 60 characters), colour #e6ebf2, centred at frame y = -3.45, on a faint dark strip (#07080f at opacity 0.55), max width 13 units. A new caption REPLACES the old one (FadeOut and FadeIn 0.3 s). Never two captions."
+    },
+    {
+      "id": "card_plate",
+      "kind": "VGroup (fixed in frame)",
+      "spec": "Dark glass plate for card formulas over 3D set pieces: RoundedRectangle with corner radius 0.15, fill #0b0e18 at opacity 0.82, edge #cfd8e6 with stroke 1.5, and a second edge copy with stroke 5 at opacity 0.12 as glow. Top of frame, centred at y = +3.0, padded 0.35 around its MathTex (formula height 0.9 to 1.2, font_size about 44). A new card replaces the old one."
+    },
+    {
+      "id": "scale_bar",
+      "kind": "VGroup (fixed in frame; acts 3, 4, 5, 8)",
+      "spec": "Right edge at frame x = +6.2: a vertical off-white bar 2.4 units tall with end ticks; above it a number (Text, font_size 30) that reads 1000, 1 or 0.001 and counts through the stops given in the beat (swap the Text at each stop, in step with the camera); below it the small line '1 = the Casimir energy' (font_size 18, gray). Beside the bar stands an electric blue #2f7bff unit stick whose height is (2.4 / current bar value) units, clamped: a speck at 1000, the full bar at 1, out of the top of the frame at 0.001."
+    },
+    {
+      "id": "ember",
+      "kind": "VGroup of Dot/Sphere glow (world space; acts 3 to 8)",
+      "spec": "The leftover. White-gold #fff1c2 core of radius 0.05 plus two glow shells (radius 0.12 at opacity 0.35, radius 0.26 at opacity 0.12), with a slow pulse (scale 1 to 1.15, period 1.4 s). It always faces the camera (build it from spheres, or re-orient flat discs with an updater). It is the ONLY white-gold object. In acts 4 to 8 it sits at the station centre (0, 0, 0.05) on the first frame, and from act 3 on it is back there on the last frame, so the automatic flight carries it across. In acts 6 and 7 it is 'the ball' (core radius 0.16)."
+    },
+    {
+      "id": "a1_floor",
+      "kind": "Rectangle + grid (world, z = 0)",
+      "spec": "Dark reflective plane 16 x 11, fill #0a0d18 at opacity 0.9, with a faint teal grid (lines every 1.9 units, stroke 1, opacity 0.18) and a soft light pool under the centre. The lattice sits on it. The whole group (floor + lattice) can rotate 8 degrees about the y axis through the station centre."
+    },
+    {
+      "id": "a1_lattice",
+      "kind": "VGroup of ParametricFunction (35 shapes)",
+      "spec": "7 columns x 5 rows, spacing 1.9, centred on the station, each hovering at z = 0.45. Each shape is a (2,3) torus-knot curve (major radius 0.36, minor radius 0.15), drawn as a thick stroke (width 5, pale steel #9fb3c8) plus a glow copy (width 12, opacity 0.2). Curves, not Surfaces, to keep the render light. One ValueTracker 'breath' drives the scale of all of them, 0.92 to 1.08 with period 1.6 s; a second tracker 'run' (0 to 1) drives the runaway scale 1.0 to 2.3 and opacity 1.0 to 0.25. Schematic. No white-gold."
+    },
+    {
+      "id": "a1_dial",
+      "kind": "VGroup (Arc + Line needle)",
+      "spec": "A thin arc gauge (radius 0.45, 240 degrees, off-white with stroke 3) standing upright beside the centre shape at (0.9, 0, 0.9). The needle follows the breath tracker; during the runaway it turns upward without stopping (it follows the run tracker past the end stop, 2 full turns). No number on it."
+    },
+    {
+      "id": "a1_curve",
+      "kind": "ParametricFunction (thick stroke with glow)",
+      "spec": "Schematic landscape curve standing in the x-z plane at y = +2.2, x from -5 to 5. Form 1 (slope): z = 0.8 + 2.4*exp(-0.5*(x+5)). Form 2 (well): a smooth function chosen in the file with a dip floor at x = -0.5, z = 1.3, a barrier at about x = 1.4, z = 2.0, then falling toward z = 0.7 at x = 5; for x < -2 it rises steeply to 3.4. Stroke 7, off-white, glow copy of width 16 at opacity 0.18. Morph with Transform between two curves that have the same number of points."
+    },
+    {
+      "id": "a1_zero_plane",
+      "kind": "Rectangle (thin strip)",
+      "spec": "Translucent teal #1f7f86 strip (opacity 0.45, with a bright rim) at z = 0.6 along the curve: 10 long in x, 0.5 deep in y, at y = 2.2. It marks zero energy."
+    },
+    {
+      "id": "a1_ball",
+      "kind": "Sphere",
+      "spec": "Radius 0.16, gray #aeb6c2 (NOT white-gold), low resolution (8, 8). It rides on a1_curve at a tracked x: it starts at x = -4.6 on the slope, rolls to x = +4.6 in the runaway, and returns to x = -0.5 in the dip."
+    },
+    {
+      "id": "a1_gap_bracket",
+      "kind": "VGroup of Line",
+      "spec": "A short vertical bracket at x = -0.5, y = 2.2, from z = 0.6 (zero plane) to z = 1.3 (dip floor), off-white with stroke 3 and end ticks. No text."
+    },
+    {
+      "id": "a2_ring",
+      "kind": "Circle (world, z = 0)",
+      "spec": "The x circle: radius 3.6 in the floor plane, teal with stroke 4 at opacity 0.5, glow copy, centred on the station."
+    },
+    {
+      "id": "a2_torus",
+      "kind": "Surface + VGroup of ParametricFunction",
+      "spec": "The (y, t) torus, major radius 0.95, minor radius 0.42. Its centre is at ring angle 2*pi*x on a2_ring, lifted to z = 0.6, with its axis along the ring tangent. Body: a Surface of resolution (20, 10), deep teal #124a52 at opacity 0.45, with a bright rim stroke. Grid, redrawn from ValueTracker x (always_redraw or become): 8 circles of constant y (y = major angle / 2pi), off-white with stroke 2.5; 6 lines of the family t = t0 + 4*x*y (t = tube angle / 2pi, t0 = k/6), off-white with stroke 3. This IS the gluing formula. At x = 1 each line winds exactly four whole turns around the tube and closes on itself. One of the six lines is the highlighted line (amber #f5a623, stroke 5, glow) with a small tracer dot. Before the grid appears, two running lights trace the two circles for 0.8 s."
+    },
+    {
+      "id": "a2_ghost",
+      "kind": "VGroup",
+      "spec": "A faint copy (opacity 0.18) of the torus with its UNSHEARED grid, left at ring angle 0 for comparison."
+    },
+    {
+      "id": "a2_count",
+      "kind": "VGroup of Text",
+      "spec": "Numerals 1, 2, 3, 4 (amber, font_size 30) that appear one after another beside the travelling torus as x passes 0.25, 0.5, 0.75 and 1. At x = k/4 the highlighted line has slipped by exactly k whole cells (one cell = one full period of t) and closes. Each numeral always faces the camera."
+    },
+    {
+      "id": "a2_card_gluing",
+      "kind": "MathTex on card_plate (fixed in frame)",
+      "spec": "F2a_nil_gluing. latex_parts: [\"(x,y,t)\", \"\\\\sim\", \"(x+1,\", \"\\\\,y,\", \"\\\\,t-\", \"4\", \"y)\"]. Part 5 (the 4) is amber #f5a623, the rest off-white. An amber glow copy of part 5 pulses at each count."
+    },
+    {
+      "id": "a2_saddle",
+      "kind": "Surface",
+      "spec": "Amber #f5a623 translucent saddle patch z = 0.25*(u*u - v*v), u and v in [-1, 1] (2 x 2 units), opacity 0.55, bright rim, resolution (12, 12). It lifts off the torus and rises to z = 1.8 above the ring centre. The icon of negative curvature."
+    },
+    {
+      "id": "a2_card_curv",
+      "kind": "MathTex on card_plate (fixed in frame)",
+      "spec": "F2b_curvature. latex_parts: [\"R\", \"=\", \"-\\\\tfrac12\", \"a^2\"]. Parts 0 and 3 are amber, parts 1 and 2 off-white. It replaces a2_card_gluing on the same plate."
+    },
+    {
+      "id": "a2_bars",
+      "kind": "VGroup of 7 thick bars + labels (world, z = 0.1)",
+      "spec": "Seven rounded bars (thickness 0.32, glow copy) parallel to the x axis with their left ends at x = -5.5, stacked at y = +2.4, +1.6, +0.8, 0, -0.8, -1.6, -2.4 in the order X, Y, U, V, F, W, Z. Length = 1.6*log10(length in l_11) from consts (X 9.96, Y 6.27, U 3.63, V 3.34, F 4.95, W 3.15, Z 3.67 units). X and Y are bright off-white; the five short ones are pale steel. Each carries a small label at its left end, inside the bar's row (font_size 22): the letter and the rounded length formatted from the constant ('X 1.68 million', 'Y 8276', 'U 185', 'V 123', 'F 1244', 'W 93', 'Z 196'). Linear mode for the true-scale gesture: the X bar is 14 units long and the Y bar is 14/XY = 0.069 units, a bright tick."
+    },
+    {
+      "id": "a2_ruler",
+      "kind": "VGroup (Line ticks + Text)",
+      "spec": "A small ruler under the stack at y = -3.0 with decade ticks every 1.6 units and the words 'log scale' (font_size 20, gray)."
+    },
+    {
+      "id": "a2_sheets",
+      "kind": "VGroup of 4 Surface",
+      "spec": "Four small violet #9b6dff torus-sheets (major radius 0.38, minor radius 0.13, opacity 0.5, bright rim, resolution (14, 6)) standing across the F bar at x = -4.6, -3.6, -2.6, -1.6, y = -0.8, z = 0.45. One small Text label 'OM5 planes: negative tension' (font_size 20, violet) for the group. Schematic."
+    },
+    {
+      "id": "a2_wall",
+      "kind": "Prism/Rectangle + Lines",
+      "spec": "Coral #ff6f59 slab at the right end of the W bar (x = -2.35, y = -1.6): 0.12 thick, 0.7 wide in y, 1.2 high, opacity 0.6, bright rim, with 5 faint coral field lines across its face. Small label 'E8 wall' (font_size 20, coral)."
+    },
+    {
+      "id": "a2_fieldlines",
+      "kind": "VGroup of ParametricFunction",
+      "spec": "Five cyan #3fd8e8 arcs (stroke 3, glow) threading over the U, V, F, Z bars, with a slow flowing dash animation: 'field lines threading the shape'."
+    },
+    {
+      "id": "a3_deck",
+      "kind": "Rectangle (world, z = 0)",
+      "spec": "Translucent reflective deck 12 x 6, fill #0a0d18 at opacity 0.55, bright thin rim, so that the hanging violet tower is seen through it."
+    },
+    {
+      "id": "a3_towers",
+      "kind": "VGroup of 3 Prism + labels",
+      "spec": "Square prisms 1.3 wide at (-3, -0.5), (0, -0.5), (+3, -0.5): amber curvature, violet tension, cyan flux. Height = value*(2.9/1236), driven by a ValueTracker x = L/L_0 through consts curv(x), tens(x), flux(x) times 2.9. At x = 1 the amber one is +2.9, the cyan one +2.903 and the violet one -5.80 (hanging below the deck). Fill opacity 0.75, bright edges, a glow copy, a light pool on the deck. Value labels formatted from TIER1 ('+1236', '-2473.4', '+1237.4', font_size 24, in tower colours) are fixed to the tower tops and bottom and face the camera. Word labels under the footprints: 'curvature', 'OM5 tension', 'OM5 flux' (font_size 20)."
+    },
+    {
+      "id": "a3_sheets",
+      "kind": "VGroup of 4 Rectangle + Lines",
+      "spec": "Four violet translucent sheets (1.6 x 1.0, opacity 0.4, bright rims) below the deck at z = -6.3 around the foot of the violet tower, with thin violet tendrils up to the tower: they pull it down."
+    },
+    {
+      "id": "a3_knob",
+      "kind": "VGroup (Sphere + 2 curves + Text)",
+      "spec": "A bright violet sphere of radius 0.14 on the nearest sheet with the label 'charge' (font_size 22). Two luminous cords (thick strokes, pulsing): one to the cyan tower, one to the violet tower. Knob tracker k: the cyan height scales as k*k and the violet depth as k."
+    },
+    {
+      "id": "a3_floor_plate",
+      "kind": "RoundedRectangle (world, z = 0.01)",
+      "spec": "Dark glass floor plate under a3_formula: 11.8 x 1.7 at (0, 2.7, 0.01), fill #0b0e18 at opacity 0.85, thin bright edge."
+    },
+    {
+      "id": "a3_formula",
+      "kind": "MathTex (WORLD space, z = 0.02; zoomed)",
+      "spec": "F3b_first_balance. latex_parts: [\"\\\\frac{A}{L^9}\", \"-\", \"\\\\frac{2\\\\sqrt{AB}}{L^{12}}\", \"+\", \"\\\\frac{B}{L^{15}}\", \"=\", \"\\\\frac{1}{L^7}\", \"\\\\left(\\\\frac{\\\\sqrt A}{L}-\\\\frac{\\\\sqrt B}{L^4}\\\\right)^2\"]. Centred at (0, 2.7, 0.02), width 11 units. Part 0 amber, part 2 violet, part 4 cyan, part 6 gray, parts 1, 3, 5 and 7 off-white. Never fixed in frame."
+    },
+    {
+      "id": "a3_square",
+      "kind": "VGroup of Square/Rectangle (world)",
+      "spec": "The completed square, centred at (0, -0.7), outer side S = 3.6. Outer cyan square of side l_B = S (fill opacity 0.35 at z = 0.02). Amber square of side a = ratio*S from the same lower-left corner (opacity 0.5 at z = 0.04). Two violet rectangles a x l_B (one horizontal, one vertical, from the same corner), drawn as sunken pits at z = -0.3 with opacity 0.45. The uncovered corner square of side (l_B - a) at the upper right (off-white outline; this is what becomes the ember). All sizes follow one ValueTracker 'ratio' (0.8, then consts RATIO). Bright rims. The true model has l_B slightly larger than a, so the outer square is the cyan one."
+    },
+    {
+      "id": "a3_rods",
+      "kind": "VGroup of 2 bars",
+      "spec": "Two thick rods below the square at y = -2.75 and y = -2.95, with their left ends at the square's left edge: cyan of length S (l_B) and amber of length ratio*S (a). Small glyph labels 'a' and '\\\\ell_B' at their left ends."
+    },
+    {
+      "id": "a3_tiles",
+      "kind": "VGroup of MathTex (small tile labels)",
+      "spec": "From F3d_binomial_tiles, three separate small labels (font_size 26) laid on the tiles: \"a^2\" amber, \"2\\\\,a\\\\,\\\\ell_B\" violet, \"\\\\ell_B^2\" cyan. Not a plate formula."
+    },
+    {
+      "id": "a3_illus_label",
+      "kind": "Text",
+      "spec": "'illustration' (font_size 22, dull red-gray #8a6f72) at the upper left of the square. It fades as the ratio tracker leaves 0.8."
+    },
+    {
+      "id": "a3_f3c",
+      "kind": "MathTex (WORLD space, z = 0.02)",
+      "spec": "F3c_square_of_difference. latex_parts: [\"\\\\tfrac14\", \"(\", \"a\", \"-\", \"\\\\ell_B\", \")^2\"]. Part 0 gray, part 2 amber, part 4 cyan, the rest off-white. It appears by ReplacementTransform from a3_formula part 7, at the same place and height."
+    },
+    {
+      "id": "a3_tag",
+      "kind": "Text",
+      "spec": "A value tag beside the ember at (1.9, 0.0), font_size 22, off-white: f'{REM_OVER_CURV:.1e} of the curvature energy', rendered as '2.9 x 10^-7 of the curvature energy'. Built from the constants."
+    },
+    {
+      "id": "a4_f3c",
+      "kind": "MathTex (WORLD space, z = 0.02; target of the big zoom)",
+      "spec": "F3c_square_of_difference shown again. latex_parts: [\"\\\\tfrac14\", \"(\", \"a\", \"-\", \"\\\\ell_B\", \")^2\"]. Width 7 units, shifted so that part 3 (the minus sign) is exactly at the station centre. Parts 0, 1, 2, 4 and 5 at opacity 0.3 in their colours (gray, off-white, amber, cyan, off-white). Part 3 is off-white with a white-gold glow layer (stroke copies of width 8 and 14, #fff1c2, opacity 0.3 and 0.12): the ember's seat. On a dark glass floor plate with a thin edge."
+    },
+    {
+      "id": "a4_slabs",
+      "kind": "VGroup of 3 Rectangle",
+      "spec": "The first-tier towers shown again as walls of colour: tall dim slabs (opacity 0.3, bright rims), amber at x = -6, violet at y = +5, cyan at x = +6, each 4 long and standing 3 high. They slide outward and leave the frame during the dive."
+    },
+    {
+      "id": "a4_deck",
+      "kind": "Circle (world, z = 0)",
+      "spec": "Round dark glass deck of radius 3.2 at the station centre, fill #0a0d18 at opacity 0.6 (translucent so that the hanging tower is seen), bright rim, light pools under the towers."
+    },
+    {
+      "id": "a4_towers",
+      "kind": "VGroup of 4 Prism + labels",
+      "spec": "Second tier, height = value*3.0 from TIER2, each 0.9 wide: coral wall at (-2.1, 0), +1.006; mint flux 2 at (-0.7, 0), +1.006; mint flux 3 at (0.7, 0), +0.988; electric blue Casimir at (2.1, 0), -3.0 (hanging below the deck; its height is a tracker so that it can be re-grown). Fill opacity 0.75, bright edges, glow. Labels formatted from the constants and facing the camera: '+0.3355 wall', '+0.3355 flux 2', '+0.3292 flux 3', '-1 Casimir' (font_size 22). Built at full size and revealed by opacity."
+    },
+    {
+      "id": "a4_glints",
+      "kind": "VGroup",
+      "spec": "True-height slivers on the deck: a white-gold one at (0, -1.4) with height TIER2['rem']*3.0 (about 0.001 units, so drawn as a flat glint with a small white-gold glow) and the label '0.00036 remainder'; a gray one at (0.5, -1.4) with height TIER2['shear']*3.0 and the label '0.0005 shears, 0.00002 flux 1'. Labels have font_size 18 and are formatted from the constants. During beats 3 to 8 the white-gold glint is what the ember has become."
+    },
+    {
+      "id": "a4_wave_loop",
+      "kind": "VGroup of ParametricFunction",
+      "spec": "One closed path: a circle of radius 1.3 standing upright (in the x-z plane), centred at (0, 1.6, 1.6), thin electric blue. On it two radial-displacement waves: a boson wave (off-white, exactly 2 periods around, closes on itself) and a fermion wave (pale steel #9fb3c8, 2.5 periods, arrives with the opposite sign), with a bright flip marker (a small ring) at the seam."
+    },
+    {
+      "id": "a4_card_cas",
+      "kind": "MathTex on card_plate (fixed in frame)",
+      "spec": "F4a_casimir_sum. latex_parts: [\"\\\\rho_{\\\\rm Cas}\", \"=\", \"-\", \"\\\\frac{256\\\\,\\\\Gamma(11/2)}{2\\\\pi^{11/2}}\", \"\\\\sum_{j\\\\in(\\\\mathbb Z+1/2)^5}\", \"\\\\frac{1}{|b_j|^{11}}\"]. Parts 0, 2, 4 and 5 electric blue, part 3 gray, part 1 off-white. Written in two stages (parts 0 to 3, then 4 and 5). A small second line inside the plate (font_size 18, gray): 'loops: schematic, lengths chosen as multiples of 187'."
+    },
+    {
+      "id": "a4_posts",
+      "kind": "VGroup of 5 bars",
+      "spec": "The five short directions U, V, F, W, Z as dim pale steel posts (0.18 thick, 1.6 tall) at y = +2.6, x = -2.4, -1.2, 0, 1.2, 2.4, with small letter labels."
+    },
+    {
+      "id": "a4_loops",
+      "kind": "VGroup of 5 ParametricFunction",
+      "spec": "Five closed loops of electric blue light, one around each post, with lengths b = 187*(1, 1.1, 1.3, 1.6, 2), drawn as ellipses of growing size. Stroke width = 9*bright(b) and opacity = bright(b), with bright(b) = (187/b)**11 computed (1, 0.35, 0.056, 0.0057, 0.00049), at TRUE brightness; minimum stroke 0.6 so that the ghost is a hairline. The shortest has a strong glow and the label '187 Planck lengths'; the longest has the label '1/2048', formatted from 2**11. Labels font_size 20."
+    },
+    {
+      "id": "a5_bars",
+      "kind": "VGroup of 7 bars (world, top-down)",
+      "spec": "The seven bars on the log ruler (length 1.6*log10(length), left ends at x = -5.5), stacked at y = +0.5 down to -2.8 in steps of 0.55 in the order X, Y, U, V, F, W, Z, thickness 0.26, with letter labels. Tracker rho: X and Y multiply by rho**2.5 and the five short ones by rho; on the log ruler this is an extension of 1.6*log10(factor), drawn 6 times larger with the small label 'change exaggerated x6' (font_size 18, gray)."
+    },
+    {
+      "id": "a5_rods",
+      "kind": "VGroup of 2 bars",
+      "spec": "Amber rod a (to the left) and cyan rod l_B (to the right) at y = +1.5, meeting end to end at x = 0, each of length 3.0*rho**-4. They shrink together and stay matched at the junction, where the ember sits."
+    },
+    {
+      "id": "a5_f5a",
+      "kind": "MathTex (WORLD space, z = 0.02) on a glass floor plate",
+      "spec": "F5a_breathing. latex_parts: [\"(X,Y)\", \"\\\\propto\", \"\\\\rho^{5/2}\", \",\\\\quad\", \"(U,V,F,W,Z)\", \"\\\\propto\", \"\\\\rho\"]. Centred at (0, 2.9), width 8. Parts 2 and 6 pale steel #9fb3c8, the rest off-white."
+    },
+    {
+      "id": "a5_plot",
+      "kind": "VGroup (rail + ticks + back wall)",
+      "spec": "The plot stands in the x-z plane at y = 0. Map: x = -5.5 + 11*(rho - 0.94)/0.51 for rho in [0.94, 1.45] (rho = 1 at x = -4.21, RHO_MAX at x = -2.20). Zero line: a glowing teal rail at z = 0 from x = -5.5 to 5.5. A faint translucent back wall (11 x 9, opacity 0.08) at y = +0.05. Ticks at rho = 1.0, 1.1, 1.2, 1.3, 1.4 with small numbers, and a small axis word 'rho: size, larger to the right' (font_size 18). A reflective floor rectangle 12 x 5 at z = -4.6 is optional. Term scale s_term = 3.0/calB units per vacuum energy; sum scale s_sum = 0.75."
+    },
+    {
+      "id": "a5_termA",
+      "kind": "ParametricFunction (thick stroke with glow)",
+      "spec": "calA*rho**-18 * s_term, rose #f48fb1, stroke 7, glow copy, clipped at z = 4.4 (it leaves the frame at small rho, with a fading end). Under its right end an ingredient strip (three small chips: white-gold sliver, coral, gray hair) with the tiny words 'remainder + wall' (font_size 18). The white-gold chip is the ember's own colour and stands for the remainder."
+    },
+    {
+      "id": "a5_termB",
+      "kind": "ParametricFunction",
+      "spec": "-calB*rho**-21 * s_term, lime #c5e063, stroke 7, glow, below the rail, clipped at z = -4.4. Ingredient strip: an electric blue chip partly covered by a mint chip, with the words 'Casimir - fluxes 1, 2'."
+    },
+    {
+      "id": "a5_termC",
+      "kind": "ParametricFunction",
+      "spec": "calC*rho**-24 * s_term, ice #a9c4e8, stroke 7, glow, clipped at z = 4.4. Ingredient strip: a mint chip, with the words 'flux 3: both long directions'."
+    },
+    {
+      "id": "a5_card_f5b",
+      "kind": "MathTex on card_plate (fixed in frame)",
+      "spec": "F5b_second_balance. latex_parts: [\"\\\\frac{V}{M_4^2}\", \"=\", \"\\\\frac{\\\\mathcal A}{\\\\rho^{18}}\", \"-\", \"\\\\frac{\\\\mathcal B}{\\\\rho^{21}}\", \"+\", \"\\\\frac{\\\\mathcal C}{\\\\rho^{24}}\"]. The left side is kept exactly as given; no number is ever attached to it. Part 2 rose, part 4 lime, part 6 ice (whole terms; rho glyphs pale steel only if their submobject indices are verified). Parts 0, 1, 3 and 5 off-white. Written term by term over three beats."
+    },
+    {
+      "id": "a5_sum",
+      "kind": "ParametricFunction (always_redraw from the dial tracker r)",
+      "spec": "Vslice(rho, C = r*calB**2/calA) * s_sum, clipped to z in [-3, 4]. A thick off-white tube (stroke 9, glow copy) at y = -0.05, in front of the terms. The part below z = 0 is drawn in dull red-gray #8a6f72 (split the curve at its zero crossings). At r = MODEL_R it is the paper's straight slice: minimum 1 at rho = 1 (z = 0.75), maximum Vslice(RHO_MAX) at RHO_MAX (z = 3.07). Small layer label 'sum magnified x N' with N = round(s_sum/s_term) computed (about 165), font_size 20."
+    },
+    {
+      "id": "a5_marks",
+      "kind": "VGroup",
+      "spec": "A label at the maximum formatted from Vslice(RHO_MAX) ('4.09', font_size 22, off-white) with a small dot, and a label at the minimum ('1 = the vacuum energy', font_size 20). The ember sits at (x(rho = 1), -0.1, 0.75) whenever r = MODEL_R."
+    },
+    {
+      "id": "a5_dial",
+      "kind": "VGroup (Arc + ticks + needle + labels; world, on the floor z = 0.02)",
+      "spec": "A dial arc lying on the floor in front of the plot, centred at (0, -2.2), radius 2.4, spanning 140 degrees. The track covers r from 0.247 to 0.258 with detent ticks every 0.001. The window from 1/4 to 49/192 (computed) is lit as a bright off-white arc; outside it the track is dull red-gray. Edge ticks are labelled '0.25' and '0.2552', formatted from WINDOW. A thick off-white needle follows tracker r. Labels that are swapped: 'illustration' (dull red-gray) while r is outside the window; 'the paper's model: 0.2507', formatted from MODEL_R, at home. Label font_size 22. The dial is drawn flat and reads well at phi 72 because it is wide; tilt it up by 35 degrees toward the camera if it is too foreshortened."
+    },
+    {
+      "id": "a5_card_f5c",
+      "kind": "MathTex on card_plate (fixed in frame)",
+      "spec": "F5c_window. latex_parts: [\"\\\\frac14\", \"<\", \"\\\\frac{\\\\mathcal A\\\\mathcal C}{\\\\mathcal B^2}\", \"<\", \"\\\\frac{49}{192}\"]. In part 2 the glyphs are coloured A rose, C ice, B lime (check the glyph order in a test: A, C, bar, B, 2); the rest is off-white. It replaces a5_card_f5b."
+    },
+    {
+      "id": "a6_canyon",
+      "kind": "Surface (built once) + rim curves",
+      "spec": "THE set piece. Parameters s = ln(volume ratio) in [ln 0.67, ln 4.953] and y in [-2.2, 2.2]. x = 5.5*(s - 0.6), so the surface runs from x = -5.5 to +5.5, with the basin (s = 0) at x = -3.3 and the pass (ratio 2.19) at x = 1.0. z = min(0.9*(Vfloor(s) - 1) + 2.8*(y/2.2)**2, 3.4), with Vfloor from FLOOR_TABLE ONLY. The cross profile is a DRAWN, compressed wall; the true wall is WALL*(mismatch)**2. Resolution (44, 16), fill opacity 0.55, checkerboard off. Colour by y: amber #f5a623 for y < 0 blending through a faint electric-blue floor strip (|y| < 0.35) to cyan #3fd8e8 for y > 0; set it per face, or build three strips. Bright rim curves along both top edges and a bright floor line (thick strokes with glow). The last 1.2 units at the large-volume end fade to opacity 0 into the haze, with a small label 'infinite size' (font_size 20) beyond the end at x = 6.2."
+    },
+    {
+      "id": "a6_zero_plane",
+      "kind": "Rectangle",
+      "spec": "A faint teal plane at z = -0.9 (the height of V = 0), 12 x 5, opacity 0.12, with a thin rim and a small label 'zero' (font_size 18)."
+    },
+    {
+      "id": "a6_ball",
+      "kind": "the ember as ball",
+      "spec": "White-gold, core radius 0.16 with glow shells. It rests in the basin at (-3.3, +0.05, 0.16): a hair toward the cyan side, because the true mismatch 1 - RATIO is not zero (drawn offset 0.05). Jitter: amplitude 0.03 along x, never toward the pass. A glow pool on the floor under it."
+    },
+    {
+      "id": "a6_card_f6a",
+      "kind": "MathTex on card_plate (fixed in frame)",
+      "spec": "F6a_canyon_wall. latex_parts: [\"\\\\Delta V\", \"\\\\approx\", \"1.226\\\\times10^{6}\", \"\\\\left(1-\\\\frac{a}{\\\\ell_B}\\\\right)^2\"]. The string of part 2 is BUILT from WALL (mantissa and exponent formatted in the file). In part 3 the glyph a is amber and the glyph l_B is cyan (by verified submobject index); the rest is off-white, part 2 gray. The film's shorthand, not a displayed equation of the paper; a small line in the plate says 'in vacuum energies; computed for this film' (font_size 18)."
+    },
+    {
+      "id": "a6_marker",
+      "kind": "VGroup (Line + arrow tip + Text)",
+      "spec": "The true-height marker for a 1 percent mismatch: a thin amber pillar on the amber wall beside the basin at (-3.3, -1.6), rising from the surface to z = 6 with an arrowhead that leaves the frame. The true height would be 0.9*ONE_PCT units (about 110). Label 'true height: 123 x the floor', with the number formatted from ONE_PCT (font_size 20)."
+    },
+    {
+      "id": "a6_pass_ring",
+      "kind": "VGroup (Circle + Text)",
+      "spec": "A glowing off-white ring of radius 0.3 lying on the floor at the pass (x = 1.0, y = 0, z = 0.9*(Vfloor(ln 2.19) - 1) + 0.03) with the label '2.19 x volume', formatted from PASS_RATIO (font_size 20)."
+    },
+    {
+      "id": "a7_ribs",
+      "kind": "VGroup of 11 ParametricFunction",
+      "spec": "Exactly eleven upward ribs around a hub at the station centre. 14 azimuth slots 2*pi*k/14; the ribs take all slots except k = 4, 9 and 13. Rib i: z = c_i*r*r for r in [0, 3.2], clipped at z = 3.2, with c_i = 0.12*log10(HESS[i]) (16.3 gives the widest, 2.21e7 the steepest). Stroke 6, colour graded from pale steel (soft) to off-white (stiff), glow copies. Built with LaggedStart(lag_ratio 0.12). Labels only on the softest and the stiffest, formatted from HESS: '16.3' and '2.2 x 10^7' (font_size 20). No white-gold."
+    },
+    {
+      "id": "a7_flat_ribs",
+      "kind": "VGroup of 3 Line",
+      "spec": "Three gray #aeb6c2 ribs lying flat on the floor (z = 0.02, length 3.2, stroke 5) at azimuth slots k = 4, 9 and 13. They light up one after another (a flash to off-white and back)."
+    },
+    {
+      "id": "a7_ruler",
+      "kind": "VGroup",
+      "spec": "A small upright log ruler beside the bowl at (3.8, 0): decade ticks 10^1 to 10^7 and the words 'log scale' (font_size 18, gray)."
+    },
+    {
+      "id": "a7_membrane",
+      "kind": "Surface (low resolution) or VGroup of ring curves",
+      "spec": "The hidden space, schematic: a disc of radius 3.2 at z = 0.8 with standing ripples z = 0.8 + 0.10*sin(2*pi*x/lam)*cos(omega*t); the wavelength tracker lam runs from 2.4 down to 0.5. Build it preferably as 9 parallel ripple curves (thick strokes, pale steel, redrawn) and not as a dense Surface. Ripples at x > 2.4 (beyond the gate) are drawn finer and gray at opacity 0.35. Small label 'schematic' (font_size 18)."
+    },
+    {
+      "id": "a7_gate",
+      "kind": "VGroup (Arc arch + MathTex label)",
+      "spec": "A bright off-white arch standing across the membrane at x = +2.4 (height 1.4 above it). Label F7a_ripple_gate, latex_parts: [\"k\", \"\\\\le\", \"0.12\", \"/\\\\ell_{11}\"] (font_size 30; parts 0 to 2 off-white, part 3 gray), facing the camera. A second small label beyond the gate: 'beyond: EFT estimates' (font_size 18, gray)."
+    },
+    {
+      "id": "a7_arrows",
+      "kind": "VGroup",
+      "spec": "On one ripple crest near x = 0: a short push arrow (0.4 long, off-white) with the label 'force: bounded above', and a long thick zigzag spring (1.6 long, pale steel) with the label 'stiffness: bounded below' (font_size 20). They are shown one after the other."
+    },
+    {
+      "id": "a7_curve",
+      "kind": "ParametricFunction (thick stroke with glow) + rail",
+      "spec": "The well curve from FLOOR_TABLE ONLY, standing in the x-z plane at y = 0. x = -5 + 10*(s - ln 0.67)/(ln 4.953 - ln 0.67), so the floor (s = 0) is at x = -3.0. z = 1.4*Vfloor(s), clipped at z = 4.2. Off-white, stroke 8. Zero level: a glowing teal rail at z = 0 with the small label 'zero'. The ball rests at (x = -3.0, z = 1.4 + 0.16)."
+    },
+    {
+      "id": "a7_band",
+      "kind": "Polygon (translucent)",
+      "spec": "A band around a7_curve with vertical half-width 1.4*(PPM_EST*1e-6/TIER2['net']) units (0.39; that is 0.28 vacuum energies, computed), pale steel at opacity 0.22, with soft edge lines. Small label 'schematic band, true width at the floor' (font_size 18)."
+    },
+    {
+      "id": "a7_brackets",
+      "kind": "VGroup of 2 brackets + Text",
+      "spec": "At the floor (x = -3.0), drawn just to the left at x = -3.5 and x = -3.9: an inner bracket of half-height 1.4*0.276, centred at z = 1.4, with the label '279 ppm estimated'; an outer bracket of half-height 1.4*0.401 with the label '405 ppm still positive'. The numbers are formatted from PPM_EST and PPM_OK and the heights are computed; font_size 20, off-white. The lower end of the outer bracket (z about 0.84) stays visibly above the zero rail."
+    },
+    {
+      "id": "a8_canyon",
+      "kind": "Surface (resolution (30, 10)) + rim curves",
+      "spec": "The same functions as a6_canyon at scale 0.6, shifted so that the basin (s = 0) is at the station centre: x = 0.6*5.5*s, y in [-1.3, 1.3], z = 0.6*min(0.9*(Vfloor(s) - 1) + 2.8*(y/1.3)**2, 3.4). Amber and cyan walls, bright rims, opacity 0.5. The ember rests in its basin at (0, 0, 0.1). Small label 'schematic; walls drawn far less steep than they are' (font_size 18), shown only before the plates."
+    },
+    {
+      "id": "a8_rings",
+      "kind": "VGroup of stub prisms",
+      "spec": "Two dim rings of tower stubs (opacity 0.3, bright rims, no white-gold). Outer ring at radius 6: three stubs 0.8 wide and 1.2 tall, amber, violet (sunk to -1.2) and cyan, at azimuths 90, 210 and 330 degrees: the first tier. Inner ring at radius 2.6: four stubs 0.4 wide and 0.5 tall, coral, mint, mint and electric blue (sunk), at azimuths 45, 135, 225 and 315 degrees: the second tier."
+    },
+    {
+      "id": "a8_lattice_points",
+      "kind": "VGroup of Dot (world, z = -0.05)",
+      "spec": "The lattice of act 1 as faint pale steel points: a 9 x 7 grid with spacing 1.8, opacity 0.25, stretching slowly (scale 1 to 1.05 over the act). Schematic."
+    },
+    {
+      "id": "a8_card_result",
+      "kind": "MathTex on a great card_plate (fixed in frame)",
+      "spec": "F8a_result. latex_parts: [\"\\\\Lambda\", \"/M_4^2\", \"\\\\simeq\", \"7\\\\times10^{-35}\", \",\\\\qquad\", \"H_4\", \"/M_4\", \"\\\\simeq\", \"5\\\\times10^{-18}\"]. The strings of parts 3 and 8 are BUILT in the file from V_OVER_M4 and H = sqrt(V_OVER_M4/3), with one-digit mantissas. Part 0 white-gold #fff1c2 (the only white-gold symbol of the film), parts 1 and 6 gray, the rest off-white. Plate 11 wide, centred at frame y = +2.3, formula height about 1.0."
+    },
+    {
+      "id": "a8_plate1",
+      "kind": "VGroup (card_plate + Text lines; fixed in frame)",
+      "spec": "Status plate 1: plate 11.4 wide, centred at frame y = +1.6, text font_size 28, cool off-white #e6ebf2 (never white-gold), left-aligned, line spacing 0.5. The lines, exactly: (1) 'arXiv preprint 2612.30255. No peer review that we know of.' (2) 'Conditional on: matching to the local OM5 solutions,' (3) 'the response of the sources, M-theory EFT power counting.' (4, italic, on its own line, with a gap above) '\"The degree of control is numerical rather than parametric.\"'. It must stay within the frame with a margin of 0.4 and must not cover the ember (which is at frame y of about -1.5)."
+    },
+    {
+      "id": "a8_plate2",
+      "kind": "VGroup (card_plate + Text lines; fixed in frame)",
+      "spec": "Status plate 2, same geometry and style, font_size 26. The lines, exactly: (1) 'Not claimed to be our universe: its vacuum energy is not matched to the observed one.' (2) 'Metastable; the paper computes no lifetime.' (3) 'Constructed by the authors together with an OpenAI model,' (4) 'from ingredients in many earlier papers.' (5) 'This film shows the mechanism and the reported numbers;' (6) 'it does not verify the stability analysis.' Lean is omitted."
+    }
+  ],
+  "acts": [
+    {
+      "act": 1,
+      "title": "At every point of space hides a tiny seven-dimensional shape",
+      "seconds": 22,
+      "set_piece": "A lattice of 35 breathing schematic shapes on a dark reflective plane under an ambient rotation, with a schematic landscape curve above it. One tracker drives the ball on the curve and the swelling and thinning of the shapes; no number from the paper appears.",
+      "beats": [
+        {
+          "b": "1.1",
+          "verb": "HEADLINE",
+          "s": 3.4,
+          "do": "Rest pose (phi 0, theta -90, zoom 1). bg_stars_far, bg_stars_near and bg_haze are on screen from the first frame and drift. Show headline (font_size 66, three lines: 'At every point of space / hides a tiny / seven-dimensional shape'): write 1.0 s, hold 1.6 s, fade 0.8 s. Under the fade, a1_floor fades in at opacity 0.5. Define consts only if needed (this act shows no number).",
+          "target": "headline",
+          "caption": ""
+        },
+        {
+          "b": "1.2",
+          "verb": "TILT_3D",
+          "s": 3.6,
+          "do": "Move the camera to phi 62, theta -70, zoom 1 (run_time 2.4) while a1_lattice builds with LaggedStart(lag_ratio 0.05) on a1_floor and the breath tracker starts (period 1.6 s, it runs for the whole act). FadeIn a1_dial beside the centre shape, its needle following the breath. Shift bg_stars_near 1.0 unit for parallax. When the tilt ends, begin an ambient camera rotation at rate 0.08; it stays on until beat 1.7. Caption on at 0.6 s.",
+          "target": "a1_lattice",
+          "caption": "Schematic: one hidden shape at each point. Its size is a field."
+        },
+        {
+          "b": "1.3",
+          "verb": "SHOW",
+          "s": 2.4,
+          "do": "Create a1_curve in form 1 (the slope) above the back rows at y = +2.2 (run_time 1.6), FadeIn a1_zero_plane at z = 0.6, FadeIn a1_ball at x = -4.6 on the curve. The rotation continues. Replace the caption.",
+          "target": "a1_curve",
+          "caption": "Its energy is a landscape. (schematic)"
+        },
+        {
+          "b": "1.4",
+          "verb": "TRANSFORM",
+          "s": 3.6,
+          "do": "The runaway, on one tracker 'run' from 0 to 1 (run_time 3.0; rate_func ease-in, then linear). a1_ball rolls down a1_curve from x = -4.6 to +4.6. Every shape of a1_lattice swells from scale 1.0 to 2.3 and thins from opacity 1.0 to 0.25. The needle of a1_dial turns upward for 2 full turns without stopping. The group (a1_floor + a1_lattice) tips 8 degrees downhill toward +x. bg_stars_near slides 1.5 units. Replace the caption at the start.",
+          "target": "a1_lattice",
+          "caption": "Most landscapes slope away: the hidden dimensions grow without end."
+        },
+        {
+          "b": "1.5",
+          "verb": "TRANSFORM",
+          "s": 3.4,
+          "do": "Transform a1_curve from form 1 to form 2 (the dip with its floor at x = -0.5, z = 1.3, which is 0.7 above a1_zero_plane), run_time 2.8. In the same play, a1_ball rolls back and settles at x = -0.5, the run tracker returns to 0 (the shapes come back to scale 1 and full opacity and breathe quietly), the floor tips back level and stretches by 3 percent (scale 1.03 about the centre), and the a1_dial needle comes to rest. Then Create a1_gap_bracket between the zero plane and the floor (0.4 s). Replace the caption.",
+          "target": "a1_curve",
+          "caption": "We need a well whose floor is above zero: de Sitter space."
+        },
+        {
+          "b": "1.6",
+          "verb": "BEAT",
+          "s": 1.0,
+          "do": "Hold: the gray ball in the schematic dip, the lattice breathing, the rotation still on. The caption stays. Stop the ambient rotation at the end of the beat.",
+          "target": "a1_ball",
+          "caption": "We need a well whose floor is above zero: de Sitter space."
+        },
+        {
+          "b": "1.7",
+          "verb": "RETURN_2D",
+          "s": 1.4,
+          "do": "Move the camera to the rest pose (phi 0, theta -90, zoom 1, frame_center = station centre) with run_time 1.4. The caption fades during the move. From above the lattice is a breathing grid of lights.",
+          "target": "a1_lattice",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "title": "A torus that twists as it travels",
+      "seconds": 27,
+      "set_piece": "3D set piece 1: a gridded torus carried once around a ring, its grid lines computed as t = t0 + 4xy from the gluing formula, so that after one lap each line has slipped by exactly four whole cells and closes. It then opens into seven bars whose lengths are computed from the seven lengths of the paper.",
+      "beats": [
+        {
+          "b": "2.1",
+          "verb": "HEADLINE",
+          "s": 3.0,
+          "do": "Rest pose. bg_stars_far, bg_stars_near and bg_haze drift. Show headline (font_size 72, one or two lines): write 0.8 s, hold 1.5 s, fade 0.7 s. a2_ring fades in dimly under the fade. Define consts (LENGTHS, XY).",
+          "target": "headline",
+          "caption": ""
+        },
+        {
+          "b": "2.2",
+          "verb": "TILT_3D",
+          "s": 2.6,
+          "do": "Move the camera to phi 62, theta -60, zoom 1 (run_time 2.0). During the move: a2_ring brightens; a2_torus appears plain at ring angle 0 (x = 0) and two running lights trace its two circles for 0.8 s; then its grid fades on, with the amber highlighted line included. card_plate with a2_card_gluing is written at the top (the 4 in amber). Begin an ambient rotation at rate 0.1 when the tilt ends; it stays on until beat 2.8 (its rate changes in 2.5). Caption on.",
+          "target": "a2_torus",
+          "caption": "Schematic of three of the seven dimensions: a torus on a ring."
+        },
+        {
+          "b": "2.3",
+          "verb": "ORBIT",
+          "s": 5.0,
+          "do": "Leave a2_ghost (the unsheared copy, opacity 0.18) at ring angle 0. Animate ValueTracker x from 0 to 1 (run_time 4.4, linear). The a2_torus centre moves to ring angle 2*pi*x and its line family is redrawn as t = t0 + 4*x*y, so the grid shears steadily. As x passes 0.25, 0.5, 0.75 and 1 the amber line flashes and the a2_count numerals 1, 2, 3, 4 appear beside the torus, and the amber glow copy of part 5 of a2_card_gluing pulses each time. At x = 1 the torus is back at the ghost and each line closes after four whole turns: flash the closed amber line. Hold 0.6 s. The ambient rotation at 0.1 continues. Replace the caption at the start.",
+          "target": "a2_card_gluing[5]",
+          "caption": "Go once around: the torus shears by four cells and closes."
+        },
+        {
+          "b": "2.4",
+          "verb": "TRANSFORM",
+          "s": 3.2,
+          "do": "The amber line's glow lifts off the torus and becomes a2_saddle (ReplacementTransform of a copy of the amber line into the saddle), which rises to z = 1.8 above the ring centre, run_time 2.4. a2_count and a2_ghost fade out. On the plate, a2_card_gluing fades and a2_card_curv is written (R and a^2 in amber). The rotation continues. Replace the caption.",
+          "target": "a2_card_curv[3]",
+          "caption": "The twist gives negative curvature, which stores positive energy."
+        },
+        {
+          "b": "2.5",
+          "verb": "TRANSFORM",
+          "s": 3.2,
+          "do": "Stop the ambient rotation, then one move_camera to phi 40, theta -80 (run_time 2.4), while a2_ring, a2_torus and a2_saddle transform into a2_bars (fan out with LaggedStart: the ring and the torus body go into the X and Y bars, the grid lines into the five short bars) on the log ruler; a2_ruler fades in; the card plate and a2_card_curv fade out. Then the five short bars glow together once (0.5 s). Begin an ambient rotation at rate 0.06. Replace the caption.",
+          "target": "a2_bars",
+          "caption": "Two very long directions, five short ones. (log scale)"
+        },
+        {
+          "b": "2.6",
+          "verb": "TRANSFORM",
+          "s": 2.4,
+          "do": "The true-scale gesture (run_time 1.8). The X and Y bars rescale from the log ruler to one common linear scale: X stretches to 14 units (it runs out of the frame to the right) and Y shrinks to 14/XY = 0.069 units, a bright tick with a short glow. The five short bars dim to opacity 0.2 and a2_ruler fades out. The rotation at 0.06 continues. Replace the caption (203 formatted from XY).",
+          "target": "a2_bars",
+          "caption": "At true scale: X is about 203 times Y."
+        },
+        {
+          "b": "2.7",
+          "verb": "SHOW",
+          "s": 3.0,
+          "do": "The bars return to the log ruler and to full brightness (0.6 s). Then, in 1.6 s: a2_sheets slide in across the F bar with LaggedStart(lag_ratio 0.2) and their label; a2_wall rises at the end of the W bar with its label; a2_fieldlines are created over the U, V, F and Z bars and start flowing. Hold 0.8 s. Stop the ambient rotation at the end. Replace the caption at the start.",
+          "target": "a2_sheets",
+          "caption": "Four sheets of negative tension (OM5 planes), one E8 wall. Each stores energy."
+        },
+        {
+          "b": "2.8",
+          "verb": "RETURN_2D",
+          "s": 1.4,
+          "do": "Move the camera to the rest pose (phi 0, theta -90, zoom 1, frame_center = station centre) with run_time 1.4. The caption fades during the move.",
+          "target": "a2_bars",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "title": "Three giant energies are one perfect square",
+      "seconds": 34,
+      "set_piece": "Three colossal towers with heights computed from the fixed-shape functions x^-9, -2r x^-12, r^2 x^-15. Then, top-down, the completed square whose sides follow one ratio tracker to a/l_B computed from the seven lengths, and whose corner collapses to the white-gold ember.",
+      "beats": [
+        {
+          "b": "3.1",
+          "verb": "HEADLINE",
+          "s": 2.8,
+          "do": "Rest pose. bg_stars_far, bg_stars_near and bg_haze drift. Show headline (font_size 68, two lines): write 0.8 s, hold 1.4 s, fade 0.6 s. Define consts (TIER1, TIER2, the fixed-shape functions, a, lB, RATIO, REM_OVER_CURV). a3_deck fades in under the fade.",
+          "target": "headline",
+          "caption": ""
+        },
+        {
+          "b": "3.2",
+          "verb": "TILT_3D",
+          "s": 4.8,
+          "do": "Move the camera to phi 70, theta -78, zoom 1, frame_center (0, 0, -1.2) relative to the station (run_time 2.2). During it and for 1.6 s after, a3_towers grow as the tracker x = L/L_0 runs from 1.3 to 1.0 (amber and cyan rise to +2.9, violet plunges to -5.80 through the translucent a3_deck), and a3_sheets appear under the deck with tendrils pulling the violet tower down. The value labels appear when the towers settle. scale_bar fades in at the right edge reading 1000, with its line '1 = the Casimir energy' and the speck-sized blue unit stick. Begin an ambient rotation at rate 0.08. Caption on at 1.0 s.",
+          "target": "a3_towers",
+          "caption": "Three energies, each over a thousand Casimir units. (computed for this film)"
+        },
+        {
+          "b": "3.3",
+          "verb": "ORBIT",
+          "s": 3.4,
+          "do": "FadeIn a3_knob (the sphere labelled 'charge' on the nearest violet sheet, with two cords to the cyan and violet towers). Animate the knob tracker k from 1 to 1.15 and back to 1 (run_time 3.0): the cyan height scales as k*k and the violet depth as k, in lockstep, and the cords pulse. Raise the rotation rate to 0.1 for this beat. Replace the caption.",
+          "target": "a3_knob",
+          "caption": "One charge sets both the flux and the tension."
+        },
+        {
+          "b": "3.4",
+          "verb": "RETURN_2D",
+          "s": 3.4,
+          "do": "Stop the ambient rotation. Move the camera to phi 0, theta -90, zoom 1, frame_center (0, 0, 0) with run_time 1.6, while a3_knob and a3_sheets fade out and the tower value labels fade (the word labels under the footprints stay). From above the towers are three glowing square footprints at y = -0.5. Then FadeIn a3_floor_plate and Write a3_formula on the floor at (0, 2.7), term by term, in 1.6 s: part 0 (amber), parts 1 and 2 (violet), parts 3 and 4 (cyan), then parts 5 to 7. scale_bar stays at 1000. Replace the caption.",
+          "target": "a3_formula",
+          "caption": "The first balance: curvature, minus tension, plus flux."
+        },
+        {
+          "b": "3.5",
+          "verb": "ZOOM_IN",
+          "s": 2.6,
+          "do": "Dim all parts of a3_formula except part 2 to opacity 0.25. Add a violet glow layer on part 2 (stroke copies of width 6 and 12). Fly the camera with the kit (zoom_to) to frame_center = the centre of a3_formula part 2, zoom 2.5, phi 0, theta -90, run_time 1.6. Hold 1.0 s. Replace the caption at the start.",
+          "target": "a3_formula[2]",
+          "caption": "The negative term: exactly twice the geometric mean. Not tuned."
+        },
+        {
+          "b": "3.6",
+          "verb": "PULL_BACK",
+          "s": 1.6,
+          "do": "Pull back with the kit to zoom 1, frame_center (0, 0, 0), run_time 1.4. Restore all parts to full opacity and remove the glow layer. The caption stays.",
+          "target": "a3_formula",
+          "caption": "The negative term: exactly twice the geometric mean. Not tuned."
+        },
+        {
+          "b": "3.7",
+          "verb": "TRANSFORM",
+          "s": 4.0,
+          "do": "The three tower footprints slide together and become a3_square at (0, -0.7) with the ratio tracker at 0.8 (run_time 3.2): the cyan footprint becomes the outer cyan square, the amber footprint becomes the amber square from the same corner, and the violet footprint splits into the two violet rectangles, which sink to z = -0.3. The towers (prisms) fade as their footprints move, and the word labels fade. a3_rods appear below, a3_tiles are laid on the tiles, and a3_illus_label fades in. The uncovered corner square is outlined. Replace the caption.",
+          "target": "a3_square",
+          "caption": "Illustration: curvature is a squared, flux is l_B squared, tension minus twice their product."
+        },
+        {
+          "b": "3.8",
+          "verb": "TRANSFORM",
+          "s": 3.6,
+          "do": "Animate the ratio tracker from 0.8 to consts RATIO (computed, 0.99946), run_time 3.0, with a smooth rate. The amber square and the amber rod grow toward the cyan ones; a3_illus_label and a3_tiles fade as the tracker leaves 0.8; the corner square shrinks, and when it is smaller than 0.1 units it is replaced by the ember (white-gold, born at the upper-right corner of the square). In the same play, ReplacementTransform a3_formula part 7 into a3_f3c at the same place (1/4 gray, a amber, l_B cyan); parts 0 to 6 stay. Then the ember drifts to the station centre (0, 0, 0.05) in 0.6 s. Replace the caption at the start.",
+          "target": "a3_f3c[3]",
+          "caption": "True ratio 0.99946: the corner square shrinks to an ember."
+        },
+        {
+          "b": "3.9",
+          "verb": "SHOW",
+          "s": 3.0,
+          "do": "a3_square and a3_rods dim to opacity 0.35 (0.6 s). FadeIn a3_tag beside the ember ('2.9 x 10^-7 of the curvature energy', computed). The ember pulses slowly. scale_bar still reads 1000. The remainder is shown as its own stated value, never as arithmetic of the tower labels. Replace the caption (0.00036 formatted from TIER2['rem']).",
+          "target": "ember",
+          "caption": "Less than one part in a million remains: 0.00036 Casimir units."
+        },
+        {
+          "b": "3.10",
+          "verb": "BEAT",
+          "s": 1.6,
+          "do": "Hold in the rest pose (phi 0, theta -90, zoom 1): the giant dim square, the tiny ember at the station centre, the star layers drifting. The caption stays. The ember remains at the centre, so the flight carries it to the next act.",
+          "target": "ember",
+          "caption": "Less than one part in a million remains: 0.00036 Casimir units."
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "title": "A finite space has quantum vacuum energy. Here it is negative.",
+      "seconds": 27,
+      "set_piece": "The big zoom into the minus sign of (a - l_B)^2 opens onto a deck of second-tier towers with heights computed from the tier-two values. Closed loops of light, whose brightness is computed as (187/b)^11, wind five posts under an ambient rotation.",
+      "beats": [
+        {
+          "b": "4.1",
+          "verb": "SHOW",
+          "s": 2.0,
+          "do": "Rest pose (phi 0, theta -90, zoom 1). bg_stars_far, bg_stars_near and bg_haze drift. The ember is at the station centre (0, 0, 0.05) from the first frame. In 1.2 s: FadeIn a4_f3c on the floor with its minus sign (part 3) under the ember, everything dim except part 3 with its white-gold glow layer; FadeIn a4_slabs (amber at x = -6, violet at y = +5, cyan at x = +6); FadeIn scale_bar reading 1000 with the speck-sized unit stick. Define consts (TIER2, SHORTEST, bright). Caption on.",
+          "target": "a4_f3c[3]",
+          "caption": "The leftover sits in the gap between twist and flux."
+        },
+        {
+          "b": "4.2",
+          "verb": "ZOOM_IN",
+          "s": 4.4,
+          "do": "THE BIG ZOOM, the slowest move of the film. Fly the camera with the kit (zoom_to) to frame_center (0, 0, 0), zoom 3.0, phi 0, theta -90, run_time 4.4, smooth. In step with it: scale_bar counts 1000, 300, 100, 30, 10, 3, 1 (swap the number at equal time steps) and the blue unit stick grows from a speck to the full bar height; a4_slabs slide outward and leave the frame; bg_stars_near streaks radially outward (scale 1 to 1.6 about the centre). In the last 1.5 s the glyphs of a4_f3c fade to 0 and the ember swells from a point to a soft white-gold disc 1.2 units wide. Replace the caption at the start.",
+          "target": "a4_f3c[3]",
+          "caption": "Zoom in a thousandfold."
+        },
+        {
+          "b": "4.3",
+          "verb": "TRANSFORM",
+          "s": 1.6,
+          "do": "The camera holds at zoom 3 (the breath of the big zoom). The white-gold disc opens: a4_deck and a4_towers (built at full size) are revealed by opacity in 1.4 s, while the disc shrinks into the white-gold sliver of a4_glints at (0, -1.4); the gray shear glint appears beside it. Replace the caption.",
+          "target": "a4_deck",
+          "caption": "Inside the ember: a second set of energies."
+        },
+        {
+          "b": "4.4",
+          "verb": "PULL_BACK",
+          "s": 1.8,
+          "do": "Pull back with the kit to zoom 1, frame_center (0, 0, 0), phi 0, theta -90, run_time 1.6. scale_bar reads 1 and the unit stick is full size. The whole deck is seen from above. The caption stays.",
+          "target": "a4_deck",
+          "caption": "Inside the ember: a second set of energies."
+        },
+        {
+          "b": "4.5",
+          "verb": "TILT_3D",
+          "s": 2.4,
+          "do": "Move the camera to phi 66, theta -72, zoom 1, frame_center (0, 0, -0.9), run_time 1.8. Three towers rise to about one third each and the blue Casimir tower hangs 3.0 units below the translucent deck. The tower labels and the labels of a4_glints fade in (the remainder and the shears are true-height glints with their numbers). Begin an ambient rotation at rate 0.08; it stays on until beat 4.9. Replace the caption.",
+          "target": "a4_towers",
+          "caption": "Three up near one third, Casimir down at minus one. (computed for this film)"
+        },
+        {
+          "b": "4.6",
+          "verb": "HEADLINE",
+          "s": 2.8,
+          "do": "Dim a4_deck, a4_towers and a4_glints to opacity 0.25; hide the caption, the tower labels and scale_bar. Show headline over the still-rotating deck (font_size 64, two lines: 'A finite space has quantum vacuum energy.' / 'Here it is negative.'): write 0.8 s, hold 1.4 s, fade 0.6 s. Under the fade, restore the deck and the towers to full opacity, except that the blue tower's height tracker is set to 0, so that it can be re-grown.",
+          "target": "headline",
+          "caption": ""
+        },
+        {
+          "b": "4.7",
+          "verb": "SHOW",
+          "s": 3.2,
+          "do": "Create a4_wave_loop above the deck (1.0 s): the circle, then the boson wave, which closes on itself, then the fermion wave, which arrives flipped; the flip marker flashes at the seam. In step with the flash, the blue Casimir tower grows downward from 0 to -3.0 (1.4 s), and its label '-1 Casimir' returns. On card_plate at the top, write a4_card_cas parts 0 to 3 (rho_Cas and the minus sign in electric blue, the prefactor gray). The rotation at 0.08 continues. scale_bar returns, reading 1. Caption on. The film follows the paper's statement and does not derive the sign.",
+          "target": "a4_card_cas[2]",
+          "caption": "Bosons return unchanged, fermions flipped: the vacuum energy is negative."
+        },
+        {
+          "b": "4.8",
+          "verb": "ORBIT",
+          "s": 4.2,
+          "do": "a4_wave_loop fades out. FadeIn a4_posts at y = +2.6, then Create a4_loops with LaggedStart(lag_ratio 0.25) over 2.4 s, shortest first: stroke and opacity are bright(b) computed, so the first blazes (label '187 Planck lengths'), the second is at 0.35, and the last is a hairline ghost (label '1/2048'). On the card, write a4_card_cas parts 4 and 5 in electric blue; the exponent 5 pulses once; the small plate line 'loops: schematic, lengths chosen as multiples of 187' appears. Raise the rotation rate to 0.1 for this beat. Replace the caption at the start.",
+          "target": "a4_card_cas[5]",
+          "caption": "Short paths dominate: energy falls as one over length to the eleventh."
+        },
+        {
+          "b": "4.9",
+          "verb": "RETURN_2D",
+          "s": 1.4,
+          "do": "Stop the ambient rotation. Move the camera to phi 0, theta -90, zoom 1, frame_center (0, 0, 0), run_time 1.4. The card, the caption, the labels and a4_loops fade. The white-gold sliver brightens back into the ember and moves to the station centre (0, 0, 0.05) for the flight.",
+          "target": "ember",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "title": "Plus, minus, plus: a well",
+      "seconds": 39,
+      "set_piece": "An upright plot of the straight slice. Three thick curves and their magnified sum are all drawn from one function V(rho) of calA, calB, calC. A floor dial redraws the sum from the window ratio. A second dive goes into the floor of the well while the scale bar counts 1 to 0.001.",
+      "beats": [
+        {
+          "b": "5.1",
+          "verb": "SHOW",
+          "s": 4.0,
+          "do": "Rest pose (phi 0, theta -90, zoom 1). bg_stars_far, bg_stars_near and bg_haze drift. The ember is at the station centre on the first frame. scale_bar reads 1. In 0.8 s: FadeIn a5_bars (y from +0.5 to -2.8), a5_rods at y = +1.5 and a5_f5a on its floor plate at (0, 2.9); the ember glides to the rod junction (0, 1.5, 0.05). Then animate tracker rho from 1 to 1.12 and back to 1 (run_time 3.2): X and Y extend by rho^(5/2) and the five short bars by rho (label 'change exaggerated x6'), while the amber and cyan rods both shrink by rho^-4 and stay matched, with the ember unchanged between them. Part 2 of a5_f5a pulses in pale steel. Define consts (calA, calB, calC, Vslice, RHO_MAX, WINDOW, MODEL_R, TIER1, TIER2). Caption on.",
+          "target": "a5_f5a[2]",
+          "caption": "The shape can breathe and keep the first cancellation."
+        },
+        {
+          "b": "5.2",
+          "verb": "HEADLINE",
+          "s": 2.6,
+          "do": "a5_bars, a5_rods and a5_f5a (with its plate) fade out; the caption and scale_bar hide. The ember stays, dimmed to 0.5, and glides back to the centre. Show headline (font_size 72): write 0.7 s, hold 1.3 s, fade 0.6 s. Under the fade, a5_plot (rail, back wall, ticks) fades in.",
+          "target": "headline",
+          "caption": ""
+        },
+        {
+          "b": "5.3",
+          "verb": "TILT_3D",
+          "s": 3.4,
+          "do": "Move the camera to phi 72, theta -90, zoom 1, frame_center (0, 0, 1.2), run_time 1.8. Then Create a5_termA from left to right (1.2 s), with its ingredient strip (white-gold sliver, coral, gray). On card_plate at the top, write a5_card_f5b parts 0, 1 and 2 (the left side exactly as given, calligraphic A in rose). The ember moves to (x(rho = 1), -0.1, 0.05) on the rail and stays dim. Begin an ambient rotation at rate 0.011, a slow sweep that takes theta from -90 to about -78 by beat 5.8; the camera is never still. scale_bar is back, reading 1. Caption on.",
+          "target": "a5_card_f5b[2]",
+          "caption": "First term: pushes outward. (straight slice, computed for this film)"
+        },
+        {
+          "b": "5.4",
+          "verb": "SHOW",
+          "s": 2.6,
+          "do": "Move frame_center to (0, 0, 0) in 0.8 s so that the negative side is in frame; the sweep continues. Create a5_termB below the rail (1.2 s), with its strip (electric blue partly covered by mint). Write a5_card_f5b parts 3 and 4 (calligraphic B in lime). Replace the caption.",
+          "target": "a5_card_f5b[4]",
+          "caption": "Middle term, negative: pulls back in. Casimir minus two fluxes."
+        },
+        {
+          "b": "5.5",
+          "verb": "SHOW",
+          "s": 2.4,
+          "do": "Create a5_termC (1.2 s), the steepest, with its mint strip. Write a5_card_f5b parts 5 and 6 (calligraphic C in ice). Replace the caption.",
+          "target": "a5_card_f5b[6]",
+          "caption": "Last term: stops the collapse."
+        },
+        {
+          "b": "5.6",
+          "verb": "TRANSFORM",
+          "s": 3.6,
+          "do": "Fade the three term curves and their strips to opacity 0.2 and move frame_center to (0, 0, 1.4) (1.0 s, together). Create a5_sum at r = MODEL_R (1.6 s): a thick off-white tube in the magnified layer, with its layer label 'sum magnified x N' (N computed, about 165). a5_marks appear: '4.09' at the maximum (from Vslice(RHO_MAX)) and '1 = the vacuum energy' at the minimum. The ember rises to the floor of the well (x(rho = 1), -0.1, 0.75) and lights fully. Replace the caption.",
+          "target": "a5_sum",
+          "caption": "Each term is hundreds tall; their sum, magnified, is a well."
+        },
+        {
+          "b": "5.7",
+          "verb": "TRANSFORM",
+          "s": 5.2,
+          "do": "FadeIn a5_dial on the floor at (0, -2.2) with the window arc lit and the edge labels 0.25 and 0.2552 (0.6 s). On the plate, a5_card_f5b is replaced by a5_card_f5c. Then animate the dial tracker r (a5_sum is redrawn from it with calC = r*calB^2/calA). MODEL_R to 0.248 in 1.4 s: the floor of the well sinks under the zero rail and turns dull red-gray, the ember hides, and the dial label reads 'illustration'. 0.248 to 0.257 in 1.6 s: the curve passes back through the window, and above it the dip and the bump merge, so there is no well. 0.257 back to MODEL_R in 1.0 s. a5_marks are hidden while r is off the model. Replace the caption at the start.",
+          "target": "a5_card_f5c[2]",
+          "caption": "Illustration: below the window it sinks; above, the well vanishes."
+        },
+        {
+          "b": "5.8",
+          "verb": "BEAT",
+          "s": 2.2,
+          "do": "The needle clicks home at MODEL_R (a small overshoot and settle, 0.3 s). The dial label reads 'the paper's model: 0.2507' (formatted). a5_sum is the real slice again, a5_marks return, and the ember relights at the floor of the well. The slow sweep continues. Stop the ambient rotation at the end of the beat (theta is now about -78). Replace the caption.",
+          "target": "a5_dial",
+          "caption": "The paper's model: 0.2507. The flux integers were chosen to land here."
+        },
+        {
+          "b": "5.9",
+          "verb": "ZOOM_IN",
+          "s": 4.2,
+          "do": "The second dive. Fly the camera with the kit to frame_center = the ember's position on the sum curve at rho = 1, zoom 3.0, phi 72, theta -78, run_time 3.4, smooth. In step with it: scale_bar counts 1, 0.3, 0.1, 0.03, 0.01, 0.003, 0.001 and the blue unit stick grows out of the top of the frame; a5_card_f5c and its plate fade; a5_dial fades to opacity 0.2; the ember swells to fill about a third of the frame height and a small label '+0.0010' (formatted from TIER2['net'], off-white, font_size 22, facing the camera) appears beside it. Hold 0.8 s. Replace the caption at the start (8 x 10^-7 formatted from NET_OVER_CURV).",
+          "target": "ember",
+          "caption": "Net energy over curvature energy: 8 x 10^-7."
+        },
+        {
+          "b": "5.10",
+          "verb": "BEAT",
+          "s": 1.4,
+          "do": "Hold on the ember at its own scale: almost nothing, positive. It pulses once; the star layers drift; scale_bar reads 0.001. The caption stays.",
+          "target": "ember",
+          "caption": "Net energy over curvature energy: 8 x 10^-7."
+        },
+        {
+          "b": "5.11",
+          "verb": "PULL_BACK",
+          "s": 2.8,
+          "do": "Pull back with the kit to zoom 1, frame_center (0, 0, 1.4), phi 72, theta -78, run_time 2.2. scale_bar counts back to 1; the ember returns to its small size at the floor of the well and its '+0.0010' label fades. The '4.09' mark at the maximum of the straight slice glows. Replace the caption.",
+          "target": "a5_marks",
+          "caption": "Along a straight path the barrier is 4.09. The true pass is lower."
+        },
+        {
+          "b": "5.12",
+          "verb": "RETURN_2D",
+          "s": 1.4,
+          "do": "Move the camera to phi 0, theta -90, zoom 1, frame_center (0, 0, 0), run_time 1.4. The caption, the marks and the dial fade. The ember drops to the floor at the station centre (0, 0, 0.05) for the flight.",
+          "target": "ember",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "act": 6,
+      "title": "The landscape is a canyon",
+      "seconds": 30,
+      "set_piece": "3D set piece 2: one large canyon surface whose floor height is interpolated from the valley-floor table in ln(volume ratio), with compressed amber and cyan walls. The camera flies along it, pushes in on the white-gold ball and orbits the basin; it is never still.",
+      "beats": [
+        {
+          "b": "6.1",
+          "verb": "HEADLINE",
+          "s": 2.6,
+          "do": "Rest pose. bg_stars_far, bg_stars_near and bg_haze drift. The ember is at the station centre on the first frame. Show headline (font_size 72): write 0.7 s, hold 1.3 s, fade 0.6 s. Define consts (FLOOR_TABLE, Vfloor, WALL, ONE_PCT, RATIO, PASS_RATIO, PASS_RISE). Build a6_canyon once, invisible.",
+          "target": "headline",
+          "caption": ""
+        },
+        {
+          "b": "6.2",
+          "verb": "TILT_3D",
+          "s": 4.8,
+          "do": "Move the camera to phi 70, theta -155, zoom 1, frame_center (-3.3, 0, 0.6), run_time 2.6, while a6_canyon fades in (surface, bright rims, floor line; the far end dissolves into haze with its label 'infinite size'), a6_zero_plane fades in at z = -0.9, and the ember grows into a6_ball and glides into the basin at (-3.3, 0.05, 0.16) with a glow pool. card_plate at the top: write a6_card_f6a (the mantissa built from WALL, a amber, l_B cyan, with the plate line 'in vacuum energies; computed for this film'). Begin an ambient rotation at rate 0.08 when the move ends. Caption on at 1.0 s.",
+          "target": "a6_card_f6a[3]",
+          "caption": "Across: the first balance. Along: the second. (computed for this film)"
+        },
+        {
+          "b": "6.3",
+          "verb": "ORBIT",
+          "s": 4.4,
+          "do": "Stop the ambient rotation, then one move_camera (run_time 3.8, smooth): frame_center from (-5, 0, 1.5) to (-3.3, 0, 0.3), with a 0.4 s lead-in cut to the start point inside the same move if needed; theta from -155 to -115; phi 68. This is the flight along the canyon floor from the small-volume end to the basin. During it, a6_marker grows on the amber wall beside the basin and shoots out of the top of the frame, with its label 'true height: 123 x the floor' (computed from ONE_PCT). Part 2 of a6_card_f6a pulses. Restart the ambient rotation at 0.1 for the rest of the beat. Replace the caption at the start.",
+          "target": "a6_marker",
+          "caption": "A 1 percent mismatch costs about 123 vacuum energies."
+        },
+        {
+          "b": "6.4",
+          "verb": "ZOOM_IN",
+          "s": 3.0,
+          "do": "Stop the rotation, then fly with the kit to frame_center = the a6_ball position, zoom 2.2, phi 64, theta -110, run_time 2.2. The card and its plate fade out; a6_marker fades to opacity 0.4. The ball's glow pools on the floor. Restart the ambient rotation at 0.06. Replace the caption at the start (the mandatory honesty line).",
+          "target": "a6_ball",
+          "caption": "Walls drawn far less steep than they are."
+        },
+        {
+          "b": "6.5",
+          "verb": "PULL_BACK",
+          "s": 4.0,
+          "do": "Stop the rotation, then pull back with one move to zoom 1, frame_center (0.5, 0, 0.6), phi 66, theta -60, run_time 3.2: the basin, the pass and the long descent are in one view. a6_pass_ring lights on the floor at x = 1.0 with its label '2.19 x volume'. Beyond it the floor descends, staying above a6_zero_plane, into the haze ('infinite size'). a6_marker fades out. Restart the ambient rotation at 0.08. Replace the caption at the start.",
+          "target": "a6_pass_ring",
+          "caption": "A shallow well, a pass at 2.19 times the volume, then the long slope."
+        },
+        {
+          "b": "6.6",
+          "verb": "ORBIT",
+          "s": 5.2,
+          "do": "Stop the rotation, move frame_center to (-2.2, 0, 0.5) and phi 62 in 1.2 s, then orbit the basin with an ambient rotation at rate 0.1 for the remaining 4.0 s. a6_ball trembles (jitter amplitude 0.03 along the floor) and stays: it never climbs toward the pass, and no escape is animated. The pass is drawn about one vacuum energy above the floor (0.9 units; the paper's number is 1.02). Replace the caption at the start.",
+          "target": "a6_ball",
+          "caption": "Metastable: quantum mechanics may let it through one day. The paper computes no lifetime."
+        },
+        {
+          "b": "6.7",
+          "verb": "BEAT",
+          "s": 1.2,
+          "do": "Hold on the ball, the basin and the low pass; the rotation continues through the beat and stops at its end. The caption stays.",
+          "target": "a6_ball",
+          "caption": "Metastable: quantum mechanics may let it through one day. The paper computes no lifetime."
+        },
+        {
+          "b": "6.8",
+          "verb": "RETURN_2D",
+          "s": 1.6,
+          "do": "Move the camera to phi 0, theta -90, zoom 1, frame_center (0, 0, 0), run_time 1.6. The caption and the labels fade. From above the canyon is a luminous groove. The ball lifts out of the basin, shrinks back to the ember and comes to the station centre (0, 0, 0.05) for the flight.",
+          "target": "ember",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "act": 7,
+      "title": "Does it hold?",
+      "seconds": 25,
+      "set_piece": "A bowl of exactly eleven upward ribs whose curvatures are computed from log10 of the eleven Hessian eigenvalues, with three flat gray ribs, under a rotating camera. It becomes a rippling membrane with a gate at 0.12, and then the valley-floor curve with an error band and brackets at their computed true widths.",
+      "beats": [
+        {
+          "b": "7.1",
+          "verb": "HEADLINE",
+          "s": 2.2,
+          "do": "Rest pose. bg_stars_far, bg_stars_near and bg_haze drift. The ember (as the ball, core radius 0.16) is at the station centre on the first frame. Show headline (font_size 84): write 0.6 s, hold 1.1 s, fade 0.5 s. Define consts (HESS, FLOOR_TABLE, Vfloor, PPM_EST, PPM_OK, TIER2).",
+          "target": "headline",
+          "caption": ""
+        },
+        {
+          "b": "7.2",
+          "verb": "TILT_3D",
+          "s": 4.6,
+          "do": "Move the camera to phi 60, theta -70, zoom 1, frame_center (0, 0, 1.0), run_time 2.0, while a7_ribs are created with LaggedStart(lag_ratio 0.12) around the ball at the hub (exactly eleven, the softest one, 16.3, visibly the widest; labels '16.3' and '2.2 x 10^7'), a7_flat_ribs fade in dim on the floor, and a7_ruler appears. Begin an ambient rotation at rate 0.1 when the move ends. Hold. Caption on at 1.0 s.",
+          "target": "a7_ribs",
+          "caption": "The paper finds all eleven stabilized directions curve upward. (log scale)"
+        },
+        {
+          "b": "7.3",
+          "verb": "ORBIT",
+          "s": 2.6,
+          "do": "The ambient rotation at 0.1 continues (theta sweeps on from about -70 toward -40). The three a7_flat_ribs light in turn (a flash to off-white and back, 0.7 s each). The ball sits still at the hub. Replace the caption.",
+          "target": "a7_flat_ribs",
+          "caption": "Three angles stay flat at this order."
+        },
+        {
+          "b": "7.4",
+          "verb": "TRANSFORM",
+          "s": 4.8,
+          "do": "Lower the rotation rate to 0.08. a7_ribs and a7_flat_ribs fold down and transform into a7_membrane at z = 0.8 (1.0 s); a7_ruler fades; the ball rides at the centre of the membrane (z = 0.96). Then the ripples run: the wavelength tracker shrinks from 2.4 to 0.5 over 1.6 s, like a comb sweeping from coarse to fine, and stops as a7_gate (the arch at x = +2.4 with its label k <= 0.12 / l_11) lights; the ripples beyond the gate are gray, with the label 'beyond: EFT estimates'. Then a7_arrows: the short push arrow with 'force: bounded above' (1.0 s), then it is replaced by the thick spring with 'stiffness: bounded below' (1.0 s); the ripple barely moves. Replace the caption at the start.",
+          "target": "a7_gate[2]",
+          "caption": "Ripples across the hidden space: the paper bounds them up to momentum 0.12."
+        },
+        {
+          "b": "7.5",
+          "verb": "TRANSFORM",
+          "s": 5.0,
+          "do": "Stop the rotation. In one play (run_time 2.4): move the camera to phi 72, theta -84, zoom 1, frame_center (0, 0, 1.6), while a7_membrane, a7_gate and a7_arrows transform or fade into a7_curve (the valley-floor curve standing upright, with its zero rail) and the ball rolls to the floor of the well at x = -3.0. Then FadeIn a7_band (0.6 s) and Create a7_brackets (the inner one '279 ppm estimated', the outer one '405 ppm still positive'; 1.0 s); the lower end of the outer bracket stays visibly above the zero rail. Begin an ambient rotation at rate 0.03. Replace the caption at the start.",
+          "target": "a7_brackets",
+          "caption": "The paper estimates 279 parts per million; 405 still leaves a positive well."
+        },
+        {
+          "b": "7.6",
+          "verb": "BEAT",
+          "s": 1.2,
+          "do": "Hold: the fat band, the floor still above zero, the ball at rest. The slow drift continues and stops at the end of the beat. The caption stays.",
+          "target": "a7_band",
+          "caption": "The paper estimates 279 parts per million; 405 still leaves a positive well."
+        },
+        {
+          "b": "7.7",
+          "verb": "RETURN_2D",
+          "s": 1.4,
+          "do": "Move the camera to phi 0, theta -90, zoom 1, frame_center (0, 0, 0), run_time 1.4. The caption, the labels, the band and the brackets fade. The ball drops to the station centre (0, 0, 0.05) and shrinks to the ember for the flight.",
+          "target": "ember",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "act": 8,
+      "title": "Almost nothing. Positive. In a well.",
+      "seconds": 32,
+      "set_piece": "The canyon seen again from high above as a luminous groove (the same valley-floor functions at 0.6 scale), with the ember in its basin and two dim rings of tower stubs for the two tiers. It turns slowly under the result plate, whose mantissas are computed from V/M_4^4 and H = sqrt(V/3), and under two status plates.",
+      "beats": [
+        {
+          "b": "8.1",
+          "verb": "HEADLINE",
+          "s": 2.6,
+          "do": "Rest pose. bg_stars_far, bg_stars_near and bg_haze drift. The ember is at the station centre on the first frame. Show headline (font_size 70): write 0.7 s, hold 1.3 s, fade 0.6 s. Define consts (FLOOR_TABLE, Vfloor, V_OVER_M4, H). Build a8_canyon, a8_rings and a8_lattice_points, invisible.",
+          "target": "headline",
+          "caption": ""
+        },
+        {
+          "b": "8.2",
+          "verb": "TILT_3D",
+          "s": 3.4,
+          "do": "Move the camera to phi 48, theta -100, zoom 0.85, frame_center (0, 0, 2.4), run_time 2.8. The raised centre puts the ember in the lower third of the frame, about 1.5 units below the middle, and keeps it there under rotation. During the rise: a8_canyon fades in around the ember (the ember rests in the basin at (0, 0, 0.1)), a8_rings fade in at opacity 0.3, a8_lattice_points fade in and begin their slow stretch, and scale_bar appears and counts 0.001, 1, 1000 (the unit stick shrinks to a speck); then scale_bar fades out. The small label of a8_canyon ('schematic; walls drawn far less steep than they are') shows for this beat only. Begin an ambient rotation at rate 0.08 when the move ends; it stays on through the plates. Caption on at 0.8 s.",
+          "target": "a8_canyon",
+          "caption": "Pull back through both scales: the ember stays."
+        },
+        {
+          "b": "8.3",
+          "verb": "SHOW",
+          "s": 4.6,
+          "do": "FadeIn the great card_plate at frame y = +2.3 and write a8_card_result part by part in 2.0 s: Lambda (white-gold) and /M_4^2, then the value 7 x 10^-35 (the mantissa computed from V_OVER_M4); then H_4 /M_4 and 5 x 10^-18 (computed from sqrt(V_OVER_M4/3)). The ember pulses once as Lambda is written. Hold 2.6 s. The rotation continues. Replace the caption at the start.",
+          "target": "a8_card_result[0]",
+          "caption": "The paper finds a tiny positive vacuum energy: a slowly expanding universe."
+        },
+        {
+          "b": "8.4",
+          "verb": "SHOW",
+          "s": 8.0,
+          "do": "a8_card_result and its plate fade out (0.4 s, inside the fade-in). a8_plate1 fades in (0.8 s), holds for 6.6 s and fades out (0.6 s). The caption slot carries the credit line (not italic, font_size 24, gray #aeb6c2). The quotation is on its own line, italic, exactly as written. The rotation at 0.08 continues. The ember below the plate is the only white-gold on screen. Nothing else is animated that would compete with the reading.",
+          "target": "a8_plate1",
+          "caption": "G. Bruno De Luca, Eva Silverstein, Gonzalo Torroba - arXiv:2612.30255 - github.com/gbdl/ds-frontier"
+        },
+        {
+          "b": "8.5",
+          "verb": "SHOW",
+          "s": 8.4,
+          "do": "a8_plate2 fades in (0.8 s), holds for 7.0 s and fades out (0.6 s). The rotation at 0.08 continues. Replace the caption at the start (italic, font_size 28). Do not mention Lean. Do not state a lifetime. Do not say or imply that the question is settled.",
+          "target": "a8_plate2",
+          "caption": "De Sitter constructions in string theory remain debated."
+        },
+        {
+          "b": "8.6",
+          "verb": "RETURN_2D",
+          "s": 1.8,
+          "do": "Stop the ambient rotation. Move the camera to phi 0, theta -90, zoom 1, frame_center (0, 0, 0), run_time 1.6, while the caption, a8_rings, a8_lattice_points and a8_canyon fade to 0. The white-gold ember at the station centre is the last light over the star field. Hold 0.2 s.",
+          "target": "ember",
+          "caption": ""
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    "Manim CE 0.19+, scene class ThreeDScene, top-down stage pattern. Each act is coded and rendered alone: it constructs every object that its beats name, starts and ends in the rest pose (phi 0, theta -90 degrees, zoom 1, centred on its station), and keeps no object from another act. All positions are relative to the station centre. Do not assign station coordinates: the runtime owns them, and it owns the 2.0 s flight in and the 1.2 s clear-out. The beats of each act add up to exactly its seconds minus 3.2 (18.8, 23.8, 30.8, 23.8, 35.8, 26.8, 21.8, 28.8). Do not add waits beyond the beat times.",
+    "Camera: move it only through the kit (self.cam, self.zoom_to, self.pull_back) or move_camera / set_camera_orientation and begin/stop_ambient_camera_rotation. NEVER call .animate on self.camera. Always stop an ambient rotation before a move_camera and before the RETURN_2D. Ambient rates are at most 0.16 (the film uses 0.011 to 0.1). During the 3D set pieces the camera is never still. Keep every visible object within 20 units of the frame centre along the view axis.",
+    "Formulas that are zoomed (a3_formula, a3_f3c, a4_f3c) and the floor formula a5_f5a live in WORLD space at z = 0.02 and are read top-down. NEVER use add_fixed_in_frame_mobjects for them. Headlines, captions, card plates with their MathTex, the scale bar, the status plates and the star and haze layers are fixed in frame. A new card replaces the old one. A new caption replaces the old one. At most one headline or two text blocks (card or plate + caption) at once; the small object labels (font_size 18 to 24) are attached to their objects, kept few, and never overlap the caption strip or the card.",
+    "MathTex: use the latex_parts verbatim, in order, as separate arguments. Never index separator parts (',\\qquad' and ',\\quad') for emphasis. Colour single glyphs inside a fraction by submobject index only after checking the index; otherwise colour the whole part. Do not 'correct' the paper's notation: the left side V/M_4^2 of the second balance and Lambda/M_4^2 are shown as given, and no number is attached to V/M_4^2.",
+    "Geometry is computed (charter rule 9): type only the constants listed in 'consts' and compute everything else in the file: a, l_B, the ratio 0.99946, X/Y = 203, the remainder ratio 2.9e-7, the net ratio 8e-7, the tower heights, the loop brightness (187/b)^11, V(rho), 4.09 at rho = 1.093, 49/192, 0.2507, the canyon floor from the table, 123 from WALL*0.01^2, the rib curvatures from log10 of the eigenvalues, the band half-widths 0.28 and 0.40, and the plate mantissas 7 and 5. Every number on screen is formatted from those values.",
+    "Data rules: the plus, minus, plus curves and the dial use ONLY the straight slice V(rho). The canyon (acts 6 and 8) and the error-band curve (act 7) use ONLY the valley-floor table. Never put both in one plot. The remainder 0.00036 and the net +0.0010 are shown as their own stated values, never as on-screen arithmetic of rounded labels. Values flagged as computed for this film carry that tag (in the caption or in the plate line) where they appear as data.",
+    "Colour rules: one colour for each energy in the whole film (see palette). White-gold #fff1c2 belongs to the ember/ball, to the remainder sliver and chip that are that same leftover, to the glow on the minus sign during the dive, and to Lambda on the result plate. No text, axis, highlight or other object is white-gold. The act 1 ball is gray. Positive energy goes up and negative energy goes down. Latin A, B and calligraphic A, B, C never share colours. The breathing rho is pale steel and is never shown on one plate with rho_Cas.",
+    "Look: the frame is never mostly empty black. bg_stars_far, bg_stars_near and bg_haze are present from the first frame of every act and something moves in every second (star drift, breathing, pulses, ambient rotation). Geometry is thick and luminous: build 'tubes' as thick-stroke curves (stroke 5 to 9) with one or two wide low-opacity stroke copies as glow, not as tube Surfaces. Surfaces are translucent, with bright rim curves. No hairlines, except the deliberately faint ghost loop. Everything stays inside the frame with a margin of 0.4, except objects that are stated to leave it (the X bar at true scale, the true-height marker, the clipped term curves, the unit stick at 0.001).",
+    "Render cost: build heavy objects once and move the camera. Surface resolutions are at most (44, 16) for the canyon, (30, 10) in act 8, (20, 10) for the torus and (14, 6) for the sheets. The lattice shapes and the membrane ripples are curves. Keep always_redraw objects few (the torus grid lines, a5_sum, the bars and rods).",
+    "No external assets, no file IO, no network, no SVG or image files. Text uses the default font. Pacing: wait 0.6 to 1.6 s between beats, inside the beat times.",
+    "Honesty, status: this is an arXiv preprint (arXiv:2612.30255) with no peer review that we know of. The verbs for the minimum and its stability are 'the paper finds', 'the paper bounds' and 'the paper estimates'; never 'proved', 'discovered', 'solved' or 'settled'. The result is conditional on the matching to the local OM5 solutions, the response of the sources and M-theory EFT power counting; the closing act shows this on screen with the exact quotation 'The degree of control is numerical rather than parametric.'",
+    "Honesty, claims: the film never says or implies that this is our universe. The vacuum energy is not matched to the observed one, and the observed number is never printed. 'Metastable' is the paper's word: no lifetime is stated and the ball is never animated escaping. De Sitter constructions in string theory are debated; the film does not say that the question is settled. Role of AI, exactly as on plate 2: 'Constructed by the authors together with an OpenAI model, from ingredients in many earlier papers.' Never say that the AI did it alone or that the authors did it without it. Lean is omitted; if a coder adds it, the only allowed wording is 'Lean checks only statements about the E8 wall gauge field. It does not check the vacuum or its stability.'",
+    "Honest pictures: the seven-dimensional shapes, the torus on a ring, the bars, the loops (lengths chosen as multiples of 187), the membrane and the error band are schematics and are labelled so. The act 3 square with ratio 0.8 and the off-window dial curves are labelled 'illustration'. The canyon walls are drawn far less steep than they are, and act 6 says so on screen. The log scales are stated (the bars, the ribs). The exaggerated breathing is labelled. The sum curve carries its magnification. The zooms from 1000 to 1 to 0.001 are declared by the scale bar and are never a silent rescale. Exactly eleven upward ribs and three flat ones are drawn. The ghost loop is drawn at true brightness with its number 1/2048. The film shows the mechanism and the reported numbers; it does not verify the stability analysis, the source matching or the EFT estimates, and plate 2 says so."
+  ],
+  "acceptance": [
+    "Budget: the eight acts last 22, 27, 34, 27, 39, 30, 25 and 32 s (236 s in total, at most 240). No act has more than 12 beats. Each act starts and ends top-down at zoom 1 on its own station.",
+    "Zooms: the camera reaches zoom 3.0 exactly twice, in the dive into the minus sign of (a - l_B)^2 in act 4 and in the dive into the floor of the well in act 5. It reaches zoom 2.5 once, on the violet middle term in act 3, and zoom 2.2 once, on the ball in act 6. Each zoom is followed by a pull-back to zoom 1. The scale bar reads 1000, then counts to 1 during the first dive and to 0.001 during the second.",
+    "Every act opens its idea with a full-screen headline of font size 64 or more before its mathematics (in acts 3 and 4 the headline follows the stated order of the beats). Every formula on screen has a one-line caption of at most 14 words, and there are never two captions, or a caption over a headline, at the same time.",
+    "White-gold audit: pause on any frame. The only white-gold things are the ember or ball, its sliver and chip as the remainder, the glow on the minus sign during the first dive, and Lambda on the result plate. From act 3 on the ember is visible at the station centre on the last frame of every act and on the first frame of the next.",
+    "Numbers audit: the screen shows 0.99946, 203, +1236, -2473.4, +1237.4, 0.00036, 2.9 x 10^-7, +0.3355, +0.3355, +0.3292, -1, 187, 1/2048, 4.09, 0.25, 0.2552, 0.2507, +0.0010, 8 x 10^-7, 123, 2.19, 16.3, 2.2 x 10^7, 0.12, 279, 405, 7 x 10^-35 and 5 x 10^-18, and the scene files compute each of them from the constants in 'consts' (no typed derived decimal).",
+    "Geometry audit: in act 2 the torus lines close after exactly four whole turns at the end of one lap and the count 1, 2, 3, 4 is shown. In act 5 the sum curve has its minimum at rho = 1 and its maximum near rho = 1.093, it sinks below zero only on the dial's illustration below 0.25, and it loses its well above 0.2552. In act 6 the canyon floor has its basin at volume ratio 1 and its pass at 2.19 and stays above the zero plane. In act 7 there are exactly eleven upward ribs and three flat gray ones, and the lower end of the 405 bracket is above the zero rail.",
+    "Honesty audit: the words 'schematic', 'illustration', 'log scale', 'computed for this film' and 'Walls drawn far less steep than they are.' appear where they are specified. The ball never crosses the pass. No lifetime, no observed cosmological constant and no claim about our universe appear.",
+    "Closing audit: status plate 1 is readable for at least 6.6 s and contains 'No peer review that we know of', the three assumptions and the exact quotation 'The degree of control is numerical rather than parametric.' Status plate 2 is readable for at least 7.0 s and contains 'Not claimed to be our universe', 'the paper computes no lifetime', 'Constructed by the authors together with an OpenAI model, from ingredients in many earlier papers.' and 'it does not verify the stability analysis'. The last light on screen is the ember.",
+    "Look audit: no frame is flat black (the stars and the haze are always present), the main subject fills at least half the frame height in every 3D shot, the camera is never still during the torus lap, the canyon act and the closing plates, and no text overlaps another text or leaves the frame."
+  ]
+}
