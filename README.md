@@ -1,5 +1,35 @@
 # Math-To-Manim
 
+<a href="https://www.star-history.com/?repos=HarleyCoops%2FMath-To-Manim&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=HarleyCoops/Math-To-Manim&type=date&theme=dark&legend=top-left&sealed_token=EjITEOSI8nKcGNkepdjUHZ8WTRNOw4dKGtyggkiM_yrNBnjxIr00U2Pgt5DqaUF8Qgx4-WIhM4WdOM2ipFiXTXOJxhJU87yp_iOKrGOHkaIBES1Wrpn1f7i_TMd8chdgnaa09DKge1DJ93Hwe4MmjX0YO1PpzSsDF9ebqWr0MDDTnpRzPNbPUvweMI00" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=HarleyCoops/Math-To-Manim&type=date&legend=top-left&sealed_token=EjITEOSI8nKcGNkepdjUHZ8WTRNOw4dKGtyggkiM_yrNBnjxIr00U2Pgt5DqaUF8Qgx4-WIhM4WdOM2ipFiXTXOJxhJU87yp_iOKrGOHkaIBES1Wrpn1f7i_TMd8chdgnaa09DKge1DJ93Hwe4MmjX0YO1PpzSsDF9ebqWr0MDDTnpRzPNbPUvweMI00" />
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=HarleyCoops/Math-To-Manim&type=date&legend=top-left&sealed_token=EjITEOSI8nKcGNkepdjUHZ8WTRNOw4dKGtyggkiM_yrNBnjxIr00U2Pgt5DqaUF8Qgx4-WIhM4WdOM2ipFiXTXOJxhJU87yp_iOKrGOHkaIBES1Wrpn1f7i_TMd8chdgnaa09DKge1DJ93Hwe4MmjX0YO1PpzSsDF9ebqWr0MDDTnpRzPNbPUvweMI00" width="100%" />
+  </picture>
+</a>
+
+<p align="center">
+  <a href="docs/SHOWCASE.md">
+    <img src="docs/showcase/assets/epic-hero-wall.gif" width="100%" alt="Animated 4x3 showcase wall of 12 Math-To-Manim 3D films: Rosenfeld-Vizing Disproof, Anthropic RSI Pace 2026, One Voice on the Cube, The abc Tower, Exact Yamabe Invariant, Exotic Four-Spheres, Theta Lifts Riemann, Pole Survives the Mix, Score SDEs to Consistency, Morse Theory on a Torus, Every Orbit Great Circle, and Hopf Fibration" />
+  </a>
+</p>
+
+<p align="center">
+  <b>01</b> <a href="docs/assets/rosenfeld-vizing-disproof/rosenfeld-vizing-disproof.mp4">Rosenfeld–Vizing Disproof</a> ·
+  <b>02</b> <a href="docs/assets/anthropic-rsi-pace-2026/anthropic-rsi-pace-2026.mp4">Anthropic RSI Pace 2026</a> ·
+  <b>03</b> <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-720p.mp4">One Voice on the Cube</a> ·
+  <b>04</b> <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-720p.mp4">The abc Tower</a><br/>
+  <b>05</b> <a href="docs/assets/yamabe-exotic-four-sphere/yamabe-exotic-four-sphere.mp4">Exact Yamabe Invariant</a> ·
+  <b>06</b> <a href="https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/download/film-2026-12-04/exotic-four-spheres-1080p60.mp4">Exotic Four-Spheres</a> ·
+  <b>07</b> <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/riemann-hypothesis-film-2026-11-20/riemann-hypothesis-2026.mp4">Theta Lifts · Riemann</a> ·
+  <b>08</b> <a href="docs/showcase/assets/pole-survives-the-mix.mp4">Pole Survives the Mix</a><br/>
+  <b>09</b> <a href="docs/showcase/assets/score-sde-consistency.mp4">Score SDEs to Consistency</a> ·
+  <b>10</b> <a href="docs/showcase/assets/astra-morse-torus.mp4">Morse Theory on a Torus</a> ·
+  <b>11</b> <a href="docs/showcase/assets/every-orbit-great-circle.mp4">Every Orbit Great Circle</a> ·
+  <b>12</b> <a href="docs/showcase/assets/hopf-fibration.gif">Hopf Fibration</a> ·
+  <a href="docs/SHOWCASE.md"><b>Full Showcase →</b></a>
+</p>
+
 ## Quickstart
 
 Turn a new [`openai/math`](https://github.com/openai/math) result into a 3D film of up to four minutes. This is the Mythos pipeline on Claude Fable 5.2, the one behind [our latest featured film](docs/showcase/rank-hidden-in-point-counts/README.md). Six planning stages turn the paper into a scene spec. One coder per act then writes the Manim code, renders a draft, looks at the frames, and fixes what it sees. Your computer renders the final acts and joins them.
@@ -63,36 +93,6 @@ math-to-manim-mythos run --resume RUN_ID --render -q h --fps 30
 **Film a different discovery.** Pick a paper from the [`openai/math` history](https://github.com/openai/math/blob/main/history.md), set `PAPER` to its folder name under `preprints/` and `COMMIT` to `main`, then repeat steps 2 and 3. Check that `brief.txt` contains the introduction, since older papers may use a different source layout. [How the pipeline works](docs/MYTHOS_PIPELINE.md).
 
 ---
-
-<a href="https://www.star-history.com/?repos=HarleyCoops%2FMath-To-Manim&type=date&legend=top-left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=HarleyCoops/Math-To-Manim&type=date&theme=dark&legend=top-left&sealed_token=EjITEOSI8nKcGNkepdjUHZ8WTRNOw4dKGtyggkiM_yrNBnjxIr00U2Pgt5DqaUF8Qgx4-WIhM4WdOM2ipFiXTXOJxhJU87yp_iOKrGOHkaIBES1Wrpn1f7i_TMd8chdgnaa09DKge1DJ93Hwe4MmjX0YO1PpzSsDF9ebqWr0MDDTnpRzPNbPUvweMI00" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=HarleyCoops/Math-To-Manim&type=date&legend=top-left&sealed_token=EjITEOSI8nKcGNkepdjUHZ8WTRNOw4dKGtyggkiM_yrNBnjxIr00U2Pgt5DqaUF8Qgx4-WIhM4WdOM2ipFiXTXOJxhJU87yp_iOKrGOHkaIBES1Wrpn1f7i_TMd8chdgnaa09DKge1DJ93Hwe4MmjX0YO1PpzSsDF9ebqWr0MDDTnpRzPNbPUvweMI00" />
-    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=HarleyCoops/Math-To-Manim&type=date&legend=top-left&sealed_token=EjITEOSI8nKcGNkepdjUHZ8WTRNOw4dKGtyggkiM_yrNBnjxIr00U2Pgt5DqaUF8Qgx4-WIhM4WdOM2ipFiXTXOJxhJU87yp_iOKrGOHkaIBES1Wrpn1f7i_TMd8chdgnaa09DKge1DJ93Hwe4MmjX0YO1PpzSsDF9ebqWr0MDDTnpRzPNbPUvweMI00" width="100%" />
-  </picture>
-</a>
-
-<p align="center">
-  <a href="docs/SHOWCASE.md">
-    <img src="docs/showcase/assets/epic-hero-wall.gif" width="100%" alt="Animated 4x3 showcase wall of 12 Math-To-Manim 3D films: Rosenfeld-Vizing Disproof, Anthropic RSI Pace 2026, One Voice on the Cube, The abc Tower, Exact Yamabe Invariant, Exotic Four-Spheres, Theta Lifts Riemann, Pole Survives the Mix, Score SDEs to Consistency, Morse Theory on a Torus, Every Orbit Great Circle, and Hopf Fibration" />
-  </a>
-</p>
-
-<p align="center">
-  <b>01</b> <a href="docs/assets/rosenfeld-vizing-disproof/rosenfeld-vizing-disproof.mp4">Rosenfeld–Vizing Disproof</a> ·
-  <b>02</b> <a href="docs/assets/anthropic-rsi-pace-2026/anthropic-rsi-pace-2026.mp4">Anthropic RSI Pace 2026</a> ·
-  <b>03</b> <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-720p.mp4">One Voice on the Cube</a> ·
-  <b>04</b> <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/abc-tower-journey-film-2026-12-08/abc-tower-journey-720p.mp4">The abc Tower</a><br/>
-  <b>05</b> <a href="docs/assets/yamabe-exotic-four-sphere/yamabe-exotic-four-sphere.mp4">Exact Yamabe Invariant</a> ·
-  <b>06</b> <a href="https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/download/film-2026-12-04/exotic-four-spheres-1080p60.mp4">Exotic Four-Spheres</a> ·
-  <b>07</b> <a href="https://github.com/HarleyCoops/Math-To-Manim/releases/download/riemann-hypothesis-film-2026-11-20/riemann-hypothesis-2026.mp4">Theta Lifts · Riemann</a> ·
-  <b>08</b> <a href="docs/showcase/assets/pole-survives-the-mix.mp4">Pole Survives the Mix</a><br/>
-  <b>09</b> <a href="docs/showcase/assets/score-sde-consistency.mp4">Score SDEs to Consistency</a> ·
-  <b>10</b> <a href="docs/showcase/assets/astra-morse-torus.mp4">Morse Theory on a Torus</a> ·
-  <b>11</b> <a href="docs/showcase/assets/every-orbit-great-circle.mp4">Every Orbit Great Circle</a> ·
-  <b>12</b> <a href="docs/showcase/assets/hopf-fibration.gif">Hopf Fibration</a> ·
-  <a href="docs/SHOWCASE.md"><b>Full Showcase →</b></a>
-</p>
 
 **Math-To-Manim** turns frontier mathematical papers, Lean 4 statements, and research questions into verified 3D **Manim** and **Blender EEVEE** films—and trains open coding models to render better math films end-to-end via a closed-loop **Prime Intellect Model Factory** RL environment (`harleycooper/m2m-openai-math@0.3.0`).
 
