@@ -2,35 +2,65 @@
 
 ## Quickstart
 
-Turn a prompt into an MP4. Astra plans the explanation and writes the Manim code. Your computer renders the acts and joins them into a film. Astra checks frames from each draft and the final cut.
+Turn a new [`openai/math`](https://github.com/openai/math) result into a 3D film of up to four minutes. This is the Mythos pipeline on Claude Fable 5.2, the one behind [our latest featured film](docs/showcase/rank-hidden-in-point-counts/README.md). Six planning stages turn the paper into a scene spec. One coder per act then writes the Manim code, renders a draft, looks at the frames, and fixes what it sees. Your computer renders the final acts and joins them.
 
-**1. Set up Astra once.** You'll need Git, Python 3.11+, Node.js 18+ with npm, Cairo, Pango, FFmpeg with `ffprobe`, LaTeX, and `dvisvgm`. [Ubuntu and Debian package list](requirements/requirements-system.txt).
+**1. Set up once.** You'll need Git, Python 3.11+, Node.js 18+ with npm, Cairo, Pango, FFmpeg with `ffprobe`, LaTeX, and `dvisvgm`. [Ubuntu and Debian package list](requirements/requirements-system.txt).
 
-Run these commands in Bash on Linux, WSL, or macOS. Sign in to Codex with a ChatGPT account that has access to GPT-6.3 Astra.
+Run these commands in Bash on Linux, WSL, or macOS. Sign in with a Claude subscription that includes Claude Fable 5.2. No API key is needed.
 
 ```bash
 git clone --depth 1 https://github.com/HarleyCoops/Math-To-Manim.git
 cd Math-To-Manim
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[render]"
-math-to-manim setup
-math-to-manim login
-math-to-manim doctor --review-mode off
+python -m pip install -e ".[studio]"
+npm install -g @anthropic-ai/claude-code
+claude auth login
+math-to-manim-mythos doctor --ping
 ```
 
-**2. Run the full pipeline.** Check that `doctor` reports a ChatGPT login and paths for FFmpeg and LaTeX. Try this prompt or replace the text in quotes with your own.
+Continue when `doctor` ends with `all checks passed`, shows `claude-fable-5-2: responding`, and lists the act coders as `agent sessions with tools`.
+
+**2. Brief it on the discovery.** This one is [The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026), released December 19, 2026. The planning stages can't browse, so the brief carries the paper's own abstract and introduction, including its sketch of the proof.
 
 ```bash
-math-to-manim run "Trace a sine wave from the height of a dot moving steadily around a circle." \
-  --acts 2 --seconds 60 -q l --review-mode off
+PAPER=The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026
+COMMIT=25d68c071b4859f800ddbe07a3d51f37830104d2
+
+curl -fL "https://raw.githubusercontent.com/openai/math/$COMMIT/preprints/$PAPER/build/main.tex" -o paper.tex
+
+cat > brief.txt <<'BRIEF'
+Make a visually stunning 3D film about the main theorem of the paper below.
+Build every object the viewer needs before the theorem appears. Then follow the
+paper's own sketch of the proof and show why the argument works.
+
+Take every statement, name and number from the source text. Say "the paper
+states" for its new results, and keep them apart from the earlier theorems it
+cites. Close by saying that this is an OpenAI preprint and that the film
+explains the argument but does not prove it.
+
+===== SOURCE: abstract and introduction, LaTeX, from github.com/openai/math =====
+BRIEF
+sed -n '/\\begin{abstract}/,$p' paper.tex | head -n 1300 >> brief.txt
 ```
 
-This example gives Astra a budget of two acts and 60 seconds. Use `-q l` for a 480p preview or `-q h` for 1080p. With `--review-mode off`, Astra still checks the film and skips optional [Jev review](docs/JEV.md). No TypeSafe key is needed.
+**3. Run the full pipeline.**
 
-**3. Watch the film.** When the CLI prints `"status": "completed"`, open the folder shown in `run_dir` (`runs/astra/<run-id>/`). Look for the MP4 named in `video`, the Manim source (`scene.py`), and the run record (`manifest.json`).
+```bash
+math-to-manim-mythos run --brief-file brief.txt --render -q h --fps 30
+```
 
-If interrupted, run `math-to-manim runs` to find the run ID. Replace `RUN_ID` in `math-to-manim resume runs/astra/RUN_ID` to reuse completed work at the original quality. [See the full pipeline and saved files](docs/ASTRA_PIPELINE.md#act-by-act-production).
+This makes a 1080p film with a budget of 240 seconds and eight acts. Plan for more than an hour: our recent seven- and eight-act films took 70 to 90 minutes. Add `--companions paper,lean` to also write a LaTeX paper and a Lean 4 file.
+
+**4. Watch the film.** When the log says `run complete`, open the run folder it prints (`runs/mythos/<run-id>/`). It holds the MP4, the six planning files (`01_intent.json` to `06_scene_spec.json`), the code for each act (`acts/`), the joined Manim source (`mythos_scene.py`), and the run record (`manifest.json`).
+
+If the run stops at a usage limit or your laptop sleeps, finished stages and acts are kept. Find the run ID with `math-to-manim-mythos runs`, then continue:
+
+```bash
+math-to-manim-mythos run --resume RUN_ID --render -q h --fps 30
+```
+
+**Film a different discovery.** Pick a paper from the [`openai/math` history](https://github.com/openai/math/blob/main/history.md), set `PAPER` to its folder name under `preprints/` and `COMMIT` to `main`, then repeat steps 2 and 3. Check that `brief.txt` contains the introduction, since older papers may use a different source layout. [How the pipeline works](docs/MYTHOS_PIPELINE.md).
 
 ---
 
