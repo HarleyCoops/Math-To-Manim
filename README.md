@@ -34,15 +34,32 @@
 
 Turn a new [`openai/math`](https://github.com/openai/math) result into a 3D film of up to four minutes. This is the Mythos pipeline on Claude Fable 5.2, the one behind [our latest featured film](docs/showcase/rank-hidden-in-point-counts/README.md). Six planning stages turn the paper into a scene spec. One coder per act then writes the Manim code, renders a draft, looks at the frames, and fixes what it sees. Your computer renders the final acts and joins them.
 
-**1. Set up once.** You'll need Git, Python 3.11+, Node.js 18+ with npm, Cairo, Pango, FFmpeg with `ffprobe`, LaTeX, and `dvisvgm`. [Ubuntu and Debian package list](requirements/requirements-system.txt).
+**1. Set up once.** This runs on a Mac or a PC. You'll need Git, Python 3.11+, Node.js 18+ with npm, FFmpeg with `ffprobe`, and LaTeX with `dvisvgm` (MacTeX on a Mac, MiKTeX on a PC). A Mac also needs Cairo, Pango, and `pkg-config`.
 
-Run these commands in Bash on Linux, WSL, or macOS. Sign in with a Claude subscription that includes Claude Fable 5.2. No API key is needed.
+Use Terminal on a Mac or Git Bash on a PC, which comes with Git for Windows. Sign in with a Claude subscription that includes Claude Fable 5.2. No API key is needed.
 
 ```bash
 git clone --depth 1 https://github.com/HarleyCoops/Math-To-Manim.git
 cd Math-To-Manim
+```
+
+On a Mac:
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+On a PC:
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+```
+
+Then on either:
+
+```bash
 python -m pip install -e ".[studio]"
 npm install -g @anthropic-ai/claude-code
 claude auth login
