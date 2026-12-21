@@ -1,5 +1,39 @@
 # Math-To-Manim
 
+## Quickstart
+
+Turn a prompt into an MP4. Astra plans the explanation and writes the Manim code. Your computer renders the acts and joins them into a film. Astra checks frames from each draft and the final cut.
+
+**1. Set up Astra once.** You'll need Git, Python 3.11+, Node.js 18+ with npm, Cairo, Pango, FFmpeg with `ffprobe`, LaTeX, and `dvisvgm`. [Ubuntu and Debian package list](requirements/requirements-system.txt).
+
+Run these commands in Bash on Linux, WSL, or macOS. Sign in to Codex with a ChatGPT account that has access to GPT-6.3 Astra.
+
+```bash
+git clone --depth 1 https://github.com/HarleyCoops/Math-To-Manim.git
+cd Math-To-Manim
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[render]"
+math-to-manim setup
+math-to-manim login
+math-to-manim doctor --review-mode off
+```
+
+**2. Run the full pipeline.** Check that `doctor` reports a ChatGPT login and paths for FFmpeg and LaTeX. Try this prompt or replace the text in quotes with your own.
+
+```bash
+math-to-manim run "Trace a sine wave from the height of a dot moving steadily around a circle." \
+  --acts 2 --seconds 60 -q l --review-mode off
+```
+
+This example gives Astra a budget of two acts and 60 seconds. Use `-q l` for a 480p preview or `-q h` for 1080p. With `--review-mode off`, Astra still checks the film and skips optional [Jev review](docs/JEV.md). No TypeSafe key is needed.
+
+**3. Watch the film.** When the CLI prints `"status": "completed"`, open the folder shown in `run_dir` (`runs/astra/<run-id>/`). Look for the MP4 named in `video`, the Manim source (`scene.py`), and the run record (`manifest.json`).
+
+If interrupted, run `math-to-manim runs` to find the run ID. Replace `RUN_ID` in `math-to-manim resume runs/astra/RUN_ID` to reuse completed work at the original quality. [See the full pipeline and saved files](docs/ASTRA_PIPELINE.md#act-by-act-production).
+
+---
+
 <a href="https://www.star-history.com/?repos=HarleyCoops%2FMath-To-Manim&type=date&legend=top-left">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=HarleyCoops/Math-To-Manim&type=date&theme=dark&legend=top-left&sealed_token=EjITEOSI8nKcGNkepdjUHZ8WTRNOw4dKGtyggkiM_yrNBnjxIr00U2Pgt5DqaUF8Qgx4-WIhM4WdOM2ipFiXTXOJxhJU87yp_iOKrGOHkaIBES1Wrpn1f7i_TMd8chdgnaa09DKge1DJ93Hwe4MmjX0YO1PpzSsDF9ebqWr0MDDTnpRzPNbPUvweMI00" />
