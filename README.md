@@ -32,7 +32,7 @@
 
 ## Quickstart
 
-Turn a new [`openai/math`](https://github.com/openai/math) result into a 3D film of up to four minutes. This is the Mythos pipeline on Claude Fable 5.2, the one behind [our latest featured film](docs/showcase/rank-hidden-in-point-counts/README.md). Six planning stages turn the paper into a scene spec. One coder per act then writes the Manim code, renders a draft, looks at the frames, and fixes what it sees. Your computer renders the final acts and joins them.
+Turn a new [`openai/math`](https://github.com/openai/math) result into a 3D film of up to four minutes. This is the Mythos pipeline on Claude Fable 5.2, the one behind [The Rank Is Hidden in the Point Counts](docs/showcase/rank-hidden-in-point-counts/README.md). Six planning stages turn the paper into a scene spec. One coder per act then writes the Manim code, renders a draft, looks at the frames, and fixes what it sees. Your computer renders the final acts and joins them.
 
 **1. Set up once.** This runs on a Mac or a PC. You'll need Git, Python 3.11+, Node.js 18+ with npm, FFmpeg with `ffprobe`, and LaTeX with `dvisvgm` (MacTeX on a Mac, MiKTeX on a PC). A Mac also needs Cairo, Pango, and `pkg-config`.
 
@@ -124,7 +124,17 @@ math-to-manim-mythos run --resume RUN_ID --render -q h --fps 30
 
 ## Featured Films
 
-### Latest: A Universe Held Up by Almost Nothing (`math-to-manim-mythos` · Claude Fable 5.2, 8 acts, 3 min 55 s)
+### The Sixth Expert · INTELLECT-4 on a Raspberry Pi 5 and an H200
+
+[![A field of expert replacements, the sixth-place contest and the crossing between two measured router inputs](docs/showcase/assets/the-sixth-expert.gif)](docs/showcase/assets/the-sixth-expert.mp4)
+
+**[Watch the film · 3 min 37.2 s · 720p30](docs/showcase/assets/the-sixth-expert.mp4)** · [Seven acts, six planning stages and Manim source](docs/showcase/the-sixth-expert/) · [Substrate experiment and data](https://github.com/HarleyCoops/Substrate/tree/main/08-intellect4-pi5/pi/results/2026-12-25-router-boundaries)
+
+The H200 put expert 100 in sixth place. Expert 30 was next in line. Why did the Raspberry Pi give the last seat to expert 179, ranked eighth? Fly over all **4,920** decisions, zoom into the gradient of a score gap, then follow the two score surfaces to a tie. Five other experts still rank higher at the crossing.
+
+On this shared prefix, accounting for the gradient improved the ranking of changed sets from **0.7364 to 0.7582 AUC**. Testing every pair reached **0.7583**. The final act shows why even the two builds on one H200 need to be compared.
+
+### A Universe Held Up by Almost Nothing (`math-to-manim-mythos` · Claude Fable 5.2, 8 acts, 3 min 55 s)
 
 [![Scenes from A Universe Held Up by Almost Nothing: a field of hidden shapes, a torus that twists as it travels, three giant energies, the zoom into the leftover, the well, and a ball resting in a canyon](docs/showcase/assets/universe-held-up-by-almost-nothing.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/universe-held-up-by-almost-nothing-film-2026-12-21/universe-held-up-by-almost-nothing-720p.mp4)
 

@@ -1,0 +1,804 @@
+{
+  "shots": [
+    {
+      "beat": 1,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "title1",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3
+      },
+      "caption_text": "The Sixth Expert",
+      "seconds": 3,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 2,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "grid",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4
+      },
+      "caption_text": "The same tokens pass through forty learned routing layers.",
+      "seconds": 4,
+      "formula_id": "grid",
+      "part_index": null
+    },
+    {
+      "beat": 3,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "landscape",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3.5
+      },
+      "caption_text": "Each column follows one token. Each row is a layer.",
+      "seconds": 3.5,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 4,
+      "act_number": 1,
+      "verb": "TILT_3D",
+      "target": "landscape",
+      "params": {
+        "zoom": 0.91,
+        "phi": 58,
+        "theta": -63,
+        "position": "station center",
+        "run_time": 4
+      },
+      "caption_text": "Height counts how many of the six experts changed.",
+      "seconds": 4,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 5,
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "landscape",
+      "params": {
+        "zoom": 0.91,
+        "phi": 58,
+        "theta": -63,
+        "position": "station center",
+        "run_time": 4.3
+      },
+      "caption_text": "Look for one replacement at position 16, layer 16.",
+      "seconds": 4.3,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 6,
+      "act_number": 1,
+      "verb": "RETURN_2D",
+      "target": "landscape",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3
+      },
+      "caption_text": "What happened at that one decision?",
+      "seconds": 3,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 7,
+      "act_number": 2,
+      "verb": "HEADLINE",
+      "target": "title2",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3
+      },
+      "caption_text": "Six experts get a seat.",
+      "seconds": 3,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 8,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "constellation",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3.5
+      },
+      "caption_text": "One layer scores 256 experts. One shared expert always runs.",
+      "seconds": 3.5,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 9,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "choice",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3.5
+      },
+      "caption_text": "The six highest scores win the routed seats.",
+      "seconds": 3.5,
+      "formula_id": "choice",
+      "part_index": null
+    },
+    {
+      "beat": 10,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "seats",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3
+      },
+      "caption_text": "These six ran on the H200.",
+      "seconds": 3,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 11,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "exchange",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3.8
+      },
+      "caption_text": "Five remained on the Pi. Expert 179 replaced expert 100.",
+      "seconds": 3.8,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 12,
+      "act_number": 2,
+      "verb": "BEAT",
+      "target": "exchange",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3
+      },
+      "caption_text": "The challenger began in eighth place.",
+      "seconds": 3,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 13,
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "title3",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3
+      },
+      "caption_text": "Each expert sees the same input.",
+      "seconds": 3,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 14,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "gate",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4.6
+      },
+      "caption_text": "Each gate row reads the same normalized input.",
+      "seconds": 4.6,
+      "formula_id": "gate",
+      "part_index": null
+    },
+    {
+      "beat": 15,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "response",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4.2
+      },
+      "caption_text": "The square root of softplus turns each projection into a response.",
+      "seconds": 4.2,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 16,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "response",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3
+      },
+      "caption_text": "Bias shifts the selection score.",
+      "seconds": 3,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 17,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "race",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4
+      },
+      "caption_text": "Expert 30 trails by less than expert 179.",
+      "seconds": 4,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 18,
+      "act_number": 3,
+      "verb": "BEAT",
+      "target": "race",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3
+      },
+      "caption_text": "Which rival can reach a tie with a shorter step?",
+      "seconds": 3,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 19,
+      "act_number": 4,
+      "verb": "HEADLINE",
+      "target": "title4",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3
+      },
+      "caption_text": "How fast can a gap close?",
+      "seconds": 3,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 20,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "deriv",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4.3
+      },
+      "caption_text": "The chain rule gives the sensitivity of one score.",
+      "seconds": 4.3,
+      "formula_id": "deriv",
+      "part_index": null
+    },
+    {
+      "beat": 21,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "gap",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3.7
+      },
+      "caption_text": "A pair ties when its score gap reaches zero.",
+      "seconds": 3.7,
+      "formula_id": "gap",
+      "part_index": null
+    },
+    {
+      "beat": 22,
+      "act_number": 4,
+      "verb": "ZOOM_IN",
+      "target": "gap",
+      "params": {
+        "zoom": 2.1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3
+      },
+      "caption_text": "The difference of gradients points perpendicular to that tie.",
+      "seconds": 3,
+      "formula_id": "gap",
+      "part_index": 5
+    },
+    {
+      "beat": 23,
+      "act_number": 4,
+      "verb": "PULL_BACK",
+      "target": "gap",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 2
+      },
+      "caption_text": "Turn around to close the gap fastest.",
+      "seconds": 2,
+      "formula_id": "gap",
+      "part_index": null
+    },
+    {
+      "beat": 24,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "rays",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4.2
+      },
+      "caption_text": "Follow each rival\u2019s own direction of fastest decline.",
+      "seconds": 4.2,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 25,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "rays",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3.6
+      },
+      "caption_text": "The larger gap falls more steeply.",
+      "seconds": 3.6,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 26,
+      "act_number": 4,
+      "verb": "BEAT",
+      "target": "rays",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4
+      },
+      "caption_text": "Rank eight reaches zero first along its own normal.",
+      "seconds": 4,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 27,
+      "act_number": 5,
+      "verb": "HEADLINE",
+      "target": "title5",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3
+      },
+      "caption_text": "Watch eighth place take sixth.",
+      "seconds": 3,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 28,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "dist",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3.8
+      },
+      "caption_text": "Divide the gap by its steepest rate of change.",
+      "seconds": 3.8,
+      "formula_id": "dist",
+      "part_index": null
+    },
+    {
+      "beat": 29,
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "dist",
+      "params": {
+        "zoom": 3,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4.1
+      },
+      "caption_text": "This length measures sensitivity to movement in the input.",
+      "seconds": 4.1,
+      "formula_id": "dist",
+      "part_index": 4
+    },
+    {
+      "beat": 30,
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "dist",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 2.4
+      },
+      "caption_text": "The result estimates a local distance.",
+      "seconds": 2.4,
+      "formula_id": "dist",
+      "part_index": null
+    },
+    {
+      "beat": 31,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "path",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3.5
+      },
+      "caption_text": "Join the two measured inputs with an interpolated line.",
+      "seconds": 3.5,
+      "formula_id": "path",
+      "part_index": null
+    },
+    {
+      "beat": 32,
+      "act_number": 5,
+      "verb": "TILT_3D",
+      "target": "sheets",
+      "params": {
+        "zoom": 0.91,
+        "phi": 58,
+        "theta": -63,
+        "position": "station center",
+        "run_time": 4.1
+      },
+      "caption_text": "Height is score. The two horizontal axes use different scales.",
+      "seconds": 4.1,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 33,
+      "act_number": 5,
+      "verb": "ORBIT",
+      "target": "sheets",
+      "params": {
+        "zoom": 0.91,
+        "phi": 58,
+        "theta": -63,
+        "position": "station center",
+        "run_time": 5
+      },
+      "caption_text": "Where the sheets meet, both experts score equally.",
+      "seconds": 5,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 34,
+      "act_number": 5,
+      "verb": "ORBIT",
+      "target": "chord",
+      "params": {
+        "zoom": 0.91,
+        "phi": 58,
+        "theta": -63,
+        "position": "station center",
+        "run_time": 3.9
+      },
+      "caption_text": "Five other experts still score higher at the crossing.",
+      "seconds": 3.9,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 35,
+      "act_number": 5,
+      "verb": "RETURN_2D",
+      "target": "chord",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 2
+      },
+      "caption_text": "Expert 179 now has the sixth seat.",
+      "seconds": 2,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 36,
+      "act_number": 6,
+      "verb": "HEADLINE",
+      "target": "title6",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3
+      },
+      "caption_text": "How often does rank mislead us?",
+      "seconds": 3,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 37,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "pairs",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4
+      },
+      "caption_text": "Compare six selected experts to 250 challengers each time.",
+      "seconds": 4,
+      "formula_id": "pairs",
+      "part_index": null
+    },
+    {
+      "beat": 38,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "rankfield",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4
+      },
+      "caption_text": "Sometimes the closest challenger starts below seventh.",
+      "seconds": 4,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 39,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "roc",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4.8
+      },
+      "caption_text": "Sweep the threshold from small distances to large ones.",
+      "seconds": 4.8,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 40,
+      "act_number": 6,
+      "verb": "BEAT",
+      "target": "roc",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3.6
+      },
+      "caption_text": "The corrected gap separates changed and unchanged sets better.",
+      "seconds": 3.6,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 41,
+      "act_number": 6,
+      "verb": "BEAT",
+      "target": "roc",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3.4
+      },
+      "caption_text": "Searching every pair adds little to that ranking.",
+      "seconds": 3.4,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 42,
+      "act_number": 7,
+      "verb": "HEADLINE",
+      "target": "title7",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 3
+      },
+      "caption_text": "Can we reconstruct the switch?",
+      "seconds": 3,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 43,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "linear",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4.5
+      },
+      "caption_text": "Use both measured inputs to reconstruct the score changes.",
+      "seconds": 4.5,
+      "formula_id": "linear",
+      "part_index": null
+    },
+    {
+      "beat": 44,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "verdict",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4.3
+      },
+      "caption_text": "Only 117 positions have complete paired inputs.",
+      "seconds": 4.3,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 45,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "control",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4
+      },
+      "caption_text": "Repeating each H200 build reproduced its own routing.",
+      "seconds": 4,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 46,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "control",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4
+      },
+      "caption_text": "The two builds disagreed on 876 decisions.",
+      "seconds": 4,
+      "formula_id": null,
+      "part_index": null
+    },
+    {
+      "beat": 47,
+      "act_number": 7,
+      "verb": "BEAT",
+      "target": "coda",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "position": "station center",
+        "run_time": 4
+      },
+      "caption_text": "Repeat on fresh prompts with a stable measurement method.",
+      "seconds": 4,
+      "formula_id": null,
+      "part_index": null
+    }
+  ],
+  "camera_score": "Travel right between seven stations. Rise above the route field, descend to read the local rank, then fly into the normal. The slowest approach enters the denominator before the two translucent score surfaces separate. Orbit through the crossing, recover the overhead frame and let the last control hold still."
+}

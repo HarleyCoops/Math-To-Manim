@@ -2,6 +2,12 @@
 
 > Back to the [main README](../README.md) · [Playable Gallery](index.html)
 
+## The Sixth Expert
+
+[Watch the film · 3 min 37.2 s](showcase/assets/the-sixth-expert.mp4) · [Production notes and checked scene](showcase/the-sixth-expert/) · [Experiment](https://github.com/HarleyCoops/Substrate/tree/main/08-intellect4-pi5/pi/results/2026-12-25-router-boundaries)
+
+An INTELLECT-4 router chooses six experts out of 256. Follow a real eighth-ranked challenger to a sixth-place tie, then check the explanation against all 4,920 decisions on the shared prefix.
+
 ## Featured: One Voice on the Cube (film of the symmetric q-stability proof that was checked in Lean 4)
 
 [![Eight scenes from the film, 42 seconds: a cube with a vote of +1 or −1 on each corner and the noise that spreads one corner to all the others; the score S_q as a curve that changes from a cap to a bowl as q grows; a 3D surface over q and ρ for the gap between majority and a dictator, with a flat seam at q = 1; the box of the q = 9 proof cut into 37 slabs; a wall of tiles for the 276,778 leaves of the cover; the 13 Lean statements with the certificates behind them; the credit card](showcase/assets/one-voice-on-the-cube.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/one-voice-on-the-cube-film-2026-12-09/one-voice-on-the-cube-720p.mp4)
