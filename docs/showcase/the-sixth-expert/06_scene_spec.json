@@ -1,0 +1,829 @@
+{
+  "scene_name": "TheSixthExpertJourney",
+  "scene_class": "ThreeDScene",
+  "palette": {
+    "background": "#0c0c0b",
+    "text": "#faf9f5",
+    "incumbent and gradient": "light, cyan #52d6cf",
+    "challenger and gap": "interaction, amber #ffbf68",
+    "rank seven": "matter, coral #ef7968",
+    "grid and baseline": "structure, slate #546b85"
+  },
+  "objects": [
+    {
+      "id": "grid",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "123",
+          "\\times 40",
+          "=4{,}920"
+        ],
+        "placement": "centered on station floor with addressable parts"
+      }
+    },
+    {
+      "id": "choice",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "S(h)",
+          "=",
+          "\\mathrm{TopSix}",
+          "\\left(s(h)\\right)"
+        ],
+        "placement": "centered on station floor with addressable parts"
+      }
+    },
+    {
+      "id": "gate",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "s_i(h)",
+          "=",
+          "\\sqrt{\\log(1+e^{z_i})}",
+          "+ b_i",
+          "\\qquad z_i=w_i^{\\mathsf T}h"
+        ],
+        "placement": "centered on station floor with addressable parts"
+      }
+    },
+    {
+      "id": "deriv",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "g_i=\\nabla_h s_i",
+          "=",
+          "\\frac{\\sigma(z_i)}{2\\sqrt{\\log(1+e^{z_i})}}",
+          "w_i"
+        ],
+        "placement": "centered on station floor with addressable parts"
+      }
+    },
+    {
+      "id": "gap",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\Delta_{ij}",
+          "=",
+          "s_i-s_j",
+          "\\qquad \\nabla\\Delta_{ij}",
+          "=",
+          "g_i-g_j"
+        ],
+        "placement": "centered on station floor with addressable parts"
+      }
+    },
+    {
+      "id": "dist",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "d_{ij}",
+          "\\approx",
+          "|s_i-s_j|",
+          "\\big/",
+          "\\lVert g_i-g_j\\rVert_2"
+        ],
+        "placement": "centered on station floor with addressable parts"
+      }
+    },
+    {
+      "id": "path",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "h(t)",
+          "=",
+          "h_{\\rm H200}",
+          "+t(h_{\\rm Pi}-h_{\\rm H200})"
+        ],
+        "placement": "centered on station floor with addressable parts"
+      }
+    },
+    {
+      "id": "pairs",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "4{,}920",
+          "\\times 6",
+          "\\times 250",
+          "=7{,}380{,}000"
+        ],
+        "placement": "centered on station floor with addressable parts"
+      }
+    },
+    {
+      "id": "linear",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\widehat{s}_i",
+          "=",
+          "s_i(h_{\\rm H200})",
+          "+g_i^\\mathsf{T}",
+          "(h_{\\rm Pi}-h_{\\rm H200})"
+        ],
+        "placement": "centered on station floor with addressable parts"
+      }
+    },
+    {
+      "id": "title1",
+      "kind": "Text",
+      "spec": "The Sixth Expert"
+    },
+    {
+      "id": "title2",
+      "kind": "Text",
+      "spec": "Six experts get a seat."
+    },
+    {
+      "id": "title3",
+      "kind": "Text",
+      "spec": "Each expert sees the same input."
+    },
+    {
+      "id": "title4",
+      "kind": "Text",
+      "spec": "How fast can a gap close?"
+    },
+    {
+      "id": "title5",
+      "kind": "Text",
+      "spec": "Watch eighth place take sixth."
+    },
+    {
+      "id": "title6",
+      "kind": "Text",
+      "spec": "How often does rank mislead us?"
+    },
+    {
+      "id": "title7",
+      "kind": "Text",
+      "spec": "Can we reconstruct the switch?"
+    },
+    {
+      "id": "landscape",
+      "kind": "VGroup",
+      "spec": "Center a 123 by 40 wire landscape at the origin. Each height counts replaced experts. Draw every layer ridge and mark column 16, layer 16 with a gold beacon."
+    },
+    {
+      "id": "constellation",
+      "kind": "VGroup",
+      "spec": "Arrange all H200 scores by descending rank in a 16 by 16 grid. Select the first six and dim the rest."
+    },
+    {
+      "id": "seats",
+      "kind": "VGroup",
+      "spec": "Show the actual H200 set in six adjacent seats. Hold IDs 205,190,37,2,15 fixed and color the final seat cyan."
+    },
+    {
+      "id": "exchange",
+      "kind": "VGroup",
+      "spec": "Replace 100 by amber 179. Label the new expert by its former rank."
+    },
+    {
+      "id": "response",
+      "kind": "VGroup",
+      "spec": "Sample square-root softplus over a horizontal projection axis, then translate it vertically by an illustrative bias."
+    },
+    {
+      "id": "race",
+      "kind": "VGroup",
+      "spec": "Plot the three H200 score gaps relative to sixth. Label the leaders with their IDs and the two nonzero gaps."
+    },
+    {
+      "id": "rays",
+      "kind": "VGroup",
+      "spec": "Draw the two local gap slopes in their respective steepest descent directions. Mark zero intercepts in input units and compare with nonlinear line searches."
+    },
+    {
+      "id": "sheets",
+      "kind": "VGroup",
+      "spec": "Build two wire surfaces from exact smooth scores using the common plane spanned by the negative normal and residual displacement. Interpolate between measured endpoints. Show the tie seam."
+    },
+    {
+      "id": "chord",
+      "kind": "VGroup",
+      "spec": "Move a pair of markers along the straight line in input space and their separate score curves. Solve for equality by bisection. Count the other experts above the tie."
+    },
+    {
+      "id": "rankfield",
+      "kind": "VGroup",
+      "spec": "Aggregate all 4920 ranks. Label the count at rank eight, nine and beyond, using a common linear scale."
+    },
+    {
+      "id": "roc",
+      "kind": "VGroup",
+      "spec": "Draw true-positive against false-positive rate as a threshold sweeps, awarding half credit to ties in the area. Overlay corrected pair and full-search curves at their actual separation."
+    },
+    {
+      "id": "verdict",
+      "kind": "VGroup",
+      "spec": "Count true positives, false negatives and false positives from rows with both endpoints."
+    },
+    {
+      "id": "control",
+      "kind": "VGroup",
+      "spec": "A second field marks changes between the original and instrumented H200 builds at the same positions. Keep the count separate from the Pi comparison."
+    },
+    {
+      "id": "coda",
+      "kind": "VGroup",
+      "spec": "Close on the question of which conclusions survive a stable capture and new prompts."
+    }
+  ],
+  "acts": [
+    {
+      "act": 1,
+      "title": "The Sixth Expert",
+      "seconds": 25,
+      "set_piece": "Pair the Pi and H200 on the same prompt and common continuation. Build a surface from how many of the six slots changed at each position and learned layer. Pick out a single replacement and give it coordinates.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3,
+          "do": "HEADLINE at station center. The Sixth Expert Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "title1",
+            "part": null
+          },
+          "caption": "The Sixth Expert"
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4,
+          "do": "SHOW at station center. {'latex_parts': ['123', '\\\\times 40', '=4{,}920'], 'placement': 'centered on station floor with addressable parts'} Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "grid",
+            "part": null
+          },
+          "caption": "The same tokens pass through forty learned routing layers."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 3.5,
+          "do": "SHOW at station center. Center a 123 by 40 wire landscape at the origin. Each height counts replaced experts. Draw every layer ridge and mark column 16, layer 16 with a gold beacon. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "landscape",
+            "part": null
+          },
+          "caption": "Each column follows one token. Each row is a layer."
+        },
+        {
+          "b": 4,
+          "verb": "TILT_3D",
+          "s": 4,
+          "do": "TILT_3D at station center. Center a 123 by 40 wire landscape at the origin. Each height counts replaced experts. Draw every layer ridge and mark column 16, layer 16 with a gold beacon. Camera destination phi 58, theta -63, zoom 0.91.",
+          "target": {
+            "id": "landscape",
+            "part": null
+          },
+          "caption": "Height counts how many of the six experts changed."
+        },
+        {
+          "b": 5,
+          "verb": "ORBIT",
+          "s": 4.3,
+          "do": "ORBIT at station center. Center a 123 by 40 wire landscape at the origin. Each height counts replaced experts. Draw every layer ridge and mark column 16, layer 16 with a gold beacon. Camera destination phi 58, theta -63, zoom 0.91.",
+          "target": {
+            "id": "landscape",
+            "part": null
+          },
+          "caption": "Look for one replacement at position 16, layer 16."
+        },
+        {
+          "b": 6,
+          "verb": "RETURN_2D",
+          "s": 3,
+          "do": "RETURN_2D at station center. Center a 123 by 40 wire landscape at the origin. Each height counts replaced experts. Draw every layer ridge and mark column 16, layer 16 with a gold beacon. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "landscape",
+            "part": null
+          },
+          "caption": "What happened at that one decision?"
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "title": "Who gets the sixth seat?",
+      "seconds": 23,
+      "set_piece": "Show all 256 candidate scores before selection. Lift the highest six into a ring. Five IDs remain while 100 leaves and 179 enters. Reveal that the challenger began in eighth place.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3,
+          "do": "HEADLINE at station center. Six experts get a seat. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "title2",
+            "part": null
+          },
+          "caption": "Six experts get a seat."
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 3.5,
+          "do": "SHOW at station center. Arrange all H200 scores by descending rank in a 16 by 16 grid. Select the first six and dim the rest. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "constellation",
+            "part": null
+          },
+          "caption": "One layer scores 256 experts. One shared expert always runs."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 3.5,
+          "do": "SHOW at station center. {'latex_parts': ['S(h)', '=', '\\\\mathrm{TopSix}', '\\\\left(s(h)\\\\right)'], 'placement': 'centered on station floor with addressable parts'} Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "choice",
+            "part": null
+          },
+          "caption": "The six highest scores win the routed seats."
+        },
+        {
+          "b": 4,
+          "verb": "SHOW",
+          "s": 3,
+          "do": "SHOW at station center. Show the actual H200 set in six adjacent seats. Hold IDs 205,190,37,2,15 fixed and color the final seat cyan. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "seats",
+            "part": null
+          },
+          "caption": "These six ran on the H200."
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 3.8,
+          "do": "SHOW at station center. Replace 100 by amber 179. Label the new expert by its former rank. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "exchange",
+            "part": null
+          },
+          "caption": "Five remained on the Pi. Expert 179 replaced expert 100."
+        },
+        {
+          "b": 6,
+          "verb": "BEAT",
+          "s": 3,
+          "do": "BEAT at station center. Replace 100 by amber 179. Label the new expert by its former rank. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "exchange",
+            "part": null
+          },
+          "caption": "The challenger began in eighth place."
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "title": "One input, many scores",
+      "seconds": 25,
+      "set_piece": "Normalize the incoming state and pair it with a row of the gate matrix. Apply the smooth square-root softplus and selection bias. Measure gaps for 30 and 179 behind 100. The smaller gap makes 30 look safer to bet on.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3,
+          "do": "HEADLINE at station center. Each expert sees the same input. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "title3",
+            "part": null
+          },
+          "caption": "Each expert sees the same input."
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4.6,
+          "do": "SHOW at station center. {'latex_parts': ['s_i(h)', '=', '\\\\sqrt{\\\\log(1+e^{z_i})}', '+ b_i', '\\\\qquad z_i=w_i^{\\\\mathsf T}h'], 'placement': 'centered on station floor with addressable parts'} Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "gate",
+            "part": null
+          },
+          "caption": "Each gate row reads the same normalized input."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 4.2,
+          "do": "SHOW at station center. Sample square-root softplus over a horizontal projection axis, then translate it vertically by an illustrative bias. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "response",
+            "part": null
+          },
+          "caption": "The square root of softplus turns each projection into a response."
+        },
+        {
+          "b": 4,
+          "verb": "SHOW",
+          "s": 3,
+          "do": "SHOW at station center. Sample square-root softplus over a horizontal projection axis, then translate it vertically by an illustrative bias. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "response",
+            "part": null
+          },
+          "caption": "Bias shifts the selection score."
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 4,
+          "do": "SHOW at station center. Plot the three H200 score gaps relative to sixth. Label the leaders with their IDs and the two nonzero gaps. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "race",
+            "part": null
+          },
+          "caption": "Expert 30 trails by less than expert 179."
+        },
+        {
+          "b": 6,
+          "verb": "BEAT",
+          "s": 3,
+          "do": "BEAT at station center. Plot the three H200 score gaps relative to sixth. Label the leaders with their IDs and the two nonzero gaps. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "race",
+            "part": null
+          },
+          "caption": "Which rival can reach a tie with a shorter step?"
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "title": "A tie has a direction",
+      "seconds": 31,
+      "set_piece": "Differentiate a score, then subtract the two gradient vectors. The steepest local decline in their gap lies along the negative normal. Intersect both linear approximations with zero and compare distances. Test each estimate by searching along its own normal.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3,
+          "do": "HEADLINE at station center. How fast can a gap close? Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "title4",
+            "part": null
+          },
+          "caption": "How fast can a gap close?"
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4.3,
+          "do": "SHOW at station center. {'latex_parts': ['g_i=\\\\nabla_h s_i', '=', '\\\\frac{\\\\sigma(z_i)}{2\\\\sqrt{\\\\log(1+e^{z_i})}}', 'w_i'], 'placement': 'centered on station floor with addressable parts'} Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "deriv",
+            "part": null
+          },
+          "caption": "The chain rule gives the sensitivity of one score."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 3.7,
+          "do": "SHOW at station center. {'latex_parts': ['\\\\Delta_{ij}', '=', 's_i-s_j', '\\\\qquad \\\\nabla\\\\Delta_{ij}', '=', 'g_i-g_j'], 'placement': 'centered on station floor with addressable parts'} Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "gap",
+            "part": null
+          },
+          "caption": "A pair ties when its score gap reaches zero."
+        },
+        {
+          "b": 4,
+          "verb": "ZOOM_IN",
+          "s": 3,
+          "do": "ZOOM_IN at station center. {'latex_parts': ['\\\\Delta_{ij}', '=', 's_i-s_j', '\\\\qquad \\\\nabla\\\\Delta_{ij}', '=', 'g_i-g_j'], 'placement': 'centered on station floor with addressable parts'} Camera destination phi 0, theta -90, zoom 2.1.",
+          "target": {
+            "id": "gap",
+            "part": 5
+          },
+          "caption": "The difference of gradients points perpendicular to that tie."
+        },
+        {
+          "b": 5,
+          "verb": "PULL_BACK",
+          "s": 2,
+          "do": "PULL_BACK at station center. {'latex_parts': ['\\\\Delta_{ij}', '=', 's_i-s_j', '\\\\qquad \\\\nabla\\\\Delta_{ij}', '=', 'g_i-g_j'], 'placement': 'centered on station floor with addressable parts'} Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "gap",
+            "part": null
+          },
+          "caption": "Turn around to close the gap fastest."
+        },
+        {
+          "b": 6,
+          "verb": "SHOW",
+          "s": 4.2,
+          "do": "SHOW at station center. Draw the two local gap slopes in their respective steepest descent directions. Mark zero intercepts in input units and compare with nonlinear line searches. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "rays",
+            "part": null
+          },
+          "caption": "Follow each rival\u2019s own direction of fastest decline."
+        },
+        {
+          "b": 7,
+          "verb": "SHOW",
+          "s": 3.6,
+          "do": "SHOW at station center. Draw the two local gap slopes in their respective steepest descent directions. Mark zero intercepts in input units and compare with nonlinear line searches. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "rays",
+            "part": null
+          },
+          "caption": "The larger gap falls more steeply."
+        },
+        {
+          "b": 8,
+          "verb": "BEAT",
+          "s": 4,
+          "do": "BEAT at station center. Draw the two local gap slopes in their respective steepest descent directions. Mark zero intercepts in input units and compare with nonlinear line searches. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "rays",
+            "part": null
+          },
+          "caption": "Rank eight reaches zero first along its own normal."
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "title": "Crossing the boundary",
+      "seconds": 35,
+      "set_piece": "Zoom into the denominator and turn it into a coordinate axis. Lay out the plane containing the measured input displacement and the local pair normal. Lift the scores into two surfaces, trace their seam and follow the interpolated path. Check all 256 experts at the crossing.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3,
+          "do": "HEADLINE at station center. Watch eighth place take sixth. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "title5",
+            "part": null
+          },
+          "caption": "Watch eighth place take sixth."
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 3.8,
+          "do": "SHOW at station center. {'latex_parts': ['d_{ij}', '\\\\approx', '|s_i-s_j|', '\\\\big/', '\\\\lVert g_i-g_j\\\\rVert_2'], 'placement': 'centered on station floor with addressable parts'} Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "dist",
+            "part": null
+          },
+          "caption": "Divide the gap by its steepest rate of change."
+        },
+        {
+          "b": 3,
+          "verb": "ZOOM_IN",
+          "s": 4.1,
+          "do": "ZOOM_IN at station center. {'latex_parts': ['d_{ij}', '\\\\approx', '|s_i-s_j|', '\\\\big/', '\\\\lVert g_i-g_j\\\\rVert_2'], 'placement': 'centered on station floor with addressable parts'} Camera destination phi 0, theta -90, zoom 3.",
+          "target": {
+            "id": "dist",
+            "part": 4
+          },
+          "caption": "This length measures sensitivity to movement in the input."
+        },
+        {
+          "b": 4,
+          "verb": "PULL_BACK",
+          "s": 2.4,
+          "do": "PULL_BACK at station center. {'latex_parts': ['d_{ij}', '\\\\approx', '|s_i-s_j|', '\\\\big/', '\\\\lVert g_i-g_j\\\\rVert_2'], 'placement': 'centered on station floor with addressable parts'} Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "dist",
+            "part": null
+          },
+          "caption": "The result estimates a local distance."
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 3.5,
+          "do": "SHOW at station center. {'latex_parts': ['h(t)', '=', 'h_{\\\\rm H200}', '+t(h_{\\\\rm Pi}-h_{\\\\rm H200})'], 'placement': 'centered on station floor with addressable parts'} Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "path",
+            "part": null
+          },
+          "caption": "Join the two measured inputs with an interpolated line."
+        },
+        {
+          "b": 6,
+          "verb": "TILT_3D",
+          "s": 4.1,
+          "do": "TILT_3D at station center. Build two wire surfaces from exact smooth scores using the common plane spanned by the negative normal and residual displacement. Interpolate between measured endpoints. Show the tie seam. Camera destination phi 58, theta -63, zoom 0.91.",
+          "target": {
+            "id": "sheets",
+            "part": null
+          },
+          "caption": "Height is score. The two horizontal axes use different scales."
+        },
+        {
+          "b": 7,
+          "verb": "ORBIT",
+          "s": 5,
+          "do": "ORBIT at station center. Build two wire surfaces from exact smooth scores using the common plane spanned by the negative normal and residual displacement. Interpolate between measured endpoints. Show the tie seam. Camera destination phi 58, theta -63, zoom 0.91.",
+          "target": {
+            "id": "sheets",
+            "part": null
+          },
+          "caption": "Where the sheets meet, both experts score equally."
+        },
+        {
+          "b": 8,
+          "verb": "ORBIT",
+          "s": 3.9,
+          "do": "ORBIT at station center. Move a pair of markers along the straight line in input space and their separate score curves. Solve for equality by bisection. Count the other experts above the tie. Camera destination phi 58, theta -63, zoom 0.91.",
+          "target": {
+            "id": "chord",
+            "part": null
+          },
+          "caption": "Five other experts still score higher at the crossing."
+        },
+        {
+          "b": 9,
+          "verb": "RETURN_2D",
+          "s": 2,
+          "do": "RETURN_2D at station center. Move a pair of markers along the straight line in input space and their separate score curves. Solve for equality by bisection. Count the other experts above the tie. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "chord",
+            "part": null
+          },
+          "caption": "Expert 179 now has the sixth seat."
+        }
+      ]
+    },
+    {
+      "act": 6,
+      "title": "A full sweep",
+      "seconds": 26,
+      "set_piece": "Enumerate the 1,500 active and inactive pairs per decision. Count the cases where a lower-ranked candidate is nearer. Trace the empirical ranking curves for three predictors, then compare their areas. Separate identifying the rival from identifying sensitive positions.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3,
+          "do": "HEADLINE at station center. How often does rank mislead us? Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "title6",
+            "part": null
+          },
+          "caption": "How often does rank mislead us?"
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4,
+          "do": "SHOW at station center. {'latex_parts': ['4{,}920', '\\\\times 6', '\\\\times 250', '=7{,}380{,}000'], 'placement': 'centered on station floor with addressable parts'} Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "pairs",
+            "part": null
+          },
+          "caption": "Compare six selected experts to 250 challengers each time."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 4,
+          "do": "SHOW at station center. Aggregate all 4920 ranks. Label the count at rank eight, nine and beyond, using a common linear scale. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "rankfield",
+            "part": null
+          },
+          "caption": "Sometimes the closest challenger starts below seventh."
+        },
+        {
+          "b": 4,
+          "verb": "SHOW",
+          "s": 4.8,
+          "do": "SHOW at station center. Draw true-positive against false-positive rate as a threshold sweeps, awarding half credit to ties in the area. Overlay corrected pair and full-search curves at their actual separation. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "roc",
+            "part": null
+          },
+          "caption": "Sweep the threshold from small distances to large ones."
+        },
+        {
+          "b": 5,
+          "verb": "BEAT",
+          "s": 3.6,
+          "do": "BEAT at station center. Draw true-positive against false-positive rate as a threshold sweeps, awarding half credit to ties in the area. Overlay corrected pair and full-search curves at their actual separation. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "roc",
+            "part": null
+          },
+          "caption": "The corrected gap separates changed and unchanged sets better."
+        },
+        {
+          "b": 6,
+          "verb": "BEAT",
+          "s": 3.4,
+          "do": "BEAT at station center. Draw true-positive against false-positive rate as a threshold sweeps, awarding half credit to ties in the area. Overlay corrected pair and full-search curves at their actual separation. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "roc",
+            "part": null
+          },
+          "caption": "Searching every pair adds little to that ranking."
+        }
+      ]
+    },
+    {
+      "act": 7,
+      "title": "A measurement changes the picture",
+      "seconds": 27,
+      "set_piece": "Apply the linear score update to every expert on the 117 completed inputs. Display detections, misses and false alarms. Compare repeated H200 builds and reveal a new field of changes. End with the need for a stable capture and independent prompts.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3,
+          "do": "HEADLINE at station center. Can we reconstruct the switch? Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "title7",
+            "part": null
+          },
+          "caption": "Can we reconstruct the switch?"
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4.5,
+          "do": "SHOW at station center. {'latex_parts': ['\\\\widehat{s}_i', '=', 's_i(h_{\\\\rm H200})', '+g_i^\\\\mathsf{T}', '(h_{\\\\rm Pi}-h_{\\\\rm H200})'], 'placement': 'centered on station floor with addressable parts'} Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "linear",
+            "part": null
+          },
+          "caption": "Use both measured inputs to reconstruct the score changes."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 4.3,
+          "do": "SHOW at station center. Count true positives, false negatives and false positives from rows with both endpoints. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "verdict",
+            "part": null
+          },
+          "caption": "Only 117 positions have complete paired inputs."
+        },
+        {
+          "b": 4,
+          "verb": "SHOW",
+          "s": 4,
+          "do": "SHOW at station center. A second field marks changes between the original and instrumented H200 builds at the same positions. Keep the count separate from the Pi comparison. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "control",
+            "part": null
+          },
+          "caption": "Repeating each H200 build reproduced its own routing."
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 4,
+          "do": "SHOW at station center. A second field marks changes between the original and instrumented H200 builds at the same positions. Keep the count separate from the Pi comparison. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "control",
+            "part": null
+          },
+          "caption": "The two builds disagreed on 876 decisions."
+        },
+        {
+          "b": 6,
+          "verb": "BEAT",
+          "s": 4,
+          "do": "BEAT at station center. Close on the question of which conclusions survive a stable capture and new prompts. Camera destination phi 0, theta -90, zoom 1.",
+          "target": {
+            "id": "coda",
+            "part": null
+          },
+          "caption": "Repeat on fresh prompts with a stable measurement method."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    "Manim CE, one self-contained scene, inline measurements only.",
+    "Move with move_camera between stations spaced 16 units apart. Keep captions fixed while math lives on the floor.",
+    "The interior of the input chord is constructed. The rank-eight example was selected for illustration. No training or hardware causality claims."
+  ],
+  "acceptance": [
+    "The camera tilts over the route field and later over two distinct score sheets.",
+    "Position 16 layer 16 is identified, with rank six falling to the eighth-ranked challenger.",
+    "The distance denominator fills the frame during a camera approach and recedes.",
+    "Geometry distinguishes local normals from the observed chord and labels interpolation.",
+    "The ROC comparison retains the near-coincidence of the two normalized curves.",
+    "The 117 position cutoff and 876 altered H200 decisions survive the final edit.",
+    "No text or legend clips."
+  ]
+}

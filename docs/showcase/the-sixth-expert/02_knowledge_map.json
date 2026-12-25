@@ -1,0 +1,124 @@
+{
+  "target": "Connect observed changes in INTELLECT-4 top-six membership to pairwise score sensitivity and measured input direction, with explicit limits on causal attribution.",
+  "nodes": [
+    {
+      "id": "order",
+      "name": "Ordering numbers",
+      "why_needed": "An expert can improve its rank without crossing the cutoff.",
+      "depth": 7,
+      "assumed": true,
+      "visual_seed": "An ordered row of lights."
+    },
+    {
+      "id": "trace",
+      "name": "A matched replay",
+      "why_needed": "Only identical prefix positions permit a like-for-like routing comparison.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "A topographic grid with 123 columns and 40 lines. A peak counts replacements."
+    },
+    {
+      "id": "set",
+      "name": "Top-six membership",
+      "why_needed": "A continuous score produces a discrete change at the last seat.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "A constellation of 256 marks pulls six into a ring. An amber mark replaces a cyan one."
+    },
+    {
+      "id": "score",
+      "name": "Competition between scores",
+      "why_needed": "One shared input drives different score functions. A tie is an equation in that input.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "A normalized input vector illuminates three measured heights for ranks six through eight."
+    },
+    {
+      "id": "vector",
+      "name": "Vector length and projection",
+      "why_needed": "The length of a gradient gives sensitivity and a projection gives signed movement.",
+      "depth": 5,
+      "assumed": true,
+      "visual_seed": "Drop a perpendicular from an endpoint to an arrow."
+    },
+    {
+      "id": "normal",
+      "name": "Normal to the tie surface",
+      "why_needed": "The difference of two gradients governs the first-order distance to a change in membership.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "The denominator expands into two sloping lines with distinct drop rates."
+    },
+    {
+      "id": "crossing",
+      "name": "Directional crossing",
+      "why_needed": "A nearby boundary matters only if the observed displacement approaches it.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "Two score sheets meet in a luminous seam. Two dots exchange heights along the measured chord."
+    },
+    {
+      "id": "rank",
+      "name": "Ranking vulnerable decisions",
+      "why_needed": "Checking all pairs can change the contender even when ranking accuracy hardly changes.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "The field reforms as two cumulative ROC curves with the full search almost coincident with the corrected pair."
+    },
+    {
+      "id": "control",
+      "name": "Reconstruction and observer control",
+      "why_needed": "Using measured endpoints explains one run retrospectively. A second H200 build checks the stability of the measurement.",
+      "depth": 0,
+      "assumed": false,
+      "visual_seed": "A second trace dissolves into the first and highlights the 876 changed sets."
+    }
+  ],
+  "edges": [
+    [
+      "order",
+      "set"
+    ],
+    [
+      "trace",
+      "set"
+    ],
+    [
+      "set",
+      "score"
+    ],
+    [
+      "score",
+      "normal"
+    ],
+    [
+      "vector",
+      "normal"
+    ],
+    [
+      "normal",
+      "crossing"
+    ],
+    [
+      "crossing",
+      "rank"
+    ],
+    [
+      "rank",
+      "control"
+    ],
+    [
+      "trace",
+      "control"
+    ]
+  ],
+  "spine": [
+    "trace",
+    "set",
+    "score",
+    "normal",
+    "crossing",
+    "rank",
+    "control"
+  ]
+}
