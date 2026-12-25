@@ -30,6 +30,18 @@
   <a href="docs/SHOWCASE.md"><b>Full Showcase →</b></a>
 </p>
 
+## Substrate Film: visualize weights and gradients in 3D
+
+In [*The Sixth Expert*](docs/showcase/the-sixth-expert/), a Raspberry Pi and an H200 agreed on five experts but chose different ones for the last slot. How did the expert ranked eighth on the H200 jump ahead of seventh?
+
+[**`substrate-film`**](skills/substrate-film/SKILL.md) is a reusable Hermes skill for turning model measurements into 3D films. Start with measured router inputs and weights, calculate the score gradients, then use six Mythos planning stages to build one continuous Manim scene. You can replay the original from public data without a model call or a GPU.
+
+[Replay the film](skills/substrate-film/references/launch.md) · [Start your own experiment](skills/substrate-film/templates/brief.md) · [Read the math](skills/substrate-film/references/method.md)
+
+[![Gradient descent: a gold point zigzags across a quadratic bowl while the loss falls from 9.000 to 0.043 in 12 steps.](docs/showcase/assets/gradient-descent.gif)](examples/mathematics/analysis/gradient_descent.py)
+
+**Gradient descent.** At a learning rate of 0.20, the gold point zigzags across the valley while the loss falls by 36% per step. This [example](examples/mathematics/analysis/gradient_descent.py) updates two weights. [The routing experiment](docs/showcase/assets/the-sixth-expert.gif) varies the input while keeping the weights fixed.
+
 ## Quickstart
 
 Turn a new [`openai/math`](https://github.com/openai/math) result into a 3D film of up to four minutes. This is the Mythos pipeline on Claude Fable 5.2, the one behind [The Rank Is Hidden in the Point Counts](docs/showcase/rank-hidden-in-point-counts/README.md). Six planning stages turn the paper into a scene spec. One coder per act then writes the Manim code, renders a draft, looks at the frames, and fixes what it sees. Your computer renders the final acts and joins them.
