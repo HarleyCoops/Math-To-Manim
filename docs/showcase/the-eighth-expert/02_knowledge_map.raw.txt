@@ -1,0 +1,504 @@
+{
+  "target": "In the frozen INTELLECT-4 inference experiment Single-04 / 01-C1-t04, an expert's position in the selection-score ranking does not determine how close it is to taking a place. For a selected expert i and an unselected expert j, the score gap divided by the Euclidean norm of the difference between their input gradients estimates the shortest displacement to their linearized equality in normalized router-input coordinates. Consequently, a lower-ranked challenger can have a smaller local distance estimate than the apparent next contestant. Which competition actually changes membership depends on the direction of input movement and the other experts' scores. At prompt position 16, layer 16, these distinctions explain how eighth-ranked expert 179 could replace sixth-ranked expert 100 while seventh-ranked expert 30 remained outside the selection. Across the complete prefix, gradient normalization improved descriptive discrimination, exhaustive pair search changed the identity of the nearest estimated competition on 394 of 4,920 decisions while adding little aggregate discrimination, and incorporating both measured inputs recovered 4,642 of 4,680 complete Pi selections. The same-H200 executable control changed 876 of 4,920 selections. Together these observations establish a useful local geometry of competition under the recorded execution conditions. They leave the origin of the input discrepancies, globally shortest nonlinear boundaries and performance on independent prompts unresolved.",
+  "nodes": [
+    {
+      "id": "claim",
+      "name": "The geometry of taking a place",
+      "why_needed": "This is the destination of the investigation, where score ordering, local vulnerability, measured movement and experimental limits become one coherent explanation of the observed routing decisions.",
+      "depth": 0,
+      "assumed": false,
+      "visual_seed": "End inside the complete population of decisions. As the camera passes between its illuminated layers, the physical edge of one selected place briefly resolves into the familiar meeting of the coral and blue score surfaces. Pull away until the exchange belongs to the larger measured population again. The final plain-language thought is that knowing how scores meet helps explain a choice while the origin of the movement remains open. Preserve depth, foreground occlusion and slow camera travel through the final frame."
+    },
+    {
+      "id": "accountability",
+      "name": "A geometric explanation belongs to a particular execution",
+      "why_needed": "The final claim requires the viewer to distinguish successful reconstruction of recorded choices from identification of the mechanism that produced the differences between executions.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "Act 8, 26 seconds including travel. Begin with the headline “The executable changes the record.” Return to the same navigable position-by-layer structure used at the opening. Let the H200 reference structure separate into two aligned depths representing the original and full-capture builds. Reveal the measured disagreements between them while retaining the actual position and layer coordinates. Bring the structures back into registration without erasing the differing cells. The unresolved question should remain visible inside the world."
+    },
+    {
+      "id": "recovery",
+      "name": "Recovering a complete selection is stronger than detecting a change",
+      "why_needed": "The explanation must demonstrate how much information local geometry recovers when the measured displacement is supplied, while preserving the distinction between binary detection and exact membership.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "Use the 117-position paired population as a three-dimensional array of six-place structures. First illuminate cells where the reconstruction correctly determines whether anything changed. Then apply the stricter requirement that all six predicted identities agree with the measured Pi set. Use recovered_set from the supplied CSV for the exact spatial arrangement. The complete-set count is 4,642 of 4,680, leaving 38 incomplete recoveries. Allow those exceptions to remain visible rather than dissolving them into a rounded success percentage."
+    },
+    {
+      "id": "build_control",
+      "name": "The same H200 makes different selections under different executables",
+      "why_needed": "A same-machine comparison is necessary to prevent the observed Pi and H200 differences from being attributed exclusively to hardware.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "Use the complete control_change field or grid B to build the actual 876 differing cells among 4,920 decisions. Fly along the layer direction so early, relatively quiet regions give way to denser disagreements without implying a monotonic progression. The original executable differs from the Pi on 1,147 of 4,920 sets and the full-capture executable on 1,139 of 4,920. Introduce these totals sequentially above the same population. The original-versus-Pi per-cell mask is unavailable in the supplied data, so its total must never be converted into invented cell locations. The direct build comparison supplies the spatial reveal."
+    },
+    {
+      "id": "experimental_limits",
+      "name": "Repeatability, attribution and generalization answer different questions",
+      "why_needed": "The viewer needs explicit limits on the experiment before treating its descriptive findings as a causal explanation or a prediction about future prompts.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "Allow the repeated full-capture records to coincide exactly as their matching route and state file hashes are described. Keep the separate original-build disagreement field visible in depth. The coincidence establishes repeatability under the recorded conditions, while the other field preserves sensitivity to the executable. Close with the need for independent prompts and a stable capture method. Leave the boundary of the measured prefix physically apparent. Do not populate an imagined future experiment with invented results."
+    },
+    {
+      "id": "directional_replay",
+      "name": "Reconstructing all scores with both measured inputs",
+      "why_needed": "The complete-set recovery result is meaningful only after the viewer understands what information the reconstruction receives and how the six predicted experts are selected.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "Act 7, 27 seconds including travel. Introduce the headline “Now we know which way the input moved.” Revisit the worked example's score surfaces and extend their local tangent constructions along the measured displacement. A fixed upper card carries the first-order rule sᵢ(H200) + gᵢ(H200)·(h_Pi − h_H200). Evaluate the supplied projected rows for a quantitative illustration at the selected example, then return to the measured population of reconstruction outcomes. All 256 reconstructed scores compete for six places. The operation receives both endpoints and cannot generate the Pi input from the H200 input alone."
+    },
+    {
+      "id": "paired_population",
+      "name": "The directional experiment has a smaller denominator",
+      "why_needed": "Every reconstruction count must be tied to the 117 complete paired positions rather than the 123 positions available for route comparison.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "Start with the full 123-position structure. Pass an illuminated plane through position 117. Beyond it, preserve the six physical positions as unoccupied frames in the directional world, giving 240 missing layer-position pairs. The second Pi capture ended by signal during position 118. Its complete paired inputs cover 117 × 40 = 4,680 decisions and match the earlier Pi IDs in order. The earlier route comparison remains available for all 123 positions. Never color the missing region as correct, unchanged or zero."
+    },
+    {
+      "id": "detection_counts",
+      "name": "Four outcomes of a retrospective change test",
+      "why_needed": "The binary reconstruction result must expose its errors and its correct unchanged decisions before the stronger complete-set result can be interpreted.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "Use the exact positions from grid D. Illuminate 1,099 detected changes among 1,107 observed changes, then reveal the eight misses as distinct openings in that population. Move beneath the unchanged region to find 11 false alarms among 3,573 unchanged decisions and 3,562 true negatives. Use different geometric treatments for misses and false alarms so their meanings survive without simultaneous labels. The missing six positions remain empty throughout. The binary classification agrees on 4,661 of 4,680 decisions, while the stricter membership test agrees on 4,642."
+    },
+    {
+      "id": "reference_execution",
+      "name": "The recorded reference and its comparability controls",
+      "why_needed": "The build comparison and every geometric measurement require an unambiguous reference execution and an account of which experimental conditions were held fixed.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "Give the full-capture H200 reference a persistent gold registration edge across the measured structures. Reveal the matching input-ID sequence as aligned position marks. The prompt arrives in chunks of 64 and 28 followed by individual continuation tokens. The replay used the original quantized GGUF and FP32 KV, with FP32 router matrices and biases matching the local store byte for byte. The original H200 reproduced the earlier GPU route IDs exactly. Two full-capture runs produced identical route and state file hashes. Convey these controls through successive concise captions over moving geometry, keeping the detailed conditions available to the scientific account."
+    },
+    {
+      "id": "discrimination",
+      "name": "Distance ranks vulnerability without supplying a direction",
+      "why_needed": "The contrast between scalar discrimination and directional reconstruction motivates the stronger question of what can be recovered when the actual input displacement becomes available.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "Act 6, 32 seconds including travel. Open with “Do smaller distances identify more changes?” Let the measured population reorganize by one scalar at a time, retaining its original position-layer identity in the motion. Changed and unchanged decisions interleave along the sorting direction. The camera passes through their overlap so the viewer can see why a useful ranking still leaves many individual outcomes unresolved. End with the realization that every scalar ordering has discarded the direction of movement."
+    },
+    {
+      "id": "auc_results",
+      "name": "What the three rankings achieved on the measured prefix",
+      "why_needed": "The experiment's claim about gradient normalization and exhaustive search must rest on the actual discrimination measurements for each scope.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "Maintain the comparison order of raw sixth/seventh gap, gradient-normalized sixth/seventh distance and minimum distance across all pairs. Build three successive moving spatial arrangements from the same decision records. Use one common probability scale for quantitative AUC geometry. For all 4,920 decisions, with 1,139 changed, the values are 0.736425, 0.758187 and 0.758290. For 3,680 prompt decisions, with 912 changed, they are 0.726184, 0.752386 and 0.752336. For 1,240 continuation decisions, with 227 changed, they are 0.768973, 0.791464 and 0.792308. Display each scope in succession using a single compact upper card with an explanatory lower caption. Preserve every trailing zero supplied by the six-decimal comparison."
+    },
+    {
+      "id": "auc_resolution",
+      "name": "A different nearest competitor can make little difference to aggregate discrimination",
+      "why_needed": "The viewer must reconcile hundreds of changed nearest-pair identities with the very small AUC differences between normalized sixth/seventh distance and exhaustive minimum distance.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "Keep the two normalized rankings at their true relative heights. Their full-prefix AUC difference is 0.000103 using the displayed values. The prompt difference is −0.000050 and the continuation difference is 0.000844. Let numerical labels reveal separations too small to resolve honestly at scene scale. If a magnified local examination is used, visibly state its magnification and retain a common reference. The prompt's slight decrease must survive the presentation. Gradient normalization improves the measured ranking relative to raw gap in all reported scopes, while exhaustive search adds little to this aggregate statistic."
+    },
+    {
+      "id": "within_layer_auc",
+      "name": "Comparing decisions within a layer and then averaging",
+      "why_needed": "The viewer needs to distinguish an average of forty separate within-layer discrimination calculations from a comparison pooled across the entire model.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "Separate the forty physical layers into their original depths. Allow changed and unchanged decisions to compare only within each layer, computing the three AUCs independently from that layer's records. A moving plane takes the unweighted mean across forty layers. The resulting values are 0.780262, 0.799833 and 0.800121 in the established order. Geometry should show forty equally contributing layer results even though their numbers of changed decisions differ. Avoid treating these means as additional independent replications."
+    },
+    {
+      "id": "exchange_audit",
+      "name": "The nearest estimated competition and the exchange that occurred",
+      "why_needed": "Before evaluating scalar rankings, the viewer must see that a locally accessible pair is a possible exchange and that measured membership change is a separate observation.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "Bring the geometric minimizer field into alignment with the measured replacement field. Use observed_swap from the CSV to resolve where the minimizing incumbent actually leaves and its challenger enters. Of 1,139 changed decisions, 1,053 have a single replacement. The minimizing pair exchanged membership on 635 decisions, including 14 whose entering expert started below seventh. Highlight those fourteen at their actual coordinates. Multiple replacements remain visible wherever recorded. The distance search selects a pair even when the measured selection is unchanged."
+    },
+    {
+      "id": "auc_meaning",
+      "name": "AUC as a contest between two recorded decisions",
+      "why_needed": "The numerical discrimination results need a concrete interpretation that does not require previous knowledge of statistical classification.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "Select one actual changed decision and one actual unchanged decision from the embedded data. Suspend their scalar lengths from a common origin. A shorter value for the changed decision earns one win, equality earns half and a longer value earns none. A succession of comparisons grows into the full arrangement. Compute the statistic efficiently with sorted ranks and tie handling rather than displaying millions of individual contests. Explain that it is the chance of ordering a randomly chosen changed and unchanged decision correctly, with half credit for ties. It is neither the proportion of changed sets nor prospective classification accuracy."
+    },
+    {
+      "id": "population_scopes",
+      "name": "One correlated prefix contains prompt, continuation and layer strata",
+      "why_needed": "Discrimination and frequency comparisons require the viewer to know which decisions are being pooled and why the reported scopes cannot establish generalization.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "Travel through the continuous population from the 92 prompt positions to the 31 shared continuation positions. Mark their boundary between positions 92 and 93. The prompt contains 912 changes among 3,680 decisions and the continuation contains 227 among 1,240. Their respective unchanged counts are 2,768 and 1,013. The continuation has a lower fraction changed and higher reported discrimination. Retain the common layer structure passing through both regions, reminding the viewer that these are correlated observations from one prefix."
+    },
+    {
+      "id": "pair_search",
+      "name": "Searching every selected-versus-unselected competition",
+      "why_needed": "The full-population audit requires the same local distance construction to be applied to every eligible pair at every learned routing decision.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "Act 5, 36 seconds including travel. Introduce “Who else could take a place?” Start at the example and reveal its six selected positions against 250 unselected candidates. A spatial construction with six banks and 250 addressable candidate positions represents 1,500 comparisons. Use genuine computed pair data wherever available and label any illustration of unrecorded candidate values as schematic. Collapse the ensemble into the measured minimizing pair, then restore all 4,920 decision sites. The full search covers 7,380,000 candidate pairs. Do not instantiate millions of independent meshes."
+    },
+    {
+      "id": "exception_distribution",
+      "name": "How often the nearest estimated pair departs from ranks six and seven",
+      "why_needed": "The chosen eighth-ranked example acquires its correct significance only through the complete distribution of minimizing pair identities.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "Use the four actual categories of grid C to create different physical reliefs at their correct positions. The challenger lies below seventh on 252 of 4,920 decisions, including 220 at rank eight and 24 at rank nine, leaving eight at still lower ranks. An incumbent above sixth participates in the nearest estimated pair on 152 decisions. Their union contains 394 decisions. Derive the overlap as 252 + 152 − 394 = 10. The disjoint regions therefore contain 142 incumbent-only exceptions, 242 challenger-only exceptions, ten joint exceptions and 4,526 ordinary sixth/seventh minima. Let the camera pass through the intersection so its double membership becomes tangible."
+    },
+    {
+      "id": "layer_variation",
+      "name": "The measured population has structure across both coordinates",
+      "why_needed": "The full-prefix result must preserve the heterogeneous locations and multiplicities of the observed changes rather than reducing the experiment to a single average.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "Use the exact integer replacement grid as a field of shaded six-place structures. Height or exposed faces encode how many original slots were replaced at each token position and learned layer. A sideward camera flight makes quiet regions, isolated changes and repeated vertical concentrations visible. At layer 4 there are six changed sets among 123 positions. At layer 38 there are 46 among 123. Layer 37 has 43 changed sets but 55 replacements. Retain local reversals in density and all multi-replacement cells. Never smooth the measurements into an implied law of increasing depth."
+    },
+    {
+      "id": "search_validation",
+      "name": "Independent verification and the recorded exact tie",
+      "why_needed": "The population search needs a numerical provenance that distinguishes a verified calculation from a visually plausible illustration of one.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "Represent the six-by-250 search as a computational construction, then let a second verification pass converge on the same recorded minimizing identities and distances. The GPU used the gate weight Gram matrix to evaluate gradient-difference norms. A separate NumPy calculation verified the minimizing pair and distance for every decision. Isolate position 46, layer 4, where the sixth and seventh recorded scores tie exactly. The corresponding separation closes to zero and the recorded engine order determines membership. Preserve positive gaps elsewhere, however small."
+    },
+    {
+      "id": "path_membership",
+      "name": "A pairwise crossing becomes a six-place exchange only in context",
+      "why_needed": "The example must establish that the observed pair meets at the selection threshold before it can motivate a population-wide search for possible exchanges.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "At the independently computed crossing of experts 100 and 179, reveal five score traces above their meeting height. These five occupy the other places. Evaluate all 256 projected scores and use bisection on the pair difference to recover t approximately 0.387952. Follow with 101 evenly spaced evaluations along the constructed path. At the sampled locations only the two measured endpoint sets occur. Use actual sampled membership to color the path. The pairwise equality curve concerns only 100 and 179, and the sampled sweep leaves unsampled points unverified."
+    },
+    {
+      "id": "measurement_path",
+      "name": "A constructed journey between two recorded inputs",
+      "why_needed": "The path membership check requires the viewer to distinguish measured endpoints from the mathematical states used to interrogate the space between them.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "Act 4, 32 seconds including travel. Open with “Which way did the input move?” Place solid markers at the H200 and Pi inputs. Reveal the interior as a luminous, finely segmented construction following h(t) = h_H200 + t(h_Pi − h_H200). The normalized plane coordinates are (t,t). A moving evaluation point lifts to the competing score surfaces while its projection remains attached to the floor. The endpoints are measured. The intervening states are mathematical evaluations inside one layer. Neither execution traveled through this sequence."
+    },
+    {
+      "id": "slice_geometry",
+      "name": "The exact observation plane and its unequal physical scales",
+      "why_needed": "The measured displacement and the local normal must share a quantitatively defined coordinate system before their different directions can be compared honestly.",
+      "depth": 9,
+      "assumed": false,
+      "visual_seed": "Build a floor from the negative unit normal of the 100-versus-179 gap and the orthogonal remainder of the measured displacement. The physical components are 0.22531891987992142 and 5.945512483482283 normalized input units. Reveal their true relative lengths before introducing independently scaled display axes, or clearly disclose the unequal scaling as the plane opens. Use projected rows from slice.json. For normalized coordinates x and y, compute z from the initial logit plus the first derivative times the first span and x, plus the second derivative times the second span and y. Apply the supplied square-root softplus transformation and selection bias. Height is score. A common vertical datum and scale must preserve score differences. The shaded surfaces for 100 and 179 intersect along their computed equality curve; the surface or trace for 30 shows why its rank alone cannot determine the outcome."
+    },
+    {
+      "id": "direction",
+      "name": "The fastest possible local approach and the measured displacement",
+      "why_needed": "The viewer must understand why a short local distance does not specify whether an observed movement approaches, follows or retreats from the relevant equality.",
+      "depth": 9,
+      "assumed": false,
+      "visual_seed": "Start with the local gap normal pointing toward decreasing separation. Construct the measured displacement from its normal component and its much larger orthogonal remainder. The normal projection contributes to first-order closure of this particular gap. A displacement perpendicular to the gradient difference has zero first-order effect on that gap, even though nonlinear effects can remain. Use the actual components to show how a long displacement may include only a modest normal advance. Preserve the distinction between geometric input length and progress toward one chosen equality."
+    },
+    {
+      "id": "nonlinear_check",
+      "name": "Following each competition to a recomputed nonlinear tie",
+      "why_needed": "The reversal of the two estimated distances needs an independent check before the viewer can judge how well the local construction represents the smooth scores in this example.",
+      "depth": 10,
+      "assumed": false,
+      "visual_seed": "Place two calibrated input-distance tracks alongside one another as a comparison construction. Each track follows its own pair's negative gradient direction. The independently recomputed float64 nonlinear ties occur at 0.09786288222750095 for challenger 30 and 0.08364258638766872 for challenger 179. Show approximately 0.09786 and 0.08364 on the primary comparison. The recorded GPU estimates remain visible at approximately 0.09847 and 0.08487 through successive markers. The independent calculation recomputes logits from recorded input and FP32 weights, producing its own slightly different tangent estimates of approximately 0.09849 and 0.08503. Where the data supply only a tie distance, use a measured marker rather than inventing the intervening nonlinear surface. The two prescribed line searches support the ordering and leave global minimality open."
+    },
+    {
+      "id": "reversal",
+      "name": "The eighth-ranked challenger has the shorter estimated journey",
+      "why_needed": "The audience needs to experience the numerical reversal of seventh and eighth before asking whether the measured input followed either local direction.",
+      "depth": 11,
+      "assumed": false,
+      "visual_seed": "At first show the recorded score deficits from expert 100 as vertical separations. Challenger 30 begins approximately 0.06536 behind and challenger 179 approximately 0.07482 behind. Tilt through the construction to reveal their respective maximum first-order closing rates of approximately 0.66374 and 0.88158 per normalized input unit. Extend each linearized gap along its own decreasing direction until it reaches zero. The input lengths become approximately 0.09847 for 30 and 0.08487 for 179. Use the full-precision gaps and norms in the supplied ranks data for the divisions. A shared input-distance scale makes the reversal visible before its numerical explanation arrives."
+    },
+    {
+      "id": "local_distance",
+      "name": "The shortest displacement to a linearized pairwise equality",
+      "why_needed": "The competing gaps and closing rates require a common geometric unit that can be compared across different expert pairs.",
+      "depth": 12,
+      "assumed": false,
+      "visual_seed": "Let the positive gap at the measured input form the intercept of a tilted local gap plane. Its zero-height intersection represents the linearized equality. Drop the perpendicular from the starting input to that intersection. The displacement length is the gap divided by the gradient-difference norm. Build the formula from independently addressable terms using the supplied expression dᵢⱼ ≈ (sᵢ − sⱼ) / ‖gᵢ − gⱼ‖₂. Establish normalized router-input Euclidean units explicitly. The construction describes a local approximation to the discrete finite-precision choice. It does not measure upstream attainability or the globally shortest journey to a curved boundary."
+    },
+    {
+      "id": "relative_gradient",
+      "name": "Both scores move, so their gradients must be subtracted",
+      "why_needed": "The denominator of the local distance formula must be understood as the maximum first-order closing rate of a competition rather than the sensitivity of either expert in isolation.",
+      "depth": 13,
+      "assumed": false,
+      "visual_seed": "Act 3, 34 seconds including travel. Introduce “A larger gap can close sooner.” Begin with two moving score heights at the same input location. A connecting segment measures their separation as both heights respond. Briefly return to the top-down floor stage with the complete world-space distance expression. Dim its other terms, illuminate the subtraction gᵢ − gⱼ inside the norm and fly into it by approximately 2.5 times before restoring zoom 1. Return immediately to oblique depth. In a labeled explanatory construction, align two gradient arrows at a common origin and connect their tips to form the difference. For actual numerical geometry use projected derivatives or recorded gradient-difference norms. Never fabricate full 4,096-dimensional gradient components."
+    },
+    {
+      "id": "steepest_direction",
+      "name": "A gradient difference has a length and an orientation",
+      "why_needed": "Converting a closing rate into the shortest local input displacement requires the fact that movement opposite the gap gradient decreases the gap most rapidly per Euclidean unit.",
+      "depth": 13,
+      "assumed": false,
+      "visual_seed": "On a computed local tangent construction, let equal-length trial steps fan out from the same position. Their first-order changes are the dot products of the gap gradient with those steps. The greatest decrease occurs along the negative normalized gradient difference. Directions with smaller projections reduce the gap more slowly, and the perpendicular direction leaves it unchanged to first order. The circle of trial directions is a schematic two-dimensional section of a higher-dimensional unit sphere. A changing oblique camera reveals the relation between direction, slope and closure without requiring a preliminary vector-calculus lesson."
+    },
+    {
+      "id": "linearization",
+      "name": "A smooth score can be approximated locally by its tangent",
+      "why_needed": "The viewer needs to know what is being approximated before a distance to a flat equality can be used to reason about a nonlinear router.",
+      "depth": 13,
+      "assumed": false,
+      "visual_seed": "Use the actual projected logits to form a small smooth score patch around the H200 input. Fit the tangent through the point using the analytically evaluated local derivatives. At close range the patch and tangent share height and slope. As the visible region expands, preserve their computed separation without inflating a small difference. Build the analogous tangent for the gap between the competing scores. The discrete top-six membership can change abruptly even while these mathematical scores vary smoothly."
+    },
+    {
+      "id": "score_gradient",
+      "name": "The local response of one expert's selection score",
+      "why_needed": "The relative gradient becomes intelligible only after the viewer understands how an individual score responds to a small movement of the common router input.",
+      "depth": 14,
+      "assumed": false,
+      "visual_seed": "Follow a small input displacement beneath a single expert's computed score patch. A local tangent arrow indicates increasing score, while its projection along the chosen step determines the first-order vertical change. Introduce the exact source expression gᵢ = sigmoid(zᵢ) wᵢ / (2 √softplus(zᵢ)) on a fixed upper card above the moving geometry. Explain visually that the derivative of softplus is sigmoid, the square root supplies the factor in the denominator and the fixed bias contributes no derivative. The bias still affects the original score gap and membership."
+    },
+    {
+      "id": "score_gap",
+      "name": "The visible deficit on the scoreboard",
+      "why_needed": "The numerator of the distance estimate must begin as an already understandable difference between the incumbent's and challenger's scores.",
+      "depth": 14,
+      "assumed": false,
+      "visual_seed": "Bring the instrumented H200's sixth, seventh and eighth score heights into a common local view. Their recorded values are 10.345538139343262 for 100, 10.280179023742676 for 30 and 10.270722389221191 for 179. Draw vertical bridges from each challenger to 100 using the supplied recorded gaps. A disclosed local score datum allows their differences to be legible while preserving their ratio. Expert 30 is visibly closer in score. Hold that expectation long enough for the later reversal to matter."
+    },
+    {
+      "id": "router_arithmetic",
+      "name": "How a normalized input becomes a selection score",
+      "why_needed": "The observed exchange requires a concrete account of what is ranked and which mathematical quantity changes when the input changes.",
+      "depth": 15,
+      "assumed": false,
+      "visual_seed": "Act 2, 29 seconds including travel. Introduce “Six places are decided by scores.” At the selected position and layer, a shared input reaches the expert competition. For each expert, a learned weighted projection produces zᵢ = wᵢ·h. A smooth positive activation becomes √softplus(zᵢ), after which the learned bias produces sᵢ = √softplus(zᵢ) + bᵢ. Use actual row values from slice.json for the recomputed example and identify their numerical provenance. Quantitatively lift expert-specific score structures as these stages are introduced. Preserve the supplied mathematical wording whenever its source text is displayed. Select the six largest biased scores. Weight the selected experts using the unbiased activations. No additional weighting rule should be invented."
+    },
+    {
+      "id": "normalized_input",
+      "name": "One shared point in 4,096 input coordinates",
+      "why_needed": "The projection, gradient and Euclidean-distance constructions all refer to the same normalized router input and require a clear mental model of its coordinates.",
+      "depth": 16,
+      "assumed": false,
+      "visual_seed": "Represent h after feed-forward RMS normalization as one shared location feeding the competition. A schematic bundle can group the 4,096 coordinate channels into a manageable number of explicitly disclosed bundles. Never assign invented measured magnitudes to those channels. As the camera approaches, the bundle resolves into the two exact input directions supplied for the selected case. Reinforce that the visible plane is a restriction of the original input space, and that score height is a separate quantity."
+    },
+    {
+      "id": "selection_and_weighting",
+      "name": "Choosing the six experts and weighting their contributions are different operations",
+      "why_needed": "The viewer must understand why the learned bias belongs in the selection geometry even though the downstream contribution uses the unbiased activation.",
+      "depth": 16,
+      "assumed": false,
+      "visual_seed": "Give each illustrated expert a smooth activation body and a distinct bias extension whose combined height determines its selection order. Once six places are occupied, retain the activation bodies as the visual source of contribution weights. The bias extensions remain attached to the selection construction. This is an explanatory decomposition of the supplied score function, with values computed from projected logits and biases. Do not imply that the six selected experts contribute equally."
+    },
+    {
+      "id": "observed_swap",
+      "name": "One measured exchange overturns the obvious expectation",
+      "why_needed": "The numerical machinery earns the audience's attention through a real puzzle in which the seventh-ranked contestant fails to take the available place.",
+      "depth": 16,
+      "assumed": false,
+      "visual_seed": "Enter prompt position 16, layer 16 from its exact location in the full population. Six elevated places contain experts 2, 15, 37, 100, 190 and 205 on both H200 builds. Keep the five shared identities structurally anchored. On the instrumented H200, expert 100 ranks sixth, 30 seventh and 179 eighth. Give 100 a stable coral identity, 30 a stable gold identity and 179 a stable blue identity, with the five shared experts in olive. Give the audience time to anticipate 30, then reveal the recorded Pi set containing 2, 15, 37, 179, 190 and 205. The change of membership is measured. Its animated presentation must not masquerade as a recorded internal trajectory."
+    },
+    {
+      "id": "example_scope",
+      "name": "A deliberately chosen example is an entrance into the experiment",
+      "why_needed": "The worked exchange must be framed as a post-inspection illustration so its clarity does not become an implicit frequency or generalization claim.",
+      "depth": 17,
+      "assumed": false,
+      "visual_seed": "Keep a dim spatial memory of surrounding decision sites as the camera isolates the worked case. The two GPU reference memberships coincide at this site. A concise caption explains that the clean example was chosen after inspection. Its measured coordinates remain available for the return flight into the full distribution. Avoid any visual suggestion that this case is the unique, typical or most extreme decision."
+    },
+    {
+      "id": "population",
+      "name": "A prefix contains thousands of six-place decisions",
+      "why_needed": "The single exchange needs a larger measured world in which an individual changed choice and the complete distribution can be understood together.",
+      "depth": 17,
+      "assumed": false,
+      "visual_seed": "Act 1, 24 seconds including travel. Begin inside the near-black three-dimensional population with a plain-language headline such as “One passage contains thousands of choices.” Let foreground positions pass the lens as forty learned layers open into depth. Use the exact 123-by-40 coordinates of the replacement grid. Each decision represents six selected experts out of 256. Across 4,920 decisions there are 29,520 routed places, 1,139 changed sets, 1,238 individual replacements and 28,282 retained places, giving approximately 95.81% retention. Compute every total from the embedded measurements. Use compact shaded geometry and a moving reveal rather than thousands of independently animated high-resolution solids."
+    },
+    {
+      "id": "set_vs_slot",
+      "name": "One replacement changes an entire selection",
+      "why_needed": "The coexistence of high slot retention and many changed sets is understandable only when the two counting units are separated.",
+      "depth": 18,
+      "assumed": false,
+      "visual_seed": "Magnify one actual single-replacement cell without leaving the surrounding population. Five of its six places remain occupied by the same experts. One place changes. The outline of the complete selection changes state while the five retained places keep their original shading. Return to the whole field, where a decision contributes one changed set whenever its replacement count is positive and contributes its full replacement count to the slot total. Distinguish 3,781 unchanged sets from 28,282 retained places."
+    },
+    {
+      "id": "coordinates",
+      "name": "Token position and learned layer locate a decision",
+      "why_needed": "Every population measurement and the selected example require a shared coordinate convention that the viewer can recognize throughout the film.",
+      "depth": 18,
+      "assumed": false,
+      "visual_seed": "Build one structural direction from the 92 prompt positions and 31 shared continuation positions, numbered 1 through 123. Build the other direction from layers 3 through 42 inclusive, with layer numbering originating at zero. The first three token-ID layers and the always-active shared expert lie outside the learned decision count. A moving light follows one position through successive learned layers, then travels across positions within one layer. The camera can later locate position 16, layer 16 without introducing a new coordinate system."
+    },
+    {
+      "id": "frozen_inference",
+      "name": "Fixed learned parameters can produce different selections",
+      "why_needed": "The experiment's central premise requires the viewer to understand that changing inputs or execution conditions can alter a routing decision while the learned model remains frozen.",
+      "depth": 18,
+      "assumed": false,
+      "visual_seed": "Keep the learned routing construction rigid while successive measured input locations illuminate different expert memberships. Preserve the same FP32 router weights and biases across the illustrated comparisons. Introduce a concise statement that the model is performing inference with frozen weights. No reward, GRPO process or training update enters the picture. The changed membership is a routing observation and carries no demonstrated implication for generated-token quality."
+    },
+    {
+      "id": "top_six",
+      "name": "A limited number of places makes the cutoff consequential",
+      "why_needed": "The audience's existing intuition about rankings supplies the foundation for understanding the router's discrete selection threshold.",
+      "depth": 18,
+      "assumed": true,
+      "visual_seed": "Six occupied positions rise above the remaining competition. The closest excluded contestant appears immediately underneath the final occupied position. A brief pause lets the viewer anticipate the familiar idea of the next person in line. The structure uses six selected places and 250 unselected candidates wherever the complete ensemble is shown. Treat ordinal position as a property of the current scores."
+    },
+    {
+      "id": "relative_motion",
+      "name": "A larger lead can disappear sooner",
+      "why_needed": "The gradient-difference argument rests on the familiar observation that a gap closes according to the relative movement of both contestants.",
+      "depth": 14,
+      "assumed": true,
+      "visual_seed": "Two pairs of moving endpoints leave narrowing illuminated intervals between them. The pair beginning farther apart closes faster when its endpoints approach each other more rapidly. Reuse the measured gaps and closing rates as soon as the quantitative comparison begins. The audience already understands relative movement, so this image should supply a moment of recognition rather than a separate lesson."
+    },
+    {
+      "id": "length_and_direction",
+      "name": "How far and which way are different questions",
+      "why_needed": "The local normal, the Euclidean distance estimate and the projection of the measured displacement can all be built from ordinary spatial intuition about lengths and directions.",
+      "depth": 14,
+      "assumed": true,
+      "visual_seed": "A small luminous arrow turns while keeping its length. Its shadow along a chosen direction changes from full length to zero and then reverses. Use this existing intuition as the entrance to the dot product and fastest gap reduction. The construction is explicitly schematic until it receives the measured displacement components."
+    },
+    {
+      "id": "ranking",
+      "name": "The higher score gets the place",
+      "why_needed": "The investigation begins with an idea the intended audience already owns, allowing the mathematical complication to arise from a surprising observed result.",
+      "depth": 19,
+      "assumed": true,
+      "visual_seed": "A group of competitors occupies different heights. A fixed number of upper places is available. The camera passes the last selected competitor and the first excluded competitor in one continuous movement. No introductory terminology is required. The later mathematical development will challenge the intuition that the next contestant by score must also be the closest challenger in input space."
+    },
+    {
+      "id": "counting",
+      "name": "A whole collection and its individual members can be counted separately",
+      "why_needed": "The opening comparison relies on ordinary counting and the familiar fact that changing one member makes the collection different.",
+      "depth": 19,
+      "assumed": true,
+      "visual_seed": "A single six-place object turns in the foreground while many such objects recede through the background. One place changes and the viewer recognizes both the retained majority and the changed whole. Let the population emerge from this physical counting intuition."
+    }
+  ],
+  "edges": [
+    ["ranking", "top_six"],
+    ["counting", "set_vs_slot"],
+    ["counting", "coordinates"],
+    ["top_six", "set_vs_slot"],
+    ["top_six", "population"],
+    ["set_vs_slot", "population"],
+    ["coordinates", "population"],
+    ["frozen_inference", "population"],
+    ["population", "example_scope"],
+    ["population", "observed_swap"],
+    ["example_scope", "observed_swap"],
+    ["top_six", "observed_swap"],
+    ["frozen_inference", "normalized_input"],
+    ["normalized_input", "router_arithmetic"],
+    ["selection_and_weighting", "router_arithmetic"],
+    ["observed_swap", "router_arithmetic"],
+    ["router_arithmetic", "score_gap"],
+    ["router_arithmetic", "score_gradient"],
+    ["normalized_input", "score_gradient"],
+    ["score_gradient", "linearization"],
+    ["score_gradient", "relative_gradient"],
+    ["score_gap", "relative_gradient"],
+    ["relative_motion", "relative_gradient"],
+    ["length_and_direction", "steepest_direction"],
+    ["relative_gradient", "steepest_direction"],
+    ["linearization", "local_distance"],
+    ["steepest_direction", "local_distance"],
+    ["relative_gradient", "local_distance"],
+    ["score_gap", "local_distance"],
+    ["local_distance", "reversal"],
+    ["observed_swap", "reversal"],
+    ["reversal", "nonlinear_check"],
+    ["nonlinear_check", "direction"],
+    ["steepest_direction", "direction"],
+    ["length_and_direction", "direction"],
+    ["normalized_input", "slice_geometry"],
+    ["router_arithmetic", "slice_geometry"],
+    ["direction", "slice_geometry"],
+    ["slice_geometry", "measurement_path"],
+    ["direction", "measurement_path"],
+    ["measurement_path", "path_membership"],
+    ["top_six", "path_membership"],
+    ["observed_swap", "path_membership"],
+    ["path_membership", "pair_search"],
+    ["local_distance", "pair_search"],
+    ["population", "pair_search"],
+    ["population", "layer_variation"],
+    ["coordinates", "layer_variation"],
+    ["set_vs_slot", "layer_variation"],
+    ["pair_search", "exception_distribution"],
+    ["pair_search", "search_validation"],
+    ["pair_search", "exchange_audit"],
+    ["exception_distribution", "exchange_audit"],
+    ["search_validation", "exchange_audit"],
+    ["layer_variation", "exchange_audit"],
+    ["path_membership", "exchange_audit"],
+    ["population", "population_scopes"],
+    ["coordinates", "population_scopes"],
+    ["ranking", "auc_meaning"],
+    ["set_vs_slot", "auc_meaning"],
+    ["auc_meaning", "auc_results"],
+    ["population_scopes", "auc_results"],
+    ["pair_search", "auc_results"],
+    ["auc_meaning", "within_layer_auc"],
+    ["layer_variation", "within_layer_auc"],
+    ["auc_results", "auc_resolution"],
+    ["exception_distribution", "auc_resolution"],
+    ["exchange_audit", "discrimination"],
+    ["auc_results", "discrimination"],
+    ["auc_resolution", "discrimination"],
+    ["within_layer_auc", "discrimination"],
+    ["population_scopes", "discrimination"],
+    ["population", "paired_population"],
+    ["coordinates", "paired_population"],
+    ["discrimination", "directional_replay"],
+    ["paired_population", "directional_replay"],
+    ["direction", "directional_replay"],
+    ["score_gradient", "directional_replay"],
+    ["linearization", "directional_replay"],
+    ["top_six", "directional_replay"],
+    ["directional_replay", "detection_counts"],
+    ["paired_population", "detection_counts"],
+    ["detection_counts", "recovery"],
+    ["directional_replay", "recovery"],
+    ["set_vs_slot", "recovery"],
+    ["frozen_inference", "reference_execution"],
+    ["coordinates", "reference_execution"],
+    ["reference_execution", "build_control"],
+    ["population", "build_control"],
+    ["reference_execution", "experimental_limits"],
+    ["population_scopes", "experimental_limits"],
+    ["example_scope", "experimental_limits"],
+    ["nonlinear_check", "experimental_limits"],
+    ["path_membership", "experimental_limits"],
+    ["recovery", "accountability"],
+    ["build_control", "accountability"],
+    ["experimental_limits", "accountability"],
+    ["discrimination", "accountability"],
+    ["reference_execution", "accountability"],
+    ["accountability", "claim"],
+    ["reversal", "claim"],
+    ["path_membership", "claim"],
+    ["exchange_audit", "claim"],
+    ["discrimination", "claim"],
+    ["recovery", "claim"],
+    ["build_control", "claim"]
+  ],
+  "spine": [
+    "ranking",
+    "top_six",
+    "population",
+    "observed_swap",
+    "router_arithmetic",
+    "score_gradient",
+    "relative_gradient",
+    "local_distance",
+    "reversal",
+    "nonlinear_check",
+    "direction",
+    "slice_geometry",
+    "measurement_path",
+    "path_membership",
+    "pair_search",
+    "exchange_audit",
+    "discrimination",
+    "directional_replay",
+    "recovery",
+    "accountability",
+    "claim"
+  ]
+}

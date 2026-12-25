@@ -1,0 +1,14 @@
+{
+  "act": 6,
+  "title": "Shorter distances tend to reveal more changes.",
+  "seconds": 30.0,
+  "ok": true,
+  "driver": "text",
+  "attempts": 2,
+  "fallback": false,
+  "reused": false,
+  "draft_seconds": 30.266,
+  "build_seconds": 1478.7,
+  "problem": null,
+  "sha256": "842f3fff71b6625845b8cce822bcd8961f14dac399826a27ea1b98bb9fd83515"
+}

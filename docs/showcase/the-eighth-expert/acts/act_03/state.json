@@ -1,0 +1,14 @@
+{
+  "act": 3,
+  "title": "Two recorded inputs surround a crossing.",
+  "seconds": 32.0,
+  "ok": true,
+  "driver": "text",
+  "attempts": 1,
+  "fallback": false,
+  "reused": false,
+  "draft_seconds": 32.265,
+  "build_seconds": 657.4,
+  "problem": null,
+  "sha256": "395277ee48579d09bf92ea27e13f0925fcc3dc9c8844c181d638c9668c22815e"
+}

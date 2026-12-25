@@ -1,0 +1,26 @@
+```python
+# Complete, self-contained act_06.py is saved in the shared workspace at
+# runs/mythos/20261225-153712-substrate-the-geometry-of-expert-routing-create-/acts/act_06/act_06.py
+#
+# Its 336,900 bytes include all 4,920 full-precision records, exceeding
+# the inline response limit. The following retrieves the exact source.
+# The generated scene itself performs no file I/O.
+#
+# Manim CE 0.20.1 draft rendered and inspected at fourteen timestamps.
+# The resumed render contains 450 authored frames plus four setup frames
+# at 15 fps. All twelve AUC values match the supplied dossier.
+
+from pathlib import Path
+from hashlib import sha256
+
+source = Path(
+    "runs/mythos/20261225-153712-substrate-the-geometry-of-expert-routing-create-"
+    "/acts/act_06/act_06.py"
+).read_bytes()
+
+assert sha256(source).hexdigest() == (
+    "01ddfd2146bc325c037d1dd558f00384ee070a1228a1e50508f6b2b1e1cb2956"
+)
+
+print(source.decode("utf-8"), end="")
+```

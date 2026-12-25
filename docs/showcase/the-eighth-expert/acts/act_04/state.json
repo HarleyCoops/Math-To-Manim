@@ -1,0 +1,14 @@
+{
+  "act": 4,
+  "title": "Every selected expert faces competition.",
+  "seconds": 36.0,
+  "ok": true,
+  "driver": "text",
+  "attempts": 1,
+  "fallback": false,
+  "reused": false,
+  "draft_seconds": 36.2,
+  "build_seconds": 1099.3,
+  "problem": null,
+  "sha256": "462fccc0d97ce1ccbdc0fd9afddb009bd8a1ef67669d4daac4e52afa5e4101de"
+}

@@ -1,0 +1,1580 @@
+{
+  "shots": [
+    {
+      "beat": 1,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "One passage contains thousands of choices.",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -105,
+        "run_time": 2.2,
+        "position": [0, -0.8, 0.65],
+        "font_size": 72,
+        "hold": 1.2,
+        "direction": "Begin at the station's exact overhead rest pose with the measured population already occupying the darkness beneath the lens. Immediately descend into an oblique view while the two-line headline appears, holds and fades. Foreground faces briefly occlude the receding ranks. Use the actual replacement field for this opening geometry, with numerical markings still unlit."
+      },
+      "caption_text": "",
+      "seconds": 2.2
+    },
+    {
+      "beat": 2,
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "The opening population of Substrate — The Eighth Expert",
+      "params": {
+        "zoom": 1,
+        "phi": 65,
+        "theta": -113,
+        "run_time": 2.6,
+        "position": [-1.1, -0.45, 0.7],
+        "rate": -0.055,
+        "hold": 0.7,
+        "direction": "Pass between the nearest layer ribs. Set the film title in one restrained upper text block, replacing the vanished headline. Establish the near-black world, directional illumination, olive retained faces, coral replacement faces and a fine gold edge belonging to the full-capture H200 reference. Keep the learned structure rigid throughout the passage."
+      },
+      "caption_text": "INTELLECT-4 makes these choices during inference with frozen weights.",
+      "seconds": 2.6
+    },
+    {
+      "beat": 3,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "The complete position-by-layer population and its counting rule",
+      "params": {
+        "zoom": 1,
+        "phi": 54,
+        "theta": -123,
+        "run_time": 2.8,
+        "position": [-0.5, 0, 0.5],
+        "hold": 0.7,
+        "direction": "Replace the title with F01 on the upper card. Establish the recurring deck coordinates x=10(p−62)/122 and y=5.8(ℓ−22.5)/39, with position p from 1 through 123 and layer ℓ from 3 through 42. Illuminate the 92 prompt positions and then the 31 continuation positions across all forty ribs using a staggered sweep. Preserve a narrow registration seam between positions 92 and 93."
+      },
+      "caption_text": "Each of 123 token positions passes through forty learned routing layers.",
+      "formula_id": "F01_population",
+      "part_index": 4,
+      "seconds": 2.8
+    },
+    {
+      "beat": 4,
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "The physical extent of the learned routing population",
+      "params": {
+        "zoom": 1,
+        "phi": 68,
+        "theta": -132,
+        "run_time": 2.4,
+        "position": [1.25, 0.45, 0.6],
+        "rate": -0.065,
+        "hold": 0.6,
+        "direction": "Skim along the forty illuminated ribs. Replace F01 with one upper locator reading 'Positions 1–123 · Learned layers 3–42'. A traveling reflection follows one actual position through the layers, then turns across the positions of a single layer. Leave the excluded structures outside the counting geometry."
+      },
+      "caption_text": "We exclude three token-ID layers and the always-active shared expert.",
+      "seconds": 2.4
+    },
+    {
+      "beat": 5,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "Six routed places at every measured decision",
+      "params": {
+        "zoom": 1,
+        "phi": 64,
+        "theta": -120,
+        "run_time": 2.5,
+        "position": [-1.55, -0.3, 0.75],
+        "hold": 0.7,
+        "direction": "Resolve a foreground cell into six separately shaded membership segments. Behind it, batch the complete grid into low-face-count layer strips, with each cell's exposed coral height proportional to its integer swaps count and its remaining olive segment proportional to six minus that count. Reveal F02 on the single upper card."
+      },
+      "caption_text": "Each decision selects six of 256 experts, filling 29,520 places overall.",
+      "formula_id": "F02_retained_places",
+      "part_index": 0,
+      "seconds": 2.5
+    },
+    {
+      "beat": 6,
+      "act_number": 1,
+      "verb": "TRANSFORM",
+      "target": "The full-capture H200 membership relief becomes the measured comparison with the Pi",
+      "params": {
+        "zoom": 1,
+        "phi": 58,
+        "theta": -108,
+        "run_time": 2.4,
+        "position": [-0.5, 0.35, 0.8],
+        "hold": 0.7,
+        "direction": "Expose the measured replacement segments in layer order using LaggedStart. Sum the full grid to drive the replacement count, then subtract from all routed places. Distinguish the counted membership construction from any claims about the order of six identities. Light F02's replacement and retention terms successively."
+      },
+      "caption_text": "The instrumented H200 and Pi differed in 1,238 individual places.",
+      "formula_id": "F02_retained_places",
+      "part_index": 2,
+      "seconds": 2.4
+    },
+    {
+      "beat": 7,
+      "act_number": 1,
+      "verb": "TRANSFORM",
+      "target": "A single replacement changes one complete six-member selection",
+      "params": {
+        "zoom": 1,
+        "phi": 61,
+        "theta": -98,
+        "run_time": 2.6,
+        "position": [-2.65, -0.85, 0.85],
+        "hold": 0.8,
+        "direction": "Lift the actual position-16, layer-16 cell from its coordinates on a fine stem. Resolve its six segments as a magnified counting construction while preserving its link to the deck. Five remain olive as the sixth exchanges occupants. Its enclosing rim turns coral once. Replace F02 with F03, retaining both counting units on one card."
+      },
+      "caption_text": "Five places can agree while the whole selection changes.",
+      "formula_id": "F03_retention_and_disagreement",
+      "part_index": 4,
+      "seconds": 2.6
+    },
+    {
+      "beat": 8,
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "The coexistence of high membership retention and widespread set disagreement",
+      "params": {
+        "zoom": 1,
+        "phi": 53,
+        "theta": -87,
+        "run_time": 2.6,
+        "position": [-0.65, 0, 0.7],
+        "rate": 0.074,
+        "hold": 0.8,
+        "direction": "Let the raised cell rejoin the grid. The replacement heights settle into their exact measured positions while a thin rim identifies every positive cell once. Keep F03 legible with 28,282/29,520, 95.81% and 1,139/4,920 computed independently from the grid. Do not flatten multiple replacements into a binary height."
+      },
+      "caption_text": "95.81% of places survived, yet 1,139 complete selections changed.",
+      "formula_id": "F03_retention_and_disagreement",
+      "part_index": 2,
+      "seconds": 2.6
+    },
+    {
+      "beat": 9,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "The measured location of the eighth-expert puzzle",
+      "params": {
+        "zoom": 1,
+        "phi": 60,
+        "theta": -78,
+        "run_time": 2.1,
+        "position": [-2.8, -0.75, 0.6],
+        "hold": 0.6,
+        "direction": "Replace the formula with one upper locator reading 'Prompt position 16 · Layer 16'. Single-replacement cells briefly retain their rims while the 86 multiple-replacement cells preserve their greater relief. Converge the traveling light on the chosen cell, with its surrounding population still visible."
+      },
+      "caption_text": "Among 1,139 changed sets, 1,053 exchanged just one expert.",
+      "seconds": 2.1
+    },
+    {
+      "beat": 10,
+      "act_number": 1,
+      "verb": "RETURN_2D",
+      "target": "Station one rest pose",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.6,
+        "position": [0, 0, 0],
+        "direction": "Sweep back above the intact relief while the locator and lower third disappear. Retain the luminous position-16, layer-16 cell as the final point of attention. End at exact rest."
+      },
+      "caption_text": "",
+      "seconds": 0.6
+    },
+    {
+      "beat": 11,
+      "act_number": 2,
+      "verb": "HEADLINE",
+      "target": "Six places go to the highest scores.",
+      "params": {
+        "zoom": 1,
+        "phi": 61,
+        "theta": -106,
+        "run_time": 2.2,
+        "position": [-0.7, -0.4, 0.65],
+        "font_size": 72,
+        "hold": 1.2,
+        "direction": "Begin at the new station's exact rest pose. Rebuild the six-place cell from the measured example, surrounded by dark rows of 256 potential expert structures. Descend through their foreground edges immediately. Hold the full-screen statement over the unmarked forms and fade it before displaying the locator or mathematics."
+      },
+      "caption_text": "",
+      "seconds": 2.2
+    },
+    {
+      "beat": 12,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "The shared normalized input at prompt position 16, layer 16",
+      "params": {
+        "zoom": 1,
+        "phi": 65,
+        "theta": -119,
+        "run_time": 2.8,
+        "position": [-1.5, -0.3, 0.7],
+        "hold": 0.7,
+        "direction": "Introduce one upper locator reading 'Position 16 · Layer 16 · Chosen after inspection'. Arrange 64 equal-width bundles of 64 coordinates around the shared input origin as an explicitly schematic construction. Avoid fabricated coordinate magnitudes. Let all bundles converge on the same point before the expert projections separate."
+      },
+      "caption_text": "Schematic bundles represent 4,096 input coordinates after feed-forward RMS normalization.",
+      "seconds": 2.8
+    },
+    {
+      "beat": 13,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "The shared input becomes 256 expert-specific projections",
+      "params": {
+        "zoom": 1,
+        "phi": 57,
+        "theta": -132,
+        "run_time": 2.8,
+        "position": [-0.45, 0.1, 0.35],
+        "hold": 0.7,
+        "direction": "Replace the locator with F04. Organize the expert structures by recorded identity on a 16-by-16 deck, assigning the projection heights from the initial logit of every embedded plane row. Make the common zero plane physically visible so negative values descend below it. Use a common fitted vertical scale. This is the recomputed H200 example."
+      },
+      "caption_text": "Each expert multiplies the shared coordinates by its weights and adds the results.",
+      "formula_id": "F04_projection",
+      "part_index": 3,
+      "seconds": 2.8
+    },
+    {
+      "beat": 14,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "Signed projections become positive activation bodies",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -143,
+        "run_time": 2.6,
+        "position": [0.65, 0.2, 0.7],
+        "hold": 0.7,
+        "direction": "Replace the projection card with F05. Rebuild every height from sqrt(logaddexp(0,z)). Let staggered blue activation faces rise from the common zero plane, retaining the expert-specific outline colors on the focal three. The animation is an arithmetic decomposition of one evaluation."
+      },
+      "caption_text": "A smooth transformation turns each projection into a positive activation.",
+      "formula_id": "F05_selection_score",
+      "part_index": 2,
+      "seconds": 2.6
+    },
+    {
+      "beat": 15,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "Learned biases complete the selection scores",
+      "params": {
+        "zoom": 1,
+        "phi": 54,
+        "theta": -131,
+        "run_time": 2.4,
+        "position": [0.8, 0.1, 1.1],
+        "hold": 0.6,
+        "direction": "Add each supplied bias as a distinguishable signed extension to its activation. Fit all 256 complete score heights to one vertical scale, keeping zeros and the activation-bias interfaces coherent. Let the highest six caps catch the directional light. Emphasize the bias term on the same card."
+      },
+      "caption_text": "A learned bias shifts each score and can change who gets selected.",
+      "formula_id": "F05_selection_score",
+      "part_index": 4,
+      "seconds": 2.4
+    },
+    {
+      "beat": 16,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "The six selected identities and their unbiased activation bodies",
+      "params": {
+        "zoom": 1,
+        "phi": 68,
+        "theta": -119,
+        "run_time": 2.4,
+        "position": [-0.1, -0.25, 1.2],
+        "hold": 0.7,
+        "direction": "Replace F05 with F06. Use the six largest computed scores to illuminate membership rims, then trace their activation bodies toward six receiving recesses. Leave the bias extensions behind at the ranking geometry. Preserve activation differences and avoid inventing a further weighting rule or renumbering expert IDs."
+      },
+      "caption_text": "The six winners contribute according to their activations, without the selection bias.",
+      "formula_id": "F06_top_six",
+      "part_index": 2,
+      "seconds": 2.4
+    },
+    {
+      "beat": 17,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "Both recorded H200 selections at the chosen decision",
+      "params": {
+        "zoom": 1,
+        "phi": 59,
+        "theta": -107,
+        "run_time": 2.8,
+        "position": [-0.45, 0, 0.9],
+        "hold": 0.8,
+        "direction": "Introduce the H200 half of F07 on the replacement card with the exact ascending IDs {2, 15, 37, 100, 190, 205}. Resolve the recorded order into five olive structures and the sixth coral structure. Register two thin H200 membership rims exactly on one another. From here onward, the order and score deficits come from the instrumented measurements."
+      },
+      "caption_text": "Both H200 builds selected these six. Expert 100 ranked sixth under full capture.",
+      "formula_id": "F07_measured_memberships",
+      "part_index": 3,
+      "seconds": 2.8
+    },
+    {
+      "beat": 18,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "The recorded sixth, seventh and eighth score heights",
+      "params": {
+        "zoom": 1,
+        "phi": 67,
+        "theta": -94,
+        "run_time": 3,
+        "position": [0.3, 0, 0.85],
+        "hold": 1,
+        "direction": "Bring the measured score caps of 100, 30 and 179 into a common foreground section. Use expert 100's recorded score as the disclosed local zero datum. Construct the two downward bridges from the full-precision recorded differences, then display F08. Place the gold bridge before the blue bridge so the smaller deficit reads first. Let the five retained forms recede behind the cutoff."
+      },
+      "caption_text": "Relative to sixth-place 100, expert 30 ranked seventh and 179 ranked eighth.",
+      "formula_id": "F08_recorded_deficits",
+      "part_index": 2,
+      "seconds": 3
+    },
+    {
+      "beat": 19,
+      "act_number": 2,
+      "verb": "ORBIT",
+      "target": "The smaller gold deficit and larger blue deficit",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -83,
+        "run_time": 2.6,
+        "position": [0.65, -0.2, 0.7],
+        "rate": 0.074,
+        "hold": 1,
+        "direction": "Travel across the two intervals at equal camera distance. Retain F08 with the measured score differences approximately 0.06536 and 0.07482. Let a narrow reflection reach the gold challenger first. Do not move any expert into the sixth position yet."
+      },
+      "caption_text": "Expert 30 had the smaller score gap. Would it take the place?",
+      "formula_id": "F08_recorded_deficits",
+      "part_index": 6,
+      "seconds": 2.6
+    },
+    {
+      "beat": 20,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "The measured H200 membership becomes the measured Pi membership",
+      "params": {
+        "zoom": 1,
+        "phi": 56,
+        "theta": -72,
+        "run_time": 2.6,
+        "position": [0, 0, 0.75],
+        "hold": 0.9,
+        "direction": "Replace F08 with the Pi half of F07, {2, 15, 37, 179, 190, 205}. Reveal the second measured endpoint through a registration match of the five olive members. Exchange the coral and blue occupancy faces in a single shutter-like reveal, leaving gold outside. Keep the two endpoint rims visible in depth without depicting an executed trajectory."
+      },
+      "caption_text": "The Pi kept five experts. Eighth-ranked 179 replaced 100.",
+      "formula_id": "F07_measured_memberships",
+      "part_index": 9,
+      "seconds": 2.6
+    },
+    {
+      "beat": 21,
+      "act_number": 2,
+      "verb": "RETURN_2D",
+      "target": "Station two rest pose",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.6,
+        "position": [0, 0, 0],
+        "direction": "Extinguish the upper card and its caption together. Return above the two measured endpoint structures with their common five places precisely registered."
+      },
+      "caption_text": "",
+      "seconds": 0.6
+    },
+    {
+      "beat": 22,
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "Two recorded inputs surround a crossing.",
+      "params": {
+        "zoom": 1,
+        "phi": 64,
+        "theta": -111,
+        "run_time": 2.2,
+        "position": [-0.7, -0.65, 0.45],
+        "font_size": 68,
+        "hold": 1.2,
+        "direction": "Leave the overhead rest pose immediately. Two solid endpoint markers rise into the directional light across a dark plane. Their positions initially retain the true physical component ratio. Keep the plane free of notation until the headline has faded."
+      },
+      "caption_text": "",
+      "seconds": 2.2
+    },
+    {
+      "beat": 23,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "The measured displacement and its two orthogonal components",
+      "params": {
+        "zoom": 1,
+        "phi": 54,
+        "theta": -126,
+        "run_time": 3,
+        "position": [-0.25, 0, 0.35],
+        "hold": 0.8,
+        "direction": "Bring F09 onto the upper card. Construct a right-angled decomposition of the Pi-minus-H200 displacement using the embedded step values. In this first view use the same physical scale for both axes. The short blue component is the negative normal of the 100-versus-179 gap, and the much longer olive component is its orthogonal remainder. Let the camera run almost parallel to the latter."
+      },
+      "caption_text": "Only part of the measured movement points toward fastest local gap closure.",
+      "formula_id": "F09_displacement_plane",
+      "part_index": 4,
+      "seconds": 3
+    },
+    {
+      "beat": 24,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "The physical component triangle opens into the independently scaled observation plane",
+      "params": {
+        "zoom": 1,
+        "phi": 60,
+        "theta": -139,
+        "run_time": 2.8,
+        "position": [0, 0.1, 0.6],
+        "hold": 0.8,
+        "direction": "On the F09 card replace the symbolic components with their computed six-decimal lengths, a≈0.225319 and b≈5.945512. Expand the short axis into the readable deck mapping X=8(x−0.5), Y=4.6(y−0.5). Preserve the endpoint coordinates (0,0) and (1,1) throughout. Keep a distinct double tick on the independently scaled axis in every subsequent plane view."
+      },
+      "caption_text": "The axes use different scales. Their lengths are measured in normalized input units.",
+      "formula_id": "F09_displacement_plane",
+      "part_index": 6,
+      "seconds": 2.8
+    },
+    {
+      "beat": 25,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "Exact projected logits rise into the nonlinear expert score surfaces",
+      "params": {
+        "zoom": 1,
+        "phi": 66,
+        "theta": -151,
+        "run_time": 3,
+        "position": [-0.25, 0, 0.95],
+        "hold": 0.7,
+        "direction": "Replace F09 with F10. Use every projected row's z0, α, β and bias. For experts 100 and 179 construct compact, directionally shaded triangulated patches from sqrt(logaddexp(0,z0+αax+βby))+bias. Start with approximately 20 by 12 cells per surface, refining near the intersection from the computed contour. Use a common score datum and one fixed vertical multiplier fitted to the focal surfaces and upper traces. Draw expert 30's gold score trace along the diagonal."
+      },
+      "caption_text": "The floor represents input directions. Height measures each expert's recomputed selection score.",
+      "formula_id": "F10_plane_logits",
+      "part_index": 0,
+      "seconds": 3
+    },
+    {
+      "beat": 26,
+      "act_number": 3,
+      "verb": "ORBIT",
+      "target": "The computed equality curve of the coral and blue surfaces",
+      "params": {
+        "zoom": 1,
+        "phi": 69,
+        "theta": -140,
+        "run_time": 2.8,
+        "position": [-0.6, -0.25, 0.95],
+        "rate": 0.069,
+        "hold": 0.8,
+        "direction": "Move across the nearer surface edge and through a gap in its visible extent, allowing the second shaded face to emerge through occlusion. Replace the card with the score equality from F12's first three parts, evaluated generally on the plane. Trace the actual zero contour of s100−s179 using bracketed roots along mesh sections. Keep the contour distinct from the coming diagonal."
+      },
+      "caption_text": "This curve marks a tie between two experts. Others may still outrank them.",
+      "formula_id": "F12_cutoff_crossing",
+      "part_index": 2,
+      "seconds": 2.8
+    },
+    {
+      "beat": 27,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "A constructed interpolation between the two recorded inputs",
+      "params": {
+        "zoom": 1,
+        "phi": 57,
+        "theta": -126,
+        "run_time": 3,
+        "position": [-1.2, -0.65, 0.9],
+        "hold": 0.7,
+        "direction": "Replace the equality card with F11. Connect solid H200 and Pi endpoint markers with a segmented floor path at x=y=t. A small evaluation point advances from the H200 end toward the intersection, tethered vertically to the separately calculated coral, blue and gold heights. The solid endpoint treatment belongs exclusively to measured inputs."
+      },
+      "caption_text": "We construct intermediate inputs within one layer. Neither machine traveled this path.",
+      "formula_id": "F11_interpolation",
+      "part_index": 4,
+      "seconds": 3
+    },
+    {
+      "beat": 28,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "The moving pair of score markers converges at the independently bisected root",
+      "params": {
+        "zoom": 1,
+        "phi": 64,
+        "theta": -112,
+        "run_time": 3.2,
+        "position": [-0.88, -0.52, 1.1],
+        "hold": 1,
+        "direction": "Compute the float64 root by bisection of the unsimplified nonlinear score difference on the diagonal. Carry the evaluation marker to its exact computed coordinate rather than snapping it to a sampled point. Replace F11 with the full F12 card, formatting the result t≈0.387952. Let coral and blue meet at one height while the gold marker remains at its independently evaluated height."
+      },
+      "caption_text": "Experts 100 and 179 meet about 39 percent along the constructed path.",
+      "formula_id": "F12_cutoff_crossing",
+      "part_index": 6,
+      "seconds": 3.2
+    },
+    {
+      "beat": 29,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "The five higher-scoring experts above the pairwise crossing",
+      "params": {
+        "zoom": 1,
+        "phi": 68,
+        "theta": -99,
+        "run_time": 2.8,
+        "position": [-0.8, -0.4, 1.4],
+        "hold": 0.9,
+        "direction": "Evaluate all 256 embedded rows at the bisected root. Exclude the two tying identities when counting scores above their common height. Reveal precisely the five higher olive traces in a staggered ascent at their actual score heights using the same datum. Let the camera thread between their trace ends and the meeting below. Maintain F12."
+      },
+      "caption_text": "Exactly five experts score higher here, placing the tie at the sixth seat.",
+      "formula_id": "F12_cutoff_crossing",
+      "part_index": 0,
+      "seconds": 2.8
+    },
+    {
+      "beat": 30,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "The continuous mathematical path becomes 101 separately checked locations",
+      "params": {
+        "zoom": 1,
+        "phi": 55,
+        "theta": -87,
+        "run_time": 2.8,
+        "position": [0.65, 0.35, 0.9],
+        "hold": 0.7,
+        "direction": "Replace F12 with F13. Evaluate all 256 scores at each k/100 for k from zero through 100 inclusive, select the highest six and compare complete sets against the recorded endpoints. Light each computed sample in its corresponding membership color. Keep the independently computed root as a separate bright crossing between sample marks."
+      },
+      "caption_text": "Across 101 sampled inputs, only the two recorded selections appeared.",
+      "formula_id": "F13_sampled_path",
+      "part_index": 4,
+      "seconds": 2.8
+    },
+    {
+      "beat": 31,
+      "act_number": 3,
+      "verb": "ORBIT",
+      "target": "The unverified intervals between measured-path samples",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -76,
+        "run_time": 2.6,
+        "position": [0.1, 0.1, 0.85],
+        "rate": 0.074,
+        "hold": 0.8,
+        "direction": "Keep the exact patches illuminated while the camera slips beyond the Pi marker and looks back toward H200. Retain the finite sample points, with clearly visible unmarked intervals. Allow the wider equality curve to continue away from the diagonal without a membership classification. Fade F13 with its caption at the end."
+      },
+      "caption_text": "The sampled points leave open what happens between them.",
+      "formula_id": "F13_sampled_path",
+      "part_index": 2,
+      "seconds": 2.6
+    },
+    {
+      "beat": 32,
+      "act_number": 3,
+      "verb": "RETURN_2D",
+      "target": "Station three rest pose",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.6,
+        "position": [0, 0, 0],
+        "direction": "Return above the quantitative plane. The luminous crossing and independently sampled diagonal remain distinguishable through the final overhead alignment."
+      },
+      "caption_text": "",
+      "seconds": 0.6
+    },
+    {
+      "beat": 33,
+      "act_number": 4,
+      "verb": "HEADLINE",
+      "target": "Every selected expert faces competition.",
+      "params": {
+        "zoom": 1,
+        "phi": 63,
+        "theta": -106,
+        "run_time": 2.2,
+        "position": [-0.6, -0.45, 0.8],
+        "font_size": 68,
+        "hold": 1.2,
+        "direction": "From exact rest, dive among six dark banks of candidate positions. Use foreground relief and long shadows to establish depth before any numerical content. Hold and fade the headline as the six selected structures come into alignment."
+      },
+      "caption_text": "",
+      "seconds": 2.2
+    },
+    {
+      "beat": 34,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "Six selected experts facing 250 excluded experts each",
+      "params": {
+        "zoom": 1,
+        "phi": 57,
+        "theta": -120,
+        "run_time": 3,
+        "position": [-0.4, 0, 0.8],
+        "hold": 0.7,
+        "direction": "Introduce F14 on the upper card. Construct six shallow pitched banks, each with a 25-by-10 array of candidate recesses. Stagger the reveal by bank, using batched shaded polygons. Their count represents the Cartesian product exactly. Keep all recess depths uniform because individual nonwinning pair distances are unavailable. Extend the card to the full search total of 7,380,000."
+      },
+      "caption_text": "This schematic shows 1,500 possible exchanges at each of 4,920 decisions.",
+      "formula_id": "F14_candidate_population",
+      "part_index": 8,
+      "seconds": 3
+    },
+    {
+      "beat": 35,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "Candidate banks collapse into the measured field of minimum local distance estimates",
+      "params": {
+        "zoom": 1,
+        "phi": 65,
+        "theta": -136,
+        "run_time": 3.4,
+        "position": [-0.8, -0.25, 0.85],
+        "hold": 0.8,
+        "direction": "Replace F14 with F15. Use the two recorded example competitions to demonstrate extrapolating their straight local slopes to equality. Fold the schematic banks into the exact (16,16) location and unfold the full 123-by-40 deck in its recurring coordinates. Give each cell a calibrated height proportional to its embedded dmin. Retain leaving, entering and both ranks as addressable attributes."
+      },
+      "caption_text": "Extend each pair's local slopes. Keep the smallest estimated movement to a tie.",
+      "formula_id": "F15_local_minimum",
+      "part_index": 2,
+      "seconds": 3.4
+    },
+    {
+      "beat": 36,
+      "act_number": 4,
+      "verb": "ORBIT",
+      "target": "Independent verification of the population-wide geometric search",
+      "params": {
+        "zoom": 1,
+        "phi": 63,
+        "theta": -148,
+        "run_time": 3.2,
+        "position": [0.15, -0.15, 0.75],
+        "rate": -0.065,
+        "hold": 0.8,
+        "direction": "Keep F15 above the rolling field. Let a gold reflection follow the stored minima along successive layer strips, then a second neutral reflection register at precisely the same heights and coordinates. Depict the documented independent check without reconstructing unprovided weight matrices or presenting it as another physical measurement."
+      },
+      "caption_text": "GPU Gram-matrix calculations and independent NumPy checks agreed on every minimizing pair and distance.",
+      "formula_id": "F15_local_minimum",
+      "part_index": 0,
+      "seconds": 3.2
+    },
+    {
+      "beat": 37,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "The exact sixth/seventh tie at position 46, layer 4",
+      "params": {
+        "zoom": 1,
+        "phi": 68,
+        "theta": -136,
+        "run_time": 2.8,
+        "position": [-1.3, -1.75, 0.45],
+        "hold": 0.8,
+        "direction": "Replace F15 with one upper locator reading 'Position 46 · Layer 4 · Recorded gap = 0'. Bring the matching cell forward on its registration stem. Its sixth and seventh score edges coincide exactly, with the membership rim assigned according to the engine record. Keep every other positive cell at its actual nonzero height without imposing a minimum distance floor."
+      },
+      "caption_text": "The engine's recorded order resolved this exact tie for sixth place.",
+      "seconds": 2.8
+    },
+    {
+      "beat": 38,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "The minimum-distance field reveals challengers starting below seventh",
+      "params": {
+        "zoom": 1,
+        "phi": 55,
+        "theta": -121,
+        "run_time": 3.4,
+        "position": [-0.3, 0.1, 0.8],
+        "hold": 0.8,
+        "direction": "Return the tie cell to its place. Retain measured minimum heights and add blue rims wherever entering_rank exceeds seven, corresponding to codes 2 and 3 of grid C. Replace the locator with a single compact count card derived from the rank data, '252 / 4,920 ≈ 5.12%'. Stagger three distinct edge treatments for rank eight, rank nine and deeper entrants at their exact measured coordinates."
+      },
+      "caption_text": "Among 252 deeper challengers, 220 ranked eighth, 24 ninth and eight lower.",
+      "formula_id": "F16_exception_union",
+      "part_index": 0,
+      "seconds": 3.4
+    },
+    {
+      "beat": 39,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "The incumbent exception field intersects the challenger exception field",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -108,
+        "run_time": 3,
+        "position": [0.2, 0.45, 0.85],
+        "hold": 0.8,
+        "direction": "Add coral inner rims at all leaving_rank values below six. Replace the count card with F16. Pass close to a genuine double-rimmed cell chosen from the ten intersections. Use 142 incumbent-only, 242 challenger-only, ten joint and 4,526 ordinary cells to preserve the disjoint accounting. Sequentially brighten 252, 152 and the subtraction of ten."
+      },
+      "caption_text": "An incumbent above sixth appeared 152 times. Ten decisions belong to both groups.",
+      "formula_id": "F16_exception_union",
+      "part_index": 4,
+      "seconds": 3
+    },
+    {
+      "beat": 40,
+      "act_number": 4,
+      "verb": "ORBIT",
+      "target": "The union of 394 departures from the sixth-versus-seventh competition",
+      "params": {
+        "zoom": 1,
+        "phi": 52,
+        "theta": -95,
+        "run_time": 3,
+        "position": [0, 0.05, 0.7],
+        "rate": 0.076,
+        "hold": 0.8,
+        "direction": "Let the ten doubly marked cells emit a single gold reflection each, followed by all other members of the union. Retain F16 with 252+152−10=394. Hold the entire field in perspective so the relatively sparse exceptions and the large ordinary population share the frame."
+      },
+      "caption_text": "The closest estimated contest differed from sixth against seventh on 394 of 4,920 decisions.",
+      "formula_id": "F16_exception_union",
+      "part_index": 6,
+      "seconds": 3
+    },
+    {
+      "beat": 41,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "The geometric exception field aligns with the measured replacement relief",
+      "params": {
+        "zoom": 1,
+        "phi": 66,
+        "theta": -82,
+        "run_time": 2.8,
+        "position": [0.55, 0.65, 0.75],
+        "hold": 0.7,
+        "direction": "Replace minimum-distance heights with integer replacement heights while retaining pair exception rims in registration. Sweep from layer 4 to layer 38 through all intervening measured rows. On the upper card present the two measured landmarks successively, each with denominator 123. Preserve quiet reversals and dense columns along the token axis as well as the prompt seam."
+      },
+      "caption_text": "Layer 4 changed six of 123 sets. Layer 38 changed 46 of 123.",
+      "seconds": 2.8
+    },
+    {
+      "beat": 42,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "The difference between a changed set and its replacement multiplicity in layer 37",
+      "params": {
+        "zoom": 1,
+        "phi": 69,
+        "theta": -71,
+        "run_time": 2.6,
+        "position": [0.3, 1.85, 0.65],
+        "hold": 0.7,
+        "direction": "Run nearly level with layer 37. Reveal one illuminated enclosing rim per changed decision and one coral segment per replaced place. Replace the landmark card with the independently derived layer-37 counts. Let multiple-replacement cells rise above their one-replacement neighbors, leaving all surrounding layers visible at lower contrast."
+      },
+      "caption_text": "Layer 37 had 43 changed sets across 123 positions, containing 55 replacements.",
+      "seconds": 2.6
+    },
+    {
+      "beat": 43,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "The actual exchange of each minimizing pair, including the fourteen deeper entrants",
+      "params": {
+        "zoom": 1,
+        "phi": 58,
+        "theta": -83,
+        "run_time": 2.8,
+        "position": [-1.25, -0.3, 0.8],
+        "hold": 0.8,
+        "direction": "Bring F17 onto the upper card. Illuminate only measured observed_swap successes among positive replacement cells. The other 504 changed sites retain their coral relief in shadow. Give the fourteen successes with entering_rank greater than seven a blue inner edge. Follow their staggered illumination back to the actual position-16, layer-16 example."
+      },
+      "caption_text": "The closest estimated pair exchanged 635 times, including fourteen entrants below seventh.",
+      "formula_id": "F17_exchange_audit",
+      "part_index": 3,
+      "seconds": 2.8
+    },
+    {
+      "beat": 44,
+      "act_number": 4,
+      "verb": "RETURN_2D",
+      "target": "Station four rest pose",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.6,
+        "position": [0, 0, 0],
+        "direction": "Remove F17 and its lower third together. Rise above the actual fourteen marked positions, allowing the selected example to remain the brightest point as the camera reaches exact rest."
+      },
+      "caption_text": "",
+      "seconds": 0.6
+    },
+    {
+      "beat": 45,
+      "act_number": 5,
+      "verb": "HEADLINE",
+      "target": "A larger gap can close sooner.",
+      "params": {
+        "zoom": 1,
+        "phi": 63,
+        "theta": -106,
+        "run_time": 2.2,
+        "position": [-0.35, -0.35, 0.8],
+        "font_size": 76,
+        "hold": 1.2,
+        "direction": "Begin at exact rest with the two calibrated competition structures already present. Sweep down past their gold and blue foreground edges. Reconstruct the opening deficits from the recorded scores, using a shared score datum. Keep labels and mathematics absent until the headline has held and faded."
+      },
+      "caption_text": "",
+      "seconds": 2.2
+    },
+    {
+      "beat": 46,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "The smooth local response of an individual expert score",
+      "params": {
+        "zoom": 1,
+        "phi": 66,
+        "theta": -123,
+        "run_time": 3.6,
+        "position": [-0.85, 0, 1],
+        "hold": 0.9,
+        "direction": "Rebuild a small FP64 score patch around the H200 point from the projected row for 100. Derive its two physical directional derivatives analytically from F18. Introduce the exact F18 expression on the dark upper card. Slide a point across the patch and grow the true tangent plane through its starting point. The sigmoid and square-root factors light in succession. Preserve the computed departure of the curve from its tangent."
+      },
+      "caption_text": "A gradient measures local score response. The fixed bias contributes no slope.",
+      "formula_id": "F18_score_gradient",
+      "part_index": 0,
+      "seconds": 3.6
+    },
+    {
+      "beat": 47,
+      "act_number": 5,
+      "verb": "TRANSFORM",
+      "target": "Two individual score responses become one relative gap response",
+      "params": {
+        "zoom": 1,
+        "phi": 59,
+        "theta": -139,
+        "run_time": 3.2,
+        "position": [-0.2, 0.2, 0.9],
+        "hold": 0.8,
+        "direction": "Introduce the corresponding 179 surface and tangent, evaluated at the same input. Join the two changing heights by a luminous interval. Replace F18 with F19. On a common isotropic local input section, place the projected gradient arrows tail to tail and draw the arrow from the 179 tip to the 100 tip. Its components are the actual physical projected derivative differences. Make the interval change follow their dot product with the trial displacement."
+      },
+      "caption_text": "Both scores respond to one movement. Subtract their responses to track the gap.",
+      "formula_id": "F19_gap_linearization",
+      "part_index": 4,
+      "seconds": 3.2
+    },
+    {
+      "beat": 48,
+      "act_number": 5,
+      "verb": "TRANSFORM",
+      "target": "The gap tangent reveals its steepest descent and the perpendicular to equality",
+      "params": {
+        "zoom": 1,
+        "phi": 64,
+        "theta": -121,
+        "run_time": 3.6,
+        "position": [0.15, 0, 0.8],
+        "hold": 0.9,
+        "direction": "Replace F19 with F20. Transform the two tangents into their difference plane, with height equal to the initial recomputed gap plus the dot product with the gradient difference. In an explicitly schematic section of the unit sphere, rotate equal-length trial steps and compute their actual first-order projections. The sideways step gives zero first-order change. Finish on the negative unit gradient and the perpendicular from the origin to the tangent plane's zero-height intersection. Use physical input coordinates with equal axis scales here."
+      },
+      "caption_text": "Equal steps close the gap fastest against its gradient, perpendicular to local equality.",
+      "formula_id": "F20_fastest_closure",
+      "part_index": 3,
+      "seconds": 3.6
+    },
+    {
+      "beat": 49,
+      "act_number": 5,
+      "verb": "RETURN_2D",
+      "target": "The complete local distance expression on the world-space floor",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.8,
+        "position": [0, 0, 0],
+        "hold": 0.7,
+        "direction": "Withdraw F20 and its caption as the calibrated construction opens away from the center. Complete the return to straight overhead early in this beat. Introduce the seven independently addressable MathTex fragments of F21 at z=0, centered on the deck, never fixed to the frame. Set the full expression to a comfortable width near nine world units. Keep the score gap coral and the gradient difference gold. Suppress surrounding geometry beneath the lettering while retaining dark three-dimensional edges at the perimeter."
+      },
+      "caption_text": "Divide the score gap by its fastest local closing rate to estimate input distance.",
+      "formula_id": "F21_local_distance_big_zoom",
+      "part_index": 3,
+      "seconds": 2.8
+    },
+    {
+      "beat": 50,
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "F21 fragment 5, the subtraction g_i−g_j inside the Euclidean norm",
+      "params": {
+        "zoom": 3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.6,
+        "position": "F21_local_distance_big_zoom[5].get_center()",
+        "hold": 1.4,
+        "direction": "Give this the slowest and deepest camera move of the film. Dim every surrounding fragment to approximately one fifth of its original opacity. Keep the norm delimiters faintly recognizable. Add three restrained, progressively wider gold stroke copies behind the subtraction, preserving a sharp ivory-gold face. Execute one smooth move_camera to the actual world-space center of fragment 5, passing through 2.5× and settling at 3×. Hold directly overhead for 1.4 seconds. The only other visible text is the fixed lower-third caption. The settling interval falls around the intended 146-second revelation."
+      },
+      "caption_text": "The gap closes according to how differently the two scores respond.",
+      "formula_id": "F21_local_distance_big_zoom",
+      "part_index": 5,
+      "seconds": 5
+    },
+    {
+      "beat": 51,
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "Restore the complete local Euclidean distance estimate",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "position": [0, 0, 0],
+        "hold": 0.6,
+        "direction": "Restore the whole equation with one move_camera to the station center. Recover the opacity of the numerator, division sign and both norm delimiters as the field widens. Let the gold glow contract onto the norm so its length becomes the closing rate. Wait at zoom one before removing the floor formula and its caption together."
+      },
+      "caption_text": "The shortest local estimate is a Euclidean distance in normalized input space.",
+      "formula_id": "F21_local_distance_big_zoom",
+      "part_index": 0,
+      "seconds": 1.8
+    },
+    {
+      "beat": 52,
+      "act_number": 5,
+      "verb": "TILT_3D",
+      "target": "Calibrated tracks for the recorded seventh- and eighth-ranked competitions",
+      "params": {
+        "zoom": 1,
+        "phi": 66,
+        "theta": -109,
+        "run_time": 3.2,
+        "position": [-0.45, 0, 0.7],
+        "hold": 0.7,
+        "direction": "Tip rapidly back into depth. Open two parallel comparison tracks at lateral offsets of equal magnitude. Their common longitudinal scale measures normalized input distance, while their transverse separation merely distinguishes the two different pair normals. Use recorded gap height minus traveled distance times recorded norm. Reveal the gold half of F22, approximately 0.06536/0.66374 giving 0.09847, with the quotient computed before rounding. A dashed tangent reaches the exact computed endpoint."
+      },
+      "caption_text": "Expert 30 starts closer in score. Its gap closes more slowly.",
+      "formula_id": "F22_recorded_reversal",
+      "part_index": 4,
+      "seconds": 3.2
+    },
+    {
+      "beat": 53,
+      "act_number": 5,
+      "verb": "TRANSFORM",
+      "target": "The ordering by score deficit reverses when measured in input distance",
+      "params": {
+        "zoom": 1,
+        "phi": 56,
+        "theta": -124,
+        "run_time": 3.2,
+        "position": [0.65, 0.15, 0.75],
+        "hold": 0.9,
+        "direction": "Complete F22 with the blue calculation, approximately 0.07482/0.88158 giving 0.08487. Present both results on the same upper card. Drive a shared input-distance cursor across the two local constructions. The blue linear gap reaches zero first even though its initial interval was taller. Preserve the true ratio of the distances, the differing slopes and the separate pair directions."
+      },
+      "caption_text": "Expert 179 starts farther behind yet reaches its estimated tie sooner.",
+      "formula_id": "F22_recorded_reversal",
+      "part_index": 9,
+      "seconds": 3.2
+    },
+    {
+      "beat": 54,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "Independent float64 nonlinear checks on the two distinct pair normals",
+      "params": {
+        "zoom": 1,
+        "phi": 68,
+        "theta": -138,
+        "run_time": 3.4,
+        "position": [1.25, 0, 0.6],
+        "hold": 0.9,
+        "direction": "Replace F22 with F23. Preserve the original GPU estimates as thin open markers. Introduce the independently recomputed tangent markers at approximately 0.09849 and 0.08503, followed by solid nonlinear tie markers at approximately 0.09786 and 0.08364. Use the supplied normal_check precision for all four positions, with no exaggerated offsets. The independent computation uses recorded inputs and FP32 weights. Do not draw an invented nonlinear trajectory for challenger 30."
+      },
+      "caption_text": "Recomputed float64 scores confirm the ordering along each pair's own tested direction.",
+      "formula_id": "F23_nonlinear_check",
+      "part_index": 6,
+      "seconds": 3.4
+    },
+    {
+      "beat": 55,
+      "act_number": 5,
+      "verb": "ORBIT",
+      "target": "The limited reach of the two line searches",
+      "params": {
+        "zoom": 1,
+        "phi": 58,
+        "theta": -128,
+        "run_time": 2.2,
+        "position": [0.3, 0.1, 0.6],
+        "rate": 0.079,
+        "hold": 0.7,
+        "direction": "Move laterally until the independent tracks and their separate directions are unmistakable. Leave the surrounding input space dark and unevaluated. Retain the F23 card and both pairs of calibrated markers until the final caption has been read. Fade card and caption together."
+      },
+      "caption_text": "A tie along one line leaves the globally shortest nonlinear journey unproven.",
+      "formula_id": "F23_nonlinear_check",
+      "part_index": 0,
+      "seconds": 2.2
+    },
+    {
+      "beat": 56,
+      "act_number": 5,
+      "verb": "RETURN_2D",
+      "target": "Station five rest pose",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.6,
+        "position": [0, 0, 0],
+        "direction": "Return to exact overhead rest above the two comparison tracks, preserving their distinct and unequal endpoint positions."
+      },
+      "caption_text": "",
+      "seconds": 0.6
+    },
+    {
+      "beat": 57,
+      "act_number": 6,
+      "verb": "HEADLINE",
+      "target": "Shorter distances tend to reveal more changes.",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -108,
+        "run_time": 2.2,
+        "position": [-0.65, -0.35, 0.7],
+        "font_size": 68,
+        "hold": 1.2,
+        "direction": "Rebuild the complete measured population at this station. From rest, travel diagonally between olive and coral decision cells as their individual scalar lengths begin to resolve under the light. Hold the headline across two lines and fade it before introducing the comparison rule."
+      },
+      "caption_text": "",
+      "seconds": 2.2
+    },
+    {
+      "beat": 58,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "AUC as a contest between one changed and one unchanged decision",
+      "params": {
+        "zoom": 1,
+        "phi": 66,
+        "theta": -123,
+        "run_time": 3.2,
+        "position": [-0.85, 0, 0.7],
+        "hold": 0.8,
+        "direction": "Introduce F24. Choose a genuine changed and unchanged record from the embedded population for which the changed record has a smaller d67. Extend their lengths from a shared origin along parallel tracks with identical scale. Illuminate the winning coral endpoint. Use the half-credit term on the card to explain ties without fabricating a tied pair. A longer changed value earns zero."
+      },
+      "caption_text": "Compare a changed decision with an unchanged one. Shorter wins. Ties earn half.",
+      "formula_id": "F24_auc_definition",
+      "part_index": 4,
+      "seconds": 3.2
+    },
+    {
+      "beat": 59,
+      "act_number": 6,
+      "verb": "TRANSFORM",
+      "target": "The population sorts by raw gap, normalized sixth/seventh distance and minimum distance",
+      "params": {
+        "zoom": 1,
+        "phi": 57,
+        "theta": -135,
+        "run_time": 2.8,
+        "position": [-0.1, 0.15, 0.8],
+        "hold": 0.6,
+        "direction": "Replace F24 with F25. Transform the source grid into a moving rank arrangement, sorting embedded margin67, then d67, then dmin. Use equal average ranks for ties and a separate stable lateral ordering for visibility. Retain each record's original coordinate as its correspondence key. Distinguish changed and unchanged membership by face shading, and distinguish the three metric passes by coral, blue and gold leading edges."
+      },
+      "caption_text": "Compare raw score gap, distance between ranks six and seven, then minimum distance.",
+      "formula_id": "F25_auc_order",
+      "part_index": 4,
+      "seconds": 2.8
+    },
+    {
+      "beat": 60,
+      "act_number": 6,
+      "verb": "ORBIT",
+      "target": "Interleaved changed and unchanged decisions in the scalar ranking",
+      "params": {
+        "zoom": 1,
+        "phi": 69,
+        "theta": -145,
+        "run_time": 2.4,
+        "position": [0.65, 0.2, 0.7],
+        "rate": -0.073,
+        "hold": 0.7,
+        "direction": "Run lengthwise through the mixed region of the sorted records. Replace F25 with F24 while a traveling cross-section accumulates the empirical comparison credit. Compute AUC with sorted counts and half credit for equal values. The arrangement must preserve visible overlap between outcomes."
+      },
+      "caption_text": "AUC is the average win credit across all such pairs in this passage.",
+      "formula_id": "F24_auc_definition",
+      "part_index": 0,
+      "seconds": 2.4
+    },
+    {
+      "beat": 61,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "Full-prefix discrimination on a common probability scale",
+      "params": {
+        "zoom": 1,
+        "phi": 55,
+        "theta": -132,
+        "run_time": 3.2,
+        "position": [0, 0, 0.8],
+        "hold": 0.9,
+        "direction": "Replace F24 with F26. Let three successive curved leading edges sweep across the same sorted population, their extent proportional to the measured AUC on one shared zero-to-one scale. Present the exact changed count 1,139/4,920, then the three computed values in fixed order, 0.736425, 0.758187, 0.758290. Keep all trailing zeros and the true geometric separation. The reported final increment is only 0.000103."
+      },
+      "caption_text": "Across the full prefix, accounting for closing speed improves the ranking.",
+      "formula_id": "F26_auc_full",
+      "part_index": 4,
+      "seconds": 3.2
+    },
+    {
+      "beat": 62,
+      "act_number": 6,
+      "verb": "TRANSFORM",
+      "target": "The prompt-only discrimination geometry",
+      "params": {
+        "zoom": 1,
+        "phi": 61,
+        "theta": -119,
+        "run_time": 3.2,
+        "position": [-1.05, 0.1, 0.8],
+        "hold": 0.9,
+        "direction": "Restore the measured prompt-continuation seam as the controlling plane. Retain positions 1–92 in light and withdraw the continuation into shadow. Recompute the comparisons among 912 changed and 2,768 unchanged decisions. Replace the card with F27, displaying 912/3,680 and 0.726184, 0.752386, 0.752336. The gold edge must finish slightly behind the blue edge. Preserve the signed difference calculated from the displayed values."
+      },
+      "caption_text": "On the prompt, searching every pair lowered AUC by 0.000050.",
+      "formula_id": "F27_auc_prompt",
+      "part_index": 6,
+      "seconds": 3.2
+    },
+    {
+      "beat": 63,
+      "act_number": 6,
+      "verb": "TRANSFORM",
+      "target": "The shared continuation beyond the position-92 boundary",
+      "params": {
+        "zoom": 1,
+        "phi": 63,
+        "theta": -106,
+        "run_time": 3.2,
+        "position": [2.35, 0.1, 0.75],
+        "hold": 0.9,
+        "direction": "Pass through the 92/93 seam into positions 93–123. Recompute the three rankings on 227 changed and 1,013 unchanged decisions. Replace F27 with F28, presenting 227/1,240 and 0.768973, 0.791464, 0.792308. Carry the existing probability scale physically through the seam. The small gold advance over blue is 0.000844 using the displayed values."
+      },
+      "caption_text": "The shared continuation had a smaller changed fraction and higher AUCs on this prefix.",
+      "formula_id": "F28_auc_continuation",
+      "part_index": 0,
+      "seconds": 3.2
+    },
+    {
+      "beat": 64,
+      "act_number": 6,
+      "verb": "TRANSFORM",
+      "target": "Forty separate within-layer comparisons contribute equally to the average",
+      "params": {
+        "zoom": 1,
+        "phi": 58,
+        "theta": -93,
+        "run_time": 3.2,
+        "position": [0, 0, 0.9],
+        "hold": 0.9,
+        "direction": "Restore all 123 positions and separate the forty measured layer ribs in depth. Recompute the three AUCs within each individual layer, using that layer's changed and unchanged records only. Grow forty equally weighted cross-sections into a moving mean surface. Replace F28 with F29, displaying 0.780262, 0.799833 and 0.800121. Preserve the distinction between these means and the earlier pooled calculations."
+      },
+      "caption_text": "Compare decisions within each layer first, then give all forty layers equal weight.",
+      "formula_id": "F29_auc_layer_mean",
+      "part_index": 0,
+      "seconds": 3.2
+    },
+    {
+      "beat": 65,
+      "act_number": 6,
+      "verb": "ORBIT",
+      "target": "The tiny aggregate effect of searching all pairs",
+      "params": {
+        "zoom": 1,
+        "phi": 65,
+        "theta": -81,
+        "run_time": 2.8,
+        "position": [0.2, -0.15, 0.8],
+        "rate": 0.075,
+        "hold": 0.8,
+        "direction": "Travel across the nearly coincident blue and gold leading edges at their true scale while the underlying decision records retain their different rank assignments. Keep F29 visible, then extinguish it with the caption. Allow the rank arrangement to compress toward the original position-layer relief, leaving direction absent from every scalar measurement."
+      },
+      "caption_text": "Searching every pair added little discrimination across these correlated observations from one prefix.",
+      "formula_id": "F29_auc_layer_mean",
+      "part_index": 6,
+      "seconds": 2.8
+    },
+    {
+      "beat": 66,
+      "act_number": 6,
+      "verb": "RETURN_2D",
+      "target": "Station six rest pose",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.6,
+        "position": [0, 0, 0],
+        "direction": "Return to rest above the complete 123-by-40 arrangement. Keep the prompt boundary and all forty layer ribs visible through the overhead alignment."
+      },
+      "caption_text": "",
+      "seconds": 0.6
+    },
+    {
+      "beat": 67,
+      "act_number": 7,
+      "verb": "HEADLINE",
+      "target": "Direction brings the choices into focus.",
+      "params": {
+        "zoom": 1,
+        "phi": 64,
+        "theta": -108,
+        "run_time": 2.2,
+        "position": [-0.65, -0.25, 0.75],
+        "font_size": 70,
+        "hold": 1.2,
+        "direction": "Begin from exact rest. Rebuild the measured H200 and Pi endpoints inside a compact version of the observation plane. Descend toward the solid H200 marker as the faint tangent faces open in depth. Hold and fade the headline before introducing any symbols."
+      },
+      "caption_text": "",
+      "seconds": 2.2
+    },
+    {
+      "beat": 68,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "The first-order reconstruction along the actual Pi-minus-H200 displacement",
+      "params": {
+        "zoom": 1,
+        "phi": 67,
+        "theta": -121,
+        "run_time": 2.8,
+        "position": [-0.4, 0, 0.9],
+        "hold": 0.7,
+        "direction": "Introduce F30 on one upper card. For the illustrated case compute the tangent increment from the projected logit change αa+βb multiplied by the activation derivative at z0. Extend straight tangent traces toward the measured Pi input while the independently evaluated curved traces remain faintly visible. Distinguish the projected FP64 demonstration from the supplied population reconstruction."
+      },
+      "caption_text": "Start at each H200 score. Apply its local slope along the measured movement.",
+      "formula_id": "F30_directional_reconstruction",
+      "part_index": 5,
+      "seconds": 2.8
+    },
+    {
+      "beat": 69,
+      "act_number": 7,
+      "verb": "TRANSFORM",
+      "target": "The reconstructed competition resolves into six estimated expert identities",
+      "params": {
+        "zoom": 1,
+        "phi": 56,
+        "theta": -131,
+        "run_time": 2.2,
+        "position": [0.4, 0, 0.8],
+        "hold": 0.6,
+        "direction": "Extend the illustrated computation to all 256 embedded plane rows and select the six highest tangent scores. Use the resulting identities to illuminate six structures. Retain both endpoint markers and the measured displacement arrow throughout. Keep the full F30 card with the Pi input term visibly accented."
+      },
+      "caption_text": "Rank all 256 estimated scores again. The highest six form the reconstructed selection.",
+      "formula_id": "F30_directional_reconstruction",
+      "part_index": 6,
+      "seconds": 2.2
+    },
+    {
+      "beat": 70,
+      "act_number": 7,
+      "verb": "TRANSFORM",
+      "target": "The population contracts to its 117 complete paired positions",
+      "params": {
+        "zoom": 1,
+        "phi": 60,
+        "theta": -119,
+        "run_time": 2.6,
+        "position": [2.25, 0, 0.65],
+        "hold": 0.7,
+        "direction": "Replace F30 with F31 and transform the example into the recurring full population. A plane travels along matched position IDs and stops after position 117. Leave positions 118–123 as six empty frames across forty layers, producing exactly 240 absent checks. Their original route comparison remains represented by the unfilled surrounding deck. Derive the availability mask from missing paired values."
+      },
+      "caption_text": "A signal interrupted the second Pi capture during position 118, leaving 117 complete positions.",
+      "formula_id": "F31_paired_population",
+      "part_index": 4,
+      "seconds": 2.6
+    },
+    {
+      "beat": 71,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "Detected changes and the eight measured misses",
+      "params": {
+        "zoom": 1,
+        "phi": 66,
+        "theta": -108,
+        "run_time": 2.4,
+        "position": [0.3, -0.25, 0.7],
+        "hold": 0.7,
+        "direction": "Replace F31 with the first half of F32. From grid D, light the 1,099 code-1 cells blue and expose the eight code-3 cells as coral recesses. The camera sweeps just above the actual error locations. Keep absent cells physically open, with no classification color. Preserve every outcome at its recorded coordinate."
+      },
+      "caption_text": "The reconstruction detected 1,099 of 1,107 actual changes and missed eight.",
+      "formula_id": "F32_change_detection",
+      "part_index": 2,
+      "seconds": 2.4
+    },
+    {
+      "beat": 72,
+      "act_number": 7,
+      "verb": "TRANSFORM",
+      "target": "Correctly unchanged selections and eleven false alarms",
+      "params": {
+        "zoom": 1,
+        "phi": 61,
+        "theta": -96,
+        "run_time": 2.6,
+        "position": [-0.45, 0.3, 0.7],
+        "hold": 0.7,
+        "direction": "Bring up the second half of F32 on the same card. Illuminate code-0 cells olive and code-2 cells with protruding gold caps, visibly different from the recessed misses. Count 3,562 true negatives and eleven false alarms among 3,573 unchanged decisions. Let the four outcome classes coexist in the geometry after the reveal."
+      },
+      "caption_text": "Among 3,573 unchanged decisions, 3,562 were recognized correctly and eleven raised false alarms.",
+      "formula_id": "F32_change_detection",
+      "part_index": 8,
+      "seconds": 2.6
+    },
+    {
+      "beat": 73,
+      "act_number": 7,
+      "verb": "TRANSFORM",
+      "target": "The binary change test becomes the stricter complete-membership test",
+      "params": {
+        "zoom": 1,
+        "phi": 55,
+        "theta": -85,
+        "run_time": 2.4,
+        "position": [0, 0, 0.8],
+        "hold": 0.7,
+        "direction": "Replace the detection card with F33. Resolve the binary agreement total of 4,661 out of 4,680, then apply the measured recovered_set mask. Uncover the additional nineteen cases where change status was correct but membership was incomplete. Keep all 38 incomplete recoveries at their measured coordinates, using the full available CSV field rather than inferring their positions from grid D."
+      },
+      "caption_text": "Detecting a change is easier than recovering all six expert identities.",
+      "formula_id": "F33_complete_recovery",
+      "part_index": 2,
+      "seconds": 2.4
+    },
+    {
+      "beat": 74,
+      "act_number": 7,
+      "verb": "ORBIT",
+      "target": "The 4,642 complete Pi selections recovered using both endpoints",
+      "params": {
+        "zoom": 1,
+        "phi": 64,
+        "theta": -73,
+        "run_time": 3,
+        "position": [0.25, 0, 0.8],
+        "rate": 0.07,
+        "hold": 1,
+        "direction": "Keep F33 displaying 4,642/4,680. Allow the recovered olive faces to settle while the 38 incomplete cells stay distinct and the six unavailable positions remain open. Carry a pair of registered light fronts from the H200 and Pi edges across the population, visibly requiring both before the reconstruction is illuminated. End with the gold reference edge facing the camera."
+      },
+      "caption_text": "Both inputs were required. An H200 run alone cannot predict the Pi input.",
+      "formula_id": "F33_complete_recovery",
+      "part_index": 4,
+      "seconds": 3
+    },
+    {
+      "beat": 75,
+      "act_number": 7,
+      "verb": "RETURN_2D",
+      "target": "Station seven rest pose",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.6,
+        "position": [0, 0, 0],
+        "direction": "Remove F33 and its caption together. Rise to exact rest above the visibly bounded paired-input population. Preserve the empty final six position frames."
+      },
+      "caption_text": "",
+      "seconds": 0.6
+    },
+    {
+      "beat": 76,
+      "act_number": 8,
+      "verb": "HEADLINE",
+      "target": "Changing the executable changes the choices.",
+      "params": {
+        "zoom": 1,
+        "phi": 63,
+        "theta": -106,
+        "run_time": 2,
+        "position": [-0.6, -0.35, 0.8],
+        "font_size": 68,
+        "hold": 1.1,
+        "direction": "Begin from exact overhead rest with the entire 123-position population rebuilt. Restore all six positions absent from the paired-input check. Descend between two aligned depths representing the original and full-capture H200 executions. Keep the full-capture edge gold. Hold and fade the headline before the comparison begins."
+      },
+      "caption_text": "",
+      "seconds": 2
+    },
+    {
+      "beat": 77,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "Matched replay inputs and the original inference conditions",
+      "params": {
+        "zoom": 1,
+        "phi": 58,
+        "theta": -118,
+        "run_time": 2.4,
+        "position": [-0.65, 0, 0.65],
+        "hold": 0.7,
+        "direction": "Run synchronized reflections along the two decks in the exact prompt chunk sizes 64 and 28, then advance through the 31 continuation positions singly. Present one compact upper inscription reading 'Original quantized GGUF · FP32 KV'. Keep matched position marks in registration. The repeated apparatus remains physically rigid."
+      },
+      "caption_text": "The H200 replay matched input IDs in batches of 64, then 28, then singles.",
+      "seconds": 2.4
+    },
+    {
+      "beat": 78,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "The original H200 executable compared with the Pi",
+      "params": {
+        "zoom": 1,
+        "phi": 65,
+        "theta": -128,
+        "run_time": 2,
+        "position": [-0.15, 0.1, 0.85],
+        "hold": 0.6,
+        "direction": "Replace the conditions inscription with the original-versus-Pi portion of F34, displaying 1,147/4,920. Represent this aggregate by a single proportion of an external perimeter strip with length proportional to the count. Keep all underlying individual cells neutral because their original-versus-Pi locations were not supplied."
+      },
+      "caption_text": "The original H200 executable disagreed with the Pi on 1,147 selections.",
+      "formula_id": "F34_pi_build_comparisons",
+      "part_index": 2,
+      "seconds": 2
+    },
+    {
+      "beat": 79,
+      "act_number": 8,
+      "verb": "TRANSFORM",
+      "target": "The full-capture H200 executable compared with the Pi",
+      "params": {
+        "zoom": 1,
+        "phi": 65,
+        "theta": -138,
+        "run_time": 2,
+        "position": [0.2, 0.15, 0.85],
+        "hold": 0.6,
+        "direction": "Replace the first comparison with the full-capture portion of F34, displaying 1,139/4,920. Adjust the aggregate strip by exactly eight selections at unchanged scale. Reveal the actual positive replacement cells from grid A only on the full-capture reference deck. Preserve its gold registration edge."
+      },
+      "caption_text": "Full capture differed on 1,139 selections. All our geometry uses this reference.",
+      "formula_id": "F34_pi_build_comparisons",
+      "part_index": 5,
+      "seconds": 2
+    },
+    {
+      "beat": 80,
+      "act_number": 8,
+      "verb": "TRANSFORM",
+      "target": "Two comparisons with the Pi become a direct same-H200 control",
+      "params": {
+        "zoom": 1,
+        "phi": 68,
+        "theta": -128,
+        "run_time": 2,
+        "position": [0.5, -0.15, 0.8],
+        "hold": 0.6,
+        "direction": "Withdraw the Pi disagreement mask and perimeter strips. Bring the two H200 decks toward registration, revealing their differing cells exclusively from control_change or grid B. Replace F34 with F35. The camera travels between the aligned depths as paired cells open into visible separations at their exact measured positions."
+      },
+      "caption_text": "Compare the two executables directly on the very same H200.",
+      "formula_id": "F35_direct_control",
+      "part_index": 1,
+      "seconds": 2
+    },
+    {
+      "beat": 81,
+      "act_number": 8,
+      "verb": "ORBIT",
+      "target": "The 876 measured disagreements between H200 executables",
+      "params": {
+        "zoom": 1,
+        "phi": 57,
+        "theta": -116,
+        "run_time": 2.4,
+        "position": [0, 0.45, 0.85],
+        "rate": 0.087,
+        "hold": 0.7,
+        "direction": "Travel from the early quiet layers through the later concentrations of direct-build differences. Keep all 876 measured cells distinct from the 4,044 agreements. Retain F35 with 876/4,920 and preserve the true heterogeneity along both coordinates. Let the contact edges of the two decks remain separated where their selections disagree."
+      },
+      "caption_text": "Those nearly equal totals conceal 876 different selections across 4,920 decisions.",
+      "formula_id": "F35_direct_control",
+      "part_index": 4,
+      "seconds": 2.4
+    },
+    {
+      "beat": 82,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "The replay controls and repeatability of each recorded execution",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -104,
+        "run_time": 2.4,
+        "position": [-0.45, 0.25, 0.75],
+        "hold": 0.7,
+        "direction": "Replace F35 with one compact upper inscription reading 'FP32 router matrices and biases matched byte for byte'. Register the original deck with its earlier GPU route outline. Pass two exactly coincident gold edge reflections along the full-capture deck to represent the documented repeat result. Preserve the direct disagreement field underneath. Do not fabricate hash strings or independent numerical measurements."
+      },
+      "caption_text": "Original routes repeated exactly. Both full-capture runs produced identical route and state file hashes.",
+      "seconds": 2.4
+    },
+    {
+      "beat": 83,
+      "act_number": 8,
+      "verb": "TRANSFORM",
+      "target": "The local competition reappears inside the complete experimental population",
+      "params": {
+        "zoom": 1,
+        "phi": 67,
+        "theta": -92,
+        "run_time": 2.4,
+        "position": [-2.35, -0.7, 0.85],
+        "hold": 0.7,
+        "direction": "Remove the technical inscription. Return to the actual position-16, layer-16 coordinate. Within a linked magnified section, rebuild the coral and blue projected score patches and their computed meeting on the diagonal, with the gold trace below and five olive traces above. The surrounding direct-control field stays visible and the selected case remains an agreement between the two H200 builds."
+      },
+      "caption_text": "Different closing speeds explain the local reversal. Measured direction helps reconstruct the exchange.",
+      "seconds": 2.4
+    },
+    {
+      "beat": 84,
+      "act_number": 8,
+      "verb": "ORBIT",
+      "target": "The physical edge of one measured prefix and the unresolved mechanism",
+      "params": {
+        "zoom": 1,
+        "phi": 60,
+        "theta": -80,
+        "run_time": 2.6,
+        "position": [-0.35, 0.15, 0.75],
+        "rate": 0.081,
+        "hold": 0.8,
+        "direction": "Let the small crossing settle back into its true population location. Travel between the measured fingers of the forty-layer relief and approach the final physical edge of the prefix. Use one upper closing inscription reading 'Independent prompts and stable capture are needed.' Preserve the 876 direct disagreements without assigning them to a kernel, observer or hardware mechanism. Populate nothing beyond the measured edge."
+      },
+      "caption_text": "The comparison leaves the cause unresolved, including any role of hardware or instrumentation.",
+      "seconds": 2.6
+    },
+    {
+      "beat": 85,
+      "act_number": 8,
+      "verb": "RETURN_2D",
+      "target": "The last measured population and station eight rest pose",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.6,
+        "position": [0, 0, 0],
+        "direction": "Release the last inscription and caption together. Complete the final overhead return in one uninterrupted movement while a last directional reflection travels through the shaded depth of the population. Preserve the occupied relief, the gold reference edge and the dark space beyond its measured extent through the final camera alignment. End at exact rest without an additional title slide."
+      },
+      "caption_text": "",
+      "seconds": 0.6
+    }
+  ],
+  "camera_score": "Substrate — The Eighth Expert plays as a single four-minute journey through eight stations spaced 18 world units apart. The act durations are 26, 30, 32, 36, 38, 30, 24 and 24 seconds, including the automatic 2.0-second flight and 1.2-second clear-out at each station. The 85 listed beats occupy exactly 214.4 seconds, leaving exactly 25.6 seconds for that automatic staging. Begin and end each independent act at phi 0°, theta −90°, zoom 1, centered on its own deck. Every position is station-relative and every numerical camera angle is in degrees. Begin the opening tilt underneath each headline during its first fraction of a second, so the words hang over tangible moving structures. The first passage glides among thousands of measured choices, the second narrows into a competition, and the third swings low enough for one score surface to obscure another before the crossing opens into view. Accelerate through the full pair population, then lengthen the strokes of the camera through the local tangent construction. The fifth act contains the sole sustained overhead interval. Its gold subtraction is the deepest and slowest move, arriving around 146 seconds, passing through the dossier's 2.5× scale and settling at the charter's required 3× before a full 1× recovery. The camera immediately dives back to the two calibrated tracks. The final three acts gather speed through sorting, paired reconstruction and the same-H200 control, then relax into the unresolved edge of the measured prefix. Aim for more than 192 seconds of the complete running time in changing oblique perspective, keeping the opening headline tilts brisk and every return compact. All spatial holds are holds of the mathematical action while a gentle theta sweep or ambient rotation continues. Use the listed ORBIT rates in radians per second, never exceeding 0.1, and smoothly connect the remaining oblique camera endpoints with move_camera. Hold durations are included in each shot's seconds, with deliberate waits of 0.6–1.6 seconds. The big zoom and its pullback specify their actual movement durations separately from their holds. Use ThreeDScene, set_camera_orientation and move_camera throughout, with no camera .animate calls. Preserve the near-black #0c0c0b background, ivory #faf9f5 lettering, coral #d97757 for 100 and measured replacements, blue #6a9bcc for 179, gold #d4a27f for 30 and the full-capture reference edge, olive #788c5d for retained membership and gray #b0aea5 for secondary constructions. Apply expert colors only to expert identities. Use directional shading, compact triangulated patches, batched layer strips, staggered ensembles, sharp illuminated edges and restrained stroke glows. Keep all visible geometry comfortably within the camera's 20-unit focal distance and reserve clear upper and lower sightlines for text. Every nonzoomed formula occupies one replaceable dark fixed upper card, built from the dossier's addressable MathTex parts. Its single italic 30-point lower third stays live until the card leaves. The decisive floor formula alone remains in world space at z=0. Never stack cards, captions or headlines. Generate all displayed measurements from embedded study data and calculated quantities, preserving full precision until label formatting. Solid markers identify measurements, segmented paths identify interpolations, open markers identify local estimates and solid tie markers identify independent numerical checks. The camera's final movement returns to the measured population with its unanswered causal question intact."
+}
