@@ -1,0 +1,14 @@
+{
+  "act": 8,
+  "title": "Changing the executable changes the choices.",
+  "seconds": 24.0,
+  "ok": true,
+  "driver": "text",
+  "attempts": 1,
+  "fallback": false,
+  "reused": false,
+  "draft_seconds": 24.266,
+  "build_seconds": 729.0,
+  "problem": null,
+  "sha256": "09e00c2d26a6927cafa0e52dcb53860074e1c975f64396c79fa475ce9d52b40a"
+}

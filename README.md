@@ -124,7 +124,17 @@ math-to-manim-mythos run --resume RUN_ID --render -q h --fps 30
 
 ## Featured Films
 
-### The Sixth Expert · INTELLECT-4 on a Raspberry Pi 5 and an H200
+### The Eighth Expert · A four-minute journey through INTELLECT-4 routing
+
+[![Fly above all 4,920 routing decisions, follow a pair of scores across a tie and compare the same GPU across builds](docs/showcase/assets/the-eighth-expert.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/the-eighth-expert-film-2026-12-25/SubstrateTheEighthExpertJourney.mp4)
+
+**[Watch the 1080p30 film](https://github.com/HarleyCoops/Math-To-Manim/releases/download/the-eighth-expert-film-2026-12-25/SubstrateTheEighthExpertJourney.mp4)** · [Exact experiment prompt](docs/showcase/the-eighth-expert/brief.txt) · [Six raw replies, eight acts and verification](docs/showcase/the-eighth-expert/) · [Substrate results](https://github.com/HarleyCoops/Substrate/tree/main/08-intellect4-pi5/pi/results/2026-12-25-router-boundaries)
+
+The Pi kept five of the same experts as the H200. The sixth seat went to a challenger ranked **eighth** on the instrumented GPU. Why did it overtake seventh? The camera follows the whole field of 4,920 choices down to a single crossing, then returns to the full experiment to test the explanation.
+
+Mythos received the study, four complete measurement grids and the supporting data. GPT-6.3 Astra generated all six planning stages and each act through the Codex backend. The [run verifier](docs/showcase/the-eighth-expert/check_origin.py) checks the prompt and model replies against the published source, including a model-generated repair to one cell in the opening.
+
+### The Sixth Expert · Earlier operator-authored film · INTELLECT-4 on a Raspberry Pi 5 and an H200
 
 [![A field of expert replacements, the sixth-place contest and the crossing between two measured router inputs](docs/showcase/assets/the-sixth-expert.gif)](docs/showcase/assets/the-sixth-expert.mp4)
 
