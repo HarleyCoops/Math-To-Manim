@@ -63,6 +63,8 @@ def check_master(movie, env):
 
 def operator(repo, job, stages, quality, label):
     # Copy only the pinned code to a clean cwd. Mythos reads .env at import.
+    # mkdtemp normalizes '..'; use the same base for relative receipt paths.
+    job = job.resolve()
     sandbox = Path(tempfile.mkdtemp(prefix='operator-', dir=job))
     (sandbox / 'scripts').mkdir()
     shutil.copyfile(repo / OPERATOR, sandbox / OPERATOR)

@@ -1,5 +1,18 @@
 # The two launch paths
 
+## Replay from a Math-To-Manim checkout
+
+From the root of a clean checkout containing this skill, use Python 3.10+, `ffprobe` and `curl`. This downloads the public table once, verifies the film and replays the operator prompts locally. No preservation kit, Manim install or API key is needed for this check.
+
+```sh
+S="$PWD/skills/substrate-film"
+W=$(mktemp -d) &&
+curl -fsSL --proto '=https' --proto-redir '=https' -o "$W/geometry.csv" https://raw.githubusercontent.com/HarleyCoops/Substrate/91324facf621a352a67ca897b1cd914bfe26748a/08-intellect4-pi5/pi/results/2026-12-25-router-boundaries/geometry.csv &&
+python3 -IB "$S/scripts/film.py" replay "$W/audit" --repo . --csv "$W/geometry.csv"
+```
+
+Look for `All seven prompts match the original operator run.` and the path to `receipt.json`. To render the crossing, use the render environment described below, change `"$W/audit"` to `"$W/crossing"` and append `--crossing`. If the checkout has changed, use the pinned reference below instead of bypassing the checks.
+
 ## A. The submitted film — Mythos operator mode
 
 The public reference is **The Sixth Expert** (`TheSixthExpertJourney`), Math-To-Manim commit `77910aabf684c38151e286f79343418382f44743`, operator run `20261225-152235-the-sixth-expert-make-a-detailed-self-contained-`. Commit 121600d was the earlier checkout; the operator and Mythos sources did not change between these revisions. Ignore old Sol instructions inside the quoted research notes. The source of truth is the verified manifest, not the filename of an older short film.

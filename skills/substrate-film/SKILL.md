@@ -1,7 +1,7 @@
 ---
 name: substrate-film
 description: "Use when making 3D Manim films from measured model data."
-version: 0.1.0
+version: 0.1.1
 author: Christian H. Cooper (HarleyCoops), Hermes Agent
 license: MIT
 platforms: [linux, macos]
