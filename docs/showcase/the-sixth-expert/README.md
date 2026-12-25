@@ -1,9 +1,5 @@
 # The Sixth Expert
 
-## Related production
-
-This is the operator-authored film. For the automatic six-stage run from the research brief, see [The Eighth Expert](../the-eighth-expert/).
-
 **[Play the film · 3 min 37.2 s · 1280 × 720 · 30 fps](../assets/the-sixth-expert.mp4)** · [Substrate results and decision table](https://github.com/HarleyCoops/Substrate/tree/main/08-intellect4-pi5/pi/results/2026-12-25-router-boundaries) · [Render the scene](mythos_scene.py)
 
 [![The route field and the score surfaces of experts 100 and 179](../assets/the-sixth-expert.gif)](../assets/the-sixth-expert.mp4)
