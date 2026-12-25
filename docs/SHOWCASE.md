@@ -2,12 +2,6 @@
 
 > Back to the [main README](../README.md) · [Playable Gallery](index.html)
 
-## The Eighth Expert
-
-[Full 1080p30 film](https://github.com/HarleyCoops/Math-To-Manim/releases/download/the-eighth-expert-film-2026-12-25/SubstrateTheEighthExpertJourney.mp4) · [Experiment prompt, six generated stages and eight acts](showcase/the-eighth-expert/)
-
-The automated Mythos chain takes the measured INTELLECT-4 results through a moving 3D field of decisions, a nonlinear tie and an audit of the two H200 builds.
-
 ## The Sixth Expert
 
 [Watch the film · 3 min 37.2 s](showcase/assets/the-sixth-expert.mp4) · [Production notes and checked scene](showcase/the-sixth-expert/) · [Experiment](https://github.com/HarleyCoops/Substrate/tree/main/08-intellect4-pi5/pi/results/2026-12-25-router-boundaries)
