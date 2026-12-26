@@ -1,0 +1,541 @@
+{
+  "run_id": "20261222-004337-make-a-large-visually-stunning-3d-film-about-one",
+  "prompt": "Make a large, visually stunning 3D film about one idea of a new OpenAI mathematics preprint.\n\nThe paper is \"The Riemann hypothesis for elliptic curves over Q and their symmetric powers\". The author line is \"OpenAI\". It is dated December 19, 2026 and is in the public repository openai/math, family 386. Below are: the aspect to film, the status rules, the formulas of the paper, numbers computed for this film, the look, and the paper's own sketch of the proof.\n\n===== THE ASPECT: ERRORS THAT CANCEL =====\n\nStart from the outcome and reason backward. The outcome: a landscape over the complex plane, the height of the L-function of an elliptic curve. Its zeros are deep pits. Every pit stands on one straight line. The film must make the viewer see why a straight line of pits is the same thing as a cancellation between errors in counting points.\n\nThe viewer must leave with three things: (a) each prime p gives one error a_p = p + 1 - #E(F_p), and this error is an angle theta_p; (b) \"all zeros on the line\" says that these errors cancel when we add them over a short window of primes, down to a bounded sum; (c) the paper states a proof that turns the sum of errors into an intersection number of graphs, and gets the bound because one inequality has to hold for a plus sign and for a minus sign.\n\nA suggested order. You may change it, but keep every item.\n\n1. The outcome. Fly over the real landscape of 37a1. Deep pits, all in one canyon, Re s = 1. The question: why on a line?\n2. The curve and its shadows. y^2 + y = x^3 - x over the real numbers, then over F_p: a finite set of points on a p by p grid that closes into a torus. Count. The error a_p. Hasse: |a_p| <= 2 sqrt(p).\n3. The error is an angle. a_p = 2 sqrt(p) cos(theta_p). Each prime is a point on a half circle. Many primes: the angles pile up to the Sato-Tate shape (2/pi) sin^2(theta). Real histogram below.\n4. The product. The angles build L(E, s). Its logarithmic derivative is a sum over prime powers. The mirror s <-> 2 - s of the completed function. A zero off the line would come with a mirror partner, so it is enough to exclude zeros on the right.\n5. What a zero off the line would do. Slide a short window along the axis log p: the sum S_h(d). If the errors had no cancellation the sum would grow like e^(d/2). The paper states it stays bounded. Show both real curves below: the envelope with absolute values climbs, the real sum stays flat. The Laplace transform turns \"bounded\" into \"no zero to the right\".\n6. The model where it is geometry. Over a finite field, graphs of Frobenius on the square of a curve. The diagonal and the graph of F^n cross exactly at the points to count. Intersection number = count. On the square of an elliptic curve the form -(D°)^2/2 is never negative (Hodge index).\n7. One factor is enough. Over Q nobody has the square \"Spec Z x Spec Z\". The paper keeps one factor and works with what the projection would give: evaluation maps, a kernel and its degree. Bands of log frequency replace the graphs. When two bands differ by j log p, they share conditions at p, turned by the phase h_p^j with 2 Re(h_p^j) = b(p^j).\n8. Plus and minus. The same bound holds for the profile with + v and with - v. So A + B <= C and A - B <= C, so |B| <= C - A. A one-sided bound traps the errors from both sides. This is the heart of the film: let it breathe.\n9. The tower of symmetric powers. From one angle theta, the m + 1 angles m theta, (m-2) theta, ..., -m theta. Each m >= 1 has its own L-function and its own line, Re s = (m+1)/2. Show the real zeros for m = 1, 2, 3 of 11a3 on three parallel canyons.\n10. The statement and its status.\n\n===== STATUS RULES (keep them in every stage) =====\n\n- The paper is a preprint. We know of no peer review. Say \"the paper states\" for Theorem 1.1, Theorem 1.2, the bound (1.2) and every step of the proof sketch.\n- The repository says that Lean checks the case m = 1: for every elliptic curve over Q, every zero of the completed L-function has real part 1. It also says: \"The third paper's extension to higher symmetric powers is not part of this formalization.\" Show both facts. We did not run the Lean files ourselves.\n- Known before, as the paper recalls: Hasse's theorem; modularity (Wiles, Taylor-Wiles, Breuil-Conrad-Diamond-Taylor), so the completed function is entire and has the mirror symmetry; Weil's proof for curves over finite fields; a positive proportion of zeros on the line (Bernard; Andersen-Thorner). Symmetric powers: Barnet-Lamb, Geraghty, Harris, Taylor; Newton-Thorne. The Sato-Tate distribution of the angles was known before.\n- Theorem 1.1 is not the classical Riemann hypothesis for zeta(s). Say so once.\n- It leaves the order of the zero at s = 1 open. Do not discuss the rank beyond one line.\n- The curves 11a3 and 37a1 and the numbers below are not from the paper. Label them \"computed for this film\". Numbers on a few curves illustrate the statement. They do not test or prove it.\n- The closing act has a plate: preprint, author line OpenAI, December 19, 2026, not refereed as far as we know, this film proves nothing.\n\n===== FORMULAS OF THE PAPER =====\n\n\\Lambda(E,s) = \\left(\\frac{\\sqrt N}{2\\pi}\\right)^s \\Gamma(s) L(E,s), \\qquad \\Lambda(E,s) = \\pm\\Lambda(E,2-s)\nTheorem 1.1. For every elliptic curve E over \\mathbb{Q}, every zero of \\Lambda(E,s) has real part 1.\nTheorem 1.2 (the zeros). For every E/\\mathbb{Q} and integer m \\ge 1, all zeros of \\Lambda_m(s-m/2) lie on \\Re s = (m+1)/2.\na_p = p+1-\\#E(\\mathbb{F}_p), \\quad 1-a_pX+pX^2 = (1-\\pi_pX)(1-\\bar\\pi_pX), \\quad |\\pi_p| = \\sqrt p\na_p = 2\\sqrt p\\cos\\theta_p, \\quad b(p^j) = 2\\cos(j\\theta_p) at a good prime; b(p^j) = (a_p/\\sqrt p)^j at a bad prime\nFactor of the m-th symmetric power at a good prime: \\prod_{k=0}^m (1-\\pi_p^{m-k}\\bar\\pi_p^{k}p^{-s})^{-1}\n(1.2) S_h(d) = \\sum_p\\sum_{j\\ge1} \\frac{\\log p}{p^j} a_{p,j} (h-|d-j\\log p|)_+ = O_{E,h}(1), \\quad a_{p,j} = p^{j/2} b(p^j)\n(1.3) \\int_0^\\infty S_h(x)e^{-zx}dx = -\\left(\\frac{2\\sinh(hz/2)}{z}\\right)^2 \\frac{L'}{L}(E,1+z)\nOn the square of C = E over F_p, with \\Gamma_i the graph (F^i y, y): \\Gamma_0\\cdot\\Gamma_j = \\#C(\\mathbb{F}_{p^j}), and -\\tfrac12(D^\\circ)^2 = \\left|\\sum_i n_i\\pi_p^i\\right|^2 \\ge 0\n(1.4) (t,\\gamma) and (t+j\\log p, \\gamma h_p^j), \\quad 2\\Re(h_p^j) = b(p^j)\n(1.5) E(P,w-\\mu) = -d(K_w(P))-(w-\\mu)\\nu \\ge 0\n(1.6) \\mathcal R(P)-\\mu\\nu \\le \\sum_I \\xi(P_I)\nThe two signs: e^{t/2}P_\\pm(t,\\gamma) = 1_I(t)(2+u(\\gamma)) + 1_J(t)(2\\pm v(\\gamma)); \\quad A+B\\le C,\\ A-B\\le C \\Rightarrow |B|\\le C-A\n\n===== NUMBERS COMPUTED FOR THIS FILM (not in the paper) =====\n\nComputed from the Weierstrass equations. Check: in each box below the number of zeros on the line equals the number of all zeros in the box -0.8 <= Re u <= 1.8, |Im| <= T, counted by a contour integral.\n\n37a1: y^2 + y = x^3 - x, N = 37, sign -1. Bad prime 37.\na_p for p = 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31: -2, -3, -2, -1, -5, -2, 0, 0, 2, 6, -4. #E(F_p) = p + 1 - a_p.\nZeros s = 1 + i t with 0 <= t < 11: t = 0, 5.003, 6.870, 8.014, 9.933, 10.775  (and the mirror images -t).\n11a3: y^2 + y = x^3 - x^2, N = 11, sign +1. Bad prime 11.\nZeros on the critical line, height t, for the symmetric powers of 11a3 (critical line Re s = (m+1)/2):\n  m = 1, t < 12: 6.363, 8.604, 10.036, 11.451\n  m = 2, t < 8: 3.899, 4.735, 6.189, 7.312\n  m = 3, t < 5: 2.320, 3.592, 4.623\n\nSato-Tate for 37a1, the 6056 good primes below 60000: number of theta_p in 24 equal bins of [0, pi]:\n  [5, 23, 41, 97, 153, 214, 292, 327, 419, 469, 489, 489, 512, 448, 455, 407, 366, 292, 243, 157, 86, 55, 11, 6]\nS_h(d) for 37a1 with h = 0.3, as (d, S_h(d), the same sum with Hasse's bound 2 sqrt(p^j) in place of a_(p,j)):\n  (0.0, 0, 0); (0.5, -0.074, 0.1); (1.0, -0.221, 0.26); (1.5, -0.123, 0.4); (2.0, 0.046, 0.55); (2.5, -0.318, 0.63); (3.0, -0.012, 0.81); (3.5, -0.03, 0.98); (4.0, -0.101, 1.26); (4.5, -0.066, 1.67); (5.0, 0.045, 2.19); (5.5, -0.088, 2.85); (6.0, 0.179, 3.68); (6.5, -0.269, 4.7); (7.0, -0.109, 5.96); (7.5, -0.265, 7.64); (8.0, -0.001, 9.77); (8.5, -0.042, 12.61); (9.0, -0.062, 16.24); (9.5, 0.058, 20.85); (10.0, -0.396, 26.86); (10.5, 0.255, 34.39)\n\nThe landscape. Plot height(Re s, Im s) = log(1 + 4 |Lambda| e^(pi |Im s| / 2)) with the completed function. The pits are the zeros: the height is 0 there. It is symmetric under Re s -> 2 - Re s and Im s -> -Im s. It grows to about 5. This numpy code was run and its pits agree with the zeros above (label the picture \"computed for this film\"):\n\nimport numpy as np\nA37 = [1, -2, -3, 2, -2, 6, -1, 0, 6, 4, -5, -6, -2, 2, 6, -4, 0, -12, 0, -4, 3, 10, 2, 0, -1, 4, -9, -2, 6, -12, -4, 8, 15, 0, 2, 12, -1, 0, 6, 0]\nA11 = [1, -2, -1, 2, 1, 2, -2, 0, -2, -2, 1, -2, 4, 4, -1, -4, -2, 4, 0, 2, 2, -2, -1, 0, -4, -8, 5, -4, 0, 2, 7, 8, -1, 4, -2, -4, 3, 0, -4, 0]\ndef landscape(a, N, eps):\n    n = np.arange(1, len(a) + 1); b = np.array(a) / np.sqrt(n)\n    w = np.linspace(0, 3.2, 801); x = np.outer(np.exp(w), n) / np.sqrt(N)\n    theta = (b * 2 * np.sqrt(x) * np.exp(-2 * np.pi * x)).sum(axis=1)\n    q = np.ones(801); q[1:-1:2] = 4; q[2:-1:2] = 2; g = theta * q * (w[1] - w[0]) / 3\n    def height(re_s, im_s):\n        u = re_s - 0.5 + 1j * im_s\n        lam = ((np.exp(u * w) + eps * np.exp((1 - u) * w)) * g).sum()\n        return np.log1p(4 * abs(lam) * np.exp(np.pi * abs(im_s) / 2))\n    return height\n\n# 37a1: landscape(A37, 37, -1); 11a3: landscape(A11, 11, 1). A pit is narrow: put grid lines of the surface on Re s = 1 and on the heights t of the zeros.\n\n===== THE LOOK =====\n\n- Every frame is a picture that a person would stop to look at. The main subject takes at least half of the frame height. No frame is mostly empty.\n- Real 3D: lit surfaces, glowing tubes, depth. The landscape with its canyon of pits is the hero of the film. It opens the film, it returns when the cancellation is proved, and it ends the film as three parallel canyons.\n- One fixed colour for each idea through the whole film: the critical line, positive errors, negative errors, the phase, the window.\n- A world, not a void: a star field and haze behind the subject, a floor that catches light.\n- The camera flies, and carries one object across each act boundary.\n- Formulas large, in full LaTeX, written term by term in step with the picture. One short plain caption at the bottom. No overlapping text.\n- Set pieces to use or beat: the flight through the canyon; the grid of points that rolls into a torus; the primes as beads on a glowing half circle that pile up to the Sato-Tate hill; the window that slides along log p while one curve climbs and the other stays flat; the square of a curve with the diagonal and Frobenius graphs crossing at bright points; the plus and minus profile as two mirror-image reliefs closing on the error from above and below; the fan of angles that opens one more ray for each symmetric power.\n\n===== THE PAPER'S OWN INTRODUCTION AND SKETCH (LaTeX source, figures removed) =====\n\nLet $E/\\mathbb Q$ be an elliptic curve of conductor $N$. Write\n$L(E,s)$ for its Hasse--Weil $L$-function and put\n\\[\n \\Lambda(E,s)=\\left(\\frac{\\sqrt N}{2\\pi}\\right)^s\\Gamma(s)L(E,s).\n\\]\nBy the modularity theorem for elliptic curves over $\\mathbb Q$,\nproved in the semistable case by Wiles \\cite[Theorems~0.4 and~5.2]{Wi95}\nusing the work of Taylor--Wiles \\cite[Theorem~1]{TW}, and in general by Breuil,\nConrad, Diamond and Taylor \\cite[Theorem~A]{BCDT}, the function\n$\\Lambda(E,s)$ is entire and satisfies $\\Lambda(E,s)=\\pm\\Lambda(E,2-s)$.\n\n\\begin{theorem}[Riemann hypothesis for $E$]\\leavevmode\nFor every elliptic curve $E$ over $\\mathbb Q$, every zero of\n$\\Lambda(E,s)$ has real part $1$.\n\\end{theorem}\n\nMore generally, for every $m\\ge1$ we prove the Riemann\nhypothesis for $\\operatorname{Sym}^m E$. In the arithmetic\nnormalization the \\emph{critical line} is $\\Re s=(m+1)/2$\n(Theorem~\\ref{st:1.2}).\n\nThe proof is modeled on an intersection calculation over the\nfunction field $\\mathbb F_q(B)$ of a smooth projective curve $B$.\nThe closed points of $B$ play the role of primes. For $n\\ge1$,\nintersecting the diagonal with the graph of the $n$th power of\nFrobenius on $B\\times_{\\mathbb F_q}B$ selects the prime powers\nof norm $q^n$.\nTo imitate this argument over $\\mathbb Q$, we develop a synthetic\narithmetic intersection theory for analogues of the Frobenius\ngraphs on the putative square\n\\mbox{$\\operatorname{Spec}\\mathbb Z\\times_{\\mathbb F_1}\\operatorname{Spec}\\mathbb Z$}.\nSection~\\ref{sub:1.2} explains how we work with the data that\nprojection to one factor would give. For $E$ itself\nwe also recover the order of vanishing at $s=1$ as a limit of\narithmetic degrees (Section~\\ref{sub:1.3}).\n\n\\paragraph{Previous work.}\nFor holomorphic newforms of even weight and trivial character,\nBernard \\cite[Corollary~1]{Bernard} proved that a positive proportion\nof the nontrivial zeros of the $L$-function lie on the critical line\nwhen the level is square-free. Andersen and Thorner\n\\cite[Theorem~1.1]{AT} removed the restriction on the level.\nFor the newforms of weight two attached to elliptic curves over\n$\\mathbb Q$, Theorem~\\ref{st:1.1} puts every zero of the completed\n$L$-function on this line.\n\nFor every positive symmetric power of an elliptic curve over\na totally real field, Barnet-Lamb, Geraghty, Harris and Taylor\n\\cite[Corollary~8.8]{BLGHT} proved meromorphic continuation and\nthe functional equation. For $\\operatorname{Sym}^m E$, this equation\npairs zeros of the completed $L$-function at $s$ and $m+1-s$.\nThus to prove the assertion about zeros in Theorem~\\ref{st:1.2}\nit suffices to exclude zeros with $\\Re s>(m+1)/2$.\n\nFor a non-CM elliptic curve of square-free conductor, the effective\nSato--Tate estimate of Rouse and Thorner\n\\cite[Conjecture~1.1 and Theorem~1.2]{RT} counts the good primes\n$p\\le x$ whose Frobenius angle lies in a given interval, with\nerror $O_E(x^{3/4})$. Their hypotheses include the Riemann\nhypothesis for every symmetric power. Theorem~\\ref{st:1.2}\nsupplies it for $m\\ge1$. The case $m=0$ concerns $\\zeta(s)$ and\nfollows separately from Lemma~\\ref{B:dedekind}.\n\n\\readersec{1.1}{Symmetric powers and the central order}\nAt a prime $p$ of good reduction write\n\\[\n a_p=p+1-\\#E(\\mathbb F_p),\\qquad\n 1-a_pX+pX^2=(1-\\pi_pX)(1-\\bar\\pi_pX).\n\\]\nFor $X=p^{-s}$ this quadratic is the \\emph{inverse Euler factor} of\n$L(E,s)$. The eigenvalues of geometric Frobenius on $H^1$ are\n$\\pi_p,\\bar\\pi_p$, of absolute value $\\sqrt p$ by Hasse's\ntheorem [\\hyperlink{ref:Has}{Has}, III, \\S4]. At bad primes the\ninverse Euler factor is $1-a_pX$, with $a_p=1,-1,0$ for split\nmultiplicative, nonsplit multiplicative and additive reduction,\nrespectively. In the power sums at these primes $a_p^j$ replaces\n$\\pi_p^j+\\bar\\pi_p^j$.\n\nAt a good prime the eigenvalues on the $m$th symmetric power\ngive the inverse Euler factor\n\\[\n \\prod_{k=0}^m(1-\\pi_p^{m-k}\\bar\\pi_p^{\\,k}p^{-s}).\n\\]\n\n\\begin{definition}[Completed $L$-functions of symmetric powers]\nWe use the \\emph{unitary variable} $u=s-m/2$ and write\n$L_m(u)=L(\\operatorname{Sym}^m E,u+m/2)$.\nAt a finite prime $p$ we twist the Weil--Deligne parameter of\n$H^1_{\\mathrm{\\acute et}}(E_{\\overline{\\mathbb Q}},\\mathbb Q_\\ell)$,\n$\\ell\\ne p$, by the unramified character taking geometric Frobenius\n$\\operatorname{Fr}_p$ to $p^{-1/2}$. The resulting parameter\n$(r,D)$ satisfies\n$r(\\operatorname{Fr}_p)D r(\\operatorname{Fr}_p)^{-1}=p^{-1}D$.\nLet $(r_m,D_m)$ be its symmetric power on $V_m$, so that $D_m$\nis the induced derivation. Writing $I_p$ for inertia, we put\n$W_p=(\\ker D_m)^{I_p}$. The \\emph{local factor} is\n\\[\n \\det(1-p^{-u}r_m(\\operatorname{Fr}_p)\\mid W_p)^{-1}.\n\\]\nThus for $m=1$ the reciprocal roots at a good prime are\n$\\pi_p/\\sqrt p,\\bar\\pi_p/\\sqrt p$. At a prime of multiplicative\nreduction the $m$th symmetric power contributes a single line\nwith Frobenius eigenvalue $(a_p/\\sqrt p)^m$ \\cite[\\S\\S2--4]{DMW}.\nThe exponent of any finite prime in the \\emph{conductor} $N_m$ is the\nArtin conductor of $r_m$ plus $\\dim V_m^{I_p}-\\dim W_p$.\n\nWith $\\Gamma_{\\mathbb R}(u)=\\pi^{-u/2}\\Gamma(u/2)$ and\n$\\Gamma_{\\mathbb C}(u)=2(2\\pi)^{-u}\\Gamma(u)$, we define\n\\[\n \\Lambda_m(u)=N_m^{u/2}L_m(u)\n \\prod_{0\\le k<m/2}\\Gamma_{\\mathbb C}\\big(u+(m-2k)/2\\big)\n \\begin{cases}\n 1 & m\\ \\text{odd},\\\\\n \\Gamma_{\\mathbb R}(u+\\epsilon)&m\\ \\text{even},\n \\end{cases}\n\\]\nwhere in the even case $\\epsilon\\in\\{0,1\\}$ is congruent to $m/2$\nmodulo $2$. In arithmetic normalization the completion is\n$\\Lambda_m(s-m/2)$.\n\\end{definition}\n\nWith these conventions $\\Lambda_1(u)=2N^{-1/4}\\Lambda(E,u+1/2)$,\nand $\\Lambda_0(u)=\\Gamma_{\\mathbb R}(u)\\zeta(u)$ retains its two poles.\n\n\\begin{theorem}[Symmetric powers]\\leavevmode\nFor every elliptic curve $E/\\mathbb Q$ and integer $m\\ge1$, all\nzeros of $\\Lambda_m(s-m/2)$ lie on $\\Re s=(m+1)/2$.\nIf $E$ has complex multiplication over $\\overline{\\mathbb Q}$ and\n$4\\mid m$, the only poles are simple poles at $m/2$ and $m/2+1$.\nIn every other case the completion is entire.\n\\end{theorem}\n\nFor $m=1$ the functional equation follows by taking the Mellin\ntransform of the newform of weight two, level $N$ and trivial\ncharacter attached to $E$ (see the proof of Lemma~\\ref{st:11.4}).\nFor $m\\ge2$ and $E$ without complex multiplication, analytic\ncontinuation and the functional equation follow from the symmetric\npower transfer of Newton and Thorne \\cite[Theorem~A and Corollary~B]{NT}\nand the theory of standard $L$-functions \\cite{GJ}. For curves with\ncomplex multiplication (CM) we use the decomposition into Hecke\n$L$-functions \\cite[Propositions~3.1 and~3.4]{HL}.\n\nThe possible poles come from the middle summand. For CM by an\norder in $K$ and even $m$, its character is $\\epsilon_K^{m/2}$,\nwhere $\\epsilon_K$ is the quadratic character of $K$. For the finite\nfactors see Martin and Watkins \\cite[\\S3.5, (5)]{MW}. Thus for $m=2$\nwe get a quadratic factor and for $m=4$ a zeta factor. Whenever\nthe zeta factor occurs we remove it, including its factors at the\nramified primes and at infinity. We will prove the assertion about\nzeros for the entire quotient as well, by establishing cancellation\nbetween primes.\n\n\\paragraph{The analytic rank.}\nTheorem~\\ref{st:1.1} leaves open the multiplicity of a possible\nzero at $s=1$. We recover the analytic rank\n$\\rankan=\\operatorname{ord}_{s=1}L(E,s)$ in two ways.\nThe first uses the coefficients in the expansion\n\\[\n -\\frac{L'}{L}(E,\\tfrac12+u)\n  =\\sum_p\\sum_{j\\ge1}(\\log p)b(p^j)p^{-ju},\\qquad \\Re u>1.\n\\]\nFor $p\\nmid N$, choose $\\theta_p\\in[0,\\pi]$ with\n$a_p=2\\sqrt p\\cos\\theta_p$. Then $b(p^j)=2\\cos(j\\theta_p)$.\nFor $p\\mid N$, $b(p^j)=(a_p/\\sqrt p)^j$.\n\n\\begin{corollary}[A weighted count of prime powers]\\leavevmode\\ignorespaces\nAs $x\\to+\\infty$,\n\\readermath{intro-prime}{1.1}{%\n-\\sum_{p^j\\le e^x} (x-j\\log p)(\\log p)\\,p^{-j/2}b(p^j)\n = \\frac{\\rankan}{2}\\,x^2+\n  \\left(\\log\\frac{2\\pi}{\\sqrt N}+\\gamma_{\\rm Euler}\\right)x+O_E(1).\n}\nHere $\\gamma_{\\rm Euler}$ is Euler's constant.\n\\end{corollary}\n\nUnder the Riemann hypothesis for $E$, Mestre\n[\\hyperlink{ref:Mestre}{Mestre}, \\S II, pp.~216--219] and Bober\n[\\hyperlink{ref:Bober}{Bober}, \\S2A, pp.~138--139] use prime sums\nto bound $\\rankan$ from above. With the triangular weight in\n\\eqref{eq:1.1}, Bober recovers $\\rankan$ as the limit of the left\nhand side divided by $x^2/2$ (take $x=2\\pi\\Delta$ in his formula~(2)).\nTheorem~\\ref{st:1.1} supplies the hypothesis. The full expansion\nfollows from Suzuki's explicit formula\n[\\hyperlink{ref:Suzuki}{Suzuki}, \\S3.1 and Theorem~4.1].\nAfter two integrations each zero at $s=1$ contributes $x^2/2$,\nwhereas a pair at $1\\pm iu$, $u>0$, contributes $2(1-\\cos ux)/u^2$.\nThe latter contributions have bounded sum, counting multiplicities.\n\nBy the rank conjecture of Birch and Swinnerton-Dyer\n[\\hyperlink{ref:BSD1}{BSD1}, p.~7], [\\hyperlink{ref:BSD2}{BSD2}, \\S\\S1--2],\nthe coefficient of $x^2/2$ in \\eqref{eq:1.1} should equal the rank\nof $E(\\mathbb Q)$. For the relation with\nalgebraic cycles see Tate [\\hyperlink{ref:TateS}{TateS}, \\S4, (C) and (d)].\nFor $\\rankan\\le1$ the equality $\\rankan=\\operatorname{rank} E(\\mathbb Q)$\nfollows from Gross--Zagier\n[\\hyperlink{ref:GZ}{GZ}, Chapter~V, \\S2, Theorem~2.1] and Kolyvagin\n[\\hyperlink{ref:Kol}{Kol}], [\\hyperlink{ref:Gross}{Gross}, Theorem~1.3],\ntogether with modularity and nonvanishing results for twists\n[\\hyperlink{ref:BFH}{BFH}, introduction, (i)--(ii)],\n[\\hyperlink{ref:Wiles}{Wiles}, pp.~3--4]. See also Coates and Wiles\n[\\hyperlink{ref:CW}{CW}] for CM curves and Kato\n[\\hyperlink{ref:Kato}{Kato}, \\S14, Corollary~14.3] for modular forms.\n\n\\paragraph{From prime sums to intersection degrees.}\nCan we recover the same coefficient directly from the\nintersections used to prove Theorem~\\ref{st:1.1}?\nIn Section~\\ref{sub:1.3} we choose, for each interval $(-L,0)$\nwith $L\\ge1$, an evaluation map whose kernel has arithmetic\ndegree $d_L$. By Theorem~\\ref{wI:degree},\n\\[\n                   0\\le -d_L-\\rankan\\ll_E L^{-1}.\n\\]\nThus $-d_L$ tends to $\\rankan$ as $L\\to\\infty$. This calculation\nworks for every analytic rank and does not use the rank conjecture.\n\n\\readersec{1.2}{Sketch of the proof}\n\nHasse's theorem bounds the error in estimating\n$\\#E(\\mathbb F_p)$ by $p+1$ at each good prime. For the\nRiemann hypothesis we need cancellation among these errors.\nWhat geometry relates point counts over different fields?\n\nConsider the analogue over the function field of a curve $B$\nover $\\mathbb F_q$. The curves whose points we count are fibers\nof an elliptic surface $S\\to B$. For $Q=q^n$ we sum the Frobenius\ntraces on $H^1$ of the fibers over $B(\\mathbb F_Q)$. On a smooth\nfiber $S_y$ this trace is the error $Q+1-\\#S_y(\\mathbb F_Q)$,\nof absolute value at most $2\\sqrt Q$. There are about $Q$ terms,\nso estimating them separately gives $O(Q^{3/2})$. Yet their sum\nis only $O(Q)$ after we account for possible poles of the\n$L$-function. The cancellation takes place between fibers.\nWe prove this by comparing the count of $S(\\mathbb F_Q)$\nfiber by fiber with the trace formula for the whole surface.\n\nFor the passage to $\\mathbb Q$, the key is to write the sum\nas a weighted intersection. Let $F$ be the $q$-power Frobenius\nof $B$. Since $y\\in B(\\mathbb F_Q)$ if and only if $F^ny=y$,\nthe diagonal and the graph of $F^n$ on $B\\times_{\\mathbb F_q}B$\nmeet precisely at the points $(y,y)$ indexing the sum. The\nweight at $(y,y)$ is the trace on the fiber $S_y$.\n\n\\newcommand{\\sketchheading}[2]{%\n \\par\\Needspace{5\\baselineskip}\n %\n \\paragraph{#2.}}\n\\sketchheading{square}{Intersection theory on the arithmetic square}\nWith $\\operatorname{Spec}\\mathbb Z$ in the role of $B$, we\nwould like to intersect analogues of the Frobenius graphs on\n\\[\n \\operatorname{Spec}\\mathbb Z\\ \\times_{\\mathbb F_1}\\\n \\operatorname{Spec}\\mathbb Z .\n\\]\nWhat does it mean to do intersection theory on this putative\nsurface? The idea is to work on one factor with the data that\nprojection from the square would give.\n\nReturn to the graph of $F^n$ and the diagonal. Project\n$B\\times B$ to the second factor. Above a point $y$ the two\ngraphs pick out the points $F^ny$ and $y$ on the first factor.\nChoose a very ample line bundle $L$ on that factor. Evaluation\nat these two points gives, as $y$ varies, a map of bundles on\nthe second factor,\n\\[\n H^0(B,L)\\otimes\\mathcal O_B\\longrightarrow (F^n)^*L\\oplus L .\n\\]\nWe can prescribe the two values of a section independently\nunless $F^ny=y$, when they must agree. Thus we can recover\nthe intersection on $B\\times B$ from the failure of surjectivity\nof a map on $B$.\n\nThis observation suggests a \\emph{synthetic} arithmetic\nintersection theory. We keep one copy of $\\operatorname{Spec}\\mathbb Z$\nand construct directly over it the data that pushforward from\nthe square would give, without assuming the existence of the\nproduct over $\\mathbb F_1$. The other factor enters through its\nspaces of sections and the graphs through the maps that evaluate\nthese sections. We construct these bundles and maps in an\narithmetic category built from lattices.\n\nIn place of the degrees $q^i$ of powers of Frobenius we use\npositive real frequencies. When two frequencies have ratio\n$p^j$, we seek congruences at $p$ between the corresponding\nevaluations. These play the role of intersections above $p$.\n\nCan the congruences also account for the weight at $p^j$?\nAt a good prime $p$\nlet $C$ be the reduction of $E$. On $C\\times C$ the graph\nof the $j$th power of Frobenius meets the diagonal in\n$\\#C(\\mathbb F_{p^j})$ points. Subtracting this intersection\nnumber from $p^j+1$ gives the trace. We imitate both\nintersection calculations with one family of evaluation maps.\n\n\\paragraph{A global height and local intersections.}\nCongruences at many primes now constrain the same space of\nsections. We measure the cost of imposing vanishing along\nseveral graphs by an arithmetic degree. The local intersections\ngive a lower bound for the saving when we impose the conditions\ntogether. The global difficulty is to recover the symmetry\nbetween the two factors from data on just one of them.\nThis symmetry gives a height inequality bounding the cost\nfrom below, hence the total saving from above.\n\nHow can a one-sided bound detect errors of either sign?\nWe vary the orders of vanishing to reverse the sign of the\ntrace term while keeping the other main term fixed. Bounding\nthe common term separately gives a two-sided estimate.\n\n\\paragraph{The cancellation needed for the Riemann hypothesis.}\nConsider first $E$ itself. By the functional equation it suffices\nto exclude zeros with $\\Re s>1$. Write $a_{p,j}=p^{j/2}b(p^j)$,\nso that $a_{p,j}=1+p^j-\\#E(\\mathbb F_{p^j})$ at a good prime\nand $a_{p,j}=a_p^j$ otherwise. The $p^j$ term of\n$-L'/L(E,1+z)$ is then $(\\log p)a_{p,j}p^{-j}e^{-zj\\log p}$.\nHasse's bound gives absolute convergence for $\\Re z>1/2$.\nHow much cancellation among the traces would suffice for\nholomorphy in $\\Re z>0$?\n\nFix a sufficiently small $h>0$ and write $x_+=\\max(x,0)$.\nWe shall prove, uniformly for $d\\ge0$,\n\\readermath{intro-test}{1.2}{%\n S_h(d):=\\sum_p\\sum_{j\\ge1}\\frac{\\log p}{p^j}\\,a_{p,j}\\,\n                (h-|d-j\\log p|)_+=O_{E,h}(1).\n}\nThe triangular weight selects the prime powers with $|j\\log p-d|<h$.\nFor $j=1$, replacing $a_{p,1}$ in \\eqref{eq:1.2} by Hasse's bound\n$2\\sqrt p$ gives a sum of order $e^{d/2}$ by the prime number theorem.\n\nThe bound \\eqref{eq:1.2} makes the Laplace transform of $S_h$\nholomorphic for $\\Re z>0$. By \\eqref{eq:1.3}, a zero $\\rho$\nwith $\\Re\\rho>1$ would give the transform a pole at $z=\\rho-1$.\n\n\\par\\Needspace{14\\baselineskip}\n\\sketchheading{surface}{Counting the points of an elliptic surface}\nTo understand the saving from $e^{d/2}$ to $O(1)$ in \\eqref{eq:1.2},\nlet us examine the analogous sum over a function field.\n\nLet $\\pi\\colon S\\to B$ be a relatively minimal elliptic surface\nover $\\mathbb F_q$ with zero section $O$. Take $S$ smooth and\nprojective and $B$ a smooth projective geometrically connected curve.\nWrite $L(s)$ for the $L$-function of the generic fiber over\n$\\mathbb F_q(B)$. The closed points $v$ of $B$ play the role of\nprimes. For $\\Re s>3/2$, grouping prime powers by their norm $Q=q^n$ gives\n\\[\n -\\frac{L'}{L}(s)=\\sum_{n\\ge1} c_n q^{n(1-s)},\\qquad\n \\frac{c_n}{\\log q}=\\frac1Q\\sum_{r\\mid n}\\ \\sum_{\\deg v=r} r\\,a_{v,n/r}.\n\\]\nHere $a_{v,j}$ is the trace of the $j$th power of geometric\nFrobenius on $H^1$ of the fiber at $v$. We use geometric\n$\\ell$-adic cohomology with $\\ell\\nmid q$. A place $v$ of degree\n$r\\mid n$ gives $r$ points $y$ of $B(\\mathbb F_Q)$. This accounts\nfor the factor $r\\log q$ from logarithmic differentiation.\nAt each such $y$ with smooth fiber we have\n$a_{v,n/r}=Q+1-\\#S_y(\\mathbb F_Q)$. Bounding the traces separately\ngives $c_n=O_S(\\sqrt Q)$. What cancels when we add them?\n\nCount the points of $S$ fiber by fiber. Each fiber contributes\n$1$ from $H^0$. In $H^2$ the component meeting $O$ contributes $Q$.\nLet $b_n$ count the other geometric fiber components fixed by\nthe $n$th power of Frobenius. Each contributes a further $Q$. Since the trace on $H^1$ enters with a minus sign, we get\n\\[\n \\#S(\\mathbb F_Q)=(Q+1)\\#B(\\mathbb F_Q)+Qb_n-Q\\,\\frac{c_n}{\\log q}.\n\\]\nFor this comparison of the Euler factors see Ulmer\n[\\hyperlink{ref:Ulmer}{Ulmer}, Lecture~3, \\S6].\n\nNow apply the trace formula to the whole surface\n[\\hyperlink{ref:MilLec}{MilLec}, Theorem~25.1 and Lemma~25.6].\nWrite $t_n$ for\nthe trace of the $n$th power of geometric Frobenius $\\operatorname{Fr}$\non $H^1(B)$ and $e_n$ for its trace on $H^1(S)/\\pi^*H^1(B)$.\nSince $O^*\\pi^*=1$, the trace on $H^1(S)$ is $t_n+e_n$.\nBy hard Lefschetz the trace on $H^3(S)$ is $Q(t_n+e_n)$. Thus\n\\[\n \\begin{aligned}\n (Q+1)\\#B(\\mathbb F_Q)&=1+Q^2-(1+Q)t_n+2Q,\\\\\n       \\#S(\\mathbb F_Q)&=1+Q^2-(1+Q)t_n-(1+Q)e_n\n                  +\\operatorname{Tr}(\\operatorname{Fr}^n\\mid H^2(S)).\n \\end{aligned}\n\\]\nThe terms of weights $0$ and $4$ cancel, as do the terms of\nweights $1$ and $3$ coming from the base. Dividing by $Q$ and\ncollecting the remaining odd weights on the left gives\n\\[\n \\underbrace{(1+Q^{-1})e_n}_{R_n}-\\frac{c_n}{\\log q}\n   =\\frac{\\operatorname{Tr}(\\operatorname{Fr}^n\\mid H^2(S))}{Q}-(2+b_n)\n   =\\sum_i u_i^n.\n\\]\nOn the right we have removed from $H^2(S)$ the classes of a fiber,\nthe zero section and the extra fiber components. The first two\neach contribute $1$ after normalization, and Frobenius permutes\nthe others. The $u_i$ are the remaining eigenvalues divided by $q$.\nBy purity [\\hyperlink{ref:DelI}{DelI}, \\S1, (1.6)] each $|u_i|=1$.\n\n\\paragraph{The central zero and the critical line.}\nA factor $1-uq^{1-s}$ in the numerator of $L(s)$ contributes\n$-u^n$ to $c_n/\\log q$, and one in the denominator contributes\n$+u^n$. The powers in $R_n$ have bases of absolute value $\\sqrt q$\nor $1/\\sqrt q$ and account for the poles. Averaging\n$R_n-c_n/\\log q$ over $n$ singles out the terms with $u_i=1$.\nTheir number is the order of vanishing at $s=1$.\n\nFor the Riemann hypothesis we keep the whole sum. A zero $\\rho$\nwith $\\Re\\rho>1$ would give a term with $u_i=q^{\\rho-1}$ of\nabsolute value greater than one. We can express the argument\nin a form that carries over to $\\mathbb Q$. Suppose that\n$H^1(S)=\\pi^*H^1(B)$. Then $R_n=0$, and we have proved\n$c_n=O_S(1)$ in place of $O_S(\\sqrt Q)$. The series for $-L'/L$\ntherefore converges locally uniformly on $\\Re s>1$, excluding\nevery zero there.\n\n\\sketchheading{1}{The square of the base curve}\nFor $E/\\mathbb Q$ there are no pole terms, since $L(E,s)$\nis entire. To pass from the sum over $\\mathbb F_Q$ to the one\nin \\eqref{eq:1.2}, let us vary the two graphs on\n$B\\times_{\\mathbb F_q}B$. We used the diagonal and the graph\nof $F^n$ to select the fibers contributing to $c_n$. What\nchanges if we apply the same power of Frobenius to the first\ncoordinate of both graphs?\n\n\\begin{example}[The contribution of a place]\nWrite $\\Phi_i$ for the graph $(F^i y,y)$, $i\\ge0$. We call\nits degree $q^i$ over the first factor its \\emph{frequency}.\nFor $n>0$ the intersection of $\\Phi_i$ and $\\Phi_{i+n}$ is\nthe pullback by $F^i$ of the fixed points of $F^n$. These are\nsimple since $dF^n=0$, so the intersection has length $q^i$ at each of its\ngeometric points. A place $v$ of degree $r$ contributes $r q^i$\nif $r\\mid n$, and zero otherwise.\n\nFor $n=rj$ put $Q_v=q^r$. The ratio of the frequencies is\n$Q_v^j$. Dividing the multiplicity by the larger frequency and\ninserting the trace on the fiber gives\n\\[\n (\\log q)\\,\\frac{(\\Phi_i\\cdot\\Phi_{i+n})_v}{q^{i+n}}\\,a_{v,j}\n  =\\underbrace{\\frac{\\log Q_v}{Q_v^{j/2}}}_{\\text{normalized intersection}}\\ \\cdot\\,\n   \\underbrace{\\frac{a_{v,j}}{Q_v^{j/2}}}_{\\text{normalized fiber trace}} .\n\\]\nThis is the $v^j$ term of $-L'/L$ evaluated individually\nat $s=1$. It is independent of $i$.\n\\end{example}\n\nSumming over all $v$ of degree dividing $n$ gives $c_n$\nfor every pair $(\\Phi_i,\\Phi_{i+n})$. Thus for $M$ consecutive\ngraphs we obtain\n\\[\n \\sum_{0\\le i<k<M} c_{k-i}=\\sum_{n=1}^{M-1}(M-n)c_n .\n\\]\nThe triangular weight counts the pairs on the highlighted\ndiagonal in Figure~\\ref{wI:overlap}. Each pair contributes the\nsame $c_n$.\n\n\\paragraph{From degrees to log frequencies.}\nOver $\\mathbb Q$ the corresponding coefficient in \\eqref{eq:1.2}\nat a good prime is\n\\[\n \\frac{\\log p}{p^j}\\big(1+p^j-\\#E(\\mathbb F_{p^j})\\big)\n      =(\\log p)p^{-j/2}b(p^j).\n\\]\nMany places of $B$ can have the same norm. Over $\\mathbb Q$\nthe norm $p^j$ determines both $p$ and $j$. We therefore group\ntogether prime powers whose logarithms lie in a short interval. To retain\nthe rule that a ratio of frequencies selects a prime power,\nwe allow all positive real \\emph{frequencies} $e^t$. The analogue\nof $q^{i+n}/q^i=Q_v^j$ is then $e^{t'}/e^t=p^j$, or\n$t'-t=j\\log p$.\n\n\\par\\Needspace{5\\baselineskip}\nRiemann \\cite{Rie} related the count of prime powers to the zeros\nof the zeta function. In the explicit formula of Weil \\cite{WeilEF}\none can vary the test function. We vary the separation of two\nshort intervals of log frequencies. In the right panel of\nFigure~\\ref{wI:overlap} the length of the horizontal projection\nreplaces the number of pairs on a diagonal.\n\nTake $h$ as in \\eqref{eq:1.2}, with $2h<\\log2$, and put\n$I=(0,h)$ and $J=(d,d+h)$. The pairs in $I\\times J$ with\n$t'-t=j\\log p$ have first coordinates in $I\\cap(J-j\\log p)$.\nThus the triangular weight in $S_h(d)$ is the length\n\\[\n \\bigl|I\\cap(J-j\\log p)\\bigr|=(h-|d-j\\log p|)_+.\n\\]\nThe uniform bound on $S_h(d)$ in \\eqref{eq:1.2} plays the role\nof $c_n=O_S(1)$. It suffices to prove it for one fixed $h$.\nOnly the terms with $j=1$ require cancellation. For $j\\ge2$\nthe sum is bounded even in absolute value, by the prime number\ntheorem for squares and absolute convergence for higher powers.\n\nFor a related use of varying the separation, with a finite\nGalois group and an exponentially weighted autocorrelation, see\n[\\hyperlink{ref:LiuFC}{LiuFC}, \\S\\S2--4].\n\n\n\n\\paragraph{From the bound to the critical line.}\nOver the function field, boundedness of the $c_n$ gave convergence\nof a power series in $q^{1-s}$. Here the separation $d$ varies\ncontinuously. By \\eqref{eq:1.2} the Laplace transform of $S_h$\nis holomorphic on $\\Re z>0$. On $\\Re z>1/2$ absolute convergence\nallows us to integrate term by term, giving\n\\readermath{intro-transform}{1.3}{%\n \\int_0^\\infty S_h(x)e^{-zx}\\,dx\n =-\\left(\\frac{2\\sinh(hz/2)}{z}\\right)^2\\frac{L'}{L}(E,1+z).\n}\nIndeed, setting $u=x-j\\log p$ gives the full triangle\n$(h-|u|)_+$ since $j\\log p>h$. Its transform is the squared\nfactor in \\eqref{eq:1.3}, and translation supplies $p^{-jz}$.\nThe zeros of $\\sinh(hz/2)$ are purely imaginary. Thus no pole\nof the logarithmic derivative in $\\Re z>0$ can be cancelled.\nSince $\\Gamma(1+z)$ is regular and nonvanishing there, the\ncompletion has no zero to the right of the critical line,\nhence none to the left by the functional equation. It remains\nto prove \\eqref{eq:1.2}.\n\n\\sketchheading{2}{The square of an elliptic curve}\nOn $B\\times B$ the intersections selected the places, and we\nsupplied the traces as weights. To see how the trace itself\ncan arise as an intersection number, fix a good prime $p$\nand consider the square of the elliptic curve\n$C=E_{\\mathbb F_p}$. We follow Weil's proof for curves\n[\\hyperlink{ref:WeilC}{WeilC}, II, \\S IV, Theorem~13 and\nCorollaries~2--3].\n\nLet $F$ now be the $p$-power Frobenius of $C$ and $\\Gamma_i$\nthe graph $(F^i y,y)$. For $j>0$ the diagonal $\\Gamma_0$ meets $\\Gamma_j$\nin $\\#C(\\mathbb F_{p^j})$ points. To isolate the error in this\ncount we project away from the two fiber classes\n$V=\\{O\\}\\times C$ and $H=C\\times\\{O\\}$.\nFor an effective sum of graphs put\n\\[\n D=\\sum_i n_i\\Gamma_i,\\qquad\n \\mu=D\\cdot H=\\sum_i n_i,\\qquad\n \\nu=D\\cdot V=\\sum_i n_i p^i .\n\\]\nThe class $D^\\circ=D-\\mu V-\\nu H$ is orthogonal to the fibers.\nBy the Hodge index theorem the form $D\\mapsto-(D^\\circ)^2/2$\nis nonnegative. Its cross terms are the traces we want. Indeed,\nfor $j>0$ the fixed point calculation gives\n\\[\n \\begin{aligned}\n -\\Gamma_i^\\circ\\cdot\\Gamma_{i+j}^\\circ\n   &=p^i+p^{i+j}-p^i\\#C(\\mathbb F_{p^j})\\\\\n   &=p^i(\\pi_p^j+\\bar\\pi_p^j).\n \\end{aligned}\n\\]\nSubtracting the fiber contributions removes the traces on $H^0$\nand $H^2$ of the individual elliptic curve, leaving its $H^1$\ntrace. It was the sum of these fiber traces that we recovered\nfrom $H^2$ of the elliptic surface over $\\mathbb F_q$.\nDividing by $p^{i+j}$ gives\n$p^{-j/2}b(p^j)$, with the sign in \\eqref{eq:1.2}.\nFor the trace formula see also \\cite{MilEC}.\n\nSince $\\Gamma_i^2=0$, summing the pairings gives\n\\[\n  -\\tfrac12(D^\\circ)^2=\\mu\\nu-\\tfrac12D^2\n          =\\left|\\sum_i n_i\\pi_p^i\\right|^2 .\n\\]\nThis is the canonical height of $\\sum_i n_i F^i(\\eta)$ on the\nconstant curve over $\\mathbb F_p(C)$, where $\\eta$ is the\ngeneric point of $C$. In the degree normalization for $[O]$\nthe height is $\\deg(\\sum_i n_i F^i)$. The degree form has\nthe indicated polarization since\n$\\deg(F^i-F^k)=\\Gamma_i\\cdot\\Gamma_k$ for $i\\ne k$.\n\nTo treat many primes at once we need another description of\nthis height. We can recover it and the intersection numbers\nby projecting to one factor.\n\n\\begin{example}[Projection to one factor]\nWrite $f=\\operatorname{pr}_2\\colon C^2\\to C$.\nChoose a line bundle $L$ of degree $w>\\mu$ on the first factor\nand put $\\mathcal L=\\operatorname{pr}_1^*L$. The bundle\n\\[\n \\mathcal K_w(D)=f_*\\big(\\mathcal L(-D)\\big)\n       \\ \\subseteq\\ H^0(C,L)\\otimes\\mathcal O_C\n\\]\nhas rank $w-\\mu$. Its fiber at a geometric point $y$ is\n$H^0(C,L(-\\sum_i n_i[F^i y]))$. At a coincidence the\nmultiplicities add, as in\nFigure~\\ref{wI:projection-fig}.\n\n\n\nThe projection $f$ is not affine. Its fibers are complete curves,\nand $f_*\\mathcal O_{C^2}=\\mathcal O_C$. The divisor $D$ is\nfinite flat of degree $\\mu$ over $C$, since it is proper over\n$C$ with every fiber of length $\\mu$. Thus the algebra\n$f_*\\mathcal O_D$ determines $D$ over $C$.\n\nTake $D=\\Gamma_i+\\Gamma_k$ with $i\\ne k$. Identifying the\nscheme-theoretic intersection $Z$ with its image on the base,\nwe have\n\\[\n      f_*\\mathcal O_D=\\mathcal O_C\\times_{\\mathcal O_Z}\\mathcal O_C .\n\\]\nTwo functions on the graphs glue precisely when they agree\nalong $Z$. Put $L_i=(F^i)^*L$. The same gluing condition for\nsections of $\\mathcal L$ gives an exact sequence on $C$\n\\[\n 0\\longrightarrow\\mathcal K_w(D)\n \\longrightarrow H^0(C,L)\\otimes\\mathcal O_C\n \\longrightarrow L_i\\oplus L_k\n \\longrightarrow L_i|_Z\\longrightarrow 0 .\n\\]\nThe map to $L_i|_Z$ takes the difference of the two restrictions\nto $Z$. Every pair agreeing on $Z$ lifts locally on the base,\nsince $w>2$ gives vanishing of $H^1$ on the fibers after\nsubtracting $D$. The cokernel of joint evaluation on the two\ngraphs therefore has length $\\Gamma_i\\cdot\\Gamma_k$ over\n$\\overline{\\mathbb F}_p$.\n\nFor general $D$, suppose we have imposed vanishing along $D'$ and add\none copy of $\\Gamma_i$, with $D'+\\Gamma_i\\le D$. Restriction to\n$\\Gamma_i$ gives\n\\[\n 0\\longrightarrow\\mathcal K_w(D'+\\Gamma_i)\n \\longrightarrow\\mathcal K_w(D')\n \\longrightarrow (F^i)^*L\\otimes\\mathcal O(-D')|_{\\Gamma_i}\n \\longrightarrow 0 .\n\\]\nHere we identify $\\Gamma_i$ with the base. Exactness on the\nright follows from vanishing of $H^1$ on the fibers, whose\nremaining degree is positive. The quotient has degree\n$wp^i-D'\\cdot\\Gamma_i$. Each distinct earlier graph\nlowers this degree by its intersection length with $\\Gamma_i$.\nEarlier copies of $\\Gamma_i$ contribute zero since $\\Gamma_i^2=0$.\nStarting with $\\mathcal K_w(0)$ of degree zero, we obtain\n\\[\n \\underbrace{(w-\\mu)\\nu}_{\\text{height bound}}\n \\ \\le\\ -\\deg\\mathcal K_w(D)\n \\ =\\ \\underbrace{w\\nu-\\tfrac12D^2}_{\\text{successive restrictions}} .\n\\]\nThus the excess of $-\\deg\\mathcal K_w(D)$ over $(w-\\mu)\\nu$\nis the height $-(D^\\circ)^2/2$.\n\\end{example}\n\n\\sketchheading{5}{The arithmetic restriction maps}\nWe began by evaluating on two graphs separately. In\nExample~\\ref{wI:projection} we saw how to compare this with\nrestriction to their union. For any sum $D$ of graphs in that\nexample, pushing forward $\\mathcal L\\to\\mathcal L|_D$ along $f$\ngives the first map below. Over $\\mathbb Q$ we construct the\nsecond map in its place.\n\\[\n \\begin{aligned}\n f_*\\mathcal L=H^0(C,L)\\otimes\\mathcal O_C &\\longrightarrow\n    f_*(\\mathcal L|_D),\\\\\n T(w) &\\longrightarrow S_{I,c}(w).\n \\end{aligned}\n\\]\nThe first map has kernel $\\mathcal K_w(D)$. To compute its\ndegree we need only the map of bundles, even though the target\nalso carries an action of $f_*\\mathcal O_D$. We call the second\nmap a \\emph{restriction} by analogy.\n\nIn both lines the source has rank $w$ and degree zero.\nThe first target has rank $\\sum_i n_i$, the number of graphs\ncounted with multiplicity. In the second line we prescribe\nvanishing of \\emph{thickness} $c>0$ over a short open interval $I$\nof log frequencies. The target has rank $c|I|$. Thus a band\nof frequencies with a prescribed thickness plays the role of\na sum of graphs. An isolated frequency has measure zero.\n\nWe work in a \\emph{coherent arithmetic category}\n(Definition~\\ref{1h:coherent}). In particular it is a $\\mathbb Q$-linear\nabelian category with a symmetric tensor product and an exact\ngeneric fiber functor. Rank and degree are real valued and\nadditive in exact sequences. Bundles are the torsion-free objects.\nChapter~\\ref{ch:5} constructs such categories from diagrams of\nlattices. Theorem~\\ref{st:6.1} constructs the maps simultaneously\nfor all widths and short bands. Restriction to a smaller band\nor a smaller thickness commutes with evaluation on $T(w)$.\nWe normalize ranks and degrees by the common multiplier of the\nfamily (Definition~\\ref{1i:restriction}).\n\nWhat takes the place of $Z$? Take two disjoint bands with\nthe sum of the target ranks at most $w$. The joint evaluation\nis generically surjective. At $p$, if the bands differ by\n$j\\log p$, the two restrictions may impose common conditions.\nAs for the two graphs, we measure the overlap by the length\nof a local cokernel (Example~\\ref{wI:row}). This gives a lower\nbound on the loss in degree of the joint image. For ordinary\nlattices with the induced metric the loss is the logarithm\nof the index \\cite{Arakelov,GilSou}, [\\hyperlink{ref:BC}{BC},\np.~440], so a cokernel of length $k$ at $p$ contributes\n$k\\log p$.\n\nThe ratio of frequencies detects the prime power. How do we\nmake the intersection depend on $E$? On the elliptic square\n$\\Gamma_i$ entered the height through\n$\\pi_p^i=p^{i/2}(\\pi_p/\\sqrt p)^i$. The frequency $p^i$ gives\n$|\\pi_p^i|^2$. To recover the trace we need an\nanalogue of the \\emph{phase} $(\\pi_p/\\sqrt p)^i$.\n\n\\begin{definition}[Log frequency and phase]\nWe index the restrictions by a real number $t$, the \\emph{logarithm of\na frequency}, and a \\emph{phase} $\\gamma$ in a compact group $G$ of unit\nquaternions. In the non-CM case $G=\\mathrm{SU}(2)$. In the CM case\n$G$ is the normalizer of the complex unit circle in $\\mathrm{SU}(2)$.\nOn $\\mathbb R\\times G$ we use the measure $d\\kappa=dt\\,d\\gamma$, with Haar probability\nmeasure on the second factor.\n\\end{definition}\n\nTo see how the phase enters, consider the filtrations by\norder of vanishing at torsion points of $E$ used in constructing\nthe restrictions. At a good prime $p$ outside a fixed finite\nset, the matching points for the lower and higher frequencies\nreduce to a pair $(x,y)$ on the graph $x=F^j y$\n(Proposition~\\ref{st:9.11}). We show in Theorem~\\ref{st:9.1}\nthat this relation on the special fiber pairs the parameters\n\\readermath{intro-phase}{1.4}{%\n (t,\\gamma)\\quad\\text{and}\\quad\n (t+j\\log p,\\gamma h_p^j),\\qquad\n                    2\\Re(h_p^j)=b(p^j).\n}\nThe quaternion $h_p$ may vary with the evaluation at $p$, but its\ntrace is fixed. It is essential that the rotation for $p^j$ be the\n$j$th power of the rotation for $p$ at the \\emph{same} evaluation.\nIndeed, the trace of the product of two conjugate elements may\ndiffer from the trace of the square of either one.\n\n\\begin{definition}[A profile and its three degrees]\nA \\emph{profile} is a bounded nonnegative lower semicontinuous function\n$P$ of compact support on $\\mathbb R\\times G$, specifying the\nthickness of each restriction. Its \\emph{mass}, \\emph{comass} and \\emph{mixed degree}\nare respectively\n\\[\n \\mu=\\int P\\,d\\kappa,\\qquad\n \\nu=\\int e^tP\\,d\\kappa,\\qquad\n q(P)=\\int e^{t/2}\\gamma P\\,d\\kappa .\n\\]\nInterchanging the two variables of the arithmetic square replaces\n$P$ by the \\emph{reversed profile} $\\check P$, given by\n$\\check P(-t,\\gamma^{-1})=e^tP(t,\\gamma)$. Thus reversal exchanges\nthe mass and comass and conjugates the quaternionic mixed degree.\n\\end{definition}\n\nThe three integrals correspond to $\\sum n_i$, $\\sum n_i p^i$\nand $\\sum n_i\\pi_p^i$ on the elliptic square.\nFor $P$ we impose the indicated orders of vanishing on $T(w)$\nand denote the common kernel by $K_w(P)$. More precisely, for a\nstep profile we impose the conditions separately on each band\nand phase set. For general $P$ we take the limit in rank distance\nof the generic kernels for increasing dyadic approximations from\nbelow (Definition~\\ref{1l:kernel}).\n\n\\paragraph{The global degree bound.}\nWe bound the cost from below by counting the same sections in\ntwo ways, one for each projection.\n\nFor $w>\\mu$ the kernel $K_w(P)$ has normalized rank $w-\\mu$.\nIts \\emph{degree} is the supremum of the degrees of subobjects of\n$T(w)$ with this generic fiber. It is $-\\infty$ if there are\nnone and is finite for our tests. We call $-d(K_w(P))$ the\n\\emph{cost} of the restrictions. Subtracting the rank times the\ncomass gave the height in Example~\\ref{wI:projection}. On\nthe arithmetic square we call the difference the \\emph{energy}.\nOur analogue of the Hodge index inequality is\n\\readermath{intro-energy}{1.5}{%\n E(P,w-\\mu):=-d(K_w(P))-(w-\\mu)\\nu\\ \\ge\\ 0 .\n}\nHow can we interchange the factors when we started with\ndata on just one of them? On the elliptic square the two\nprojections give, for line bundles $L,M$ of degrees $w>\\mu,v>\\nu$,\n\\[\n H^0(C,M\\otimes\\mathcal K_w(D))\n \\simeq H^0(C^2,(L\\boxtimes M)(-D))\n \\simeq H^0(C,L\\otimes\\mathcal K_v(D^{\\rm t})),\n\\]\nwhere $D^{\\rm t}$ is the transpose of $D$ and the last kernel\nis formed using $M$ in place of $L$.\n\nHere we need a way to take sections with coefficients in\n$K_w(P)$. In Figure~\\ref{wI:projection-fig} the subspace of\npermitted coefficients varies with the point of the base.\nIn the arithmetic construction it varies by translation of\nthe profile. Inside $T(v)\\otimes T(w)$ we take the largest\ngeneric subobject whose evaluations in the first factor have\ncoefficients in the corresponding translates of $K_w(P)$.\nMore precisely, for a test of mass $m$ the rank of the\nimage modulo the translated kernel must be $o(m)$, uniformly\nin the translate as the support radius and the thickness tend\nto zero (Definitions~\\ref{1m:focus} and~\\ref{1m:sections}).\n\nTheorem~\\ref{st:10.2} gives two descriptions of this subobject\nunder interchange of the factors \\eqref{eq:10.13}. It also\ncomputes the normalized rank of the sections with coefficients\nin $K$ as\n\\[\n H(K,v)=\\max_{X\\subseteq K}\\bigl(d(X)+v|X|\\bigr),\n\\]\nwhere $|X|$ denotes rank. Thus for $w>\\mu$ and $v>\\nu$,\n\\[\n                  H(K_w(P),v)=H(K_v(\\check P),w).\n\\]\nFix $v>\\nu$. By vanishing of sections the right hand side is zero\nat $w=\\mu$, the comass of the reversed profile. As we increase the\nwidth we maximize over subobjects of a fixed kernel. Each subobject\nof finite degree contributes an affine function whose slope is its\nrank, hence at most $v-\\nu$, the rank of $K_v(\\check P)$. Thus\n\\[\n                 (w-\\mu)(v-\\nu)-H(K_w(P),v)\\ge0.\n\\]\nAs $v$ tends to infinity the left hand side tends to the energy\nin \\eqref{eq:1.5}. The symmetry and the limit are proved in\n\\eqref{eq:10.44} and \\eqref{eq:10.45}, respectively.\n\n\\paragraph{The local contributions.}\nFor the upper bound on cost we compare the restrictions to\nindividual bands with their joint restriction. Write $P$ as\na sum of profiles $P_I$ on finitely many disjoint short open\nbands $I$, ignoring endpoints. Assume each $P_I$ has finite\ncost at all sufficiently large widths. Such profiles are called\n\\emph{regular} (Definition~\\ref{1l:kernel}).\n\nReturn to the line $t'-t=j\\log p$ in\nFigure~\\ref{wI:overlap}. By \\eqref{eq:1.4} an intersection\nalong this line also relates the two phases. Multiplying the\ntwo thicknesses and summing over these intersections gives\nthe analogue of $D^2/2$ in Example~\\ref{wI:projection},\n\\[\n \\mathcal R(P)=\\sum_{p,j}(\\log p)\n \\int e^tP(t,\\gamma)\\,\\mathbb E_p P(t+j\\log p,\\gamma h_p^j)\\,d\\kappa .\n\\]\nHere we sum over the cofinite set of good primes above and all\npositive exponents, and $\\mathbb E_p$ averages over evaluations.\nThe factor $e^t$ is the smaller frequency,\ncorresponding to the local intersection multiplicity $q^i$\nin Example~\\ref{wI:place}.\n\nTaking $c$ larger than the supremum of the thickness on $I$, we\nimpose the conditions of $P_I$ by passing to a quotient of\n$S_{I,c}(w)$. Its degree is\n$w\\nu(P_I)+\\xi(P_I)$, where by \\eqref{eq:9.33}\n\\[\n \\xi(P_I)=\\lim_{u\\to\\infty}\\big(-d(K_u(P_I))-u\\nu(P_I)\\big).\n\\]\nIt is important to compare all the bands at once. A condition\nshared by three restrictions could be counted three times\nin a sum over pairs. The length estimate \\eqref{eq:9.43} for\nthe joint image justifies the full sum. Proposition~\\ref{st:9.21},\napplied with no prior conditions, gives a loss in degree of at\nleast $\\mathcal R(P)$. Since $T(w)$ has degree zero, the degree\nof the image is $-d(K_w(P))$. Combining the two bounds gives\n\\[\n \\underbrace{(w-\\mu)\\nu}_{\\text{global bound}}\n \\ \\le\\ -d(K_w(P))\n \\ \\le\\ \\underbrace{w\\nu+\\sum_I\\xi(P_I)-\\mathcal R(P)}_\n                    {\\text{local bound}} .\n\\]\nOn the elliptic square successive restrictions gave an equality\non the right. Here the local calculation gives only a lower\nbound for the loss in degree. This suffices, since the terms\nlinear in $w$ cancel and we obtain\n\\readermath{intro-saving}{1.6}{%\n                  \\mathcal R(P)-\\mu\\nu\\ \\le\\ \\sum_I \\xi(P_I).\n}\nFor the corresponding bound in the presence of prior\nconditions see Lemma~\\ref{st:11.2}.\n\n\\sketchheading{3}{Recovering the sign of the trace}\n\nOn $B\\times B$ we weighted each intersection by the trace on\nthe fiber. How do we recover this weight from the arithmetic\nintersections? The local saving in \\eqref{eq:1.6} has a fixed sign, whereas the\ntrace in \\eqref{eq:1.2} can have either sign. We shall vary the\nthickness in such a way that the scalar term stays fixed and\nthe term involving the trace changes sign.\n\nLet $I,J$ be disjoint short open intervals, in that order. Take\n\\[\n e^{t/2}P_\\pm(t,\\gamma)\n     =1_I(t)(2+u(\\gamma))+1_J(t)(2\\pm v(\\gamma)),\n\\]\nwhere $u,v$ are real polynomial functions of Haar mean zero and\nabsolute value at most one, so that either sign gives positive\nthickness on both intervals. For fixed polynomial degree the\nright hand side of \\eqref{eq:1.6} is bounded uniformly in the\npositions of the intervals. Since we cannot assume finite cost\nfor restriction to an arbitrary measurable set, we first construct\nnonzero profiles of finite cost with arbitrarily small support.\nSorting by maxima and minima and averaging translates then give\nthe bound for the positive polynomial tests (Lemma~\\ref{st:11.3}).\n\nOn the left hand side the terms linear in $u,v$ vanish by Haar\ninvariance and the mean zero condition. The constant\nterms together with $-\\mu\\nu$ give a scalar prime sum with its pole\nterms subtracted. By the explicit formula for $\\zeta$ and\nLemma~\\ref{B:dedekind} this sum is bounded independently of the\nseparation (see \\eqref{eq:11.8} in Lemma~\\ref{st:11.4}).\n\nSince neither interval meets its translate by $j\\log p$, only\ntranslations from the first to the second contribute. On the\noverlap the smaller frequency and the two thickness factors give\n$e^t e^{-t/2}e^{-(t+j\\log p)/2}=p^{-j/2}$. Thus the remaining term\nis the correlation of $u$ on $I$ with $v$ on $J$, taken with sign\n$+$ or $-$. Writing $A$ for the scalar contribution and $B$ for\nthis weighted correlation, we obtain $A+B\\le C$ and $A-B\\le C$.\nHence $|B|\\le C-A$, uniformly in the separation by the scalar bound.\n\nWe apply the estimate to each of the four real coordinates of\n$\\gamma$, taking $u=v$ equal to that coordinate. Summing the\ncorrelations amounts to taking the inner product\n\\[\n          \\langle\\gamma,\\gamma h_p^j\\rangle=\\Re(h_p^j).\n\\]\nTwice this inner product is $b(p^j)$ at every evaluation, and\nintegration over log frequency gives the length of the overlap.\nRestoring finitely many Euler factors costs a bounded amount.\nThis proves \\eqref{eq:1.2} for disjoint intervals, which suffices\nsince bounded separations involve only finitely many prime powers.\n\nFor symmetric powers the same calculation uses the real and\nimaginary parts of matrix entries of the corresponding unitary\nrepresentation in place of the four coordinates. Since Haar\naveraging projects onto the invariants, subtracting the means of\nthe entries removes the invariant summand. This summand occurs\nprecisely when $E$ has CM and $4\\mid m$, in which case it gives\none copy of the trivial representation. Thus the Laplace transform\nargument of \\eqref{eq:1.3} gives the critical line for\n$\\Lambda_m/\\Lambda_0$ in this case and for $\\Lambda_m$ in all\nother cases. The zeros of the omitted factor $\\Lambda_0$ lie on\nthe same line by Lemma~\\ref{B:dedekind}. This proves the assertion\nfor every symmetric power (Theorem~\\ref{st:11.6}).",
+  "model": "claude-opus-5-6",
+  "command": "claude",
+  "offline": false,
+  "created_utc": "2026-12-22T00:43:37.699990+00:00",
+  "stages": [
+    {
+      "stage": "intent",
+      "artifact": "01_intent.json",
+      "seconds": 89.91
+    },
+    {
+      "stage": "cartographer",
+      "artifact": "02_knowledge_map.json",
+      "seconds": 186.91
+    },
+    {
+      "stage": "curriculum",
+      "artifact": "03_curriculum.json",
+      "seconds": 102.93
+    },
+    {
+      "stage": "math-director",
+      "artifact": "04_math_dossier.json",
+      "seconds": 388.03
+    },
+    {
+      "stage": "cinematographer",
+      "artifact": "05_shot_list.json",
+      "seconds": 612.28
+    },
+    {
+      "stage": "scene-composer",
+      "artifact": "06_scene_spec.json",
+      "seconds": 685.07
+    },
+    {
+      "stage": "codegen",
+      "artifact": "mythos_scene.py",
+      "acts": 12,
+      "seconds": 6581.54
+    },
+    {
+      "stage": "codegen",
+      "artifact": "mythos_scene.py",
+      "acts": 12,
+      "seconds": 72.09
+    },
+    {
+      "stage": "film-check",
+      "artifact": "ErrorsThatCancelStory.mp4",
+      "seconds": 303.11
+    },
+    {
+      "stage": "film-check",
+      "artifact": "ErrorsThatCancelStory.mp4",
+      "seconds": 290.25
+    }
+  ],
+  "schema_version": 2,
+  "artifacts": {
+    "intent": "01_intent.json",
+    "knowledge_map": "02_knowledge_map.json",
+    "curriculum": "03_curriculum.json",
+    "math_dossier": "04_math_dossier.json",
+    "shot_list": "05_shot_list.json",
+    "scene_spec": "06_scene_spec.json",
+    "scene": "mythos_scene.py",
+    "manifest": "manifest.json",
+    "validation": "validation.json"
+  },
+  "status": {
+    "validation": "complete",
+    "run": "completed",
+    "render": "complete",
+    "outcome": "film_ready"
+  },
+  "resumes": [
+    "2026-12-22T01:36:09.832788+00:00",
+    "2026-12-22T04:44:33.629471+00:00"
+  ],
+  "static_check": {
+    "passed": true,
+    "detail": null
+  },
+  "acts": [
+    {
+      "act": 1,
+      "title": "Why a line?",
+      "seconds": 32.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 30.799,
+      "build_seconds": 1755.1,
+      "sha256": "3d919ca9e1fa2ac466329d12939bc9df5e06ae92df53ac2963009051b273fe7d"
+    },
+    {
+      "act": 2,
+      "title": "Every prime makes one small error",
+      "seconds": 42.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 42.199,
+      "build_seconds": 1387.2,
+      "sha256": "927d58fce854495ca51456c9a59bd239cb9c37df02734cdf19249ea5d3f222f1"
+    },
+    {
+      "act": 3,
+      "title": "Each error is an angle",
+      "seconds": 40.0,
+      "ok": true,
+      "driver": "recovered",
+      "reused": true,
+      "draft_seconds": 40.198,
+      "build_seconds": 119.1,
+      "sha256": "84bf220d34fc6f7c61a5e73adf3b080bc6ab61c2f00f6ae291e3ac9bb28510ae"
+    },
+    {
+      "act": 4,
+      "title": "All the errors build one landscape",
+      "seconds": 38.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 38.2,
+      "build_seconds": 1640.5,
+      "sha256": "54babebc4211759aab27e1ca24d2b10826151ef785d1ed28d2015567c160de51"
+    },
+    {
+      "act": 5,
+      "title": "Add the errors in a sliding window",
+      "seconds": 43.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "reused": true,
+      "draft_seconds": 43.199,
+      "build_seconds": 1624.0,
+      "sha256": "f3e66cbe3b2e8666b35f7af55c2d8d554ceb6230515b332534d3ad47dd0b92c5"
+    },
+    {
+      "act": 6,
+      "title": "A stray pit would make the sum grow",
+      "seconds": 34.0,
+      "ok": true,
+      "driver": "text",
+      "reused": true,
+      "draft_seconds": 34.266,
+      "build_seconds": 2594.9,
+      "sha256": "92e232c0454322a176866fe01a558d24264bd8407b24d555f789c6ac760dab1c"
+    },
+    {
+      "act": 7,
+      "title": "Counting points is counting crossings",
+      "seconds": 41.0,
+      "ok": true,
+      "driver": "text",
+      "reused": true,
+      "draft_seconds": 41.199,
+      "build_seconds": 2506.9,
+      "sha256": "ba1c9da2fb41ac72ad198702a282dbefd2a66a27dadde7c0097ef6d85480d1a7"
+    },
+    {
+      "act": 8,
+      "title": "Over the rationals, the square is missing",
+      "seconds": 43.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 43.199,
+      "build_seconds": 753.0,
+      "sha256": "8520d9335ebbf9e3db11dc728edd20b1ebcdd26a2222d6c1a002f165164a1fe2"
+    },
+    {
+      "act": 9,
+      "title": "One bound, used twice",
+      "seconds": 45.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 45.2,
+      "build_seconds": 859.4,
+      "sha256": "cb78c0a12e434ee2c293b2a53602ff849c07bf15278169c815881913435b24a3"
+    },
+    {
+      "act": 10,
+      "title": "The line is the cancellation",
+      "seconds": 32.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 32.266,
+      "build_seconds": 1336.3,
+      "sha256": "b13a2c77228bd8fe1551ae319cb533e1ad62a47da8042aa8bc7585c038416d40"
+    },
+    {
+      "act": 11,
+      "title": "One angle opens a whole tower",
+      "seconds": 40.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 40.199,
+      "build_seconds": 940.9,
+      "sha256": "21e857730a5bb2dfbf45f679d56650def2cdf35620c4db79370283ebee155e52"
+    },
+    {
+      "act": 12,
+      "title": "What the paper states",
+      "seconds": 42.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 42.198,
+      "build_seconds": 604.9,
+      "sha256": "2d7d89fbaf7c024c8f7d61cccaa3939833b1abd57884e1d5befd7be887b743e4"
+    }
+  ],
+  "film_plan": {
+    "scene_name": "ErrorsThatCancelStory",
+    "acts": 12,
+    "seconds": 472.0
+  },
+  "error": "RenderError: path escapes run directory: .\\media\\act_01",
+  "failed_utc": "2026-12-22T03:35:44.271022+00:00",
+  "film": {
+    "file": "ErrorsThatCancelStory.mp4",
+    "seconds": 470.167,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "quality": "h"
+  },
+  "renders": [
+    {
+      "attempt": 0,
+      "log": "render_0.log",
+      "acts": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0
+      },
+      "film": "ErrorsThatCancelStory.mp4",
+      "exit_code": 0
+    },
+    {
+      "attempt": 1,
+      "log": "render_1.log",
+      "acts": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0
+      },
+      "film": "ErrorsThatCancelStory.mp4",
+      "exit_code": 0
+    }
+  ],
+  "film_check": {
+    "status": "faults_left",
+    "rounds": [
+      {
+        "acceptance": [
+          {
+            "check": "The film runs 472 s (+- 3 s) in 12 acts, no act is longer than 45 s, and every act begins and ends top-down at zoom 1.",
+            "met": false,
+            "evidence": "NOT FULLY CONFIRMED. This is not a proven failure. The running time of 470.2 s is inside the tolerance, there are 12 acts, and the act times supplied to me give a longest act of 45 s (act 9). The pictures at 315.5, 360.5, 392.5 and 432.0 (starts of acts 9 to 12) and at 354.5 and 386.5 (ends of acts 9 and 10) look flat and top-down. At 309.5, near the end of act 8, the camera is still slightly tilted and on its way down. I looked at the first and last beats of the earlier acts, but I kept no usable record of the pose there, so I do not claim 'every act'."
+          },
+          {
+            "check": "The camera reaches zoom 3.0 exactly once, on part 8 (the plus-minus mark) of a09_two_profiles, and the mark fills the frame for about 1.8 s with everything else at 8 percent.",
+            "met": false,
+            "evidence": "325.3 s: the right mark is in the centre, bright with a glow, and the rest of the formula is almost invisible behind it. The mark covers about 270 of 720 pixels in height (about 310 with its glow), so it dominates the frame but does not fill it. The zoom value and the length of the hold cannot be read from one picture, and I did not confirm them."
+          },
+          {
+            "check": "In the side views of acts 1 and 10 five funnels hang visibly below the terrain at t = 5.003, 6.870, 8.014, 9.933 and 10.775, the two poses are the same, and the gold line is present only in act 10. In act 1 the line appears only after the pits already stand in one row.",
+            "met": true,
+            "evidence": "11.0 s and 14.0 s: five funnels with five ivory rings and no gold line. 383.0 s: the same five funnels at nearly the same screen positions, now with the gold line. 19.5 s: the five rings already stand in one vertical row while the gold line is still growing from the near end. Two faults remain and are listed below: the tips of the left funnels touch the caption in both side views, and in act 10 the gold line does not pass through the rings."
+          },
+          {
+            "check": "In act 5 the cliff and the real sum share one vertical scale, the numbers 34.39 and 0.255 appear, the close view is tagged 'magnified', and the caption 'A finite table proves nothing' follows.",
+            "met": false,
+            "evidence": "NOT CONFIRMED. This is not a proven failure. I looked at act 5 once between 161 and 191 s, but I kept no notes from those pictures and they are no longer available to me, so I cannot quote what they show. The two act 5 pictures I can still describe (158.8 s and 168.9 s) show the posts on the log p axis and the zoom on the tent formula, not the cliff. Check about 173 to 190 s again."
+          },
+          {
+            "check": "In act 7 exactly 8 columns rise at common points of the two graphs and 24 beads move under Frobenius. In act 2 the count goes to 7 on the grid and to 8 with the separate point at infinity.",
+            "met": false,
+            "evidence": "The act 2 half is met. 46.3 s: seven lit points at (0,0), (0,4), (1,0), (1,4), (2,2), (4,0) and (4,4), a separate bead marked with the infinity sign, and the counter at 8. The act 7 half is NOT CONFIRMED: I looked at 231 to 266 s once, but I kept no record of the number of columns or moving beads. Check about 232 to 244 s again."
+          },
+          {
+            "check": "In act 9 the upper relief closes first, the thread then falls, and only after that the lower relief closes. Band I is identical in both reliefs, and the thread is still moving when |B| <= C - A appears.",
+            "met": true,
+            "evidence": "341.0 s: the upper relief is down and the card reads A + B <= C. 343.2 s: the thread has sagged and is all blue, with the caption 'But they can still fall.' 347.0 s: the lower relief has risen and A - B <= C stands under the first line. 352.0 s: |B| <= C - A is on the card, and the thread is still wavy and has a different shape from 349.5 s. In 333.5 s only the right-hand band of the lower relief has changed; the left-hand band keeps its shape."
+          },
+          {
+            "check": "Every formula has a plain caption while it is on screen, no caption is longer than 14 words, and no text overlaps other text or the main subject. Coral, blue, olive and gold keep their meaning from the first act to the last.",
+            "met": false,
+            "evidence": "In the pictures I can still describe, every formula has a caption and none is longer than 14 words. The colours are consistent there: coral for positive, blue for negative, olive for the phase, gold for the line. The overlap rule is broken: 302.8 s (the subscript I of the sum runs into the caption), 129.5 s, 133.2 s and 137.3 s (terrain and mirror sheet under the card), 11.0 s, 14.0 s and 383.0 s (funnel tips at the caption), 458.6 s and 461.5 s (stone slab behind the caption). I have no usable record for 140 to 149 s, 161 to 191 s, 196 to 218 s, 221 to 266 s and 272 to 280 s, so those parts are not confirmed either way."
+          },
+          {
+            "check": "The status is complete: 'the paper states' stands with both theorems, the zeta(s) sentence appears once, both Lean facts and 'We did not run the Lean files ourselves' appear, and the plates show preprint, OpenAI, December 19, 2026, openai/math, family 386, not refereed as far as we know, computed for this film, and 'This film proves nothing'.",
+            "met": false,
+            "evidence": "NOT CONFIRMED on one point only; everything else was seen. 420.5 s: 'The paper states this for every curve and every step m' with Theorem 1.2. 437.0 s: 'The paper states: Theorem 1.1'. 442.0 s: the zeta(s) sentence. 449.5 s: the repository's sentence on higher symmetric powers, word for word, under 'openai/math'. 456.0 s: 'We did not run the Lean files ourselves.' 458.6 s: preprint, OpenAI, December 19, 2026, openai/math, family 386, and 'Not refereed, as far as we know.' 461.5 s: the 37a1 and 11a3 numbers 'computed for this film' and 'This film proves nothing.' The missing point is the caption that Lean checks the case m = 1. It belongs at about 445 to 448 s, and I took no picture there. At 449.5 s only the bright outline round the first canyon is visible."
+          }
+        ],
+        "faults": [
+          {
+            "act": 10,
+            "time": 383.0,
+            "problem": "The gold line does not pass through the pits. In this side view it floats across the middle of the slope (from about x=150, y=390 to x=1128, y=312), while the five rings sit 130 to 160 pixels lower on the screen. At 378.5 s, with the card reading 'Re rho = 1', all five rings also stand clearly to the right of the line. The caption at 383.0 s is 'A pit off the line would be errors that refuse to cancel', so the picture shows the opposite of the statement. The line is drawn too high above the canyon floor, and the turned camera shifts it away from the pits.",
+            "fix": "Put the gold line at the height of the pit rings. Let its z follow the terrain along Re s = 1 at the level of the ring centres (the true height at x = 0 plus a small lift of about 0.05, bridging the funnels at ring level), or lower the straight line to the mean ring height. Check at theta -8 and in the card beats that the line crosses every ring."
+          },
+          {
+            "act": 10,
+            "time": 378.5,
+            "problem": "During the card beats the camera has turned far from theta -90, so the canyon lies diagonally in the frame. The back left corner of the terrain runs into the lower edge of the card (at about x=630, y=100; at 375.5 s at about x=525, y=98). The turn also makes the gap between the gold line and the rings visible.",
+            "fix": "Hold theta close to -90 in beats 4 to 6, with a drift of at most 3 to 5 degrees in total. Lower the zoom from 0.50 to about 0.46, or move the frame centre so that the terrain sits lower, so that the back corners stay at least 0.2 units below the card."
+          },
+          {
+            "act": 10,
+            "time": 383.0,
+            "problem": "The tips of the three left funnels (at about x=325, 555 and 690) reach the top edge of the caption plate at y=625 and are cut there. The fourth ring (at about x=935, y=472) is partly swallowed by the terrain and reads as a broken arc; in act 1 the same ring is whole.",
+            "fix": "Raise the terrain in the frame: move the frame centre down by about 0.4 units or lower the zoom from 0.92 to about 0.86. Use the same change in act 1 so that the two poses stay equal. Lift the ring at t = 9.933 a little more above the surface, as in act 1."
+          },
+          {
+            "act": 1,
+            "time": 14.0,
+            "problem": "In the side view the first funnel (at about x=357) and the second funnel (at about x=573) run down to the caption plate, and their tips are cut at y=625. The same is visible at 11.0 s. The deepest points of the pits are the subject of the caption 'In a pit it is exactly zero', and they are hidden.",
+            "fix": "Move the frame centre of beats 2 and 3 down by about 0.4 units, or lower the zoom from 0.92 to about 0.86, so that all five tips end above the caption. Use exactly the same pose in act 10, beat 7."
+          },
+          {
+            "act": 4,
+            "time": 129.5,
+            "problem": "The set piece runs under the card. Both back corners of the terrain shine through the card's lower corners (at about x=505, y=140 and x=812, y=150). At 133.2 s and 137.3 s the left back corner and the top of the mirror sheet run behind the card, up to the row 'known: Wiles; Taylor-Wiles; ...'. At 129.5 s the coral links of the chain also touch the caption plate at the bottom.",
+            "fix": "Lower the zoom by about 0.06 in beats 3 to 6 and move the frame centre so that the terrain sits between the card and the caption. Lower the mirror sheet by about a third. Make the card's plate fully opaque."
+          },
+          {
+            "act": 4,
+            "time": 129.5,
+            "problem": "The pit rings are mostly buried in the terrain. Only three short white arcs are visible instead of five rings (at about y=252, 335 and 467). At 133.2 s and 137.3 s four broken, partly dashed-looking arcs remain. The broken real rings can be confused with the dashed hypothetical rings at 137.3 s.",
+            "fix": "Lift the rings above the surface as in act 1: take the largest terrain height along each ring and add about 0.05, or draw the rings after the terrain without depth sorting. All five rings must be closed and solid, so that only the hypothetical pits are dashed."
+          },
+          {
+            "act": 2,
+            "time": 65.8,
+            "problem": "The top of the coral post of p = 29 (at about x=1000, y=216) lies on the lower part of the upper wall, so this error seems to touch the wall. Its value is 6 and the wall is at 10.77, so it should end a little beyond halfway. The caption says that every error stays between the walls. The cause is the height of the wall band, which hangs down toward the axis on the screen.",
+            "fix": "Extrude the upper wall away from the axis, so that the edge nearest to the axis is exactly +2 sqrt(p), or make the wall band much thinner. Make sure that a clear gap is visible between the post of p = 29 and the wall."
+          },
+          {
+            "act": 8,
+            "time": 292.0,
+            "problem": "The small tent on band I does not read as a tent. Visible are one bright line along the ridge, one short loose diagonal stroke (from about x=328, y=343 to x=378, y=408) and a faint gray triangle half sunk in the band. The caption says 'The shared length is exactly our sliding tent', but no clear triangle is visible. The same is true at 292.5 s.",
+            "fix": "Draw the tent as one closed upright triangle on the front edge of the shared part, facing the camera, with both sloping sides and the base visible. Lift it at least 0.1 above the band, give it a clear ivory outline and a light fill, and remove the loose strokes. Dim the arches further while it stands there."
+          },
+          {
+            "act": 8,
+            "time": 292.0,
+            "problem": "The letter I on the front face of the left band is now white. It lies half on the dark part and half on the bright ivory shared part, so it almost disappears at about x=308, y=477. Before this beat the letter was dark and readable.",
+            "fix": "Keep the letter I dark on the bright part, or move it off the face to a place in front of the band. Do not recolour it to white while the shared part is lit."
+          },
+          {
+            "act": 8,
+            "time": 302.8,
+            "problem": "In the zoom on the inequality sign the dim subscript I under the sum (at about x=915, y=545 to 640) runs into the caption plate, and its foot shows directly above the word 'only'. This is text over text.",
+            "fix": "Fade the sum sign with its subscript to 0 during this zoom, or place the frame centre about 0.25 units lower than the sign, so that the formula sits higher and the subscript ends above the caption."
+          },
+          {
+            "act": 9,
+            "time": 325.3,
+            "problem": "The plus-minus mark is meant to fill the frame, but it takes only about 270 of 720 pixels in height, less than half. Large dark areas remain above it and at both sides. The dim letters '2' and 'v' shine through the ends of its horizontal bar.",
+            "fix": "Raise the growth factor of part 8 from 2.5 to about 4, so that the mark is about 60 percent of the frame height and still ends above the caption. Fade the direct neighbours '(2' and 'v(gamma))' to 0 while the large mark covers them."
+          },
+          {
+            "act": 9,
+            "time": 341.0,
+            "problem": "The front left corner of the lower relief (at about x=275 to 298, y=632) runs behind the top edge of the caption plate. At 331.5 s the front right corner (at about x=1010, y=630) touches the plate as well.",
+            "fix": "Move the frame centre down by about 0.2 units or lower the zoom from 0.80 to 0.76 for beats 5 to 11, so that the lower relief stays above the caption during the whole sweep."
+          },
+          {
+            "act": 11,
+            "time": 410.0,
+            "problem": "The near end of the first canyon ends in a flat, almost black strip (at about x=215 to 468, y=498 to 555) with a hard edge against the slate surface. It looks like a separate dark board. It is still there at 413.5 s and 416.0 s. The same canyon in act 12 has no such black strip.",
+            "fix": "Use the shading of act 12 for this surface: set a lower limit for the slate brightness at small heights, or shade from the light direction only. Keep the near end above the floor plate by at least 0.35."
+          },
+          {
+            "act": 11,
+            "time": 416.0,
+            "problem": "The caption says 'Each canyon ends in haze where our computation ends', but the far ends of all three canyons are sharp dark edges. The haze is only a soft glow behind canyons 2 and 3 and is almost absent at the first canyon.",
+            "fix": "Fade the last 10 to 15 percent of each surface to transparent toward t = 12, 8 and 5, and put a haze layer in front of the far edge as well as behind it, with equal strength for all three canyons."
+          },
+          {
+            "act": 12,
+            "time": 439.3,
+            "problem": "The caption reads 'Real part one: the gold line.' The only gold line in the zoomed frame (at about x=840, from y=435 downward) is the third of the three lines, which belongs to Re s = 2. The brightened first line is outside the frame, so the caption points to the wrong line.",
+            "fix": "Fade the second and third gold lines to 0 during this zoom and bring the first line into view, for example by placing one bright gold line directly below the words 'real part 1'. Restore the three lines when the camera pulls back."
+          },
+          {
+            "act": 12,
+            "time": 458.6,
+            "problem": "The first plate does not sit on the stone slab. Its upper edge covers the slab's top edge and cuts the nearest pit of the third canyon in half (at about x=971, y=395). The slab is turned while the plate is not. The lower edge of the slab runs down behind the caption (to about y=635 here and y=648 at 461.5 s).",
+            "fix": "Hold theta at -90 while the two plates are shown, so that slab and plate are parallel. Move the slab up by about 0.3 units and make it slightly deeper, so that the plate lies wholly inside its front face. Move the canyons up, or lower the zoom to about 0.72, so that no pit is covered and the slab ends above the caption."
+          }
+        ],
+        "corrected_acts": [
+          1,
+          2,
+          4,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "acceptance": [
+          {
+            "check": "The film runs 472 s (+- 3 s) in 12 acts, no act is longer than 45 s, and every act begins and ends top-down at zoom 1.",
+            "met": true,
+            "evidence": "The running time supplied to me is 470.2 s in 12 acts. The longest act is act 9, with 45 s (311.5 to 356.5). Closing frames I can still describe look straight down at normal size: 309.8 s (loose thread), 354.5 s (quiet thread B), 386.5 s (olive angle) and 468.5 s (three vertical gold lines). The opening headlines at 315, 360, 392 and 432 s are also top-down. Limits: I judged pose and zoom by eye. I never received the frames at 154, 191.8 and 197 s, so the start and end of act 5 and the start of act 6 are not checked."
+          },
+          {
+            "check": "The camera reaches zoom 3.0 exactly once, on part 8 (the plus-minus mark) of a09_two_profiles, and the mark fills the frame for about 1.8 s with everything else at 8 percent.",
+            "met": true,
+            "evidence": "At 325.5 s the plus-minus mark is about 450 px high in a 720 px frame. Only a very faint '1_J(t)' is visible beside it. At 319.8 s the whole formula is on screen, and at 328 s the camera is already pulling back while a plus and a minus separate. The other close-ups I can describe (302.8, 423.3, 439.5 s) look less strong. Limits: I have one picture of the hold, so I did not measure the 1.8 s, and zoom 3.0 is judged by eye."
+          },
+          {
+            "check": "In the side views of acts 1 and 10 five funnels hang visibly below the terrain at t = 5.003, 6.870, 8.014, 9.933 and 10.775, the two poses are the same, and the gold line is present only in act 10. In act 1 the line appears only after the pits already stand in one row.",
+            "met": true,
+            "evidence": "At 12.5 s five funnels with five ivory rings hang below the terrain and there is no gold line. At 383.7 s the same five funnels and rings appear from nearly the same pose, now with the gold line through the rings. At 17.8 s the five rings stand in one row without a line, and at 21.0 s the line and 'Re s = 1' are there. The heights are not printed, but the uneven spacing fits the listed values. The surface looks different in the two acts: smooth in act 1, blocky in act 10 (see faults)."
+          },
+          {
+            "check": "In act 5 the cliff and the real sum share one vertical scale, the numbers 34.39 and 0.255 appear, the close view is tagged 'magnified', and the caption 'A finite table proves nothing' follows.",
+            "met": true,
+            "evidence": "At 179.0 s the cliff and the nearly flat thread stand in one scene, with 34.39 at the top of the gauge, 0.255 at its foot and the tag '37a1, computed for this film'. At 183.5 s the close view is tagged 'height magnified 12 times' and has an axis with 0.3, -0.3 and -0.6. At 187.5 s the thread is back at small scale beside the cliff. At 189.7 s the caption reads 'Our numbers stop here. A finite table proves nothing.' The common scale is judged from the picture."
+          },
+          {
+            "check": "In act 7 exactly 8 columns rise at common points of the two graphs and 24 beads move under Frobenius. In act 2 the count goes to 7 on the grid and to 8 with the separate point at infinity.",
+            "met": false,
+            "evidence": "NOT CONFIRMED, and not a fault that I saw. The act 2 half is good at its end: at 45.8 s seven bright dots stand on the 5 by 5 grid, a separate ring stands outside it and the counter shows 8. I have no usable record of the counter at 7. For act 7 I requested frames between 231 and 267 s, but they were removed from my view and I kept no count of the columns or the moving beads. Someone should count the 8 columns (about 242 to 246 s) and the 24 moving beads (about 233 to 237 s) before this check is passed."
+          },
+          {
+            "check": "In act 9 the upper relief closes first, the thread then falls, and only after that the lower relief closes. Band I is identical in both reliefs, and the thread is still moving when |B| <= C - A appears.",
+            "met": true,
+            "evidence": "At 336.5 s both reliefs are open. At 341.0 s the upper relief is down, the plus is lit and the card shows A + B <= C. At 343.0 s the thread has sagged and is blue, with the caption 'But they can still fall.' At 346.8 s the lower relief is up, the minus is lit and A - B <= C stands under the first line. At 333.0 s the front edge of the left band is tall in both reliefs, while the front edge of the right band is low only in the lower one. The thread has a different shape and different coral and blue sections at 349.0 and 352.0 s, when |B| <= C - A is on the card. The exact equality of band I is judged by eye."
+          },
+          {
+            "check": "Every formula has a plain caption while it is on screen, no caption is longer than 14 words, and no text overlaps other text or the main subject. Coral, blue, olive and gold keep their meaning from the first act to the last.",
+            "met": false,
+            "evidence": "Captions are present and none that I read is longer than 14 words; the longest is the repository sentence at 452.0 s with exactly 14. The overlap part fails. At 162.0 s the 'total in the tent' panel lies over coral posts in act 5. At 423.3 s a gold line and a pit bead show behind the act 11 caption. The colours I could check keep their meaning, but at 132.5 and 137.0 s the gold line passes beside the pits instead of through them. Limits: I never received the frames at 197, 201 and 206 s, so the headline, the wave ribbon and the horn of act 6 are unchecked. For the rest of act 6 and for act 7 I have no findings to report either way."
+          },
+          {
+            "check": "The status is complete: 'the paper states' stands with both theorems, the zeta(s) sentence appears once, both Lean facts and 'We did not run the Lean files ourselves' appear, and the plates show preprint, OpenAI, December 19, 2026, openai/math, family 386, not refereed as far as we know, computed for this film, and 'This film proves nothing'.",
+            "met": true,
+            "evidence": "420.5 s: Theorem 1.2 with 'The paper states this for every curve and every step m.' 437.0 s: 'The paper states: Theorem 1.1' above the theorem. 442.0 s: 'This is not the classical Riemann hypothesis for zeta(s).', which I saw at no other time. 448.3 s: 'The repository says: Lean, a proof checker, checks the case m = 1.' 452.0 s: the repository's sentence in quotation marks under 'openai/math'. 455.0 s: 'We did not run the Lean files ourselves.' 458.5 s: the plate with preprint, author line OpenAI, December 19, 2026, the title, openai/math and family 386, with the caption 'Not refereed, as far as we know.' 462.0 s: 'The numbers for 37a1 and 11a3 were computed for this film' and 'This film proves nothing.'"
+          }
+        ],
+        "faults": [
+          {
+            "act": 4,
+            "time": 132.5,
+            "problem": "The gold line and the mirror sheet do not pass through the pits. In this oblique view all five ivory rings lie completely to the right of the gold line; the nearest ring is centred at about x = 570 px while the line is at about x = 535 px. The same offset is visible at 137.0 s. The picture then shows every real pit off the critical line, on the right side, which is the opposite of the message, just when the hypothetical pits are introduced.",
+            "fix": "Use the specified theta of -90 degrees for the mirror and ghost beats (about 130 to 140 s) with only a very small drift. Also put gold_line and the foot of mirror_sheet at the height of the rings, or lift the rings to the height of the line, so that the line goes through the centre of every ring from any angle. Check stills at 132.5 and 137.0 s."
+          },
+          {
+            "act": 5,
+            "time": 162.0,
+            "problem": "The dark panel 'total in the tent' at the upper left (about x 25 to 338, y 25 to 210) lies over the set piece. The tops of several coral posts run under it and show through the plate, so the panel and the posts are hard to read. Seen in one picture; I had no look left for a second one near this time.",
+            "fix": "Keep the posts out of the panel area during the tent beat: lower the zoom a little or move the frame centre so that the tallest posts stay below y = 210 px. Otherwise make the running-total gauge narrower and put it where no post passes while the camera follows the tent."
+          },
+          {
+            "act": 5,
+            "time": 162.0,
+            "problem": "A blurred pink and blue smear lies at the lower left edge (about x 0 to 230, y 620 to 660). It reaches the caption plate and belongs to nothing in the scene. It looks like a remainder of the glowing bead row from the start of the act. Seen in one picture.",
+            "fix": "Remove the opening bead row and its glow layers completely when the beads have become posts, and check that no copy stays on the floor in front of the runway during the tent beat."
+          },
+          {
+            "act": 8,
+            "time": 283.5,
+            "problem": "When the four olive arches first snap on, their left ends hang in empty air to the left of band I (for example near x = 250, y = 375 px) instead of standing on the top of the band. At 285.5 s the ends stand on the bands correctly. The moment is short and I saw it in one picture.",
+            "fix": "Compute the foot of each arch from the part of band I that is really shared, I intersected with (J - j log p), and take its height from the band surface at that point. Keep the foot a small margin inside the rounded edge, or delay the arches until the shared part is wide enough to carry them."
+          },
+          {
+            "act": 10,
+            "time": 383.7,
+            "problem": "The returning landscape looks coarser than in the opening. Large rectangular patches and hard vertical stripes are visible all over the slope, at 383.7 s and also at 375.5 and 378.5 s, while the same terrain is smooth at 12.5 and 17.8 s in act 1. The spec asks for the same picture as in the opening, now with the gold line, and this is the return of the hero of the film.",
+            "fix": "Build terrain_37 and terrain_37_full in act 10 with the same grid resolution, shading and light as in act 1, with grid lines still on Re s = 1 and on the zero heights. If the cost is too high, use the finer surface at least for the side pose from about 380 to 385 s."
+          },
+          {
+            "act": 10,
+            "time": 382.0,
+            "problem": "On the way into the side pose the tip of the left funnel reaches the caption plate (about x = 393, y = 625 px) and ends at its edge. At 383.7 s the tip is still only a few pixels above the plate.",
+            "fix": "Keep the final pose equal to act 1, but raise the picture slightly during the move, for example by delaying the zoom-in or shifting the frame centre down along the path, so that the funnel tips stay above y = 605 px."
+          },
+          {
+            "act": 11,
+            "time": 413.5,
+            "problem": "The three canyons read as folded strips of flat rectangles and not as canyons with deep pits. At 409.5, 413.5 and 416.0 s the walls show large flat facets with hard steps, and no pit is visible as a hole. The pits are only white beads that hover on the gold line above the ground, partly on thin stalks. The caption says 'The pits stand at computed heights', but the picture shows no pits.",
+            "fix": "Use a much finer grid for the three surfaces, with extra grid lines on the critical line and close around each zero height, and smooth shading. Let each zero form a visible funnel. Bring the gold line and the beads down to the rims of the funnels and remove the stalks. Keep the tag 'm = 2, 3: walls schematic, pits computed'."
+          },
+          {
+            "act": 11,
+            "time": 423.3,
+            "problem": "The caption 'Every step of the tower has its own line.' lies over the third gold line. The line and a pit bead show through the plate behind the end of the caption (about x = 877 px). At 420.5 s a bead is also cut by the upper edge of the caption plate at about x = 1052, y = 628 px.",
+            "fix": "End or fade the three gold lines and their beads above the caption area while Theorem 1.2 is on screen, also in the zoomed view, or make the caption plate fully opaque in these beats."
+          },
+          {
+            "act": 12,
+            "time": 455.0,
+            "problem": "The three canyons have the same weakness as in act 11 at 448.3, 455.0 and 464.5 s: coarse flat strips with hard steps, and white beads on a line that floats above them instead of deep pits. This is the last large picture of the film.",
+            "fix": "Use the same refined canyon surfaces as in the corrected act 11, with visible funnels at the eleven zero heights and the gold lines and beads at the level of the rims, so that the final image shows three canyons with pits."
+          }
+        ]
+      }
+    ],
+    "film_sha256": "986d6351b7c0148a69c8495d2d4a44eb3847ae4be1c6b338354cf03e6a8eaeae"
+  },
+  "scene_file": ".\\mythos_scene.py",
+  "scene_name": "ErrorsThatCancelStory",
+  "completed_utc": "2026-12-22T06:41:39.622119+00:00"
+}

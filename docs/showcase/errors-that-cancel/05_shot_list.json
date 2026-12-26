@@ -1,0 +1,2273 @@
+{
+  "shots": [
+    {
+      "beat": 1,
+      "act_number": 1,
+      "verb": "TILT_3D",
+      "target": "Hero landscape of 37a1, cold open: a low flight over the first pits",
+      "params": {
+        "zoom": 1.0,
+        "phi": 56,
+        "theta": -20,
+        "run_time": 4.6,
+        "position": "frame centre starts at the pit t = 0 and glides along +Im s to t = 6",
+        "staging": "Set the camera to this pose while the screen is still dark, then fade the light in over 0.8 s. No text except the small gray tag 'computed for this film'. ONE surface serves acts 1, 4, 10. World map: x = 4.2*(Re s - 1), y = 1.5*(t - 7.7), z = 1.05*height - 1.8 (use -3.0 in the side view so that the funnels hang free). Im s runs along +y, so 'right of the line' is really on the right when theta = -90. Build it with lit_surface, resolution about (30, 84), dark palette #05070b, #14202e, #2c4664, #6a9bcc (a pale palette burns out). Put parameter knots exactly on Re s = 1 and on the refined zero heights 5.0032, 6.8704, 8.0144, 9.9332, 10.7752, and slow the parameter near each knot (s - 0.9*sin(2*pi*s)/(2*pi)). A uniform grid was tested and showed no pits at all. For this act extend the range to t = -1.6 so that the pit at t = 0 is included. Add a star field behind and haze at the far end."
+      },
+      "caption_text": "This landscape was computed from one short equation.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 5.0
+    },
+    {
+      "beat": 2,
+      "act_number": 1,
+      "verb": "TILT_3D",
+      "target": "The five pits t = 5.003 to 10.775 seen from the side, funnels hanging below the ground",
+      "params": {
+        "zoom": 0.88,
+        "phi": 50,
+        "theta": -8,
+        "run_time": 4.4,
+        "position": "frame centre on t = 7.7, z about -0.5",
+        "staging": "Tested still: this is the best frame of the film. The near wall is cut at about Re s = 1.55, so each pit shows as a dark funnel under a lit rim. Keep the outer strip Re s = 1.55 to 2 as a separate surface that can fade in later. Around each pit put a thin ivory ring, radius about 0.12 in Re s and 0.16 in t, tube radius 0.025, halo=False (a halo shines through the terrain and looks like a smudge). The rings light one after another from left to right as the camera arrives."
+      },
+      "caption_text": "The ground falls into deep pits. Each pit is a zero.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 5.0
+    },
+    {
+      "beat": 3,
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "The row of funnels",
+      "params": {
+        "zoom": 0.92,
+        "phi": 50,
+        "theta": "drift from -8 at rate 0.06 rad/s",
+        "run_time": 3.5,
+        "position": "same centre",
+        "staging": "Slow drift only. The light grazes the rims. No new object."
+      },
+      "caption_text": "Height is on a log scale. In a pit it is exactly zero.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.5
+    },
+    {
+      "beat": 4,
+      "act_number": 1,
+      "verb": "TILT_3D",
+      "target": "Bank and climb until the scattered pits snap into one row",
+      "params": {
+        "zoom": 0.62,
+        "phi": 24,
+        "theta": -90,
+        "run_time": 4.4,
+        "position": "frame centre on t = 7.7, x = 0",
+        "staging": "One unbroken move, slow at both ends. phi = 24 is a deliberate low tilt: a tested still shows all five rings in one vertical row. During the move fade in the outer strip Re s = 1.55 to 2, so the landscape is complete and symmetric when we look along it. Do not draw the line yet: the eye must find it first."
+      },
+      "caption_text": "From above, every pit in view stands in one row.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 5.0
+    },
+    {
+      "beat": 5,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "The gold critical line and its label",
+      "params": {
+        "zoom": 0.62,
+        "phi": 24,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": "straight tube at x = 0, constant height z = 2.75 above the saddles; label at the right of its near end",
+        "staging": "The line burns in from near to far, passing over each ring. Draw it straight at one height: a tube that follows the terrain breaks into dashes. Color gold #d4a27f, used for nothing else in the film except the zeros' needles. Label a01_critical_line in gold, font size at least 40."
+      },
+      "caption_text": "One straight line. Every pit in view has position one.",
+      "formula_id": "a01_critical_line",
+      "part_index": 2,
+      "seconds": 3.3
+    },
+    {
+      "beat": 6,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "Why a line?",
+      "params": {
+        "zoom": 0.62,
+        "phi": 24,
+        "theta": -90,
+        "run_time": 0.8,
+        "position": "centre, fixed in frame, font size 96, landscape dimmed to 30 percent behind it",
+        "staging": "Remove the caption and the formula label first. Hold 1.8 s, fade 0.6 s. The gold line stays lit under the question."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 7,
+      "act_number": 1,
+      "verb": "ZOOM_IN",
+      "target": "The pit at t = 6.870",
+      "params": {
+        "zoom": 2.2,
+        "phi": 10,
+        "theta": -90,
+        "run_time": 1.8,
+        "position": "frame centre on the ring of t = 6.870",
+        "staging": "The ring closes into one ivory point of light. The terrain and the line fade around it."
+      },
+      "caption_text": "Keep one pit. It becomes one point of light.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 8,
+      "act_number": 1,
+      "verb": "PULL_BACK",
+      "target": "The single point of light at the station centre",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.3,
+        "position": "station centre",
+        "staging": "Rest pose. Only the point and the stars remain. The point is the object carried into act 2."
+      },
+      "caption_text": "Where does it come from? From a curve.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.6
+    },
+    {
+      "beat": 1,
+      "act_number": 2,
+      "verb": "HEADLINE",
+      "target": "Every prime makes one small error",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.8,
+        "position": "centre, two rows, font size 72",
+        "staging": "The carried point of light waits below the text at low opacity."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 2,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "The real curve y^2 + y = x^3 - x as a glowing ivory tube, an oval and an open branch",
+      "params": {
+        "zoom": 1.0,
+        "phi": 18,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": "curve at x = -2.8, scaled to 6 units high; formula at x = 3.6, y = 1.5, font size 60",
+        "staging": "Compute y = (-1 +- sqrt(4x^3 - 4x + 1))/2 where the root is real. The carried point becomes a spark that runs once around the oval and up the open branch, leaving light behind it."
+      },
+      "caption_text": "A short equation. Its solutions form a curve.",
+      "formula_id": "a02_curve",
+      "part_index": 0,
+      "seconds": 3.4
+    },
+    {
+      "beat": 3,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "The smooth curve gives way to the 5 by 5 grid; the equals sign becomes a congruence",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "position": "grid at x = -2.8, spacing 1.15; formula stays at the right",
+        "staging": "Fade the tube out while the grid of dim gray points fades in. Do NOT slide points of the curve onto grid places: the dots are solutions of the same equation in another number system, not samples of the tube. Axis numbers 0 to 4 in small gray. ReplacementTransform a02_curve into a02_curve_mod_5; the part (mod 5) arrives last."
+      },
+      "caption_text": "Now use only the remainders after division by five.",
+      "formula_id": "a02_curve_mod_5",
+      "part_index": 3,
+      "seconds": 3.6
+    },
+    {
+      "beat": 4,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "The count: seven dots on the grid, then the point at infinity",
+      "params": {
+        "zoom": 1.05,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.4,
+        "position": "grid at the left; separate ivory bead at x = 0.6, y = 2.8, clear of the grid; large counter at x = 3.6",
+        "staging": "Compute the solutions in the file. They light one by one at an even beat, (0,0), (0,4), (1,0), (1,4), (2,2), (4,0), (4,4), and the counter follows from 1 to 7. Pause 0.3 s, then the bead outside the grid blinks and the counter becomes 8. The congruence leaves the screen before the counter starts."
+      },
+      "caption_text": "Count: seven on the grid, plus one point at infinity.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.2
+    },
+    {
+      "beat": 5,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "Six gray rings for the expected number, and the definition of the error",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.4,
+        "position": "rings in one row at y = -0.6, spacing 1.0; formula above them at y = 1.8, font size 64",
+        "staging": "Write p+1 as the six empty rings appear, #E(F_p) as the eight beads fly over, a_p last. Six beads fill the rings and two are left over. They turn blue #6a9bcc: from now on blue means a negative error."
+      },
+      "caption_text": "Expected: p plus one. The miss is the error.",
+      "formula_id": "a02_error_definition",
+      "part_index": 0,
+      "seconds": 4.2
+    },
+    {
+      "beat": 6,
+      "act_number": 2,
+      "verb": "ZOOM_IN",
+      "target": "The value -2 in a_5 = 5+1-8 = -2",
+      "params": {
+        "zoom": 2.4,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "position": "centre of part 6; the two blue beads stay visible just below it",
+        "staging": "The general formula has become the line for p = 5 in place. Dim all other parts to 25 percent. The numbers 8 and -2 come from the same function as the dots."
+      },
+      "caption_text": "Two points too many, so the error is minus two.",
+      "formula_id": "a02_error_p5",
+      "part_index": 6,
+      "seconds": 3.0
+    },
+    {
+      "beat": 7,
+      "act_number": 2,
+      "verb": "PULL_BACK",
+      "target": "The same sentence for the prime 29, with six empty rings",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0,
+        "position": "formula at y = 2.2; 30 rings in three rows of ten below it",
+        "staging": "ReplacementTransform a02_error_p5 into a02_error_p29 while the camera pulls back. 24 beads fill rings and six stay empty and glow coral #d97757. Coral now means a positive error."
+      },
+      "caption_text": "Prime 29: six places stay empty. The error is plus six.",
+      "formula_id": "a02_error_p29",
+      "part_index": 6,
+      "seconds": 3.4
+    },
+    {
+      "beat": 8,
+      "act_number": 2,
+      "verb": "TILT_3D",
+      "target": "The 29 by 29 grid rolls up into a lit torus",
+      "params": {
+        "zoom": 0.85,
+        "phi": 55,
+        "theta": -60,
+        "run_time": 3.8,
+        "position": "torus centre at z = 1.3, major radius 3.0, minor radius 1.35",
+        "staging": "Tested still: reads as a heavy lit solid. Roll one direction into a tube, then bend the tube to a ring. The 23 grid solutions ride along as ivory spheres of radius 0.13, lifted 0.06 off the skin; use resolution (58, 29) so that the cells are the real grid. The point at infinity hovers apart at the upper right and never touches the torus. Keep theta moving the whole time."
+      },
+      "caption_text": "After 28 comes 0 again, so the grid closes up.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.6
+    },
+    {
+      "beat": 9,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "The torus opens and sinks; posts for p = 2 to 31 rise between two curved walls",
+      "params": {
+        "zoom": 0.8,
+        "phi": 58,
+        "theta": -100,
+        "run_time": 3.2,
+        "position": "prime axis along x from -5.5 to 5.5; walls are lit gray ribbons at +2 sqrt(p) and -2 sqrt(p); inequality on the card at the top",
+        "staging": "Posts are round solid columns, blue downward and coral upward from a floor at height zero: -2, -3, -2, -1, -5, -2, 0, 0, 2, 6, -4. The primes 17 and 19 have error zero and get a small gray disc. Vertical scale 0.28 per unit. Everything is computed in the file. The card carries the credit 'Hasse' in small gray."
+      },
+      "caption_text": "Hasse proved it: every error stays between these two walls.",
+      "formula_id": "a02_hasse",
+      "part_index": 2,
+      "seconds": 4.4
+    },
+    {
+      "beat": 10,
+      "act_number": 2,
+      "verb": "ORBIT",
+      "target": "The colonnade of errors between the walls",
+      "params": {
+        "zoom": 0.84,
+        "phi": 56,
+        "theta": "drift from -100 at rate 0.08 rad/s",
+        "run_time": 2.6,
+        "position": "same centre",
+        "staging": "No new object. The blue post of p = 5 brightens at the end."
+      },
+      "caption_text": "Blue: too many points. Coral: too few.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 11,
+      "act_number": 2,
+      "verb": "RETURN_2D",
+      "target": "The blue post of the prime 5",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.8,
+        "position": "the post lies down as a horizontal blue bar at the station centre",
+        "staging": "Everything else fades. This bar is the object carried into act 3."
+      },
+      "caption_text": "Take the error of the prime five with us.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 1,
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "Each error is an angle",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.8,
+        "position": "centre, font size 80",
+        "staging": "The blue bar waits under the text."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 2,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "A glowing half circle, the blue bar on its diameter, and the vertical beam",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.0,
+        "position": "half circle centred at x = -2.6, y = -1.6, drawn radius 3.4 standing for 2 sqrt(5)",
+        "staging": "The bar runs from the centre to a_5 = -2 on the same scale, so its end is at -3.4/sqrt(5) from the centre. Because the radius stands for 2 sqrt(p), the foot of the beam is the error itself. The beam rises to the arc and lights one bead. The olive arc from the right end to the bead then opens: it is theta_5."
+      },
+      "caption_text": "Lay the error flat. A beam lifts it to the circle.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 3,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "The formula, written in three steps beside the circle",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.6,
+        "position": "x = 3.6, y = 1.2, font size 68",
+        "staging": "First a_p while the blue bar flashes; then 2 sqrt(p) while the radius flashes in gray; then cos theta_p while the olive arc flashes."
+      },
+      "caption_text": "The error is its largest size times a cosine.",
+      "formula_id": "a03_error_is_angle",
+      "part_index": 2,
+      "seconds": 4.6
+    },
+    {
+      "beat": 4,
+      "act_number": 3,
+      "verb": "ZOOM_IN",
+      "target": "theta_p",
+      "params": {
+        "zoom": 2.8,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.5,
+        "position": "centre of part 4",
+        "staging": "Dim the other parts. An olive copy of the arc draws itself around the symbol. Olive #788c5d means the angle from here to the end of the film."
+      },
+      "caption_text": "The angle carries the whole error of this prime.",
+      "formula_id": "a03_error_is_angle",
+      "part_index": 4,
+      "seconds": 3.0
+    },
+    {
+      "beat": 5,
+      "act_number": 3,
+      "verb": "PULL_BACK",
+      "target": "Two beads on one common circle: 5 on the left, 29 on the right",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "position": "circle slides to the centre and becomes the unit circle, drawn radius 4.2",
+        "staging": "The formula leaves as the circle takes the centre. The bead for 29 arrives in coral. Both angles are computed from a_p in the file."
+      },
+      "caption_text": "Prime five: 116.6 degrees. Prime 29: 56.1 degrees.",
+      "formula_id": "a03_theta_5",
+      "part_index": 6,
+      "seconds": 2.6
+    },
+    {
+      "beat": 6,
+      "act_number": 3,
+      "verb": "TILT_3D",
+      "target": "Thousands of beads rain onto the arc and grow into the hill",
+      "params": {
+        "zoom": 0.78,
+        "phi": 60,
+        "theta": -75,
+        "run_time": 4.8,
+        "position": "arc of 24 solid blocks, mid radius 4.2, hill centre at z = 1.6, arc shifted by y = -2",
+        "staging": "Tested still: strong solid amphitheatre, but at zoom 0.95 its crown leaves the frame, so keep 0.78. Block height 3.6*count/512, blocks 1.3 deep and touching. LaggedStart: about 200 visible beads fall, the blocks grow under them. Bins 1 to 12 coral, 13 to 24 blue. In bin 13 the lowest 26 of 512 belong to error zero: draw that thin slab in gray. Tag 'computed for this film'."
+      },
+      "caption_text": "6056 primes fall into 24 equal groups of angles.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 5.6
+    },
+    {
+      "beat": 7,
+      "act_number": 3,
+      "verb": "ORBIT",
+      "target": "The two-coloured hill",
+      "params": {
+        "zoom": 0.8,
+        "phi": 58,
+        "theta": "from -75 at rate 0.1 rad/s toward -98",
+        "run_time": 4.0,
+        "position": "same centre",
+        "staging": "The light rakes over the uneven tops. Do not smooth them."
+      },
+      "caption_text": "Few errors reach their limit. Most angles stand in the middle.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 8,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "The Sato-Tate curve over the bars",
+      "params": {
+        "zoom": 0.8,
+        "phi": 60,
+        "theta": "continue drifting toward -108",
+        "run_time": 2.4,
+        "position": "ivory glow tube along the outer rim, radius 4.9; formula on the card at the top",
+        "staging": "Tube height 3.6*504.67*sin(theta)^2/512, where 504.67 = 6056/12, computed in the file. It passes a little above some bars and a little below others. Remove the previous caption first."
+      },
+      "caption_text": "A smooth law, known before this paper: Sato-Tate.",
+      "formula_id": "a03_sato_tate",
+      "part_index": 1,
+      "seconds": 4.4
+    },
+    {
+      "beat": 9,
+      "act_number": 3,
+      "verb": "BEAT",
+      "target": "The balanced hill",
+      "params": {
+        "zoom": 0.8,
+        "phi": 60,
+        "theta": "slow drift at 0.04 rad/s",
+        "run_time": 3.2,
+        "position": "same centre",
+        "staging": "The card fades. The coral and blue halves pulse once each. The question must have silence around it."
+      },
+      "caption_text": "Balanced on average. But how well do the errors cancel?",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 10,
+      "act_number": 3,
+      "verb": "RETURN_2D",
+      "target": "One bead with its olive angle",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.8,
+        "position": "station centre",
+        "staging": "The bead of p = 5 leaves the hill, the hill sinks into the floor. The bead travels to act 4."
+      },
+      "caption_text": "One bead and its angle travel on.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 1,
+      "act_number": 4,
+      "verb": "HEADLINE",
+      "target": "All the errors build one landscape",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.8,
+        "position": "centre, two rows, font size 72",
+        "staging": "The bead glows under the text."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 2,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "The bead opens into two olive arrows, and its factor is written",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.2,
+        "position": "arrows at x = -4.0, scale 1.2 per unit; formula at x = 1.8, y = 0.6, font size 48",
+        "staging": "For p = 5 the arrows end exactly at -1 + 2i and -1 - 2i. Write the left side first with a_p in coral, then one bracket for each arrow in olive. Small gray note under the formula: 'pi_p is a complex number, not 3.14159'."
+      },
+      "caption_text": "The prime five becomes two arrows and one small factor.",
+      "formula_id": "a04_local_factor",
+      "part_index": 0,
+      "seconds": 4.2
+    },
+    {
+      "beat": 3,
+      "act_number": 4,
+      "verb": "TILT_3D",
+      "target": "A chain of links, one for each prime, and the canyon condensing behind it",
+      "params": {
+        "zoom": 0.66,
+        "phi": 50,
+        "theta": -90,
+        "run_time": 4.0,
+        "position": "chain across the front at y = -6.2; full symmetric 37a1 surface behind it, t = 4 to 11.4; product on the card, parts 0 to 3",
+        "staging": "Links are solid tori, coral or blue by the sign of a_p, that lock together from left to right. As each group locks, one more part of the surface comes out of the haze. Tag: 'assembly is schematic, good primes shown'. The product does not converge at the canyon, so never write that it does."
+      },
+      "caption_text": "One link for each prime. Together they make one function.",
+      "formula_id": "a04_euler_product",
+      "part_index": 3,
+      "seconds": 4.8
+    },
+    {
+      "beat": 4,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "The card becomes the completed function",
+      "params": {
+        "zoom": 0.66,
+        "phi": 48,
+        "theta": "-90, drifting to -86",
+        "run_time": 1.4,
+        "position": "card at the top of the frame, font size 40",
+        "staging": "L(E,s) moves from the old card into its place in the new one, ivory and bright. The two extra factors arrive in gray. The chain dims."
+      },
+      "caption_text": "The height comes from this. Two gray factors complete it.",
+      "formula_id": "a04_completed",
+      "part_index": 4,
+      "seconds": 3.8
+    },
+    {
+      "beat": 5,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "A thin gold sheet rises along the line and the card becomes the mirror equation",
+      "params": {
+        "zoom": 0.66,
+        "phi": 36,
+        "theta": -90,
+        "run_time": 2.0,
+        "position": "sheet in the plane x = 0, from the saddles to z = 4, opacity 0.3",
+        "staging": "One pulse of light runs up the right slope and its reflection runs up the left slope at the same moment. The sign in the card stays gray and quiet: the bright plus-minus belongs to act 9. Second small row on the card: 'known: Wiles; Taylor-Wiles; Breuil-Conrad-Diamond-Taylor'."
+      },
+      "caption_text": "Known through modularity: left and right mirror each other.",
+      "formula_id": "a04_mirror",
+      "part_index": 3,
+      "seconds": 3.8
+    },
+    {
+      "beat": 6,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "A ghost pit to the right of the line and its instant partner on the left",
+      "params": {
+        "zoom": 0.8,
+        "phi": 32,
+        "theta": -90,
+        "run_time": 2.2,
+        "position": "ghost rings at x = +1.5 and x = -1.5, both at t = 7.4",
+        "staging": "Pale ivory dashed rings at 35 percent opacity, with a transparent funnel. Tag: 'hypothetical'. The right one opens first, the left one 0.3 s later at the same height."
+      },
+      "caption_text": "A pit on the right would have a partner on the left.",
+      "formula_id": "a04_mirror",
+      "part_index": 3,
+      "seconds": 4.0
+    },
+    {
+      "beat": 7,
+      "act_number": 4,
+      "verb": "BEAT",
+      "target": "The right ghost goes out, and the left one with it",
+      "params": {
+        "zoom": 0.8,
+        "phi": 32,
+        "theta": -90,
+        "run_time": 1.0,
+        "position": "same",
+        "staging": "The mirror sheet flashes once, then both ghosts are gone."
+      },
+      "caption_text": "So it is enough to exclude the right side.",
+      "formula_id": "a04_mirror",
+      "part_index": 3,
+      "seconds": 2.6
+    },
+    {
+      "beat": 8,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "Each link opens into beads for p, p^2, p^3, and every pit flips into a gold needle",
+      "params": {
+        "zoom": 0.66,
+        "phi": 54,
+        "theta": -80,
+        "run_time": 3.0,
+        "position": "needles at the five pits; row of beads at the front; formula on the card, font size 36",
+        "staging": "A sweep of light crosses the chain from left to right. The needles are gold, cut at a common height, with a tag 'cut off at the top'. The terrain dims to 25 percent so the needles own the frame."
+      },
+      "caption_text": "The product becomes a sum. The pits become needles.",
+      "formula_id": "a04_log_derivative",
+      "part_index": 0,
+      "seconds": 4.4
+    },
+    {
+      "beat": 9,
+      "act_number": 4,
+      "verb": "ORBIT",
+      "target": "The needles behind the row of beads",
+      "params": {
+        "zoom": 0.7,
+        "phi": 56,
+        "theta": "drift from -80 at rate 0.08 rad/s",
+        "run_time": 2.2,
+        "position": "same",
+        "staging": "The coefficient a_{p,j} on the card brightens in coral while the beads swell a little."
+      },
+      "caption_text": "Each bead is one prime power and its error.",
+      "formula_id": "a04_log_derivative",
+      "part_index": 4,
+      "seconds": 2.2
+    },
+    {
+      "beat": 10,
+      "act_number": 4,
+      "verb": "RETURN_2D",
+      "target": "The row of coral and blue beads",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.7,
+        "position": "horizontal row through the station centre",
+        "staging": "Terrain, needles and card fade. The row is carried into act 5."
+      },
+      "caption_text": "A long row of errors, some up, some down.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 1,
+      "act_number": 5,
+      "verb": "HEADLINE",
+      "target": "Add the errors in a sliding window",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.8,
+        "position": "centre, two rows, font size 72",
+        "staging": "The row of beads glows under the text."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 2,
+      "act_number": 5,
+      "verb": "TILT_3D",
+      "target": "The runway log p with a post at every prime power",
+      "params": {
+        "zoom": 0.88,
+        "phi": 58,
+        "theta": -100,
+        "run_time": 2.8,
+        "position": "runway along x, x = 1.05*(d - 5.25), on a lit blue-black floor #22303f",
+        "staging": "Post height is proportional to (log p / p^j)*a_{p,j}, coral up and blue down, so the first posts are tall and later ones are short but crowded. Compute a_p for odd p as minus the sum over x of the Legendre symbol of 4x^3 - 4x + 1, with a residue table in numpy; a_37 = -1. Beyond d = 6 draw the posts as a dense fringe."
+      },
+      "caption_text": "Every prime power stands on the axis log p.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.8
+    },
+    {
+      "beat": 3,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "The ivory tent glides along the runway",
+      "params": {
+        "zoom": 0.95,
+        "phi": 56,
+        "theta": -96,
+        "run_time": 3.6,
+        "position": "tent centre d moves from 1.0 to 6.0; half width 0.3 on the axis, drawn height 1.5",
+        "staging": "Two lit ivory roof planes, slightly transparent, with a glowing ridge. Posts under the tent light up in proportion to the tent height above them, and the others go dark. The camera travels with the tent. Behind the tent a short vertical bar shows the running total and hardly moves."
+      },
+      "caption_text": "A tent slides along and adds the errors inside it.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 4,
+      "act_number": 5,
+      "verb": "RETURN_2D",
+      "target": "The window sum, written in the order of the picture",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.4,
+        "position": "floor, y = 0.6, total width 12 units; runway dimmed to 20 percent below at y = -2.2",
+        "staging": "Order: a_{p,j} in coral and blue, then the weight, then the tent factor in glowing ivory, then the double sum, then S_h(d) =. Leave parts 6 and 7 out: they belong to beat 10. Small gray note: 'h = 0.3 in this film'."
+      },
+      "caption_text": "The errors, their small weights, and the tent.",
+      "formula_id": "a05_window_sum",
+      "part_index": 4,
+      "seconds": 4.4
+    },
+    {
+      "beat": 5,
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "The tent factor",
+      "params": {
+        "zoom": 2.4,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "position": "centre of part 5",
+        "staging": "A small ivory triangle draws itself above the symbols. Dim the rest."
+      },
+      "caption_text": "Full weight in the middle, nothing outside.",
+      "formula_id": "a05_window_sum",
+      "part_index": 5,
+      "seconds": 2.6
+    },
+    {
+      "beat": 6,
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "The whole window sum",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.0,
+        "position": "station centre",
+        "staging": "S_h(d) brightens, then the formula lifts away."
+      },
+      "caption_text": "One number for each place of the window.",
+      "formula_id": "a05_window_sum",
+      "part_index": 0,
+      "seconds": 1.6
+    },
+    {
+      "beat": 7,
+      "act_number": 5,
+      "verb": "TILT_3D",
+      "target": "The gray cliff of 'no cancellation' climbs behind the real sum, at one true scale",
+      "params": {
+        "zoom": 0.76,
+        "phi": 64,
+        "theta": -100,
+        "run_time": 4.4,
+        "position": "cliff from y = 0.6 back to y = 3.0; real sum as a tube at y = -1.2; both with vertical scale 4.2/34.39; frame centre at z = 1.4",
+        "staging": "Tested still: the cliff reads as a huge swept wall and the real sum as a thread on the floor. The cross profile rises smoothly, height*(3v^2 - 2v^3); a power below one produced spikes. The front of both curves moves with the tent. Compute both sums on a fine grid of d, not from the 22 table rows. Label on the card: 2h^2 e^{d/2}, gray, 'about'."
+      },
+      "caption_text": "If nothing cancelled, the sum would climb like this cliff.",
+      "formula_id": "a05_envelope",
+      "part_index": 1,
+      "seconds": 5.2
+    },
+    {
+      "beat": 8,
+      "act_number": 5,
+      "verb": "ORBIT",
+      "target": "The top of the cliff over the thread",
+      "params": {
+        "zoom": 0.76,
+        "phi": 66,
+        "theta": "from -100 at rate 0.08 rad/s",
+        "run_time": 3.2,
+        "position": "same centre",
+        "staging": "A thin vertical gauge at d = 10.5 carries the two numbers, taken from the same functions. Tag 'computed for this film'. The card is gone."
+      },
+      "caption_text": "At 10.5 the cliff stands at 34.39. The real sum is 0.255.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 9,
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "The real sum, magnified",
+      "params": {
+        "zoom": 2.2,
+        "phi": 58,
+        "theta": -92,
+        "run_time": 1.8,
+        "position": "frame centre slides along the thread from d = 5.5 to d = 9",
+        "staging": "After the camera arrives, stretch only the thread vertically, with a visible tag 'magnified' and an axis from -0.7 to 0.4. Coral above zero, blue below. The true minimum is -0.613 near d = 6.38 and the curve wriggles around about -0.09, so never write 'at most 0.4' and never centre it on zero."
+      },
+      "caption_text": "Magnified: the real sum is small, but it is not zero.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.2
+    },
+    {
+      "beat": 10,
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "The whole picture at true scale, with formula (1.2) complete",
+      "params": {
+        "zoom": 0.85,
+        "phi": 60,
+        "theta": -98,
+        "run_time": 1.6,
+        "position": "card at the top: S_h(d) = O_{E,h}(1), parts 0, 6 and 7",
+        "staging": "The magnification is undone in view, so the thread sinks back to the floor. The last piece of (1.2) arrives in bright ivory."
+      },
+      "caption_text": "The paper states: this sum stays bounded, for every d.",
+      "formula_id": "a05_window_sum",
+      "part_index": 7,
+      "seconds": 3.8
+    },
+    {
+      "beat": 11,
+      "act_number": 5,
+      "verb": "BEAT",
+      "target": "Both curves stop at d = 10.5 and the axis runs on into the dark",
+      "params": {
+        "zoom": 0.85,
+        "phi": 60,
+        "theta": "slow drift at 0.04 rad/s",
+        "run_time": 2.4,
+        "position": "frame centre moves 1.5 units past the end of the data",
+        "staging": "Empty axis, haze, stars. The card is gone."
+      },
+      "caption_text": "Our numbers stop here. A finite table proves nothing.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 12,
+      "act_number": 5,
+      "verb": "RETURN_2D",
+      "target": "The flat curve",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.5,
+        "position": "horizontal through the station centre",
+        "staging": "The cliff fades. The flat curve is carried into act 6."
+      },
+      "caption_text": "Keep hold of the flat curve.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.8
+    },
+    {
+      "beat": 1,
+      "act_number": 6,
+      "verb": "HEADLINE",
+      "target": "A stray pit would make the sum grow",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.8,
+        "position": "centre, two rows, font size 72",
+        "staging": "The flat curve lies under the text."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 2,
+      "act_number": 6,
+      "verb": "TILT_3D",
+      "target": "One real pit, t = 5.003, tied to a steady wave on a ribbon",
+      "params": {
+        "zoom": 0.8,
+        "phi": 62,
+        "theta": -120,
+        "run_time": 3.0,
+        "position": "ribbon along x for d = 0 to 10, x = 1.15*(d - 5), at y = -2.3; small terrain tile with the pit at the left end, on a gold line",
+        "staging": "Draw the exact term, -2 Re[(2 sinh(h r/2)/r)^2 e^{r d}] with r = delta + 5.003 i and h = 0.3, at vertical scale 1. A pulse leaves the pit and runs along the ribbon without changing height. Use sampling of at least 160 along d: a coarse ribbon looks folded."
+      },
+      "caption_text": "A pit on the line gives a wave of constant height.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 3,
+      "act_number": 6,
+      "verb": "TRANSFORM",
+      "target": "The pit is pulled off the line and its wave opens into a horn",
+      "params": {
+        "zoom": 0.78,
+        "phi": 62,
+        "theta": -120,
+        "run_time": 4.2,
+        "position": "horn sheet behind the steady ribbon, y = -0.6 to 3.2, delta from 0 to 0.25 across the sheet; e^{delta d} cos(td) on the card",
+        "staging": "Tested still: ridges that rise toward the far end like a fan. One ValueTracker delta moves the pit away from the gold line and unrolls the sheet at the same time. The ghost pit is pale ivory. Permanent tag: 'hypothetical, not a zero of 37a1'. The steady ribbon stays in front for comparison."
+      },
+      "caption_text": "Hypothetical: move the pit to the right, and its wave grows.",
+      "formula_id": "a06_growth",
+      "part_index": 0,
+      "seconds": 5.0
+    },
+    {
+      "beat": 4,
+      "act_number": 6,
+      "verb": "ORBIT",
+      "target": "The mouth of the horn at d = 10",
+      "params": {
+        "zoom": 0.88,
+        "phi": 58,
+        "theta": "drift from -120 at rate 0.1 rad/s",
+        "run_time": 2.4,
+        "position": "frame centre near d = 8",
+        "staging": "The factor is e^{2.5}, computed in the file and rounded to one decimal, for delta = 0.25."
+      },
+      "caption_text": "One quarter to the right: 12.2 times higher at d = 10.",
+      "formula_id": "a06_growth",
+      "part_index": 0,
+      "seconds": 2.4
+    },
+    {
+      "beat": 5,
+      "act_number": 6,
+      "verb": "RETURN_2D",
+      "target": "The bridge formula (1.3) on the floor in two halves",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.2,
+        "position": "y = 0.4, total width 12.4 units; left half first, equals sign, right half",
+        "staging": "The horn folds away. Under the left half lies a short piece of the flat curve with a fading gray curtain; under the right half a small terrain tile with the gold line. z is not s: small gray note 's = 1 + z'."
+      },
+      "caption_text": "The bridge: the window sum on one side, zeros on the other.",
+      "formula_id": "a06_bridge",
+      "part_index": 3,
+      "seconds": 4.4
+    },
+    {
+      "beat": 6,
+      "act_number": 6,
+      "verb": "TERM_TOUR",
+      "target": "First stop: S_h(x)",
+      "params": {
+        "zoom": 2.4,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "position": "centre of part 1",
+        "staging": "The area under the curtained curve fills with light and stays finite. Dim all other parts."
+      },
+      "caption_text": "A bounded curve under a fading curtain has finite area.",
+      "formula_id": "a06_bridge",
+      "part_index": 1,
+      "seconds": 2.6
+    },
+    {
+      "beat": 7,
+      "act_number": 6,
+      "verb": "TERM_TOUR",
+      "target": "Second stop: L'/L(E,1+z)",
+      "params": {
+        "zoom": 2.4,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.3,
+        "position": "centre of part 6, reached by a level flight along the formula",
+        "staging": "A gold spike of light stands over the tile, to the right of the line, and runs out of the top of the frame. Tag 'hypothetical'."
+      },
+      "caption_text": "A pit on the right would be an infinite needle here.",
+      "formula_id": "a06_bridge",
+      "part_index": 6,
+      "seconds": 2.8
+    },
+    {
+      "beat": 8,
+      "act_number": 6,
+      "verb": "PULL_BACK",
+      "target": "The whole bridge; the needle goes out",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "position": "station centre",
+        "staging": "Left: finite light. Right: the needle fades. A gold mirror line flashes once and the ghost on the left goes out as well."
+      },
+      "caption_text": "Finite area, so no needle. The mirror clears the left.",
+      "formula_id": "a06_bridge",
+      "part_index": 3,
+      "seconds": 3.4
+    },
+    {
+      "beat": 9,
+      "act_number": 6,
+      "verb": "RETURN_2D",
+      "target": "The thin ribbon running into the dark",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.2,
+        "position": "ribbon along the long axis of the frame",
+        "staging": "The formula fades first. The camera dips to phi = 22 in the first 1.6 s, follows the ribbon toward the haze and settles in the rest pose. The end of the ribbon is loose and trembles; it is carried into act 7."
+      },
+      "caption_text": "What could hold this ribbon down for ever?",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 1,
+      "act_number": 7,
+      "verb": "HEADLINE",
+      "target": "Counting points is counting crossings",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.8,
+        "position": "centre, two rows, font size 72",
+        "staging": "The ribbon breaks into beads behind the text."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 2,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "Thirty-two beads on a ring; one pulse of Frobenius",
+      "params": {
+        "zoom": 1.0,
+        "phi": 14,
+        "theta": -90,
+        "run_time": 3.8,
+        "position": "ring of radius 3.1 at the station centre",
+        "staging": "List all 32 points over F_25 = F_5[r], r^2 = 2, with the point at infinity, in the file. The map raises both coordinates to the 5th power. On the pulse 24 beads cross the ring along olive arcs in 12 swapped pairs; 8 beads stay still and turn bright ivory. Choose the order of the points so that fixed places are 2, 6, 10, 14, 17, 21, 25, 29 and every swapped pair is (k, 31 - k): this order is our choice, the map is not. Mark the point at infinity with a small ring; it is one of the 8."
+      },
+      "caption_text": "Our curve over a bigger field: 24 points move, 8 stay.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.6
+    },
+    {
+      "beat": 3,
+      "act_number": 7,
+      "verb": "TILT_3D",
+      "target": "The ring unrolls into the two edges of a lit square floor; two sets of beads appear",
+      "params": {
+        "zoom": 0.9,
+        "phi": 55,
+        "theta": -78,
+        "run_time": 4.0,
+        "position": "floor 8.6 by 8.6 in #22303f to #2f4257, spacing 0.25 per point",
+        "staging": "Tested still: with this order the ivory diagonal and the olive graph (F y, y) cross the whole floor as a wide X, and the common points are spread along the diagonal. With the fixed points listed first, the olive beads hide beside the diagonal, so do not use that order. Give the floor a faint 32 by 32 grid and a solid edge. Small tag: 'order of the points chosen for the picture'."
+      },
+      "caption_text": "Ivory: each point with itself. Olive: each point with its image.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 5.0
+    },
+    {
+      "beat": 4,
+      "act_number": 7,
+      "verb": "ORBIT",
+      "target": "Eight common points flare along the diagonal",
+      "params": {
+        "zoom": 1.0,
+        "phi": 60,
+        "theta": "from -78 at rate 0.1 rad/s",
+        "run_time": 3.6,
+        "position": "frame centre travels along the diagonal from the near corner to the far corner",
+        "staging": "One after another a slim ivory light column of height 1.6 rises at each common point while the number on the card counts to 8."
+      },
+      "caption_text": "The two graphs meet in exactly 8 places.",
+      "formula_id": "a07_crossing_p5",
+      "part_index": 4,
+      "seconds": 3.6
+    },
+    {
+      "beat": 5,
+      "act_number": 7,
+      "verb": "RETURN_2D",
+      "target": "The general law, written over the square",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": "formula at y = 0, font size 72; square dimmed to 20 percent below it",
+        "staging": "Left side in olive, right side in ivory. The 8 bright points stay visible through the dimmed floor. All crossings count once."
+      },
+      "caption_text": "Count the crossings, and you have counted the points.",
+      "formula_id": "a07_crossing",
+      "part_index": 2,
+      "seconds": 3.6
+    },
+    {
+      "beat": 6,
+      "act_number": 7,
+      "verb": "ZOOM_IN",
+      "target": "The intersection number on the left side",
+      "params": {
+        "zoom": 2.3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.1,
+        "position": "centre of part 0",
+        "staging": "The dot between the two symbols opens into a small bright crossing."
+      },
+      "caption_text": "This dot is no product. It counts the crossings.",
+      "formula_id": "a07_crossing",
+      "part_index": 0,
+      "seconds": 2.4
+    },
+    {
+      "beat": 7,
+      "act_number": 7,
+      "verb": "PULL_BACK",
+      "target": "The whole law",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.0,
+        "position": "station centre",
+        "staging": "The formula lifts away and the floor lights up again."
+      },
+      "caption_text": "It holds for every power of the map.",
+      "formula_id": "a07_crossing",
+      "part_index": 2,
+      "seconds": 1.6
+    },
+    {
+      "beat": 8,
+      "act_number": 7,
+      "verb": "TILT_3D",
+      "target": "The bowl of p = 5 rises out of the same floor",
+      "params": {
+        "zoom": 0.8,
+        "phi": 62,
+        "theta": -65,
+        "run_time": 3.8,
+        "position": "lowest point of the bowl touches the floor at the station centre; frame centre at z = 1.3; law on the card",
+        "staging": "Tested still: a deep lit bowl with a visible inside. Surface n0^2 - 2 n0 n1 + 5 n1^2, drawn over its own level ellipses (use the eigenvectors of the matrix, eigenvalues 0.764 and 5.236), so that the rim is level. Colours #1b2a3d, #788c5d, #faf9f5, resolution at least (30, 48). The beads and columns fade to 15 percent."
+      },
+      "caption_text": "A squared length is never negative: the bowl stays above the floor.",
+      "formula_id": "a07_positivity",
+      "part_index": 3,
+      "seconds": 4.8
+    },
+    {
+      "beat": 9,
+      "act_number": 7,
+      "verb": "TRANSFORM",
+      "target": "A hypothetical error tilts the bowl until it breaks through the floor",
+      "params": {
+        "zoom": 0.8,
+        "phi": 66,
+        "theta": -50,
+        "run_time": 3.8,
+        "position": "same bowl; small slider for a_p at the lower left; n0^2 + a_p n0 n1 + p n1^2 on the card",
+        "staging": "Slide a_p from -2 to -4.472, where the bowl touches the floor along a whole line, and on to -5.2, where the part under the floor glows blue. Compute the wall 2 sqrt(5) in the file. Keep the footprint fixed during the slide and make the floor half transparent. Permanent tag: 'hypothetical'."
+      },
+      "caption_text": "Hypothetical: a larger error would break through the floor.",
+      "formula_id": "a07_bowl_general",
+      "part_index": 2,
+      "seconds": 4.6
+    },
+    {
+      "beat": 10,
+      "act_number": 7,
+      "verb": "BEAT",
+      "target": "The bowl settles back to a_5 = -2",
+      "params": {
+        "zoom": 0.8,
+        "phi": 62,
+        "theta": "slow drift at 0.05 rad/s",
+        "run_time": 2.6,
+        "position": "same",
+        "staging": "The slider returns, the tag 'hypothetical' leaves. The card is gone."
+      },
+      "caption_text": "Known mathematics: Hasse, Weil, and the Hodge index theorem.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 11,
+      "act_number": 7,
+      "verb": "RETURN_2D",
+      "target": "The glowing square alone",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.7,
+        "position": "station centre",
+        "staging": "The bowl sinks away. The lit square lifts slightly: it is carried into act 8."
+      },
+      "caption_text": "Can we take this square to the rational numbers?",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 1,
+      "act_number": 8,
+      "verb": "HEADLINE",
+      "target": "Over the rationals, the square is missing",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.8,
+        "position": "centre, two rows, font size 72",
+        "staging": "The carried square glows faintly behind the text."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 2,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "The square empties into a dashed outline with its label",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0,
+        "position": "outline 5.6 by 5.6 at the centre; label inside it, gray, font size 48",
+        "staging": "Floor, beads and light drain away and only gray dashes remain. The first Spec Z sits on the lower edge and keeps its light; the second one is dimmer."
+      },
+      "caption_text": "Nobody has this square. The paper keeps one side.",
+      "formula_id": "a08_missing_square",
+      "part_index": 0,
+      "seconds": 3.2
+    },
+    {
+      "beat": 3,
+      "act_number": 8,
+      "verb": "TRANSFORM",
+      "target": "The outline folds down onto one bright edge; two marks above it slide, collide and lock",
+      "params": {
+        "zoom": 1.15,
+        "phi": 24,
+        "theta": -90,
+        "run_time": 3.6,
+        "position": "edge along x at y = -1.0; two vertical sliders above a moving base point",
+        "staging": "The two ivory marks stand for y and F^n y. Their two values move up and down freely and independently. When the marks meet, the two sliders snap to one common value and a short bright ring marks the place. Label: 'schematic, on one side of the finite-field square'. The label of the missing square is gone."
+      },
+      "caption_text": "Where two marks collide, their values lock. That is a crossing.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.4
+    },
+    {
+      "beat": 4,
+      "act_number": 8,
+      "verb": "TILT_3D",
+      "target": "Two luminous bands of log frequency, and bridges between them",
+      "params": {
+        "zoom": 0.8,
+        "phi": 56,
+        "theta": -78,
+        "run_time": 4.0,
+        "position": "band I at x = -4.0, band J sliding to x = 3.8, each 1.9 wide, 5.2 long, height 1.3 to 1.5",
+        "staging": "Tested still: two solid ivory vaults with olive arches between them read well. Use one single lit_surface for each vault with a smooth cross section 1 - (2u - 1)^6 and a gentle wave along its length; sharp box sections tear. As J glides away, arches snap on when its shift is within h of j log p and go out again. Tag: 'schematic'."
+      },
+      "caption_text": "In the paper, bands of log frequency replace the graphs.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 5.0
+    },
+    {
+      "beat": 5,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "Olive arrows cross the bridges and arrive turned",
+      "params": {
+        "zoom": 0.86,
+        "phi": 56,
+        "theta": -74,
+        "run_time": 3.2,
+        "position": "four olive arches; an arrow at each foot; formula (1.4) on the card, font size 36",
+        "staging": "The arrows on J are the arrows on I turned by theta_5 = 116.6 degrees, the angle of act 3, computed in the file. An olive arc beside one arrow repeats the arc of the half circle. The flat arrow is a schematic: in the paper the phase is a unit quaternion."
+      },
+      "caption_text": "The paper states: each match arrives turned by the prime's angle.",
+      "formula_id": "a08_phase",
+      "part_index": 3,
+      "seconds": 4.6
+    },
+    {
+      "beat": 6,
+      "act_number": 8,
+      "verb": "ORBIT",
+      "target": "The overlap of the two bands after the shift",
+      "params": {
+        "zoom": 0.86,
+        "phi": 58,
+        "theta": "from -74 at rate 0.08 rad/s",
+        "run_time": 2.6,
+        "position": "a pale copy of J slides back over I",
+        "staging": "The common part lights up; its length is computed as (h - |d - j log p|)_+. For half a second the ivory tent of act 5 stands on it. The overlap formula replaces the old card."
+      },
+      "caption_text": "The shared length is exactly our sliding tent.",
+      "formula_id": "a08_overlap",
+      "part_index": 2,
+      "seconds": 2.6
+    },
+    {
+      "beat": 7,
+      "act_number": 8,
+      "verb": "RETURN_2D",
+      "target": "The first bound: the energy inequality (1.5)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "position": "floor, y = 0.8, font size 56; a flat gray plate glows below the formula",
+        "staging": "Cost in ivory, the other terms gray. Small gray note at the left side: 'E is the energy here, not the curve'."
+      },
+      "caption_text": "The paper states: the cost of all conditions has a floor.",
+      "formula_id": "a08_energy",
+      "part_index": 5,
+      "seconds": 3.6
+    },
+    {
+      "beat": 8,
+      "act_number": 8,
+      "verb": "TRANSFORM",
+      "target": "The energy inequality becomes the bound on the saving (1.6)",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": "same place, font size 68",
+        "staging": "Morph because the floor for the cost turns into a ceiling for the saving once the local bound is used. mu nu keeps its identity; R(P) arrives in coral because the errors are inside it; the plate moves from below to above the formula."
+      },
+      "caption_text": "So the saving from shared conditions has a ceiling, it states.",
+      "formula_id": "a08_saving",
+      "part_index": 0,
+      "seconds": 4.2
+    },
+    {
+      "beat": 9,
+      "act_number": 8,
+      "verb": "ZOOM_IN",
+      "target": "The inequality sign",
+      "params": {
+        "zoom": 2.6,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.1,
+        "position": "centre of part 3",
+        "staging": "Everything else dims. The sign glows ivory."
+      },
+      "caption_text": "But the bound works in one direction only.",
+      "formula_id": "a08_saving",
+      "part_index": 3,
+      "seconds": 2.4
+    },
+    {
+      "beat": 10,
+      "act_number": 8,
+      "verb": "PULL_BACK",
+      "target": "The whole inequality",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.0,
+        "position": "station centre",
+        "staging": "A short honest pause before the picture returns."
+      },
+      "caption_text": "Most of the paper's work lies in this construction.",
+      "formula_id": "a08_saving",
+      "part_index": 4,
+      "seconds": 2.0
+    },
+    {
+      "beat": 11,
+      "act_number": 8,
+      "verb": "TILT_3D",
+      "target": "A heavy ceiling with a restless thread under it, and open darkness below",
+      "params": {
+        "zoom": 0.86,
+        "phi": 66,
+        "theta": -80,
+        "run_time": 2.4,
+        "position": "ceiling plate at z = 2.0, 10 by 4 units, lit from below; thread at z = 0",
+        "staging": "The thread is coral above its middle height and blue below. It strikes the ceiling once and is stopped, then sags downward with nothing under it. No floor plane in this shot, only stars. Formula gone."
+      },
+      "caption_text": "There is a ceiling. The sum can still fall.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 12,
+      "act_number": 8,
+      "verb": "RETURN_2D",
+      "target": "The loose thread",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.5,
+        "position": "horizontal through the station centre",
+        "staging": "The ceiling fades. The thread keeps trembling; it is carried into act 9."
+      },
+      "caption_text": "What stops it from falling?",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.8
+    },
+    {
+      "beat": 1,
+      "act_number": 9,
+      "verb": "HEADLINE",
+      "target": "One bound, used twice",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.8,
+        "position": "centre, font size 84",
+        "staging": "Everything is slower from here. The thread trembles under the text."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 2,
+      "act_number": 9,
+      "verb": "SHOW",
+      "target": "The formula of the two profiles, alone on the dark floor",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.0,
+        "position": "station centre, one row, total width 12.4 units",
+        "staging": "Write it from left to right in one breath. Bands in ivory, u and v in olive. The mark in part 8 is already a little brighter than the rest. The thread rests at y = -2.4 at 40 percent opacity."
+      },
+      "caption_text": "Two profiles that differ in one small sign.",
+      "formula_id": "a09_two_profiles",
+      "part_index": 1,
+      "seconds": 4.4
+    },
+    {
+      "beat": 3,
+      "act_number": 9,
+      "verb": "ZOOM_IN",
+      "target": "THE BIG ZOOM: the mark in 2 plus-or-minus v",
+      "params": {
+        "zoom": 3.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.8,
+        "position": "centre of part 8, not of the sign inside part 1",
+        "staging": "The slowest and deepest move of the film, with a very soft start and end. All other parts dim to 8 percent, including the sign in part 1. While the camera falls, the mark itself grows by a factor 2.5 with three soft glow copies, so that at the end it fills the frame. Hold 1.8 s. Nothing else moves."
+      },
+      "caption_text": "One small mark: plus or minus.",
+      "formula_id": "a09_two_profiles",
+      "part_index": 8,
+      "seconds": 5.6
+    },
+    {
+      "beat": 4,
+      "act_number": 9,
+      "verb": "PULL_BACK",
+      "target": "The sign comes apart: plus rises, minus sinks",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.6,
+        "position": "station centre",
+        "staging": "The mark splits into a plus that moves toward the camera (z = +2.7) and a minus that moves away from it (z = -2.7). The dimmed formula comes back into view for a moment, whole, and then fades. Both signs keep their ivory glow and become the labels of the two reliefs."
+      },
+      "caption_text": "The sign comes apart into two cases.",
+      "formula_id": "a09_two_profiles",
+      "part_index": 8,
+      "seconds": 3.2
+    },
+    {
+      "beat": 5,
+      "act_number": 9,
+      "verb": "TILT_3D",
+      "target": "The two reliefs unfold, plus above and minus below",
+      "params": {
+        "zoom": 0.86,
+        "phi": 70,
+        "theta": -80,
+        "run_time": 3.6,
+        "position": "upper relief hangs from z = 2.7, lower relief stands on z = -2.7, both 10.8 by 4.4 units",
+        "staging": "Tested still: this is the second great image of the film. Scaled height e^{t/2}P = 2 + cos(phi) on band I and 2 + cos(phi) or 2 - cos(phi) on band J, scale 0.6, soft edges, resolution (54, 24); palettes #1b2a3d, #788c5d, #d8d6cc. The upper relief is hung upside down so that both face the thread. Band I is the same in both; only J changes. Before the unfolding ends, flip J once between plus and minus so that the viewer sees hills turn into valleys. The relief never touches its base: its lowest value is 1. Tag: 'schematic slice, scaled height'."
+      },
+      "caption_text": "Only the second band changes: its hills become valleys.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.6
+    },
+    {
+      "beat": 6,
+      "act_number": 9,
+      "verb": "ORBIT",
+      "target": "The thread B between the reliefs and the gray column A beside them",
+      "params": {
+        "zoom": 0.9,
+        "phi": 70,
+        "theta": "from -80 at rate 0.06 rad/s",
+        "run_time": 4.0,
+        "position": "thread at y = -2.3, z = 0, in front of the reliefs; column at x = 5.9",
+        "staging": "Draw the thread in pieces, coral above zero and blue below, 16 samples for each piece, amplitude 0.3, trembling. The solid gray column A wavers by a few percent and keeps its size. Letters A and B beside them in gray and coral."
+      },
+      "caption_text": "B adds the errors. The paper bounds A by a separate argument.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 7,
+      "act_number": 9,
+      "verb": "TRANSFORM",
+      "target": "The upper relief closes from above",
+      "params": {
+        "zoom": 0.95,
+        "phi": 70,
+        "theta": "continue at 0.04 rad/s",
+        "run_time": 2.8,
+        "position": "upper relief moves down until its lowest hills stand at the ceiling height just over the thread; A + B <= C on the card",
+        "staging": "The thread rises once, meets the relief and is stopped without a crash. The plus sign on the relief and in the card light up together. A gray, B coral, C ivory."
+      },
+      "caption_text": "The paper states: with plus, the errors meet a ceiling.",
+      "formula_id": "a09_plus",
+      "part_index": 2,
+      "seconds": 4.0
+    },
+    {
+      "beat": 8,
+      "act_number": 9,
+      "verb": "BEAT",
+      "target": "The thread sags into the open space below",
+      "params": {
+        "zoom": 0.95,
+        "phi": 70,
+        "theta": "continue at 0.03 rad/s",
+        "run_time": 1.6,
+        "position": "same",
+        "staging": "One breath. The thread turns blue as it falls. The viewer must feel the escape."
+      },
+      "caption_text": "But they can still fall.",
+      "formula_id": "a09_plus",
+      "part_index": 3,
+      "seconds": 1.6
+    },
+    {
+      "beat": 9,
+      "act_number": 9,
+      "verb": "TRANSFORM",
+      "target": "The lower relief closes from below",
+      "params": {
+        "zoom": 0.98,
+        "phi": 70,
+        "theta": "continue at 0.03 rad/s",
+        "run_time": 2.8,
+        "position": "lower relief rises by the same distance; A - B <= C appears directly under the first line on the same card, letters aligned",
+        "staging": "It catches the sagging thread and lifts it back between the two reliefs. Only the one mark differs between the two lines; make it glow."
+      },
+      "caption_text": "The paper states: with minus, they meet a floor.",
+      "formula_id": "a09_minus",
+      "part_index": 1,
+      "seconds": 4.0
+    },
+    {
+      "beat": 10,
+      "act_number": 9,
+      "verb": "BEAT",
+      "target": "The held thread",
+      "params": {
+        "zoom": 1.0,
+        "phi": 70,
+        "theta": "drift at 0.02 rad/s",
+        "run_time": 2.4,
+        "position": "same",
+        "staging": "No new text and no new object. The trembling dies down to a small, steady motion. It does not stop and it does not lie at zero: it is held inside a band of fixed width."
+      },
+      "caption_text": "The paper states: with minus, they meet a floor.",
+      "formula_id": "a09_minus",
+      "part_index": 2,
+      "seconds": 2.4
+    },
+    {
+      "beat": 11,
+      "act_number": 9,
+      "verb": "SHOW",
+      "target": "The conclusion",
+      "params": {
+        "zoom": 1.0,
+        "phi": 68,
+        "theta": "drift at 0.03 rad/s",
+        "run_time": 1.4,
+        "position": "new card in place of the two lines, font size 60",
+        "staging": "The two lines slide together and become one. The gap between the reliefs shows a thin bracket of height C - A above and below the middle."
+      },
+      "caption_text": "The same bound holds for both signs. The errors are trapped.",
+      "formula_id": "a09_trap",
+      "part_index": 0,
+      "seconds": 3.2
+    },
+    {
+      "beat": 12,
+      "act_number": 9,
+      "verb": "RETURN_2D",
+      "target": "The quiet thread",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.8,
+        "position": "horizontal through the station centre",
+        "staging": "The reliefs dissolve upward and downward. The quiet thread is carried into act 10."
+      },
+      "caption_text": "The paper states both lines. The last step is simple logic.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 1,
+      "act_number": 10,
+      "verb": "HEADLINE",
+      "target": "The line is the cancellation",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.8,
+        "position": "centre, font size 76",
+        "staging": "The thread rests under the text."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 2,
+      "act_number": 10,
+      "verb": "SHOW",
+      "target": "Three more threads arrive and twist with the first into one cord",
+      "params": {
+        "zoom": 1.0,
+        "phi": 12,
+        "theta": -90,
+        "run_time": 3.2,
+        "position": "cord along x at y = -1.0; formula above it at y = 1.6, font size 50",
+        "staging": "Four thin tubes on a helix whose radius shrinks to a cord. Each one is one coordinate of the same phase, not another prime. The gray terms one half and O(1) must be readable: the film never writes B = S_h(d)."
+      },
+      "caption_text": "Four trapped sums make half the window sum, plus a bounded rest.",
+      "formula_id": "a10_cord",
+      "part_index": 3,
+      "seconds": 4.2
+    },
+    {
+      "beat": 3,
+      "act_number": 10,
+      "verb": "TILT_3D",
+      "target": "The cord flattens into the known curve, turns gold, and the canyon rises around it",
+      "params": {
+        "zoom": 0.66,
+        "phi": 50,
+        "theta": -90,
+        "run_time": 4.0,
+        "position": "cord turns to the y axis and becomes the line x = 0; full symmetric 37a1 surface, t = 4 to 11.4",
+        "staging": "First the flat curve of act 5 with its coral and blue, recognisable for one second; then it stretches, lies straight and turns gold; then the dark walls rise from the floor on both sides and the five rings light. This change of the curve into the line is an image of the argument, not a formula. Tag: 'computed for this film'."
+      },
+      "caption_text": "We know this thread. It leads back to the canyon.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.6
+    },
+    {
+      "beat": 4,
+      "act_number": 10,
+      "verb": "SHOW",
+      "target": "A ghost pit starts to open on the right slope; first link of the chain",
+      "params": {
+        "zoom": 0.72,
+        "phi": 32,
+        "theta": -90,
+        "run_time": 1.8,
+        "position": "ghost at x = +1.5, t = 7.4; chain on the card, part 0 only",
+        "staging": "The ghost ring pulses, and from it a small growing wave tries to spread along the gold line. Pale ivory, tag 'hypothetical'."
+      },
+      "caption_text": "The paper states: the sum stays bounded.",
+      "formula_id": "a10_chain",
+      "part_index": 0,
+      "seconds": 3.4
+    },
+    {
+      "beat": 5,
+      "act_number": 10,
+      "verb": "TRANSFORM",
+      "target": "The ghost finds no room and closes; second link",
+      "params": {
+        "zoom": 0.72,
+        "phi": 32,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": "same; parts 1 and 2 join the card",
+        "staging": "The growing wave is pressed flat and the ghost ring shrinks to nothing. The slope is whole again."
+      },
+      "caption_text": "So there is no pit on the right.",
+      "formula_id": "a10_chain",
+      "part_index": 2,
+      "seconds": 3.0
+    },
+    {
+      "beat": 6,
+      "act_number": 10,
+      "verb": "TRANSFORM",
+      "target": "The mirror partner on the left closes too; third link",
+      "params": {
+        "zoom": 0.72,
+        "phi": 32,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": "ghost at x = -1.5, same height; parts 3 and 4 join the card",
+        "staging": "The gold sheet flashes once. The left ghost goes out. Only the five rings on the line remain, and the line brightens."
+      },
+      "caption_text": "By the mirror, there is none on the left.",
+      "formula_id": "a10_chain",
+      "part_index": 4,
+      "seconds": 3.0
+    },
+    {
+      "beat": 7,
+      "act_number": 10,
+      "verb": "TILT_3D",
+      "target": "The opening view again: the hanging funnels from the side",
+      "params": {
+        "zoom": 0.88,
+        "phi": 50,
+        "theta": -8,
+        "run_time": 4.0,
+        "position": "frame centre on t = 7.7, exactly the pose of act 1 beat 2",
+        "staging": "Card gone. Fade out the outer strip Re s = 1.55 to 2 on the way, so the funnels hang free as before. Same light and same rings as in act 1, and this time the gold line is there from the start. The sameness of the picture is the point."
+      },
+      "caption_text": "A pit off the line would be errors that refuse to cancel.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.6
+    },
+    {
+      "beat": 8,
+      "act_number": 10,
+      "verb": "RETURN_2D",
+      "target": "One olive angle glowing at the mouth of the canyon",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": "station centre",
+        "staging": "The terrain sinks into haze. The olive angle opens slowly in its place and is carried into act 11."
+      },
+      "caption_text": "Known before: a positive proportion on the line (Bernard; Andersen-Thorner).",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 1,
+      "act_number": 11,
+      "verb": "HEADLINE",
+      "target": "One angle opens a whole tower",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.8,
+        "position": "centre, two rows, font size 76",
+        "staging": "The olive angle glows behind the text."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 2,
+      "act_number": 11,
+      "verb": "SHOW",
+      "target": "A circle of light with two rays, m = 1",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "position": "circle of radius 2.7 at x = -3.0; formula at x = 3.4, font size 56",
+        "staging": "The curve is now 11a3, y^2 + y = x^3 - x^2. Compute a_2 = -2 and theta_2 = 135 degrees in the file. Rays as solid olive glow tubes at 135 and 225 degrees with bright tips."
+      },
+      "caption_text": "Another curve, 11a3. At the prime two: 135 degrees.",
+      "formula_id": "a11_fan_m1",
+      "part_index": 2,
+      "seconds": 3.4
+    },
+    {
+      "beat": 3,
+      "act_number": 11,
+      "verb": "TRANSFORM",
+      "target": "Two rays become three, m = 2",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.5,
+        "position": "same circle; the formula for m = 1 morphs into the one for m = 2",
+        "staging": "The rays swing to 270 and 90 degrees and a new ray opens at 0. The new term 0 appears in the formula at the same instant."
+      },
+      "caption_text": "Take the angle twice: three rays.",
+      "formula_id": "a11_fan_m2",
+      "part_index": 4,
+      "seconds": 2.8
+    },
+    {
+      "beat": 4,
+      "act_number": 11,
+      "verb": "TRANSFORM",
+      "target": "Three rays become four, m = 3",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.7,
+        "position": "same circle",
+        "staging": "Rays at 45, 135, 225 and 315 degrees. A thin ivory square joins the four tips for a moment."
+      },
+      "caption_text": "Three times: four rays, the corners of a square.",
+      "formula_id": "a11_fan_m3",
+      "part_index": 2,
+      "seconds": 3.2
+    },
+    {
+      "beat": 5,
+      "act_number": 11,
+      "verb": "SHOW",
+      "target": "The factor of the m-th symmetric power",
+      "params": {
+        "zoom": 1.0,
+        "phi": 10,
+        "theta": -90,
+        "run_time": 1.8,
+        "position": "x = 3.2, y = 0.4, font size 56, in place of the fan formula; three small fans in a row at the left",
+        "staging": "As the term with the two arrows is written in olive, the rays of the three fans light in turn. The three fans then sink to the floor side by side, x = -4.5, 0, 4.5, and become the mouths of three canyons."
+      },
+      "caption_text": "One factor for each ray, one new function for each m.",
+      "formula_id": "a11_sym_factor",
+      "part_index": 2,
+      "seconds": 3.0
+    },
+    {
+      "beat": 6,
+      "act_number": 11,
+      "verb": "TILT_3D",
+      "target": "Three parallel canyons with their gold lines and pits",
+      "params": {
+        "zoom": 0.8,
+        "phi": 50,
+        "theta": -90,
+        "run_time": 4.2,
+        "position": "canyon axes at x = -4.5, 0, 4.5; y = 0.72*t - 4.6; frame centre at y = -0.2, z = 0",
+        "staging": "Tested still: three deep lit troughs under straight gold lines fill the frame. m = 1: real surface of 11a3 from the supplied code with N = 11 and sign +1, height scaled to match the others; there is no pit at t = 0, only low ground. m = 2 and 3: schematic walls, pits at the computed heights. Bright ivory bead over each pit, on the line: 6.363, 8.604, 10.036, 11.451; 3.899, 4.735, 6.189, 7.312; 2.320, 3.592, 4.623. Palette #05070b, #14202e, #2c4664, #6a9bcc. Beads light from near to far. Tag: 'm = 2, 3: walls schematic, pits computed'."
+      },
+      "caption_text": "Three functions, three canyons. The pits stand at computed heights.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 5.2
+    },
+    {
+      "beat": 7,
+      "act_number": 11,
+      "verb": "ORBIT",
+      "target": "The three gold lines and their labels",
+      "params": {
+        "zoom": 0.78,
+        "phi": 50,
+        "theta": "from -90 at rate 0.06 rad/s toward -78",
+        "run_time": 3.6,
+        "position": "labels at the near ends of the lines",
+        "staging": "Three small gold labels light one after another: a01_critical_line, a11_line_m2, a11_line_m3. Treat the three labels as one text block."
+      },
+      "caption_text": "The lines: one, three halves, two. Spacing not to scale.",
+      "formula_id": "a11_line_m2",
+      "part_index": 2,
+      "seconds": 3.6
+    },
+    {
+      "beat": 8,
+      "act_number": 11,
+      "verb": "BEAT",
+      "target": "The far ends of the canyons in haze",
+      "params": {
+        "zoom": 0.78,
+        "phi": 50,
+        "theta": "drift continues at 0.04 rad/s",
+        "run_time": 2.4,
+        "position": "frame centre moves 1 unit toward the far ends",
+        "staging": "Each canyon fades into haze at its own limit, t = 12, 8 and 5, so that the missing part does not look like ground without pits. The labels are gone."
+      },
+      "caption_text": "Each canyon ends in haze where our computation ends.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 9,
+      "act_number": 11,
+      "verb": "RETURN_2D",
+      "target": "Theorem 1.2, the part about zeros, over the three dimmed lines",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.2,
+        "position": "station centre, two rows with the break after part 4, total width 12 units, font size 46",
+        "staging": "The caption with 'The paper states' is on screen before the first word of the theorem. Only the last part is gold. The canyons stay below at 20 percent, seen from straight above as three gold lines."
+      },
+      "caption_text": "The paper states this for every curve and every step m.",
+      "formula_id": "a11_theorem_1_2",
+      "part_index": 5,
+      "seconds": 5.0
+    },
+    {
+      "beat": 10,
+      "act_number": 11,
+      "verb": "ZOOM_IN",
+      "target": "The line (m+1)/2",
+      "params": {
+        "zoom": 2.3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.1,
+        "position": "centre of part 9",
+        "staging": "Dim the rest. The three gold lines below brighten together."
+      },
+      "caption_text": "Every step of the tower has its own line.",
+      "formula_id": "a11_theorem_1_2",
+      "part_index": 9,
+      "seconds": 2.2
+    },
+    {
+      "beat": 11,
+      "act_number": 11,
+      "verb": "PULL_BACK",
+      "target": "The whole theorem over the three lines",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "position": "station centre",
+        "staging": "Rest pose. The three gold lines remain when the theorem fades; they are carried into act 12."
+      },
+      "caption_text": "Mirror symmetry, known before: Barnet-Lamb, Geraghty, Harris, Taylor; Newton-Thorne.",
+      "formula_id": "a11_theorem_1_2",
+      "part_index": 7,
+      "seconds": 3.4
+    },
+    {
+      "beat": 1,
+      "act_number": 12,
+      "verb": "HEADLINE",
+      "target": "What the paper states",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.7,
+        "position": "centre, font size 80",
+        "staging": "The three gold lines lie dim under the text."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 2,
+      "act_number": 12,
+      "verb": "SHOW",
+      "target": "Theorem 1.1",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.2,
+        "position": "station centre, two rows with the break after part 3, font size 54",
+        "staging": "Ivory, and only 'real part 1' in gold. The caption is on screen before the first word. No flourish."
+      },
+      "caption_text": "The paper states: every pit of every such curve is on the line.",
+      "formula_id": "a12_theorem_1_1",
+      "part_index": 5,
+      "seconds": 4.8
+    },
+    {
+      "beat": 3,
+      "act_number": 12,
+      "verb": "ZOOM_IN",
+      "target": "The words 'real part 1'",
+      "params": {
+        "zoom": 2.2,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.1,
+        "position": "centre of part 7",
+        "staging": "Dim the rest. The first of the three gold lines brightens."
+      },
+      "caption_text": "Real part one: the gold line.",
+      "formula_id": "a12_theorem_1_1",
+      "part_index": 7,
+      "seconds": 2.2
+    },
+    {
+      "beat": 4,
+      "act_number": 12,
+      "verb": "PULL_BACK",
+      "target": "The whole theorem",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.1,
+        "position": "station centre",
+        "staging": "This sentence is said once in the film. Draw no zeta landscape."
+      },
+      "caption_text": "This is not the classical Riemann hypothesis for zeta(s).",
+      "formula_id": "a12_theorem_1_1",
+      "part_index": 4,
+      "seconds": 2.8
+    },
+    {
+      "beat": 5,
+      "act_number": 12,
+      "verb": "BEAT",
+      "target": "The theorem, unchanged",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": "station centre",
+        "staging": "Only the caption changes. The theorem fades in the last half second."
+      },
+      "caption_text": "The order of a possible zero at s = 1 stays open.",
+      "formula_id": "a12_theorem_1_1",
+      "part_index": 4,
+      "seconds": 2.4
+    },
+    {
+      "beat": 6,
+      "act_number": 12,
+      "verb": "TILT_3D",
+      "target": "The three canyons again; a cool outline draws itself around the first one only",
+      "params": {
+        "zoom": 0.8,
+        "phi": 50,
+        "theta": -90,
+        "run_time": 2.8,
+        "position": "same layout as act 11 beat 6; small labels m = 1, 2, 3 at the mouths",
+        "staging": "The outline is a thin gray-white tube around the footprint of the first canyon. Do not use gold, coral, blue or olive for it. Rebuild the canyons at lower resolution if the act gets heavy."
+      },
+      "caption_text": "The repository says: Lean, a proof checker, checks the case m = 1.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 7,
+      "act_number": 12,
+      "verb": "SHOW",
+      "target": "The repository's own sentence, word for word",
+      "params": {
+        "zoom": 0.8,
+        "phi": 50,
+        "theta": "-90, drifting at 0.03 rad/s",
+        "run_time": 0.8,
+        "position": "lower third in quotation marks, with 'openai/math' in small gray above it",
+        "staging": "The second and third canyons stay without an outline and dim slightly. The outline of the first one remains, so both facts are visible together."
+      },
+      "caption_text": "'The third paper's extension to higher symmetric powers is not part of this formalization.'",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.4
+    },
+    {
+      "beat": 8,
+      "act_number": 12,
+      "verb": "BEAT",
+      "target": "The three canyons",
+      "params": {
+        "zoom": 0.8,
+        "phi": 50,
+        "theta": "drift at 0.03 rad/s",
+        "run_time": 2.0,
+        "position": "same",
+        "staging": "Plain sentence, plain light."
+      },
+      "caption_text": "We did not run the Lean files ourselves.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.0
+    },
+    {
+      "beat": 9,
+      "act_number": 12,
+      "verb": "SHOW",
+      "target": "First closing plate, a stone slab at the mouth of the canyons",
+      "params": {
+        "zoom": 0.85,
+        "phi": 50,
+        "theta": -90,
+        "run_time": 1.0,
+        "position": "slab with real thickness at y = -4.6, lit from the left; its text on one fixed-in-frame dark plate over it, font size at least 36",
+        "staging": "Text, five short rows: 'Preprint' / 'The Riemann hypothesis for elliptic curves over Q and their symmetric powers' (two rows) / 'Author line: OpenAI. December 19, 2026' / 'openai/math, family 386'. The canyons stay visible above it. No stamp, no trophy."
+      },
+      "caption_text": "Not refereed, as far as we know.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.4
+    },
+    {
+      "beat": 10,
+      "act_number": 12,
+      "verb": "TRANSFORM",
+      "target": "The slab turns to its second panel",
+      "params": {
+        "zoom": 0.85,
+        "phi": 50,
+        "theta": -90,
+        "run_time": 0.9,
+        "position": "same slab",
+        "staging": "The slab turns once around its long axis. Text, two rows, larger: 'The numbers for 37a1 and 11a3 were computed for this film.' / 'A few curves illustrate. They do not test the statement.' The slab then sinks into the haze."
+      },
+      "caption_text": "This film proves nothing.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 11,
+      "act_number": 12,
+      "verb": "ORBIT",
+      "target": "The last climb over the three canyons under the stars",
+      "params": {
+        "zoom": "0.8 to 0.66",
+        "phi": "50 to 30",
+        "theta": "from -90 at rate 0.05 rad/s",
+        "run_time": 4.2,
+        "position": "frame centre at y = -0.2, rising slowly",
+        "staging": "No plate, no labels, no outline. The walls darken until the pits are eleven points of light on three straight gold lines. Calm light, no gesture of victory."
+      },
+      "caption_text": "A pit off the line would be errors that refuse to cancel.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.2
+    },
+    {
+      "beat": 12,
+      "act_number": 12,
+      "verb": "RETURN_2D",
+      "target": "Three gold lines, then darkness",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "position": "station centre",
+        "staging": "The points of light go out first, then the stars, and the three gold lines last."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.6
+    }
+  ],
+  "camera_score": "The film breathes in twelve phrases, and every phrase begins and ends in the same still place: straight above, zoom 1. It runs 472 seconds: 433.6 seconds of shots plus 3.2 seconds in each act for the flight and the clear-out. Act 1 opens legato: one low glide past the hanging funnels, a long bank and climb, and a sudden stillness when the pits fall into one row. Act 2 is staccato, a count on the fingers at an even beat, and it opens out only once, for the torus and the colonnade of errors. Act 3 gathers pace with the rain of beads and then circles the hill more and more slowly until the doubt is spoken. Act 4 is one steady crescendo of construction. Act 5 is the first great swell: the camera travels with the tent, looks up at the cliff, drops to the thread at its foot, and stops where the numbers stop. Act 6 pulls tight, with one horn that opens and one level flight across the bridge formula from the finite side to the infinite side. Act 7 swoops along the diagonal, flare by flare, and then goes round the bowl with weight. Act 8 is deliberately uneasy: things fold, slide and turn, and the phrase ends on a ceiling with nothing below it. Then everything slows down. Act 9 has the slowest and deepest move of the film, 3.8 seconds of falling into a single plus-minus sign and a full hold; from there the orbit gets slower at each step, 0.06, 0.04, 0.03, 0.02 radians per second, until the thread is held and the camera almost stops breathing. Act 10 releases that breath in one wide return to the very pose of the opening, and it must feel like recognition, not surprise. Act 11 opens step by step, two rays, three, four, and then flies out over three canyons at an even speed. Act 12 is plain: level shots, long holds for the status lines, no acceleration at all, and one last slow climb in which the walls go dark, the pits become points of light, and the three gold lines are the last thing to leave. Three rules hold throughout: during a set piece the camera is never quite still; a formula is read only from straight above or from one card at the top; and after each dive into a term the viewer is always brought back to see the whole."
+}

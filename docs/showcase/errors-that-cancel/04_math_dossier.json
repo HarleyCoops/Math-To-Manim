@@ -1,0 +1,2258 @@
+{
+  "formulas": [
+    {
+      "id": "a01_critical_line",
+      "act_number": 1,
+      "latex_parts": [
+        "\\Re s",
+        "=",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The east-west position in this landscape.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Every pit in view stands at position one.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the only formula of the cold open. It is a small gold label that burns in together with the line, after the eye has already found the canyon. The ground is the plane of complex numbers s: Re s runs across the canyon and Im s runs along the flight. The pits of 37a1 lie at s = 1 + i t with t = 0, 5.003, 6.870, 8.014, 9.933, 10.775 and at the mirror heights -t. The same three-part object returns in acts 4, 10, 11 and 12, so build it once and reuse it.",
+      "common_misreading": "A newcomer thinks the line was drawn first and the pits were placed on it. The pits are computed and the line is drawn afterward. A second misreading is that the picture shows all zeros. It shows only a finite piece, so say 'every pit in view'."
+    },
+    {
+      "id": "a02_curve",
+      "act_number": 2,
+      "latex_parts": [
+        "y^2+y",
+        "=",
+        "x^3-x"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A pair of numbers fits this equation, or it does not.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The equation is short, but it carries the whole landscape.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the curve 37a1, conductor N = 37. Over the real numbers it has two pieces, an oval and an open branch. To draw it, solve for y: y = (-1 \u00b1 sqrt(4x^3 - 4x + 1)) / 2, wherever the root is real. The curve was chosen for this film and is not taken from the paper.",
+      "common_misreading": "The name 'elliptic curve' suggests an ellipse. This is a cubic curve, and its oval is not an ellipse."
+    },
+    {
+      "id": "a02_curve_mod_5",
+      "act_number": 2,
+      "latex_parts": [
+        "y^2+y",
+        "\\equiv",
+        "x^3-x",
+        "\\pmod{5}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "Now both sides only need the same remainder.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Only the remainders after division by five are used.",
+          "identity": "structure",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Transform it from a02_curve: the equals sign becomes a congruence and (mod 5) arrives. The solutions with x and y in 0..4 were computed: (0,0), (0,4), (1,0), (1,4), (2,2), (4,0), (4,4). That is 7 dots, and the point at infinity makes 8. For p = 29 the grid carries 23 dots, and the point at infinity makes 24.",
+      "common_misreading": "The dots are not samples of the smooth curve. They are the solutions of the same equation in a different, finite number system, so they need not lie near the tube."
+    },
+    {
+      "id": "a02_error_definition",
+      "act_number": 2,
+      "latex_parts": [
+        "a_p",
+        "=",
+        "p+1",
+        "-",
+        "\\#E(\\mathbb{F}_p)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The error of the prime p: how far the count misses.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The expected number of points: p plus one.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The real number of points, with one point at infinity.",
+          "identity": "structure",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "For a typical x, the equation in y has two solutions or none, which is one on average. That gives about p points, and the point at infinity makes p + 1. The error is the expected count minus the real count. Write p + 1 with the empty rings, #E(F_p) with the counter, and a_p last. This is the paper's own definition at a good prime.",
+      "common_misreading": "The sign surprises people: MORE points than expected gives a NEGATIVE error. Also, 'error' does not mean that someone made a mistake. It is the exact difference between a simple estimate and the true count."
+    },
+    {
+      "id": "a02_error_p5",
+      "act_number": 2,
+      "latex_parts": [
+        "a_5",
+        "=",
+        "5+1",
+        "-",
+        "8",
+        "=",
+        "-2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "Six rings: the number we expect.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Eight points: seven on the grid, one at infinity.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Two points too many, so the error is minus two.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the count that the viewer makes by hand. Eight beads try to fill six rings and two are left over. The scene file should compute 8 and -2 from the equation. The left-over beads turn blue, and blue means a negative error from here to the end of the film.",
+      "common_misreading": "People count only the seven visible dots and get -1. The point at infinity must blink when the counter goes from 7 to 8."
+    },
+    {
+      "id": "a02_error_p29",
+      "act_number": 2,
+      "latex_parts": [
+        "a_{29}",
+        "=",
+        "29+1",
+        "-",
+        "24",
+        "=",
+        "+6"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 4,
+          "plain_words": "Only twenty-four points this time.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Six places stay empty, so the error is plus six.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the second example, with the other sign. It is computed: 23 solutions on the 29 by 29 grid plus the point at infinity give 24 points against 30 expected. Coral now means a positive error. Reuse the layout of the p = 5 line with ReplacementTransform so that the viewer sees the same sentence with new numbers.",
+      "common_misreading": "The sign does not alternate or follow a simple rule. Two examples show only that both signs occur."
+    },
+    {
+      "id": "a02_hasse",
+      "act_number": 2,
+      "latex_parts": [
+        "|a_p|",
+        "\\le",
+        "2\\sqrt{p}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The size of the error, without its sign.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Hasse's wall: no error is ever larger than this.",
+          "identity": "structure",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is Hasse's theorem, a known result from the 1930s that the paper recalls. The two walls are the curves +2 sqrt(p) and -2 sqrt(p) over the axis of primes, computed in the file. For p = 11 the error is -5 and the wall is at 6.633. The bound controls each prime alone, and act 5 shows that this is not enough for the sum.",
+      "common_misreading": "People read it as 'the error is about 2 sqrt(p)'. It is a wall that no error passes, and most errors stay well inside it."
+    },
+    {
+      "id": "a03_error_is_angle",
+      "act_number": 3,
+      "latex_parts": [
+        "a_p",
+        "=",
+        "2\\sqrt{p}",
+        "\\cos",
+        "\\theta_p"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The error we counted.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The largest size that Hasse allows.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "A number from minus one to one: the sideways position.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The angle of this prime. It carries the whole error.",
+          "identity": "mass",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "By Hasse's bound, a_p / (2 sqrt(p)) lies between -1 and 1, so it is the cosine of exactly one angle between 0 and pi. If the half circle has radius 2 sqrt(p), the foot of the vertical beam stands exactly at a_p. If it has radius sqrt(p), the foot stands at a_p / 2. Use radius 2 sqrt(p), so that the length on screen is the error itself, and then rescale all circles to radius 1. Write the formula in three steps: a_p, then 2 sqrt(p), then cos theta_p.",
+      "common_misreading": "The angle is not an angle on the drawing of the elliptic curve. It is a way to write one number between two walls. A small angle means a large positive error, a right angle means zero error, and an angle near 180 degrees means a large negative error."
+    },
+    {
+      "id": "a03_theta_5",
+      "act_number": 3,
+      "latex_parts": [
+        "\\cos\\theta_5",
+        "=",
+        "\\frac{-2}{2\\sqrt{5}}",
+        ",\\quad",
+        "\\theta_5",
+        "\\approx",
+        "116.6^\\circ"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The error minus two, measured against its largest size.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Past the right angle, so this error is negative.",
+          "identity": "mass",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is an optional small label for the first bead. Computed: arccos(-1/sqrt(5)) = 116.565 degrees, shown as 116.6. For p = 29, arccos(6 / (2 sqrt(29))) = 56.145 degrees, shown as 56.1. The file must compute both from a_p. If time is short, show only the angle beside the bead.",
+      "common_misreading": "The sign \u2248 applies only to the rounded degrees. The cosine is exact."
+    },
+    {
+      "id": "a03_sato_tate",
+      "act_number": 3,
+      "latex_parts": [
+        "\\frac{2}{\\pi}",
+        "\\sin^2",
+        "\\theta"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This factor makes the total area equal to one.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Few angles near the ends, many in the middle.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The angle, from zero to a half turn.",
+          "identity": "mass",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the Sato-Tate law, known before this paper. To lay it over the 24 bars, multiply by the number of primes and by the bin width: 6056 * (2/pi) sin^2(theta) * (pi/24) = 504.67 sin^2(theta). The real bars reach 512 in the 13th bin and miss the curve a little in both directions. The first 12 bins hold 3018 primes. The last 12 hold 3038, of which 26 have error exactly zero, because theta = 90 degrees falls on the edge of the 13th bin. So there are 3018 positive errors, 3012 negative errors and 26 zero errors.",
+      "common_misreading": "The hill does not say that the errors cancel in short windows. It describes how often each angle occurs in the long run. Balance on average is much weaker than a bounded window sum, and this gap is the reason for the next acts."
+    },
+    {
+      "id": "a04_local_factor",
+      "act_number": 4,
+      "latex_parts": [
+        "1-a_pX+pX^2",
+        "=",
+        "(1-\\pi_pX)",
+        "(1-\\bar\\pi_pX)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "One prime becomes one small polynomial with its error inside.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The first arrow: length root p, at the angle theta.",
+          "identity": "mass",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Its mirror arrow, at the angle minus theta.",
+          "identity": "mass",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Multiply out the right side: pi_p + conj(pi_p) = a_p and pi_p * conj(pi_p) = p. Since |pi_p| = sqrt(p), the two numbers are sqrt(p) e^{i theta_p} and sqrt(p) e^{-i theta_p}. For p = 5 they are -1 + 2i and -1 - 2i: their sum is -2 = a_5 and their squared length is 5. The carried bead opens into exactly these two arrows. This identity holds at the good primes.",
+      "common_misreading": "Here pi_p is not the number 3.14159. It is a complex number that belongs to the prime p. A caption must say this if the symbol stays on screen."
+    },
+    {
+      "id": "a04_euler_product",
+      "act_number": 4,
+      "latex_parts": [
+        "L(E,s)",
+        "=",
+        "\\prod_{p\\,\\nmid N}",
+        "\\left(1-a_p\\,p^{-s}+p^{1-2s}\\right)^{-1}",
+        "\\prod_{p\\,\\mid N}",
+        "\\left(1-a_p\\,p^{-s}\\right)^{-1}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "One function, made from all the errors together.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Multiply over the primes, one link for each prime.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Each link contains one error.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "A few bad primes have shorter links. Here only 37.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Put X = p^{-s} in the local factor, invert, and multiply over all primes. This is the standard definition, equivalent to the paper's inverse Euler factors. The only bad prime of 37a1 is 37, with a_37 = -1. If the line is too wide, show parts 0 to 3 and give the bad primes to a caption: in that case write 'good primes shown'. The product converges for Re s > 3/2.",
+      "common_misreading": "The product does not converge at the canyon Re s = 1. The landscape there comes from the continued function, which exists through modularity. The assembly picture is therefore a schematic."
+    },
+    {
+      "id": "a04_completed",
+      "act_number": 4,
+      "latex_parts": [
+        "\\Lambda(E,s)",
+        "=",
+        "\\left(\\frac{\\sqrt N}{2\\pi}\\right)^s",
+        "\\Gamma(s)",
+        "L(E,s)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The completed function. Its size is the landscape.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "An extra factor that helps make the mirror exact.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "A second extra factor, the same for every curve.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "This part carries the errors.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the paper's definition, and it is shown exactly as in the source. N = 37 for our curve. The two gray factors have no zeros, and they turn the hidden symmetry of L into an exact one. The surface on screen is log(1 + 4 |Lambda| e^{pi |Im s| / 2}), where the supplied code uses Lambda up to a constant positive factor. It is a log scale with a growth factor removed.",
+      "common_misreading": "The height on screen is not |Lambda| itself. The logarithm changes the slopes, but it does not move a pit: the height is zero exactly where Lambda is zero."
+    },
+    {
+      "id": "a04_mirror",
+      "act_number": 4,
+      "latex_parts": [
+        "\\Lambda(E,s)",
+        "=",
+        "\\pm",
+        "\\Lambda(E,2-s)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The landscape on one side.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "One fixed sign for each curve. The size does not change.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The same landscape on the other side of the line.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is known through modularity (Wiles; Taylor-Wiles; Breuil-Conrad-Diamond-Taylor). The map s -> 2 - s is a half turn about the point s = 1. The coefficients of L are real, so there is also a reflection in the real axis. The two together give the left-right mirror at equal height: a zero at 1 + delta + i t has a partner at 1 - delta + i t. The sign is -1 for 37a1 and +1 for 11a3, and the sign -1 forces the pit at s = 1.",
+      "common_misreading": "The mirror does not put the zeros on the line. It only says that zeros off the line come in pairs. Also, this \u00b1 is one fixed sign for each curve and has nothing to do with the \u00b1 of act 9. Keep it gray here, so that the big zoom owns the bright one."
+    },
+    {
+      "id": "a04_log_derivative",
+      "act_number": 4,
+      "latex_parts": [
+        "-\\frac{L'}{L}(E,1+z)",
+        "=",
+        "\\sum_p\\sum_{j\\ge1}",
+        "\\frac{\\log p}{p^j}",
+        "a_{p,j}",
+        "e^{-zj\\log p}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This shoots up without limit wherever L has a zero.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Add over all primes and all their powers.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "A weight that shrinks for larger prime powers.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The error at the prime power.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "A steady fading along the axis log p.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Take the logarithm of the product, so that it becomes a sum, and then differentiate. The paper gives exactly this term: the p^j term of -L'/L(E,1+z) is (log p) a_{p,j} p^{-j} e^{-zj log p}. By Hasse's bound the sum converges absolutely for Re z > 1/2. A zero of L turns into a pole of L'/L, which is why every pit flips into a needle. Do not derive it on screen. The flip of the picture is enough.",
+      "common_misreading": "The needles are not new objects. Each one stands at the place of a pit. For the picture, plot the size of L'/L and cut it at a fixed height, and label the cut."
+    },
+    {
+      "id": "a05_power_error",
+      "act_number": 5,
+      "latex_parts": [
+        "a_{p,j}",
+        "=",
+        "p^{j/2}",
+        "b(p^j)",
+        ",\\quad",
+        "b(p^j)",
+        "=",
+        "2\\cos(j\\theta_p)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The error for the prime power p to the j.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Its natural size.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 7,
+          "plain_words": "The same angle, taken j times.",
+          "identity": "mass",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "At a good prime a_{p,j} = pi_p^j + conj(pi_p)^j = 1 + p^j - #E(F_{p^j}), the counting error over the field with p^j elements. For j = 1 it is a_p. For p = 5 and j = 2: a_{5,2} = a_5^2 - 2*5 = -6. At the bad prime 37, b(37^j) = (a_37 / sqrt(37))^j instead. This line is optional on screen. If it is shown, add 'good primes' in the caption.",
+      "common_misreading": "a_{p,j} is not the j-th power of a_p. For p = 5 the square of the error is 4, but a_{5,2} is -6. The angle is multiplied; the error is not simply raised to a power."
+    },
+    {
+      "id": "a05_window_sum",
+      "act_number": 5,
+      "latex_parts": [
+        "S_h(d)",
+        "=",
+        "\\sum_p\\sum_{j\\ge1}",
+        "\\frac{\\log p}{p^j}",
+        "a_{p,j}",
+        "(h-|d-j\\log p|)_+",
+        "=",
+        "O_{E,h}(1)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The total of the errors inside the window at d.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Visit every prime and every power of a prime.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Each error gets a small weight.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The errors: some up, some down.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The tent: full weight in the middle, nothing outside.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 7,
+          "plain_words": "The paper states: this sum stays bounded.",
+          "identity": "structure",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is formula (1.2) of the paper. Write it in the order of the picture: part 4 with the posts, part 3 with their heights, part 5 with the tent, part 2 with the gliding motion, part 0 with the total. Parts 6 and 7 arrive alone, at the end, with the words 'the paper states'. Here x_+ means max(x, 0), so the tent has height h at its centre and is zero for |d - j log p| >= h. For this film h = 0.3. At d = 10.5 the window covers the prime powers between e^{10.2} = 26903 and e^{10.8} = 49021, and 2098 of them have positive weight.",
+      "common_misreading": "O(1) does not mean zero or 'small'. It means that one fixed number bounds the sum for every d. The bound may depend on the curve E and on h, but not on d. Also, the real curve is not centred at zero: for 37a1 it wriggles around -h^2 = -0.09, because of the pit at s = 1."
+    },
+    {
+      "id": "a05_envelope",
+      "act_number": 5,
+      "latex_parts": [
+        "2h^2",
+        "e^{d/2}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A constant that depends only on the window.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Without cancellation, the sum would grow like this.",
+          "identity": "structure",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Replace every a_{p,j} by Hasse's largest size 2 sqrt(p^j). By the prime number theorem the sum becomes about the integral of 2 e^{t/2} (h - |d - t|)_+ dt, which is close to 2 h^2 e^{d/2}, because the area of the tent is h^2. At d = 10.5 this gives 34.30, and the exact sum over primes is 34.39. It is a gray label on the climbing curve. Plot the curve itself from the prime sum and use the smooth law only as a label.",
+      "common_misreading": "The gray cliff is not a prediction for the real sum. It is what Hasse's bound allows when no error may cancel another. The real errors never all take their largest size with the same sign."
+    },
+    {
+      "id": "a06_stray_position",
+      "act_number": 6,
+      "latex_parts": [
+        "\\Re\\rho",
+        "=",
+        "1+\\delta"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The position of a zero, called rho.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "A hypothetical pit, moved a little to the right.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is a label for the pit that is pulled off the gold line. Give it a ValueTracker for delta and show the tag 'hypothetical, not a zero of 37a1' all the time. Keep '1' gold and draw '+ delta' in ivory if the parts are split further.",
+      "common_misreading": "The viewer may think that such a zero was found. It is a thought experiment about a pit that the paper excludes."
+    },
+    {
+      "id": "a06_growth",
+      "act_number": 6,
+      "latex_parts": [
+        "e^{\\delta d}",
+        "\\cos(td)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The growth: it is steady only when delta is zero.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The wave: the height of the pit sets its rhythm.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "By (1.3), a zero at 1 + rho' with rho' = delta + i t, together with its conjugate, puts the term -2 Re[(2 sinh(h rho'/2) / rho')^2 e^{rho' d}] into S_h(d). Up to a constant size and a small shift of phase this is the wave e^{delta d} cos(td). For delta = 0, t = 5.003 and h = 0.3 the size is 0.149 for ever. We checked the exact version for 37a1: the constant -h^2, the five waves from the pits at 5.003 to 10.775 and a tiny decaying term give -0.547 at d = 6.38, where the real sum is -0.613. With all 56 pits below height 60 they give -0.610. So the flat curve really is the pits' steady waves added together. Draw the true wave from the exact expression. At d = 10 the growth factor is 2.72 for delta = 0.1 and 12.18 for delta = 0.25.",
+      "common_misreading": "People expect a pit off the line to break the curve at one point. The effect is slow growth without end: near the start the two waves look almost alike. The simple label leaves out a constant and a phase shift, so call it 'the shape of the wave'."
+    },
+    {
+      "id": "a06_bridge",
+      "act_number": 6,
+      "latex_parts": [
+        "\\int_0^\\infty",
+        "S_h(x)",
+        "e^{-zx}dx",
+        "=",
+        "-",
+        "\\left(\\frac{2\\sinh(hz/2)}{z}\\right)^2",
+        "\\frac{L'}{L}(E,1+z)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Add up the whole area, from the start to infinity.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Our flat curve, the window sum.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "A fading curtain. Under it, a bounded curve has finite area.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The shape of the tent. It cannot hide a needle here.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "A needle here would mean a zero of L.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is formula (1.3) of the paper. Integrate S_h term by term where everything converges, Re z > 1/2. Each prime power gives the transform of a tent, (2 sinh(hz/2) / z)^2, times e^{-zj log p}, and the sum of these is -L'/L(E,1+z). If S_h is bounded, the left side is finite and smooth for every z with Re z > 0. The zeros of the sinh factor lie on the imaginary axis, so for Re z > 0 it cannot cancel a pole. Therefore L has no zero with real part greater than 1. Zoom only into parts 1 and 6.",
+      "common_misreading": "z is not s: here s = 1 + z, so 'Re z > 0' means 'to the right of the line'. And a bounded sum does not mean that L has no zeros at all. It excludes only the zeros on the right, and the mirror then excludes those on the left."
+    },
+    {
+      "id": "a07_crossing",
+      "act_number": 7,
+      "latex_parts": [
+        "\\Gamma_0\\cdot\\Gamma_j",
+        "=",
+        "\\#C(\\mathbb{F}_{p^j})"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "How many times the diagonal and the Frobenius graph cross.",
+          "identity": "mass",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "How many points there are to count.",
+          "identity": "structure",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Gamma_i is the graph (F^i y, y) on the square of the curve C, which is E over F_p, and Gamma_0 is the diagonal. A point lies on both Gamma_0 and Gamma_j exactly when F^j y = y, which means that y is defined over F_{p^j}. Every crossing counts once, because the derivative of Frobenius is zero. This is known mathematics for j > 0 (Weil). The computed picture for 37a1 and p = 5: 32 points over F_25, 24 of them in 12 swapped pairs, and 8 fixed.",
+      "common_misreading": "The dot between the two graphs is not a product of numbers. It is an intersection number, a count of crossings. Also, the crossings on screen are points of a finite grid, not of two smooth curves."
+    },
+    {
+      "id": "a07_crossing_p5",
+      "act_number": 7,
+      "latex_parts": [
+        "\\Gamma_0\\cdot\\Gamma_1",
+        "=",
+        "\\#C(\\mathbb{F}_5)",
+        "=",
+        "8"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The diagonal meets the graph of one Frobenius step.",
+          "identity": "mass",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Eight crossings: the eight points we counted by hand.",
+          "identity": "structure",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the worked case that ties act 7 to act 2. All 32 points of E over F_25 = F_5[r], r^2 = 2, were listed by program, and raising the coordinates to the 5th power fixes exactly 8 of them. The scene file can repeat the calculation in a few lines and take the positions of the beads from it. Prefer this line over the general one if only one can stay on the floor.",
+      "common_misreading": "The number 8 includes the point at infinity, which also stays fixed. If the 32 labels show only pairs (x, y), one bead must be marked as the point at infinity."
+    },
+    {
+      "id": "a07_count_f25",
+      "act_number": 7,
+      "latex_parts": [
+        "\\#E(\\mathbb{F}_{25})",
+        "=",
+        "25+1-(-6)",
+        "=",
+        "32"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The error for the prime power 25 is minus six.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Thirty-two beads stand on the ring.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is optional and explains where the 32 beads come from. a_{5,2} = a_5^2 - 2*5 = 4 - 10 = -6, so the count is 25 + 1 + 6 = 32. The direct list over F_25 also gives 32. A caption such as 'the same curve over a field with 25 elements' can replace the formula.",
+      "common_misreading": "F_25 is not arithmetic modulo 25. It is a larger number system that contains the remainders modulo 5."
+    },
+    {
+      "id": "a07_positivity",
+      "act_number": 7,
+      "latex_parts": [
+        "-\\tfrac12(D^\\circ)^2",
+        "=",
+        "\\left|\\sum_i n_i\\pi_p^i\\right|^2",
+        "\\ge 0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A number read from crossings of graphs.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "It equals a squared length, built from the prime's arrows.",
+          "identity": "mass",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "A squared length can never be negative.",
+          "identity": "structure",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Take a sum of graphs D = sum n_i Gamma_i and remove its two fiber directions: D\u00b0 = D - mu V - nu H. The Hodge index theorem says that the self-intersection of D\u00b0 is never positive, so -(D\u00b0)^2 / 2 is never negative. For powers of Frobenius on an elliptic curve the value is exactly |sum n_i pi_p^i|^2. This is known mathematics (Hasse, Weil, Hodge index), so the caption does not need 'the paper states'.",
+      "common_misreading": "The minus sign looks as if something negative were called positive. The square here is a self-intersection number and not the square of a real number: it can be negative, and for D\u00b0 it is never positive."
+    },
+    {
+      "id": "a07_bowl_general",
+      "act_number": 7,
+      "latex_parts": [
+        "n_0^2",
+        "+",
+        "a_p",
+        "n_0n_1",
+        "+",
+        "p\\,n_1^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The error is the tilt of the bowl.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The prime makes this direction steeper.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the case D = n_0 Gamma_0 + n_1 Gamma_1 of the law above: |n_0 + n_1 pi_p|^2 = n_0^2 + a_p n_0 n_1 + p n_1^2, because pi_p + conj(pi_p) = a_p and |pi_p|^2 = p. The form stays non-negative for all real n_0, n_1 exactly when a_p^2 <= 4p, which is Hasse's bound |a_p| <= 2 sqrt(p). Use it for the hypothetical slider: at p = 5 the bowl first touches the floor along a line when the tilt reaches 2 sqrt(5) = 4.472, and beyond that it breaks through.",
+      "common_misreading": "The slider does not change the real curve. For the true curve the error is fixed at -2. Only the 'hypothetical' bowl moves."
+    },
+    {
+      "id": "a07_bowl_p5",
+      "act_number": 7,
+      "latex_parts": [
+        "n_0^2",
+        "-2",
+        "n_0n_1",
+        "+",
+        "5n_1^2",
+        "\\ge 0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "Here the tilt is minus two, the error of five.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The bowl never goes below the floor.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the surface to draw for p = 5. The identity with |n_0 + n_1(-1 + 2i)|^2 was checked for all integers from -5 to 5. The two principal curvatures are positive (the eigenvalues of the matrix are 0.764 and 5.236), so the bowl is clearly longer in one direction. Scale the height for the camera and say so if a scale is shown.",
+      "common_misreading": "The bowl is not the landscape of the first act. Its lowest point is the trivial choice n_0 = n_1 = 0 and not a zero of the L-function."
+    },
+    {
+      "id": "a08_missing_square",
+      "act_number": 8,
+      "latex_parts": [
+        "\\operatorname{Spec}\\mathbb{Z}",
+        "\\times",
+        "\\operatorname{Spec}\\mathbb{Z}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "All prime numbers, seen as the points of one curve.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Nobody has this product as a surface.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The second copy. The paper works without it.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Label the dashed, empty outline with this, in gray and between quotation marks if the layout allows. The paper calls the square putative and writes the product over F_1, a base that is only an idea. It builds the data that projection to one factor would give: evaluation maps, a kernel and its degree. The first copy stays lit and the second one fades out when the square folds down.",
+      "common_misreading": "The ordinary product of Spec Z with itself exists in algebra, but it is only Spec Z again and not a surface. What is missing is a two-dimensional square like C x C. The caption should say 'nobody has this square', not 'this product is forbidden'."
+    },
+    {
+      "id": "a08_overlap",
+      "act_number": 8,
+      "latex_parts": [
+        "\\bigl|I\\cap(J-j\\log p)\\bigr|",
+        "=",
+        "(h-|d-j\\log p|)_+"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The length on which two bands meet after a shift.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "It is exactly the tent from the sliding window.",
+          "identity": "structure",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The bands are I = (0, h) and J = (d, d + h). Shift J back by j log p and measure the overlap with I: two intervals of length h whose starting points differ by |d - j log p| share exactly the length (h - |d - j log p|)_+. This is elementary and can be shown in full. It explains why the window of act 5 has the shape of a tent.",
+      "common_misreading": "The bands do not touch each other: they are disjoint and far apart. They are compared only after a shift by the logarithm of a prime power."
+    },
+    {
+      "id": "a08_phase",
+      "act_number": 8,
+      "latex_parts": [
+        "(t,\\gamma)",
+        "\\;\\longleftrightarrow\\;",
+        "(t+j\\log p,",
+        "\\gamma h_p^j",
+        ")",
+        ",\\quad",
+        "2\\Re(h_p^j)",
+        "=",
+        "b(p^j)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A place on the first band, with a direction.",
+          "identity": "mass",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The matching place: shifted by the logarithm of a prime power.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The direction arrives turned by the phase of the prime.",
+          "identity": "mass",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Two times the real part of this turn.",
+          "identity": "mass",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "It is the error of the prime power, scaled.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is (1.4) of the paper. The two-way arrow stands for the paper's words 'the relation pairs the parameters (t, gamma) and (t + j log p, gamma h_p^j)'. At a good prime b(p^j) = 2 cos(j theta_p), so the real part of h_p^j is cos(j theta_p): the turn has the same angle as the bead on the half circle, taken j times. The paper stresses that the rotation for p^j is the j-th power of one and the same rotation h_p. Attribute it with 'the paper states' or 'in the paper'.",
+      "common_misreading": "gamma is not a point of a plain circle. In the paper it is a unit quaternion, a direction in a four-dimensional space, and only the trace of h_p is fixed. The flat olive arrow on screen is a schematic."
+    },
+    {
+      "id": "a08_energy",
+      "act_number": 8,
+      "latex_parts": [
+        "E(P,w-\\mu)",
+        "=",
+        "-d(K_w(P))",
+        "-",
+        "(w-\\mu)\\nu",
+        "\\ge 0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The energy: the paper's stand-in for the bowl.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The cost of imposing all the conditions together.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The lowest cost that is allowed.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The paper states: this energy is never negative.",
+          "identity": "structure",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is (1.5), the paper's analogue of the Hodge index inequality of act 7. P is a profile, a list of conditions with their thickness; mu is its mass and nu its comass. K_w(P) is the kernel, what remains after the conditions are imposed on a space of width w, and -d(K_w(P)) is the cost. Put it on the card above the lower plate. Only the words 'cost' and 'never too low' must reach a newcomer.",
+      "common_misreading": "E(P, w - mu) is not the elliptic curve E. The paper uses the same letter for the energy. Say 'energy' in the caption while this card is visible, or show only the parts after the equals sign."
+    },
+    {
+      "id": "a08_cost_sandwich",
+      "act_number": 8,
+      "latex_parts": [
+        "(w-\\mu)\\nu",
+        "\\le",
+        "-d(K_w(P))",
+        "\\le",
+        "w\\nu",
+        "+",
+        "\\sum_I\\xi(P_I)",
+        "-",
+        "\\mathcal R(P)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The lower plate: the cost cannot go below this.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The cost of all conditions, held between two plates.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The extra cost of each band on its own.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The saving: shared conditions are paid only once.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the paper's comparison of its global bound (left) with its local bound (right), and it is optional on screen. Compare the two outer ends: (w - mu) nu = w nu - mu nu, so the term w nu stands on both sides and cancels. What remains is (1.6). For the animation, open the left term into w nu - mu nu, strike out both copies of w nu, and move R(P) to the left.",
+      "common_misreading": "The right inequality is only an inequality. On the square of an elliptic curve the same step gives an equality, but over Q the paper states only a lower bound for the saving, and it says that this is enough."
+    },
+    {
+      "id": "a08_saving",
+      "act_number": 8,
+      "latex_parts": [
+        "\\mathcal R(P)",
+        "-",
+        "\\mu\\nu",
+        "\\le",
+        "\\sum_I\\xi(P_I)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The saving from all matching conditions. The errors are inside.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "A main term that must be subtracted.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The bound works in one direction only.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The ceiling: a separate cost for each band.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is (1.6) and the last formula of the act. R(P) adds, over all prime powers, the overlaps of the profile with its shifted and turned copy, so the phases h_p^j and with them the errors are inside it. The paper states the inequality for every regular profile P. Only a ceiling stands on screen at the end, and the missing floor is the cliffhanger.",
+      "common_misreading": "The viewer may think the errors are now bounded. They are bounded from one side only. A sum with a ceiling and no floor can still run away downward."
+    },
+    {
+      "id": "a09_two_profiles",
+      "act_number": 9,
+      "latex_parts": [
+        "e^{t/2}",
+        "P_\\pm(t,\\gamma)",
+        "=",
+        "1_I(t)",
+        "(2+u(\\gamma))",
+        "+",
+        "1_J(t)",
+        "(2",
+        "\\pm",
+        "v(\\gamma))"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "Two sets of conditions that differ in one sign.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The first band. It is the same in both.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "A fixed height with a gentle wave. It never changes.",
+          "identity": "mass",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The second band, far away from the first.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "One small mark: plus or minus.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 9,
+          "plain_words": "Flip the sign, and hills become valleys.",
+          "identity": "mass",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the heart of the film, shown exactly as in the source. Part index 8 is the target of THE BIG ZOOM. It is a separate part, so zoom to its own center and dim every other part, including the \u00b1 inside part 1. 1_I and 1_J are 1 on the band and 0 outside it. u and v are real polynomial functions of the phase with mean zero and absolute value at most one. For the relief draw P itself: height e^{-t/2}(2 + u) over I and e^{-t/2}(2 \u00b1 v) over J, with u = v = cos(phi) as a slice. The bracket then runs from 1 to 3, so the relief never touches the floor. If the damping e^{-t/2} makes band J too low to see, plot e^{t/2}P and say 'scaled height'.",
+      "common_misreading": "People think the minus profile is the negative of the plus profile. Both are positive everywhere. Only the wave on the second band is reversed, and the first band is identical in both. This \u00b1 is also not the fixed sign of the mirror equation in act 4."
+    },
+    {
+      "id": "a09_plus",
+      "act_number": 9,
+      "latex_parts": [
+        "A",
+        "+",
+        "B",
+        "\\le",
+        "C"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A part without errors. The paper bounds it separately.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The plus sign: this stops the rise.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The errors, added with their weights.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "One fixed bound, wherever the two bands stand.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Put P_+ into (1.6). The terms linear in u and v vanish because their mean is zero. The constant terms together with -mu nu give A, and the product of the two waves gives B, a correlation of u on I with v on J through the prime powers. C bounds the right side. The paper states that A and C are bounded independently of the separation of the bands. Say 'the paper states' when the line appears.",
+      "common_misreading": "A, B and C are not constants that someone chose. A and B change with the separation d. The point is that A and C stay within fixed limits, so B must do so as well."
+    },
+    {
+      "id": "a09_minus",
+      "act_number": 9,
+      "latex_parts": [
+        "A",
+        "-",
+        "B",
+        "\\le",
+        "C"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The same A as before.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The minus sign: this stops the fall.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The same errors, now counted the other way.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The same bound C.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Put P_- into the same inequality. Reversing v changes the sign of B and nothing else: A, the bands and the bound C stay the same. Set this line directly under the first one, with A, B and C aligned, so that the eye sees that a single mark is different. Leave a breath between the two lines, while the thread can still fall.",
+      "common_misreading": "This is not a second, independent theorem. It is the same inequality for a second allowed profile. It is also not the first line multiplied by -1, because that would turn the inequality around."
+    },
+    {
+      "id": "a09_trap",
+      "act_number": 9,
+      "latex_parts": [
+        "|B|",
+        "\\le",
+        "C",
+        "-",
+        "A"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The size of the error sum, up or down.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The ceiling that both signs share.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The part that the paper bounds separately.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The first line gives B <= C - A. The second gives -B <= C - A. Together they say -(C - A) <= B <= C - A, which is |B| <= C - A. This step is elementary and complete, and the film may show it in its own voice. That the two inequalities hold is what the paper states. The bound is uniform in d because A is bounded below and C is bounded above independently of d.",
+      "common_misreading": "The errors are trapped, but they are not zero: B keeps moving inside a band of fixed width. The width C - A is not known to be small. It only does not grow."
+    },
+    {
+      "id": "a09_trap_open",
+      "act_number": 9,
+      "latex_parts": [
+        "-(C-A)",
+        "\\le",
+        "B",
+        "\\le",
+        "C-A"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The floor, given by the minus sign.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The errors are held between floor and ceiling.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The ceiling, given by the plus sign.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is an optional middle step between the two lines and |B| <= C - A. It matches the picture word for word: a floor, a thread and a ceiling. Use it as labels on the two reliefs if a full extra formula would crowd the act.",
+      "common_misreading": "The floor and the ceiling are at equal distances from zero because the same C and A occur in both lines. This is not an extra assumption."
+    },
+    {
+      "id": "a10_four_coordinates",
+      "act_number": 10,
+      "latex_parts": [
+        "\\langle\\gamma,\\gamma h_p^j\\rangle",
+        "=",
+        "\\Re(h_p^j)",
+        "=",
+        "\\tfrac12",
+        "b(p^j)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Compare a direction with its turned copy, in four coordinates.",
+          "identity": "mass",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Only the turn itself is left.",
+          "identity": "mass",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "And that is the error, scaled.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The paper applies the bound four times, with u = v equal to each of the four real coordinates of gamma, and adds the results. The sum of the products is the inner product of gamma with gamma h_p^j. Since gamma has length one, it equals the real part of h_p^j, which is half of b(p^j). This line is for specialists and optional: the four strands twisting into one cord carry the idea.",
+      "common_misreading": "The four strands are not four different curves or primes. They are four coordinates of the same phase."
+    },
+    {
+      "id": "a10_cord",
+      "act_number": 10,
+      "latex_parts": [
+        "B_1+B_2+B_3+B_4",
+        "=",
+        "\\tfrac12",
+        "S_h(d)",
+        "+",
+        "O_{E,h}(1)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Four trapped threads, one for each coordinate.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The window sum we followed along log p.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "A bounded rest from finitely many primes.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is a compact way to write the paper's sketch; the line is not a numbered formula of the paper. Each match has weight (log p) p^{-j/2} and overlap length (h - |d - j log p|)_+. By the inner product the four coordinates add up to b(p^j)/2. Hence the total is half of S_h(d), except for finitely many primes that are left out and put back at a bounded cost. Each B_i is bounded, so S_h(d) is bounded. The names B_1 to B_4 are ours.",
+      "common_misreading": "Do not show B = S_h(d). One thread is one coordinate only, and the factor one half and the bounded rest are real."
+    },
+    {
+      "id": "a10_chain",
+      "act_number": 10,
+      "latex_parts": [
+        "S_h(d)=O_{E,h}(1)",
+        "\\;\\Longrightarrow\\;",
+        "\\Re\\rho\\le 1",
+        "\\;\\Longrightarrow\\;",
+        "\\Re\\rho=1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The paper states: the sum stays bounded.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "So there is no pit on the right.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "By the mirror, there is none on the left.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the whole film in one line, read together with the three captions. Here rho is any zero of the completed function Lambda(E,s). The first arrow is (1.3): a bounded S_h leaves no pole with Re z > 0. The second arrow is the functional equation: a zero with real part less than 1 would have a partner with real part greater than 1. Write each part only when the picture has answered the one before.",
+      "common_misreading": "The arrows are reliable known steps, but the start of the chain is what the preprint states. The conclusion is exactly as strong as that first statement."
+    },
+    {
+      "id": "a11_theta_2",
+      "act_number": 11,
+      "latex_parts": [
+        "\\cos\\theta_2",
+        "=",
+        "\\frac{-2}{2\\sqrt{2}}",
+        ",\\quad",
+        "\\theta_2",
+        "=",
+        "135^\\circ"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "For this curve, the prime two has error minus two.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "An exact angle: 135 degrees.",
+          "identity": "mass",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The curve is now 11a3, y^2 + y = x^3 - x^2. Over F_2 it has 5 points with the point at infinity, so a_2 = 3 - 5 = -2 and cos(theta_2) = -1/sqrt(2). The angle is exactly 135 degrees. The rays for m = 1 stand at 135 and 225 degrees, for m = 2 at 270, 0 and 90 degrees, and for m = 3 at 45, 135, 225 and 315 degrees, the corners of a square.",
+      "common_misreading": "The subscript 2 in theta_2 is the prime 2, not the power m = 2. Most primes do not give such a neat angle; this one was chosen because it is easy to see."
+    },
+    {
+      "id": "a11_fan_m1",
+      "act_number": 11,
+      "latex_parts": [
+        "m=1",
+        ":\\quad",
+        "\\theta_p",
+        ",\\;",
+        "-\\theta_p"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The first step is the curve itself.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Two rays: the angle and its mirror image.",
+          "identity": "mass",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the first fan. These are the two arrows from act 4, scaled to length one. The errors of the first canyon are the sums of these two rays: 2 cos(theta_p).",
+      "common_misreading": "The two rays are not two primes. They belong together, and their sum is a real number."
+    },
+    {
+      "id": "a11_fan_m2",
+      "act_number": 11,
+      "latex_parts": [
+        "m=2",
+        ":\\quad",
+        "2\\theta_p",
+        ",\\;",
+        "0",
+        ",\\;",
+        "-2\\theta_p"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The second step has one more ray.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The same angle, taken twice.",
+          "identity": "mass",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "One ray points straight ahead for every prime.",
+          "identity": "mass",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the second fan. The angles m theta, (m-2) theta, ..., -m theta for m = 2 are 2 theta, 0 and -2 theta. Transform the line for m = 1 into this one, so that the new ray and the new term appear in the same moment.",
+      "common_misreading": "The step between neighbouring rays is 2 theta and not theta, so the angles are not theta, 2 theta, 3 theta."
+    },
+    {
+      "id": "a11_fan_m3",
+      "act_number": 11,
+      "latex_parts": [
+        "m=3",
+        ":\\quad",
+        "3\\theta_p",
+        ",\\;",
+        "\\theta_p",
+        ",\\;",
+        "-\\theta_p",
+        ",\\;",
+        "-3\\theta_p"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The third step opens a fourth ray.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The same angle, taken three times.",
+          "identity": "mass",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the third fan. For p = 2 on 11a3 the four rays point to the corners of a square. The pattern continues for every m, with m + 1 rays each time.",
+      "common_misreading": "The angles are taken around the full circle, so a ray for 3 theta may land where a smaller angle would. For 135 degrees, three times the angle is 405 degrees, which is 45."
+    },
+    {
+      "id": "a11_general_fan",
+      "act_number": 11,
+      "latex_parts": [
+        "m\\theta_p",
+        ",\\;",
+        "(m-2)\\theta_p",
+        ",\\;",
+        "\\ldots",
+        ",\\;",
+        "-m\\theta_p"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Start with the angle, taken m times.",
+          "identity": "mass",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Go down in steps of two angles.",
+          "identity": "mass",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "End at the mirror image: m plus one rays.",
+          "identity": "mass",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the general rule. pi_p^{m-k} conj(pi_p)^k has length p^{m/2} and angle (m - 2k) theta_p, for k = 0, ..., m. It can replace the three separate lines if the act is short of time.",
+      "common_misreading": "The list has m + 1 entries, not m."
+    },
+    {
+      "id": "a11_sym_factor",
+      "act_number": 11,
+      "latex_parts": [
+        "\\prod_{k=0}^m",
+        "(1-",
+        "\\pi_p^{m-k}\\bar\\pi_p^{k}",
+        "p^{-s}",
+        ")^{-1}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "One factor for each ray of the fan.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "One ray, built from the two arrows of the prime.",
+          "identity": "mass",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The same variable s as before.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the factor of the m-th symmetric power at a good prime, as in the paper. For m = 1 it is (1 - pi_p p^{-s})^{-1}(1 - conj(pi_p) p^{-s})^{-1}, the link of the chain in act 4. Multiply over the good primes, add the factors of the bad primes, and a new L-function appears for each m. Put it on the card while the fans open.",
+      "common_misreading": "The product here runs over the rays k for one prime, not over the primes. The product over all primes comes afterward."
+    },
+    {
+      "id": "a11_lines",
+      "act_number": 11,
+      "latex_parts": [
+        "\\Re s",
+        "=",
+        "\\frac{m+1}{2}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The position across the canyon.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Each step of the tower has its own line.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The functional equation of the m-th symmetric power pairs s with m + 1 - s, so the centre is (m + 1)/2. For m = 1, 2, 3 this gives 1, 3/2 and 2. Label the three gold lines with a01_critical_line, a11_line_m2 and a11_line_m3. The canyons are spread apart for the camera, so add 'spacing not to scale'.",
+      "common_misreading": "The lines do not move because the zeros drift to the right. The shift comes from the scale of the errors: the arrows have length p^{m/2}."
+    },
+    {
+      "id": "a11_line_m2",
+      "act_number": 11,
+      "latex_parts": [
+        "\\Re s",
+        "=",
+        "\\tfrac{3}{2}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The line of the second canyon.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is (m + 1)/2 for m = 2. The pits of 11a3 on this line below height 8 are at 3.899, 4.735, 6.189 and 7.312.",
+      "common_misreading": "This is a different function with its own landscape. It is not a second line in the first landscape."
+    },
+    {
+      "id": "a11_line_m3",
+      "act_number": 11,
+      "latex_parts": [
+        "\\Re s",
+        "=",
+        "2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The line of the third canyon.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is (m + 1)/2 for m = 3. The pits of 11a3 on this line below height 5 are at 2.320, 3.592 and 4.623.",
+      "common_misreading": "The third canyon has fewer pits on screen only because its computed range ends at height 5."
+    },
+    {
+      "id": "a11_theorem_1_2",
+      "act_number": 11,
+      "latex_parts": [
+        "\\text{For every }",
+        "E/\\mathbb{Q}",
+        "\\text{ and integer }",
+        "m\\ge 1",
+        ",\\text{ all zeros of }",
+        "\\Lambda_m(s-m/2)",
+        "\\text{ lie on }",
+        "\\Re s",
+        "=",
+        "(m+1)/2",
+        "."
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "Every elliptic curve over the rational numbers.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Every step of the tower.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The completed function of step m.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 9,
+          "plain_words": "The paper states: all its zeros stand on this line.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is Theorem 1.2, the part about zeros, in the words of the source. It is wide: set it in two rows, with the break after part 4. The label 'The paper states' must be visible before the first word. In the paper's convention Lambda_m(u) uses the variable u = s - m/2, so the line Re u = 1/2 becomes Re s = (m + 1)/2.",
+      "common_misreading": "The expression s - m/2 confuses people. It is only a change of variable that puts every m on one common scale. The statement does not include m = 0, which belongs to zeta(s)."
+    },
+    {
+      "id": "a12_theorem_1_1",
+      "act_number": 12,
+      "latex_parts": [
+        "\\text{For every elliptic curve }",
+        "E",
+        "\\text{ over }",
+        "\\mathbb{Q}",
+        ",\\text{ every zero of }",
+        "\\Lambda(E,s)",
+        "\\text{ has }",
+        "\\text{real part }1",
+        "."
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Not only our example: every such curve.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The landscape we flew over.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 7,
+          "plain_words": "The paper states: every pit stands on the line.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is Theorem 1.1 in the words of the source. Set it in two rows, with the break after part 3: 'For every elliptic curve E over Q' and ', every zero of Lambda(E,s) has real part 1.' Only part 7 is gold. 'The paper states' stands above it. The captions after it say that this is not the classical Riemann hypothesis for zeta(s) and that the order of a possible zero at s = 1 is left open. The repository says that Lean checks this case, m = 1. We did not run the Lean files.",
+      "common_misreading": "People hear 'Riemann hypothesis' and think of zeta(s). This statement is about the L-functions of elliptic curves. It also does not say how many times a zero at s = 1 is counted."
+    },
+    {
+      "id": "a12_theorem_1_1_short",
+      "act_number": 12,
+      "latex_parts": [
+        "\\Lambda(E,s)=0",
+        "\\;\\Longrightarrow\\;",
+        "\\Re s",
+        "=",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "If this point is a pit,",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "then it stands on the gold line.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the same statement in symbols. It is optional, for a small card during the last climb. It reuses the three parts of a01_critical_line, so the first label of the film can move into its place.",
+      "common_misreading": "The arrow points in one direction only. Not every point on the line is a pit."
+    }
+  ],
+  "color_identity": {
+    "READ_ME_FIRST": "The film fixes one colour for each idea, and the four charter identities carry those ideas: interaction = the critical line, gold #d4a27f. matter = a positive error, and the error symbol in general, coral #d97757. light = a negative error, blue #6a9bcc. mass = the phase or angle, olive #788c5d. The identity 'structure' marks neutral parts: draw them in ivory #faf9f5 when they are the subject or the window, and in gray #b0aea5 when they are secondary. Olive stays reserved for the phase. This map wins over the identity of a single glossary entry.",
+    "\\Re s = 1 (the number 1), (m+1)/2, 'real part 1'": "interaction: gold #d4a27f",
+    "\\Re\\rho (position of a zero)": "interaction: gold #d4a27f while the zero is on the line; a hypothetical zero off the line is a ghost in ivory #faf9f5 at low opacity",
+    "a_p": "matter: coral #d97757 as a general symbol; use blue #6a9bcc when the value on screen is negative",
+    "a_{p,j}": "matter: coral #d97757 as a general symbol; each post is coral if positive and blue if negative",
+    "b(p^j)": "matter: coral #d97757, the scaled error",
+    "+6, positive values": "matter: coral #d97757",
+    "-2, -6, negative values": "light: blue #6a9bcc",
+    "\\theta_p": "mass: olive #788c5d",
+    "\\pi_p, \\bar\\pi_p": "mass: olive #788c5d, the two arrows at theta and -theta",
+    "\\gamma, h_p^j": "mass: olive #788c5d, the same angle on the arithmetic side",
+    "u(\\gamma), v(\\gamma)": "mass: olive #788c5d, waves in the phase",
+    "\\Gamma_0": "structure: ivory #faf9f5, the diagonal",
+    "\\Gamma_j": "mass: olive #788c5d, the graph of Frobenius, which carries the powers of pi_p. In the product \\Gamma_0\\cdot\\Gamma_j as one part, olive is acceptable",
+    "S_h(d)": "structure: the symbol is ivory #faf9f5; its curve is coral above zero and blue below",
+    "(h-|d-j\\log p|)_+, h, the tent, the bands I and J": "structure: ivory #faf9f5 with a glow, the window",
+    "B, B_1, ..., B_4": "matter: the symbol is coral #d97757; the thread is coral above zero and blue #6a9bcc below. In the line A - B <= C the symbol may be blue",
+    "A": "structure: gray #b0aea5, the solid column that is bounded separately",
+    "C": "structure: ivory #faf9f5, the shared bound. In act 7 the letter C names the curve over F_p; the two never appear in the same act",
+    "\\pm in P_\\pm and in 2\\pm v": "structure: bright ivory #faf9f5 with a glow, the target of the big zoom",
+    "\\pm in the functional equation": "structure: gray #b0aea5, a fixed sign for each curve; keep it quiet",
+    "\\Lambda, \\Lambda_m, L(E,s)": "structure: ivory #faf9f5",
+    "\\Gamma(s), (\\sqrt N/2\\pi)^s": "structure: gray #b0aea5, the extra factors",
+    "\\frac{L'}{L}(E,1+z)": "interaction: gold #d4a27f, because its needles stand at the places of the zeros",
+    "\\mathcal R(P)": "matter: coral #d97757, the saving that contains the errors",
+    "P, K_w(P), E(P,w-\\mu)": "structure: ivory #faf9f5",
+    "\\mu, \\nu, w, \\xi(P_I)": "structure: gray #b0aea5",
+    "2h^2 e^{d/2}, the envelope": "structure: gray #b0aea5",
+    "\\#E(\\mathbb{F}_p), \\#C(\\mathbb{F}_{p^j}), p+1": "structure: ivory #faf9f5 for the real count, gray #b0aea5 for the expected count"
+  },
+  "numbers": [
+    {
+      "name": "Zeros of 37a1, heights t on Re s = 1",
+      "act_number": 1,
+      "value": [
+        0,
+        5.003,
+        6.87,
+        8.014,
+        9.933,
+        10.775
+      ],
+      "verification": "Recomputed with the supplied landscape code: 5.0032, 6.8704, 8.0144, 9.9332, 10.7752. A second method with other test functions agrees within 0.001. The mirror images -t are also zeros. At these five nonzero heights the plotted height is below 0.004.",
+      "why_it_matters": "The pits are narrow. A surface grid that misses Re s = 1 or a zero height by a small step shows a shallow dent instead of a pit. Put grid lines on Re s = 1 and on the refined zero heights."
+    },
+    {
+      "name": "Height range of the landscape",
+      "act_number": 1,
+      "value": {
+        "37a1_max_for_0<=Re_s<=2_and_0<=t<11": 5.24,
+        "37a1_max_on_the_line": 4.14,
+        "11a3_max_for_0<=Re_s<=2_and_0<=t<12": 4.99,
+        "11a3_height_at_s=1": 0.463
+      },
+      "verification": "Computed with the supplied code on a grid with steps 0.1. The left-right symmetry and the up-down symmetry were exact at the test points.",
+      "why_it_matters": "It fixes the vertical scale of the hero surface. The curve 11a3 has no pit at s = 1: the ground there is low, 0.463, but not zero, so do not draw a pit there."
+    },
+    {
+      "name": "Errors a_p of 37a1 for p = 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31",
+      "act_number": 2,
+      "value": [
+        -2,
+        -3,
+        -2,
+        -1,
+        -5,
+        -2,
+        0,
+        0,
+        2,
+        6,
+        -4
+      ],
+      "verification": "Recounted from y^2 + y = x^3 - x. The bad prime 37 has a_37 = -1.",
+      "why_it_matters": "These are whole numbers with a sign. Zero is a possible error: the posts for 17 and 19 have no height and need a small gray marker."
+    },
+    {
+      "name": "Counts for the two worked primes",
+      "act_number": 2,
+      "value": {
+        "p=5": {
+          "grid_points": 7,
+          "with_infinity": 8,
+          "expected": 6,
+          "error": -2
+        },
+        "p=29": {
+          "grid_points": 23,
+          "with_infinity": 24,
+          "expected": 30,
+          "error": 6
+        }
+      },
+      "verification": "Computed by listing all pairs. The points for p = 5 are (0,0), (0,4), (1,0), (1,4), (2,2), (4,0), (4,4).",
+      "why_it_matters": "If the point at infinity is forgotten, both errors change by one."
+    },
+    {
+      "name": "Hasse walls 2 sqrt(p)",
+      "act_number": 2,
+      "value": {
+        "p=5": 4.472,
+        "p=11": 6.633,
+        "p=29": 10.77
+      },
+      "verification": "2 sqrt(5) = 4.47214, 2 sqrt(11) = 6.63325, 2 sqrt(29) = 10.77033. Among the 6056 good primes below 60000 the largest value of |a_p| / (2 sqrt(p)) is 0.9976.",
+      "why_it_matters": "No error passes the wall, but some come very close to it. Compute the walls in the file."
+    },
+    {
+      "name": "Angles of the two worked primes",
+      "act_number": 3,
+      "value": {
+        "theta_5_degrees": 116.565,
+        "theta_29_degrees": 56.145
+      },
+      "verification": "arccos(-2 / (2 sqrt 5)) = 116.56505 and arccos(6 / (2 sqrt 29)) = 56.14549. Show 116.6\u00b0 and 56.1\u00b0.",
+      "why_it_matters": "One decimal is enough on screen. An angle over 90 degrees means a negative error, an angle under 90 degrees a positive one."
+    },
+    {
+      "name": "Sato-Tate histogram for 37a1, 24 equal bins of [0, pi]",
+      "act_number": 3,
+      "value": [
+        5,
+        23,
+        41,
+        97,
+        153,
+        214,
+        292,
+        327,
+        419,
+        469,
+        489,
+        489,
+        512,
+        448,
+        455,
+        407,
+        366,
+        292,
+        243,
+        157,
+        86,
+        55,
+        11,
+        6
+      ],
+      "verification": "Recomputed from the point counts of all 6056 good primes below 60000; it agrees in every bin. The overlaid curve has the height 504.67 sin^2(theta), because 6056 / 12 = 504.67. The exact expected bin counts run 2.9, 19.9, 52.7, 99.2, 156.0, 219.5, 285.2, 348.6, 405.5, 452.0, 484.8, 501.8 and then back down in reverse order.",
+      "why_it_matters": "The bars miss the curve a little in both directions. Smoothing them would be a false picture."
+    },
+    {
+      "name": "Balance of signs among the 6056 good primes",
+      "act_number": 3,
+      "value": {
+        "positive": 3018,
+        "negative": 3012,
+        "zero": 26,
+        "mean_of_cos_theta": -0.0026
+      },
+      "verification": "Computed. The 26 primes with error zero have theta = 90 degrees and fall into the 13th bin, so the left half of the hill holds 3018 primes and the right half 3038.",
+      "why_it_matters": "It supports the caption 'balanced on average'. Do not say that the second half contains only negative errors."
+    },
+    {
+      "name": "Arrows of the prime 5",
+      "act_number": 4,
+      "value": {
+        "pi_5": "-1 + 2i",
+        "conjugate": "-1 - 2i",
+        "length": 2.236
+      },
+      "verification": "The sum is -2 = a_5 and the squared length is 5.",
+      "why_it_matters": "These are exact whole-number coordinates, so the two olive arrows can be drawn without rounding."
+    },
+    {
+      "name": "Conductors and signs",
+      "act_number": 4,
+      "value": {
+        "37a1": {
+          "N": 37,
+          "sign": -1
+        },
+        "11a3": {
+          "N": 11,
+          "sign": 1
+        }
+      },
+      "verification": "The two sign choices give landscapes whose pits agree with the listed zeros, and the zero at s = 1 for 37a1 agrees with the sign -1.",
+      "why_it_matters": "The sign -1 forces a pit at s = 1. A wrong sign destroys the canyon."
+    },
+    {
+      "name": "Window half width",
+      "act_number": 5,
+      "value": {
+        "h": 0.3,
+        "h_squared": 0.09
+      },
+      "verification": "This is the film's choice. The paper asks for a fixed small h, with 2h < log 2 = 0.693, and 0.6 < 0.693 holds.",
+      "why_it_matters": "The bound may depend on h, but h stays fixed while the window moves."
+    },
+    {
+      "name": "S_h(d) for 37a1, h = 0.3: (d, real sum, sum with Hasse's bound)",
+      "act_number": 5,
+      "value": [
+        [
+          0.0,
+          0,
+          0
+        ],
+        [
+          0.5,
+          -0.074,
+          0.1
+        ],
+        [
+          1.0,
+          -0.221,
+          0.26
+        ],
+        [
+          1.5,
+          -0.123,
+          0.4
+        ],
+        [
+          2.0,
+          0.046,
+          0.55
+        ],
+        [
+          2.5,
+          -0.318,
+          0.63
+        ],
+        [
+          3.0,
+          -0.012,
+          0.81
+        ],
+        [
+          3.5,
+          -0.03,
+          0.98
+        ],
+        [
+          4.0,
+          -0.101,
+          1.26
+        ],
+        [
+          4.5,
+          -0.066,
+          1.67
+        ],
+        [
+          5.0,
+          0.045,
+          2.19
+        ],
+        [
+          5.5,
+          -0.088,
+          2.85
+        ],
+        [
+          6.0,
+          0.179,
+          3.68
+        ],
+        [
+          6.5,
+          -0.269,
+          4.7
+        ],
+        [
+          7.0,
+          -0.109,
+          5.96
+        ],
+        [
+          7.5,
+          -0.265,
+          7.64
+        ],
+        [
+          8.0,
+          -0.001,
+          9.77
+        ],
+        [
+          8.5,
+          -0.042,
+          12.61
+        ],
+        [
+          9.0,
+          -0.062,
+          16.24
+        ],
+        [
+          9.5,
+          0.058,
+          20.85
+        ],
+        [
+          10.0,
+          -0.396,
+          26.86
+        ],
+        [
+          10.5,
+          0.255,
+          34.39
+        ]
+      ],
+      "verification": "Recomputed from the point counts of all primes up to e^10.8 = 49021. All 22 rows agree.",
+      "why_it_matters": "The table is a coarse sample of a curve that wriggles quickly. A line or a smooth spline through the 22 points is not the real curve. For the magnified view compute S_h on a fine grid in the file, or draw the 22 values as points and label them."
+    },
+    {
+      "name": "True range of the real sum on 0 <= d <= 10.5",
+      "act_number": 5,
+      "value": {
+        "minimum": -0.613,
+        "at_d_min": 6.38,
+        "maximum": 0.319,
+        "at_d_max": 6.69,
+        "mean_for_d_from_2": -0.093
+      },
+      "verification": "Computed with step 0.01. The value at d = 6.38 was confirmed by the sum over zeros, which gives -0.610 with 56 zeros.",
+      "why_it_matters": "CORRECTION for later stages: 0.396 at d = 10 is the largest size only among the 22 table points. The real curve goes down to -0.613 between them. Never caption 'at most 0.4'. The magnified axis should run from about -0.7 to 0.4. The mean is close to -h^2 = -0.09, the contribution of the pit at s = 1, so the curve does not wriggle around zero."
+    },
+    {
+      "name": "Growth without cancellation",
+      "act_number": 5,
+      "value": {
+        "smooth_law_at_d_10.5": 34.3,
+        "prime_sum_at_d_10.5": 34.39,
+        "real_sum_at_d_10.5": 0.255,
+        "ratio": 135
+      },
+      "verification": "2 * 0.3^2 * e^{5.25} = 34.30, and 34.39 / 0.255 is about 135.",
+      "why_it_matters": "This is the visual contrast of the act. At the true scale the real sum is less than one percent of the height of the cliff. The ratio belongs to this one value of d and is not a law."
+    },
+    {
+      "name": "Prime powers inside the window at d = 10.5",
+      "act_number": 5,
+      "value": {
+        "prime_powers": 2098,
+        "of_them_primes": 2086,
+        "from": 26903,
+        "to": 49021
+      },
+      "verification": "Counted. The limits are e^{10.2} and e^{10.8}.",
+      "why_it_matters": "About two thousand signed terms leave a total of 0.255. This number makes 'cancel' concrete."
+    },
+    {
+      "name": "Size of the steady wave of each pit of 37a1 in S_h, h = 0.3",
+      "act_number": 6,
+      "value": {
+        "t=5.003": 0.149,
+        "t=6.870": 0.125,
+        "t=8.014": 0.108,
+        "t=9.933": 0.081,
+        "t=10.775": 0.069
+      },
+      "verification": "2 * (2 sin(h t / 2) / t)^2. For d > h the full identity is S_h(d) = -h^2 - sum over t > 0 of 2 (2 sin(ht/2)/t)^2 cos(td) - sum over n >= 1 of (2 sinh(hn/2)/n)^2 e^{-nd}. With the 56 zeros below height 60 it matches the prime sum within 0.006 at the nine tested values of d.",
+      "why_it_matters": "The film may say that the flat curve is the steady waves of the pits added together, and it can show this with real data. The wave enters with a minus sign. Label it 'computed for this film'."
+    },
+    {
+      "name": "Growth factor e^{delta d} of a hypothetical pit",
+      "act_number": 6,
+      "value": {
+        "delta=0": {
+          "d=5": 1,
+          "d=10": 1
+        },
+        "delta=0.1": {
+          "d=5": 1.65,
+          "d=10": 2.72
+        },
+        "delta=0.25": {
+          "d=5": 3.49,
+          "d=10": 12.18
+        },
+        "delta=0.5": {
+          "d=5": 12.18,
+          "d=10": 148.41
+        }
+      },
+      "verification": "Computed. At t = 5.003 the start size of the wave hardly changes with delta: 0.1486 for delta = 0 and 0.1490 for delta = 0.5.",
+      "why_it_matters": "delta = 0.25 opens a clear horn and still fits into the frame. Keep the tag 'hypothetical'."
+    },
+    {
+      "name": "The square of the curve for p = 5",
+      "act_number": 7,
+      "value": {
+        "points_over_F25": 32,
+        "fixed_by_Frobenius": 8,
+        "swapped_pairs": 12,
+        "a_5_2": -6
+      },
+      "verification": "All points over F_25 = F_5[r], r^2 = 2, were listed, with the point at infinity. The map (x, y) -> (x^5, y^5) keeps the set, fixes 8 points, and applied twice it returns every point to its place.",
+      "why_it_matters": "24 beads move, 8 stay. The 8 crossings are the same 8 points as in act 2, so both numbers must come from the same function in the file."
+    },
+    {
+      "name": "The bowl for p = 5",
+      "act_number": 7,
+      "value": {
+        "form": "n0^2 - 2 n0 n1 + 5 n1^2",
+        "eigenvalues": [
+          0.764,
+          5.236
+        ],
+        "critical_tilt": 4.472
+      },
+      "verification": "It is identical to |n0 + n1(-1 + 2i)|^2 for all integers from -5 to 5. The bowl touches the floor along a line at |a| = 2 sqrt(5) and breaks through beyond it.",
+      "why_it_matters": "The critical tilt is exactly Hasse's wall for p = 5. The viewer sees the same number in two roles."
+    },
+    {
+      "name": "Range of the bracket 2 \u00b1 v",
+      "act_number": 9,
+      "value": {
+        "minimum": 1,
+        "maximum": 3
+      },
+      "verification": "|v| <= 1 by assumption, so 2 \u00b1 v lies between 1 and 3. The same holds for 2 + u. The slice u = v = cos(phi) has mean zero.",
+      "why_it_matters": "The profile must be positive for both signs, or the inequality could not be used twice. The relief must never touch the floor."
+    },
+    {
+      "name": "Fans of 11a3 at p = 2, in degrees",
+      "act_number": 11,
+      "value": {
+        "theta_2": 135,
+        "m=1": [
+          135,
+          225
+        ],
+        "m=2": [
+          270,
+          0,
+          90
+        ],
+        "m=3": [
+          45,
+          135,
+          225,
+          315
+        ]
+      },
+      "verification": "a_2 = -2 was counted from y^2 + y = x^3 - x^2. The angles are (m - 2k) * 135 modulo 360 for k = 0, ..., m.",
+      "why_it_matters": "These angles are exact and not rounded. Four rays at the corners of a square are easy to recognise."
+    },
+    {
+      "name": "Zeros of the symmetric powers of 11a3, heights t on Re s = (m+1)/2",
+      "act_number": 11,
+      "value": {
+        "m=1, Re s=1, t<12": [
+          6.363,
+          8.604,
+          10.036,
+          11.451
+        ],
+        "m=2, Re s=3/2, t<8": [
+          3.899,
+          4.735,
+          6.189,
+          7.312
+        ],
+        "m=3, Re s=2, t<5": [
+          2.32,
+          3.592,
+          4.623
+        ]
+      },
+      "verification": "Recomputed on the critical lines by an independent method, a smoothed sum with the conductors 11, 121 and 1331 and sign +1 for all three. The heights agree within 0.001. This check looked only at the lines. The supplied data says that a contour integral counted all zeros in the box and found the same number.",
+      "why_it_matters": "The ranges differ, so the canyons must fade into haze at t = 12, 8 and 5. The supplied surface code covers m = 1 only, so the walls for m = 2 and m = 3 keep the label 'schematic'."
+    },
+    {
+      "name": "Critical lines",
+      "act_number": 11,
+      "value": {
+        "m=1": 1,
+        "m=2": 1.5,
+        "m=3": 2
+      },
+      "verification": "(m + 1)/2.",
+      "why_it_matters": "Write 3/2 and not 1.5 on screen. The distances between the canyons in the scene are not to scale."
+    },
+    {
+      "name": "Publication facts on the plate",
+      "act_number": 12,
+      "value": {
+        "title": "The Riemann hypothesis for elliptic curves over Q and their symmetric powers",
+        "author_line": "OpenAI",
+        "date": "December 19, 2026",
+        "repository": "openai/math",
+        "family": 386
+      },
+      "verification": "Copied from the user prompt. We did not run the Lean files.",
+      "why_it_matters": "These are facts of status and must be exact. The plate also says: preprint, not refereed as far as we know, the numbers for 37a1 and 11a3 were computed for this film, this film proves nothing."
+    }
+  ]
+}

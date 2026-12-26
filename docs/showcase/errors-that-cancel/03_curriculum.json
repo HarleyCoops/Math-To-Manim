@@ -1,0 +1,125 @@
+{
+  "acts": [
+    {
+      "act_number": 1,
+      "title": "The Canyon",
+      "opening_question": "What is this place, and why do its pits not lie scattered like craters?",
+      "teaches": "canyon_question",
+      "narrative": "Cold open, no symbols: the camera is already flying low over a dark, lit landscape computed from the curve 37a1, with haze ahead, a star field above and a floor that catches light. The ground drops away into a deep pit directly below us, then into another and another, at the real heights t = 0, 5.003, 6.870, 8.014, 9.933, 10.775 and at their mirror images -t. The camera banks and climbs in one unbroken move, and from above the eye finds the pattern before the film names it: every pit in view stands in one straight canyon. Only then does a thin gold line, Re s = 1, burn along the canyon floor, with short captions saying that a pit is a zero, that the height is on a log scale, and that the picture was computed for this film. The headline arrives over the living landscape as a question, holds, and fades. The camera then dives toward one pit, which shrinks to a single ivory point of light, and that point is carried into the dark as the first dot of the next act.",
+      "headline": "Why a line?",
+      "payoff": "In this picture, the zeros of the curve's function are deep pits, and every one we can see lies on a single straight line.",
+      "estimated_seconds": 32
+    },
+    {
+      "act_number": 2,
+      "title": "One Prime, One Error",
+      "opening_question": "The landscape comes from a curve. What about a curve could dig pits like these?",
+      "teaches": "counting_error",
+      "narrative": "The carried point lands on the glowing tube of y^2 + y = x^3 - x, runs once along its oval and its open branch, and then the same equation is solved again using only remainders after division by p = 5: the smooth curve gives way to separate dots on a 5 by 5 grid. We count with the viewer, slowly and by number: seven dots on the grid, (0,0), (0,4), (1,0), (1,4), (2,2), (4,0), (4,4), and an eighth bead floating clear of the grid, the point at infinity. Six empty rings show the expected number, p + 1; eight beads try to fill them, two are left over and turn blue, and a_p = p+1-\\#E(\\mathbb{F}_p) is written term by term beside the picture, ending in a_5 = 5 + 1 - 8 = -2, with a caption noting that extra points make the error negative. The prime changes to 29, where 24 points meet 30 rings, six rings stay empty and glow coral, and a_29 = +6: errors come in both signs, and coral and blue now keep these meanings for the whole film. As set piece, the 29 by 29 grid lifts from the floor and rolls into a torus, because after p - 1 comes 0 again; its 23 grid dots stay lit and the point at infinity hovers apart, never on the torus. Last, a row of coral and blue posts for p = 2 to 31 (-2, -3, -2, -1, -5, -2, 0, 0, 2, 6, -4) rises between two curved walls at plus and minus 2 sqrt(p), credited to Hasse, and the camera picks up the blue post of p = 5 and carries it on.",
+      "headline": "Every prime makes one small error",
+      "payoff": "For each prime I count the points, compare the count with p + 1, and the miss is the error a_p, never larger in size than 2 sqrt(p).",
+      "estimated_seconds": 42
+    },
+    {
+      "act_number": 3,
+      "title": "The Error Is an Angle",
+      "opening_question": "Every error stays between two walls. Is there one common scale on which all primes can be compared?",
+      "teaches": "error_is_angle",
+      "narrative": "The blue post of p = 5 lies down along the diameter of a glowing half circle, a vertical beam lifts its end to the arc, and a bead lights there; the olive arc from the right end to the bead is theta_5, about 116.6 degrees, computed in the file. The formula a_p = 2\\sqrt p\\cos\\theta_p is written in three steps matched to the picture: first the error, then the largest possible size 2 sqrt(p), then the cosine of the angle, with the camera flying into theta_p and pulling back. The bead of p = 29 joins on the coral side at about 56 degrees, the circle is rescaled to one common size, and primes begin to arrive in tens, then in hundreds. Then comes the set piece: thousands of beads rain onto the arc, slide into 24 bins and grow into a lit hill of real bar heights for 6056 good primes below 60000, coral on one side and blue on the other, while the camera sweeps around it. The smooth Sato-Tate curve (2/\\pi)\\sin^2\\theta is laid over the hill, and the bars miss it slightly in both directions, unsmoothed; captions say that this distribution was known before the paper and that the bars were computed for this film. The hill looks balanced, and the caption turns that comfort into a doubt: balanced on average, but how well do the errors really cancel? One bead with its olive angle leaves the hill and travels with the camera.",
+      "headline": "Each error is an angle",
+      "payoff": "Every prime puts one bead on the same half circle, and the angle of that bead is the prime's error.",
+      "estimated_seconds": 40
+    },
+    {
+      "act_number": 4,
+      "title": "All the Errors, One Function",
+      "opening_question": "There are thousands of separate angles. What gathers them into the one landscape we flew over?",
+      "teaches": "product_over_primes",
+      "narrative": "The carried bead opens into two olive arrows of length sqrt(p) at the angles theta and -theta, and 1-a_pX+pX^2 = (1-\\pi_pX)(1-\\bar\\pi_pX) appears as the bead's own factor. Bead after bead locks into a glowing chain, one factor for each prime, and behind the chain the canyon of 37a1 condenses out of the haze, labelled as a schematic of the assembly because the product alone does not converge at the canyon. The completed function \\Lambda(E,s) = \\left(\\frac{\\sqrt N}{2\\pi}\\right)^s \\Gamma(s) L(E,s) stands on one dark card, with L(E,s) bright and the extra factors gray, described in plain words as the factors that make the mirror exact. A thin gold sheet of light rises along Re s = 1, the card changes to \\Lambda(E,s) = \\pm\\Lambda(E,2-s), and a ghost pit placed to the right at once produces a ghost partner to the left at the same height: to clear both sides, it is enough to clear the right one. One compact credit line says that this symmetry was known, through modularity (Wiles; Taylor-Wiles; Breuil-Conrad-Diamond-Taylor). Finally a sweep of light crosses the chain, each factor opens into a row of beads p, p^2, p^3 with angles theta, 2 theta, 3 theta, and every pit flips into a needle: the logarithmic derivative turns the product into a sum over prime powers, and that long row of coral and blue beads is what the camera follows out.",
+      "headline": "All the errors build one landscape",
+      "payoff": "The landscape is made from all the errors together, and by its mirror I only need to rule out pits on the right.",
+      "estimated_seconds": 38
+    },
+    {
+      "act_number": 5,
+      "title": "The Sliding Window",
+      "opening_question": "The errors now stand in one long row, some up and some down. If we add a short stretch of them, how much survives?",
+      "teaches": "sliding_window_sum",
+      "narrative": "The row of beads settles onto a long glowing runway, the axis log p, with a coral post up or a blue post down at each prime power, sized by its term in the sum. An ivory triangular tent of half width h = 0.3 glides along it; posts inside light up by the height of the tent above them, posts outside go dark, and S_h(d) = \\sum_p\\sum_{j\\ge1} \\frac{\\log p}{p^j} a_{p,j} (h-|d-j\\log p|)_+ is assembled in step with what we see: the errors, their weights, the tent, the sum. Behind the runway two curves grow as the tent moves, on one honest vertical scale: the gray curve, where Hasse's bound replaces every error so that nothing may cancel, climbs like e^(d/2) into a cliff of 34.39 at d = 10.5, while the real sum lies almost on the floor at 0.255. The camera first lets the cliff tower over us at true scale, and only then drops to the foot for a view marked as magnified, where the real curve wriggles in coral and blue, small but not zero. The last piece of (1.2), = O_{E,h}(1), is added with the caption that the paper states this sum stays bounded. Then both curves stop at d = 10.5, the axis runs on into darkness, and a caption admits that a finite table computed for this film cannot speak for the rest; the camera lifts off along the flat curve and keeps hold of it.",
+      "headline": "Add the errors in a sliding window",
+      "payoff": "Without cancellation the window sum would climb like a cliff, but the real sum computed here stays near the floor, and the paper states that it stays bounded for good.",
+      "estimated_seconds": 43
+    },
+    {
+      "act_number": 6,
+      "title": "What a Stray Pit Would Do",
+      "opening_question": "One flat curve and one straight canyon: why should the first have anything to do with the second?",
+      "teaches": "bounded_means_no_zero_right",
+      "narrative": "The flat curve becomes a taut ribbon running beneath a piece of the canyon, and one real pit, at height 5.003, is tied to a steady wave travelling along the ribbon with constant height. Now a hypothetical pit, clearly labelled as not a zero of 37a1, is pulled off the gold line to 1 + delta, and its wave opens like a horn, growing as e^(delta d): the farther right the pit, the faster the growth, computed from the formula as the pit moves. The exact bridge (1.3), \\int_0^\\infty S_h(x)e^{-zx}dx = -\\left(\\frac{2\\sinh(hz/2)}{z}\\right)^2 \\frac{L'}{L}(E,1+z), is laid on the floor in two halves, and the camera flies first into S_h and then into L'/L. On the left, a bounded curve under a fading curtain has a finite area; on the right, a pit off the line would be an infinitely tall needle; a finite area cannot equal it, so the needle goes out. The gold mirror sheet flashes once and the ghost partner on the left goes out with it. The viewer now sees exactly what is at stake, and the act ends with the camera circling the thin ribbon as it runs into the dark, asking what could possibly hold it down for ever.",
+      "headline": "A stray pit would make the sum grow",
+      "payoff": "If the window sum stays bounded, there is no room for a pit to the right of the line, and by the mirror none to the left.",
+      "estimated_seconds": 34
+    },
+    {
+      "act_number": 7,
+      "title": "Counting Is Crossing",
+      "opening_question": "What could hold a sum of errors down for ever? Is there a world where something already does?",
+      "teaches": "counting_is_crossing",
+      "narrative": "The end of the ribbon breaks into 32 beads on a ring, the points of our curve over the field with 25 elements; one pulse of a map called Frobenius makes 24 of them trade places in 12 pairs, while 8 do not move, and those 8 are the very points we counted by hand for p = 5. The ring unrolls into the two edges of a lit 32 by 32 floor, the square of the curve, where the ivory diagonal marks each point paired with itself and a second set of beads marks the graph of Frobenius, all computed in the file. The camera swoops low along the diagonal as the two sets meet in exactly 8 places and flare one after another, and \\Gamma_0\\cdot\\Gamma_j = \\#C(\\mathbb{F}_{p^j}) is written over them: the count has become a number of crossings. Out of the same square rises a smooth lit bowl, the height n_0^2 - 2 n_0 n_1 + 5 n_1^2 for p = 5, whose tilt is the error a_5 = -2, with the law -\\tfrac12(D^\\circ)^2 = \\left|\\sum_i n_i\\pi_p^i\\right|^2 \\ge 0 on the card above it. A slider labelled hypothetical pushes the error beyond 2 sqrt(p) and the bowl would break through the floor, so geometry itself limits the error; captions credit this as known mathematics, from Hasse, Weil and the Hodge index theorem. The bowl settles back, and the camera lifts the glowing square off the floor and carries it toward the ordinary rational numbers.",
+      "headline": "Counting points is counting crossings",
+      "payoff": "Over a finite field the count is the number of places where two graphs cross, and because one quantity can never be negative, the error cannot grow too large.",
+      "estimated_seconds": 41
+    },
+    {
+      "act_number": 8,
+      "title": "Half of a Missing Square",
+      "opening_question": "Geometry holds the error down on this square. Is there such a square for all primes at once?",
+      "teaches": "one_factor_evaluation",
+      "narrative": "The carried square arrives over the rational numbers and empties into a dashed outline: over Q nobody has this square, and the caption says so plainly. It folds down onto one glowing edge, and the film shows why an edge can be enough: two marks above the edge carry two values that slide freely, but where the marks collide the values lock together and one freedom is lost, so a crossing can be read from one side alone. In place of graphs the paper uses bands of log frequency, drawn as two luminous bars labelled schematic; as one glides away, bridges of light snap across whenever the shift is near j log p, the overlap has exactly the length of our sliding tent, and the olive arrow that crosses a bridge arrives turned, as in (1.4): (t,\\gamma) and (t+j\\log p, \\gamma h_p^j), 2\\Re(h_p^j) = b(p^j). The turn is recognisably the angle from the half circle, so the error of each prime has entered the geometry. Then the paper's two bounds appear as two plates around a cost gauge, first (1.5), the cost can never fall too low, and then the shared conditions that save cost, and between them they leave (1.6), \\mathcal R(P)-\\mu\\nu \\le \\sum_I \\xi(P_I): the paper states that the saving has a ceiling, and one line says that most of its work lies in this construction. The lower plate fades away and only the ceiling remains, with a restless thread below it that is still free to fall; the camera holds on the open darkness underneath.",
+      "headline": "Over the rationals, the square is missing",
+      "payoff": "Nobody has the square over the rationals, so the paper keeps one side of it, reads the crossings from there, and states a bound that works in one direction only.",
+      "estimated_seconds": 43
+    },
+    {
+      "act_number": 9,
+      "title": "Plus and Minus",
+      "opening_question": "A ceiling stops the sum from rising. What stops it from falling?",
+      "teaches": "plus_minus_trap",
+      "narrative": "THE BIG ZOOM, starting at about 68 percent of the film: everything slows, and e^{t/2}P_\\pm(t,\\gamma) = 1_I(t)(2+u(\\gamma)) + 1_J(t)(2\\pm v(\\gamma)) lies on the floor, read from straight above, until all of it dims except one small mark, \\pm, and the camera falls into that mark until it fills the frame. The sign comes apart: plus rises, minus sinks, and each unfolds into a glowing relief computed from the formula, labelled a schematic slice, in which band I is identical in both and only band J turns its hills into valleys. Between the reliefs hangs one thin trembling thread, B, the errors, coral above zero and blue below, and beside it stands a solid gray column, A, which the paper bounds by a separate argument. The upper relief closes and writes A + B <= C, so the thread can no longer rise, and the film waits one breath while it can still fall; then the lower relief closes and writes A - B <= C, and it can no longer fall. The thread grows quiet, not at zero but held within a fixed width, and after a full beat with no new text and only the slow drift of the camera, |B| \\le C-A appears, with the caption that the same bound holds for both signs. The logic of this step is shown completely, and the caption is exact about the rest: that the two inequalities hold is what the paper states.",
+      "headline": "One bound, used twice",
+      "payoff": "The same one-sided bound holds with a plus and with a minus, so the errors are trapped from above and from below.",
+      "estimated_seconds": 45
+    },
+    {
+      "act_number": 10,
+      "title": "The Canyon, Understood",
+      "opening_question": "The thread is trapped. But what was that thread, and what does it have to do with the pits?",
+      "teaches": "trap_to_line",
+      "narrative": "The camera begins the great pull-back from the quiet thread, and three more strands like it, one for each coordinate of the phase, twist together with it into a single cord: four such sums, added, give the window sum, up to a constant factor and a bounded remainder. The cord is recognised at once as the flat curve we followed along log p; it lies down, stretches, turns gold, and becomes the floor line of the canyon from the first shot as the walls of 37a1 rise out of the dark on both sides. The chain is read back one short caption at a time: the paper states that the sum stays bounded; so there is no pit on the right; by the mirror, none on the left. With each caption the picture answers, as a ghost pit tries to open on the right slope, finds no room for its growing wave and closes, and its mirror partner closes with it. We then repeat the opening flight through the same canyon at the same height, and the same image now has a meaning. A small credit line recalls that a positive proportion of zeros on the line was known before (Bernard; Andersen-Thorner), and the camera rises with a single olive angle glowing at the canyon's mouth.",
+      "headline": "The line is the cancellation",
+      "payoff": "A pit off the line would be errors that refuse to cancel.",
+      "estimated_seconds": 32
+    },
+    {
+      "act_number": 11,
+      "title": "One Angle, Many Canyons",
+      "opening_question": "All of this came from one angle for each prime. What happens if we take that angle two times, or three?",
+      "teaches": "symmetric_tower",
+      "narrative": "The glowing angle opens into a fan of light: two rays for m = 1, at theta and -theta; three for m = 2, at 2 theta, 0 and -2 theta; four for m = 3, at 3 theta, theta, -theta and -3 theta, one more ray at every step, like a hand opening. The curve is now 11a3, and at p = 2 its angle is exactly 135 degrees, so the four rays of m = 3 point to the corners of a square, computed in the file. The factor \\prod_{k=0}^m (1-\\pi_p^{m-k}\\bar\\pi_p^{k}p^{-s})^{-1} sits on the card, one term for each ray, and every fan drops to the floor and becomes the mouth of its own canyon. The camera flies out over three parallel canyons with gold lines labelled Re s = 1, 3/2 and 2, and the pits light at their computed heights: 6.363, 8.604, 10.036, 11.451 for m = 1; 3.899, 4.735, 6.189, 7.312 for m = 2; 2.320, 3.592, 4.623 for m = 3. Small labels keep the picture honest: computed for this film, spacing not to scale, walls for m = 2 and 3 schematic, and each canyon fades into haze where the computed range ends. Theorem 1.2 is then written over the three lines, introduced by the words the paper states, all zeros of \\Lambda_m(s-m/2) lie on \\Re s = (m+1)/2 for every m \\ge 1, with a compact credit to the known work on symmetric powers (Barnet-Lamb, Geraghty, Harris, Taylor; Newton-Thorne).",
+      "headline": "One angle opens a whole tower",
+      "payoff": "The same angles, multiplied, give a new function and a new line for every m, and the paper states that all the zeros lie on those lines too.",
+      "estimated_seconds": 40
+    },
+    {
+      "act_number": 12,
+      "title": "What Is Stated, What Is Checked",
+      "opening_question": "It is a beautiful chain of reasons. How sure may we be, and who says so?",
+      "teaches": "statement_and_status",
+      "narrative": "Above the three canyons, Theorem 1.1 is written large in ivory with only its last words in gold, introduced by the words the paper states: for every elliptic curve E over \\mathbb{Q}, every zero of \\Lambda(E,s) has real part 1. Two short captions follow, one after the other: this is not the classical Riemann hypothesis for zeta(s), and the order of a possible zero at s = 1 is left open. Then comes the one fact that brings the story down to earth: a cool outline draws itself around the first canyon only, because the repository says that Lean, a program that checks proofs, checks the case m = 1; the other two canyons stay without an outline while the repository's own sentence is shown word for word, 'The third paper's extension to higher symmetric powers is not part of this formalization.', and a last line adds that we did not run the Lean files. A stone plate at the mouth of the canyons, lit from one side, carries the closing facts in two large successive panels: first, preprint, author line OpenAI, December 19, 2026, openai/math, family 386, not refereed as far as we know; second, numbers for 37a1 and 11a3 computed for this film, and this film proves nothing. The plate sinks into the haze, the camera makes one last slow climb over the three parallel canyons under the stars until the pits are points of light on three straight lines, and the sentence of the whole film returns: a pit off the line would be errors that refuse to cancel. The light stays calm, without any gesture of victory, and fades with the three gold lines last.",
+      "headline": "What the paper states",
+      "payoff": "The paper states that the errors always cancel this well; the repository says Lean checks the case m = 1, the higher powers are outside that check, and the film itself proves nothing.",
+      "estimated_seconds": 42
+    }
+  ],
+  "through_line": "The film reasons backward from one picture, and each act ends on the question that the next act must answer. We see pits in a straight canyon and ask why a line (1); the landscape comes from a curve, so we count its points modulo a prime and find a small error of either sign (2); the errors stay between two walls, so we ask for a common scale and find an angle, and a hill that is balanced only on average (3); thousands of angles need something to gather them, and one product builds the landscape, shows its mirror and opens into a long row of signed terms (4); a row of signed terms invites us to add a short stretch, and the window sum stays low where the uncancelled sum climbs (5); we ask what a flat curve has to do with a straight canyon, and learn that a pit off the line would force growth (6); so something must hold the sum down for ever, and over a finite field geometry does this, because counting is crossing and one quantity cannot be negative (7); we ask for the same square over the rationals, nobody has it, and the paper works from one side and reaches a bound in one direction only (8); a ceiling without a floor is the cliffhanger, and the smallest mark in the formula, the plus-minus sign, supplies the floor at about 68 percent of the film (9); we ask what the trapped thread was, and the pull-back shows that it is the flat curve and then the canyon floor from the first shot (10); one angle for each prime did all this, so we multiply the angle and one canyon becomes three (11); and after so much beauty the last honest question is who says so and what has been checked (12). One object crosses every boundary to keep this a single world: a pit becomes a counted dot, the error of p = 5 becomes a bead on the half circle, the bead becomes a factor, the factors become a row of posts, the posts become the flat curve, the curve breaks into the points of a square, the square folds to one edge, the edge leaves a thread below a ceiling, the thread is trapped, the trapped thread becomes the gold line, and the gold line becomes three. Colours never change their meaning: gold is the critical line, coral a positive error, blue a negative error, olive the phase, ivory the window, gray everything secondary. The running time is 472 seconds in 12 acts, with the longest act given to plus and minus so that the heart of the film can breathe."
+}
