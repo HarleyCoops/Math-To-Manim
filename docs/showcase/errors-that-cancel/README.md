@@ -8,7 +8,7 @@ a preprint with the author line "OpenAI", dated 19 December 2026, in the public 
 > **What the preprint states.** For every elliptic curve $E$ over $\mathbb{Q}$, every zero of the completed $L$-function
 > $\Lambda(E, s)$ has real part 1. For the $m$-th symmetric power, every zero lies on $\Re s = (m+1)/2$.
 >
-> **The idea the film follows.** Each prime $p$ makes one small counting error, $a_p = p + 1 - \#E(\mathbb{F}_p)$. All zeros
+> **The idea the film follows.** Each prime $p$ makes one small counting error, $`a_p = p + 1 - \#E(\mathbb{F}_p)`$. All zeros
 > stand on one line exactly when these errors cancel so well that this sliding sum stays bounded:
 > ```math
 > S_h(d) = \sum_p \sum_{j \ge 1} \frac{\log p}{p^j}\, a_{p,j}\, \bigl(h - |d - j \log p|\bigr)_+ = O_{E,h}(1).

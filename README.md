@@ -132,7 +132,7 @@ math-to-manim-mythos run --resume RUN_ID --render -q h --fps 30
 >
 > Follows one idea of *The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers* (author line "OpenAI", 19 December 2026, [openai/math family 386](https://github.com/openai/math/blob/main/CONTENTS.md#family-386)). The zeros of an elliptic curve's $L$-function are pits in a landscape, and the preprint states that every pit stands on one straight line, $\Re s = 1$. Why a line?
 >
-> Count the solutions of the curve modulo each prime $p$. The count misses $p + 1$ by a small error, $a_p = p + 1 - \#E(\mathbb{F}_p)$. A pit off the line would mean that these errors refuse to cancel. The preprint states that they do cancel: slide a window along $\log p$, and the sum inside it stays bounded,
+> Count the solutions of the curve modulo each prime $p$. The count misses $p + 1$ by a small error, $`a_p = p + 1 - \#E(\mathbb{F}_p)`$. A pit off the line would mean that these errors refuse to cancel. The preprint states that they do cancel: slide a window along $\log p$, and the sum inside it stays bounded,
 >
 > ```math
 > S_h(d) = \sum_p \sum_{j \ge 1} \frac{\log p}{p^j}\, a_{p,j}\, (h - |d - j \log p|)_+ = O_{E,h}(1).
