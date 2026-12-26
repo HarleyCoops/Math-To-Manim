@@ -61,11 +61,11 @@ They are not in the paper. They were computed for this film from the equations o
 | what | curve | values |
 |---|---|---|
 | errors $a_p$, $p = 2, 3, 5, \dots, 31$ | 37a1 | −2, −3, −2, −1, −5, −2, 0, 0, 2, 6, −4 |
-| zeros $1 + it$ with $0 \le t < 11$ | 37a1 | 0, 5.003, 6.870, 8.014, 9.933, 10.775 |
+| zeros $1 + it$ with $0 \le t \lt 11$ | 37a1 | 0, 5.003, 6.870, 8.014, 9.933, 10.775 |
 | $S_h(10.5)$ with $h = 0.3$ | 37a1 | 0.255; with Hasse's bound in place of each error, 34.39 |
-| zero heights, $m = 1$, $t < 12$ | 11a3 | 6.363, 8.604, 10.036, 11.451 |
-| zero heights, $m = 2$, $t < 8$ | 11a3 | 3.899, 4.735, 6.189, 7.312 |
-| zero heights, $m = 3$, $t < 5$ | 11a3 | 2.320, 3.592, 4.623 |
+| zero heights, $m = 1$, $t \lt 12$ | 11a3 | 6.363, 8.604, 10.036, 11.451 |
+| zero heights, $m = 2$, $t \lt 8$ | 11a3 | 3.899, 4.735, 6.189, 7.312 |
+| zero heights, $m = 3$, $t \lt 5$ | 11a3 | 2.320, 3.592, 4.623 |
 
 In each box that we searched, the number of zeros on the line equals the number of all zeros, counted by a contour integral.
 Two curves illustrate the statement. They do not test it. In acts 11 and 12 the canyon walls for $m = 2, 3$ are schematic;
