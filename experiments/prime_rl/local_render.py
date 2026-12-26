@@ -111,7 +111,9 @@ def probe(folder: Path, scene: str, timeout: int) -> dict:
     result = parse_probe_stdout(proc.stdout, nonce)
     if proc.returncode or result is None:
         return {"rendered": False, "error": f"probe_failed (exit {proc.returncode})"}
-    if result.get("rendered"):
+    if not isinstance(result.get("rendered"), bool):
+        return {"rendered": False, "error": "invalid_probe_result"}
+    if result["rendered"]:
         videos = [
             p
             for p in (folder / "media").rglob(f"{scene}.mp4")
@@ -122,6 +124,8 @@ def probe(folder: Path, scene: str, timeout: int) -> dict:
             or not videos[0].stat().st_size
             or result.get("duration_seconds", 0) <= 0
             or result.get("frames_sampled") != 3
+            or not 0 <= result.get("telemetry_score", -1) <= 1
+            or not all((folder / "frames" / f"frame_{i}.png").is_file() for i in range(3))
         ):
             return {**result, "rendered": False, "error": "incomplete_video_or_frames"}
         result["video"] = str(videos[0].relative_to(folder))
@@ -165,34 +169,46 @@ def rollout(task: dict, action: str, root: Path, timeout: int) -> dict:
     return row
 
 
+def frame_score(row: dict) -> float:
+    return row["evidence"]["telemetry_score"] if row["evidence"]["rendered"] else 0.0
+
+
 def fit(train: list[dict]) -> dict:
     """Full exploration of each arm, sample-mean Q estimates, greedy policy."""
     if not train or any(r["split"] != "train" for r in train):
         raise ValueError("Expected only training rollouts")
     policy = {}
     for defect in sorted({r["defect_family"] for r in train}):
-        q = {
-            a: fmean(r["reward"] for r in train if r["defect_family"] == defect and r["action"] == a)
-            for a in ACTIONS
+        samples = {
+            a: [r for r in train if r["defect_family"] == defect and r["action"] == a] for a in ACTIONS
         }
-        policy[defect] = {"q": q, "action": max(q, key=q.get)}
+        q = {a: fmean(r["reward"] for r in rows) for a, rows in samples.items()}
+        frames = {a: fmean(map(frame_score, rows)) for a, rows in samples.items()}
+        policy[defect] = {
+            "q": q,
+            "action": max(q, key=q.get),
+            "frame_q": frames,
+            "frame_action": max(frames, key=frames.get),
+        }
     return policy
+
+
+def passed_repair_check(row: dict) -> bool:
+    reason = row["static"]["details"].get("repair_reason", "")
+    return row["evidence"]["rendered"] and reason.endswith(("_restored", "_resolved"))
 
 
 def compare(val: list[dict], policy: dict) -> dict:
     groups = {a: [r for r in val if r["action"] == a] for a in ACTIONS}
     groups["uniform"] = val  # Exact expectation over the two arms of every task.
-    groups["learned"] = [r for r in val if r["action"] == policy[r["defect_family"]]["action"]]
+    groups["frames only"] = [r for r in val if r["action"] == policy[r["defect_family"]]["frame_action"]]
+    groups["combined"] = [r for r in val if r["action"] == policy[r["defect_family"]]["action"]]
     return {
         name: {
             "mean_reward": round(fmean(r["reward"] for r in rows), 6),
             "render_rate": fmean(r["evidence"]["rendered"] for r in rows),
-            "mean_telemetry": round(
-                fmean(
-                    r["evidence"].get("telemetry_score", 0) if r["evidence"]["rendered"] else 0 for r in rows
-                ),
-                6,
-            ),
+            "mean_telemetry": round(fmean(map(frame_score, rows)), 6),
+            "repair_check_rate": fmean(map(passed_repair_check, rows)),
         }
         for name, rows in groups.items()
     }
@@ -203,6 +219,7 @@ def save(path: Path, obj: dict) -> None:
 
 
 def run(root: Path, *, smoke: bool, workers: int, timeout: int) -> dict:
+    root = root.resolve()
     train = load_task_rows(mode="repair", split="train")
     val = load_task_rows(mode="repair", split="val")
     if smoke:

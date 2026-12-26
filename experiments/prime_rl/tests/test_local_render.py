@@ -37,7 +37,10 @@ def test_policy_uses_only_training_rewards():
         {"split": "train", "defect_family": "crowding", "action": action, "reward": reward}
         for action, reward in [("layout", 0.8), ("layout", 0.6), ("staging", 0.5), ("staging", 0.7)]
     ]
+    for row in rows:
+        row["evidence"] = {"rendered": True, "telemetry_score": 1 - row["reward"]}
     policy = rl.fit(rows)
+    assert policy["crowding"]["frame_action"] == "staging"
     assert policy["crowding"]["action"] == "layout"
     assert policy["crowding"]["q"]["layout"] == pytest.approx(0.7)
     rows[0]["split"] = "val"
@@ -87,7 +90,8 @@ def test_smoke_keeps_failures_and_evaluates_frozen_policy(tmp_path, monkeypatch)
     assert result["status"] == "failed" and result["failures"] == 12
     assert {r["split"] for r in rows} == {"train", "val"}
     assert result["validation"]["uniform"]["render_rate"] == 0.5
-    assert result["validation"]["learned"]["mean_reward"] == 0
+    assert result["validation"]["uniform"]["repair_check_rate"] == 0.25
+    assert result["validation"]["combined"]["mean_reward"] == 0
     assert "test_timeout" in (root / "index.html").read_text()
     assert all((root / r["path"] / "result.json").exists() for r in rows)
     with pytest.raises(FileExistsError):
