@@ -6,7 +6,7 @@ A regular tetrahedron has six edges of length two. Look straight along one of th
 
 This silent, captioned film follows the proof of [Section 2, Lemma 2.1](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finite-angular-cylinder-covers-below-the-half-area-bound-September-27-2026/build/sections/construction.tex#L9-L37) in OpenAI’s *Finite angular cylinder covers below the half-area bound*. The lemma sets the area scale for the paper’s covering problem. The film stops at the lemma.
 
-![One ray, two faces and one point on the shadow](../assets/the-smallest-shadow.png)
+[![A tetrahedron casts a triangular shadow as the viewing direction changes, then a ray crosses two faces](../assets/the-smallest-shadow.gif)](../assets/the-smallest-shadow.mp4)
 
 ## Chapters
 
