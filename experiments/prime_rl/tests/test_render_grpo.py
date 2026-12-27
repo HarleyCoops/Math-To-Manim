@@ -45,3 +45,30 @@ def test_failed_sandbox_excludes_whole_group(monkeypatch, tmp_path):
     with pytest.raises(RuntimeError, match="excluded"):
         trainer.render_group(tmp_path, trainer.tasks("train")[0], torch.tensor([[0, 1, 2]]), 1, 5)
     assert (tmp_path / "group.json").exists()
+
+
+def test_distribution_enumerates_conditional_choices(monkeypatch):
+    from experiments.prime_rl import evaluate_grpo as evaluation
+
+    def uniform(model, tokenizer, task, count, *, actions):
+        return actions, [torch.zeros(count, len(g)).log_softmax(-1) for g in trainer.GRAMMAR]
+
+    monkeypatch.setattr(evaluation, "policy", uniform)
+    task = trainer.tasks("val")[0]
+    probs = evaluation.distribution(None, None, task)
+    mask = evaluation.source_mask(task)
+    assert mask.shape == probs.shape == (30, 9)
+    assert probs[mask].sum().item() == pytest.approx(24 * 6 / 270)
+
+
+def test_failure_manifest(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    def fail(*args):
+        raise RuntimeError("no sandbox")
+
+    monkeypatch.setattr(trainer, "_optimize", fail)
+    args = SimpleNamespace(out=tmp_path / "failure", seed=42, steps=1, group_size=2)
+    with pytest.raises(RuntimeError, match="no sandbox"):
+        trainer.train(args)
+    assert json.loads((args.out / "manifest.json").read_text())["status"] == "failed"

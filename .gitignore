@@ -4,6 +4,7 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .venv/
+.venv-grpo/
 venv/
 node_modules/
 .npm-cache/

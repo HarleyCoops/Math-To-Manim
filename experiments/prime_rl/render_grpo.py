@@ -54,7 +54,10 @@ def policy(model, tokenizer, task, count, *, actions=None, greedy=False):
     """Sample or recompute conditional distributions under exactly the same token masks."""
     _, prefix, middle, _ = template(task)
     prompt = "# Repair the tiny title and formula for readability.\n" + prefix
-    encode = lambda s: tokenizer.encode(s, add_special_tokens=False)
+
+    def encode(text):
+        return tokenizer.encode(text, add_special_tokens=False)
+
     ids = torch.tensor([encode(prompt)] * count)
     logits, choices = [], []
     for i, allowed in enumerate(GRAMMAR):
@@ -112,27 +115,39 @@ def tasks(split):
 
 
 def train(args):
-    from peft import LoraConfig, get_peft_model
-    from transformers import AutoModelForCausalLM, AutoTokenizer
-
     root = args.out.resolve()
     root.mkdir(parents=True)
     print(root, flush=True)
     torch.manual_seed(args.seed)
     torch.set_num_threads(3)
     training, val = tasks("train"), tasks("val")
-    assert {t["family_id"] for t in training}.isdisjoint(t["family_id"] for t in val)
+    if not training or len(val) != 1 or {t["family_id"] for t in training} & {t["family_id"] for t in val}:
+        raise ValueError("Expected training tasks and one disjoint validation family")
     manifest = {
         "status": "running",
         "review": "not_reviewed",
         "model": MODEL,
         "revision": REVISION,
         "seed": args.seed,
+        "temperature": TEMPERATURE,
+        "sandbox": "bubblewrap",
         "group_size": args.group_size,
         "steps": args.steps,
         "updates": [],
     }
     save(root / "manifest.json", manifest)
+    try:
+        _optimize(args, root, training, val, manifest)
+    except (Exception, KeyboardInterrupt) as error:
+        manifest.update(status="failed", error_type=type(error).__name__)
+        save(root / "manifest.json", manifest)
+        raise
+
+
+def _optimize(args, root, training, val, manifest):
+    from peft import LoraConfig, get_peft_model
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
     tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
     base = AutoModelForCausalLM.from_pretrained(
         MODEL, revision=REVISION, dtype=torch.float32, use_safetensors=True
@@ -178,7 +193,7 @@ def train(args):
                 update["optimizer_steps"] += 1
         manifest["updates"].append(update)
         save(root / "manifest.json", manifest)
-        model.save_pretrained(group / "adapter")
+        model.save_pretrained(group / "adapter", save_embedding_layers=False)
     delta = sum((p.detach() - start).square().sum().item() for p, start in zip(params, initial)) ** 0.5
     if not delta > 0:
         raise RuntimeError("No weight change. Inspect the recorded group rewards.")

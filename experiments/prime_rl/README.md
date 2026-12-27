@@ -103,6 +103,18 @@ sampled PNGs under `runs/astra/render-grpo/`. The manifest records advantages,
 optimizer steps, the weight change and the final adapter path. Retain the
 base model revision in the manifest when loading the adapter with PEFT.
 
+To check how sampling changed even when the greedy edit stayed the same,
+pass the printed directory to the evaluator.
+
+```bash
+.venv-grpo/bin/python -m experiments.prime_rl.evaluate_grpo "runs/astra/render-grpo/<run-id>"
+```
+
+The evaluator reloads the adapter, enumerates all 270 allowed edits and
+writes `readability.json`. It sums the conditional probabilities of the
+edits that pass the source check at the training temperature. This uses
+the code grader only and launches no additional renders.
+
 Each prompt gets its own group. The policy samples at temperature 1.5,
 normalizes the combined rewards within the group and takes two gradient
 steps using a clipped ratio (0.8 to 1.2) and a KL penalty of 0.02 against

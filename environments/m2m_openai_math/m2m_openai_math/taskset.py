@@ -131,7 +131,7 @@ class M2MOpenAIMathTask(vf.Task[M2MOpenAIMathData, vf.State, M2MOpenAIMathTaskCo
         # Attach compact structured diagnostics onto Prime Traces (`trace.info`)
         try:
             info = getattr(trace, "info", None)
-            if isinstance(info, dict) and "m2m_eval" not in info:
+            if isinstance(info, dict):
                 info["m2m_eval"] = {
                     "scene_class": result.det.scene_class,
                     "det": result.det.details,

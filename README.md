@@ -217,6 +217,14 @@ updates a SmolLM2-135M LoRA adapter using actual Manim renders. The model
 fills in title size and formula scale in a fixed scene. Bubblewrap isolates
 each render and the trainer compares rewards within each prompt group.
 
+In the first CPU run, two groups of four samples produced four optimizer
+updates. All ten renders succeeded, including validation before and after
+training. On the one held-out prompt, greedy decoding chose the same edit
+both times and earned 0.86835. At temperature 1.5 the probability of
+passing the source readability check rose from 48.2% to 50.2% across the
+270 possible edits. This small run verifies the training loop. It provides
+no evidence of better held-out video quality.
+
 For full Python completions, the [Prime repair recipe](configs/prime_factory/m2m-openai-math-rl-repair-grpo.toml)
 requires sandbox evidence for all reward components. It targets the
 unpublished 0.3.2 environment and uses paid hosted compute.
