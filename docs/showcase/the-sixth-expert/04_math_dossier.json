@@ -1,0 +1,304 @@
+{
+  "formulas": [
+    {
+      "act_number": 1,
+      "id": "grid",
+      "latex_parts": [
+        "123",
+        "\\times 40",
+        "=4{,}920"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Use only tokens both machines saw.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Ignore the three hash layers.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Compare each learned layer at a shared token position. Height counts six minus the intersection size.",
+      "common_misreading": "Swapping order inside a set leaves its height unchanged."
+    },
+    {
+      "act_number": 2,
+      "id": "choice",
+      "latex_parts": [
+        "S(h)",
+        "=",
+        "\\mathrm{TopSix}",
+        "\\left(s(h)\\right)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The six largest scores decide who runs.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Sort all 256 selection scores within one layer. The always-on shared expert sits outside the competition.",
+      "common_misreading": "The same expert number at another layer refers to another network."
+    },
+    {
+      "act_number": 3,
+      "id": "gate",
+      "latex_parts": [
+        "s_i(h)",
+        "=",
+        "\\sqrt{\\log(1+e^{z_i})}",
+        "+ b_i",
+        "\\qquad z_i=w_i^{\\mathsf T}h"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "Compress the response with a smooth curve.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The bias changes selection.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Project the input onto one router row.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "h is the incoming vector after RMS normalization. Selection adds a learned bias after square-root softplus.",
+      "common_misreading": "The weights mixing expert outputs use the unbiased responses."
+    },
+    {
+      "act_number": 4,
+      "id": "deriv",
+      "latex_parts": [
+        "g_i=\\nabla_h s_i",
+        "=",
+        "\\frac{\\sigma(z_i)}{2\\sqrt{\\log(1+e^{z_i})}}",
+        "w_i"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "Apply the chain rule to the square root and softplus.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The router row sets the direction.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The derivative of softplus is sigmoid. The bias is constant in h.",
+      "common_misreading": "These derivatives act on a real-valued approximation of finite-precision inference."
+    },
+    {
+      "act_number": 4,
+      "id": "gap",
+      "latex_parts": [
+        "\\Delta_{ij}",
+        "=",
+        "s_i-s_j",
+        "\\qquad \\nabla\\Delta_{ij}",
+        "=",
+        "g_i-g_j"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The gap vanishes at a tie.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Subtract the gradients to get a normal.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Keep i and j fixed while differentiating. The negative gradient is the fastest local decline in their gap.",
+      "common_misreading": "The indices designate experts, not moving ranks."
+    },
+    {
+      "act_number": 5,
+      "id": "dist",
+      "latex_parts": [
+        "d_{ij}",
+        "\\approx",
+        "|s_i-s_j|",
+        "\\big/",
+        "\\lVert g_i-g_j\\rVert_2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "Measure the current gap.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "This norm measures how quickly the gap can close.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Set the first-order Taylor expansion of the gap to zero. Cauchy-Schwarz minimizes the step length along the normal when its norm is nonzero.",
+      "common_misreading": "This local Euclidean estimate may differ from the exact distance to a curved surface."
+    },
+    {
+      "act_number": 5,
+      "id": "path",
+      "latex_parts": [
+        "h(t)",
+        "=",
+        "h_{\\rm H200}",
+        "+t(h_{\\rm Pi}-h_{\\rm H200})"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 3,
+          "plain_words": "Connect the two observed inputs by a straight line.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Use the direction toward the tie and the orthogonal component of the displacement as axes. Compute the 256 smooth scores along this constructed chord and bisect the crossing.",
+      "common_misreading": "The interior is interpolated. Only the two endpoints were measured."
+    },
+    {
+      "act_number": 6,
+      "id": "pairs",
+      "latex_parts": [
+        "4{,}920",
+        "\\times 6",
+        "\\times 250",
+        "=7{,}380{,}000"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "Test each selected expert.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Compare it against every excluded expert.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Every selected member competes with every outsider. The minimum distance is one ranking statistic per decision.",
+      "common_misreading": "Pairs sharing inputs and experts are dependent."
+    },
+    {
+      "act_number": 7,
+      "id": "linear",
+      "latex_parts": [
+        "\\widehat{s}_i",
+        "=",
+        "s_i(h_{\\rm H200})",
+        "+g_i^\\mathsf{T}",
+        "(h_{\\rm Pi}-h_{\\rm H200})"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 4,
+          "plain_words": "Now supply the measured direction as well.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Update all 256 scores and take the top six again. Compare that predicted set change to the observed one on the 117 completed positions.",
+      "common_misreading": "This requires both router inputs. It cannot forecast an unseen run from H200 scores alone."
+    }
+  ],
+  "color_identity": {
+    "incumbent and gradient": "light, cyan #52d6cf",
+    "challenger and gap": "interaction, amber #ffbf68",
+    "rank seven": "matter, coral #ef7968",
+    "grid and baseline": "structure, slate #546b85"
+  },
+  "numbers": {
+    "summary": {
+      "paired_input_positions": 117,
+      "decisions": 4920,
+      "changed": 1139,
+      "one": 1053,
+      "deeper": 252,
+      "higher": 152,
+      "other_pair": 394,
+      "rank8": 220,
+      "rank9": 24,
+      "auc_margin": 0.7364247186675024,
+      "auc_distance": 0.7582900872831418,
+      "projected_tp": 1099,
+      "projected_fp": 11,
+      "projected_fn": 8,
+      "exact_set_predictions": 4642,
+      "max_logit_residual": 0.0018807707343171387,
+      "overlap": 28282,
+      "nearest_swap_observed": 635,
+      "nonseventh_observed": 14,
+      "distance_median_changed": 0.01664280952072115,
+      "distance_median_same": 0.04917127162890968
+    },
+    "input_step": [
+      0.22531891987992142,
+      5.945512483482283
+    ],
+    "ranked_competitors": [
+      {
+        "id": 100,
+        "gap": 0.0,
+        "score": 10.345538139343262,
+        "norm": 0.0
+      },
+      {
+        "id": 30,
+        "gap": 0.06535911560058594,
+        "score": 10.280179023742676,
+        "norm": 0.6637369487824942
+      },
+      {
+        "id": 179,
+        "gap": 0.07481575012207031,
+        "score": 10.270722389221191,
+        "norm": 0.8815820646631716
+      }
+    ],
+    "crossing": 0.3879523130377498,
+    "normal_tests": [
+      {
+        "id": 30,
+        "gap": 0.06536893747050776,
+        "normal_norm": 0.6636882921623444,
+        "estimate": 0.09849343169446464,
+        "tie_distance": 0.09786288222750095
+      },
+      {
+        "id": 179,
+        "gap": 0.07495154180430319,
+        "normal_norm": 0.8814347708810426,
+        "estimate": 0.08503356604526163,
+        "tie_distance": 0.08364258638766872
+      }
+    ],
+    "observer_changes": 876,
+    "precision": "Use captured FP32 scores for ranking. Recompute the smooth section in float64. Show five decimals for distances and one decimal percent for the crossing. Compute ROC using half credit for equal values."
+  }
+}

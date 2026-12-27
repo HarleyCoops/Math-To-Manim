@@ -1,0 +1,78 @@
+{
+  "run_id": "20261225-152235-the-sixth-expert-make-a-detailed-self-contained-",
+  "prompt": "The Sixth Expert. Make a detailed, self-contained 3D mathematical film about the full Substrate boundary experiment. A Raspberry Pi 5 and NVIDIA H200 received the same 92 prompt tokens and 31 common continuation tokens from a Dakota translation trial. How can a candidate ranked eighth beat seventh to the last open seat? Teach the derivative, the tie surface and the role of direction. Show the entire measured field, moving cameras and at least three genuine 3D constructions. Give viewers time to follow the arithmetic. The audience knows vectors but may be new to MoE. Use the house dark palette with luminous cyan for the incumbent and amber for the challenger. Illuminate the empirical finding and its limits. End with the observer effect. Keep raw inputs private. Use the accompanying research notes, 4,920-row geometry.csv and measured example. Embed the plotted series into the scene. Give a visual tour of one prefix, never a claim about all languages, training or quantum effects.\n\ngeometry.csv SHA-256 3357fbfbb488f6c17a09305afa71cf687867a99b2d26de7ebd0b55265575139a\n# The Sixth Expert\n**Substrate \u00b7 INTELLECT-4 \u00b7 Single-04 / 01-C1-t04 \u00b7 25 December 2026**\n\nThe film follows one real pair of expert selections. At prompt position 16, layer 16, both H200 builds selected experts {2, 15, 37, 100, 190, 205}. The Pi selected {2, 15, 37, 179, 190, 205}. The fully instrumented H200 placed expert 100 sixth, 30 seventh and 179 eighth. Ranks refer to that instrumented build. Positions start at 1, layers at 0.\n\n## Why the eighth expert mattered\n\n| Challenger | H200 rank | Gap behind 100 | Gradient norm | Estimated distance | Tie along normal\u00b9 |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| 30 | 7 | 0.06536 | 0.66374 | 0.09847 | 0.09786 |\n| 179 | 8 | 0.07482 | 0.88158 | 0.08487 | 0.08364 |\n\n\u00b9 An independent float64 calculation followed each pair's own negative gradient direction until the exact nonlinear scores tied. The estimate uses the recorded GPU logits and scores. The independent check recomputes logits from the recorded input and FP32 weights. Rounding differs. A line search checks a particular direction, without proving the global minimum distance.\n\n## Calculation\n\nLet h be the 4,096-dimensional input after the feed-forward RMS normalization. For expert i, the learned selection score is s\u1d62 = \u221asoftplus(z\u1d62) + b\u1d62 with z\u1d62 = w\u1d62\u00b7h. The bias affects selection. The model uses the unbiased activations to weight the selected experts. The continuous derivative in router input coordinates is\n\n    g\u1d62 = sigmoid(z\u1d62) w\u1d62 / (2 \u221asoftplus(z\u1d62))\n    d\u1d62\u2c7c \u2248 (s\u1d62 \u2212 s\u2c7c) / \u2016g\u1d62 \u2212 g\u2c7c\u2016\u2082\n\nWe minimized over the six active and 250 inactive experts at each learned decision. Each CUDA block used the gate weight Gram matrix to compute the gradient norms. A separate NumPy calculation verified the minimizing pair and distance for every decision. One exact sixth/seventh tie at position 46, layer 4 was resolved in the engine's recorded order. The calculation describes a smooth local approximation to a discrete finite-precision router. Its units are Euclidean distances at the normalized input.\n\nThe animation uses the plane spanned by the pair normal and the measured displacement h_Pi \u2212 h_H200. The horizontal coordinate follows the negative normal, the vertical coordinate follows the remaining component. The axes use different scales to show both directions. The curve shows equality of experts 100 and 179 only. Other experts may win elsewhere in the plane.\n\nThe endpoints are measured. Interior points follow h(t) = h_H200 + t(h_Pi \u2212 h_H200). Re-evaluating all 256 scores in float64 and bisecting the pair difference placed the tie at t = 0.387952, with five experts above it. A 101-point sweep verified that the two observed sets were the only sets on that grid. This is an interpolation within one layer. The machines did not run through the intermediate states. The illustration was chosen after inspection for a clean swap on a prompt position where both GPU builds agreed on membership.\n\n## Results across one prefix\n\n92 prompt tokens and 31 shared continuation tokens yielded 123 positions \u00d7 40 learned layers = 4,920 decisions, or 7,380,000 candidate pairs. We excluded the first three token-ID layers and the always-active shared expert. One H200 ran the replay with matched input IDs, batch chunks of 64 then 28 followed by single tokens, FP32 KV and the original quantized GGUF. The router matrices and biases were FP32 and matched the local store byte for byte.\n\n- The nearest challenger ranked below seventh on 252 decisions (5.12%). Rank 8 accounted for 220 of those cases, rank 9 for 24. A different active expert than sixth was nearest to losing its place 152 times. The nearest pair differed from 6/7 on 394 decisions overall.\n- The instrumented GPU and Pi differed on 1,139 expert sets. In 1,053 of these decisions a single expert changed. The nearest pair actually exchanged membership on 635 decisions, including 14 where the entering expert started below seventh.\n- Distance alone provides a ranking. AUC here is the chance that a randomly chosen changed decision had a smaller value than an unchanged one, with half credit for ties. These are descriptive results from correlated observations.\n\n| Scope | Score gap 6/7 | Distance 6/7 | Minimum distance |\n| --- | ---: | ---: | ---: |\n| Full prefix | 0.7364 | 0.7582 | 0.7583 |\n| Prompt | 0.7262 | 0.7524 | 0.7523 |\n| Common continuation | 0.7690 | 0.7915 | 0.7923 |\n| Average of 40 within-layer AUCs | 0.7803 | 0.7998 | 0.8001 |\n\nThe gradient normalization improved the ranking on this prefix. Scanning all pairs added little to that aggregate metric, although it sometimes changed the identity of the nearest competitor. A prospective test needs independent prompts and a stable capture method.\n\n## Direction and measurement limits\n\nThe second Pi capture ended by signal during position 118. We retained 117 complete paired inputs (4,680 decisions) for the directional check. Each matched the corresponding original Pi IDs in order. The earlier Pi route IDs cover all 123 positions for set comparisons.\n\nFor each completed pair we estimated all scores with s\u1d62(H200) + g\u1d62(H200)\u00b7(h_Pi \u2212 h_H200) and selected the top six. This retrospective reconstruction uses both measured inputs. It detected 1,099 of 1,107 changes with 8 misses, 11 false alarms and 3,562 true negatives. It recovered the full Pi set on 4,642 of 4,680 decisions. These numbers cannot predict a Pi input from an H200 run alone.\n\n**Instrumentation matters.** On the same H200 the original executable exactly reproduced the earlier GPU route IDs, while the full-capture build differed on 876 of 4,920 sets. Two executions of the full-capture build gave identical route and state file hashes. The comparison cannot attribute the difference to one kernel, the observer alone, or the hardware alone. No GRPO training or reward update took place.\n\n## Inspect and reproduce\n\n- Run `python3 metrics.py` beside `geometry.csv` to recalculate the aggregate measurements with the standard library. Blank directional fields indicate unavailable Pi inputs. Ranks are one-based. Expert IDs are local to each layer.\n- `film.json` contains the selected example, its score curves and the 123 \u00d7 40 swap counts. Use Manim Community 0.20.1 with `python -m manim -qm sol_scene.py TheSixthExpert` in this folder. The Math-To-Manim Sol checkout can also run `render.py m` with the repository on PYTHONPATH.\n- `distance.cu` contains the CUDA calculation. The local experiment folder holds the model-dependent inputs and private captures. Those are excluded from the review bundle.\n\nRecorded results\n{\n \"paired_input_positions\": 117,\n \"decisions\": 4920,\n \"changed\": 1139,\n \"one\": 1053,\n \"deeper\": 252,\n \"higher\": 152,\n \"other_pair\": 394,\n \"rank8\": 220,\n \"rank9\": 24,\n \"auc_margin\": 0.7364247186675024,\n \"auc_distance\": 0.7582900872831418,\n \"projected_tp\": 1099,\n \"projected_fp\": 11,\n \"projected_fn\": 8,\n \"exact_set_predictions\": 4642,\n \"max_logit_residual\": 0.0018807707343171387,\n \"overlap\": 28282,\n \"nearest_swap_observed\": 635,\n \"nonseventh_observed\": 14,\n \"distance_median_changed\": 0.01664280952072115,\n \"distance_median_same\": 0.04917127162890968\n}\nLayer, changed sets, nearest rival ranked below seventh\n3, 9, 5\n4, 6, 4\n5, 15, 15\n6, 13, 5\n7, 14, 5\n8, 23, 8\n9, 15, 6\n10, 13, 7\n11, 14, 6\n12, 15, 8\n13, 12, 10\n14, 22, 9\n15, 33, 8\n16, 28, 10\n17, 30, 4\n18, 34, 5\n19, 22, 7\n20, 31, 6\n21, 22, 4\n22, 23, 9\n23, 39, 1\n24, 21, 4\n25, 27, 2\n26, 32, 2\n27, 34, 3\n28, 40, 6\n29, 34, 7\n30, 44, 5\n31, 35, 6\n32, 38, 3\n33, 33, 5\n34, 43, 8\n35, 29, 9\n36, 41, 4\n37, 43, 11\n38, 46, 7\n39, 39, 8\n40, 42, 4\n41, 43, 9\n42, 42, 7",
+  "model": "Codex operator session",
+  "command": "operator",
+  "offline": false,
+  "created_utc": "2026-12-25T15:22:35.740577+00:00",
+  "stages": [
+    {
+      "stage": "intent",
+      "artifact": "01_intent.json",
+      "bytes": 2031
+    },
+    {
+      "stage": "cartographer",
+      "artifact": "02_knowledge_map.json",
+      "bytes": 2951
+    },
+    {
+      "stage": "curriculum",
+      "artifact": "03_curriculum.json",
+      "bytes": 4104
+    },
+    {
+      "stage": "math-director",
+      "artifact": "04_math_dossier.json",
+      "bytes": 7058
+    },
+    {
+      "stage": "cinematographer",
+      "artifact": "05_shot_list.json",
+      "bytes": 13619
+    },
+    {
+      "stage": "scene-composer",
+      "artifact": "06_scene_spec.json",
+      "bytes": 24570
+    },
+    {
+      "stage": "codegen",
+      "artifact": "mythos_scene.py"
+    }
+  ],
+  "schema_version": 2,
+  "artifacts": {
+    "intent": "01_intent.json",
+    "knowledge_map": "02_knowledge_map.json",
+    "curriculum": "03_curriculum.json",
+    "math_dossier": "04_math_dossier.json",
+    "shot_list": "05_shot_list.json",
+    "scene_spec": "06_scene_spec.json",
+    "scene": "mythos_scene.py",
+    "manifest": "manifest.json",
+    "validation": "validation.json"
+  },
+  "status": {
+    "validation": "complete",
+    "render": "complete",
+    "run": "completed",
+    "outcome": "film_ready"
+  },
+  "operator_note": "Stages answered by an operator acting as the model backend (scripts/operate_mythos_chain.py); every reply was checked by the harness.",
+  "static_check": {
+    "passed": true,
+    "detail": null
+  },
+  "renders": [
+    {
+      "exit_code": 0,
+      "log": "render_workspace_0.log",
+      "quality": "m",
+      "seconds": 443.5
+    }
+  ],
+  "scene_file": "mythos_scene.py",
+  "scene_name": "TheSixthExpertJourney",
+  "completed_utc": "2026-12-25T15:30:00.085554+00:00"
+}

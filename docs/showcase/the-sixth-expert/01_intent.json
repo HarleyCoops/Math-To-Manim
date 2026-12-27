@@ -1,0 +1,32 @@
+{
+  "core_claim": "The router picks six high scores, yet the easiest expert to displace depends on how fast a gap closes and which way the input moves.",
+  "audience": "People who picture the layers of a model in motion, including the experimenter. They can read a vector, but may never have seen how a router works. Take them from a seat changing hands to a gradient difference, then back to a testable count.",
+  "emotional_arc": [
+    "Recognition when identical words trace different paths through a frozen model.",
+    "Surprise when a lower-ranked rival reaches a tie sooner.",
+    "Understanding as a camera flight turns a fraction into a surface.",
+    "Caution as the instrument itself changes the result."
+  ],
+  "scope": {
+    "in": [
+      "One INTELLECT-4 replay, 123 positions across 40 learned layers. Compare unordered sets, separate active and inactive ranks and show the full measured field.",
+      "Use the measured contest at position 16 and layer 16, differentiable score function, all 7,380,000 pair comparisons, ordinal discrimination, and paired displacement reconstruction on the first 117 positions.",
+      "Show a quantified control for the instrumented H200 build."
+    ],
+    "out": [
+      "Language competence and GRPO learning claims",
+      "Attributing changes to one kernel",
+      "Treating a smooth local estimate as a global minimum"
+    ]
+  },
+  "duration_seconds": 192,
+  "act_count": 7,
+  "source_text": "g\u1d62 = sigmoid(z\u1d62) w\u1d62 / (2 \u221asoftplus(z\u1d62))\nd\u1d62\u2c7c \u2248 (s\u1d62 \u2212 s\u2c7c) / \u2016g\u1d62 \u2212 g\u2c7c\u2016\u2082",
+  "honesty": "Rank eight refers to the captured H200 build. Mark measured endpoints, projected quantities, interpolation and partial capture separately. A labelled ranking comparison and the 876 altered sets stay visible long enough to read.",
+  "title_options": [
+    "The Sixth Expert",
+    "Closer Than Seventh",
+    "When the Router Changes Its Mind"
+  ],
+  "the_big_zoom": "Enter the norm of the gradient difference, then tilt up into a computed score landscape. Trace the tie along a path between two recorded 4,096-dimensional inputs."
+}

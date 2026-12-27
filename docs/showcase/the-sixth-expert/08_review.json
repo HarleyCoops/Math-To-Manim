@@ -1,0 +1,43 @@
+{
+  "reviewer": "Codex operator session",
+  "stage": "render review",
+  "render": "Manim Community 0.20.1, Cairo, 1280x720, 30 fps nominal",
+  "sha256": "7f3930bda71f4e972fd908d04c324dabb892b5f5465407b2f3c7a784284e2701",
+  "duration_seconds": 217.229102,
+  "frames": 6517,
+  "preview_revision": "At the initial angle the gold surface appeared edge-on during the tie. Lowered the camera inclination so the white intersection remains visible.",
+  "sampled_seconds": [
+    1,
+    15,
+    22,
+    30,
+    41,
+    52,
+    57,
+    65,
+    76,
+    85,
+    96,
+    114,
+    121,
+    129,
+    133,
+    138,
+    142,
+    158,
+    176,
+    187,
+    196,
+    205,
+    209,
+    214
+  ],
+  "observations": [
+    "The example marker and six seats are legible. The camera isolates the gradient difference and its norm.",
+    "The two score paths reach the illuminated tie on the white curve. The teal and gold sheets separate again at the Pi endpoint.",
+    "The two distance curves nearly overlap. Numeric AUC labels keep the small difference readable.",
+    "The last act distinguishes paired inputs from the same-device control."
+  ],
+  "verification": "verify.py matched all 4,920 records to the public table. The independent 256-score check yielded t = 0.387952313 with five scores above the tied pair.",
+  "limits": "Sampled frames establish composition at the sampled times. The manifest uses a relative scene path. The local render log and private model data are omitted."
+}

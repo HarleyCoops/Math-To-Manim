@@ -1,0 +1,75 @@
+{
+  "acts": [
+    {
+      "act_number": 1,
+      "title": "The Sixth Expert",
+      "headline": "The Sixth Expert",
+      "opening_question": "Can two machines read the same words and choose different experts?",
+      "teaches": "trace",
+      "narrative": "Pair the Pi and H200 on the same prompt and common continuation. Build a surface from how many of the six slots changed at each position and learned layer. Pick out a single replacement and give it coordinates.",
+      "payoff": "A peak marks a different computation on the same text.",
+      "estimated_seconds": 25
+    },
+    {
+      "act_number": 2,
+      "title": "Who gets the sixth seat?",
+      "headline": "Six experts get a seat.",
+      "opening_question": "What happened at position 16 in layer 16?",
+      "teaches": "set",
+      "narrative": "Show all 256 candidate scores before selection. Lift the highest six into a ring. Five IDs remain while 100 leaves and 179 enters. Reveal that the challenger began in eighth place.",
+      "payoff": "The next expert in score order did not take the seat.",
+      "estimated_seconds": 23
+    },
+    {
+      "act_number": 3,
+      "title": "One input, many scores",
+      "headline": "Each expert sees the same input.",
+      "opening_question": "Why does the ordering move?",
+      "teaches": "score",
+      "narrative": "Normalize the incoming state and pair it with a row of the gate matrix. Apply the smooth square-root softplus and selection bias. Measure gaps for 30 and 179 behind 100. The smaller gap makes 30 look safer to bet on.",
+      "payoff": "The margin tells us how far the scores must move.",
+      "estimated_seconds": 25
+    },
+    {
+      "act_number": 4,
+      "title": "A tie has a direction",
+      "headline": "How fast can a gap close?",
+      "opening_question": "Which input change closes each gap fastest?",
+      "teaches": "normal",
+      "narrative": "Differentiate a score, then subtract the two gradient vectors. The steepest local decline in their gap lies along the negative normal. Intersect both linear approximations with zero and compare distances. Test each estimate by searching along its own normal.",
+      "payoff": "A larger initial score gap can vanish after a shorter step.",
+      "estimated_seconds": 31
+    },
+    {
+      "act_number": 5,
+      "title": "Crossing the boundary",
+      "headline": "Watch eighth place take sixth.",
+      "opening_question": "Where do the scores actually tie along the observed direction?",
+      "teaches": "crossing",
+      "narrative": "Zoom into the denominator and turn it into a coordinate axis. Lay out the plane containing the measured input displacement and the local pair normal. Lift the scores into two surfaces, trace their seam and follow the interpolated path. Check all 256 experts at the crossing.",
+      "payoff": "The two experts tie 38.8 percent of the way along this constructed path.",
+      "estimated_seconds": 35
+    },
+    {
+      "act_number": 6,
+      "title": "A full sweep",
+      "headline": "How often does rank mislead us?",
+      "opening_question": "Does this one reversal matter across the trace?",
+      "teaches": "rank",
+      "narrative": "Enumerate the 1,500 active and inactive pairs per decision. Count the cases where a lower-ranked candidate is nearer. Trace the empirical ranking curves for three predictors, then compare their areas. Separate identifying the rival from identifying sensitive positions.",
+      "payoff": "Normalizing the margin helped more than widening the search.",
+      "estimated_seconds": 26
+    },
+    {
+      "act_number": 7,
+      "title": "A measurement changes the picture",
+      "headline": "Can we reconstruct the switch?",
+      "opening_question": "What changes once we know the direction and check the measuring instrument?",
+      "teaches": "control",
+      "narrative": "Apply the linear score update to every expert on the 117 completed inputs. Display detections, misses and false alarms. Compare repeated H200 builds and reveal a new field of changes. End with the need for a stable capture and independent prompts.",
+      "payoff": "We reconstructed one observed difference and found a limit of the apparatus.",
+      "estimated_seconds": 27
+    }
+  ],
+  "through_line": "A disagreement becomes a contest, the contest becomes a distance, and a measured direction turns distance into a particular crossing. The full trace tests how well the idea travels. A final same-device control asks how much of that trace depends on observation."
+}

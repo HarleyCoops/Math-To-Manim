@@ -1,0 +1,24 @@
+{
+  "latex": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "issues": []
+  },
+  "manim_code": {
+    "valid": true,
+    "scene_names": [
+      "TheSixthExpertJourney"
+    ],
+    "errors": [],
+    "warnings": [],
+    "suggestions": []
+  },
+  "complexity": {
+    "scene_classes": 1,
+    "tex_calls": 1,
+    "wait_calls": 33
+  },
+  "ran_at": "2026-12-25T15:22:36.534328+00:00",
+  "source_sha256": "616dd685d582ae40a0a82596085a63b4423371d6bcf38306424c0fdba5e70c3e"
+}
