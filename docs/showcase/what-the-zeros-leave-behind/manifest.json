@@ -1,0 +1,145 @@
+{
+  "status": "completed",
+  "run_id": "20261227-152342-cc1fd0",
+  "model": "gpt-6.3-astra",
+  "evaluator": "disabled",
+  "review_mode": "off",
+  "stages": {
+    "intent": {
+      "artifact": "01_intent.json",
+      "sha256": "c3ccef6337d9f2795da9856ee661d4932f0c8a8bb904b261083ecade557479c2"
+    },
+    "cartographer": {
+      "artifact": "02_knowledge_map.json",
+      "sha256": "01a69003a464beb8d61c838683477456dcc704b03a47efc09b20af4f52e3aa3f"
+    },
+    "curriculum": {
+      "artifact": "03_curriculum.json",
+      "sha256": "1f9faf970c05732defc66bfe0efa48566682e1cb261f0f115b72d866867663c6"
+    },
+    "math-director": {
+      "artifact": "04_math_dossier.json",
+      "sha256": "bb885d4fe83d51682ad5ae4201a9e9d165404e2662d0d771b5bd89e76d384bd1"
+    },
+    "cinematographer": {
+      "artifact": "05_shot_list.json",
+      "sha256": "c17ea2af60e4de97b77c0ceb502e1c158a01ec3579bd743cc5a3c140e030a15f"
+    },
+    "scene-composer": {
+      "artifact": "06_scene_spec.json",
+      "sha256": "ba06412f6ec2a6dfc12065cebaa51fcda8d32680f8e6d9a778be15d3a02d3e81"
+    }
+  },
+  "events": [
+    {
+      "stage": "render",
+      "review": {
+        "approved": false,
+        "repair_stage": "scene",
+        "feedback": "TypeSafe Jev disabled by request. Astra evidence audit retained; no Jev approval claimed.",
+        "defects": [],
+        "evaluator": "disabled",
+        "model": "disabled",
+        "answers": {},
+        "policy_version": "typesafe-jev-v1"
+      }
+    }
+  ],
+  "production": "film",
+  "request_sha256": "608fa5a2ecebf61510188a5c5096e55517f47de5bf4dcefd7ed170dbdd4e27d8",
+  "error": null,
+  "acts": [
+    {
+      "act": 1,
+      "title": "What the Zeros Leave Behind",
+      "seconds": 27.0,
+      "ok": true,
+      "driver": "codex-sdk",
+      "attempts": 1,
+      "reused": true,
+      "draft_seconds": 25.799,
+      "build_seconds": 189.8,
+      "sha256": "ee61dc47e2b44a6d6a55fa78dd04efed73512ad59c682013b0434db84e359c42"
+    },
+    {
+      "act": 2,
+      "title": "When Even the Slope Disappears",
+      "seconds": 31.0,
+      "ok": true,
+      "driver": "codex-sdk",
+      "attempts": 1,
+      "reused": true,
+      "draft_seconds": 31.267,
+      "build_seconds": 210.4,
+      "sha256": "78e20bf9472a8ec1c277b192b440d22ddbb15f998dda52e19f04968ee3805495"
+    },
+    {
+      "act": 3,
+      "title": "Two Ways to Make Two",
+      "seconds": 34.0,
+      "ok": true,
+      "driver": "codex-sdk",
+      "attempts": 2,
+      "reused": true,
+      "draft_seconds": 34.266,
+      "build_seconds": 487.2,
+      "sha256": "c65ac8fbdbf4e274c8debb0e50d006e4f9cdab2c1f310924bdd19f87a90f27ad"
+    },
+    {
+      "act": 4,
+      "title": "The Square That Unlocks the Fraction",
+      "seconds": 30.0,
+      "ok": true,
+      "driver": "codex-sdk",
+      "attempts": 4,
+      "reused": true,
+      "draft_seconds": 30.266,
+      "build_seconds": 1053.2,
+      "sha256": "2cc90df29b2228e8a20fd7fa35577278a6ceb8bafb3f9c079482695316314a21"
+    },
+    {
+      "act": 5,
+      "title": "What the Surviving Number Means",
+      "seconds": 36.0,
+      "ok": true,
+      "driver": "codex-sdk",
+      "attempts": 1,
+      "reused": true,
+      "draft_seconds": 36.199,
+      "build_seconds": 310.9,
+      "sha256": "124035b59cc5dec8ce98fd4d2de575c80af370bf0f4b003d8933d30ed95a6354"
+    },
+    {
+      "act": 6,
+      "title": "One Hidden Number Revealed",
+      "seconds": 28.0,
+      "ok": true,
+      "driver": "codex-sdk",
+      "attempts": 2,
+      "reused": true,
+      "draft_seconds": 28.265,
+      "build_seconds": 280.1,
+      "sha256": "4a4295854c036362d540c081a25499a6da5d8a7c2f8f7a0fb964ad80f7e242de"
+    }
+  ],
+  "scene_sha256": "76b402970961783f7c42ed344512abab9c206d1be3f0704ea0576267d58d0550",
+  "segment_seconds": [
+    25.5,
+    31.0,
+    34.0,
+    30.0,
+    36.0,
+    28.0
+  ],
+  "video": "WhatTheZerosLeaveBehindJourney.mp4",
+  "video_sha256": "0ffad83534e3e8caa6792d35a6ff714bb244cd1305aebfa26686bce70714d9ab",
+  "metadata": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60.0,
+    "duration_s": 184.5,
+    "frames": 11070
+  },
+  "review_status": "astra_only",
+  "completed_utc": "2026-12-27T16:20:48.854607+00:00"
+}
