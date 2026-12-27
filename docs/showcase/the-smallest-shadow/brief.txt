@@ -1,0 +1,52 @@
+Make a generous, unhurried, deeply explanatory 3D mathematical film about ONE result only, Lemma 2.1 in Section 2 of OpenAI's "Finite angular cylinder covers below the half-area bound" (September 27, 2026). How small can the orthogonal shadow of this regular tetrahedron get, and why can no viewing direction beat that area? Give the full reasoning in this short lemma. Assume a curious viewer who knows basic geometry but has never seen a face area vector. Do not survey the paper or the cylinder construction.
+
+Use the three-dimensional space itself to explain the reasoning. Give the viewer time to look, predict and check, with a detailed plain-English explanation in successive short, readable captions. Let them track the same solid, parallel rays, individual faces and their exact shadows on a perpendicular receiving plane through changes of viewpoint. Preserve the identities of the faces. Make the spatial cause of each mathematical step visible. A camera move should reveal something a fixed view would hide. Make depth, occlusion, and alignment meaningful. Keep the geometry large, accurate and legible. Connect each new symbol back to the thing the viewer just saw. Distinguish the camera from the direction of projection. Help the viewer understand why the proof works for every direction as well as seeing a direction attaining the minimum. Give this single idea the time and detail of a whole film. Let the six stages choose the actual presentation.
+
+Primary source at openai/math revision 0364b3e06d1c3b91010358658966a9ae79491f15, preprints/Finite-angular-cylinder-covers-below-the-half-area-bound-September-27-2026. The source is for mathematical fidelity. Explain the reasoning in original words.
+
+Definition of the object used in the lemma (1.4)
+Set
+$H=\sqrt2$ and
+\begin{equation}\label{eq:tetrahedron}
+ K=\{(x,y,Ht):0\le t\le1,\ |x|\le1-t,\ |y|\le t\}.
+\end{equation}
+Its vertices are $(\pm1,0,0)$ and $(0,\pm1,H)$, so it is a regular
+tetrahedron of edge length $2$.
+
+Section 2, Lemma 2.1 and its complete proof
+\section{Geometry and the finite construction}\label{sec:construction}
+
+We first fix the area scale against which the covering will be measured.
+We then specify every triangle and every axis in the finite covering.
+The projection calculation is the facet-area-vector form of Cauchy's
+projection formula; see \cite[p.~83, equation~(1)]{Martini1991} for its
+projection-body formulation. We include the face-by-face proof for this tetrahedron.
+
+\begin{lemma}\label{lem:projection-minimum}
+For the tetrahedron \eqref{eq:tetrahedron}, $A_{\min}(K)=H$.
+\end{lemma}
+\begin{proof}
+The outward face area vectors (unit normal multiplied by face area) are
+\[
+ (0,\pm H,-1),\qquad (\pm H,0,1).
+\]
+Indeed, the supporting planes are $\pm Hy-z=0$ and
+$\pm Hx+z=H$. The displayed outward normals have length $\sqrt3$,
+which is the area of each equilateral face of side length $2$.
+For a unit vector $u$, the faces with positive scalar product against $u$ project to partition the shadow, apart from the projections of edges and parallel faces, which have area zero.
+They give the forward endpoints of the chords parallel to $u$.
+The projected area of a face with area vector $N$ is $|N\cdot u|$,
+as follows by projecting its two edge vectors and taking their cross product.
+The sum of the four area vectors is zero. Thus the shadow area is half the sum of their absolute scalar products with $u$, namely
+\[
+ A(u)=\max(H|u_x|,|u_z|)+\max(H|u_y|,|u_z|).
+\]
+Put $U=\max(|u_x|,|u_z|/H)$ and $V=\max(|u_y|,|u_z|/H)$.
+Since $H^2=2$,
+\[
+ (U+V)^2\ge |u_x|^2+|u_y|^2+2|u_z|^2/H^2=1.
+\]
+Here $U^2\ge|u_x|^2$, $V^2\ge|u_y|^2$ and
+$UV\ge|u_z|^2/H^2$ account for the three terms separately.
+Hence $A(u)=H(U+V)\ge H$, with equality at $u=(1,0,0)$.
+\end{proof}

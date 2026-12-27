@@ -1,0 +1,144 @@
+{
+  "status": "completed",
+  "run_id": "20261227-164838-ee8e33",
+  "model": "gpt-6.3-astra",
+  "evaluator": "disabled",
+  "review_mode": "off",
+  "stages": {
+    "intent": {
+      "artifact": "01_intent.json",
+      "sha256": "1159a979841bf1734c81d9e1f9563945b763b432b456706adb418abaf7337e44"
+    },
+    "cartographer": {
+      "artifact": "02_knowledge_map.json",
+      "sha256": "6d2262ac6ab3375ee1b83613b78eea5ab7bad559d8d57b4b5fe017f648944c3f"
+    },
+    "curriculum": {
+      "artifact": "03_curriculum.json",
+      "sha256": "048812107e517fe0f37ecceca407239054b0e4f60ad1c790f9f4ae392b72d747"
+    },
+    "math-director": {
+      "artifact": "04_math_dossier.json",
+      "sha256": "54e96e7fdb235c23a19875cd7372779b5038ffd99291978424c9d057673f4fdd"
+    },
+    "cinematographer": {
+      "artifact": "05_shot_list.json",
+      "sha256": "3b7a7919d2f960b12754ac8c7cba278eeb3849b012bbf99c1500fdc3e28cf8d4"
+    },
+    "scene-composer": {
+      "artifact": "06_scene_spec.json",
+      "sha256": "c6acd2d1fb159bb3d76ca9697ba20ebca55c847f3774ec44bdca7b08493fa2e1"
+    }
+  },
+  "events": [
+    {
+      "stage": "render",
+      "review": {
+        "approved": false,
+        "repair_stage": "scene",
+        "feedback": "TypeSafe Jev disabled by request. Astra evidence audit retained; no Jev approval claimed.",
+        "defects": [],
+        "evaluator": "disabled",
+        "model": "disabled",
+        "answers": {},
+        "policy_version": "typesafe-jev-v1"
+      }
+    }
+  ],
+  "production": "film",
+  "request_sha256": "bf4e595e435c85b36888b97fe1e266bde2698f5d8d5ff7f462345bef79279903",
+  "error": null,
+  "acts": [
+    {
+      "act": 1,
+      "title": "One edge can disappear into a single point",
+      "seconds": 26.0,
+      "ok": true,
+      "driver": "codex-sdk",
+      "attempts": 3,
+      "reused": true,
+      "draft_seconds": 26.267,
+      "build_seconds": 1648.8,
+      "sha256": "b47b6f8a0621a2a5a89edec8c1fca0fb0bca475d7935af8303df46ac3386932a"
+    },
+    {
+      "act": 2,
+      "title": "One arrow can carry a face’s area and direction",
+      "seconds": 31.0,
+      "ok": true,
+      "driver": "codex-sdk",
+      "attempts": 3,
+      "reused": true,
+      "draft_seconds": 31.267,
+      "build_seconds": 1252.2,
+      "sha256": "142e0383e52b30dd1dfd021619faf5d8eca811607e73e9f646b249c9dee8d8ad"
+    },
+    {
+      "act": 3,
+      "title": "Follow one ray through the solid",
+      "seconds": 40.0,
+      "ok": true,
+      "driver": "codex-sdk",
+      "attempts": 1,
+      "draft_seconds": 40.266,
+      "build_seconds": 255.5,
+      "sha256": "4f42a10166f3077a0aacb952a64d934e92bd737d49734e1e3c3e7b3c9e27416a"
+    },
+    {
+      "act": 4,
+      "title": "Two pairs of faces measure the shadow",
+      "seconds": 33.0,
+      "ok": true,
+      "driver": "codex-sdk",
+      "attempts": 3,
+      "reused": true,
+      "draft_seconds": 33.266,
+      "build_seconds": 1054.5,
+      "sha256": "339d54838a9808075ad1c263e22f6509b9c923690b2e817ae804bc486919c2ac"
+    },
+    {
+      "act": 5,
+      "title": "The vertical part is hidden in both measurements",
+      "seconds": 45.0,
+      "ok": true,
+      "driver": "codex-sdk",
+      "attempts": 5,
+      "reused": true,
+      "draft_seconds": 45.266,
+      "build_seconds": 1275.2,
+      "sha256": "d71fdb2873b131020f5d8e14aa6bf3612802d57e6d85078918a5fee77bddadff"
+    },
+    {
+      "act": 6,
+      "title": "Our first triangle reaches the limit",
+      "seconds": 35.0,
+      "ok": true,
+      "driver": "codex-sdk",
+      "attempts": 3,
+      "reused": true,
+      "draft_seconds": 35.267,
+      "build_seconds": 954.2,
+      "sha256": "7d0b651d36808911075e37c4f57f0a7659054e67919fb663f742f6fa13f5335a"
+    }
+  ],
+  "scene_sha256": "e4f5f8ea599f59af5906b3ac20755bd640763b4f50d84331c2fc88ac8d2a9550",
+  "segment_seconds": [
+    26.0,
+    31.0,
+    40.0,
+    33.0,
+    45.0,
+    35.0
+  ],
+  "video": "TheSmallestShadowJourney.mp4",
+  "video_sha256": "1c5c5f2b4d578b7cf129b0b73bb52d1a3921c20a50ffa9696c640d1d0c49ef29",
+  "metadata": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60.0,
+    "duration_s": 210.0,
+    "frames": 12600
+  },
+  "review_status": "astra_only",
+  "completed_utc": "2026-12-27T18:44:37.964485+00:00"
+}

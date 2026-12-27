@@ -1,0 +1,673 @@
+{
+  "target": "For the regular tetrahedron K with vertices (±1,0,0) and (0,±1,H), where H = √2 and every edge has length two, the minimum area of an orthogonal projection onto a plane perpendicular to a unit direction u is exactly √2 square units. The proof has two indispensable parts. Projection along the x-axis produces a triangle of area H, establishing attainability. For an arbitrary unit direction, the four outward face area vectors give A(u) = max(H|u_x|,|u_z|) + max(H|u_y|,|u_z|) = H(U+V). Both U and V dominate |u_z|/H, so the mixed term in (U+V)² supplies at least the squared vertical component of the direction. Together with the two horizontal components, this forces (U+V)² ≥ 1 and hence A(u) ≥ H. This is precisely Lemma 2.1 in Section 2 of the supplied September 27, 2026 preprint “Finite angular cylinder covers below the half-area bound,” at openai/math revision 0364b3e06d1c3b91010358658966a9ae79491f15. The conclusion concerns orthogonal shadows of this edge-two tetrahedron. It does not establish uniqueness of the minimizing direction or any conclusion about perspective shadows or cylinder coverings.",
+  "nodes": [
+    {
+      "id": "minimum",
+      "name": "The smallest possible shadow is √2 square units",
+      "why_needed": "This is the destination of the film, where an exact attainable shadow meets a lower bound valid for every unit direction.",
+      "depth": 0,
+      "assumed": false,
+      "visual_seed": "At the sixth and final station, return to the original tetrahedron with precisely the original face identities and the rays aligned with its lower edge. Let the camera travel from a three-quarter view into alignment with the receiving plane's normal. The two lower vertices become one projected point, the upper edge remains a complete base, and the triangular region fills with a quiet, even glow. Let the universal lower bound and the measured triangle resolve into the source conclusion A_min(K) = H, with H = √2 already established. Finish on an unobstructed view of the physical experiment and a plain-language statement that this is the smallest orthogonal shadow of this tetrahedron. Leave the question of other possible equality directions open."
+    },
+    {
+      "id": "sharpness",
+      "name": "The original alignment reaches every required equality",
+      "why_needed": "The universal inequality becomes an exact minimum when the original triangular example is shown to attain its lower bound.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "Begin the final 22-second act with the thought that the original triangle can now be checked against the proof. Restore u = (1,0,0) and trace the unit arrow entirely along the lower edge. Its vertical and y-components disappear exactly. The two maxima consequently become U = 1 and V = 0. Reassemble their contributions into A(u) = H(1+0) = H. Match this calculation to the triangle with base two and height H. One outline can now serve as both the area actually achieved and the lower limit just proved. Give the viewer time to recognize that the two independent routes have arrived at the same quantity."
+    },
+    {
+      "id": "universal_bound",
+      "name": "Every direction casts at least H square units",
+      "why_needed": "An inequality covering an arbitrary unit direction rules out every proposed improvement on the candidate triangle.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "Pull back from the mixed term until the entire squared inequality is readable on the floor. Restore the two nonnegative lengths U and V alongside their sum. Since a nonnegative length whose square is at least one must itself be at least one, the combined length cannot finish before a unit reference mark. Restore the common scale H and arrive at the supplied expression A(u)=H(U+V)\\ge H. A small, freely oriented direction arrow remains associated with the argument. Its orientation has never been specialized during the inequality. The caption should communicate that the proof has covered every possible tilt."
+    },
+    {
+      "id": "complete_square_bound",
+      "name": "The three pieces of the square account for a whole unit direction",
+      "why_needed": "Combining the two horizontal estimates and the vertical estimate establishes the squared lower bound from which the area inequality follows.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "In the fifth station's top-down stage, reunite the three individually illuminated terms of the expansion. Under U² place the guaranteed x-component square, under V² the y-component square, and under 2UV the combined vertical guarantee. Preserve any excess as a visible unfilled or hatched margin so that an inequality never looks like an identity. Transform the three guarantees into the supplied line (U+V)^2\\ge |u_x|^2+|u_y|^2+2|u_z|^2/H^2=1. The unit arrow from the beginning of the proof supplies the meaning of the final one. The viewer should recognize that every dimension of the direction has now been accounted for."
+    },
+    {
+      "id": "mixed_term",
+      "name": "The mixed term restores the missing vertical dimension",
+      "why_needed": "The guarantee 2UV ≥ |u_z|² is the decisive step that completes the three-component lower bound.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "This is the film's largest mathematical zoom. With the camera straight above the floor, let the two square terms recede and move approximately two-and-a-half times closer to the gold 2UV. Pause on the question of where the vertical component went. Reveal the same length |u_z|/H inside each of the two factors. In an explicitly identified area schematic, place a square of side |u_z|/H inside each U-by-V rectangle. The two guaranteed squares together have area 2|u_z|²/H². Bring back the actual height segment of the tetrahedron and its established relationship H² = 2. The two guaranteed areas together equal |u_z|². Keep any remaining rectangular area visible because 2UV may exceed that value. Pull back to zoom one so the audience sees the indispensable mixed term in its original expression."
+    },
+    {
+      "id": "horizontal_terms",
+      "name": "The two square terms already protect the horizontal components",
+      "why_needed": "The estimates U² ≥ |u_x|² and V² ≥ |u_y|² identify exactly what remains to be proved about the vertical component.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "Visit U² and V² separately by dimming the other terms and centering the top-down camera on the active term. A segment of length |u_x| fits along the side of the U-square, so its square fits inside. The corresponding y-square fits inside the V-square. Use the same visual identities carried by the horizontal contributions from the face pairs. Return to the entire expression and leave the vertical component's place conspicuously unresolved. A short pause lets the audience predict what the two remaining rectangles might accomplish."
+    },
+    {
+      "id": "unit_components",
+      "name": "The squared components of a unit arrow add to one",
+      "why_needed": "The lower bound becomes a definite number only when the three component squares are recognized as the squared length of the arbitrary unit direction.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "Retain a small spatial construction from the original projection direction. Starting at its tail, form a right-angled path along the x, y and z axes ending at its tip. First expose the horizontal right triangle, then swing the camera to reveal the second triangle connecting its diagonal to the vertical component. Apply the familiar Pythagorean relationship twice. The resulting equality |u_x|² + |u_y|² + |u_z|² = 1 belongs to the arrow itself. It remains valid as the arrow changes direction. This can be recalled briefly during the fifth act after being established when the direction was introduced."
+    },
+    {
+      "id": "square_expansion",
+      "name": "Squaring the combined length exposes three contributions",
+      "why_needed": "Expanding (U+V)² produces the two square terms and the mixed term needed to compare the shadow with the squared length of a direction.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "Lay U and V end to end on the world-space floor. Build a square whose side is their combined length and divide each side at the same join. The result is one U-square, one V-square and two congruent U-by-V rectangles. Bring the pieces into view with a restrained stagger, then register them with the addressable terms in (U+V)² = U² + 2UV + V². The two rectangles should remain individually identifiable so that the factor of two has a visible origin. Mark this construction as an area schematic of the algebra. It is separate from the tetrahedron's actual receiving plane."
+    },
+    {
+      "id": "shared_vertical_floor",
+      "name": "Both maxima contain the same unavoidable vertical length",
+      "why_needed": "Knowing that both nonnegative factors dominate |u_z|/H makes it legitimate to multiply their lower bounds in the mixed term.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "Place the two maximum expressions on the floor with their corresponding comparison segments. Trace the vertical component from the same unit arrow into both expressions. Each receives a copy of the identical length |u_z|/H. Even when a horizontal segment is longer and determines the maximum, the vertical segment still fits inside the chosen length. Illuminate both copies together, then zoom into one and return to reveal its twin. The viewer should be able to anticipate that multiplying the two chosen lengths necessarily preserves at least the square of this shared quantity. Keep the quantities nonnegative throughout."
+    },
+    {
+      "id": "scaled_maxima",
+      "name": "Two lengths U and V describe the shadow after removing its common scale",
+      "why_needed": "Factoring out H converts the area expression into the sum of two nonnegative quantities whose individual lower bounds can be compared with direction components.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "Open the 40-second fifth act with a plain-language question about whether both contributions can shrink together. Return to the two face-pair contributions established at the previous station. Remove the common positive scale H from each, preserving the correspondence between the x-pair and U and between the y-pair and V. Introduce the source definitions U=\\max(|u_x|,|u_z|/H) and V=\\max(|u_y|,|u_z|/H). Give the audience time to see that the longer member of each comparison determines the result. Reassemble the lengths into A(u) = H(U+V). The new letters are short names for quantities whose physical origins are already familiar."
+    },
+    {
+      "id": "two_maxima",
+      "name": "Four face shadows reduce to two competing pairs",
+      "why_needed": "The exact two-maximum formula exposes the repeated vertical component that makes the universal lower bound possible.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "After the absolute-value identity has been understood, bring its two applications together. The pair of faces with x-directed normal components supplies max(H|u_x|,|u_z|), and the pair with y-directed normal components supplies max(H|u_y|,|u_z|). Preserve each original pair through its two face colors, a shared bracket and a small geometric reminder of its two triangles. Present the source display A(u)=\\max(H|u_x|,|u_z|)+\\max(H|u_y|,|u_z|). Let the two appearances of |u_z| brighten in succession. This is the first unobtrusive hint of the proof's final mechanism."
+    },
+    {
+      "id": "absolute_pair_identity",
+      "name": "Adding two opposite offsets keeps twice the larger magnitude",
+      "why_needed": "The identity |a+b| + |a−b| = 2 max(|a|,|b|) converts each complementary pair of absolute face contributions into a single maximum.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "Use a short number-line construction on the floor, explicitly identified as a schematic. Place two endpoints at −|b| and |b| and a movable point at |a|. The two distances from that point to the endpoints represent |a+b| and |a−b| in some order. While the point lies between the endpoints, their sum is the entire span 2|b|. When the point moves beyond the right endpoint, one distance gains |b| and the other loses |b|, leaving 2|a|. Pause at equality so the two descriptions meet visibly. Pull back from the maximum term to the complete identity. The original outer factor of one half will cancel the resulting factor of two for each face pair."
+    },
+    {
+      "id": "paired_contributions",
+      "name": "The four signed measurements come in complementary pairs",
+      "why_needed": "Substituting the actual face vectors reveals the precise shared and opposite components needed for the absolute-value identity.",
+      "depth": 9,
+      "assumed": false,
+      "visual_seed": "Arrange the four face contributions into two neighboring groups on the fourth station's floor. The faces with normals (H,0,1) and (−H,0,1) give Hu_x+u_z and −Hu_x+u_z. The faces with normals (0,H,−1) and (0,−H,−1) give Hu_y−u_z and −Hu_y−u_z. Let the camera visit one pair while the other dims. After taking ordinary magnitudes, express the pairs as |Hu_x+u_z| + |Hu_x−u_z| and |Hu_y+u_z| + |Hu_y−u_z|. The signs change because reflecting a signed number changes nothing about its magnitude. Carry the overall factor of one half visibly throughout."
+    },
+    {
+      "id": "half_absolute_sum",
+      "name": "Count all four face shadows and divide by two",
+      "why_needed": "The half-sum formula provides a direction-independent way to use all four faces without first deciding which ones supply the exits.",
+      "depth": 10,
+      "assumed": false,
+      "visual_seed": "Begin the 36-second fourth act with the observation that the shadow has already been covered twice. Show the forward faces depositing their exact projected triangles onto one receiving plane, followed by the backward faces depositing their own triangles onto a second parallel copy. Both assembled regions have the same outline and area, even when their interior seams differ. Bring the copies into alignment, then introduce A(u) = ½∑|N_i·u|. Zoom into the one-half only after the two complete coverings are visible. The reason for this half is the two ends of every ordinary chord. Keep it visually distinct from the earlier half that converted a parallelogram into a triangle."
+    },
+    {
+      "id": "vector_balance",
+      "name": "The four outward area arrows cancel exactly",
+      "why_needed": "Their zero sum guarantees that the positive scalar products equal the total magnitudes of the negative scalar products.",
+      "depth": 11,
+      "assumed": false,
+      "visual_seed": "Momentarily detach translated copies of the four area arrows from their face centers while their originals remain faintly visible. Pair the two x-family arrows to obtain a vertical resultant (0,0,2), then pair the y-family arrows to obtain (0,0,−2). Bring the resultants together until their tips and tails close. Their total is the zero vector. Project the four copied arrows onto the same arbitrary direction line. The signed lengths must also add to zero because taking a component preserves addition. Gather the positive lengths on one side and the magnitudes of the negative lengths on the other. Their equal extent makes the half-sum unavoidable."
+    },
+    {
+      "id": "forward_total",
+      "name": "The exit faces tile the complete shadow exactly once in area",
+      "why_needed": "Identifying the shadow with the sum of its positive face contributions connects individual triangular measurements to the area of the entire solid's projection.",
+      "depth": 11,
+      "assumed": false,
+      "visual_seed": "At the end of the third station, retain the receiving plane and let the forward faces project individually with their original colors. The resulting triangles meet precisely along projected seams. A camera sweep from an oblique view toward the plane's normal reveals how the seams divide a single region without overlapping interiors. Reverse attention to the backward endpoints to reveal a second complete subdivision. Give the viewer one ordinary ray to follow throughout this transition. For every nonexceptional point, the face containing the forward endpoint contributes once and only once. Express the conclusion as A(u) = ∑_{N_i·u>0} N_i·u once the visual partition is understood."
+    },
+    {
+      "id": "endpoint_sign",
+      "name": "A positive outward component identifies where a ray exits",
+      "why_needed": "The sign of N·u decides which face contains the forward endpoint of a chord and therefore belongs in the single-covering sum.",
+      "depth": 12,
+      "assumed": false,
+      "visual_seed": "Use one clearly directed line running through the solid toward the receiving plane. Follow increasing distance along +u. At the entry point, the forward step moves into the half-space containing the tetrahedron, so the outward normal has a negative component along u. At the exit point, that same step moves outside, so the outward normal has a positive component. Show the two local supporting planes briefly and let the moving point cross each one. A small directional arrow at each intersection makes the differing signs perceptible before the notation appears. The observer travels around the experiment while the line and its direction stay fixed."
+    },
+    {
+      "id": "zero_area_exceptions",
+      "name": "Ambiguous boundaries occupy no planar area",
+      "why_needed": "The face partition remains valid as an area calculation even where a ray encounters an edge, a vertex or a face parallel to its direction.",
+      "depth": 12,
+      "assumed": false,
+      "visual_seed": "Move a highlighted ordinary ray onto a seam between projected triangles. At the seam, two face assignments may coincide, yet the projected edge is only a line segment. Briefly isolate an exactly parallel face and show its three projected vertices becoming collinear. These exceptional pieces have zero planar area. Then turn away from exact parallelism and preserve the genuinely thin triangular region that reappears. If a small positive area is called out, compute it from the current face vector and direction and identify any approximation. Never use a graphic threshold that quietly erases a small but positive contribution."
+    },
+    {
+      "id": "face_projection_law",
+      "name": "A face casts the absolute component of its area arrow",
+      "why_needed": "The exact formula |N·u| turns the spatial projection of each triangle into an individual computable area.",
+      "depth": 12,
+      "assumed": false,
+      "visual_seed": "Reunite the original triangle, its outward area arrow, its two edge vectors and their projected copies. The signed component N·u records the oriented projected triangle area. The actual receiving-plane triangle has area |N·u|. Let the projection direction move from face-normal alignment toward an edge-on position, through exact zero and onward to the opposite orientation. The signed component reverses while the ordinary area remains nonnegative. The fixed formula card above this 3D experiment should carry only the current relationship, with one short caption below. Prepare a computed, generic oblique direction for the following chord investigation so that the viewer can see several contributions at once."
+    },
+    {
+      "id": "convex_chord",
+      "name": "A parallel line meets the tetrahedron in one continuous segment",
+      "why_needed": "Convexity gives a typical point of the receiving plane exactly one forward and one backward boundary point on its projection line.",
+      "depth": 13,
+      "assumed": false,
+      "visual_seed": "Make the tetrahedron translucent while retaining its edges and the identities of the individual faces. Select an interior point of the shadow and trace its line parallel to u back through the solid. Reveal the entire interior segment between two computed intersections. The tetrahedron is bounded by four planar inequalities, and each inequality cuts the parameter along the line down to an interval or a half-line. Their simultaneous solution is one interval. Show the segment changing continuously as the selected point travels across the shadow. For a concrete oblique experiment, u = (2,2,1)/3 is a unit direction with two positive and two negative face contributions. Find the endpoints from the actual half-space inequalities. This is a second major spatial set piece, with a continuous gentle camera sweep revealing both intersections and their common projected point."
+    },
+    {
+      "id": "normal_component_preserved",
+      "name": "Projecting the two edges preserves the signed component that measures area",
+      "why_needed": "The equality between the original cross product's component along u and the projected cross product's component along u supplies the mathematical justification for the face projection law.",
+      "depth": 13,
+      "assumed": false,
+      "visual_seed": "Keep the receiving plane perpendicular to u and show both projected edge vectors lying in that plane. Their cross product must be parallel to u. For original edges a and b, write a′ = a−(a·u)u and b′ = b−(b·u)u. In (a′×b′)·u, every added term containing a cross product with u disappears because that cross product is perpendicular to u. The remaining quantity is (a×b)·u. Visually slide the original edge tips along their parallel projection lines while retaining the same base point in a translated comparison construction. The signed projected parallelogram area stays unchanged during these slides. Return to the triangle by taking half. Keep the algebra on a single replacing card during the spatial demonstration."
+    },
+    {
+      "id": "projected_edges",
+      "name": "The shadow triangle is built from the shadows of two edges",
+      "why_needed": "Writing the projected edges explicitly allows the projection calculation to follow from the actual geometry of the triangle.",
+      "depth": 14,
+      "assumed": false,
+      "visual_seed": "Open the 40-second third act by asking how much of a tilted face reaches the plane. Isolate the face with area vector (H,0,1), whose vertices are (1,0,0), (0,1,H) and (0,−1,H). From the lower vertex, use the two exact edge vectors a = (−1,1,H) and b = (−1,−1,H). Send all three vertices to the receiving plane along parallel lines. Highlight the differences of their projected positions to reveal a′ and b′. Because the same plane offset appears in every projected point, subtracting two positions removes that offset. Each projected edge is precisely its original vector with the component along u removed. A slow camera arc must reveal both the original triangle and the geometry of its projected copy."
+    },
+    {
+      "id": "triangle_cross_product",
+      "name": "Two edge arrows encode an oriented triangle area",
+      "why_needed": "The relationship N = ½(a×b) makes it possible to compare the original face area arrow with the area arrow of its projection.",
+      "depth": 15,
+      "assumed": false,
+      "visual_seed": "Complete the selected triangular face to a parallelogram using a translated copy of each edge. Reveal its base and perpendicular altitude so the viewer can see that its area is base times height. Introduce the cross product only as the perpendicular arrow whose length is that parallelogram area, with its direction chosen by the order of the edges. For the displayed face, a×b = (2H,0,2), so its half is exactly the previously constructed outward arrow (H,0,1). A diagonal divides the parallelogram into two congruent triangles. Remove the copied triangle and shorten the arrow to half its former length. The origin of this first factor of one half is now physically visible."
+    },
+    {
+      "id": "signed_component",
+      "name": "A dot product reads the signed length along a chosen direction",
+      "why_needed": "Interpreting N·u as a signed component explains both the foreshortening of a face and the distinction between entrance and exit.",
+      "depth": 15,
+      "assumed": false,
+      "visual_seed": "Place a line parallel to the unit direction through the tail of an outward area arrow. Drop a perpendicular from the arrow tip to that line. The displacement from the tail to the foot is the signed length N·u. When the arrow points along the direction, the entire length is retained. When it is perpendicular, no length remains. When it opposes the direction, the foot lies behind the tail. Connect this picture to the coordinate calculation N_xu_x + N_yu_y + N_zu_z. Preserve the distinction between a signed measurement and its ordinary magnitude. The viewer needs this one interpretation of a dot product throughout the rest of the film."
+    },
+    {
+      "id": "explicit_face_vectors",
+      "name": "The four outward arrows have the exact coordinates needed",
+      "why_needed": "The explicit area vectors determine every signed face contribution and make both exact cancellation and the later pairing calculation possible.",
+      "depth": 16,
+      "assumed": false,
+      "visual_seed": "At the second station, grow four outward arrows from the actual face centroids. Use a persistent identity scheme such as coral for (H,0,1), gold for (−H,0,1), blue for (0,H,−1) and olive for (0,−H,−1). Retain these colors on the faces, their edges, their projected regions and their corresponding algebraic terms throughout the film. Each coefficient vector has length √(H²+1) = √3, exactly the area already obtained from a triangular altitude. The supplied display is (0,\\pm H,-1),\\qquad (\\pm H,0,1). Expand the paired signs into four actual arrows before relying on the compact notation. Derive the arrows from the vertices or plane coefficients and verify that each points away from the tetrahedron's interior."
+    },
+    {
+      "id": "area_arrow",
+      "name": "An outward arrow can remember both a face's direction and its area",
+      "why_needed": "Combining an outward unit normal with a face's area produces the geometric object whose component controls the shadow.",
+      "depth": 17,
+      "assumed": false,
+      "visual_seed": "Begin the 36-second second act with a plain-language declaration that each face can carry its own measurement. Choose a single colored face and place a short perpendicular at its center. Show the two possible perpendicular directions, then retain the one pointing away from the solid. Start with a unit length and extend it until its length equals the face area in the chosen vector representation. The old triangle remains visible beneath the arrow. Introduce the name face area vector only after the viewer has seen its two ingredients. Repeat the construction for the remaining faces using a gentle stagger. Use one common drawing scale for these arrows, and identify the scale if it differs from the mathematical vector lengths."
+    },
+    {
+      "id": "supporting_planes",
+      "name": "The defining inequalities tell us which way each face points",
+      "why_needed": "Rewriting the tetrahedron's coordinate bounds as four half-spaces provides exact supporting planes and outward normal directions without guessing from the drawing.",
+      "depth": 17,
+      "assumed": false,
+      "visual_seed": "Return to one horizontal cross-section of the solid. Substituting z = Ht into |x| ≤ 1−t gives H|x|+z ≤ H, while |y| ≤ t gives H|y|−z ≤ 0. Separate the two signs in each bound and reveal the four boundary planes one at a time. The source equations are \\pm Hy-z=0 and \\pm Hx+z=H. Each plane contains its own three vertices. For example, Hx+z = H contains (1,0,0) and both upper vertices. A small positive step along (H,0,1) increases the left side beyond H, directly demonstrating that the arrow points outside. Repeat the same reasoning through the paired signs. Keep the plane patches close to their faces so the spatial relationship remains legible."
+    },
+    {
+      "id": "equilateral_area",
+      "name": "Every face has area √3",
+      "why_needed": "Knowing the actual face area verifies that the supporting-plane coefficient vectors already have the correct length to be area vectors.",
+      "depth": 18,
+      "assumed": false,
+      "visual_seed": "Lift one equilateral face just enough to expose its complete shape without changing its dimensions. Swing the observing camera toward its normal and drop the altitude from one vertex to the midpoint of the opposite edge. The half-base has length one and the sloping edge has length two. Pythagoras gives the altitude √(2²−1²) = √3. The area is therefore ½·2·√3 = √3. Restore the triangle to the solid and let the other three congruent faces respond with the same pulse. The construction gives the forthcoming vector length a recognizable geometric origin."
+    },
+    {
+      "id": "arbitrary_direction_question",
+      "name": "An example leaves infinitely many other directions to rule out",
+      "why_needed": "Recognizing the gap between an attainable area and a proven minimum motivates a formula that works for an arbitrary direction.",
+      "depth": 18,
+      "assumed": false,
+      "visual_seed": "After the triangular candidate has settled, tilt the projection direction away from the x-axis while keeping the tetrahedron in the same coordinate placement. Let the formerly coincident projected vertices separate and the silhouette change continuously. Leave the exact candidate in the viewer's memory as a reference, then introduce the question of whether any other tilt could do better. Select a generic unit arrow u and let it stand for an unrestricted choice. The next act's face-by-face measurement answers the need exposed here. Avoid a rapid sequence of trials, since no finite collection of pictures can establish the universal claim."
+    },
+    {
+      "id": "candidate_triangle",
+      "name": "Looking along the lower edge produces an exact triangle of area H",
+      "why_needed": "The x-axis projection supplies the attainable upper bound that the later universal estimate must match.",
+      "depth": 19,
+      "assumed": false,
+      "visual_seed": "Align the projection lines with u = (1,0,0) and place a receiving plane x = d beyond the solid. Both lower vertices project to (d,0,0). The two upper vertices project to (d,±1,H). Give the audience a moment to predict the collapse before moving the observer into alignment. The result is an exact triangle of base two and perpendicular height H. Show its altitude directly on the receiving plane and calculate ½·2·H = H = √2. The lower edge contributes only a point, and the upper edge remains full length. State the logical consequence in ordinary language. A shadow this small is possible, while the question of a smaller one remains open."
+    },
+    {
+      "id": "orthogonal_shadow",
+      "name": "Parallel lines carry the solid onto a perpendicular receiving plane",
+      "why_needed": "A precise projection experiment defines what is being minimized and separates its mathematical area from the camera's changing picture.",
+      "depth": 20,
+      "assumed": false,
+      "visual_seed": "Build the first genuine three-dimensional experiment at the opening station. Keep the tetrahedron fixed, choose its center C = (0,0,H/2), and let the receiving plane pass through C+du with normal u, where d is chosen beyond the solid. Compute every projected point by P_u(p) = p + [d−(p−C)·u]u. Draw parallel guides through the vertices and a few interior sample points. The exact projected boundary is the convex hull of the projected vertices in the plane. The full shadow is its enclosed region, with overlaps counted once. Move the camera around the arrangement while holding u fixed so the measured region stays unchanged. Then change u and recompute both the plane and all projected geometry. The contrast between these two motions establishes which movement actually changes the shadow."
+    },
+    {
+      "id": "unit_direction",
+      "name": "One unit arrow specifies the direction of every projection line",
+      "why_needed": "Normalizing the projection direction makes its scalar products genuine signed lengths and gives the final inequality its unit reference.",
+      "depth": 21,
+      "assumed": false,
+      "visual_seed": "Choose one arrow from the parallel family and slide a translated copy to the center of the tetrahedron. Change its drawn extent while leaving its oriented line fixed, then settle on length one as the common measuring convention. Mark the three coordinate displacements of its tip as u_x, u_y and u_z. A positive step along the arrow is always the forward direction, including when the camera moves behind the solid. Keep that convention through the chord calculation. The direction can vary freely, but the arrow retains unit length. Its three-component right-angle construction will return in the lower-bound argument."
+    },
+    {
+      "id": "regularity_and_height",
+      "name": "The height √2 makes all six edges equal",
+      "why_needed": "Checking the edge lengths identifies the precise regular tetrahedron, determines every face area and establishes the height relationship that later closes the mixed-term estimate.",
+      "depth": 21,
+      "assumed": false,
+      "visual_seed": "Use the two perpendicular horizontal edges as the starting structure. Each spans two units. Select one of the four connecting edges and expose its three perpendicular displacements, one unit along x, one along y and H vertically. Its squared length is 1+1+H². With H = √2 this equals four, so the edge has length two. The remaining connecting edges differ only in the signs of their horizontal displacements. Let all six equal edges pulse in sequence. Preserve the vertical height segment as a recognizable object because the same numerical fact H² = 2 will later explain why the third component cannot escape the proof."
+    },
+    {
+      "id": "coordinate_solid",
+      "name": "Two perpendicular edges at different heights determine the tetrahedron",
+      "why_needed": "The coordinate placement supplies the exact vertices, faces, supporting planes and projection geometry used throughout the argument.",
+      "depth": 22,
+      "assumed": false,
+      "visual_seed": "Open the 30-second first act with a large plain-language question about how small a tetrahedron's shadow can become. After it fades, grow a lower horizontal edge from (−1,0,0) to (1,0,0), then a perpendicular upper edge from (0,−1,H) to (0,1,H). Connect every lower endpoint to every upper endpoint. Let one horizontal slice move from bottom to top. Its x half-width decreases as 1−t while its y half-width increases as t, making the defining inequalities tangible. The exact source definition, if displayed, is K=\\{(x,y,Ht):0\\le t\\le1,\\ |x|\\le1-t,\\ |y|\\le t\\}. Treat this as the same solid throughout all six stations. Place successive station centers approximately 17 units apart, transport the coordinate construction by translation, and clear the previous station during the single camera flight."
+    },
+    {
+      "id": "coordinate_displacements",
+      "name": "Coordinates describe signed steps along perpendicular axes",
+      "why_needed": "Reading coordinates as physical displacements lets the audience follow the solid's construction, its plane equations and the components of a direction.",
+      "depth": 23,
+      "assumed": false,
+      "visual_seed": "Introduce each coordinate as a real movement in the opening geometry. The two ends of the lower edge are one step in opposite x-directions. The upper edge rises by H and runs in the y-direction. Keep the origin, axis directions and height marker visible only where they clarify the construction. A moving point and three short perpendicular guide segments can explain the convention without a separate coordinate lesson. When u_x, u_y and u_z appear later, reuse precisely this visual language."
+    },
+    {
+      "id": "triangle_area_foundation",
+      "name": "A triangle has half the area of its base times its perpendicular height",
+      "why_needed": "The familiar triangle-area rule measures both the candidate shadow and each actual equilateral face and explains the triangle's half-parallelogram factor.",
+      "depth": 23,
+      "assumed": true,
+      "visual_seed": "Give this familiar fact a brief visual nod whenever a base and altitude are needed. Trace the base, drop a perpendicular with a small right-angle marker, and briefly reveal a congruent reflected triangle completing the corresponding parallelogram. No independent lesson is necessary. The viewer's familiarity with this construction makes the first encounter with an area arrow less abstract."
+    },
+    {
+      "id": "pythagorean_foundation",
+      "name": "Perpendicular displacements combine through their squared lengths",
+      "why_needed": "The Pythagorean relationship supports the edge-length check, the equilateral altitude, the lengths of the normals and the unit-component identity.",
+      "depth": 23,
+      "assumed": false,
+      "visual_seed": "Use a brief right-triangle reminder within the first edge calculation, since the viewer may remember the theorem imperfectly. Highlight the two perpendicular legs and their diagonal, then reuse the same operation with the vertical height. Avoid a separate theorem proof. Later applications should reuse the same right-angle marker and diagonal emphasis so that √3, √2 and the unit-length condition feel like consequences of one familiar geometric relationship."
+    },
+    {
+      "id": "parallel_perpendicular_foundation",
+      "name": "Parallel lines keep one direction and a perpendicular meets at a right angle",
+      "why_needed": "These familiar spatial relationships provide the starting intuition for orthogonal projection, face normals, component measurements and supporting planes.",
+      "depth": 24,
+      "assumed": true,
+      "visual_seed": "A small bundle of equally directed guides passes through a colored triangular face and meets the receiving plane with matching right-angle markers. The observer moves sideways and reveals that the guides remain parallel in space. Carry this visual convention forward whenever a perpendicular arrow or a projected edge appears. The viewer needs recognition, not a vocabulary lesson."
+    },
+    {
+      "id": "solid_silhouette_foundation",
+      "name": "A solid can keep its shape while its silhouette changes",
+      "why_needed": "The viewer's everyday experience of turning an object provides the emotional and geometric starting point for asking how small its orthogonal shadow can become.",
+      "depth": 24,
+      "assumed": true,
+      "visual_seed": "Start with a large, unmistakable tetrahedron whose four faces remain individually recognizable as the camera travels around it. The outline changes while the edges remain rigid. Once the receiving plane is introduced, distinguish the observer's changing silhouette from the mathematically defined shadow cast along the chosen parallel lines. This opening intuition should become a precise experiment within the same continuous world."
+    }
+  ],
+  "edges": [
+    [
+      "parallel_perpendicular_foundation",
+      "coordinate_displacements"
+    ],
+    [
+      "parallel_perpendicular_foundation",
+      "pythagorean_foundation"
+    ],
+    [
+      "coordinate_displacements",
+      "coordinate_solid"
+    ],
+    [
+      "solid_silhouette_foundation",
+      "coordinate_solid"
+    ],
+    [
+      "coordinate_solid",
+      "regularity_and_height"
+    ],
+    [
+      "pythagorean_foundation",
+      "regularity_and_height"
+    ],
+    [
+      "coordinate_displacements",
+      "unit_direction"
+    ],
+    [
+      "parallel_perpendicular_foundation",
+      "unit_direction"
+    ],
+    [
+      "coordinate_solid",
+      "orthogonal_shadow"
+    ],
+    [
+      "regularity_and_height",
+      "orthogonal_shadow"
+    ],
+    [
+      "unit_direction",
+      "orthogonal_shadow"
+    ],
+    [
+      "parallel_perpendicular_foundation",
+      "orthogonal_shadow"
+    ],
+    [
+      "orthogonal_shadow",
+      "candidate_triangle"
+    ],
+    [
+      "triangle_area_foundation",
+      "candidate_triangle"
+    ],
+    [
+      "candidate_triangle",
+      "arbitrary_direction_question"
+    ],
+    [
+      "regularity_and_height",
+      "equilateral_area"
+    ],
+    [
+      "triangle_area_foundation",
+      "equilateral_area"
+    ],
+    [
+      "pythagorean_foundation",
+      "equilateral_area"
+    ],
+    [
+      "coordinate_solid",
+      "supporting_planes"
+    ],
+    [
+      "coordinate_displacements",
+      "supporting_planes"
+    ],
+    [
+      "arbitrary_direction_question",
+      "area_arrow"
+    ],
+    [
+      "equilateral_area",
+      "area_arrow"
+    ],
+    [
+      "parallel_perpendicular_foundation",
+      "area_arrow"
+    ],
+    [
+      "area_arrow",
+      "explicit_face_vectors"
+    ],
+    [
+      "supporting_planes",
+      "explicit_face_vectors"
+    ],
+    [
+      "regularity_and_height",
+      "explicit_face_vectors"
+    ],
+    [
+      "explicit_face_vectors",
+      "signed_component"
+    ],
+    [
+      "unit_direction",
+      "signed_component"
+    ],
+    [
+      "area_arrow",
+      "triangle_cross_product"
+    ],
+    [
+      "explicit_face_vectors",
+      "triangle_cross_product"
+    ],
+    [
+      "triangle_area_foundation",
+      "triangle_cross_product"
+    ],
+    [
+      "orthogonal_shadow",
+      "projected_edges"
+    ],
+    [
+      "signed_component",
+      "projected_edges"
+    ],
+    [
+      "triangle_cross_product",
+      "projected_edges"
+    ],
+    [
+      "projected_edges",
+      "normal_component_preserved"
+    ],
+    [
+      "triangle_cross_product",
+      "normal_component_preserved"
+    ],
+    [
+      "signed_component",
+      "normal_component_preserved"
+    ],
+    [
+      "normal_component_preserved",
+      "face_projection_law"
+    ],
+    [
+      "triangle_cross_product",
+      "face_projection_law"
+    ],
+    [
+      "orthogonal_shadow",
+      "convex_chord"
+    ],
+    [
+      "supporting_planes",
+      "convex_chord"
+    ],
+    [
+      "convex_chord",
+      "endpoint_sign"
+    ],
+    [
+      "signed_component",
+      "endpoint_sign"
+    ],
+    [
+      "supporting_planes",
+      "endpoint_sign"
+    ],
+    [
+      "orthogonal_shadow",
+      "zero_area_exceptions"
+    ],
+    [
+      "projected_edges",
+      "zero_area_exceptions"
+    ],
+    [
+      "convex_chord",
+      "zero_area_exceptions"
+    ],
+    [
+      "face_projection_law",
+      "forward_total"
+    ],
+    [
+      "endpoint_sign",
+      "forward_total"
+    ],
+    [
+      "zero_area_exceptions",
+      "forward_total"
+    ],
+    [
+      "explicit_face_vectors",
+      "vector_balance"
+    ],
+    [
+      "signed_component",
+      "vector_balance"
+    ],
+    [
+      "forward_total",
+      "half_absolute_sum"
+    ],
+    [
+      "vector_balance",
+      "half_absolute_sum"
+    ],
+    [
+      "half_absolute_sum",
+      "paired_contributions"
+    ],
+    [
+      "explicit_face_vectors",
+      "paired_contributions"
+    ],
+    [
+      "signed_component",
+      "paired_contributions"
+    ],
+    [
+      "paired_contributions",
+      "absolute_pair_identity"
+    ],
+    [
+      "absolute_pair_identity",
+      "two_maxima"
+    ],
+    [
+      "paired_contributions",
+      "two_maxima"
+    ],
+    [
+      "two_maxima",
+      "scaled_maxima"
+    ],
+    [
+      "regularity_and_height",
+      "scaled_maxima"
+    ],
+    [
+      "scaled_maxima",
+      "shared_vertical_floor"
+    ],
+    [
+      "scaled_maxima",
+      "square_expansion"
+    ],
+    [
+      "square_expansion",
+      "horizontal_terms"
+    ],
+    [
+      "scaled_maxima",
+      "horizontal_terms"
+    ],
+    [
+      "square_expansion",
+      "mixed_term"
+    ],
+    [
+      "shared_vertical_floor",
+      "mixed_term"
+    ],
+    [
+      "regularity_and_height",
+      "mixed_term"
+    ],
+    [
+      "unit_direction",
+      "unit_components"
+    ],
+    [
+      "pythagorean_foundation",
+      "unit_components"
+    ],
+    [
+      "horizontal_terms",
+      "complete_square_bound"
+    ],
+    [
+      "mixed_term",
+      "complete_square_bound"
+    ],
+    [
+      "unit_components",
+      "complete_square_bound"
+    ],
+    [
+      "complete_square_bound",
+      "universal_bound"
+    ],
+    [
+      "scaled_maxima",
+      "universal_bound"
+    ],
+    [
+      "arbitrary_direction_question",
+      "universal_bound"
+    ],
+    [
+      "candidate_triangle",
+      "sharpness"
+    ],
+    [
+      "scaled_maxima",
+      "sharpness"
+    ],
+    [
+      "universal_bound",
+      "sharpness"
+    ],
+    [
+      "sharpness",
+      "minimum"
+    ],
+    [
+      "universal_bound",
+      "minimum"
+    ]
+  ],
+  "spine": [
+    "solid_silhouette_foundation",
+    "coordinate_solid",
+    "regularity_and_height",
+    "orthogonal_shadow",
+    "candidate_triangle",
+    "arbitrary_direction_question",
+    "area_arrow",
+    "explicit_face_vectors",
+    "signed_component",
+    "projected_edges",
+    "normal_component_preserved",
+    "face_projection_law",
+    "forward_total",
+    "half_absolute_sum",
+    "paired_contributions",
+    "absolute_pair_identity",
+    "two_maxima",
+    "scaled_maxima",
+    "square_expansion",
+    "mixed_term",
+    "complete_square_bound",
+    "universal_bound",
+    "sharpness",
+    "minimum"
+  ]
+}
