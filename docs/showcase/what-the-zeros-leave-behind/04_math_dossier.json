@@ -1,0 +1,1145 @@
+{
+  "formulas": [
+    {
+      "id": "A1_curve_389",
+      "act_number": 1,
+      "latex_parts": [
+        "y^2+y",
+        "=",
+        "x^3+x^2-2x"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The left side depends on the vertical coordinate.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The right side depends on the horizontal coordinate.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the exact equation in §1.1 of the December 25, 2026 OpenAI preprint ‘The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q.’ The preprint identifies this curve as 389A1 in Cremona’s table, with conductor 389 and rank two. For the opening real locus compute D(x)=1+4(x³+x²−2x) and y=(−1±√D(x))/2 wherever D(x)≥0, finding the real roots of D numerically to delimit the branches. Place both branches at a common display height above their planar projection and use one dark-backed top card during the camera sweep.",
+      "common_misreading": "The shape of the real curve does not determine the number of independent rational-point directions. Its vertical lift is staging, and its visible components do not establish rank. Caption the picture ‘This is the real shape of the curve in the example.’"
+    },
+    {
+      "id": "A1_associated_function",
+      "act_number": 1,
+      "latex_parts": [
+        "L(",
+        "E",
+        ",s)",
+        "\\qquad s",
+        "=",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Each curve comes with a function called an L-function.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "This function belongs to the original curve.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "This variable tells us where to examine the function.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The central input is one.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The source studies the behavior of the curve’s L-function at s=1, with the completing factor omitted and all finite Euler factors retained. Use a separate parameter axis for s and place the central marker at the computed coordinate corresponding to one. Introduce the first nonzero coefficient verbally as the strength of the first surviving term, with the caption ‘The coefficient tells us how strongly the function rises or falls.’ Attribute the general leading-coefficient claim to the preprint before introducing the particular example’s calculation.",
+      "common_misreading": "The input s is unrelated to either coordinate of the original cubic. Do not turn the real elliptic curve into a purported graph of its L-function or assign the central coefficient a numerical height."
+    },
+    {
+      "id": "A2_rank_and_order",
+      "act_number": 2,
+      "latex_parts": [
+        "\\operatorname{rank}(E)",
+        "=",
+        "\\operatorname{ord}_{s=1}L(E,s)",
+        "=",
+        "2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Rank counts independent directions among rational points after setting torsion aside.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The preprint invokes a theorem connecting these two counts.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The order counts powers of displacement in the first surviving term.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Here the function has a double zero.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The preprint supplies the Mordell–Weil rank of E and invokes a rank theorem identifying rank with the order of vanishing at the center. Rank counts independent infinite-order directions in the rational-point group modulo torsion. A schematic lattice can be generated from integer combinations of two independent basis vectors, with their count determined by the supplied rank. Credit the theorem before transforming the direction markers into two vanishing-power markers.",
+      "common_misreading": "The theorem is an input to the example. A schematic lattice supplies neither actual rational generators nor a proof of rank, and its geometric lengths do not represent canonical heights."
+    },
+    {
+      "id": "A2_displacement",
+      "act_number": 2,
+      "latex_parts": [
+        "z",
+        "=",
+        "s-1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This measures displacement from the center.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Subtracting one puts the center at zero.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Use the source’s substitution z=s−1 so that a central zero becomes a zero at z=0. On a real slice, the sign of z distinguishes the two sides of the center. In the subsequent radial models, the magnitude |z| is the nonnegative distance from that center.",
+      "common_misreading": "A signed displacement and its magnitude are different quantities. A real linear factor changes sign across zero even though its magnitude forms a V-shaped profile."
+    },
+    {
+      "id": "A2_quadratic_schematic",
+      "act_number": 2,
+      "latex_parts": [
+        "\\text{Schematic}",
+        "\\qquad a",
+        "z^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "These are illustrative quadratic models.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The coefficient controls how strongly each trace rises.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Two powers make both the height and slope vanish.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "An exact double zero means L(E,1+z)=z²A_E(z) for a holomorphic function A_E with A_E(0)≠0. The quadratic model az² retains only the leading term and illustrates how different coefficients can share the same zero and horizontal tangent. Generate several illustrative traces from a common displacement parameter with scales such as a=1/2,1,2, keeping the scale values off screen. Their derivatives are 2az and 2a, so a probe can show identical central heights and slopes followed by visibly different nearby heights.",
+      "common_misreading": "No illustrative scale is the measured coefficient of E. Keep ‘Schematic’ visible with these models, and do not claim that the full L-function is a quadratic polynomial."
+    },
+    {
+      "id": "A2_hidden_coefficient",
+      "act_number": 2,
+      "latex_parts": [
+        "L^*(E)",
+        "=",
+        "\\tfrac12",
+        "L''(E,1)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The star names the first nonzero coefficient.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Twice differentiating a quadratic doubles its coefficient.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The second derivative measures how quickly the slope changes at the center.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The exact order two implies L(E,1)=L′(E,1)=0 and L″(E,1)≠0. Taylor expansion gives the quadratic coefficient L″(E,1)/2!, with 2!=2. Retain the source’s half explicitly as a separate MathTex argument, dim the surrounding expression, and move the overhead camera to part 2 at approximately 2.1 times normal zoom. Return to the whole identity under the caption ‘Half the second derivative gives the hidden coefficient.’",
+      "common_misreading": "The second derivative itself is twice the desired coefficient. The star denotes a leading Taylor coefficient, and the two primes denote differentiation with respect to s."
+    },
+    {
+      "id": "A3_twist_data",
+      "act_number": 3,
+      "latex_parts": [
+        "E",
+        "\\; (\\text{rank }2)",
+        "\\qquad F_0",
+        "\\; (d=-2,\\ \\text{rank }0)",
+        "\\qquad F_1",
+        "\\; (d=-1,\\ \\text{rank }1)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The original curve has two independent arithmetic directions.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The first relative is the quadratic twist by negative two.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The preprint gives this relative rank zero.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The second relative is the quadratic twist by negative one.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The preprint gives this relative rank one.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Section 1.1 supplies the twisting parameters and ranks in the order E,F₀,F₁. A quadratic twist is a related curve whose arithmetic can change, and d records which twist is being used. Reveal the three entries successively as one compact display and retain their colors throughout all later products. The rank theorem previously credited to the source supplies the corresponding vanishing orders two, zero and one.",
+      "common_misreading": "The twist parameter is different from the rank. Rank zero means no free rational-point directions and, using the cited theorem here, a nonvanishing central L-value."
+    },
+    {
+      "id": "A3_normalized_models",
+      "act_number": 3,
+      "latex_parts": [
+        "\\text{Leading powers (schematic)}",
+        "\\qquad |z|^2",
+        "\\qquad 1",
+        "\\qquad |z|"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "These models show vanishing orders with the unknown scales removed.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The original curve contributes two vanishing powers.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The rank-zero relative stays nonzero at the center.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The rank-one relative contributes one vanishing power.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "For each supplied order k in the sequence 2,0,1, compute a normalized surface with coordinates (ρ cos θ,ρ sin θ,h_k(ρ)), where h_k(ρ)=ρ^k for k>0 and h_0(ρ)=1 throughout the disk, including its center. Use 0≤ρ≤1 and 0≤θ≤2π with equal horizontal and vertical scales across all three stations within the set piece. These are the magnitudes of normalized leading powers of complex displacement, giving a coral bowl, an olive level disk and a blue cone. Keep this display on one dark-backed fixed top card during a continuous gentle camera sweep.",
+      "common_misreading": "The unit disk height is a normalization and does not assert L(F₀,1)=1. The surfaces omit actual coefficient magnitudes, phases and higher terms, and the cone represents the magnitude of a linear factor."
+    },
+    {
+      "id": "A3_rank_zero_coefficient",
+      "act_number": 3,
+      "latex_parts": [
+        "L^*(F_0)",
+        "=",
+        "L(F_0,1)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The star again names the first nonzero coefficient.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Here the central value already gives the coefficient.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Order zero means the constant Taylor term is nonzero. Evaluating at s=1 therefore gives the leading coefficient directly, exactly as stated in §1.1. Keep the olive center occupied when the camera returns overhead so the nonzero contribution remains visually unmistakable.",
+      "common_misreading": "A rank-zero curve contributes a genuine nonzero multiplier to the numerator. Assigning that multiplier an actual value of one would discard unknown arithmetic information."
+    },
+    {
+      "id": "A3_rank_one_coefficient",
+      "act_number": 3,
+      "latex_parts": [
+        "L^*(F_1)",
+        "=",
+        "L'(F_1,1)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This is the first surviving coefficient for the rank-one relative.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Here the slope at the center gives the coefficient.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Order one means L(F₁,1)=0 while L′(F₁,1)≠0. Its Taylor expansion starts with the first derivative times z because 1!=1. This is the simple zero that will be used twice in the denominator.",
+      "common_misreading": "The first derivative is the nonzero coefficient of a signed linear term. The preceding unsigned cone illustrates its order without specifying its slope or sign."
+    },
+    {
+      "id": "A3_surface_pairs",
+      "act_number": 3,
+      "latex_parts": [
+        "E",
+        "\\times",
+        "F_0",
+        "\\qquad F_1",
+        "{}^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Begin with the original rank-two curve.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The product pairs two curves into a surface.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Its partner adds no independent arithmetic directions.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The other arrangement uses the rank-one relative.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The square means two copies of this same curve.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The source compares the abelian surfaces E×F₀ and F₁², where the latter denotes F₁×F₁. Their rational-point ranks are the sums of the ranks of their factors. Use paired emblems or a schematic of factor positions and give the second blue copy a delayed entrance. This display names the two objects without asserting that they coincide.",
+      "common_misreading": "These products are abelian surfaces, and the diagram represents their factors. Equal ranks do not make the surfaces isomorphic over the rationals or their local factors identical."
+    },
+    {
+      "id": "A3_balance",
+      "act_number": 3,
+      "latex_parts": [
+        "2",
+        "+",
+        "0",
+        "=",
+        "1",
+        "+",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The original curve supplies both powers in the first product.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The olive factor contributes no vanishing power.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Both products vanish to exactly second order.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "One copy of the blue factor supplies one power.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "A second copy supplies the remaining power.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Multiplying functions multiplies their leading powers of the same displacement, so their vanishing orders add. The rank theorem invoked by the preprint therefore turns the supplied rank balance into an order balance. Compute both totals from the same rank data that generated the preceding models and reveal the last blue unit after a short pause.",
+      "common_misreading": "The equality concerns counts of powers. It says nothing about equality of the leading coefficients or the numerical value of the eventual quotient."
+    },
+    {
+      "id": "A4_euler_quotient",
+      "act_number": 4,
+      "latex_parts": [
+        "U(s)",
+        "=",
+        "\\frac{L(E,s)L(F_0,s)}{L(F_1,s)^2}",
+        "=",
+        "\\frac{L(E\\times F_0,s)}{L(F_1^2,s)}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This quotient compares the two products.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "A double zero above meets two simple zeros below.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The same fraction compares the functions belonging to the two surfaces.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the exact Euler quotient displayed in §1.1. The L-function of each product in this example is the product of the corresponding curve L-functions, yielding the two equivalent forms. Preserve the fraction arguments as balanced LaTeX expressions and expose the numerator and denominator subgroups through the companion displays A4_numerator and A4_denominator_square, positioned inside the first fraction for the close-up. At the hollow center marker use the caption ‘At the center, direct division gives no answer.’",
+      "common_misreading": "At s=1 the original numerator and denominator both vanish. U(1) will denote a removable extension of the quotient, and placing a finite value beside an ordinary zero-over-zero division would be invalid."
+    },
+    {
+      "id": "A4_numerator",
+      "act_number": 4,
+      "latex_parts": [
+        "L(E,s)",
+        "L(F_0,s)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The original factor supplies a double zero.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Its partner keeps a nonzero value at the center.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the numerator subgroup of A4_euler_quotient, intended for in-place emphasis and subsequent factorization. The order-two factor contributes z², and the order-zero factor contributes a holomorphic function with nonzero central value. Use the rank colors to distinguish the two roles without suggesting that the olive contribution disappears.",
+      "common_misreading": "A factor with order zero can change the surviving coefficient. Removing it together with the vanishing powers would change the quotient."
+    },
+    {
+      "id": "A4_denominator_square",
+      "act_number": 4,
+      "latex_parts": [
+        "L(F_1,s)",
+        "{}^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This factor has one simple zero at the center.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Using the same simple zero twice supplies both powers.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is the denominator subgroup of the first fraction in A4_euler_quotient. The independently compilable empty-base superscript makes the exponent addressable as part 1 when the denominator is typeset separately and aligned under the fraction bar. Near 112 seconds dim the remaining formula, give the blue superscript a restrained stroke-copy glow, and move the top-down camera to its center at 2.8 times normal zoom. Unfold the square into two identical copies of L(F₁,s), then return to the complete fraction at unit zoom.",
+      "common_misreading": "The exponent squares the entire L-value. It does not square the input, introduce a different curve or create zeros at two different locations."
+    },
+    {
+      "id": "A4_repeated_power",
+      "act_number": 4,
+      "latex_parts": [
+        "z",
+        "\\cdot",
+        "z",
+        "=",
+        "z^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The first copy contributes one displacement factor.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The second copy contributes the same displacement factor.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Together they supply the matching quadratic power.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Since the rank-one function has a simple zero, write it locally as L(F₁,1+z)=zA₁(z), with A₁(0)≠0. Squaring gives z²A₁(z)². The display isolates only the multiplication of the two displacement factors during the exponent close-up, while both copies of the remaining analytic factor must be preserved.",
+      "common_misreading": "The identity z·z=z² describes the vanishing powers alone. The full denominator contains an additional squared function whose central value is unknown and nonzero."
+    },
+    {
+      "id": "A4_factored_quotient",
+      "act_number": 4,
+      "latex_parts": [
+        "U(1+z)",
+        "=",
+        "\\frac{z^2 A_E(z)\\,A_0(z)}{z^2 A_1(z)^2}",
+        "\\qquad z\\ne0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Examine the quotient close to the center.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The same quadratic power appears above and below.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Cancel only while the displacement is nonzero.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "For sufficiently small z define the exact local factors by L(E,1+z)=z²A_E(z), L(F₀,1+z)=A₀(z) and L(F₁,1+z)=zA₁(z). Each A is holomorphic near zero with nonzero central value equal to its curve’s leading coefficient, and the subscripts E,0,1 keep the three functions distinct from the arithmetic symbol 𝓑. Substitution gives the displayed fraction in a sufficiently small punctured neighborhood, where A₁(z) remains nonzero. Align the two powers vertically and remove them together while the center remains hollow.",
+      "common_misreading": "The remaining factors still depend on z. Replacing them with their central coefficients before taking the limit would turn an exact local identity into an unstated approximation."
+    },
+    {
+      "id": "A4_reduced_quotient",
+      "act_number": 4,
+      "latex_parts": [
+        "U(1+z)",
+        "=",
+        "\\frac{A_E(z)\\,A_0(z)}{A_1(z)^2}",
+        "\\qquad z\\ne0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The quotient is still being examined near the center.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The remaining denominator stays nonzero close to the center.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Now follow the remaining expression toward zero displacement.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "For nonzero z the common quadratic factor cancels by ordinary algebra. The remaining right side extends holomorphically through zero because A₁(0)≠0. Keep this expression in the same world-space position as the previous fraction and move the probe toward the hollow center only after the common powers have disappeared.",
+      "common_misreading": "The cancellation takes place away from zero. The subsequent extension uses continuity of the reduced expression, so no division by zero is performed."
+    },
+    {
+      "id": "A4_surviving_ratio",
+      "act_number": 4,
+      "latex_parts": [
+        "U(1)",
+        "=",
+        "\\frac{L^*(E)\\,L^*(F_0)}{L^*(F_1)^2}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The nearby quotient approaches one finite, nonzero value.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Taking the limit gives this equality.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The shared zeros disappear. Their leading coefficients remain.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Take the limit of A4_reduced_quotient as z approaches zero, using A_E(0)=L*(E), A₀(0)=L*(F₀) and A₁(0)=L*(F₁). All three quantities are nonzero by their defining vanishing orders. This gives the first equality of the central comparison displayed in §1.1. Fill the hollow marker symbolically at the center without assigning it a numerical vertical coordinate.",
+      "common_misreading": "This equality follows from the specified orders and Taylor coefficients. It does not yet identify the resulting number with the arithmetic expression predicted by Birch and Swinnerton-Dyer."
+    },
+    {
+      "id": "A5_residue_test",
+      "act_number": 5,
+      "latex_parts": [
+        "d(2y+1)^2",
+        "\\equiv",
+        "4x^3+4x^2-8x+1",
+        "\\pmod{3}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The multiplier selects the original curve or one of its twists.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The two sides must leave the same remainder.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "This polynomial comes from completing the square in the original equation.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Test every coordinate pair using the three possible remainders.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Multiplying the original equation by four and adding one gives (2y+1)²=4x³+4x²−8x+1. In odd characteristic the change of variable Y=2y+1 is invertible, and the twist model dY²=4x³+4x²−8x+1 uses d=1,−2,−1 for E,F₀,F₁ respectively. For every x,y in {0,1,2}, compute the least nonnegative residue R_d(x,y)=[d(2y+1)²−(4x³+4x²−8x+1)] mod 3 and generate grid positions from (x,y,R_d(x,y)) with a common display scale. Illuminate exactly the zero-height points during an uninterrupted camera sweep and place the equation on a single fixed top card.",
+      "common_misreading": "The height is a residue of an equation test, and these finite grids are counting diagrams. No continuous real-valued curve should be interpolated through the points. The projective point at infinity must be counted separately."
+    },
+    {
+      "id": "A5_projective_counts",
+      "act_number": 5,
+      "latex_parts": [
+        "\\#E(\\mathbf F_3)",
+        "=",
+        "6",
+        "\\qquad \\#F_0(\\mathbf F_3)",
+        "=",
+        "6",
+        "\\qquad \\#F_1(\\mathbf F_3)",
+        "=",
+        "2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Count points of the original curve over the three-element field.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The original curve has six points including infinity.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The first twist also has six points including infinity.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The second twist has two points including infinity.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The right-hand polynomial has residues 1,1,0 at x=0,1,2, while (2y+1)² has residues 1,0,1 at y=0,1,2. Since 1 and −2 coincide modulo three, the first two grids each contain the five affine solutions (0,0),(0,2),(1,0),(1,2),(2,1), whereas the −1 twist contains only (2,1). Homogenizing the cubic gives the unique point at infinity [0:1:0] in every case, so adding one to each affine count reproduces the source’s six, six and two. Generate the displayed integers from the actual enumerated sets and replace the previous card with this single count display.",
+      "common_misreading": "Counting only the nine affine candidate positions would omit the point at infinity. The symbol # counts points, and the subscript on the field identifies the size of the field."
+    },
+    {
+      "id": "A5_good_prime_factor",
+      "act_number": 5,
+      "latex_parts": [
+        "L_p(C,1)",
+        "=",
+        "\\frac{p}{\\#C(\\mathbf F_p)}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This is one good prime’s contribution to a curve’s function.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Divide the prime by the number of points.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Here C temporarily denotes any of the three curves and L_p denotes its ordinary local L-factor. The supplied opening of §1.2 states that the inverse Euler factor at the center is #C(𝐅_p)/p, so the ordinary factor is its reciprocal. Taking the two numerator factors divided by the square of the denominator factor cancels the common powers of p and reverses the point counts. This compact intermediate display may replace the counts on the same card before the calculation returns overhead.",
+      "common_misreading": "Using the inverse Euler factor in place of the ordinary one reverses the final fraction. An Euler factor of the analytic function is also distinct from a Tamagawa number in the arithmetic formula."
+    },
+    {
+      "id": "A5_one_ninth",
+      "act_number": 5,
+      "latex_parts": [
+        "2^2",
+        "/",
+        "(6\\cdot6)",
+        "=",
+        "1/9"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The two copies of the second twist give four point pairs.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The first pairing gives thirty-six point pairs.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Compare the two counts in the order required by the local factors.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "One ninth is the contribution from this prime alone.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Writing the three computed projective counts as N_E,N₀,N₁ gives (3/N_E)(3/N₀)/(3/N₁)²=N₁²/(N_E N₀). Insert the enumerated integers and reduce the rational number exactly to reproduce the source calculation 2²/(6·6)=1/9. Generate a six-by-six array from the Cartesian product of the first two point sets and a two-by-two array from two copies of the last set. Partition the larger array into nine equal blocks and illuminate one block to show the ratio, then clear the entire counting world before the global comparison.",
+      "common_misreading": "One ninth is the local factor of U at the good prime three and at the central input. It is neither U(1) nor L*(E), and one unequal local factor alone does not determine whether the global quotient equals one."
+    },
+    {
+      "id": "A5_arithmetic_number",
+      "act_number": 5,
+      "latex_parts": [
+        "\\mathcal B",
+        "(E)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This number gathers the curve’s geometry and arithmetic.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Here the arithmetic calculation belongs to the original curve.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "After the full-screen question ‘What does the whole comparison measure?’ introduce the source’s notation 𝓑(E) for the arithmetic side of the leading-coefficient formula. Its ingredients are the real period, regulator, order of the Tate–Shafarevich group, product of the local Tamagawa numbers and squared torsion order in the denominator. The same construction applies to both twists, with only the curve argument changing color. Keep the compact symbol on screen rather than introducing a second long formula during the arithmetic climax.",
+      "common_misreading": "The arithmetic construction is a prescribed combination of curve data. It is different from a single good-prime Euler factor and from the temporary local analytic functions used during cancellation."
+    },
+    {
+      "id": "A5_central_comparison",
+      "act_number": 5,
+      "latex_parts": [
+        "U(1)",
+        "=",
+        "\\frac{L^*(E)\\,L^*(F_0)}{L^*(F_1)^2}",
+        "=",
+        "\\frac{\\mathcal B(E)\\,\\mathcal B(F_0)}{\\mathcal B(F_1)^2}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This is the finite central value recovered from nearby inputs.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The first equality follows from canceling matching powers.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "This ratio contains the three leading coefficients.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The preprint identifies this ratio with one built from arithmetic.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The same arithmetic prescription is applied to all three curves.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Reproduce the complete central comparison from §1.1, initially revealing only parts 0 through 2, which the viewer already knows from the removable extension. After a distinct hold, introduce the second equality and the arithmetic ratio as the preprint’s substantive claim. Keep the first equals sign warm white, highlight part 3 in gold, dim both ratios and move the overhead camera to part 3 at 2.4 times normal zoom before restoring the complete expression. Give the claim its own caption and make explicit that the preprint supplies the deeper arithmetic argument.",
+      "common_misreading": "Equal orders of vanishing establish the first equality only. The second equality requires the arithmetic comparison claimed by the preprint and does not follow from the prime-three calculation, elementary cancellation or a logarithm of an absolute value alone."
+    },
+    {
+      "id": "A6_auxiliary_zero",
+      "act_number": 6,
+      "latex_parts": [
+        "L^*(F_0)",
+        "=",
+        "\\mathcal B(F_0)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The first twist contributes its nonzero central value.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The preprint obtains this auxiliary identity through a separate comparison.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The arithmetic prediction is evaluated for the first twist.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Specialize the source statement L*(F_j)=𝓑(F_j) to j=0. The preprint says that the auxiliary formulas are obtained separately by comparison with curves having complex multiplication. The rank-zero central value is nonzero, so its agreement with the arithmetic number permits cancellation when the ratios are compared.",
+      "common_misreading": "The rank-zero identity is an additional input. Knowing that the central value is nonzero does not establish its arithmetic formula."
+    },
+    {
+      "id": "A6_auxiliary_one",
+      "act_number": 6,
+      "latex_parts": [
+        "L^*(F_1)",
+        "=",
+        "\\mathcal B(F_1)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The second twist contributes its nonzero first derivative.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The preprint uses comparisons with curves having complex multiplication.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The arithmetic prediction is evaluated for the second twist.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Specialize the same source statement to j=1 and replace the preceding identity in the same screen position. The order-one input guarantees that the first derivative is nonzero. Its separately obtained arithmetic identification gives equality of the squared blue quantities in the two denominators.",
+      "common_misreading": "The central value of the rank-one function vanishes, while its leading coefficient is nonzero. The comparison uses the square of that leading coefficient."
+    },
+    {
+      "id": "A6_equal_ratios",
+      "act_number": 6,
+      "latex_parts": [
+        "\\frac{L^*(E)\\,L^*(F_0)}{L^*(F_1)^2}",
+        "=",
+        "\\frac{\\mathcal B(E)\\,\\mathcal B(F_0)}{\\mathcal B(F_1)^2}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The left side contains the three analytic coefficients.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Use the preprint’s comparison and both separate twist identities.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The right side contains the three arithmetic predictions.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Recall the second equality from A5_central_comparison without the common U(1) label. First use the auxiliary identities to replace L*(F₀) by 𝓑(F₀) and L*(F₁)² by 𝓑(F₁)², preserving both squares throughout. Since these factors are nonzero, multiply both sides by the common squared blue denominator and divide both sides by the common olive numerator factor. Illuminate corresponding factors together before removing them, leaving only the two quantities belonging to E.",
+      "common_misreading": "Cancellation here is justified by the two independently supplied equalities and nonvanishing of the auxiliary coefficients. Color correspondence by itself supplies no algebraic justification."
+    },
+    {
+      "id": "A6_recovered_coefficient",
+      "act_number": 6,
+      "latex_parts": [
+        "L^*(E)",
+        "=",
+        "\\mathcal B(E)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The hidden coefficient belongs to the original rank-two curve.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The preprint’s comparison determines the missing coefficient.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "It equals the arithmetic number predicted for this curve.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the exact conclusion drawn in §1.1 after applying the two separate twist identities to the arithmetic comparison. Keep the original curve coral on both sides and give the equality a restrained gold halo. The deduction establishes the claimed identity for the worked example conditional on the preprint’s inputs. No numerical value for either side is supplied by the excerpt.",
+      "common_misreading": "The film demonstrates the conditional deduction in this example. It does not independently establish the arithmetic comparison, verify the preprint’s proof or prove the general conjecture."
+    },
+    {
+      "id": "A6_derivative_recall",
+      "act_number": 6,
+      "latex_parts": [
+        "L^*(E)",
+        "=",
+        "\\tfrac12",
+        "L''(E,1)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This is the coefficient hidden behind the double zero.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The factor of one half restores the quadratic coefficient.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The second derivative carries the information the first slope missed.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Recall the source’s rank-two coefficient identity in a separate beat so the audience can reconnect the recovered arithmetic number with the opening question. Return to the computed real locus from A1_curve_389 and identify the example as 389A1 in Cremona’s table. End with ‘We have explained the comparison. The preprint supplies the deeper arithmetic argument.’ Replace it with ‘This film does not prove the general conjecture or independently verify the preprint.’",
+      "common_misreading": "The final return to the real curve identifies the example visually. Its real shape has not been used to calculate the derivative, determine the arithmetic expression or verify the announced theorem."
+    }
+  ],
+  "color_identity": {
+    "E": "matter",
+    "F_0": "structure",
+    "F_1": "light",
+    "L(E,s)": "matter",
+    "L(F_0,s)": "structure",
+    "L(F_1,s)": "light",
+    "L^*(E)": "matter",
+    "L^*(F_0)": "structure",
+    "L^*(F_1)": "light",
+    "L''(E,1)": "matter",
+    "L(F_0,1)": "structure",
+    "L'(F_1,1)": "light",
+    "L(F_1,s)^2": "light",
+    "L^*(F_1)^2": "light",
+    "F_1^2": "light",
+    "A_E(z)": "matter",
+    "A_0(z)": "structure",
+    "A_1(z)": "light",
+    "A_1(z)^2": "light",
+    "U": "interaction",
+    "U(s)": "interaction",
+    "U(1+z)": "interaction",
+    "U(1)": "interaction",
+    "\\mathcal B": "interaction",
+    "\\mathcal B(E)": "matter",
+    "\\mathcal B(F_0)": "structure",
+    "\\mathcal B(F_1)": "light",
+    "\\mathcal B(F_1)^2": "light",
+    "x": "matter",
+    "y": "matter",
+    "s": "interaction",
+    "z": "interaction",
+    "a": "interaction",
+    "d": "structure",
+    "p": "interaction",
+    "C": "structure",
+    "L_p(C,1)": "interaction",
+    "\\#E(\\mathbf F_3)": "matter",
+    "\\#F_0(\\mathbf F_3)": "structure",
+    "\\#F_1(\\mathbf F_3)": "light",
+    "N_E": "matter",
+    "N_0": "structure",
+    "N_1": "light",
+    "\\tfrac12": "interaction",
+    "1/9": "interaction"
+  },
+  "numbers": [
+    {
+      "name": "Source edition and example",
+      "value": "December 25, 2026, §1.1, ‘A quotient in rank two’",
+      "why_it_matters": "Use the supplied edition and section exactly. The source is the OpenAI preprint ‘The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q.’ The date, section and title are bibliographic data from the prompt. Attribute the announced proof to the preprint, with no assertion of independent verification."
+    },
+    {
+      "name": "Curve conductor and catalog identifier",
+      "value": "389 and 389A1",
+      "why_it_matters": "These are exact source-supplied identifiers for E. The conductor is 389, and the full label in Cremona’s table is 389A1. They are not numerical estimates of a coefficient or quantities inferred from the plot."
+    },
+    {
+      "name": "Original cubic coefficients",
+      "value": "y²+y=x³+x²−2x, with right-hand coefficients (1,1,−2,0) in descending powers of x",
+      "why_it_matters": "Store the cubic once as g(x)=x³+x²−2x. Generate the real branches from D(x)=1+4g(x) and the twist tests from the same polynomial. Find the real roots of D computationally, retain only intervals with D≥0, and avoid displaying rounded root coordinates."
+    },
+    {
+      "name": "Central parameter and displacement",
+      "value": "s=1, z=s−1, z=0 at the center",
+      "why_it_matters": "The central input is exactly one for these uncompleted L-functions. The displacement is exactly zero there. The signed coordinate z and radial distance |z| must remain distinct in the geometry."
+    },
+    {
+      "name": "Twisting parameters",
+      "value": "d_E=1, d_0=−2, d_1=−1",
+      "why_it_matters": "The source gives the two negative twisting parameters. Choosing d_E=1 recovers the original completed-square model. Reduce these integers modulo the selected prime in the same enumeration function that generates the finite-field grids."
+    },
+    {
+      "name": "Supplied arithmetic ranks",
+      "value": "r_E=2, r_0=0, r_1=1",
+      "why_it_matters": "These are exact inputs from §1.1, not outputs of the real-curve or finite-field drawings. The rank theorem invoked in the preprint identifies them with the corresponding orders of vanishing. Generate the rank markers, normalized leading powers and product totals from this single ordered triple."
+    },
+    {
+      "name": "Central vanishing data",
+      "value": "L(E,1)=0, L′(E,1)=0, L″(E,1)≠0, L(F₀,1)≠0, L(F₁,1)=0, L′(F₁,1)≠0",
+      "why_it_matters": "Each zero here is exact under the supplied rank and order inputs. A nonzero entry has an unspecified magnitude. Do not draw an arbitrary small value as zero, and do not invent numerical scales for any actual L-function."
+    },
+    {
+      "name": "Taylor normalization",
+      "value": "0!=1, 1!=1, 2!=2, 1/2!=1/2",
+      "why_it_matters": "For order k the leading coefficient is the kth derivative divided by k!. Compute the normalization from the order, retaining the exact fraction one half for E. The factor of two in the second derivative is the mathematical reason for the secondary camera close-up."
+    },
+    {
+      "name": "Illustrative quadratic scales",
+      "value": "a∈{1/2,1,2} as optional exact schematic parameters",
+      "why_it_matters": "These illustrative choices give distinguishable traces with common height and slope zero at the origin. Generate the traces as az² using rational scales, keep their numerical labels off screen and identify the family as schematic. They carry no claim about the unknown coefficient of E."
+    },
+    {
+      "name": "Normalized leading-power geometry",
+      "value": "k∈{2,0,1}, 0≤ρ≤1, 0≤θ≤2π, h_2(ρ)=ρ², h_0(ρ)=1, h_1(ρ)=ρ",
+      "why_it_matters": "The common unit radius and unit boundary height normalize the models so their orders can be compared directly. The central heights are exactly 0,1,0 in the models. Assign the constant height explicitly at ρ=0 to avoid relying on an ambiguous zero-to-the-zero convention."
+    },
+    {
+      "name": "Product orders",
+      "value": "r_E+r_0=2+0=2 and r_1+r_1=1+1=2",
+      "why_it_matters": "Compute the two totals from the rank data. Both products contain exactly two powers of z, so their ratio has a removable singularity at the center. The two repeated blue factors are identical copies of the same function."
+    },
+    {
+      "name": "Good prime and residue classes",
+      "value": "p=3, residues {0,1,2}, twisting residues (1,1,2)",
+      "why_it_matters": "The source identifies three as a good prime for this example. Generate the residues from the integer range beginning at zero and ending before p. Each grid contains p²=9 affine candidate positions, with the twist parameter reduced modulo p."
+    },
+    {
+      "name": "Completed-square transformation",
+      "value": "(2y+1)²=4x³+4x²−8x+1",
+      "why_it_matters": "The integer coefficients follow exactly from four times the original cubic plus one. Use D(x)=4g(x)+1 and d(2y+1)² in all three residue tests, so the opening plot and the counting scene share their mathematical source."
+    },
+    {
+      "name": "Computed residue sequences",
+      "value": "D(0),D(1),D(2) modulo 3 give (1,1,0), and (2y+1)² modulo 3 gives (1,0,1)",
+      "why_it_matters": "These exact integer sequences provide reproducible checks on the finite-field geometry. Compute each height as the least nonnegative residue of the difference between the twist square and the polynomial. Heights one and two must remain visibly distinct from zero."
+    },
+    {
+      "name": "Affine solutions and point at infinity",
+      "value": "E and F₀ each have {(0,0),(0,2),(1,0),(1,2),(2,1)}. F₁ has {(2,1)}. Each gains [0:1:0].",
+      "why_it_matters": "Enumerating all nine residue pairs gives affine counts 5,5,1. Homogenizing d(2y+1)²=4x³+4x²−8x+1 and setting the homogeneous coordinate Z to zero forces X=0 and leaves the unique projective point [0:1:0]. Place this marker separately from the affine grid and count it exactly once per curve."
+    },
+    {
+      "name": "Projective point counts",
+      "value": "N_E=5+1=6, N_0=5+1=6, N_1=1+1=2",
+      "why_it_matters": "These are the point counts stated in §1.1. Derive each displayed count from the length of its computed affine solution set plus the unique infinity point. The counts are exact integers and should never be formatted with decimals."
+    },
+    {
+      "name": "Local L-factors at the center",
+      "value": "L₃(E,1)=3/6=1/2, L₃(F₀,1)=3/6=1/2, L₃(F₁,1)=3/2",
+      "why_it_matters": "The supplied good-prime inverse-factor formula gives N/p, so the ordinary factor is p/N. These exact fractions verify the orientation of the local comparison. They may remain internal to the calculation if the compact local-factor rule and caption suffice."
+    },
+    {
+      "name": "Cartesian-product counts and single-prime contribution",
+      "value": "N_E N_0=6·6=36, N_1²=2²=4, 4/36=1/9",
+      "why_it_matters": "Compute both product sizes and reduce their ratio with exact integer rational arithmetic. The six-by-six product array consists of nine two-by-two blocks, each containing four positions. The source display is 2²/(6·6)=1/9. Keep one ninth as an exact fraction, since a rounded decimal would obscure its counting interpretation."
+    },
+    {
+      "name": "Unknown global quantities",
+      "value": "L*(E), L*(F₀), L*(F₁), U(1), 𝓑(E), 𝓑(F₀), 𝓑(F₁) have no supplied numerical evaluations",
+      "why_it_matters": "The film can assert the stated nonvanishing and explain the equalities with their proper attribution. The local contribution 1/9 must never become a numerical label for the global quotient or any coefficient. No decimal approximation of these global quantities is warranted by the source."
+    }
+  ]
+}

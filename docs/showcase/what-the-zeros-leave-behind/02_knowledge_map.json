@@ -1,0 +1,384 @@
+{
+  "target": "What the Zeros Leave Behind. In §1.1 of the December 25, 2026 OpenAI preprint ‘The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q,’ the conductor-389 curve E and its quadratic twists F₀ and F₁ have stated ranks two, zero and one. Accepting the rank theorem invoked by the preprint, the products L(E,s)L(F₀,s) and L(F₁,s)² both vanish to exactly second order at s=1. Removing their common quadratic factor away from the center gives a unique finite, nonzero extension U(1)=L^*(E)L^*(F₀)/L^*(F₁)². The preprint’s substantive arithmetic claim is that this surviving number equals 𝓑(E)𝓑(F₀)/𝓑(F₁)², where 𝓑 denotes the arithmetic expression predicted by Birch and Swinnerton-Dyer. Together with the two auxiliary formulas established separately in the preprint, that comparison yields L^*(E)=L''(E,1)/2=𝓑(E). The film demonstrates the cancellation and the conditional deduction, attributes the arithmetic identification to the preprint, and does not independently establish its proof. The local factor 1/9 at the good prime 3 provides an exact illustration of how arithmetic differences can survive equal orders of vanishing.",
+  "nodes": [
+    {
+      "id": "recovery",
+      "name": "What the Zeros Leave Behind — recovering the rank-two coefficient",
+      "why_needed": "The destination is the realization that a carefully balanced comparison, together with two separately established auxiliary identities, isolates the number concealed by the original double zero.",
+      "depth": 0,
+      "assumed": false,
+      "visual_seed": "Act six, 28 seconds including travel and clear-out. Open with the full-screen thought ‘Knowing the other two reveals the first.’ Return to a straight overhead view of the two equal ratios. Let the olive factors on opposite sides brighten together, then the blue squared factors. Use the auxiliary identities to replace corresponding quantities, and remove matching nonzero factors from both sides. Hold on the coral conclusion L^*(E)=𝓑(E). Recall the half-second-derivative identity in a separate beat so the viewer recognizes the number sought at the beginning. Gold resolves into a restrained halo around the equality. Caption ‘The preprint’s comparison determines the missing coefficient.’ End with the plain-language scope statement ‘We have explained the comparison. The preprint supplies the deeper arithmetic argument.’ Make clear that the film does not prove the general conjecture or independently verify the preprint. The closing frame can return to the computed coral real curve, giving the opening object a newly understood significance."
+    },
+    {
+      "id": "arithmetic_comparison",
+      "name": "The second equality — the preprint identifies the surviving number",
+      "why_needed": "Recovering the desired arithmetic formula requires the preprint’s identification of the analytic ratio with the arithmetic ratio, an assertion that matching vanishing orders alone cannot supply.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "The intellectual climax belongs near the end of act five. After the prime-three calculation has cleared, give the thought ‘What does the surviving number mean?’ a full screen and a genuine pause. Reconstruct the first equality on the floor. Leave open space to its right. Introduce the arithmetic ratio only after the viewer has had time to recognize the analytic one. The exact source display is U(1)=\\frac{L^*(E)\\,L^*(F_0)}{L^*(F_1)^2}=\\frac{\\mathcal B(E)\\,\\mathcal B(F_0)}{\\mathcal B(F_1)^2}. Keep the first equality warm white and make the second equality gold. Dim both ratios slightly and fly into that second equality at approximately 2.4×. Caption ‘The preprint identifies this ratio with one built from arithmetic.’ Pull back to the complete display. Give the new equality a separate entrance and a separate pause so it cannot look like one more canceled factor. No animation of a local point count should transform directly into this global equality."
+    },
+    {
+      "id": "auxiliary_identities",
+      "name": "Two auxiliary coefficients are established separately",
+      "why_needed": "The equality of ratios determines the original coefficient only once the corresponding analytic and arithmetic quantities for both twists are known to agree and to be nonzero.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "At the final station, place two compact, successive world-space identities in the same position using the source statement L^*(F_j)=\\mathcal B(F_j), first specializing to the olive F₀ and then to the blue F₁. The caption ‘The preprint obtains both auxiliary formulas through separate comparisons.’ gives the logical status. A replacement caption may name the method ‘Those comparisons use curves with complex multiplication.’ Treat complex multiplication as the name of an external input. There is no need to model it. Return both colors to their positions in the full ratio comparison. Their matching glows now have a mathematical justification. The blue factor appears squared on both sides. Preserve that square until the common factors are removed."
+    },
+    {
+      "id": "surviving_ratio",
+      "name": "The first equality — a ratio of leading coefficients",
+      "why_needed": "The preprint’s second equality has a clear subject only once the viewer understands exactly which finite, nonzero analytic number survives the cancellation.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "At the end of act four the moving distance markers reach the center and a previously hollow gold marker becomes filled, representing the removable extension. Its position must be symbolic or explicitly schematic because the source gives no numerical global value. Bring forward the exact first equality U(1)=\\frac{L^*(E)\\,L^*(F_0)}{L^*(F_1)^2}. The factors retain coral, olive and blue identities. The gold U(1) now names the whole comparison. Caption ‘The shared zeros disappear. Their leading coefficients remain.’ Give the viewer time to see that F₀ has contributed a genuine nonzero multiplier and that F₁ still occurs twice. A brief camera push toward the entire surviving fraction, followed by a return to the full display, completes the elementary argument before the film asks what the number means."
+    },
+    {
+      "id": "bsd_number",
+      "name": "The arithmetic number predicted for each curve",
+      "why_needed": "Both the second equality and the auxiliary formulas require the viewer to recognize 𝓑 as the same prescribed arithmetic construction applied to different curves.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "Plant the idea in act one with the question ‘Can a curve tell us what its function will do?’ Revisit it explicitly only when the arithmetic side is needed in act five. Give 𝓑(E) a compact gold-edged identity with the argument E in coral. Explain that it gathers geometric and arithmetic information about the curve. If the full formula is used, follow the supplied theorem exactly, including the period Ω_E, regulator, order of the Tate–Shafarevich group, squared torsion order in the denominator and product of local Tamagawa numbers. Prefer the single symbol and a plain-English caption ‘This number gathers the curve’s geometry and arithmetic.’ A sequence of unnumbered strokes can indicate the grouping of ingredients without pretending to know their magnitudes. The same construction takes an olive or blue argument for the two twists. Keep these arithmetic ingredients visually distinct from the analytic Euler factors at a good prime."
+    },
+    {
+      "id": "limits_of_balance",
+      "name": "Equal orders leave room for different arithmetic",
+      "why_needed": "A concrete difference between the paired objects prevents viewers from mistaking the second equality for a consequence of the two sides having equal ranks.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "Act five, 36 seconds including travel and clear-out. Begin with ‘The zeros match. The arithmetic can differ.’ Reassemble the two balanced rank patterns for an instant, then let their rank markers withdraw. Underneath, reveal the computed prime-three configurations. The transition is a change of question from counting powers of distance to counting arithmetic points. After the local calculation, leave the exact fraction 1/9 briefly visible with the caption ‘This is one prime’s contribution to the comparison.’ Clear it completely before returning to U(1). A local discrepancy does not establish a particular global value, and it does not by itself establish that the global quotient differs from one. The film should leave room for both facts."
+    },
+    {
+      "id": "removable_extension",
+      "name": "Cancel away from the center, then take the limit",
+      "why_needed": "The ratio of leading coefficients follows by factoring both products in a punctured neighborhood and extending the resulting quotient continuously to the center.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "With z=s−1, organize the exact local factorizations as L(E,1+z)=z²A(z), L(F₀,1+z)=B(z) and L(F₁,1+z)=zC(z), where A(0), B(0) and C(0) are the respective nonzero leading coefficients. If these temporary names would overload the viewer, retain them in the mathematical construction and show only the matching powers and their colored coefficient groups. For z≠0 the quotient is z²A(z)B(z)/(z²C(z)²). Dim everything except the two matched quadratic factors. Let them retract together while the center remains visibly open. Only afterward move the distance marker toward zero. Since C(0)≠0, the remaining denominator stays nonzero sufficiently near the center. Caption ‘Cancel nearby, then follow what remains to the center.’ The center can now be filled without depicting ordinary division by zero. The analytic functions multiplying the powers must retain their dependence on z until the limit is taken."
+    },
+    {
+      "id": "three_coefficients",
+      "name": "Three different ways to read a leading coefficient",
+      "why_needed": "The surviving ratio becomes meaningful when viewers recognize precisely what each starred quantity measures for the three different vanishing orders.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "Use the source’s three identities as a sequence of tightly framed, addressable expressions L^*(E)=\\tfrac12 L''(E,1), L^*(F_0)=L(F_0,1), L^*(F_1)=L'(F_1,1). Show the coral identity first during act two and recall the other two alongside their respective models in act three. The olive constant is read by height at the center, the blue linear term by slope, and the coral quadratic term by half the second derivative. Captions can read ‘Here the central value already gives the coefficient.’, ‘Here the first slope gives the coefficient.’ and ‘Here half the second derivative gives the coefficient.’ When the full analytic ratio appears, use the stars as familiar shorthand. No numeric height, slope or curvature should be assigned to an actual L-function."
+    },
+    {
+      "id": "local_factor",
+      "name": "Why the good prime three contributes one ninth",
+      "why_needed": "The exact local calculation supplies the evidence that equal total ranks are compatible with unequal Euler factors.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "Use the supplied good-prime identity that the inverse Euler factor at the center is the point count divided by p. Thus the ordinary local L-factor is p divided by the count. For the quotient the two powers of p cancel, leaving the square of the F₁ count above the product of the E and F₀ counts. Show the source calculation 2^2/(6\\cdot6)=1/9 using integers computed from the point sets and exact rational reduction. If time permits, form the Cartesian product of the two six-point sets as a six-by-six array and the product of the two two-point sets as a two-by-two array. Both are exact counting diagrams. One of nine equal two-by-two blocks in the larger array matches the smaller array. Keep the orientation of the fraction correct because the ordinary Euler factors are reciprocals of the normalized counts. Caption ‘At three, the local factor is one ninth.’ This number is neither U(1) nor L^*(E)."
+    },
+    {
+      "id": "denominator_square",
+      "name": "The decisive square — one simple zero used twice",
+      "why_needed": "The repeated rank-one factor is what supplies the denominator with exactly the quadratic power needed for the removable comparison.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "Act four, 30 seconds including travel and clear-out. Begin with the full-screen statement ‘Two simple zeros balance one double zero.’ Display the exact Euler quotient U(s)=\\frac{L(E,s)L(F_0,s)}{L(F_1,s)^2} on the floor. Isolate the superscript 2 in the blue denominator as its own addressable world-space term. Dim the rest, add restrained stroke-copy glows, and use the film’s largest top-down camera dive, approximately 2.8×, centered on that exponent. At the destination the square unfolds into two occurrences of the same blue factor. Each contributes one power of z. Bring the pair together as z·z=z², then pull back to zoom 1, restoring the numerator’s coral quadratic factor and olive nonzero factor. Caption ‘Using the same simple zero twice supplies both powers.’ The repeated factors are identical copies, with no suggestion of two different rank-one curves or two different central locations."
+    },
+    {
+      "id": "zero_division",
+      "name": "The familiar obstruction of zero divided by zero",
+      "why_needed": "Remembering that direct substitution is forbidden gives the limiting argument its purpose and prevents a misleading interpretation of the extended quotient.",
+      "depth": 4,
+      "assumed": true,
+      "visual_seed": "As soon as the two vanishing products are recognized, briefly place a hollow marker at their common center and hold the fraction motionless. Caption ‘At the center, direct division gives no answer.’ Avoid an equals sign between 0/0 and any ordinary number. Move the marker a small distance away from the center before permitting the common powers to separate. This should feel like invoking an existing intuition, with no lesson on the rules of arithmetic."
+    },
+    {
+      "id": "prime_three_points",
+      "name": "Six, six and two projective points at the good prime three",
+      "why_needed": "The single-prime calculation needs the actual point counts for all three curves, with the point at infinity included in each count.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "The second major 3D set piece is an exact finite counting world. Complete the square in the original equation to obtain (2y+1)²=4x³+4x²−8x+1. For an odd-characteristic twist model use d(2y+1)²=4x³+4x²−8x+1 with d equal to 1, −2 and −1 for E, F₀ and F₁. At p=3 enumerate every pair of residues x,y in {0,1,2} and test this congruence. The right-hand residues at the three x-values are 1,1,0. The parameters 1 and −2 have the same nonzero square class modulo three, while −1 has the other class. The resulting affine counts are five, five and one. Add the unique projective point at infinity to each set to reproduce the source’s six, six and two. Build three separated grids from the computed pairs. One mathematically meaningful vertical coordinate is the least nonnegative residue of the difference between the two sides, with exactly the zero-height points satisfying the equation. Dim the nonzero residuals and identify the separate infinity marker before counting. Sweep the camera continuously at a gentle rate while the surviving points illuminate in a LaggedStart. Use the caption ‘Count solutions modulo three, including the point at infinity.’ Emphasize that these are finite-field counting diagrams. No real-valued curve should be drawn through the residue points."
+    },
+    {
+      "id": "balanced_products",
+      "name": "Two plus zero balances one plus one",
+      "why_needed": "The two ways of assembling rank two explain why the particular denominator square and numerator product were chosen.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "At the end of act three, arrange the coral and olive identities on one side of the deck and two copies of the blue identity on the other. Let the viewer anticipate the missing second blue copy for a short beat. Draw two coral unit markers beside a clearly occupied olive position with no vanishing markers. Opposite them place one marker beside each blue copy. The groups resolve into 2+0=1+1, computed from the three supplied ranks. Caption ‘Both products lose exactly two powers at the center.’ Then show the source’s paired surfaces E×F₀ and F₁² as compact product labels or paired emblems. These are abelian surfaces, and the diagram is a schematic of their factors and ranks. Do not fabricate a real three-dimensional model of either entire surface. The equal totals make a comparison possible while leaving all three curve identities visible."
+    },
+    {
+      "id": "fraction",
+      "name": "A fraction compares quantities and common nonzero factors cancel",
+      "why_needed": "The quotient construction relies on the viewer’s existing understanding of numerator, denominator and multiplication by a shared nonzero factor.",
+      "depth": 5,
+      "assumed": true,
+      "visual_seed": "Use a single warm-white fraction bar as a stable spatial reference. Align the two matched powers vertically across it before removing them. The fraction bar remains visible while its contents simplify. No introductory lesson in fractions is necessary. Let ordinary familiarity carry the eye from the assembled products to the comparison."
+    },
+    {
+      "id": "orders_for_three",
+      "name": "The three central behaviors are quadratic, nonvanishing and linear",
+      "why_needed": "The balanced products can be constructed only after the three stated ranks have been translated into their corresponding orders of vanishing.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "Act three, 34 seconds including travel and clear-out. Introduce the full-screen idea ‘Two relatives can help us read the hidden number.’ Give each curve a stable color and a leading-power model. In a continuously rotating 3D view use a common polar parameterization (ρ cos θ,ρ sin θ,ρ^k) for k=2,0,1, defining the k=0 height as one everywhere. These normalized surfaces are the magnitudes of the model powers |z|², 1 and |z|. The coral bowl, olive level disk and blue cone share the same footprint. Their shapes encode only orders. A single fixed top card can identify them as leading-power schematics, and the lower caption can say ‘These models show vanishing orders, with the unknown scales removed.’ Never present the normalized heights as measured L-values. Sweep from the coral bowl past the olive center that stays occupied to the blue tip. The cone depicts the magnitude of a linear factor. A signed real slice, if shown, crosses the axis linearly. The viewer can now see which two powers might balance the bowl."
+    },
+    {
+      "id": "product_orders",
+      "name": "Multiplying factors adds their vanishing orders",
+      "why_needed": "Equal total ranks become equal orders of the product functions because multiplication combines their powers of the same displacement.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "Give each vanishing factor one small distance marker. When two factors multiply, the markers join end to end in a schematic count of powers. For the numerator, z² times a factor with nonzero central value still has order two. For the denominator, z times z gives z². Make the olive contribution present throughout, even though it supplies no power of z. Its leading value is unknown and nonzero. Caption ‘Multiplication adds the powers that vanish.’ A pair of rank labels may turn into counts of powers only after the rank theorem has been explicitly credited."
+    },
+    {
+      "id": "double_zero",
+      "name": "The original curve hides its first nonzero coefficient behind a double zero",
+      "why_needed": "The choice of two auxiliary curves is motivated by the specific difficulty that neither the central value nor the first derivative of the original L-function reveals its leading coefficient.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "Act two, 31 seconds including travel and clear-out. Begin with ‘At the center, even the slope is zero.’ On a straight overhead deck show a local schematic with several quadratic traces sharing a center and a horizontal tangent. Use precisely computed illustrative functions a·z² with symbolic scale a, and explicitly label the family as a schematic. Different positive illustrative scales can show distinct widths without assigning any scale to E. The marker moves toward the common contact point. All heights and first slopes agree at zero, while the traces remain distinguishable nearby. Bring forward L^*(E)=\\tfrac12 L''(E,1). Zoom into the half as the secondary close-up of the film. The model a·z² differentiates twice to 2a, so division by two recovers a. Caption ‘Twice differentiating a quadratic doubles its coefficient.’ Pull back, allowing the name L^*(E) to become the first object the audience actively wants to recover."
+    },
+    {
+      "id": "twists",
+      "name": "Two related curves with different arithmetic ranks",
+      "why_needed": "The comparison needs a rank-zero partner that contributes a nonzero central scale and a rank-one partner whose simple zero can be used twice.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "Start with three copies of a common equation motif. Retain the coral E and introduce F₀ in olive with twisting parameter −2 and F₁ in blue with twisting parameter −1. The supplied rank data are E↦2, F₀↦0 and F₁↦1. Reveal each correspondence separately, then collect them as a single color-coded arrangement. Caption ‘A quadratic twist is a relative whose arithmetic can change.’ If an algebraic family is shown, derive it by completing the square and multiplying the square side by d. Do not imply that physically twisting a real curve determines its rank. The preprint supplies these ranks. F₀’s zero rank must look like an occupied position carrying a zero count, so viewers never confuse rank zero with a zero central value."
+    },
+    {
+      "id": "rank_theorem",
+      "name": "The cited rank theorem connects arithmetic rank to vanishing order",
+      "why_needed": "The double zero and the three local behaviors require an explicit mathematical input connecting independent rational-point directions to powers of vanishing in the associated function.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "Bring a schematic pair of coral direction markers near two unfilled power positions. Before the markers enter the positions, give the plain-language attribution ‘The cited theorem connects these two counts.’ The upper count is arithmetic rank. The lower count is vanishing order at s=1. Use a brief alignment of the markers to encode equality of the counts, then let the two powers of displacement take over. Caption ‘The preprint invokes a theorem equating rank and vanishing order.’ This is an accepted input, never a deduction from the shape of a real plot or an observation inferred from the schematic. The same input applies to both quadratic twists in the supplied example."
+    },
+    {
+      "id": "leading_scale",
+      "name": "The first nonzero coefficient measures what remains after the vanishing powers are removed",
+      "why_needed": "A double zero becomes an interesting obstacle only when viewers understand that its order and its leading scale answer different questions.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "Let several normalized quadratic profiles coincide at their common center, then send a small probe outward by a shared signed displacement z. The heights differ even though the contact order agrees. The exact local statement behind the sequence is L(E,1+z)=z²A(z) with A(0)≠0. Dividing by z² away from the center leaves A(z), whose limiting value is the leading coefficient. A small gold highlight can mark the surviving scale without locating it on a numerical axis. Caption ‘The power tells how it vanishes. The coefficient tells how strongly.’ The general form in the supplied introduction is L(E,s)=L^*(E)(s−1)^r+O((s−1)^{r+1}). There is no need to teach big-O notation. Keep the difference between an exact factorization and a leading-term schematic visible in the staging."
+    },
+    {
+      "id": "vanishing_order",
+      "name": "Order counts powers of distance from the center",
+      "why_needed": "The leading coefficient can be separated from the vanishing behavior only after the viewer understands what the common distance factors are.",
+      "depth": 9,
+      "assumed": false,
+      "visual_seed": "Use z=s−1 as a movable signed displacement from the marked center s=1. A short segment shrinks as the marker approaches the center. One copy encodes z and two copies multiplied encode z². A constant nonzero term has order zero. A linear leading term vanishes to first order, a quadratic leading term to second order. A row of three leading-power schematics can make the contrast legible before introducing the three named curves. Caption ‘The order counts powers of distance in the first surviving term.’ Distinguish signed displacement z from its magnitude |z| whenever the scene moves from a real line to a radial magnitude model."
+    },
+    {
+      "id": "rank",
+      "name": "Rank counts independent directions among rational points",
+      "why_needed": "The rank theorem and the choice of twists need an accessible meaning for the arithmetic count supplied by the preprint.",
+      "depth": 9,
+      "assumed": false,
+      "visual_seed": "Use a small explicitly schematic lattice as a nod to independent directions. An origin alone represents zero free directions, a line of markers represents one and a two-direction lattice represents two. Generate lattice positions as integer combinations of basis vectors in the diagram. Do not claim those vectors are computed rational generators or that their lengths represent canonical heights. The exact conceptual meaning is the number of independent infinite-order directions in the rational-point group after torsion is set aside. Caption ‘Rank counts independent directions among rational points.’ Keep the schematic spatially separate from the real locus. A rank-zero curve can still have rational points, including torsion points."
+    },
+    {
+      "id": "associated_function",
+      "name": "A curve comes with an associated function whose central behavior carries information",
+      "why_needed": "The viewer needs a reason to move from the equation of a curve to a question about the first nonzero term of its L-function.",
+      "depth": 9,
+      "assumed": false,
+      "visual_seed": "As the opening real curve recedes, retain a coral trace in its identity color and introduce a separate horizontal parameter axis marked at s=1. Let the label L(E,s) settle above that axis. Caption ‘The curve has an associated function called an L-function.’ Keep the curve’s x and y coordinates visually distinct from the function’s input s. Do not morph a plot of the cubic into a purported graph of its L-function. The connection is an association supplied by the mathematics, and the film needs only its local behavior. The opening question is whether arithmetic data from the curve can predict the function’s first nonzero coefficient."
+    },
+    {
+      "id": "curve_389",
+      "name": "The concrete conductor-389 elliptic curve",
+      "why_needed": "The rank, associated function and arithmetic data need a single identifiable mathematical object to which the audience can return throughout the comparison.",
+      "depth": 10,
+      "assumed": false,
+      "visual_seed": "Act one, 27 seconds including travel and clear-out. Open with the title ‘What the Zeros Leave Behind’ in warm white against #0c0c0b. Introduce the plain-language question ‘What can a curve reveal about a hidden number?’ before the equation. Use the exact source equation y^2+y=x^3+x^2-2x. Build the visible real locus directly from y=(−1±√(1+4(x³+x²−2x)))/2, sampling only intervals where the radicand is nonnegative and joining the branches at computed roots. A continuously sweeping camera can reveal this planar curve suspended above a coordinate deck, with its projection directly below. If presented in three dimensions, lift computed points to (x,y,h) for a common display height and use vertical guides sparingly. The lift is staging, and the real locus remains planar. A single dark-backed fixed card at the top may carry the exact equation during the sweep. Caption ‘This is the real shape of the curve in the example.’ State conductor 389 and rank two as supplied data, with no suggestion that real components count rational directions. Identify the source as the December 25, 2026 OpenAI preprint ‘The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q,’ §1.1, ‘A quotient in rank two.’ Attribute the general claim with ‘The preprint announces a proof of the leading-coefficient formula.’ Use six successive decks about 17 world units apart, each with a single coordinated camera flight and removal of the departed objects. The six allocations are 27, 31, 34, 30, 36 and 28 seconds, totaling 186 seconds including the travel allowance. Carry coral, olive, blue and gold identities through the continuous world. Use overhead world-space formulas for every zoom, one replaceable caption, short holds and gentle uninterrupted motion through the computed 3D set pieces."
+    },
+    {
+      "id": "graph_intuition",
+      "name": "A graph can cross an axis, touch it or stay away",
+      "why_needed": "The definition of vanishing order can begin with the audience’s existing ability to recognize a zero and compare the behavior of graphs near it.",
+      "depth": 10,
+      "assumed": true,
+      "visual_seed": "A single marker passes along a familiar horizontal axis. One trace crosses, another touches with a horizontal tangent, and a third stays above. A short tangent segment gives an immediate reminder of slope. The examples are schematic leading powers, and the film must avoid teaching that every touching graph has order two or that every crossing graph has order one. The key observation is simply that two graphs can share a value at a point while behaving differently nearby. Let this recognition happen visually before a symbol arrives."
+    }
+  ],
+  "edges": [
+    [
+      "graph_intuition",
+      "vanishing_order"
+    ],
+    [
+      "curve_389",
+      "associated_function"
+    ],
+    [
+      "curve_389",
+      "rank"
+    ],
+    [
+      "associated_function",
+      "leading_scale"
+    ],
+    [
+      "vanishing_order",
+      "leading_scale"
+    ],
+    [
+      "vanishing_order",
+      "rank_theorem"
+    ],
+    [
+      "rank",
+      "rank_theorem"
+    ],
+    [
+      "rank_theorem",
+      "double_zero"
+    ],
+    [
+      "leading_scale",
+      "double_zero"
+    ],
+    [
+      "rank",
+      "twists"
+    ],
+    [
+      "curve_389",
+      "twists"
+    ],
+    [
+      "double_zero",
+      "orders_for_three"
+    ],
+    [
+      "twists",
+      "orders_for_three"
+    ],
+    [
+      "rank_theorem",
+      "orders_for_three"
+    ],
+    [
+      "vanishing_order",
+      "product_orders"
+    ],
+    [
+      "orders_for_three",
+      "balanced_products"
+    ],
+    [
+      "product_orders",
+      "balanced_products"
+    ],
+    [
+      "balanced_products",
+      "denominator_square"
+    ],
+    [
+      "fraction",
+      "denominator_square"
+    ],
+    [
+      "denominator_square",
+      "removable_extension"
+    ],
+    [
+      "zero_division",
+      "removable_extension"
+    ],
+    [
+      "leading_scale",
+      "removable_extension"
+    ],
+    [
+      "orders_for_three",
+      "three_coefficients"
+    ],
+    [
+      "double_zero",
+      "three_coefficients"
+    ],
+    [
+      "removable_extension",
+      "surviving_ratio"
+    ],
+    [
+      "three_coefficients",
+      "surviving_ratio"
+    ],
+    [
+      "curve_389",
+      "prime_three_points"
+    ],
+    [
+      "twists",
+      "prime_three_points"
+    ],
+    [
+      "prime_three_points",
+      "local_factor"
+    ],
+    [
+      "fraction",
+      "local_factor"
+    ],
+    [
+      "balanced_products",
+      "limits_of_balance"
+    ],
+    [
+      "local_factor",
+      "limits_of_balance"
+    ],
+    [
+      "curve_389",
+      "bsd_number"
+    ],
+    [
+      "surviving_ratio",
+      "arithmetic_comparison"
+    ],
+    [
+      "bsd_number",
+      "arithmetic_comparison"
+    ],
+    [
+      "limits_of_balance",
+      "arithmetic_comparison"
+    ],
+    [
+      "twists",
+      "auxiliary_identities"
+    ],
+    [
+      "three_coefficients",
+      "auxiliary_identities"
+    ],
+    [
+      "bsd_number",
+      "auxiliary_identities"
+    ],
+    [
+      "arithmetic_comparison",
+      "recovery"
+    ],
+    [
+      "auxiliary_identities",
+      "recovery"
+    ]
+  ],
+  "spine": [
+    "graph_intuition",
+    "vanishing_order",
+    "leading_scale",
+    "double_zero",
+    "orders_for_three",
+    "balanced_products",
+    "denominator_square",
+    "removable_extension",
+    "surviving_ratio",
+    "arithmetic_comparison",
+    "recovery"
+  ]
+}

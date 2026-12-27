@@ -1,0 +1,58 @@
+{
+  "act_01": [
+    {
+      "approved": true,
+      "feedback": "The draft passes inspection. The computed real branches, projection, equation, source attribution and schematic profiles are mathematically faithful. The camera sweep is continuous, the captions and card remain readable, and no essential geometry or text is clipped. The partial formula at 19.64 seconds completes correctly. Timing fits the kit’s budget. One optional improvement is to retain the L-function introduction caption through the start of beat 8 so viewers have longer to read it. No edits made."
+    }
+  ],
+  "act_02": [
+    {
+      "approved": true,
+      "feedback": "Approved. The draft lasts exactly 31 seconds after removing the four setup frames. The opening darkness is the scheduled flight. Additional frame checks confirm the lattice, matching power strokes, shared horizontal tangent, separated quadratic profiles, centered 2.1× zoom and complete pullback. Captions are legible and unclipped. The theorem attribution and Taylor normalization are mathematically accurate. Optional polish: synchronize the axis descent with the profile reveal in beat 16 to eliminate the brief baseline mismatch visible at 18.26 seconds. No blocking defects found."
+    }
+  ],
+  "act_03": [
+    {
+      "approved": false,
+      "feedback": "The mathematics, normalized surfaces, probe heights, color identities and final rank balance are correct. The camera sweep and 34-second allocation are on budget. Two fixes are needed. At draft times 8.47, 13.00, 21.40 and 29.67 seconds, captions disappear while formulas remain visible. Replace the sequential caption fades with a direct swap that maintains readable coverage. Around 30.1–30.4 seconds, the incoming numerals and plus signs overlap the outgoing surface labels, especially F₁². Finish fading the labels before the new symbols reach their positions, within the existing 1.3-second transition. The nearly blank frames at 1.00 and 26.41 seconds correspond to the prescribed flight and headline transition. No persistent clipping was observed."
+    },
+    {
+      "approved": true,
+      "feedback": "Approved. The six frames, source and additional draft-video checks confirm correct rank data, normalized geometry, coefficient identities and final balance. The camera sweeps continuously, captions remain readable, and no material clipping or overlaps appear. The empty opening and caption-only frame at 26.41 seconds are expected transitions. The draft lasts 34.27 seconds including the kit’s four initialization frames, leaving 34 seconds for the act. Optional polish: slightly increase the olive formula contrast and accelerate the initial pairing reveal. No blocking fixes required."
+    }
+  ],
+  "act_04": [
+    {
+      "approved": false,
+      "feedback": "Two fixes required. In beat 43, the probe visibly fills the center around 27.13 s while z ≠ 0 remains displayed, then the ring briefly becomes hollow again. Keep the probe outside the ring until the condition disappears, then fill the center once and retain it. In beats 41 and 43, whole-group ReplacementTransform produces scrambled, overlapping glyphs midway through the transitions. Transform matching terms individually and crossfade incompatible glyphs while anchoring the fraction rule. The headlines, captions, 3× exponent close-up, pullback, cancellation identities and final ratio otherwise look correct. The near-empty opening frame belongs to the scheduled flight. No edits made."
+    },
+    {
+      "approved": false,
+      "feedback": "The headlines, captions, 3× exponent zoom, pullback, cancellation logic and final ratio are correct. The opening blank frame belongs to the scheduled flight. Two transitions need repair. At 23.7–24.2 s, the fraction nearly disappears, leaving an isolated exponent, and the opening parenthesis overlaps the incoming 1. At 27.7–27.9 s, the denominator exponent overlaps its closing parenthesis and the gold halo appears before U(1) settles. Animate each complete input and squared denominator as a registered group, maintain readable opacity through both replacements, and introduce the halo after alignment. Recheck these transitions frame by frame. Preserve the existing timing and hollow-center cancellation."
+    },
+    {
+      "approved": false,
+      "feedback": "The sampled formulas, palette, captions and centered blue superscript look correct. The cropped surrounding formula during the 3× zoom is intentional. The dark 1.00 s frame falls within the incoming flight. Fix beat 43 so the probe reaches the center exactly when the nonzero condition disappears and the starred ratio appears. Currently the condition disappears while the probe is still displaced. Preserve the full 1.1 s final reading hold within the kit’s timing allowance. Inspect additional frames around 20.3, 21.1, 22.8, 24.5, 25.8, 26.5 and 27.4 s to verify the unfolding, pullback, aligned quadratic cancellation, retained residual arguments and final extension. The six supplied frames skip those critical transitions."
+    },
+    {
+      "approved": true,
+      "feedback": "The draft meets the mathematical and timing requirements. The opening empty frame belongs to the scheduled flight. Both headlines and captions are legible, the 3× zoom centers the correct blue exponent, and the full quotient returns cleanly. Additional draft frames confirm that both quadratic powers cancel while the probe remains displaced and z ≠ 0 stays visible. The starred ratio appears only at the limit. The act runs 30 seconds after removing the four setup frames. Minor polish: stagger the outgoing and incoming glyph fades around 19.8 and 21.73 seconds to reduce brief overlap during the unfolding and reassembly. No blocking defects found."
+    }
+  ],
+  "act_05": [
+    {
+      "approved": true,
+      "feedback": "The geometry, captions, camera framing and mathematics pass inspection. The computed counts are 6, 6 and 2, and the arrays correctly illustrate the local factor 1/9. The global comparison is separately attributed, and the 2.4× close-up centers the gold equality before restoring both fractions. No unintended clipping or persistent overlap appeared. The nearly empty opening frame belongs to the scheduled flight. One minor timing check remains for assembly. The draft contains 543 frames at 15 fps, leaving 539 after removing four setup frames. Pad the final hold by one frame if the assembler requires exactly 540 frames. No source edits made."
+    }
+  ],
+  "act_06": [
+    {
+      "approved": false,
+      "feedback": "Fix beat 61 at approximately 14.4–14.6 s. The descending numerators visibly cross the fading fraction bars and blue denominators. Fade both bars and squared denominators completely before lowering the numerators, keeping the combined animation within 0.55 s. Everything else inspected passes, including the overhead camera, caption placement, mathematical identities, disconnected real locus, closing statements and 28-second duration after setup-frame removal. The dark opening and closing samples correspond to the scheduled flight and fade."
+    },
+    {
+      "approved": true,
+      "feedback": "The sampled frames show centered, legible formulas, consistent colors, clear captions, and no clipping or overlaps. The empty opening and dim final frame correspond to the scheduled flight and fade-out. The source preserves both squared denominators, justifies cancellation through the nonzero twist identities, computes the factorial half correctly, and constructs the real locus on separate valid intervals. Both closing statements match the specification. No corrective edits are required. Continuous transitions and the curve reveal remain unverified by the six supplied stills."
+    }
+  ]
+}

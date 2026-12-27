@@ -1,0 +1,65 @@
+{
+  "acts": [
+    {
+      "act_number": 1,
+      "title": "What the Zeros Leave Behind",
+      "opening_question": "Can the arithmetic of a curve predict a number hidden inside a function?",
+      "teaches": "leading_scale",
+      "narrative": "Open on the title in warm white against near-black, then let the question give way to the opening statement before any symbols appear. A gently sweeping camera discovers the coral real locus of the conductor-389 curve, computed from both branches of the exact equation \\(y^2+y=x^3+x^2-2x\\), suspended above its coordinate deck with a faint projection beneath it. Identify the source in a separate beat as §1.1, ‘A quotient in rank two,’ of the December 25, 2026 OpenAI preprint ‘The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q,’ and explain that the preprint announces a proof of the leading-coefficient formula. Introduce the curve’s associated function \\(L(E,s)\\) on a separate parameter axis, marking its center at \\(s=1\\), and let a gold marker draw attention to the first nonzero term in its local behavior. A clearly labeled schematic shows several traces approaching the same point with different scales, accompanied by the caption ‘The coefficient tells us how strongly the function rises or falls.’ Leave the viewer looking at the center, wondering whether the value and slope there are enough to recover that scale.",
+      "headline": "A curve can predict a hidden number.",
+      "payoff": "The number we want measures the strength of the first nonzero term in the curve’s associated function.",
+      "estimated_seconds": 27
+    },
+    {
+      "act_number": 2,
+      "title": "When Even the Slope Disappears",
+      "opening_question": "What if both the value and the slope vanish exactly where we need to look?",
+      "teaches": "double_zero",
+      "narrative": "Fly to the next deck, where the headline clears to reveal a small schematic lattice with two independent directions, introducing rank as a count of independent infinite-order directions among rational points. The preprint gives the original curve rank two and invokes a theorem equating rank with the order of vanishing, so the two direction markers can now become two powers of displacement from the center. From straight overhead, follow a moving probe toward the shared horizontal tangent of several computed quadratic models \\(az^2\\), with \\(z=s-1\\), explicitly labeled as schematics whose scales are illustrative. Their heights and slopes all vanish at the center, yet their heights separate as soon as the probe moves away, making the missing information visible. Bring forward the source identity \\(L^*(E)=\\tfrac12 L''(E,1)\\), dim its surroundings and fly into the half at approximately 2.1× as the caption explains ‘Twice differentiating a quadratic doubles its coefficient.’ Pull back to the complete identity and ask whether another curve could help us measure the hidden coefficient.",
+      "headline": "At the center, even the slope is zero.",
+      "payoff": "A double zero hides the coefficient from both the value and the slope, but half the second derivative recovers it.",
+      "estimated_seconds": 31
+    },
+    {
+      "act_number": 3,
+      "title": "Two Ways to Make Two",
+      "opening_question": "Which related curves could help us measure a double zero?",
+      "teaches": "balanced_products",
+      "narrative": "At the third station, introduce the original coral curve alongside its two quadratic twists, relatives whose arithmetic can change, assigning olive to \\(F_0\\) twisted by \\(-2\\) and blue to \\(F_1\\) twisted by \\(-1\\). Give their ranks of two, zero and one as data supplied by the preprint, then apply the previously credited rank theorem to all three. In a continuous 3D sweep, reveal a coral bowl, an olive level disk and a blue cone computed from the normalized magnitudes \\(|z|^2\\), \\(1\\) and \\(|z|\\), with a single fixed dark-backed card identifying them as leading-power schematics with unknown scales removed. As the camera returns overhead, introduce the remaining coefficient identities \\(L^*(F_0)=L(F_0,1)\\) and \\(L^*(F_1)=L'(F_1,1)\\) in successive beats, keeping the olive center visibly occupied because its value is nonzero. Assemble the schematic factor pairs \\(E\\times F_0\\) and \\(F_1^2\\), pausing before the second identical blue copy arrives so the viewer can anticipate the balance \\(2+0=1+1\\), and explain that multiplication adds the powers that vanish. The two arrangements have equal totals, but how can comparing two vanishing quantities reveal anything when ordinary division at the center is forbidden?",
+      "headline": "Two relatives can help us read the hidden number.",
+      "payoff": "The original curve paired with its rank-zero relative loses exactly as many powers as two copies of the rank-one relative.",
+      "estimated_seconds": 34
+    },
+    {
+      "act_number": 4,
+      "title": "The Square That Unlocks the Fraction",
+      "opening_question": "How can we compare two quantities that both become zero?",
+      "teaches": "denominator_square",
+      "narrative": "Land directly above a warm-white fraction bar and, after the headline has faded, assemble the exact Euler quotient \\(U(s)=\\frac{L(E,s)L(F_0,s)}{L(F_1,s)^2}=\\frac{L(E\\times F_0,s)}{L(F_1^2,s)}\\), retaining the three curve colors. A hollow center marker and the caption ‘At the center, direct division gives no answer’ establish the obstruction before the probe moves a short distance away. Within the numerator, isolate the coral quadratic factor and the olive multiplier that stays nonzero, then let the viewer search the denominator for the matching powers. At approximately 112 seconds into the film, dim everything except the blue superscript two and execute the largest overhead camera dive, reaching 2.8× as its glow opens into two identical copies of the same simple factor, each contributing one displacement, \\(z\\cdot z=z^2\\). Pull back to the whole fraction, align the two quadratic powers across the bar and remove them only while \\(z\\ne0\\), preserving the dependence of the remaining factors on displacement until the probe reaches the center. The hollow marker fills symbolically as the finite, nonzero extension appears in gold, \\(U(1)=\\frac{L^*(E)\\,L^*(F_0)}{L^*(F_1)^2}\\), leaving one question hanging over the surviving ratio. What arithmetic information does it carry?",
+      "headline": "Two simple zeros balance one double zero.",
+      "payoff": "Using the same simple zero twice supplies both powers we need to cancel nearby, leaving a finite, nonzero ratio of leading coefficients at the center.",
+      "estimated_seconds": 30
+    },
+    {
+      "act_number": 5,
+      "title": "What the Surviving Number Means",
+      "opening_question": "If the zeros match so perfectly, what differences can the surviving ratio still carry?",
+      "teaches": "arithmetic_comparison",
+      "narrative": "The fifth station opens into a continuously rotating finite-field counting diagram at the good prime three, where three separate grids test every residue pair against the completed-square twist equations with parameters \\(1,-2,-1\\). Compute each point’s height from its equation residual modulo three, illuminate the zero-height solutions in a staggered sequence and add the unique point at infinity to each set, reproducing the preprint’s counts of six, six and two. Since the ordinary local factors are the prime divided by the respective point counts, their comparison gives the exact source calculation \\(2^2/(6\\cdot6)=1/9\\), which an array of nine equal four-point blocks makes tangible under the caption ‘One ninth is the contribution from this prime alone.’ Clear the counting world completely and give the question ‘What does the whole comparison measure?’ a full screen before returning overhead to the familiar analytic ratio. Introduce \\(\\mathcal B\\) as the number assembled from a curve’s geometry and arithmetic in the Birch and Swinnerton-Dyer prediction, then complete the source display \\(U(1)=\\frac{L^*(E)\\,L^*(F_0)}{L^*(F_1)^2}=\\frac{\\mathcal B(E)\\,\\mathcal B(F_0)}{\\mathcal B(F_1)^2}\\), allowing the second equality to enter separately in gold. Dim both ratios and fly into that second equality at 2.4× under the caption ‘The preprint identifies this ratio with one built from arithmetic,’ explicitly reserving the deeper argument for the paper before pulling back to ask how one unknown can be extracted from three curves.",
+      "headline": "The zeros match. The arithmetic can differ.",
+      "payoff": "Cancellation reveals the analytic ratio, and the preprint supplies the deeper claim that this same number equals a ratio built from the curves’ arithmetic.",
+      "estimated_seconds": 36
+    },
+    {
+      "act_number": 6,
+      "title": "One Hidden Number Revealed",
+      "opening_question": "How can a comparison involving three curves determine the hidden number for just one?",
+      "teaches": "recovery",
+      "narrative": "At the final station, show the two auxiliary identities \\(L^*(F_j)=\\mathcal B(F_j)\\) in succession for the olive and blue twists, explaining that the preprint obtains them separately through comparisons with curves having complex multiplication. Return to the two equal ratios and let corresponding olive factors glow together, followed by both blue squares, preserving their exponents until the matching nonzero quantities have been removed from both sides. The remaining coral identity \\(L^*(E)=\\mathcal B(E)\\) receives a restrained gold halo, then a separate recall of \\(L^*(E)=\\tfrac12 L''(E,1)\\) reconnects the conclusion to the opening mystery. Return to the computed real curve and identify it as 389A1 in Cremona’s table, making the conclusion land on the specific catalogued example whose equation opened the film. Close with the plain-language statement ‘We have explained the comparison. The preprint supplies the deeper arithmetic argument.’ A final replacement line makes the limit explicit, ‘This film does not prove the general conjecture or independently verify the preprint.’",
+      "headline": "Knowing the other two reveals the first.",
+      "payoff": "Given the preprint’s arithmetic comparison and its two separate twist formulas, the hidden rank-two coefficient is exactly the arithmetic number predicted for curve 389A1.",
+      "estimated_seconds": 28
+    }
+  ],
+  "through_line": "What the Zeros Leave Behind follows one question through six stations in a continuous 186-second world, with each allocation including 3.2 seconds for travel and clear-out. A curve promises a hidden number, a double zero conceals it, and two relatives offer an unexpected way to measure it. The viewer discovers the balance of ranks before confronting the apparent impossibility of dividing two quantities that vanish together. The decisive dive into the denominator’s square lands around 112–114 seconds, approximately 60–61% of the way through the film, turning the repeated blue factor into the two powers needed to remove the obstruction. Once the analytic ratio survives, the exact count at three gives the viewer a reason to care about its arithmetic content, while the separately staged gold equality marks the precise point where the preprint’s deeper claim enters. The two auxiliary identities finally let the familiar colors disappear in pairs, returning the audience to the original coral curve and its recovered coefficient. Space reinforces that continuity through six floor decks 17 units apart, each reached by one coordinated camera flight with the departed station removed. Keep the background #0c0c0b, shared structure #faf9f5, the original curve #d97757, the rank-zero twist #788c5d, the rank-one twist #6a9bcc, the surviving comparison #d4a27f and secondary details #b0aea5. Each act begins with its question and a full-screen plain-language headline of at least 64 points, held and faded before mathematics appears. Use one replaceable italic lower-third caption of 28–32 points and at most fourteen words for every mathematical display, short pauses of 0.6–1.6 seconds between beats, and at most twelve beats per act. Read every zoomed formula from directly overhead in world space, restore the complete expression at unit zoom after each close-up, and maintain gentle uninterrupted camera motion through the computed three-dimensional set pieces. Keep normalized models visibly schematic, exact counts reproducible and the local one-ninth contribution separate from the unknown global value. The final distinction should remain unmistakable to a newcomer and a specialist alike. The film demonstrates why the zeros cancel and how the stated inputs isolate the coefficient. The preprint claims the arithmetic identification on which that recovery depends."
+}

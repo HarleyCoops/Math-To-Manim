@@ -1,0 +1,1419 @@
+{
+  "shots": [
+    {
+      "beat": 1,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "What the Zeros Leave Behind",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Open on the first empty deck. Set the title in warm white at 78 points, centered in two balanced lines. Let a thin gold stroke briefly illuminate the baseline of Zeros. Fade in for 0.5 seconds, hold for 1.2 seconds and fade completely for 0.5 seconds."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 2,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "Can a curve reveal a hidden number?",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.3,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Use 68-point warm-white lettering on two lines. Hold the question for 1.3 seconds between equal fades. Keep the deck empty of mathematical symbols."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.3
+    },
+    {
+      "beat": 3,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "A curve can predict a hidden number.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.3,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Replace the question with this 66-point statement. Give hidden number a restrained gold tint. Hold for 1.3 seconds and fade before the source identification."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.3
+    },
+    {
+      "beat": 4,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "Source identification for the worked example",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 4.6,
+        "position": [
+          0,
+          0.45,
+          0
+        ],
+        "staging": "Use one centered, carefully typeset bibliographic block with the following lines in reading order. OpenAI preprint · December 25, 2026 / The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q / §1.1 · A quotient in rank two. Preserve the title verbatim, wrapping only at word boundaries. Give the title 40-point warm-white text and the metadata 30-point gray text. The italic lower third is the only other text block. Reveal the metadata, then the title, then the section in a gentle stagger. Hold the completed identification for 1.6 seconds before clearing both blocks."
+      },
+      "caption_text": "The preprint announces a proof of the leading-coefficient formula.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.6
+    },
+    {
+      "beat": 5,
+      "act_number": 1,
+      "verb": "TILT_3D",
+      "target": "The computed real locus of the conductor-389 curve",
+      "params": {
+        "zoom": 1,
+        "phi": 58,
+        "theta": -96.2,
+        "run_time": 2.1,
+        "position": [
+          0,
+          0,
+          0.45
+        ],
+        "staging": "Begin the tilt as the coordinate deck appears. Define g(x)=x³+x²−2x and D(x)=1+4g(x) once. Find the real roots of D computationally. On each interval with D≥0 sample both branches y=(−1±√D)/2, including their computed meeting points. Use denser samples near roots and clip the unbounded component to the viewing window. Uniformly scale and center the resulting planar coordinates to fit a 7.8-by-4.4-unit footprint. Suspend the coral branches at a common display height of 0.9 above a faint projection on the deck. Use a LaggedStart of fine projection strokes, main curves and restrained coral glow copies. Put the complete A1_curve_389 equation on the single fixed dark-backed top card. The camera moves continuously throughout the reveal."
+      },
+      "caption_text": "The preprint studies this elliptic curve of conductor 389.",
+      "formula_id": "A1_curve_389",
+      "part_index": null,
+      "seconds": 2.1
+    },
+    {
+      "beat": 6,
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "Both branches and their shared planar projection",
+      "params": {
+        "zoom": 1,
+        "phi": 58,
+        "theta": -83.8,
+        "run_time": 3.1,
+        "position": [
+          0,
+          0,
+          0.45
+        ],
+        "rate": 0.06981317,
+        "staging": "Sweep theta through 12.4 degrees at four degrees per second with no stationary interval. The projection and a few vertical guides make the common display lift legible. Send a narrow coral highlight along the computed branches while preserving the entire visible locus. Retain the exact equation on its fixed card. The number of real components supplies no evidence for the arithmetic rank."
+      },
+      "caption_text": "This is the real shape of the curve in the example.",
+      "formula_id": "A1_curve_389",
+      "part_index": null,
+      "seconds": 3.1
+    },
+    {
+      "beat": 7,
+      "act_number": 1,
+      "verb": "RETURN_2D",
+      "target": "A fresh parameter axis for the curve’s associated function",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Continue directly from the orbit into the overhead return. Fade the projection, lifted curve and fixed equation card during the move. Keep the existing caption until the equation is gone. Introduce a separate, initially unlabelled horizontal input axis at floor y=−0.65 only after the real-coordinate deck has cleared. No point of the cubic transforms into a function value."
+      },
+      "caption_text": "The curve has an associated function called an L-function.",
+      "formula_id": "A1_curve_389",
+      "part_index": null,
+      "seconds": 1.6
+    },
+    {
+      "beat": 8,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "The associated L-function and its central input",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.8,
+        "position": [
+          0,
+          0.85,
+          0
+        ],
+        "staging": "Build A1_associated_function from its six dossier arguments in world space. Color E coral and the central input gold. Map the real input s to the horizontal coordinate 2.5(s−1), so the marker for s=1 lands exactly at the axis center. Draw two faint inward strokes toward that marker. After a 0.9-second reading hold, withdraw the formula and axis together, retaining only the unnumbered gold center marker as a visual reference."
+      },
+      "caption_text": "We want the first nonzero term near the central input, one.",
+      "formula_id": "A1_associated_function",
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 9,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "Schematic traces sharing a center but rising at different rates",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.8,
+        "position": [
+          0,
+          -0.35,
+          0
+        ],
+        "staging": "Place the single word Schematic at floor y=2.25. Generate three illustrative profiles from a times the square of a common signed parameter, using exact illustrative scales one half, one and two. Keep all scale values off screen. Draw them in fine warm-gray strokes with a staggered gold probe at the same horizontal displacement on each trace. Move the probe toward their common contact, then slightly outward to expose their different heights. Give the final contact a 0.8-second hold. These are illustrative profiles, with no numerical claim about the curve’s function. End overhead at the station origin."
+      },
+      "caption_text": "The coefficient tells us how strongly the function rises or falls.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 10,
+      "act_number": 2,
+      "verb": "HEADLINE",
+      "target": "At the center, even the slope is zero.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Begin on the empty second deck. Use 68-point warm-white text in two lines, with slope in coral. Hold for 1.4 seconds and fade fully."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 11,
+      "act_number": 2,
+      "verb": "HEADLINE",
+      "target": "A theorem connects two counts.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Use 68-point text. Give two counts a gold accent. Hold for 1.2 seconds, then clear before the schematic appears."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 12,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "Schematic of two independent arithmetic directions",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.9,
+        "position": [
+          0,
+          0.1,
+          0
+        ],
+        "staging": "Use the source-supplied rank of E to generate two independent direction arrows. Build a small flat lattice from integer combinations of basis vectors (0.78,0.12,0) and (0.16,0.68,0), with each integer ranging from −2 through 2. Introduce the points in a LaggedStart outward from the origin, then lift the two coral arrows into prominence. The only upper text is Schematic · Rank two, generated using the supplied rank. No actual rational generators or heights are represented. Hold for 0.8 seconds."
+      },
+      "caption_text": "Rank counts independent rational-point directions after setting torsion aside.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.9
+    },
+    {
+      "beat": 13,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "The cited rank theorem applied to the original curve",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.1,
+        "position": [
+          0,
+          1.05,
+          0
+        ],
+        "staging": "Clear the lattice label and reduce its two arrows to small schematic emblems below the equation. Assemble A2_rank_and_order as one expression, revealing rank(E), then the order term, then the exact supplied rank. Leave two unfilled power positions beneath the order term. Credit the theorem in the caption before the arrows move. Keep E coral and the connecting equality gold. Hold the completed statement for 1.1 seconds."
+      },
+      "caption_text": "The preprint invokes a theorem equating rank and vanishing order.",
+      "formula_id": "A2_rank_and_order",
+      "part_index": null,
+      "seconds": 3.1
+    },
+    {
+      "beat": 14,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "The two schematic rank directions become two vanishing-power markers",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.3,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "With A2_rank_and_order still readable, move the two arrowheads separately into the two vacant slots beneath the order term. Transform each arrowhead into a short matching displacement stroke. The credited equality licenses the matching counts. Keep their lengths schematic. Hold the two filled positions for 0.7 seconds, then clear the previous notation."
+      },
+      "caption_text": "The order counts powers of displacement in the first surviving term.",
+      "formula_id": "A2_rank_and_order",
+      "part_index": 2,
+      "seconds": 2.3
+    },
+    {
+      "beat": 15,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "Signed displacement from the center",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "staging": "Place A2_displacement above a new real input axis at floor y=−0.65. Set its gold origin at the position representing s=1. A moving marker approaches from the right, crosses the origin and pauses just to the left. Compute its signed displacement from the same input used to place it. Retain the distinction between signed displacement here and radial magnitude in the following act. Hold for 0.6 seconds."
+      },
+      "caption_text": "Subtracting one measures how far we are from the center, with direction.",
+      "formula_id": "A2_displacement",
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 16,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "Signed displacement becomes the horizontal coordinate of the quadratic schematic",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.3,
+        "position": [
+          0,
+          2.25,
+          0
+        ],
+        "staging": "Replace A2_displacement with A2_quadratic_schematic, retaining its literal Schematic label. Generate traces from a·z² for exact illustrative values a in {1/2,1,2}. Use common coordinates (2.1z,−1.35+0.85az²,0) over a symmetric interval that keeps all traces clear of the formula and caption. Move three probe dots toward z=0. Compute each tangent from the derivative 2az and show a single horizontal tangent when the slopes coincide. After a 0.7-second central hold, move the probe outward and let the three heights separate. Clear the entire schematic before the next headline."
+      },
+      "caption_text": "These curves share zero height and slope, yet rise at different rates.",
+      "formula_id": "A2_quadratic_schematic",
+      "part_index": null,
+      "seconds": 3.3
+    },
+    {
+      "beat": 17,
+      "act_number": 2,
+      "verb": "HEADLINE",
+      "target": "The second derivative reveals the scale.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.1,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Use two centered lines at 64 points. Hold for 1.1 seconds and fade fully. Give scale the gold identity of the sought coefficient."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.1
+    },
+    {
+      "beat": 18,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "The first nonzero coefficient of the rank-two curve",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.5,
+        "position": [
+          0,
+          0.25,
+          0
+        ],
+        "staging": "Typeset the exact four-argument A2_hidden_coefficient identity on the floor. Compute its normalization as the reciprocal of the factorial of the supplied rank and render the resulting half with the dossier’s fraction notation. Give the starred expression and second derivative coral identities. Place the half in gold as its own independently accessible argument. Hold for 0.9 seconds before the close-up."
+      },
+      "caption_text": "The star names the first nonzero coefficient we want to recover.",
+      "formula_id": "A2_hidden_coefficient",
+      "part_index": null,
+      "seconds": 2.5
+    },
+    {
+      "beat": 19,
+      "act_number": 2,
+      "verb": "ZOOM_IN",
+      "target": "The gold half in the quadratic Taylor coefficient",
+      "params": {
+        "zoom": 2.1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.3,
+        "position": "A2_hidden_coefficient[2].get_center()",
+        "staging": "Dim the other arguments to 25 percent opacity, add two soft gold stroke-copy glows to the half and move the camera directly to its computed world-space center. Use 1.5 seconds of eased travel and a 0.8-second reading hold. During the hold, let a pair of fine strokes contract into one to recall the doubled quadratic coefficient. Keep the equation on z=0 and the caption independently anchored in the lower third."
+      },
+      "caption_text": "Twice differentiating a quadratic doubles its coefficient.",
+      "formula_id": "A2_hidden_coefficient",
+      "part_index": 2,
+      "seconds": 2.3
+    },
+    {
+      "beat": 20,
+      "act_number": 2,
+      "verb": "PULL_BACK",
+      "target": "Restore the complete rank-two coefficient identity",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.1,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Return to the station center over 1.4 seconds. Restore every argument to full opacity as the derivative comes back into view. Let the halo settle from the half onto the starred coefficient and hold the full identity for 0.7 seconds. End at the exact rest pose."
+      },
+      "caption_text": "Half the second derivative gives the hidden coefficient.",
+      "formula_id": "A2_hidden_coefficient",
+      "part_index": null,
+      "seconds": 2.1
+    },
+    {
+      "beat": 21,
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "Two relatives can help us read the hidden number.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.9,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Begin on the empty third deck. Set the statement in three balanced lines at 66 points. Give relatives a subtle olive-to-blue division of emphasis. Hold for 1.5 seconds and fade away before the named curves appear."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.9
+    },
+    {
+      "beat": 22,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "The original curve and its two quadratic twists",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.2,
+        "position": [
+          0,
+          0.35,
+          0
+        ],
+        "staging": "Build A3_twist_data as one color-coded display arranged in three evenly spaced rows or columns according to its measured width. Stagger the original E, the twist F₀ by −2 and the twist F₁ by −1. Generate all displayed ranks and twisting parameters from the shared input records (E,1,2), (F₀,−2,0), (F₁,−1,1). Show each parameter separately from its rank within the given grouping. Give each row an occupied emblem, including the olive zero-rank row. Hold for 0.8 seconds."
+      },
+      "caption_text": "A quadratic twist is a related curve whose arithmetic can change.",
+      "formula_id": "A3_twist_data",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 23,
+      "act_number": 3,
+      "verb": "CAPTION",
+      "target": "The preprint’s three ranks become the three orders supplied by its cited theorem",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.5,
+        "position": [
+          0,
+          0.35,
+          0
+        ],
+        "staging": "Keep the same display and replace the lower third. Draw two coral power strokes, no power stroke inside the occupied olive emblem and one blue stroke. Generate the counts from the rank records. Let the viewer inspect the three positions for 1.1 seconds. Withdraw the text and schematic strokes as the camera begins its next move."
+      },
+      "caption_text": "The preprint gives these ranks. Its cited theorem gives matching vanishing orders.",
+      "formula_id": "A3_twist_data",
+      "part_index": null,
+      "seconds": 2.5
+    },
+    {
+      "beat": 24,
+      "act_number": 3,
+      "verb": "TILT_3D",
+      "target": "Three normalized leading-power models",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -98.2,
+        "run_time": 2,
+        "position": [
+          0,
+          0,
+          0.55
+        ],
+        "staging": "Tilt continuously while a single dark top card replaces the floor display with A3_normalized_models, including its schematic label. Build centers at x=−3.45,0,3.45. For each rank k generate a surface from (ρ cos θ,ρ sin θ,h_k(ρ)), uniformly scaled by 1.35, with 0≤ρ≤1 and a full turn of the angular coordinate. Define h₀=1 everywhere, and h_k=ρ^k for positive k. Stagger the coral bowl, olive flat disk and blue cone into view. Use fine radial contours and translucent fills computed from the same parameterization. No actual L-function amplitude is encoded."
+      },
+      "caption_text": "These models show vanishing orders with the unknown scales removed.",
+      "formula_id": "A3_normalized_models",
+      "part_index": null,
+      "seconds": 2
+    },
+    {
+      "beat": 25,
+      "act_number": 3,
+      "verb": "ORBIT",
+      "target": "The bowl, the occupied level disk and the cone",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -81.8,
+        "run_time": 4.1,
+        "position": [
+          0,
+          0,
+          0.55
+        ],
+        "rate": 0.06981317,
+        "staging": "Sweep continuously through 16.4 degrees at four degrees per second. Send synchronized circular probes from the unit boundary to radius zero, computing each probe height from its own h_k. The coral and blue centers reach their base planes while the olive center remains at normalized height one. Hold the probes at their centers for 0.9 seconds while the camera keeps moving. Let the three rim glows recede and leave the occupied olive center especially clear. Keep the single schematic card throughout."
+      },
+      "caption_text": "The bowl falls quadratically, the disk stays level, and the cone falls linearly.",
+      "formula_id": "A3_normalized_models",
+      "part_index": null,
+      "seconds": 4.1
+    },
+    {
+      "beat": 26,
+      "act_number": 3,
+      "verb": "RETURN_2D",
+      "target": "The nonzero center of the rank-zero model",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Continue straight out of the sweep into an overhead return. Fade the surfaces and fixed card together during the movement. Retain a small unnumbered olive emblem on the floor as a reminder that this central value is nonzero. Its former normalized height carries no numerical information into the next shot."
+      },
+      "caption_text": "The rank-zero relative contributes a nonzero central value.",
+      "formula_id": "A3_normalized_models",
+      "part_index": 2,
+      "seconds": 1.6
+    },
+    {
+      "beat": 27,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "The rank-zero leading coefficient",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.7,
+        "position": [
+          0,
+          0.3,
+          0
+        ],
+        "staging": "Place A3_rank_zero_coefficient on the floor with both curve-dependent expressions in olive. Let the occupied emblem settle beneath the central-value expression. Use a warm-white equals sign and a single soft olive pulse. Hold for 1.2 seconds. Assign no numerical height to the actual value."
+      },
+      "caption_text": "Here the central value already gives the coefficient.",
+      "formula_id": "A3_rank_zero_coefficient",
+      "part_index": null,
+      "seconds": 2.7
+    },
+    {
+      "beat": 28,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "Replace the rank-zero identity with the rank-one derivative identity",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.7,
+        "position": [
+          0,
+          0.3,
+          0
+        ],
+        "staging": "Replace A3_rank_zero_coefficient with A3_rank_one_coefficient at the same floor position. Match the star and equality positions while changing the curve argument and introducing the derivative mark. Replace the olive emblem with one blue displacement stroke. The displayed derivative is the coefficient of a signed linear term. Hold for 1.1 seconds and clear the deck."
+      },
+      "caption_text": "For the rank-one relative, the slope at the center gives the coefficient.",
+      "formula_id": "A3_rank_one_coefficient",
+      "part_index": null,
+      "seconds": 2.7
+    },
+    {
+      "beat": 29,
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "There are two ways to make two.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.5,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Use 70-point warm-white text, with the final two in gold. Hold for 1.3 seconds and fade completely before the product labels enter."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.5
+    },
+    {
+      "beat": 30,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "The two abelian surfaces as schematic pairs of factors",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.1,
+        "position": [
+          0,
+          0.65,
+          0
+        ],
+        "staging": "Place A3_surface_pairs across the deck, with E×F₀ on the left and F₁² on the right, separated by generous blank space. Use no equals sign between the surface labels. Beneath the left side place a coral emblem carrying two strokes beside an occupied olive emblem carrying none. Beneath the right side place one blue emblem with one stroke and an empty partner position. After a 0.8-second anticipation pause, introduce an identical second blue emblem and the supplied superscript. These are factor diagrams for the two surfaces. Do not manufacture three-dimensional embeddings of the abelian surfaces."
+      },
+      "caption_text": "The preprint pairs two curves, then compares them with two identical copies.",
+      "formula_id": "A3_surface_pairs",
+      "part_index": null,
+      "seconds": 3.1
+    },
+    {
+      "beat": 31,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "The paired rank counts resolve into the balance of vanishing orders",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.5,
+        "position": [
+          0,
+          0.2,
+          0
+        ],
+        "staging": "Replace the surface-label block with A3_balance. Generate every numeral from the source rank triple, verifying that r_E+r₀ equals r₁+r₁. Preserve the two occupied left emblems and both identical blue emblems as the corresponding numeral groups appear. Keep the zero olive and the central equals sign gold. Stagger the final blue unit slightly behind the first. Let the two groups of displacement strokes align over a 1.2-second reading hold. Finish at unit zoom and the station origin."
+      },
+      "caption_text": "Multiplication adds vanishing powers. Both products lose exactly two.",
+      "formula_id": "A3_balance",
+      "part_index": null,
+      "seconds": 3.5
+    },
+    {
+      "beat": 32,
+      "act_number": 4,
+      "verb": "HEADLINE",
+      "target": "Two simple zeros balance one double zero.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Begin on the empty fourth deck in the exact overhead rest pose. Use 68-point text on two lines. Tint simple zeros blue and double zero coral. Hold for 1.2 seconds and fade until no headline remains."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 33,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "The complete Euler quotient from §1.1",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0.4,
+          0
+        ],
+        "staging": "Assemble the full five-part A4_euler_quotient in world space at z=0. Fit it to a maximum width of 12.5 units. Put U(s) in gold and keep the two fraction bars and equals signs warm white. Within the first fraction, substitute precisely aligned A4_numerator and A4_denominator_square subgroups for its corresponding glyphs, with no duplicated glyphs or stacked display. Preserve the second fraction expressing the same comparison through the two surface L-functions. The denominator’s superscript must be independently addressable. Hold for 0.7 seconds."
+      },
+      "caption_text": "This fraction compares two products that vanish at the same center.",
+      "formula_id": "A4_euler_quotient",
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 34,
+      "act_number": 4,
+      "verb": "CAPTION",
+      "target": "The obstruction to evaluating the original fraction at the center",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.1,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Keep the whole Euler quotient visible. Beneath the first fraction draw a short unnumbered displacement track at floor y=−1.8 and place a hollow gold ring at its center. Dim both products simultaneously as two matching pairs of fine distance strokes contract to zero. Give the unresolved fraction a 1.1-second still hold. Never put a finite answer beside a zero-over-zero expression. Clear the notation and marker before the next headline, retaining their exact coordinates for reconstruction."
+      },
+      "caption_text": "At the center, direct division gives no answer.",
+      "formula_id": "A4_euler_quotient",
+      "part_index": null,
+      "seconds": 2.1
+    },
+    {
+      "beat": 35,
+      "act_number": 4,
+      "verb": "HEADLINE",
+      "target": "Step away from the center first.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.1,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Use 68-point text with away in gold. Hold for 1.1 seconds, then fade completely. This is the change of strategy that makes the following cancellation legitimate."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.1
+    },
+    {
+      "beat": 36,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "The numerator’s double zero and nonzero partner, with the probe displaced",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0.4,
+          0
+        ],
+        "staging": "Reconstruct the complete Euler quotient in its previous floor position, using the same aligned companion groups. Restore the hollow ring, then place the input probe a visible nonzero distance to its right. Emphasize the numerator as a whole with two short coral distance strokes under L(E,s) and an occupied olive emblem under L(F₀,s). Keep the full blue denominator legible. After 0.6 seconds of recognition, let the numerator accents recede so the viewer can search for the corresponding blue power."
+      },
+      "caption_text": "Above, one factor supplies both powers. Its partner stays nonzero.",
+      "formula_id": "A4_numerator",
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 37,
+      "act_number": 4,
+      "verb": "ZOOM_IN",
+      "target": "The superscript two on the first blue denominator, the film’s deepest move",
+      "params": {
+        "zoom": 3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 4.7,
+        "position": "A4_denominator_square[1].get_center()",
+        "staging": "This is the slowest and deepest overhead approach of the entire film. Target exactly the independent superscript in L(F₁,s)² under the first fraction bar. Dim every other argument to 18 percent opacity, keeping the blue base faintly readable. Make two softly blurred stroke-copy glows around the superscript. Use one smooth 4.7-second move_camera flight to its actual center, with a long deceleration into the final 3× framing. Keep the formula entirely in world space. Preserve the displaced probe and hollow center in the underlying composition. The superscript remains unmistakably attached to the whole function value throughout the approach."
+      },
+      "caption_text": "Using the same simple zero twice supplies both powers.",
+      "formula_id": "A4_denominator_square",
+      "part_index": 1,
+      "seconds": 4.7
+    },
+    {
+      "beat": 38,
+      "act_number": 4,
+      "verb": "BEAT",
+      "target": "The repeated blue factor, held at the apex of the dive",
+      "params": {
+        "zoom": 3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.5,
+        "position": "A4_denominator_square[1].get_center()",
+        "staging": "Hold absolutely still at the full 3× magnification for 1.5 seconds. Keep the blue superscript, its restrained halo and the single lower-third line readable. This breathing space leads into the unfolding of the square around the 112-second point of the film. No additional labels or card."
+      },
+      "caption_text": "Two simple zeros balance one double zero.",
+      "formula_id": "A4_denominator_square",
+      "part_index": 1,
+      "seconds": 1.5
+    },
+    {
+      "beat": 39,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "Unfold the square into the two identical displacement factors it supplies",
+      "params": {
+        "zoom": 3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.8,
+        "position": "Cached center of A4_denominator_square[1]",
+        "staging": "Inside the close-up, transform the blue square into two identical compact copies of its base factor. Each copy sheds one blue displacement token. Let those tokens form A4_repeated_power, centered within the close-up and no wider than 3.6 world units. Temporarily suppress the surrounding display to avoid a second mathematical text block. Keep an identical blue residual emblem associated with each copy, preserving both A₁(z) factors for the exact fraction that follows. The short equality describes the powers alone. Hold it for 0.6 seconds."
+      },
+      "caption_text": "Each copy contributes one displacement factor. Together they supply a square.",
+      "formula_id": "A4_repeated_power",
+      "part_index": null,
+      "seconds": 1.8
+    },
+    {
+      "beat": 40,
+      "act_number": 4,
+      "verb": "PULL_BACK",
+      "target": "Return from the decisive exponent to the complete Euler quotient",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Refold the close-up tokens into the original blue superscript while pulling smoothly back to the complete A4_euler_quotient at unit zoom. Restore all original factors, the second surface fraction, the displaced probe and the hollow central marker. Make the coral and blue pairs of displacement strokes align on opposite sides of the first bar. The olive multiplier remains present. The full original expression must be recognizable before the next transformation."
+      },
+      "caption_text": "The same quadratic power now appears above and below.",
+      "formula_id": "A4_euler_quotient",
+      "part_index": null,
+      "seconds": 1.6
+    },
+    {
+      "beat": 41,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "The Euler quotient becomes its exact local factorization away from the center",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.9,
+        "position": [
+          0,
+          0.4,
+          0
+        ],
+        "staging": "Replace the restored Euler quotient with A4_factored_quotient. Preserve the first fraction bar as the visual anchor. Use the exact local substitutions L(E,1+z)=z²A_E(z), L(F₀,1+z)=A₀(z) and L(F₁,1+z)=zA₁(z). Each residual function is holomorphic and nonzero at the center. Keep all three z-dependencies and the blue residual square. Align the two z² groups vertically, visibly retain the z≠0 condition and leave the probe displaced in a sufficiently small punctured neighborhood. Hold the aligned powers for 0.6 seconds."
+      },
+      "caption_text": "Nearby, each function splits into its vanishing power and a nonzero remainder.",
+      "formula_id": "A4_factored_quotient",
+      "part_index": null,
+      "seconds": 1.9
+    },
+    {
+      "beat": 42,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "Cancel the two matching quadratic factors while the center is still hollow",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.7,
+        "position": [
+          0,
+          0.4,
+          0
+        ],
+        "staging": "Transform A4_factored_quotient into A4_reduced_quotient. Dim the common z² factors together, retract them in opposite directions from the bar and close their vacant space. Preserve A_E(z), A₀(z), A₁(z)² and the explicit z≠0 condition. Only after the factors have disappeared may the probe start approaching the hollow center. Keep the probe strictly off center throughout this shot. The remaining denominator is nonzero sufficiently near zero. Hold the reduced fraction for 0.6 seconds."
+      },
+      "caption_text": "Cancel away from the center. The remaining denominator stays nonzero nearby.",
+      "formula_id": "A4_reduced_quotient",
+      "part_index": null,
+      "seconds": 1.7
+    },
+    {
+      "beat": 43,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "The limiting ratio of leading coefficients fills the removable hole",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "position": [
+          0,
+          0.4,
+          0
+        ],
+        "staging": "Now move the probe continuously to the center. At arrival, remove the punctured-neighborhood condition and replace the reduced expression with A4_surviving_ratio using the three residual functions’ central values. Fill the hollow marker symbolically in gold without assigning it a vertical numerical value. Preserve the olive multiplier and blue squared coefficient. Give the full first equality a 1.1-second hold, with U(1) softly illuminated. End at the exact overhead rest pose. Introduce no arithmetic equality in this act."
+      },
+      "caption_text": "The limit is finite and nonzero. The leading coefficients remain.",
+      "formula_id": "A4_surviving_ratio",
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 44,
+      "act_number": 5,
+      "verb": "HEADLINE",
+      "target": "The zeros match. The arithmetic can differ.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Start on the empty fifth deck. Use two centered lines at 66 points with the second sentence in warm gold. Hold for 1.4 seconds and fade completely. No global ratio is present during the counting demonstration."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 45,
+      "act_number": 5,
+      "verb": "TILT_3D",
+      "target": "Three finite-field counting grids at the good prime three",
+      "params": {
+        "zoom": 1,
+        "phi": 58,
+        "theta": -102.4,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0.45
+        ],
+        "staging": "Tilt as three discrete grids appear at deck centers x=−3.7,0,3.7. Use the same polynomial g from the opening and D(x)=4g(x)+1. Set p=3 and take d from the records 1,−2,−1. Enumerate every x,y in range(p). Compute R_d=(d(2y+1)²−D(x)) mod p as a least nonnegative integer. Place each candidate at its grid center plus (0.74(x−1),0.74(y−1),0.74R_d). Draw a fine vertical guide from the deck to each nonzero-height candidate. Use a single fixed dark top card with A5_residue_test. The finite candidates remain discrete throughout. Do not connect them into a real curve."
+      },
+      "caption_text": "At the prime three, test every pair of possible remainders.",
+      "formula_id": "A5_residue_test",
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 46,
+      "act_number": 5,
+      "verb": "ORBIT",
+      "target": "The zero-height solutions of the three residue tests",
+      "params": {
+        "zoom": 1,
+        "phi": 58,
+        "theta": -89.6,
+        "run_time": 3.2,
+        "position": [
+          0,
+          0,
+          0.45
+        ],
+        "rate": 0.06981317,
+        "staging": "Sweep theta through 12.8 degrees at four degrees per second. Stagger illumination of exactly those candidates satisfying R_d=0. Preserve distinguishable residual heights one and two in subdued gray before fading the rejected points and their guides. The computed affine solution sets must contain five, five and one points respectively. Verify that the first two sets coincide and that the last contains only (2,1). Leave the exact residue-test card in place. The camera continues through every illumination and inspection pause."
+      },
+      "caption_text": "Only points on the floor satisfy the equation modulo three.",
+      "formula_id": "A5_residue_test",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 47,
+      "act_number": 5,
+      "verb": "ORBIT",
+      "target": "The projective counts, including one point at infinity per curve",
+      "params": {
+        "zoom": 1,
+        "phi": 58,
+        "theta": -77.6,
+        "run_time": 3,
+        "position": [
+          0,
+          0,
+          0.45
+        ],
+        "rate": 0.06981317,
+        "staging": "Continue the same uninterrupted sweep through another 12 degrees. Give each grid one visually distinct detached ring containing a luminous point, representing its unique projective point [0:1:0]. Derive this singleton by homogenizing the cubic and setting the last homogeneous coordinate to zero. Add it once to each computed affine set. Replace the prior card with A5_projective_counts, generating its three integers from the lengths of these sets. Reveal six, six and two in their curve colors as each detached marker illuminates. Hold the completed counts for 0.9 seconds with the orbit still moving."
+      },
+      "caption_text": "Include each point at infinity. The counts are six, six and two.",
+      "formula_id": "A5_projective_counts",
+      "part_index": null,
+      "seconds": 3
+    },
+    {
+      "beat": 48,
+      "act_number": 5,
+      "verb": "RETURN_2D",
+      "target": "The ordinary local factor is the reciprocal of the normalized count",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "During the return replace the counts card with the single dark-backed A5_good_prime_factor card. Lower the accepted point sets into separate planar counting groups, keeping all detached infinity markers included. For any of the three curves C compute the ordinary local factor as p divided by the corresponding projective count. This is the reciprocal of the inverse-factor rule in the supplied excerpt. Use exact rational arithmetic internally. The two numerator factors and squared denominator factor cancel their common powers of p. At the overhead landing remove the fixed card before introducing the next floor formula."
+      },
+      "caption_text": "For each curve, divide the prime by its point count.",
+      "formula_id": "A5_good_prime_factor",
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 49,
+      "act_number": 5,
+      "verb": "TRANSFORM",
+      "target": "The point-set products form the exact one-ninth calculation",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.4,
+        "position": [
+          0,
+          1.95,
+          0
+        ],
+        "staging": "Form the Cartesian product of the first two computed projective sets as a six-by-six array centered at (−1.7,−0.55,0), using 0.47-unit spacing. Form the product of two copies of the third set as a two-by-two blue array centered at (2.35,−0.55,0). Partition the larger array into equal blocks whose side length is the third count. Stagger their boundaries and illuminate one block in gold to match the size of the blue array. Generate A5_one_ninth from N₁²/(N_E N₀) with exact integer fraction reduction, preserving the source display 2²/(6·6)=1/9. Hold for 1.1 seconds. Fade the calculation, all arrays and every counting marker completely before the next headline. No local object transforms into a global value."
+      },
+      "caption_text": "One ninth is the contribution from this prime alone.",
+      "formula_id": "A5_one_ninth",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 50,
+      "act_number": 5,
+      "verb": "HEADLINE",
+      "target": "What does the whole comparison measure?",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Give the now-empty station a full-screen question at 68 points in two lines. Emphasize whole in warm white against the gold of comparison. Hold for 1.4 seconds and fade completely. This blank separation is essential to distinguish the single-prime calculation from the preprint’s global claim."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 51,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "The arithmetic number predicted for the original curve",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0.35,
+          0
+        ],
+        "staging": "Place A5_arithmetic_number on the floor with the calligraphic B in gold and E in coral. Trace its outline with a restrained gold glow. This symbol denotes the arithmetic side of the Birch and Swinnerton-Dyer prediction, including the period, regulator, group order, Tamagawa product and squared torsion denominator. Keep the ingredients implicit in this compact notation. No heights, weights or sizes are assigned to them. Hold for 1.1 seconds before clearing the symbol."
+      },
+      "caption_text": "The Birch and Swinnerton-Dyer prediction combines the curve’s geometry and arithmetic.",
+      "formula_id": "A5_arithmetic_number",
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 52,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "The familiar first equality in the central comparison",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0.35,
+          0
+        ],
+        "staging": "Typeset the complete A5_central_comparison on the floor, fitted within 12.6 units, but initially reveal only parts 0,1,2. Reserve the exact footprint of parts 3 and 4 as empty space on the right. U(1) is gold, the first equality warm white and the three analytic coefficients retain their curve colors. Give this first equality a distinct 1.2-second recognition hold. This is the result already explained by the limiting argument."
+      },
+      "caption_text": "Canceling the shared powers gave us this ratio of leading coefficients.",
+      "formula_id": "A5_central_comparison",
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 53,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "The preprint’s second equality enters separately in gold",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.7,
+        "position": [
+          0,
+          0.35,
+          0
+        ],
+        "staging": "Keep the first equality in its existing position. Introduce the arithmetic ratio in part 4 through a staggered appearance of the same three curve identities, retaining the blue square. Then illuminate part 3, the second equals sign, in gold. The completed five-part expression must match the exact displayed comparison from §1.1. Leave the first equals sign warm white. Hold the complete statement for 1.1 seconds. No factor disappears in this reveal, since this equality enters as an additional mathematical claim."
+      },
+      "caption_text": "The preprint identifies this ratio with one built from arithmetic.",
+      "formula_id": "A5_central_comparison",
+      "part_index": 3,
+      "seconds": 2.7
+    },
+    {
+      "beat": 54,
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "The gold second equals sign, where the deeper arithmetic argument enters",
+      "params": {
+        "zoom": 2.4,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.1,
+        "position": "A5_central_comparison[3].get_center()",
+        "staging": "Dim both neighboring ratios to 28 percent opacity, leaving enough of their edges visible to frame the second equality. Add two narrow gold stroke-copy halos centered on part 3. Fly directly overhead to that exact floor glyph over 2.1 seconds, then hold for 1.0 second. The gesture is deliberate and shallower than the blue square dive. Preserve the formula in world space throughout."
+      },
+      "caption_text": "Matching zeros alone cannot establish this arithmetic equality.",
+      "formula_id": "A5_central_comparison",
+      "part_index": 3,
+      "seconds": 3.1
+    },
+    {
+      "beat": 55,
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "The whole central comparison, with its two logically distinct equalities",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Pull back over 1.5 seconds, restoring both ratios and their exact color assignments. Keep the first equality warm white and the second gold. Hold the full comparison for 0.9 seconds. Allow the corresponding olive and blue regions to remain quietly visible for the deduction at the next station. Finish exactly overhead with no fixed card remaining."
+      },
+      "caption_text": "The preprint supplies the deeper argument. Can we now isolate one coefficient?",
+      "formula_id": "A5_central_comparison",
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 56,
+      "act_number": 6,
+      "verb": "HEADLINE",
+      "target": "Knowing the other two reveals the first.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.3,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Begin at the empty sixth station. Use 66-point lettering over two lines with the first in coral. Hold for 1.1 seconds and fade completely before presenting either auxiliary identity."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.3
+    },
+    {
+      "beat": 57,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "The separately obtained auxiliary identity for the rank-zero twist",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.5,
+        "position": [
+          0,
+          0.3,
+          0
+        ],
+        "staging": "Build A6_auxiliary_zero on the floor with olive curve-dependent quantities, a warm-white equality and the familiar gold-edged calligraphic B. This is the specialization of the source’s auxiliary formula to j=0. A small occupied olive emblem recalls the nonzero central value. Keep the identity readable for 1.0 second."
+      },
+      "caption_text": "The preprint obtains the two twist formulas through separate comparisons.",
+      "formula_id": "A6_auxiliary_zero",
+      "part_index": null,
+      "seconds": 2.5
+    },
+    {
+      "beat": 58,
+      "act_number": 6,
+      "verb": "TRANSFORM",
+      "target": "Replace the olive auxiliary identity with the blue rank-one identity",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0.3,
+          0
+        ],
+        "staging": "Replace A6_auxiliary_zero with A6_auxiliary_one at the identical floor position. Preserve the equality and transform each curve argument to F₁ in blue. This second identity concerns the nonzero leading derivative of the rank-one function. Do not replace it with the vanishing central value. Hold for 1.1 seconds. The method named in the caption is an input from the paper."
+      },
+      "caption_text": "Those comparisons use curves with complex multiplication.",
+      "formula_id": "A6_auxiliary_one",
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 59,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "Reconstruct the preprint’s equality of ratios at the final station",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.3,
+        "position": [
+          0,
+          0.35,
+          0
+        ],
+        "staging": "Clear the single auxiliary identity and rebuild A6_equal_ratios as the exact two fractions from the preceding act, omitting the common U(1) label. Keep both fraction bars level and the central equality gold. Arrange the olive factors so their corresponding positions are visually evident. Retain the squared blue denominators without alteration. Give the complete comparison a 0.9-second hold."
+      },
+      "caption_text": "Now combine the preprint’s comparison with both separate twist formulas.",
+      "formula_id": "A6_equal_ratios",
+      "part_index": null,
+      "seconds": 2.3
+    },
+    {
+      "beat": 60,
+      "act_number": 6,
+      "verb": "TRANSFORM",
+      "target": "Substitute the two auxiliary identities on the analytic side",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.5,
+        "position": [
+          0,
+          0.35,
+          0
+        ],
+        "staging": "Within A6_equal_ratios, softly illuminate the numerator’s two corresponding olive factors and replace L*(F₀) on the left with the established arithmetic quantity B(F₀). Then illuminate both complete blue squared groups and replace L*(F₁)² on the left with B(F₁)². Keep every exponent present and attached to the whole corresponding quantity. Use matched stroke-copy glows to indicate the justified substitutions, then hold the resulting identical auxiliary factors for 0.7 seconds. The original coral analytic coefficient and coral arithmetic prediction remain untouched."
+      },
+      "caption_text": "Both twist coefficients are nonzero and equal their arithmetic predictions.",
+      "formula_id": "A6_equal_ratios",
+      "part_index": null,
+      "seconds": 2.5
+    },
+    {
+      "beat": 61,
+      "act_number": 6,
+      "verb": "TRANSFORM",
+      "target": "Remove the common nonzero factors and recover the original coefficient",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0.35,
+          0
+        ],
+        "staging": "Multiply through by the common squared blue denominator, removing both complete denominators and their bars together. Divide out the common nonzero olive numerator factor on both sides. Bring the two surviving coral expressions inward to form the exact A6_recovered_coefficient identity. Retain the gold equality and let a restrained halo expand just beyond it. Hold the recovered statement for 0.9 seconds. The deduction uses both auxiliary identities and the preprint’s arithmetic comparison."
+      },
+      "caption_text": "The preprint’s comparison determines the missing coefficient for this curve.",
+      "formula_id": "A6_recovered_coefficient",
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 62,
+      "act_number": 6,
+      "verb": "TRANSFORM",
+      "target": "Recall the half-second-derivative meaning of the recovered coefficient",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2,
+        "position": [
+          0,
+          0.35,
+          0
+        ],
+        "staging": "Keep the starred coral coefficient in place and replace the right side with the exact A6_derivative_recall expression. Generate the half from the same factorial normalization used in act two. Restore its gold color and the derivative’s coral identity. Give the complete statement a 0.8-second hold, then fade the mathematics and caption together. This recall is a complete identity, without a second close-up."
+      },
+      "caption_text": "This is half the second derivative, hidden behind the double zero.",
+      "formula_id": "A6_derivative_recall",
+      "part_index": null,
+      "seconds": 2
+    },
+    {
+      "beat": 63,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "Return to the computed real locus of curve 389A1",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "position": [
+          0,
+          0.15,
+          0
+        ],
+        "staging": "Recompute the opening real branches from the shared cubic and its discriminant polynomial, with exactly the same root clipping and uniform display scale. Draw the locus directly on this station’s floor in a fine coral stroke, then add its restrained halo. Place the source-supplied catalog identifier 389A1 above it in warm white. This is a visual identification of the example, with no inference from its real shape. Hold for 0.8 seconds, then fade the catalog label, curve and caption fully."
+      },
+      "caption_text": "The preprint identifies this curve as 389A1 in Cremona’s table.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 64,
+      "act_number": 6,
+      "verb": "HEADLINE",
+      "target": "We have explained the comparison. The preprint supplies the deeper arithmetic argument.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.9,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Use one centered 64-point text block broken into four balanced lines. Keep the first sentence warm white and the second warm gold. Hold the complete statement for 1.6 seconds between measured fades. Leave the deck clear of formulas and lower thirds."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.9
+    },
+    {
+      "beat": 65,
+      "act_number": 6,
+      "verb": "HEADLINE",
+      "target": "This film does not prove the general conjecture or independently verify the preprint.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.1,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "staging": "Replace the preceding statement with this single 64-point block, wrapping at natural phrase boundaries into four centered lines. Use warm white throughout. Fade in for 0.7 seconds, hold for 1.6 seconds and fade out for 0.8 seconds. Finish on the empty near-black station at phi zero, theta minus ninety degrees, unit zoom and the exact station origin. Leave the automatic clear-out to the assembly system."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.1
+    }
+  ],
+  "camera_score": "What the Zeros Leave Behind unfolds across six decks at world centers (17i,0,0) for i from zero through five. All recorded positions are relative to their deck, angles are degrees, orbit rates are radians per second, and each run_time is the entire shot envelope including its internal reveals, caption replacements and reading holds. The six shot totals are 23.8, 27.8, 30.8, 26.8, 32.8 and 24.8 seconds. The automatic 2.0-second flight and 1.2-second clear-out allowance per act bring the six allocations to 27, 31, 34, 30, 36 and 28 seconds, exactly 186 seconds overall. Every act starts and finishes in the overhead rest pose. Each automatic interstation flight uses one coordinated move_camera call and releases the departed station. The first tilt introduces a real curve through a quiet sweep, the second station slows into the gold half at 2.1×, and the third widens into three normalized surfaces before the paired ranks fall into place. The fourth station gives the denominator’s blue square the longest approach, a full 3× dive and an unbroken 1.5-second hold, with its two identical displacement factors unfolding around 112 seconds. Pulling back restores the original fraction before any common power disappears. The camera accelerates into the discrete prime-three grids, then gives the local one-ninth calculation a complete visual ending. The next 2.4× approach is reserved for the gold second equality, marking the precise point at which the preprint’s deeper arithmetic claim enters. The final station resolves the matched factors in pairs and returns quietly to the computed coral curve. Use #0c0c0b throughout, #faf9f5 for shared structure, #d97757 for E, #788c5d for F₀, #6a9bcc for F₁, #d4a27f for the comparison and #b0aea5 for secondary guides. Use 64-point or larger headlines with deliberate holds, one replaceable 30-point italic lower third at screen y=−3.15, and at most one other text block. Allow 0.6–1.6-second reading pauses within the specified envelopes. All formula close-ups use addressable multi-argument MathTex on z=0, direct overhead move_camera travel to the computed glyph center and a complete return to unit zoom. Only the non-zoomed equations accompanying the three continuously moving 3D set pieces occupy a single replaceable dark-backed fixed top card. Keep all visible geometry comfortably within the 20-unit focal-distance constraint. Retain exact source inputs, compute derived quantities and geometry from shared functions, and keep schematic scales visibly separate from the unknown global coefficients. The final stillness belongs to the scope of the explanation and the distinction between elementary cancellation and the preprint’s announced proof."
+}

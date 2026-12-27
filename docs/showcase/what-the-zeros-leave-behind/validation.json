@@ -1,0 +1,20 @@
+{
+  "valid": true,
+  "scene_names": [
+    "WhatTheZerosLeaveBehindJourney"
+  ],
+  "errors": [],
+  "warnings": [],
+  "suggestions": [],
+  "latex": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "issues": []
+  },
+  "complexity": {
+    "scene_classes": 1,
+    "tex_calls": 28,
+    "wait_calls": 6
+  }
+}
