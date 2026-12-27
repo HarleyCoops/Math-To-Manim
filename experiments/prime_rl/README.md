@@ -134,6 +134,9 @@ Only use this local path for the bundled templates and bounded numeric edits.
 The [repair recipe](../../configs/prime_factory/m2m-openai-math-rl-repair-grpo.toml)
 uses Qwen3-4B and the full tagged Python completion from the model. It requests
 two H100s and incurs hosted compute and sandbox charges if launched.
-It depends on publishing the updated `m2m-openai-math` environment as
-`0.3.2`. Earlier releases do not implement `require_render_evidence`.
+It pins [harleycooper/m2m-openai-math@0.3.2](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math).
+Earlier releases do not implement `require_render_evidence`. To check the
+configuration without launching training, run
+`prime --plain train validate configs/prime_factory/m2m-openai-math-rl-repair-grpo.toml`.
+
 The local runner requires no Prime account and never submits this recipe.

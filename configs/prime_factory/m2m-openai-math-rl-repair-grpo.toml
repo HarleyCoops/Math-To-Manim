@@ -1,4 +1,4 @@
-# Requires the repository environment to be published as 0.3.2 before hosted use.
+# Full-scene repair on the published 0.3.2 taskset. Both splits require render evidence.
 mode = "rl"
 name = "m2m-openai-math-v032-qwen3-4b-repair-grpo"
 gpu_type = "H100_80GB"

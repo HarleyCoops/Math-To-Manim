@@ -111,11 +111,11 @@ math-to-manim-mythos run --resume RUN_ID --render -q h --fps 30
 
 ---
 
-**Math-To-Manim** turns frontier mathematical papers, Lean 4 statements, and research questions into verified 3D **Manim** and **Blender EEVEE** films—and trains open coding models to render better math films end-to-end via a closed-loop **Prime Intellect Model Factory** RL environment (`harleycooper/m2m-openai-math@0.3.0`).
+**Math-To-Manim** turns frontier mathematical papers, Lean 4 statements, and research questions into verified 3D **Manim** and **Blender EEVEE** films—and trains open coding models to render better math films end-to-end via a closed-loop **Prime Intellect Model Factory** RL environment (`harleycooper/m2m-openai-math@0.3.2`).
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/Math-To-Manim/blob/main/notebooks/math_to_manim_neon_colab.ipynb)
 [![Playable Gallery](https://img.shields.io/badge/Playable%20Gallery-GitHub%20Pages-38bdf8?logo=github)](https://harleycoops.github.io/Math-To-Manim/)
-[![Prime Hub Env](https://img.shields.io/badge/Prime%20Hub-m2m--openai--math%400.3.0-6366f1)](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math)
+[![Prime Hub Env](https://img.shields.io/badge/Prime%20Hub-m2m--openai--math%400.3.2-6366f1)](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math)
 [![HF OpenEnv Space](https://img.shields.io/badge/HF%20OpenEnv-math--to--manim--openenv-34d399?logo=huggingface)](https://huggingface.co/spaces/HarleyCooper/math-to-manim-openenv)
 [![HF RL Traces](https://img.shields.io/badge/HF%20Datasets-math--to--manim--rl--traces-eab308?logo=huggingface)](https://huggingface.co/datasets/HarleyCooper/math-to-manim-rl-traces)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34d399.svg)](LICENSE)
@@ -226,21 +226,23 @@ passing the source readability check rose from 48.2% to 50.2% across the
 no evidence of better held-out video quality.
 
 For full Python completions, the [Prime repair recipe](configs/prime_factory/m2m-openai-math-rl-repair-grpo.toml)
-requires sandbox evidence for all reward components. It targets the
-unpublished 0.3.2 environment and uses paid hosted compute.
+requires sandbox evidence for all four rewards. Prime validated the ten-step,
+two-GPU configuration against the [public 0.3.2 release](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math).
+Launching it uses paid hosted compute. See the [environment guide](environments/m2m_openai_math/README.md)
+for setup, scoring and failure diagnostics, or review the [CPU measurements](docs/prime_rl_runs/manim-repair-cpu/summary.json).
 
 ## Prime Intellect Model Factory Closed Loop
 
 > **Full plain-English explainer, sub-reward breakdown, and deployment runbook:** **[docs/PRIME_MODEL_FACTORY.md](docs/PRIME_MODEL_FACTORY.md)**
 >
-> **Live Prime Intellect Hub:** **[`harleycooper/m2m-openai-math@0.3.0`](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math)** (376 theorem families · [source](environments/m2m_openai_math/README.md)) · **[`harleycooper/m2m2-visual-improvement@0.1.1`](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m2-visual-improvement)** (OCR + `typesafe-ai/jev` gym · [source](environments/m2m2_visual_improvement/README.md)) · [`docs/PRIME_INTELLECT_RL.md`](docs/PRIME_INTELLECT_RL.md)
+> **Live Prime Intellect Hub:** **[`harleycooper/m2m-openai-math@0.3.2`](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math)** (376 theorem families · [source](environments/m2m_openai_math/README.md)) · **[`harleycooper/m2m2-visual-improvement@0.1.1`](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m2-visual-improvement)** (OCR + `typesafe-ai/jev` gym · [source](environments/m2m2_visual_improvement/README.md)) · [`docs/PRIME_INTELLECT_RL.md`](docs/PRIME_INTELLECT_RL.md)
 
-Instead of relying on human labelers or static code linting, Math-To-Manim packages **376 theorem families** from `openai/math` (17 disciplines, 141 Lean-formalized) plus a **live Manim microVM renderer** into a published Prime `verifiers.v1` wheel (`harleycooper/m2m-openai-math@0.3.0`). During GRPO training, every candidate film is graded out of `1.00` by deterministic AST/math/Lean checks (`0.65`) and actually compiling & probing a real MP4 inside an ephemeral `prime/harleycooper/m2m-manim:v0.19.0` microVM (`0.35`, `0.0%` infra error across >3,000 renders).
+The environment packages 376 result families from `openai/math` across 17 disciplines. Source checks account for 65% of the reward and the sandbox render contributes 35%. Version 0.3.2 adds `require_render_evidence` to withhold all credit when render evidence is missing. Earlier leaderboard results below use their original grading settings.
 
 ```mermaid
 flowchart LR
-    CAT["1. Curriculum\n376 openai/math families\n(synthesis + repair JSONL)"] --> ENV["2. Verifiers v1 Wheel\nharleycooper/m2m-openai-math@0.3.0\n(AST + isolated Manim VM grader)"]
-    ENV --> RL["3. Hosted GRPO RL\n4x H100 LoRA on Qwen3-30B-A3B\nreal MP4 execution rewards"]
+    CAT["1. Curriculum\n376 openai/math families\n(synthesis + repair JSONL)"] --> ENV["2. Verifiers v1 Wheel\nharleycooper/m2m-openai-math@0.3.2\n(AST + isolated Manim VM grader)"]
+    ENV --> RL["3. Hosted GRPO RL\nQwen3-4B repair recipe on 2 H100s\nreal MP4 execution rewards"]
     RL --> DEP["4. Deploy Checkpoint\nprime train deploy <TEAM_RUN_ID>\nOpenAI-compatible endpoint"]
     DEP --> PROD["5. Production Films\nmath-to-manim-prime run\n--model <ALIAS> --upload-traces"]
     PROD --> MINE["6. Flywheel Mining\ntraces mine --merge-env\nweak runs -> repair_tasks.jsonl"]

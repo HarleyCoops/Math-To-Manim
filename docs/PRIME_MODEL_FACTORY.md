@@ -1,6 +1,11 @@
 # Math-To-Manim × Prime Intellect Model Factory
 
-> **TL;DR — The whole loop in one sentence:** We packaged 376 frontier math theorem families and an isolated Manim-in-a-microVM video grader as a public Prime Intellect `verifiers.v1` environment (`harleycooper/m2m-openai-math@0.3.0`), trained a 30B MoE specialist (`Qwen3-30B-A3B`) with GRPO for \$23.31 by rewarding real compiled MP4 renders, and wired production traces to automatically feed back into the next RL cycle.
+> The [public 0.3.2 release](https://app.primeintellect.ai/dashboard/environments/harleycooper/m2m-openai-math)
+> supports mandatory render evidence. The [Qwen3-4B repair recipe](../configs/prime_factory/m2m-openai-math-rl-repair-grpo.toml)
+> enables it for training and validation. Read the [environment guide](../environments/m2m_openai_math/README.md)
+> for the reward calculation, offline calibration and how to interpret failed renders.
+>
+> The Qwen3-30B-A3B workflow and historical benchmarks below retain their original versions and settings.
 
 ---
 
