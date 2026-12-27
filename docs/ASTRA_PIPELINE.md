@@ -10,10 +10,19 @@ An existing source install continues to use its matching `node_modules` runtime.
 ## Act-by-act production
 
 The CLI, SDK request and MCP animation tool default to `production=film`.
-The baseline ports the Mythos planning roles and film kit from `e503cc4`.
-All six charters and the act coder live under `src/astra/film/agents/`.
-There is no runtime dependency on another provider. Every author and image
-inspector uses the Codex SDK with the cached ChatGPT login.
+The six planner prompts, cinematic charter and act-coder instructions are
+copied from Mythos. Codex receives the same budget, original brief, prior
+artifacts and retry text. Each planner returns one JSON object directly.
+Web search is disabled for the six planners. The Astra implementation keeps
+its own runtime, SDK, model selection and evidence ledger.
+
+To give both pipelines the same paper excerpt, pass the same UTF-8 brief file.
+The Codex command renders by default. Use the project environment to select
+the installed Astra entry point.
+
+```bash
+.venv/bin/math-to-manim-astra run --brief-file brief.txt -q h --review-mode off
+```
 
 | Planner | Output |
 | --- | --- |
@@ -32,14 +41,24 @@ math-to-manim resume runs/astra/RUN_ID
 The default planning budget is 240 seconds and eight acts. Change the limits
 with `--seconds` and `--acts`. They are budgets, not playback targets.
 The dossier passes forward in full. Three workers by default (`--workers`)
-code independent acts against the same kit. Read-only SDK sessions return
-source to the harness. The harness runs static checks and local 480p15 drafts,
-then sends six actual images per act for Astra inspection and bounded repairs.
+code independent acts against the same kit. Each coder has a read-only Codex
+thread and five scoped MCP tools. It can read the dossier and kit, write or
+edit its own act, render a draft, and extract and read frames at chosen
+times. The kit is named `mythos_kit.py` in the prompt and workspace. Its
+implementation comes from Astra. Existing `astra_kit` imports still work.
+The harness separately checks the source, renders a 480p15 draft, and sends
+six frames for inspection. A rejected act returns to its original SDK thread
+during the repair loop. Local Manim execution is not an OS sandbox.
 If a coder cannot finish, the run fails without substituting a placeholder.
 The assembler combines the validated functions into one scene, renders each
 act separately and removes the four setup frames per segment in the join.
 The final frame count must match the trimmed segments. The manifest retains
 the actual runtime, video hash, stage hashes and act records.
+
+Run `python -m pytest tests/test_astra_mythos_parity.py` after any Mythos
+prompt change. The tests compare all six assembled messages, including
+earlier stage inputs, along with the act and repair instructions. Update
+the matching files under `src/astra/film/agents/` when a charter changes.
 
 The SDK saves traces under `attempts/` and `acts/act_NN/attempts/`.
 Resume reuses the checked plan, completed act sources and matching segments.

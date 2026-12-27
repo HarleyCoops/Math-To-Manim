@@ -19,7 +19,10 @@ def main(argv=None):
     commands=p.add_subparsers(dest='command',required=True)
     commands.add_parser('setup',help='Install the pinned Astra Codex runtime')
     commands.add_parser('login',help='Sign in to Codex with ChatGPT')
-    run=commands.add_parser('run');run.add_argument('prompt')
+    run=commands.add_parser('run')
+    brief = run.add_mutually_exclusive_group(required=True)
+    brief.add_argument('prompt', nargs='?')
+    brief.add_argument('--brief-file', type=Path, help='Read the complete UTF-8 brief and source text')
     run.add_argument('--production', choices=['film', 'single'], default='film')
     run.add_argument('--workers', type=int, default=3)
     run.add_argument('--seconds', type=int, default=240, help='Maximum planned film seconds')
@@ -123,6 +126,11 @@ def main(argv=None):
             except ValueError as exc:
                 p.error(str(exc))
         else:
+            if args.brief_file:
+                try:
+                    args.prompt = args.brief_file.read_text(encoding='utf-8')
+                except (OSError, UnicodeError) as exc:
+                    p.error(str(exc))
             request = Request(prompt=args.prompt, production=args.production, workers=args.workers,
                               seconds=args.seconds, acts=args.acts, **options)
         try:

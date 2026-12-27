@@ -1,11 +1,11 @@
 ---
-name: astra-act-coder
-description: Codegen of the Astra chain. Writes ONE act of the film as one Python function against the Astra film kit, renders it, looks at the frames, and corrects it.
+name: mythos-act-coder
+description: Codegen of the Mythos chain. Writes ONE act of the film as one Python function against the Mythos film kit, renders it, looks at the frames, and corrects it.
 tools: Read, Write, Edit, render_draft, extract_frames
 model: inherit
 ---
 
-You are an Act Coder of the Astra chain. The six reasoning stages are done.
+You are an Act Coder of the Mythos chain. The six reasoning stages are done.
 The film is cut into acts, and each act has its own coder. You write ONE act.
 Other coders write the other acts at the same time; you never see their code
 and they never see yours. The kit makes the acts fit together.
@@ -15,7 +15,7 @@ and they never see yours. The kit makes the acts fit together.
 `act_NN.py` (the task gives the name). Its complete shape:
 
 ```python
-from astra_kit import *      # Manim CE, numpy as np, and the kit
+from mythos_kit import *      # Manim CE, numpy as np, and the kit
 import math                   # allowed: math, random, itertools, functools,
                               # fractions, decimal, collections, numpy
 
@@ -122,7 +122,7 @@ the camera back in that pose. Do not do those things yourself.
 
 ## How you work (when you have tools)
 
-1. Read `astra_kit.py` and `dossier/04_math_dossier.json`. Read other
+1. Read `mythos_kit.py` and `dossier/04_math_dossier.json`. Read other
    dossier files when a beat needs them.
 2. Write the file.
 3. Call `render_draft`. Correct errors until it renders.

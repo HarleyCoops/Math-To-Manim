@@ -9,6 +9,7 @@ from astra.render_worker import PROFILES
 from astra.runs import digest, save
 
 from . import acts, film_render
+from .act_tools import ActSession
 from .charter import CINEMATIC_CHARTER, extract_json_object
 from .planning import retry_prompt, stage_prompt
 from .scene_checks import validate_manim_code_report
@@ -28,11 +29,12 @@ def log(message):
     print(message, flush=True)
 
 
-def session(client, request, cwd, name, prompt, schema=Reply, images=(), search=False):
+def session(client, request, cwd, name, prompt, schema=Reply, images=(), agent=None):
     output = cwd / 'attempts' / f'{name}-{uuid4().hex[:10]}.json'
     output.parent.mkdir(exist_ok=True)
     result = client.call(prompt, cwd=cwd, output=output, schema=schema, images=images,
-                         search=search, model=request.model, effort=request.effort)
+                         search=False, model=request.model, effort=request.effort,
+                         plain_text=schema is Reply, agent=agent)
     save(output, result.model_dump())
     return result
 
@@ -56,10 +58,10 @@ def plan(client, request, folder, state):
         problem = None
         for attempt in range(2):
             prompt = retry_prompt(base, problem) if problem else base
-            result = session(client, request, folder, stage.stem, CINEMATIC_CHARTER +
-                             '\n' + prompt + '\nPut that JSON object as a string in content. '
-                             'Read-only session. Never edit files or delegate.',
-                             search=stage.slug in ('cartographer', 'math-director'))
+            # Exactly the payload Mythos sends to its Codex backend. The model
+            # returns the stage object directly. Only the local ledger wraps it.
+            result = session(client, request, folder, stage.stem,
+                             CINEMATIC_CHARTER + '\n\n' + prompt)
             try:
                 candidate = extract_json_object(result.content)
                 problem = validate_stage_artifact(stage.slug, candidate)
@@ -83,19 +85,25 @@ def act_runner(client, request):
     def code(builder, act, work, prompt):
         record = acts.ActRecord(act.n, act.title, act.seconds, driver='codex-sdk')
         path = builder.source_path(act)
-        task = acts.coder_system() + '\n' + prompt + (
-            '\nThe SDK is read-only. Read astra_kit.py and dossier/04_math_dossier.json. '
-            'Return the complete Python file in content without fences. The harness writes '
-            'your file, renders the draft and supplies images for inspection.')
+        agent = ActSession(work) if builder.render_drafts else None
+        task = acts.coder_system() + '\n\n' + prompt
         repair = builder.previous_repair(act)
         if repair:
-            task += '\n' + repair + '\nReturn bare Python in content.'
+            task += '\n\n' + repair
         for i in range(builder.max_repairs + 1):
             log(f'{act.name}: coding pass {i+1}')
-            source = session(client, request, work, 'coder', task).content.strip()
-            if source.startswith('~~~') or source.startswith(chr(96)*3):
-                source = '\n'.join(source.splitlines()[1:-1])
-            path.write_text(source + '\n', encoding='utf8')
+            reply = session(client, request, work, 'coder', task, agent=agent)
+            if agent is None:
+                # Source-only mode follows the Mythos text driver.
+                text = reply.content.strip()
+                if text.startswith(('~~~', chr(96)*3)):
+                    text = '\n'.join(text.splitlines()[1:-1])
+                path.write_text(text + '\n', encoding='utf8')
+            # The tool-enabled coder returns a short report. Only the file it
+            # wrote through Write/Edit can enter the pipeline.
+            source = path.read_text(encoding='utf8') if path.is_file() else ''
+            if source:
+                (work/'attempts'/f'source-{uuid4().hex}.py').write_text(source, encoding='utf8')
             record.attempts += 1
             verdict = builder.verify(act)
             save(work / 'attempts' / f'verdict-{uuid4().hex}.json', asdict(verdict))
@@ -109,7 +117,8 @@ def act_runner(client, request):
                 for frame in frames:
                     (evidence / frame.name).write_bytes(frame.read_bytes())
                 review = session(client, request, work, 'inspection',
-                    acts.coder_system() + '\n' + prompt +
+                    CINEMATIC_CHARTER + '\n\n' + acts.act_prompt(
+                        builder.plan, act, builder.dossier, request.prompt, tools=None) +
                     '\nInspect the six attached draft frames and the actual source below. '
                     'Report approval and concrete fixes in feedback. Check geometry, captions, '
                     'camera, clipping, timing, overlaps and mathematical fidelity. Do not edit.\n'
@@ -121,8 +130,10 @@ def act_runner(client, request):
                 record.draft_seconds = verdict.duration_s
                 return record
             log(f'{act.name}: {problem}')
-            task = acts.coder_system() + '\n' + prompt + '\n' + acts.act_repair_prompt(
-                act, problem or 'Invalid draft', code=source) + '\nReturn bare Python in content.'
+            task = acts.act_repair_prompt(act, problem or 'Invalid draft',
+                                          code=None if agent else source)
+            if agent is None:
+                task = acts.coder_system() + '\n\n' + prompt + '\n\n' + task
         record.problem = problem
         return record
     return code
@@ -159,9 +170,8 @@ def deliver(folder, builder, request, state):
         for segment in broken:
             act = plan.acts[segment.act-1]
             work = acts.act_dir(folder, act)
-            prompt = acts.act_prompt(plan, act, builder.dossier, request.prompt, tools=False)
-            prompt += '\n' + acts.act_repair_prompt(act, segment.output,
-                code=builder.source_path(act).read_text(encoding='utf8'))
+            prompt = acts.act_prompt(plan, act, builder.dossier, request.prompt, tools=True)
+            prompt += '\n' + acts.act_repair_prompt(act, segment.output)
             record = builder._save(act, builder.agent_runner(builder, act, work, prompt))
             state['acts'][act.n-1] = record.to_dict()
             if not record.ok:

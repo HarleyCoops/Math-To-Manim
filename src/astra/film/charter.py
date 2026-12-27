@@ -15,7 +15,7 @@ from typing import Any
 
 #: The visual contract injected into every Astra generation.
 CINEMATIC_CHARTER = """\
-ASTRA CINEMATIC CHARTER — the generated scene MUST obey all of it.
+MYTHOS CINEMATIC CHARTER — the generated scene MUST obey all of it.
 
 1. CAMERA IS THE NARRATOR. Use ThreeDScene. A formula that the camera zooms
    into lies in world space on the floor (z = 0) and is read from straight

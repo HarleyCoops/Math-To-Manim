@@ -115,6 +115,15 @@ If the run stops at a usage limit or your laptop sleeps, finished stages and act
 math-to-manim-mythos run --resume RUN_ID --render -q h --fps 30
 ```
 
+**Run the same brief with Codex.** The [Astra film pipeline](docs/ASTRA_PIPELINE.md) uses the same six planner prompts, cinematic charter and act-coder instructions as Mythos. Each coder can render its act, inspect frames and repair it in the same thread. In a separate Python environment with Node.js installed, run the following from the repository root. Outputs go to `runs/astra/`. The example skips the optional Jev review.
+
+```bash
+python -m pip install -e ".[astra]"
+npm ci
+math-to-manim-astra login
+math-to-manim-astra run --brief-file brief.txt -q h --review-mode off
+```
+
 **Film a different discovery.** Pick a paper from the [`openai/math` history](https://github.com/openai/math/blob/main/history.md), set `PAPER` to its folder name under `preprints/` and `COMMIT` to `main`, then repeat steps 2 and 3. Check that `brief.txt` contains the introduction, since older papers may use a different source layout. [How the pipeline works](docs/MYTHOS_PIPELINE.md).
 
 ---
