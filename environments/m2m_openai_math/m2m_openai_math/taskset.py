@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 from typing import Annotated, Any, Literal
 
@@ -66,6 +67,7 @@ class M2MOpenAIMathData(vf.TaskData):
 class M2MOpenAIMathTaskConfig(vf.TaskConfig):
     single_turn_only: bool = True
     enable_sandbox_render: bool = True
+    require_render_evidence: bool = False
     sandbox_image: str = DEFAULT_SANDBOX_IMAGE
     sandbox_timeout_seconds: int = 120
 
@@ -100,16 +102,23 @@ class M2MOpenAIMathTask(vf.Task[M2MOpenAIMathData, vf.State, M2MOpenAIMathTaskCo
         }
 
     async def _compute_eval(self, completion: str) -> RolloutEval:
-        return await evaluate_submission(
+        if self.config.require_render_evidence and not self.config.enable_sandbox_render:
+            raise ValueError("require_render_evidence needs enable_sandbox_render")
+        result = await evaluate_submission(
             completion, self._task_dict(),
             enable_sandbox_render=self.config.enable_sandbox_render,
             sandbox_image=self.config.sandbox_image,
             sandbox_timeout_seconds=self.config.sandbox_timeout_seconds,
         )
+        if self.config.require_render_evidence:
+            return result.require_evidence(self.data.scene_class or self.data.recommended_scene_class)
+        return result
 
     async def _eval_trace(self, trace: vf.Trace) -> RolloutEval:
         reply = _safe_last_reply(trace)
-        cache_key = f"{getattr(trace, 'id', id(trace))}:{self.data.task_id}:{len(reply)}"
+        # Equal-length samples frequently carry different numeric edits.
+        digest = hashlib.sha256(reply.encode()).hexdigest()
+        cache_key = f"{id(self)}:{getattr(trace, 'id', id(trace))}:{self.data.task_id}:{digest}"
         fut = _EVAL_FUTURES.get(cache_key)
         if fut is None:
             if len(_EVAL_FUTURES) >= _MAX_CACHE_ENTRIES:
@@ -129,6 +138,7 @@ class M2MOpenAIMathTask(vf.Task[M2MOpenAIMathData, vf.State, M2MOpenAIMathTaskCo
                     "sandbox": {
                         "attempted": result.sandbox.attempted,
                         "rendered": result.sandbox.rendered,
+                        "isolated": result.sandbox.isolated,
                         "duration_seconds": result.sandbox.duration_seconds,
                         "telemetry_score": result.sandbox.visual_telemetry_score,
                         "infra_error": result.sandbox.infra_error,
@@ -231,6 +241,7 @@ class M2MOpenAIMathConfig(vf.TasksetConfig):
     discipline: str | None = None
     lean_only: bool = False
     enable_sandbox_render: bool = True
+    require_render_evidence: bool = False
     sandbox_image: str = DEFAULT_SANDBOX_IMAGE
     sandbox_timeout_seconds: int = 120
     custom_tasks_path: str | None = None
@@ -253,6 +264,7 @@ class M2MOpenAIMathTaskset(vf.Taskset[M2MOpenAIMathTask, M2MOpenAIMathConfig]):
         task_cfg = self.config.task.model_copy(
             update={
                 "enable_sandbox_render": self.config.enable_sandbox_render,
+                "require_render_evidence": self.config.require_render_evidence,
                 "sandbox_image": self.config.sandbox_image,
                 "sandbox_timeout_seconds": self.config.sandbox_timeout_seconds,
             }

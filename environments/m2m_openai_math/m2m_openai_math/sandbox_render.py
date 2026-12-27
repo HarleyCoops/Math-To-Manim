@@ -57,6 +57,7 @@ class SandboxRenderResult:
     retryable: bool = True
     error: str = ""
     details: dict[str, Any] = field(default_factory=dict)
+    isolated: bool = False
 
 
 def parse_probe_stdout(stdout: str, nonce: str) -> dict[str, Any] | None:
@@ -208,6 +209,7 @@ async def _run_single_attempt(
         return SandboxRenderResult(
             attempted=True,
             rendered=True,
+            isolated=isolated,
             duration_seconds=dur,
             visual_telemetry_score=round(tele, 4),
             combined_score=combined,

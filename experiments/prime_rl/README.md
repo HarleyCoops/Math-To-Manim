@@ -75,3 +75,53 @@ uses the existing grader's defect-specific source heuristics. Several
 repairs yield identical scene code within a family. Interpret the six
 validation cases as a template regression check, with no independent
 assessment of mathematical accuracy or generalization to new defect types.
+
+## GRPO with sandboxed Manim renders
+
+The Linux runner trains a rank-4 LoRA adapter on a pinned SmolLM2-135M base.
+It fills two digits in `font_size=NN` and one digit in `.scale(0.N)` for
+the bundled readability repair tasks. The rest of each scene comes from
+the layout template. This keeps the sampled Python edits bounded and gives
+the optimizer a small action space to explore on CPU.
+
+Use a non-root account with Linux user namespaces, Bubblewrap, util-linux
+(`prlimit`), FFmpeg, TeX and the Manim build dependencies. The launcher
+expects Debian-style paths and a virtualenv built with system Python.
+From the repository root, create a dedicated environment once.
+
+```bash
+uv venv --python /usr/bin/python3 .venv-grpo
+uv pip install --python .venv-grpo/bin/python -r experiments/prime_rl/requirements-grpo.txt
+.venv-grpo/bin/python -m experiments.prime_rl.render_grpo --steps 2 --group-size 4 --workers 2
+```
+
+The first run downloads the base weights from Hugging Face. Set
+`HF_HUB_OFFLINE=1` to reuse the cached snapshot. With the defaults, the
+runner renders eight training samples and the same held-out prompt before
+and after training. It saves each group's scores, scene code, MP4s and
+sampled PNGs under `runs/astra/render-grpo/`. The manifest records advantages,
+optimizer steps, the weight change and the final adapter path. Retain the
+base model revision in the manifest when loading the adapter with PEFT.
+
+Each prompt gets its own group. The policy samples at temperature 1.5,
+normalizes the combined rewards within the group and takes two gradient
+steps using a clipped ratio (0.8 to 1.2) and a KL penalty of 0.02 against
+the frozen base distribution over allowed tokens. A tied group skips the
+update. Any missing render stops the run before that group can update
+the adapter. A run with no parameter changes fails.
+
+The trusted probe runs outside Bubblewrap and scores the video after Manim
+exits. Each renderer has a separate network namespace, a temporary home,
+read-only system files, virtualenv and scene, and one writable media directory.
+The probe's `isolated` field measures the Prime VM user switch, which is
+false here. The local launcher records `sandbox: bubblewrap` separately.
+Only use this local path for the bundled templates and bounded numeric edits.
+
+### Full-scene GRPO on Prime
+
+The [repair recipe](../../configs/prime_factory/m2m-openai-math-rl-repair-grpo.toml)
+uses Qwen3-4B and the full tagged Python completion from the model. It requests
+two H100s and incurs hosted compute and sandbox charges if launched.
+It depends on publishing the updated `m2m-openai-math` environment as
+`0.3.2`. Earlier releases do not implement `require_render_evidence`.
+The local runner requires no Prime account and never submits this recipe.

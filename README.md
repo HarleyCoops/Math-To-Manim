@@ -185,6 +185,42 @@ See **[docs/SHOWCASE.md](docs/SHOWCASE.md)** for the complete archive.
 
 ---
 
+## Manim repair experiments
+
+Run a CPU baseline with the [local repair runner](experiments/prime_rl/README.md#local-manim-repair-experiment).
+It tries two edits per scene, one for layout and one for staging. A contextual bandit
+learns which edit to pick for each of six defect types. This baseline uses trusted
+templates and leaves language model weights unchanged.
+
+```bash
+.venv/bin/python -m experiments.prime_rl.local_render --workers 3
+```
+
+The first run rendered all 60 attempts across four training families and one
+validation family. Open `index.html` in the printed run directory to compare
+the held-out clips, source code and scores.
+
+| Selection strategy | Mean validation reward | Held-out repair checks |
+|---|---:|---:|
+| Uniform over both edits | 0.9263 | 50% expected |
+| Three sampled frames | 0.9502 | 4/6 |
+| Code checks and video evidence | 0.9779 | 6/6 |
+
+The frame-only policy missed the camera move and the title fade-out. These
+checks measure six template defects in one held-out family. They do not
+establish mathematical correctness or generalization to new defects.
+
+### GRPO training with render rewards
+
+The [Linux GRPO runner](experiments/prime_rl/README.md#grpo-with-sandboxed-manim-renders)
+updates a SmolLM2-135M LoRA adapter using actual Manim renders. The model
+fills in title size and formula scale in a fixed scene. Bubblewrap isolates
+each render and the trainer compares rewards within each prompt group.
+
+For full Python completions, the [Prime repair recipe](configs/prime_factory/m2m-openai-math-rl-repair-grpo.toml)
+requires sandbox evidence for all reward components. It targets the
+unpublished 0.3.2 environment and uses paid hosted compute.
+
 ## Prime Intellect Model Factory Closed Loop
 
 > **Full plain-English explainer, sub-reward breakdown, and deployment runbook:** **[docs/PRIME_MODEL_FACTORY.md](docs/PRIME_MODEL_FACTORY.md)**

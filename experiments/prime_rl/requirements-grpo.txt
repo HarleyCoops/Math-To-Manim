@@ -1,0 +1,6 @@
+# Tested with Debian 13, system Python 3.13 and ARM64 CPU.
+manim==0.19.2
+torch==2.8.0
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.16.0

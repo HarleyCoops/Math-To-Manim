@@ -17,6 +17,7 @@ from importlib.metadata import version
 from pathlib import Path
 from statistics import fmean
 
+from experiments.prime_rl.linux_render import sandbox_path
 from experiments.prime_rl.render_report import write_report
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -86,11 +87,13 @@ def revision(task: dict, action: str) -> str:
     return f"<revision_meta>{json.dumps(meta)}</revision_meta>\n<manim_code>\n{code}</manim_code>"
 
 
-def probe(folder: Path, scene: str, timeout: int) -> dict:
+def probe(folder: Path, scene: str, timeout: int, *, sandbox: bool = False) -> dict:
     """Run the repository probe with a fresh HOME and no inherited model credentials."""
     nonce = new_probe_nonce()
     env = {
-        "PATH": os.pathsep.join([str(Path(sys.executable).parent), os.environ["PATH"]]),
+        "PATH": sandbox_path(folder)
+        if sandbox
+        else os.pathsep.join([str(Path(sys.executable).parent), os.environ["PATH"]]),
         "HOME": str(folder / "home"),
         "M2M_PROBE_NONCE": nonce,
         "OPENBLAS_NUM_THREADS": "1",
@@ -133,15 +136,23 @@ def probe(folder: Path, scene: str, timeout: int) -> dict:
 
 
 def rollout(task: dict, action: str, root: Path, timeout: int) -> dict:
+    return score_edit(task, action, revision(task, action), root, timeout, sandbox=False)
+
+
+def score_edit(task: dict, action: str, completion: str, root: Path, timeout: int, *, sandbox: bool) -> dict:
+    """Grade a trusted template or a numeric edit. Free-form code belongs in the Prime VM."""
     start = time.monotonic()
     folder = root / task["split"] / task["task_id"] / action
     folder.mkdir(parents=True)
-    completion = revision(task, action)
     (folder / "completion.txt").write_text(completion, encoding="utf-8")
     det = evaluate_deterministic(completion, task)
     (folder / "scene.py").write_text(det.source, encoding="utf-8")
     if det.eligible_for_sandbox and det.scene_class == task["scene_class"]:
-        evidence = probe(folder, det.scene_class, timeout)
+        if sandbox:
+            evidence = probe(folder, det.scene_class, timeout, sandbox=True)
+            evidence["sandbox"] = "bubblewrap"
+        else:
+            evidence = probe(folder, det.scene_class, timeout)
     else:
         evidence = {"rendered": False, "error": "static_gate"}
     # Use the benchmark weights, but require actual video evidence for any local credit.
