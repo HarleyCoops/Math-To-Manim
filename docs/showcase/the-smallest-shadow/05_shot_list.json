@@ -1,0 +1,1208 @@
+{
+  "shots": [
+    {
+      "beat": 1,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "One edge can disappear\ninto a single point. Set the two lines in warm white at font_size 72, centered on the empty first deck. Fade in over 0.6 seconds, hold for 1.6 seconds and fade completely over 0.6 seconds. Establish the question of how small the shadow can become through the experiment that follows.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.8,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "",
+      "seconds": 2.8
+    },
+    {
+      "beat": 2,
+      "act_number": 1,
+      "verb": "TILT_3D",
+      "target": "Construct the tetrahedron from its four endpoints as the camera descends into a three-quarter view. Grow the lower edge along x, raise the olive height marker from its midpoint, then grow the perpendicular upper edge along y. Use H=sqrt(2) and the supplied vertex coordinates. Introduce the exact height_and_vertices card only after the endpoints exist. Draw the remaining four edges in a LaggedStart. Center the model about C=(0,0,H/2) through a common display translation and use a uniform display scale of 1.45 for the solid. Keep the height marker available for later reconstruction. Continue a gentle positive theta sweep through the final 0.8 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -69,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Two perpendicular edges sit at different heights, each two units long.",
+      "formula_id": "height_and_vertices",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 3,
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "On the connector from (1,0,0) to (0,1,H), construct the right-angled displacement path through (0,0,0) and (0,1,0). Illuminate the horizontal diagonal, then the full sloping diagonal. Replace the card with regular_edge_check. The first two squared steps contribute one each and the height contributes two. Pulse all six equal edges before filling the faces in succession. Assign coral to the face with outward vector (H,0,1), gold to (-H,0,1), blue to (0,H,-1), and olive to (0,-H,-1). Preserve these identities on every subsequent deck. Maintain the moving viewpoint while the completed solid settles for 0.8 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -55,
+        "run_time": 2,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rate": 0.08727
+      },
+      "caption_text": "Adding the squared steps shows that every connecting edge also measures two.",
+      "formula_id": "regular_edge_check",
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 4,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "Open space beside the solid by uniformly fitting the complete experiment into the central stage. Choose the illustrative direction u=(3,1,1)/sqrt(11). Draw a blue unit arrow at C, extend parallel guides through the four vertices and place a translucent receiving plane through C+3u perpendicular to u. Use the dossier's orthogonal_projection_construction internally for every landing point. Construct a stable orthonormal basis of the plane, compute the planar convex hull of the projected vertices and fill its interior once. Stagger the arrival of the four corner markers so the viewer sees the outline form. Replace the preceding card with unit_projection_direction. Show right-angle marks where the guides meet the receiver. Keep a continuous observer sweep of approximately 0.076 radians per second through the final 0.8 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -41,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Parallel rays follow one unit arrow and meet the receiving plane perpendicularly.",
+      "formula_id": "unit_projection_direction",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 5,
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "Lock the unit arrow, all rays, the perpendicular receiver and its computed shadow in model coordinates. Let the observing camera move sideways so that the apparent separation of the solid and receiver changes substantially. Retain the existing unit-direction card. Trace the measured outline with a restrained gold stroke-copy glow while its mathematical vertices remain fixed. Leave the last 0.8 seconds free of new geometry while the orbit continues.",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -30,
+        "run_time": 1.4,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rate": 0.08727
+      },
+      "caption_text": "Moving around the experiment leaves the shadow unchanged.",
+      "formula_id": "unit_projection_direction",
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 6,
+      "act_number": 1,
+      "verb": "TRANSFORM",
+      "target": "Transform the oblique direction continuously into (1,0,0), normalizing the interpolated arrow throughout. Rebuild the receiver, corner projections and convex hull on every frame. Keep the tetrahedron rigid. Follow the two lower vertex markers as their landing points approach one another and become exactly coincident at (3,0,0). Preserve the upper landing points (3,1,H) and (3,-1,H). Replace the previous card with candidate_direction when alignment is exact. Hold the coincident point for 0.8 seconds beneath the continuing theta sweep.",
+      "params": {
+        "zoom": 1,
+        "phi": 60,
+        "theta": -15,
+        "run_time": 2.2,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Aim along the lower edge. Where will its two ends land?",
+      "formula_id": "candidate_direction",
+      "part_index": 2,
+      "seconds": 3
+    },
+    {
+      "beat": 7,
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "Bring the receiver to visual prominence. Use a common rigid display rotation of the entire local experiment about its y-axis through minus 30 degrees, preserving all model-space coordinates and distances. With phi=60 and theta approaching zero, the camera now looks along the receiver's normal at the end of the sweep. Fade the solid to a faint silhouette behind the receiver. Trace the full projected upper edge, its midpoint and the perpendicular segment from that midpoint to the single lower landing point. Show the right-angle mark. Replace the card with candidate_triangle, revealing the half, base, height and exact radical in that order. Fill the triangle once. Give the viewer one second to inspect the completed measurement as the sweep eases into alignment.",
+      "params": {
+        "zoom": 1,
+        "phi": 60,
+        "theta": 0,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rate": 0.077
+      },
+      "caption_text": "The triangle has base two and height equal to the original separation.",
+      "formula_id": "candidate_triangle",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 8,
+      "act_number": 1,
+      "verb": "RETURN_2D",
+      "target": "Withdraw the candidate card. Release the alignment by turning the model-space unit arrow slightly toward the original oblique direction. Let the two lower landing points separate visibly before fading the experiment during the return to the straight-down stage. The attainable triangular area remains an open challenge. Settle exactly at the first station center and allow the question to remain alone for the final 0.6 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Could another direction make the shadow even smaller?",
+      "seconds": 2
+    },
+    {
+      "beat": 9,
+      "act_number": 2,
+      "verb": "HEADLINE",
+      "target": "One arrow can carry\na face’s area and direction. Use font_size 68 with the established warm-white lettering. Fade in for 0.6 seconds, hold for 1.6 seconds and fade completely for 0.6 seconds. Begin this deck independently with no inherited geometry.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.8,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "",
+      "seconds": 2.8
+    },
+    {
+      "beat": 10,
+      "act_number": 2,
+      "verb": "TILT_3D",
+      "target": "Rebuild the identical colored tetrahedron. Approach the coral face along its computed outward unit normal (H,0,1)/sqrt(3), passing close to phi=arccos(1/sqrt(3)) and theta=0. Soften the other three faces to reveal the coral triangle. Draw its altitude from (1,0,0) to (0,0,H), bisecting the upper edge. Mark the right angle and pulse the two equal half-bases. Bring in equilateral_face_area on the single upper card. Trace the hypotenuse of length two, the half-base of length one and the computed altitude sqrt(3). Use the triangle-area rule to complete the card. Bring the other congruent faces briefly back into view. Continue the small azimuth sweep during a final one-second reading interval.",
+      "params": {
+        "zoom": 1,
+        "phi": 54.73561,
+        "theta": 4,
+        "run_time": 2.8,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Half the base and a sloping side reveal each triangle’s area.",
+      "formula_id": "equilateral_face_area",
+      "part_index": null,
+      "seconds": 3.8
+    },
+    {
+      "beat": 11,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "Move obliquely away from the face-normal view so the perpendicular becomes visible in depth. At the coral centroid show opposite unit perpendiculars, fade the inward one, then extend the outward one from length one to the computed face area S. Use a single common geometric scale for the tetrahedron and all area arrows. Replace the previous card with face_area_vector_definition only after both the direction and the length have been established. Match the newly introduced N to the coral arrow using its stroke glow. Let the last 0.8 seconds retain the complete construction under a theta sweep.",
+      "params": {
+        "zoom": 1,
+        "phi": 60,
+        "theta": 20,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Point outward, perpendicular to the face. Make the arrow’s length its area.",
+      "formula_id": "face_area_vector_definition",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 12,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "Dim the coral arrow and reveal a horizontal cross-section of K. Compute its four corners from (±(1-t),±t,Ht) with independent signs. Sweep t from zero to one, pausing visually at an intermediate rectangle. Distinguish the shrinking x half-width and growing y half-width with short measuring segments. Use the exact tetrahedron_definition as one fitted top card. Follow a pair of opposite corners as the rectangle starts on the lower edge and ends on the upper edge. Continue the azimuth sweep through the final 0.8 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 63,
+        "theta": 37,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "As the slice rises, one width shrinks while the other grows.",
+      "formula_id": "tetrahedron_definition",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 13,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "Transform the two horizontal bounds in the definition into supporting_halfspaces. Substitute t=z/H and multiply both inequalities by the positive height H. Animate each measuring segment meeting its limiting face. Reveal four short plane patches calculated from the corresponding three coplanar vertices. Keep the patches close to their triangles and preserve their face colors. The first bound produces the coral and gold limits, the second the blue and olive limits. Keep moving through the final 0.8 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 63,
+        "theta": 51,
+        "run_time": 2,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Replace the height fraction with actual height to find the four boundaries.",
+      "formula_id": "supporting_halfspaces",
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 14,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "Replace the inequalities with the source supporting_planes_y card. Bring the blue and olive patches into view together around the shared lower edge. Separate the two signs spatially with outward perpendiculars (0,H,-1) and (0,-H,-1), computed from the plane coefficients. Reveal the downward one-unit component of each arrow and its horizontal component of magnitude H. Let the negative vertical components remain visible during the final 0.6 seconds of continuous orbit.",
+      "params": {
+        "zoom": 1,
+        "phi": 65,
+        "theta": 63,
+        "run_time": 1.8,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Two faces share the lower edge. Their outward arrows point partly downward.",
+      "formula_id": "supporting_planes_y",
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 15,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "Exchange the blue and olive plane emphasis for the coral and gold planes, replacing the card with supporting_planes_x. Follow the upper edge shared by these two planes. On the coral face start a point at its computed centroid and advance it by a small positive multiple s of (H,0,1). Show the point crossing beyond the allowed side of the boundary. The computed increase in Hx+z is s(H²+1), so this perpendicular points outward. Repeat with the other sign on the gold face. Use the same argument for the preceding pair through a brief matching glow on all four outside points. Allow 0.8 seconds of continued camera motion after the crossings.",
+      "params": {
+        "zoom": 1,
+        "phi": 63,
+        "theta": 79,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "The plane’s coefficients point perpendicular to it, toward increasing values outside the solid.",
+      "formula_id": "supporting_planes_x",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 16,
+      "act_number": 2,
+      "verb": "ORBIT",
+      "target": "Withdraw the plane patches and grow all four centroid-based coefficient arrows in a gentle LaggedStart. Center and fit their full unshortened lengths. First use normal_length_verification on the upper card while horizontal and vertical component guides form the right triangle for each arrow. Then replace it with the exact source display explicit_face_vectors. Match the two downward arrows to its first triple and the two upward arrows to its second triple. Keep the coral and gold tips, and the blue and olive tips, separately recoverable behind the paired-sign notation. Allow one second for the source display while the orbit continues.",
+      "params": {
+        "zoom": 1,
+        "phi": 61,
+        "theta": 96,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rate": 0.08727
+      },
+      "caption_text": "Every perpendicular already has the right length, the square root of three.",
+      "formula_id": "explicit_face_vectors",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 17,
+      "act_number": 2,
+      "verb": "RETURN_2D",
+      "target": "Keep the four-vector source card briefly, then clear it. Isolate the coral area arrow and bring a blue unit-direction line through its tail. Drop a perpendicular from the arrow tip to this line. Gold travels from the tail to the perpendicular foot, suggesting the signed component that the next station will measure. Withdraw the spatial assembly during the return to the station's top-down rest pose. Leave the question alone for 0.8 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "How much of this arrow points along the rays?",
+      "seconds": 2.8
+    },
+    {
+      "beat": 18,
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "A face’s shadow depends on\nhow it meets the rays. Use two centered lines at font_size 68. Fade in over 0.5 seconds, hold for 1.4 seconds, then fade over 0.5 seconds. Leave the stage clear before rebuilding the individual face experiment.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "",
+      "seconds": 2.4
+    },
+    {
+      "beat": 19,
+      "act_number": 3,
+      "verb": "TILT_3D",
+      "target": "Reconstruct the coral triangle at (1,0,0), (0,1,H), (0,-1,H), its outward area vector and a receiver perpendicular to a unit arrow. Restore the signed-component construction from the preceding deck. Use a favorable oblique unit direction initially, with a line through the arrow tail. Compute the perpendicular foot as tail+(N·u)u. Grow a gold directed segment from the tail to that foot. Replace the initially empty top plate with signed_direction_component. Let the three coordinate products appear in order as the matching coordinate steps pulse. Briefly carry the foot behind the tail by changing the unit direction, then return to a positive component. Maintain a gentle sweep through the last 0.8 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 61,
+        "theta": -48,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "The dot product measures signed length along the rays, forward or backward.",
+      "formula_id": "signed_direction_component",
+      "part_index": 0,
+      "seconds": 3.2
+    },
+    {
+      "beat": 20,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "From the shared lower vertex grow the ordered edges a=(-1,1,H) and b=(-1,-1,H). Show their exact coral_face_edges card during construction. Translate edge copies to complete the parallelogram at (-1,0,2H). Show a perpendicular altitude and the diagonal dividing it into congruent triangles. Replace the card with triangle_cross_product. Construct a×b=(2H,0,2) from the actual edge vectors, perpendicular to the parallelogram with length equal to its base times altitude. Remove the second triangle as the arrow halves to the original N. Keep the factor of one half visually attached to this diagonal. Continue the orbit during a final 0.8-second inspection.",
+      "params": {
+        "zoom": 1,
+        "phi": 59,
+        "theta": -30,
+        "run_time": 2.8,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "The cross product measures the parallelogram. Our triangle occupies exactly half.",
+      "formula_id": "triangle_cross_product",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 21,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "Restore the complete face parallelogram faintly and introduce three strongly visible vertex guides toward the perpendicular receiving plane. Compute every projected endpoint with P_u(p). Highlight the common projected starting point, then the differences of projected endpoints that form a′ and b′. Draw the two different removed components parallel to u. The receiver offset cancels when the projected positions are subtracted. Replace the upper card with projected_edges, revealing its two edge equations in correspondence with the arriving arrows. Keep the observer moving slightly sideways through the final 0.8 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 58,
+        "theta": -14,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Each projected edge loses only the part running along the rays.",
+      "formula_id": "projected_edges",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 22,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "Translate comparison copies of the two original edges to a common tail beside their projected versions. Slide their tips continuously by subtracting their respective multiples of u. Compute the evolving cross product and its component along u at each step. Keep the gold component segment invariant while the perpendicular part of the cross product changes. Briefly construct the transverse directions a×u and u×b, marking their right angles to u. The remaining added product u×u vanishes. Replace the preceding card with normal_component_preserved. The original and projected cross products have the same signed component along the receiver normal. Maintain the sweep during the final 0.8 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 57,
+        "theta": 3,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "The extra cross products point across the rays, contributing nothing along them.",
+      "formula_id": "normal_component_preserved",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 23,
+      "act_number": 3,
+      "verb": "ORBIT",
+      "target": "Bring the actual receiver and its projected parallelogram forward in the composition. Grow a′×b′ perpendicular to that plane, parallel to u whenever nonzero. Remove the second half of the projected parallelogram. Replace the card with face_projection_law and reveal the magnitude bars as the signed gold component becomes a nonnegative area. Trace the exact colored triangle on the receiver. Give the viewer 0.8 seconds to connect its area to the arrow component. Prepare the analytic edge-on family with n=(H,0,1)/sqrt(3), w=(1,0,-H)/sqrt(3) and u(s)=sqrt(1-s²)w+sn, initially at positive s. Keep every guide perpendicular to the moving receiver.",
+      "params": {
+        "zoom": 1,
+        "phi": 55,
+        "theta": 20,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rate": 0.08727
+      },
+      "caption_text": "Halve the projected area and remove its sign to measure one face.",
+      "formula_id": "face_projection_law",
+      "part_index": 5,
+      "seconds": 3.4
+    },
+    {
+      "beat": 24,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "Sweep the exact direction family through the coral face's tangent direction. At s=1/8 retain the genuinely narrow triangle and replace the upper card with the exact computed measurement |N·u|=sqrt(3)/8. At s=0 replace that card with edge_on_check and draw the three collinear projected vertices as a segment. Continue to s=-1/8, restoring the same positive area measurement while the signed component points backward. Recompute every vertex from the projection function rather than squeezing a flat polygon. Never erase a positive thickness by an area threshold. End with the entire spatial assembly and card fading away under a continuous camera sweep. Reserve 0.6 seconds for the exact zero configuration within the shot.",
+      "params": {
+        "zoom": 1,
+        "phi": 55,
+        "theta": 36,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Only exact alignment makes the triangle disappear. Either side has positive area.",
+      "formula_id": "edge_on_check",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 25,
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "Every ray through the interior\nhas one way out. Use font_size 68 on the cleared, dark stage. Present this as a full-screen headline, independent of the viewing angle. Fade in for 0.5 seconds, hold for 1.4 seconds and fade out for 0.5 seconds. Behind the cleared stage, ease the observer toward the starting azimuth for the chord demonstration. No mathematical card or caption remains during the headline.",
+      "params": {
+        "zoom": 1,
+        "phi": 55,
+        "theta": -4,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "",
+      "seconds": 2.4
+    },
+    {
+      "beat": 26,
+      "act_number": 3,
+      "verb": "ORBIT",
+      "target": "Restore the complete translucent tetrahedron with all four face colors. Choose the illustrative unit direction (2,2,1)/3 and show oblique_chord_direction. Place the receiver through C+3u. Trace a complete line through C in direction u, then compute its intersection with each half-space N_i·q≤c_i, using c_i=H for the x-family and zero for the y-family. Each condition restricts the line parameter to an interval or half-line. Their intersection is one continuous segment. Show the two limiting points at parameters ±3H/[2(2H+1)] for the central line. Extend the line to its single receiver point. Move the line slightly through neighboring interior points and recompute its endpoints. Hold the last chord for 0.8 seconds while the camera continues its arc.",
+      "params": {
+        "zoom": 1,
+        "phi": 64,
+        "theta": 13,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rate": 0.08727
+      },
+      "caption_text": "Each flat boundary restricts the ray. Together they leave one continuous segment.",
+      "formula_id": "oblique_chord_direction",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 27,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "Return to the central chord. Follow one luminous point in increasing u, first through the olive entrance, then through the coral exit and onward to the receiver. Reveal the corresponding local supporting patches and outward arrows. At entry the forward step moves inward against the outward perpendicular. At exit it steps outside toward the outward perpendicular. Replace the card with chord_endpoint_signs, matching the negative component to the entrance and the positive one to the exit. Trace both endpoints to the same landing point. Let that coincidence hold for 0.8 seconds while the camera continues moving.",
+      "params": {
+        "zoom": 1,
+        "phi": 67,
+        "theta": 29,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "The ray enters against one outward arrow and exits along another’s positive side.",
+      "formula_id": "chord_endpoint_signs",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 28,
+      "act_number": 3,
+      "verb": "ORBIT",
+      "target": "Approach the receiver-normal view while retaining a hint of separation between the solid and plane. Deposit the actual coral and blue projected triangles on the receiver in succession. Their interiors partition the convex hull. Slide the highlighted ray onto the shared projected seam, showing that the two possible face assignments meet along a segment. Recall the exactly parallel face from the earlier demonstration with a fading line-shaped copy. Neither exceptional set adds planar area. Replace the card with forward_face_partition. Return the ray to an ordinary point and pulse its unique exit face. Allow 0.8 seconds to inspect the complete subdivision.",
+      "params": {
+        "zoom": 1,
+        "phi": 70,
+        "theta": 45,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rate": 0.08727
+      },
+      "caption_text": "Exit faces fill the shadow once. Shared edges and parallel faces add no area.",
+      "formula_id": "forward_face_partition",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 29,
+      "act_number": 3,
+      "verb": "RETURN_2D",
+      "target": "Fade the positive-sum card. Replace the exit subdivision with the actual gold and olive entrance subdivision on the same receiver, preserving its outside boundary. Let the viewer see the internal seam change while the entire region stays covered. Retain a faint outline of the original single shadow. Clear the spatial assembly as the observer rises to the station's exact rest pose. Hold the closing caption alone for 0.6 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "The entrance faces cover that same shadow all over again.",
+      "seconds": 2.2
+    },
+    {
+      "beat": 30,
+      "act_number": 4,
+      "verb": "HEADLINE",
+      "target": "Two pairs of faces are enough\nto measure the shadow. Use font_size 66, with 0.5 seconds of entry, 1.6 seconds of still reading and 0.5 seconds of exit. Start at the new station's empty top-down rest pose.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "",
+      "seconds": 2.6
+    },
+    {
+      "beat": 31,
+      "act_number": 4,
+      "verb": "TILT_3D",
+      "target": "Reconstruct the oblique experiment and the two complete shadow subdivisions from the same computed projected vertices. Briefly separate them onto two parallel copies of the receiver, then bring their identical outlines into registration. Restore the face arrows and translate copies tip to tail beside the solid. Add coral and gold to produce (0,0,2), then blue and olive to produce (0,0,-2). Their horizontal components cancel within each pair. Bring the vertical resultants tip to tail and close the loop. Present area_vector_balance on the single upper card. Keep the camera sweeping through the final 0.8 seconds so the closed vector construction reads in depth.",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -35,
+        "run_time": 2.8,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "The sideways parts cancel. Two upward units exactly balance two downward units.",
+      "formula_id": "area_vector_balance",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 32,
+      "act_number": 4,
+      "verb": "RETURN_2D",
+      "target": "Project the four translated arrows onto the same arbitrary unit-direction line. Compute every signed component directly. Arrange the positive lengths end to end and the magnitudes of the negative lengths alongside them. Their endpoints coincide because taking a component distributes over the zero vector sum. Replace the card with signed_totals_balance. As the observer returns to the vertical, turn both receiver subdivisions into congruent flat comparison regions on the floor by rigid plane-coordinate isometries. Remove the card before the next floor equation appears. Allow 0.8 seconds for the equal totals at the rest pose.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Along any direction, the forward lengths balance the backward lengths exactly.",
+      "formula_id": "signed_totals_balance",
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 33,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "Place half_absolute_sum as multi-argument MathTex on the world-space floor at z=0, with the equation centered at (0,0.25,0). Position the two congruent shadow comparison regions above it, separated enough to see their different seams. Bring them together and leave their common outline. Reveal the four-term absolute sum followed by the correcting one-half. Use gold for the half and keep each of the four contributions associated with its original face. Give the complete formula 0.8 seconds at full contrast before approaching the fraction.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "All four face shadows together cover the same region twice.",
+      "formula_id": "half_absolute_sum",
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 34,
+      "act_number": 4,
+      "verb": "ZOOM_IN",
+      "target": "Dim the surrounding equation to 24 percent opacity, leaving the two coverings faintly visible as outlines. Put two restrained gold stroke-copy glows around part 2. Use self.move_camera with frame_center equal to the actual one-half submobject center, maintaining phi=0 and theta=-90 degrees throughout. Hold the fraction for 1.0 second. Its geometric cause is the pair of boundary endpoints on every ordinary ray. The earlier triangle-area half was already included in N.",
+      "params": {
+        "zoom": 2.3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": "half_absolute_sum[2].get_center()"
+      },
+      "caption_text": "Every ordinary shadow point was counted at both ends of its ray.",
+      "formula_id": "half_absolute_sum",
+      "part_index": 2,
+      "seconds": 2.6
+    },
+    {
+      "beat": 35,
+      "act_number": 4,
+      "verb": "PULL_BACK",
+      "target": "Return to zoom one and restore every part of half_absolute_sum before replacing it. Transform the four signed measurements into the four absolute contributions computed from the face vectors. Preserve the actual intermediate signed products Hu_x+u_z, -Hu_x+u_z, Hu_y-u_z and -Hu_y-u_z. Reverse the complete signs of the gold and olive products inside their magnitude bars, then settle into the exact paired_face_contributions display. Retain the common outer half over the whole sum. Color parts 4, 6, 8 and 10 coral, gold, blue and olive respectively. Draw one brace beneath each adjacent pair. Use 1.2 seconds for the pullback, 1.8 seconds for substitution and 0.8 seconds for reading.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Insert the four arrows. Reversing a whole sign leaves its magnitude unchanged.",
+      "formula_id": "paired_face_contributions",
+      "part_index": null,
+      "seconds": 3.8
+    },
+    {
+      "beat": 36,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "Transform the paired magnitudes into the scalar identity absolute_pair_identity on the floor, centered at (0,0.75,0). Here a and b are arbitrary real numbers local to the comparison. Below the equation construct a number-line schematic with endpoints at -|b| and |b| and a moving point at |a|. Use colored geometric ticks matched to the formula rather than extra text labels. Draw the two distances in opposite vertical offsets for legibility. Changes of sign can exchange their order. With the point inside, their total is the full interval width 2|b|. Pause at equality, then move the point outside, where the distances are |a|+|b| and |a|-|b|, summing to 2|a|. Keep both examples at the same scale. Reserve 0.6 seconds for the outside case.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Number-line schematic. Inside, distances span the interval. Outside, the opposite offsets cancel.",
+      "formula_id": "absolute_pair_identity",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 37,
+      "act_number": 4,
+      "verb": "ZOOM_IN",
+      "target": "Dim the two distance terms and bring the gold maximum, part 5, into focus at its actual floor position. Fly to it at 2.2 times magnification. Retain the multiplier two beside it at reduced contrast. Place short matching comparison segments immediately above the term, derived from the same schematic values. Change which segment is longer once, keeping the equal-length crossing visible. The selected magnitude always follows the longer segment. Let the final comparison hold for 1.0 second.",
+      "params": {
+        "zoom": 2.2,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.8,
+        "position": "absolute_pair_identity[5].get_center()"
+      },
+      "caption_text": "In both cases, the sum is twice the larger magnitude.",
+      "formula_id": "absolute_pair_identity",
+      "part_index": 5,
+      "seconds": 2.8
+    },
+    {
+      "beat": 38,
+      "act_number": 4,
+      "verb": "PULL_BACK",
+      "target": "Pull back to the complete identity at zoom one over 1.0 second. Restore the four colored magnitude terms briefly as the same floor expression changes form. Apply the identity with a=Hu_x and b=u_z to the first pair, then a=Hu_y and b=u_z to the second. Animate the two equal multipliers cancelling their shared outside half. Settle into the exact two_maxima source display on the floor. Place the original pair colors along the undersides of the two maximum expressions. Allow 0.6 seconds for the completed area formula.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Each pair supplies a factor of two, cancelling the original half.",
+      "formula_id": "two_maxima",
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 39,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "Factor the positive H from each maximum. Replace the source area equation with one aligned world-space MathTex group containing the exact scaled_maximum_u and scaled_maximum_v definitions. Use coral for uppercase U and blue for uppercase V. Keep the paired horizontal comparison segments below their respective expressions. Deliver identical gold segments of length |u_z|/H into both comparisons, illuminated in succession. Let each longer segment remain, giving two nonnegative lengths. Transform the aligned group into scaled_area, A(u)=H(U+V), with the two chosen lengths end to end beneath it. End centered at zoom one with 0.8 seconds for the viewer to anticipate whether their sum can shrink below one.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.8,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Divide both comparisons by the height. Each keeps the larger of two lengths.",
+      "formula_id": "scaled_area",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 40,
+      "act_number": 5,
+      "verb": "HEADLINE",
+      "target": "The vertical part is hidden\nin both measurements. Set the statement at font_size 72 on an otherwise empty deck. Fade in over 0.5 seconds, hold for 1.6 seconds and fade out over 0.5 seconds. This act contains the film's deepest approach and its longest uninterrupted mathematical investigation.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "",
+      "seconds": 2.6
+    },
+    {
+      "beat": 41,
+      "act_number": 5,
+      "verb": "TILT_3D",
+      "target": "Rebuild a freely oriented blue unit arrow with its x, y and z displacements at right angles. Choose the illustrative direction (4,1,3)/sqrt(26) so the later area schematic has visible excess. Give the arrow a generous common display scale. Expose the horizontal right triangle first, then the triangle formed by its diagonal and the vertical step. Introduce unit_component_square on the upper card. Turn the unit arrow through a small range of normalized orientations, continuously recomputing its three steps. Highlight the final one as the invariant squared length. Return the example arrow to (4,1,3)/sqrt(26) for the forthcoming schematic. Continue the theta sweep during the final 0.8 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 58,
+        "theta": -37,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Pythagoras twice gives one total for the three squared steps, in every direction.",
+      "formula_id": "unit_component_square",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 42,
+      "act_number": 5,
+      "verb": "RETURN_2D",
+      "target": "Remove the spatial card during the return to the floor. Reconstruct the exact scaled_maximum_u and scaled_maximum_v definitions as a single temporary aligned floor group, restoring their shared gold argument. Gather the selected lengths end to end. Compute their schematic values from the illustrative arrow using the actual maximum functions. Construct a square of side U+V with a common scale chosen to fit approximately 3.4 floor units. Cut each side at the same U/V join. Use a LaggedStart to reveal the coral U-square, blue V-square and two congruent gold-outlined rectangles. Replace the definitions with combined_length_square in world space at z=0. Lay the equation across the upper-middle floor at y=0.65, arranging its actual part 4 center near x=1.5. Place the area construction below the equation. Allow 0.6 seconds to read the completed expansion at zoom one.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Area schematic. Joining both lengths builds two squares and two equal rectangles.",
+      "formula_id": "combined_length_square",
+      "part_index": null,
+      "seconds": 3
+    },
+    {
+      "beat": 43,
+      "act_number": 5,
+      "verb": "TERM_TOUR",
+      "target": "Visit the two corner squares separately on the floor. At each stop move an exact scaled copy of the appropriate schematic square beside its active formula term. Draw the inner square guaranteed by the corresponding horizontal displacement. Restore full context between the stops and again at the end. The first comparison follows from U≥|u_x| and the second from V≥|u_y|. All quantities are nonnegative, so squaring preserves both inequalities. Use horizontal_square_bounds as a single replacing floor group during the final wide view, then restore combined_length_square unchanged before the next approach. Keep any excess area visible. End with the two gold rectangles waiting for an explanation.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 5.2,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "stops": [
+          {
+            "formula_id": "combined_length_square",
+            "part_index": 2,
+            "zoom": 2,
+            "position": "combined_length_square[2].get_center()",
+            "approach_seconds": 0.9,
+            "hold_seconds": 0.8,
+            "pull_back_seconds": 0.9,
+            "caption_text": "The first square always contains the first horizontal step squared."
+          },
+          {
+            "formula_id": "combined_length_square",
+            "part_index": 6,
+            "zoom": 2,
+            "position": "combined_length_square[6].get_center()",
+            "approach_seconds": 0.9,
+            "hold_seconds": 0.8,
+            "pull_back_seconds": 0.9,
+            "caption_text": "The second covers the other horizontal step. Where is the vertical one?"
+          }
+        ]
+      },
+      "caption_text": "The first square always contains the first horizontal step squared.",
+      "formula_id": "combined_length_square",
+      "part_index": 2,
+      "seconds": 5.2
+    },
+    {
+      "beat": 44,
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "THE MISSING DIMENSION. Begin the decisive move approximately 144 seconds into the assembled film, allowing for the automatic station transition convention. At zoom one, let the horizontal corner squares settle and dim the neighbors of part 4 to 18 percent opacity. Keep the gold 2UV fully luminous through two restrained stroke-copy layers, with the individual U and V identities still legible. Use one exceptionally slow self.move_camera to frame_center=combined_length_square[4].get_center(), zoom=3, phi=0 and theta=-90 degrees. Use 3.6 seconds for the approach, the slowest and deepest mathematical move in the film. Hold at full magnification for 1.6 seconds. While approaching, bring exact proportion-preserving copies of the two mixed rectangles into the close floor composition beneath the active term. Leave them unfilled. Let the unresolved vertical question breathe before supplying its answer.",
+      "params": {
+        "zoom": 3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.6,
+        "position": "combined_length_square[4].get_center()"
+      },
+      "caption_text": "Could these two rectangles account for the missing vertical step?",
+      "formula_id": "combined_length_square",
+      "part_index": 4,
+      "seconds": 5.2
+    },
+    {
+      "beat": 45,
+      "act_number": 5,
+      "verb": "TRANSFORM",
+      "target": "Maintain the exact close camera position. Store the original expansion's layout and part 4 anchor. Fade its inactive neighbors completely as the active expression becomes the compact shared_vertical_bounds floor group. Fit its full width within the approximately 4.7-unit close frame. Draw a gold segment of length |u_z|/H using the same schematic scale as the rectangles. Copy it without changing length onto the U side and the V side. Both lengths are at least this large because their original maxima included it. Repeat the matching construction on the rotated second rectangle. Preserve the ends of the longer sides behind the shared gold length. Hold the twin comparisons for 1.0 second.",
+      "params": {
+        "zoom": 3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": "saved_mixed_term_center"
+      },
+      "caption_text": "Both measurements include the same vertical step divided by the tetrahedron’s height.",
+      "formula_id": "shared_vertical_bounds",
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 46,
+      "act_number": 5,
+      "verb": "TRANSFORM",
+      "target": "Keep the camera at threefold magnification. The identical gold strips on adjacent sides of the first rectangle close into an inner square of side |u_z|/H. Replace the current floor equation with single_rectangle_bound, keeping both matching factors separately addressable. Multiply the nonnegative lower bounds to obtain UV≥|u_z|²/H². Fill only the guaranteed inner square and copy it into the second congruent rectangle, rotating the receiving rectangle's side correspondence. Give the unused rectangular area a quiet hatched outline so it remains visibly available. The schematic uses actual maximum-function values throughout. Hold the two equal guaranteed squares for 1.0 second.",
+      "params": {
+        "zoom": 3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.6,
+        "position": "saved_mixed_term_center"
+      },
+      "caption_text": "Positive side lengths let us multiply their guarantees. Each rectangle contains this square.",
+      "formula_id": "single_rectangle_bound",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 47,
+      "act_number": 5,
+      "verb": "TRANSFORM",
+      "target": "Reintroduce the olive height marker from the opening construction as an exact planar comparison copy with its original endpoint styling. Replace the current equation with height_square_recall for 1.6 seconds, showing that H²=(sqrt(2))²=2. Then transform the two guaranteed inner squares into the combined contribution of mixed_term_vertical_guarantee. Align its 2UV with the saved mixed-term anchor. Illuminate the numerator's two and the denominator H² in succession, and resolve the guaranteed portion into |u_z|². The outer inequality remains visible. Preserve all excess area in the two gold rectangles, because the full mixed term can exceed the guarantee. Hold the completed relationship for 1.4 seconds at the same threefold magnification.",
+      "params": {
+        "zoom": 3,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.2,
+        "position": "saved_mixed_term_center"
+      },
+      "caption_text": "The height squared is two. Together, these rectangles cover the missing vertical square.",
+      "formula_id": "mixed_term_vertical_guarantee",
+      "part_index": 0,
+      "seconds": 4.6
+    },
+    {
+      "beat": 48,
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "Restore combined_length_square at precisely its saved floor location before leaving the close view. Send the two mixed rectangles and their guaranteed squares back into the full area schematic. Use one 2.2-second self.move_camera to return to zoom one and the station center. Restore the coral and blue corner-square terms at full contrast. Pulse the guaranteed x-square, y-square and the two pieces accounting for the vertical square in that order. Retain the full expansion and schematic for 1.0 second. The viewer should recognize the same mixed term inside the entire sum.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "All three squared steps now fit inside the square of our combined length.",
+      "formula_id": "combined_length_square",
+      "part_index": 4,
+      "seconds": 3.2
+    },
+    {
+      "beat": 49,
+      "act_number": 5,
+      "verb": "TRANSFORM",
+      "target": "Reorder the expansion geometrically so the two corner squares lead and the mixed rectangles follow. Transform the three terms into their separately justified guarantees, keeping the unused margins of the schematic visible. Settle into the exact supplied complete_square_bound line, (U+V)^2≥|u_x|^2+|u_y|^2+2|u_z|^2/H^2=1. Use the previously established H²=2 to match the gold term to the vertical direction square. Bring back an unobtrusive geometric copy of the unit arrow's three perpendicular steps as a planar schematic, with no additional formula labels. Brighten the last equality only after the component sum has appeared. Hold for 1.2 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Those three squares sum to one because our direction arrow has unit length.",
+      "formula_id": "complete_square_bound",
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 50,
+      "act_number": 5,
+      "verb": "TRANSFORM",
+      "target": "Replace the squared inequality with nonnegative_square_root. Restore the two end-to-end lengths U and V near a unit reference segment. Their nonnegativity rules out a negative square root, so their combined length reaches at least one. Let that comparison read for 1.6 seconds. Then transform the expression into the exact source universal_shadow_bound, A(u)=H(U+V)≥H. Return the olive height factor to the front of the sum and replace the geometric length comparison with a single height reference. Keep the arbitrary direction arrow available as a small geometric reminder, with no chosen orientation emphasized. Hold the completed universal lower bound for 1.4 seconds. Finish at the exact rest pose.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.8,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "The lengths sum to at least one. Every direction therefore reaches this area bound.",
+      "formula_id": "universal_shadow_bound",
+      "part_index": null,
+      "seconds": 4.2
+    },
+    {
+      "beat": 51,
+      "act_number": 6,
+      "verb": "HEADLINE",
+      "target": "Our first triangle\nreaches the limit. Use font_size 76. Let the viewer return mentally to the opening experiment during a gentle 0.8-second entrance, 1.6-second hold and 0.8-second exit. Begin on the empty final deck, centered and top-down.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.2,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "",
+      "seconds": 3.2
+    },
+    {
+      "beat": 52,
+      "act_number": 6,
+      "verb": "TILT_3D",
+      "target": "Rebuild the original experiment at the same physical and display scale as the first act. Recover the four faces, the central olive height marker, the receiver and all four corner guides. Begin with u=(3,1,1)/sqrt(11), then turn the normalized direction slowly to the exact x-axis. Let the y and z displacement segments contract to zero. Replace the empty upper plate with equality_direction precisely when the arrow achieves (1,0,0). Preserve the rigid tetrahedron while its lower corners converge on one landing point. Keep the camera sweeping gently through the final 1.2 seconds to reveal the separation between the solid and its triangular shadow.",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -55,
+        "run_time": 3.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "Return the rays to the lower edge and watch its endpoints meet again.",
+      "formula_id": "equality_direction",
+      "part_index": 2,
+      "seconds": 4.6
+    },
+    {
+      "beat": 53,
+      "act_number": 6,
+      "verb": "ORBIT",
+      "target": "Lock the model-space projection direction at (1,0,0). Replace the card with equality_maxima. Start with the geometric coordinate steps of the unit arrow. Its first component remains one, while the other horizontal step and the vertical step are exactly zero. Feed these values first into U=max(1,0)=1, then into V=max(0,0)=0. Preserve the corresponding face-pair colors. Project the blue and olive faces to their actual surviving boundary segments. Leave the coral and gold face shadows visible in separate passes so their coincident areas can be understood. Maintain a gentle sweep through the final 1.0 second.",
+      "params": {
+        "zoom": 1,
+        "phi": 62,
+        "theta": -36,
+        "run_time": 2.8,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rate": 0.08727
+      },
+      "caption_text": "One horizontal step remains. The other horizontal step and the vertical step vanish.",
+      "formula_id": "equality_maxima",
+      "part_index": null,
+      "seconds": 3.8
+    },
+    {
+      "beat": 54,
+      "act_number": 6,
+      "verb": "TRANSFORM",
+      "target": "Transform the evaluated maximum pair into equality_area_prediction. Let the coral and gold projected triangles coincide exactly without adding their fills. Trace each outline separately before settling on one uniformly filled triangular shadow. The blue and olive contributions remain one-dimensional. Illuminate the computed 1+0 and then the final H. Reinforce that the factor correcting double counting is already included in the two maximum comparisons. Keep the physical projection fixed and continue the azimuth sweep. Allow the predicted equality to read for 1.2 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 61,
+        "theta": -17,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "The two measurements are one and zero. Their sum reaches the proven limit.",
+      "formula_id": "equality_area_prediction",
+      "part_index": null,
+      "seconds": 3.8
+    },
+    {
+      "beat": 55,
+      "act_number": 6,
+      "verb": "ORBIT",
+      "target": "Move from the three-quarter view toward the receiver's exact normal using the same common rigid display rotation about y through minus 30 degrees as in the opening measurement. Align phi=60 and theta=0 with the transformed model-space x-axis at the end of the move. Keep all distances and the direction of projection fixed in model coordinates. Reveal the two upper landing points at (3,±1,H), their midpoint and the common lower landing point (3,0,0). Trace the base of length two and its perpendicular height H. Replace the card with equality_triangle_recheck. Match the physical olive height segment to the receiver's altitude by translation. The source solid fades gently behind the receiver. Let the final 1.2 seconds of the slow sweep emphasize the triangular outline.",
+      "params": {
+        "zoom": 1,
+        "phi": 60,
+        "theta": 0,
+        "run_time": 3.2,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rate": 0.06743
+      },
+      "caption_text": "The full upper edge survives. Its perpendicular distance from the lower point is unchanged.",
+      "formula_id": "equality_triangle_recheck",
+      "part_index": null,
+      "seconds": 4.4
+    },
+    {
+      "beat": 56,
+      "act_number": 6,
+      "verb": "RETURN_2D",
+      "target": "Bring the receiver into a clean orthographic drawing on the world-space floor through a rigid isometry of its own plane coordinates. Use the exact receiver basis to construct the flat triangle with vertices (0,0), (1,H) and (-1,H), translated and uniformly scaled as a group. Remove the spatial card and withdraw the original rig while the camera returns to phi=0, theta=-90 and zoom one. Place the triangle above the floor equation position. Briefly restore universal_shadow_bound as the only equation, then transform it into the independent equality_triangle_recheck. Let both calculations resolve onto the same glowing outline. End the comparison with the working fully cleared and an unobstructed triangle for 1.2 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 3.4,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "The measured triangle reaches the bound that every direction must obey.",
+      "formula_id": "equality_triangle_recheck",
+      "part_index": null,
+      "seconds": 4.6
+    },
+    {
+      "beat": 57,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "Give the exact source conclusion minimum its own uninterrupted appearance. Set A_{min}(K)=H as large multi-argument MathTex in world space at (0,-0.75,0), with the final olive H connected by glow to the original height marker on the triangle above. Use gold for the area symbol. The receiver now resembles a precise orthographic technical drawing, with fine construction lines perpendicular to its base and one clean outline. Keep the caption as the only other text. Fade the formula in over 0.8 seconds, allow its glow to settle over 1.4 seconds and hold the complete result for 1.6 seconds.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "The smallest shadow has area exactly the square root of two.",
+      "formula_id": "minimum",
+      "part_index": null,
+      "seconds": 3.8
+    },
+    {
+      "beat": 58,
+      "act_number": 6,
+      "verb": "CAPTION",
+      "target": "Fade the final equation and all working, leaving the accurately constructed triangle and its fine perpendicular guides. During the first two seconds use the caption 'Every orthogonal view of this edge-two tetrahedron obeys the bound.' Let the guides recede and replace that line with the closing caption, which remains for 1.6 seconds. Preserve the triangle without any extra labels, numerical trials or competing title. Finish at the exact top-down rest pose on the final station. The result establishes the minimum, without a classification of every equality direction.",
+      "params": {
+        "zoom": 1,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2,
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "caption_text": "This alignment achieves the minimum. Other minimizing directions remain unclassified here.",
+      "seconds": 3.6
+    }
+  ],
+  "camera_score": "The six movements occupy 26, 31, 40, 33, 45 and 35 seconds respectively, including the automatic 3.2 seconds reserved within each act, for exactly 210 seconds. The 58 authored beats take 190.8 seconds. Build independently reconstructible stations in one ThreeDScene at world centers (17k,0,0) for k from zero through five. All stated positions are relative to those centers, all phi and theta values are degrees, and the stated camera values describe the end of each shot. Use the automatic flights and clear-outs without adding further shots. Begin and end every act at phi=0, theta=-90 degrees, zoom one, centered on its deck. The opening arc distinguishes moving the observer from turning the projection rays. The second movement approaches the coral face almost squarely before slipping sideways to reveal its outward arrow. The third movement gives space the greatest explanatory responsibility, with continuous slow sweeps uncovering the projected edge construction, the vanishing transverse cross products and the two ends of a single chord. Maintain genuine camera movement during every spatial set piece, including reading intervals, with ambient rates at or below 0.1 radians per second. Use coordinated move_camera sweeps for transitions, never camera.animate. For spatial comparisons requiring a frontal receiver view, rigidly rotate the complete local display rig and leave all mathematical coordinates in the original model basis. The fourth movement settles onto the floor and develops a measured rhythm of approach and return, first to the correcting half and then to the larger magnitude. The fifth movement briefly recovers the three-dimensional unit arrow, accelerates through two short symmetrical visits to the horizontal squares, then slows decisively into the gold 2UV. The threefold approach lasts 3.6 seconds with a 1.6-second hold, followed by sustained close inspection of the shared vertical length and the two guaranteed squares. Its pullback restores the whole expansion before the universal inequality appears. The final movement repeats the opening experiment more slowly, allowing the measured triangle and the proved bound to coincide before the camera rests. For every authored shot, seconds includes the animation time and its breathing interval. Use the specified 0.6–1.6-second holds, with ambient motion continuing during spatial holds. Render headlines alone at font size 64 or higher, all replacement captions in italic at font size 30 in the lower third, and spatial formulas on one replacing dark-backed upper card. Every zoomable expression must be addressable multi-argument MathTex on the z=0 floor. Retain one equation block and one caption at most. Use background #0c0c0b, warm white #faf9f5, coral #d97757, blue #6a9bcc, olive #788c5d, gold #d4a27f and secondary gray #b0aea5. Keep face identities, mathematical colors and the height marker consistent across all stations. Compute the solid, normals, projections, convex hulls, chord intersections, schematic proportions and displayed mathematical values from the dossier functions. Fit visible geometry inside the camera's 20-unit axial range. Preserve exact degeneracies and all positive areas. The mathematical source for the composer is Lemma 2.1 in Section 2 of OpenAI’s September 27, 2026 preprint “Finite angular cylinder covers below the half-area bound,” openai/math revision 0364b3e06d1c3b91010358658966a9ae79491f15. The closing image confines the claim to orthogonal shadows of the specified regular tetrahedron."
+}

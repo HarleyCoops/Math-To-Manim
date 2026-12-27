@@ -4,15 +4,15 @@ The old codegen was one model call that had to return the whole film (a
 90 KB file) inside the time limit of one call. It failed on every long spec.
 Here the scene spec is cut into acts. Each act is one small Python file with
 one function, ``act_NN(self)``, written against the fixed runtime in
-``film_kit.py``. An act is written by its own coder (a read-only SDK session
-with a harness-managed render loop), draft-rendered alone, checked, and repaired alone.
+``film_kit.py``. An act is written by its own coder (a Codex SDK session
+with scoped draft tools), draft-rendered alone, checked, and repaired alone.
 The assembler then joins kit + acts into one self-contained ``scene.py``.
 
 Run-directory layout added by this module::
 
     acts/plan.json                 the film plan (acts, seconds, palette)
     acts/act_03/act_03.py          the act (the only file a coder writes)
-    acts/act_03/astra_kit.py      the kit with this run's plan
+    acts/act_03/mythos_kit.py      the kit with this run's plan
     acts/act_03/draft.py           scene that plays this act alone
     acts/act_03/dossier/*.json     the six stage artifacts, for the coder to read
     acts/act_03/state.json         status of the act (resume reads it)
@@ -58,7 +58,7 @@ HOUSE_PALETTE = {
 #: Modules an act file may import.
 ALLOWED_IMPORTS = frozenset({
     "math", "random", "itertools", "functools", "fractions", "decimal", "collections",
-    "numpy", "astra_kit", "manim",
+    "numpy", "astra_kit", "mythos_kit", "manim",
 })
 _FORBIDDEN_CALLS = {
     "open": "file IO is not allowed in a scene",
@@ -250,7 +250,7 @@ def kit_source(plan: FilmPlan) -> str:
 
 
 def draft_source(act: Act) -> str:
-    return (f"from astra_kit import *\nfrom {act.name} import {act.name}\n\n\n"
+    return (f"from mythos_kit import *\nfrom {act.name} import {act.name}\n\n\n"
             f"class Draft(AstraKit, ThreeDScene):\n"
             f"    ACT_FUNCS = {{{act.n}: {act.name}}}\n")
 
@@ -263,7 +263,9 @@ def prepare_workspace(run_dir: Path, plan: FilmPlan, act: Act, dossier: dict[str
     """Create (or refresh) the folder in which one act is written and drafted."""
     work = act_dir(run_dir, act)
     (work / "dossier").mkdir(parents=True, exist_ok=True)
-    (work / "astra_kit.py").write_text(kit_source(plan), encoding="utf-8")
+    # Keep the exact filename used in the Mythos prompts. Older acts import astra_kit.
+    (work / "mythos_kit.py").write_text(kit_source(plan), encoding="utf-8")
+    (work / "astra_kit.py").write_text("from mythos_kit import *\n", encoding="utf-8")
     (work / "draft.py").write_text(draft_source(act), encoding="utf-8")
     for name, artifact in dossier.items():
         (work / "dossier" / name).write_text(json.dumps(artifact, indent=2), encoding="utf-8")
@@ -369,7 +371,7 @@ def split_imports(source: str) -> tuple[list[str], str]:
             continue
         drop.update(range(node.lineno - 1, (node.end_lineno or node.lineno)))
         module = (node.module if isinstance(node, ast.ImportFrom) else node.names[0].name) or ""
-        if module.split(".")[0] in {"astra_kit", "manim"}:
+        if module.split(".")[0] in {"astra_kit", "mythos_kit", "manim"}:
             continue
         imports.append(" ".join(ast.get_source_segment(source, node).split()))
     body = "\n".join(line for index, line in enumerate(lines) if index not in drop)
@@ -433,8 +435,8 @@ def _objects_for(act: Act, spec: dict[str, Any]) -> list[Any]:
 
 
 def act_prompt(plan: FilmPlan, act: Act, dossier: dict[str, Any], prompt: str, *,
-               tools: bool) -> str:
-    """The task of one act coder. ``tools``: the coder can read files and render."""
+               tools: bool | None) -> str:
+    """Build the act assignment. Use tools=None for independent frame inspection."""
     spec = dossier.get("06_scene_spec.json") or {}
     film = "\n".join(
         f"  {'->' if other.n == act.n else '  '} act {other.n}: {other.title} "
@@ -458,7 +460,7 @@ def act_prompt(plan: FilmPlan, act: Act, dossier: dict[str, Any], prompt: str, *
     ]
     if tools:
         parts.append(
-            "FILES IN YOUR FOLDER: astra_kit.py (the kit: read it), draft.py (plays your "
+            "FILES IN YOUR FOLDER: mythos_kit.py (the kit: read it), draft.py (plays your "
             "act alone; do not edit), dossier/ (the six stage artifacts). Read "
             "dossier/04_math_dossier.json before you write a formula or a number.\n"
             "WORK LOOP: write the file, call render_draft, call extract_frames with at "
@@ -469,6 +471,7 @@ def act_prompt(plan: FilmPlan, act: Act, dossier: dict[str, Any], prompt: str, *
     else:
         parts.append("MATH DOSSIER (the formulas and numbers are law):\n"
                      + json.dumps(dossier.get("04_math_dossier.json"), indent=1))
+    if tools is False:
         parts.append("Respond with exactly one fenced python block: the complete "
                      f"{act.name}.py. Nothing else.")
     return "\n\n".join(parts)
@@ -487,8 +490,8 @@ def act_repair_prompt(act: Act, problem: str, *, code: str | None = None) -> str
 
 
 def coder_system_reminder(act: Act) -> str:
-    return (f"You repair one act file of an Astra film: {act.name}.py, which defines "
-            f"def {act.name}(self) against the Astra film kit.")
+    return (f"You repair one act file of a Mythos film: {act.name}.py, which defines "
+            f"def {act.name}(self) against the Mythos film kit.")
 
 
 # --------------------------------------------------------------------- #
@@ -637,7 +640,7 @@ class ActBuilder:
         except (FileNotFoundError, json.JSONDecodeError):
             return ""
         if prior.get("problem") and not prior.get("ok") and self.matches(prior, text):
-            return act_repair_prompt(act, prior["problem"], code=text)
+            return act_repair_prompt(act, prior["problem"], code=None if self.render_drafts else text)
         return ""
 
     def _save(self, act: Act, record: ActRecord) -> ActRecord:
@@ -659,10 +662,8 @@ class ActBuilder:
         if done is not None:
             self.log(f"{act.name}: reused")
             return done
-        prompt = act_prompt(self.plan, act, self.dossier, self.prompt, tools=False)
+        prompt = act_prompt(self.plan, act, self.dossier, self.prompt, tools=self.render_drafts)
         if self.source_path(act).is_file() and self._state_path(act).is_file():
-            # Persist attempts separately. New output replaces the candidate only
-            # once the next SDK session succeeds.
             self.log(f"{act.name}: rebuilding a rejected or changed act")
         record = self.agent_runner(self, act, work, prompt)
         record.build_seconds = round(time.time() - started, 1)

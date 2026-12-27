@@ -30,6 +30,16 @@
   <a href="docs/SHOWCASE.md"><b>Full Showcase →</b></a>
 </p>
 
+## The Smallest Shadow
+
+**How small can a tetrahedron’s shadow get?** Aim parallel light straight along an edge. Its two endpoints land on the same spot and the shadow becomes a triangle. Could another angle make it even smaller?
+
+[![A ray enters and exits the tetrahedron before hitting a single point on the projection plane](docs/showcase/assets/the-smallest-shadow.png)](docs/showcase/assets/the-smallest-shadow.mp4)
+
+**[Watch the film · 3 min 30 s](docs/showcase/assets/the-smallest-shadow.mp4)** · [Download 1080p60](https://github.com/HarleyCoops/Math-To-Manim/releases/download/the-smallest-shadow-film-2026-12-27/the-smallest-shadow-1080p60.mp4) · [Chapters, Manim source and run record](docs/showcase/the-smallest-shadow/)
+
+This film spends all six acts on [Lemma 2.1 of OpenAI’s *Finite angular cylinder covers below the half-area bound*](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finite-angular-cylinder-covers-below-the-half-area-bound-September-27-2026/build/sections/construction.tex#L9-L37). At **1:29**, follow one ray through two faces to see why adding the four projected face areas counts the shadow twice. The [Codex film pipeline](docs/ASTRA_PIPELINE.md) used the six Mythos planning prompts, then rendered and inspected each act before joining the film.
+
 ## What the Zeros Leave Behind
 
 [![Astra film showing the three leading powers as a bowl, a disk and a cone](docs/showcase/assets/what-the-zeros-leave-behind.png)](docs/showcase/assets/what-the-zeros-leave-behind.mp4)
@@ -113,6 +123,15 @@ If the run stops at a usage limit or your laptop sleeps, finished stages and act
 
 ```bash
 math-to-manim-mythos run --resume RUN_ID --render -q h --fps 30
+```
+
+**Run the same brief with Codex.** The [Astra film pipeline](docs/ASTRA_PIPELINE.md) uses the same six planner prompts, cinematic charter and act-coder instructions as Mythos. Each coder can render its act, inspect frames and repair it in the same thread. In a separate Python environment with Node.js installed, run the following from the repository root. Outputs go to `runs/astra/`. The example skips the optional Jev review.
+
+```bash
+python -m pip install -e ".[astra]"
+npm ci
+math-to-manim-astra login
+math-to-manim-astra run --brief-file brief.txt -q h --review-mode off
 ```
 
 **Film a different discovery.** Pick a paper from the [`openai/math` history](https://github.com/openai/math/blob/main/history.md), set `PAPER` to its folder name under `preprints/` and `COMMIT` to `main`, then repeat steps 2 and 3. Check that `brief.txt` contains the introduction, since older papers may use a different source layout. [How the pipeline works](docs/MYTHOS_PIPELINE.md).

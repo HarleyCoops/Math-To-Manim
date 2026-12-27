@@ -1,0 +1,2093 @@
+{
+  "formulas": [
+    {
+      "id": "height_and_vertices",
+      "act_number": 1,
+      "latex_parts": [
+        "H",
+        "=",
+        "\\sqrt2",
+        ",\\qquad",
+        "(\\pm1,0,0)",
+        ",\\qquad",
+        "(0,\\pm1,H)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This height separates the two horizontal edges.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The upper edge sits exactly the square root of two units higher.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The lower edge extends one unit each way along the first axis.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The upper edge runs across the other horizontal direction.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "At the bottom of the supplied definition (1.4), t=0 forces y=0 and allows x to range between minus one and one. At the top, t=1 forces x=0 and allows y to range between minus one and one. Join the endpoints of these perpendicular horizontal edges to obtain the four triangular faces of K. Establish the coordinates through physical displacements before gathering them into the compact paired-sign notation.",
+      "common_misreading": "The paired signs describe two endpoints in each displayed triple, giving four vertices altogether. The height H measures the separation of the two horizontal edge levels, whereas the altitude within an individual triangular face will have a different length."
+    },
+    {
+      "id": "regular_edge_check",
+      "act_number": 1,
+      "latex_parts": [
+        "1+1",
+        "+",
+        "H^2",
+        "=",
+        "4",
+        "=",
+        "2^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Two perpendicular horizontal steps each contribute one squared unit.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The climb contributes another two squared units.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Adding the three squared steps gives the squared edge length.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Every connecting edge is exactly two units long.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "A connecting edge has displacement (±1,±1,H), with appropriate independent horizontal signs. Apply Pythagoras to the horizontal right triangle and then to the triangle containing its diagonal and the vertical displacement. Since H²=2, all four connecting edges have length two, matching the two horizontal edges.",
+      "common_misreading": "The four in this calculation is a squared length. The actual edge measures two units, and the sign of a horizontal displacement disappears when it is squared."
+    },
+    {
+      "id": "unit_projection_direction",
+      "act_number": 1,
+      "latex_parts": [
+        "u",
+        "=",
+        "(u_x,u_y,u_z)",
+        ",\\qquad",
+        "\\lVert u\\rVert",
+        "=",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "One arrow sets the direction of every parallel projection line.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Three perpendicular steps describe where the arrow ends.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "These double bars measure the arrow's length.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "We choose its length to be one in every direction.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The orientation of a parallel projection is specified by any nonzero direction vector, which can always be divided by its length. Choosing a unit vector makes a scalar product against u equal a signed length. Use increasing displacement along u as forward throughout the film, placing the receiver beyond the solid in that direction. The observing camera can move freely without changing u.",
+      "common_misreading": "The projection arrow is an independent geometric object. Moving the observing camera changes the picture of the experiment while the mathematical shadow remains fixed whenever the projection direction remains fixed."
+    },
+    {
+      "id": "orthogonal_projection_construction",
+      "act_number": 1,
+      "latex_parts": [
+        "P_u(p)",
+        "=",
+        "p",
+        "+",
+        "\\bigl[d-(p-C)\\cdot u\\bigr]",
+        "u"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Each point has one landing place on the receiving plane.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Start at the original point on the solid.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Find how far this point must travel to reach the plane.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Every point travels along the same direction.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the construction rule for the spatial experiment and can remain behind the visible geometry. Write C=(0,0,H/2) and choose a receiver satisfying (q−C)·u=d, with d greater than the distance from C to every vertex. Solving for the point q=p+su on that plane gives the displayed expression because u·u=1. Project every face vertex with this same function and construct the complete shadow from the planar convex hull of the four projected vertices.",
+      "common_misreading": "The bracket measures the remaining signed distance along a ray. Changing the receiver offset translates the entire shadow without changing its area. Overlapping projected regions belong to the union only once."
+    },
+    {
+      "id": "candidate_direction",
+      "act_number": 1,
+      "latex_parts": [
+        "u",
+        "=",
+        "(1,0,0)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Turn the projection lines toward the lower edge.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Both ends of the lower edge now reach the same point.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "For this direction the receiving plane is x=d. The two lower vertices both project to (d,0,0), while the upper vertices project to (d,±1,H). Their convex hull is an exact triangle whose base retains the full length of the upper edge.",
+      "common_misreading": "The physical lower edge retains its length. Its projected length becomes exactly zero because both endpoints lie on the same projection line."
+    },
+    {
+      "id": "candidate_triangle",
+      "act_number": 1,
+      "latex_parts": [
+        "A((1,0,0))",
+        "=",
+        "\\frac{1}{2}",
+        "\\cdot 2",
+        "\\cdot H",
+        "=",
+        "H",
+        "=",
+        "\\sqrt2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "We measure the triangle on the receiving plane.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "A triangle occupies half its base times its perpendicular height.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The upper edge supplies a base two units long.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The original vertical separation supplies the triangle's height.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "This shadow has area exactly the square root of two.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The projected upper edge lies at height H and has midpoint (d,0,H). The segment from the collapsed lower edge to that midpoint is perpendicular to the base and has length H. The familiar triangle-area rule gives an attainable area of H, establishing A_min(K)≤H. The reverse inequality remains the central question.",
+      "common_misreading": "Finding this triangle proves that a shadow this small is possible. It leaves open whether some other alignment might produce an even smaller area."
+    },
+    {
+      "id": "equilateral_face_area",
+      "act_number": 2,
+      "latex_parts": [
+        "S",
+        "=",
+        "\\frac{1}{2}\\cdot 2",
+        "\\cdot",
+        "\\sqrt{2^2-1^2}",
+        "=",
+        "\\sqrt3"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "We first measure one actual triangular face.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Half the two-unit base gives one unit.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Pythagoras gives the altitude from a side and half the base.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Each of the four faces has area the square root of three.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Choose the coral face with vertices (1,0,0), (0,1,H) and (0,−1,H). Its altitude runs from the lower vertex to the midpoint (0,0,H) of its upper edge. The resulting right triangle has hypotenuse two and half-base one, giving altitude √3 and face area √3. All four faces are congruent because all six edges have equal length.",
+      "common_misreading": "The altitude within a sloping face is √3, whereas the vertical separation between the horizontal edges is √2. The numerical equality of this face's altitude and area follows from its base length being two."
+    },
+    {
+      "id": "face_area_vector_definition",
+      "act_number": 2,
+      "latex_parts": [
+        "N",
+        "=",
+        "S",
+        "\\,\\widehat{n}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This outward arrow is called the face area vector.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The face area determines how long the arrow becomes.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Start with a unit arrow perpendicular to the face and pointing outward.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "A plane has two opposite perpendicular directions. Choose the unit perpendicular pointing away from the interior of the tetrahedron, then multiply it by the area of the face. The resulting vector records both the face's orientation and its area. Anchor its displayed tail at the face centroid and use one consistent drawing scale for all area arrows.",
+      "common_misreading": "The normal direction alone contains no information about the face area. The arrow's numerical length represents area in the chosen diagram convention, while ordinary edge lengths retain their geometric meaning."
+    },
+    {
+      "id": "tetrahedron_definition",
+      "act_number": 2,
+      "latex_parts": [
+        "K=",
+        "\\{",
+        "(x,y,Ht)",
+        ":",
+        "0\\le t\\le1,",
+        "\\ |x|\\le1-t,",
+        "\\ |y|\\le t",
+        "\\}."
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This description includes every point inside our tetrahedron.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The slice rises through a fraction of the total height.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The slice travels from the bottom edge to the top edge.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Its first horizontal half-width steadily shrinks.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Its other horizontal half-width grows by the same amount.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the supplied definition (1.4), preserved in its original mathematical form. The horizontal slice at z=Ht has corners (±(1−t),±t,Ht), with independent choices of the horizontal signs. The rectangle degenerates to the lower edge at t=0 and the upper edge at t=1. The full definition can serve as the geometry specification while the changing rectangle carries the visible explanation.",
+      "common_misreading": "The quantity t is the fraction of the vertical journey already completed. It is dimensionless and generally differs from the actual vertical coordinate z."
+    },
+    {
+      "id": "supporting_halfspaces",
+      "act_number": 2,
+      "latex_parts": [
+        "H|x|+z",
+        "\\le",
+        "H",
+        ",\\qquad",
+        "H|y|-z",
+        "\\le",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Moving sideways here leaves less room to climb.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "This first pair of limits comes from the shrinking width.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The second horizontal width grows as the slice rises.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Every point of the solid obeys both limits.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Substitute t=z/H into the two horizontal bounds in (1.4) and multiply by the positive height H. The absolute value in each inequality represents two signed linear inequalities, giving four half-spaces altogether. Their intersection is exactly K, since the second bound forces z≥0 and the first forces z≤H.",
+      "common_misreading": "Each displayed inequality represents a pair of opposite horizontal choices. The four resulting constraints describe the entire solid, including its boundary."
+    },
+    {
+      "id": "supporting_planes_y",
+      "act_number": 2,
+      "latex_parts": [
+        "\\pm Hy",
+        "-z",
+        "=",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The two signs select opposite sides of the growing width.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Both of these faces have outward arrows pointing partly downward.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Each boundary plane contains the entire lower edge.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The second half-space condition gives Hy−z≤0 and −Hy−z≤0. Equality produces the two source supporting planes, with coefficient vectors (0,H,−1) and (0,−H,−1). Moving in the direction of either coefficient vector increases its corresponding left-hand side, taking a boundary point outside the allowed half-space.",
+      "common_misreading": "The two signs select two distinct faces. The vertical coefficient is negative for both, so both outward arrows have downward vertical components."
+    },
+    {
+      "id": "supporting_planes_x",
+      "act_number": 2,
+      "latex_parts": [
+        "\\pm Hx",
+        "+z",
+        "=",
+        "H"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The other two faces bound the shrinking horizontal width.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Both of their outward arrows point partly upward.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Each of these planes contains the entire upper edge.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The first half-space condition gives Hx+z≤H and −Hx+z≤H. Equality yields the source supporting planes and their outward coefficient vectors (H,0,1) and (−H,0,1). On the coral plane, a positive step of size s along (H,0,1) increases Hx+z by s(H²+1), proving the displayed arrow points outside. The same calculation works for the other three faces.",
+      "common_misreading": "The constant on the right locates the plane. Its perpendicular direction comes from the coefficients multiplying the three coordinates on the left."
+    },
+    {
+      "id": "normal_length_verification",
+      "act_number": 2,
+      "latex_parts": [
+        "\\sqrt{H^2+1}",
+        "=",
+        "\\sqrt3",
+        "=",
+        "S"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Each perpendicular arrow has one horizontal step and one vertical step.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Pythagoras gives every arrow the same length.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "That length already equals the area of its face.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Every coefficient vector just obtained has one component of magnitude H, one of magnitude one and one zero component. Its norm is therefore √(H²+1)=√3. This equals the previously computed area S, so these outward perpendicular vectors already have the exact area-vector length.",
+      "common_misreading": "Plane coefficients generally require rescaling to produce area vectors. This particular tetrahedron makes the displayed coefficients have the required length automatically."
+    },
+    {
+      "id": "explicit_face_vectors",
+      "act_number": 2,
+      "latex_parts": [
+        "(0,\\pm H,-1)",
+        ",\\qquad",
+        "(\\pm H,0,1)."
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "These two arrows point sideways and downward from the lower edge's faces.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "These two arrows point sideways and upward from the upper edge's faces.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the source display of the four outward face area vectors. Expand the signs spatially before showing the compressed notation, assigning coral to (H,0,1), gold to (−H,0,1), blue to (0,H,−1) and olive to (0,−H,−1). Compute each face centroid from the three vertices satisfying its supporting-plane equation. Preserve those face identities when arrows are translated, projected or converted into algebraic contributions.",
+      "common_misreading": "There are four vectors in this two-part display. Each paired sign stands for two complete arrows, and the paired signs in the two triples are independent."
+    },
+    {
+      "id": "signed_direction_component",
+      "act_number": 3,
+      "latex_parts": [
+        "N\\cdot u",
+        "=",
+        "N_xu_x",
+        "+",
+        "N_yu_y",
+        "+",
+        "N_zu_z"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Read the arrow's signed length along the projection direction.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The first coordinates contribute their product.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The second coordinates contribute another signed amount.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The vertical coordinates complete the measurement.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Through the tail of N draw a line parallel to the unit arrow u, then drop a perpendicular from the tip of N onto that line. The signed displacement from the tail to the foot is N·u, given by the sum of the three coordinate products. A foot ahead of the tail gives a positive measurement, while a foot behind gives a negative one. The corresponding vector along the line is (N·u)u.",
+      "common_misreading": "A negative scalar product records orientation. An ordinary area cannot be negative, and the absolute value will remove this sign after the projected-area calculation."
+    },
+    {
+      "id": "coral_face_edges",
+      "act_number": 3,
+      "latex_parts": [
+        "a",
+        "=",
+        "(-1,1,H)",
+        ",\\qquad",
+        "b",
+        "=",
+        "(-1,-1,H)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Start one edge arrow at the lower corner of the coral face.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The first arrow reaches the upper corner on the positive side.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Start the second arrow at exactly the same corner.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The second arrow reaches the opposite upper corner.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Subtract the common vertex (1,0,0) from (0,1,H) to obtain a and from (0,−1,H) to obtain b. This particular ordering gives an outward cross product on the coral face. Complete the parallelogram by adding both edge displacements to the common vertex, producing the fourth corner (−1,0,2H).",
+      "common_misreading": "These triples describe displacements from a common starting point. They are edge vectors, so their coordinate values need not equal the coordinates of the endpoints."
+    },
+    {
+      "id": "triangle_cross_product",
+      "act_number": 3,
+      "latex_parts": [
+        "N",
+        "=",
+        "\\frac{1}{2}",
+        "(a\\times b)",
+        "=",
+        "(H,0,1)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "We can build the face's area arrow directly from its edges.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The diagonal divides the parallelogram into two equal triangles.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "This perpendicular arrow measures the whole parallelogram's area.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Halving it recovers our original outward arrow exactly.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The cross product of two edges is perpendicular to their parallelogram and has magnitude equal to its base times perpendicular altitude. The ordered coral edges give a×b=(2H,0,2), which points outward. A diagonal divides that parallelogram into two congruent triangles, so dividing the arrow by two gives exactly N=(H,0,1).",
+      "common_misreading": "This factor of one half comes from the area of a triangle within its edge parallelogram. A later factor of one half will have a separate geometric explanation involving two coverings of the shadow."
+    },
+    {
+      "id": "projected_edges",
+      "act_number": 3,
+      "latex_parts": [
+        "a'",
+        "=",
+        "a",
+        "-",
+        "(a\\cdot u)u",
+        ",\\qquad",
+        "b'",
+        "=",
+        "b",
+        "-",
+        "(b\\cdot u)u"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The first projected edge joins two landing points.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Remove the part of the first edge running along the rays.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The second projected edge starts at their shared landing point.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 10,
+          "plain_words": "Remove the same directional component from the second edge.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Subtract the projection of a common starting point p from the projection of p+a. The receiver offset cancels, leaving P_u(p+a)−P_u(p)=a−(a·u)u, and the same subtraction gives the formula for b. Both resulting edges lie in the receiving plane because their scalar products with u vanish. Use the actual projected vertices to position the edge arrows.",
+      "common_misreading": "The formulas remove a vector component along the projection direction. The amount removed can differ between the edges, and the marks on the letters indicate projected copies."
+    },
+    {
+      "id": "normal_component_preserved",
+      "act_number": 3,
+      "latex_parts": [
+        "(a'\\times b')",
+        "\\cdot u",
+        "=",
+        "(a\\times b)",
+        "\\cdot u"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The projected edges build a new area arrow.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Read its signed length perpendicular to the receiving plane.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Sliding the edge tips along the rays preserves this component.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Every extra cross product involving the ray points across it.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Expand the projected cross product using the preceding edge formulas to obtain a×b−(b·u)(a×u)−(a·u)(u×b)+(a·u)(b·u)(u×u). The final term vanishes, and each middle term is perpendicular to u, so taking the scalar product with u removes all three extra terms. This proves the displayed equality for any two edges and any unit projection direction. For a spatial demonstration, translate the comparison edges to a common tail and slide their tips along lines parallel to u.",
+      "common_misreading": "Projection generally changes the full cross product and the parallelogram's area. The preserved quantity is its signed component along u, exactly the component needed on the perpendicular receiver."
+    },
+    {
+      "id": "face_projection_law",
+      "act_number": 3,
+      "latex_parts": [
+        "A_{\\mathrm{face}}(u)",
+        "=",
+        "\\frac{1}{2}",
+        "\\left|(a'\\times b')\\cdot u\\right|",
+        "=",
+        "|N\\cdot u|"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This measures the shadow of one triangular face.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Take half the area of the projected parallelogram.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Its area arrow lies along the receiving plane's perpendicular.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The arrow's component gives the face shadow's area once we remove its sign.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Both projected edges lie in the receiving plane, so their cross product is parallel to u or is the zero vector. Its magnitude therefore equals the absolute value of its scalar product with the unit vector u. Apply the preserved-component identity and the relation N=(a×b)/2 to obtain the source face projection law. This argument applies separately to every face, using its own outward edge ordering.",
+      "common_misreading": "A face with negative signed component still casts an ordinary projected area. Exactly parallel rays within the face plane give zero area, while any genuine departure from parallelism produces the corresponding positive area."
+    },
+    {
+      "id": "edge_on_check",
+      "act_number": 3,
+      "latex_parts": [
+        "N\\cdot u",
+        "=",
+        "0",
+        "\\quad\\Longrightarrow\\quad",
+        "A_{\\mathrm{face}}(u)",
+        "=",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Here the outward arrow lies perpendicular to the rays.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Its signed length along the rays reaches exactly zero.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The three projected corners have become collinear.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "A line segment occupies no area on the plane.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "A face has zero projected area exactly when its outward normal is perpendicular to the ray direction. For the coral face use the unit tangent w=(1,0,−H)/√3 and its outward unit normal n=(H,0,1)/√3. The continuous family u(s)=√(1−s²)w+sn has N·u(s)=√3s, so the signed component passes through zero while the actual projected area is √3|s|. Recompute the projected vertices throughout this motion and preserve every positive width.",
+      "common_misreading": "A very thin triangle can still have positive area. Collapse the projected triangle to a segment only at exact parallelism, and retain its computed area immediately on either side."
+    },
+    {
+      "id": "oblique_chord_direction",
+      "act_number": 3,
+      "latex_parts": [
+        "u",
+        "=",
+        "\\frac{1}{3}",
+        "(2,2,1)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Choose an oblique ray so we can see both crossings.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Dividing by three makes this direction arrow one unit long.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The ray moves sideways in both directions while climbing.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The squared length of (2,2,1) is nine, so division by three produces a unit vector. Its scalar products with the coral, gold, blue and olive area vectors are respectively (2H+1)/3, (1−2H)/3, (2H−1)/3 and −(2H+1)/3. Exactly two faces supply exits and two supply entrances. Use this direction for the chord demonstration while keeping the proof valid for arbitrary u.",
+      "common_misreading": "This particular direction is an illustration chosen to reveal the geometry. The area formula and lower bound must remain valid when the projection direction is replaced by any unit vector."
+    },
+    {
+      "id": "chord_endpoint_signs",
+      "act_number": 3,
+      "latex_parts": [
+        "N_{\\mathrm{in}}\\cdot u",
+        "<",
+        "0",
+        ",\\qquad",
+        "N_{\\mathrm{out}}\\cdot u",
+        ">",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "At the entrance, the ray moves against the outward arrow.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "A negative component means the ray is entering the solid.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "At the exit, the ray moves toward the outside.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "A positive component identifies the forward end of the segment.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Write a ray line as p+su and each face constraint as N_i·q≤c_i, where c_i equals H for the x-family and zero for the y-family. A positive N_i·u gives an upper bound on s, a negative value gives a lower bound, and a zero value either imposes no restriction or excludes the line. The simultaneous allowed values form a single interval because K is convex, with its smaller endpoint at entry and its larger endpoint at exit. For the illustrative line through C, the endpoints have parameters ±3H/[2(2H+1)], meeting the olive face on entry and coral face on exit.",
+      "common_misreading": "The endpoint labels describe the direction of travel along positive u. Both arrows are outward face normals, including the one at the entrance. The segment arises from intersecting the solid with a complete line through the receiver."
+    },
+    {
+      "id": "forward_face_partition",
+      "act_number": 3,
+      "latex_parts": [
+        "A(u)",
+        "=",
+        "\\sum_{N_i\\cdot u>0}",
+        "N_i\\cdot u"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "We now measure the whole shadow, counting each region once.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Keep only the faces where the rays leave the solid.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Their projected triangles fit together to fill the shadow.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Each ordinary interior point of the shadow determines a unique parallel chord, and convexity gives that chord exactly one forward endpoint. A forward endpoint in a face interior belongs to a face with positive scalar product, whose projected area equals that positive value. Projected edges, vertices and faces parallel to the rays occupy zero planar area, so possible ambiguities there leave the sum unchanged. The backward endpoints give another complete covering with the same area.",
+      "common_misreading": "The partition is exact as an area calculation. Shared projected boundaries can belong to several faces, and the entrance triangles can have different interior seams from the exit triangles."
+    },
+    {
+      "id": "area_vector_balance",
+      "act_number": 4,
+      "latex_parts": [
+        "\\sum_{i=1}^{4}N_i",
+        "=",
+        "(0,0,2)",
+        "+",
+        "(0,0,-2)",
+        "=",
+        "\\mathbf{0}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Place translated copies of all four area arrows tip to tail.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The coral and gold arrows leave two upward units.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The blue and olive arrows leave two downward units.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The four arrows together return exactly to their starting point.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The vectors (H,0,1) and (−H,0,1) have cancelling horizontal components and add to (0,0,2). The remaining vectors (0,H,−1) and (0,−H,−1) add to (0,0,−2). These two resultants cancel exactly, establishing the zero sum directly from the four source vectors.",
+      "common_misreading": "The individual arrows have positive lengths and the individual faces have positive areas. The cancellation concerns directed vectors whose components can have opposite signs."
+    },
+    {
+      "id": "signed_totals_balance",
+      "act_number": 4,
+      "latex_parts": [
+        "\\sum_{N_i\\cdot u>0}N_i\\cdot u",
+        "=",
+        "-\\sum_{N_i\\cdot u<0}N_i\\cdot u"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The forward components add up to one complete shadow.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The backward components have exactly the same total magnitude.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Taking the scalar product of the vector sum with any direction u gives a signed sum of zero, since scalar products distribute over addition. Separate its positive and negative terms and move the negative sum across the equality. The zero terms contribute nothing, and the preceding chord argument identifies the positive total with A(u).",
+      "common_misreading": "Equal totals do not require matching individual faces in pairs of equal projected area. The entrance and exit coverings can divide their common outline in different ways."
+    },
+    {
+      "id": "half_absolute_sum",
+      "act_number": 4,
+      "latex_parts": [
+        "A(u)",
+        "=",
+        "\\frac{1}{2}",
+        "\\sum_{i=1}^{4}",
+        "|N_i\\cdot u|"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The outline encloses one shadow area.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Every ordinary shadow point was counted at both ends of its ray.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Include all four faces, regardless of which way they point.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Each contribution is the ordinary area of one projected face.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The absolute sum combines the exit areas with the magnitudes of the entrance contributions. Each collection covers the entire shadow in area, so the absolute sum equals twice A(u). Place this formula in world space on the floor, dim the surrounding terms and zoom into the half only after the two complete coverings have been assembled. Restore the whole expression before substituting the face coordinates.",
+      "common_misreading": "This half compensates for two coverings of one shadow. The earlier half converted a parallelogram area into a triangle area and has already been incorporated into each face vector."
+    },
+    {
+      "id": "paired_face_contributions",
+      "act_number": 4,
+      "latex_parts": [
+        "A(u)",
+        "=",
+        "\\frac{1}{2}",
+        "\\bigl(",
+        "|Hu_x+u_z|",
+        "+",
+        "|Hu_x-u_z|",
+        "+",
+        "|Hu_y-u_z|",
+        "+",
+        "|Hu_y+u_z|",
+        "\\bigr)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "Keep the correction for counting both ends of every ray.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The coral face combines its horizontal and upward components.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The gold face reverses the horizontal part of that measurement.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The blue face combines the other horizontal direction with a downward step.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 10,
+          "plain_words": "The olive face supplies the other measurement in this pair.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Substituting the four face vectors into N_i·u gives Hu_x+u_z, −Hu_x+u_z, Hu_y−u_z and −Hu_y−u_z in the established face order. Inside absolute values the gold and olive expressions may each be multiplied by minus one, giving the displayed forms. Preserve the face colors through these sign reversals and group the first two terms separately from the last two. The outside factor of one half applies to their entire sum.",
+      "common_misreading": "The gold and olive expressions have been sign-reversed inside absolute values. Their underlying signed components retain their original orientations, and swapping a complete sign never changes a magnitude."
+    },
+    {
+      "id": "absolute_pair_identity",
+      "act_number": 4,
+      "latex_parts": [
+        "|a+b|",
+        "+",
+        "|a-b|",
+        "=",
+        "2",
+        "\\max(|a|,|b|)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "One distance reaches one endpoint of the marked interval.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The other distance reaches the opposite endpoint.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Together the distances give twice the larger magnitude.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The longer of the two measurements determines the entire sum.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Here a and b are arbitrary real numbers local to a number-line schematic, distinct from the earlier edge vectors. Place a point at |a| and endpoints at −|b| and |b|, whose two distances are |a+b| and |a−b| in some order. Inside the interval the distances sum to its width 2|b|, while beyond its right endpoint they sum to (|a|+|b|)+(|a|−|b|)=2|a|. The two answers agree at equality, proving the identity for every choice of signs and magnitudes.",
+      "common_misreading": "The absolute values prevent ordinary cancellation across the two terms. The larger magnitude determines their combined value even if one original number is negative or one distance vanishes."
+    },
+    {
+      "id": "two_maxima",
+      "act_number": 4,
+      "latex_parts": [
+        "A(u)",
+        "=",
+        "\\max(H|u_x|,|u_z|)",
+        "+",
+        "\\max(H|u_y|,|u_z|)."
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "These two comparisons now measure the entire shadow.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The first pair keeps the larger horizontal or vertical contribution.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The second pair makes the same comparison along the other axis.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Apply the absolute-pair identity first with a=Hu_x and b=u_z, then with a=Hu_y and b=u_z. Each pair gives twice its larger magnitude, cancelling the outer half in the four-face formula. Since H is positive, |Hu_x|=H|u_x| and similarly for y. The displayed result preserves the supplied source formula and exposes the same vertical magnitude in both comparisons.",
+      "common_misreading": "Each maximum represents a combined contribution from two faces after the overall division by two. It does not identify whichever single face happens to cast the larger shadow."
+    },
+    {
+      "id": "scaled_maximum_u",
+      "act_number": 4,
+      "latex_parts": [
+        "U",
+        "=",
+        "\\max(",
+        "|u_x|",
+        ",",
+        "|u_z|/H",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Call the first measurement after scaling down by the height U.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Keep whichever of the two lengths is larger.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "One candidate is the first horizontal step of our unit arrow.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The other is its vertical step divided by the tetrahedron's height.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Factor the positive common scale H out of the first maximum. The identity max(H|u_x|,|u_z|)=H max(|u_x|,|u_z|/H) gives the source definition of U. Its value is nonnegative and at least as large as each of its two arguments.",
+      "common_misreading": "Uppercase U names a nonnegative number obtained from a comparison. Lowercase u remains the freely chosen three-dimensional unit direction."
+    },
+    {
+      "id": "scaled_maximum_v",
+      "act_number": 4,
+      "latex_parts": [
+        "V",
+        "=",
+        "\\max(",
+        "|u_y|",
+        ",",
+        "|u_z|/H",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Call the second scaled measurement V.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "This comparison uses the other horizontal step.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Exactly the same vertical length appears in both comparisons.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Factor H out of the second maximum in the same manner, obtaining the source definition of V. The nonnegative number V is at least |u_y| and at least |u_z|/H. Align the two definitions visually so the identical final arguments can be illuminated together.",
+      "common_misreading": "One vertical quantity appears in both definitions. Even when a horizontal candidate wins a comparison, the chosen length still has to accommodate that vertical quantity."
+    },
+    {
+      "id": "scaled_area",
+      "act_number": 4,
+      "latex_parts": [
+        "A(u)",
+        "=",
+        "H",
+        "(",
+        "U",
+        "+",
+        "V",
+        ")"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "We still have the exact area for any direction.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Restore the common height factor removed from both comparisons.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The first length remembers the coral and gold faces.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The second remembers the blue and olive faces.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The first maximum equals HU and the second equals HV, so their sum is H(U+V). The original attainable triangle had area H, making the remaining task especially simple to state. It is enough to prove that these two nonnegative lengths always add to at least one.",
+      "common_misreading": "Factoring out H changes the scale of the two comparison quantities while preserving the area exactly. The inequality still needs to be established."
+    },
+    {
+      "id": "unit_component_square",
+      "act_number": 5,
+      "latex_parts": [
+        "|u_x|^2",
+        "+",
+        "|u_y|^2",
+        "+",
+        "|u_z|^2",
+        "=",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Square the first horizontal step of the direction arrow.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The two horizontal squares give the squared horizontal diagonal.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Add the vertical square to recover the full squared length.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Every direction arrow was chosen to have length one.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Apply Pythagoras first to the two horizontal components and then to their diagonal and the vertical component. The result is the squared length of u, which equals one by construction. This is the stage where the normalization of the projection direction supplies the numerical target for the lower bound.",
+      "common_misreading": "The components themselves can be positive, negative or zero. Their squares add to one for every unit direction, even when the arrow is nearly vertical or lies exactly along an axis."
+    },
+    {
+      "id": "combined_length_square",
+      "act_number": 5,
+      "latex_parts": [
+        "(U+V)^2",
+        "=",
+        "U^2",
+        "+",
+        "2UV",
+        "+",
+        "V^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Area schematic: build a square from the two lengths joined together.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "One corner is a square built from the first length.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The two remaining rectangles may hold the missing vertical square.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The opposite corner is a square built from the second length.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Lay U and V consecutively along each side of a square of side U+V, dividing the square into two smaller squares and two congruent rectangles. Their areas are U², V² and UV twice, giving the displayed identity. This is a schematic of the algebra, separate from the actual projected tetrahedron. Stage the decisive floor zoom on part 4 at approximately second 144, using a gold emphasis glow and preserving the established colors of the underlying letters.",
+      "common_misreading": "The square represents the square of a scaled measurement. Its area has no direct claim to be the physical shadow area. The two rectangles must both be retained when squaring a sum."
+    },
+    {
+      "id": "horizontal_square_bounds",
+      "act_number": 5,
+      "latex_parts": [
+        "U^2",
+        "\\ge",
+        "|u_x|^2",
+        ",\\qquad",
+        "V^2",
+        "\\ge",
+        "|u_y|^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The first square is large enough for the first horizontal step.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Its guaranteed inner square accounts for the first horizontal component.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The second square makes room for the other horizontal step.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Both horizontal components are now covered.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The definition of U guarantees U≥|u_x|, and the definition of V guarantees V≥|u_y|. Squaring preserves each inequality because all four quantities are nonnegative. Place the guaranteed horizontal squares inside the corresponding larger squares and keep any excess visible. The vertical component is still missing from this comparison.",
+      "common_misreading": "Neither maximum is required to equal its horizontal argument. The guaranteed inner squares may be strictly smaller than the squares that contain them."
+    },
+    {
+      "id": "shared_vertical_bounds",
+      "act_number": 5,
+      "latex_parts": [
+        "U",
+        "\\ge",
+        "|u_z|/H",
+        ",\\qquad",
+        "V",
+        "\\ge",
+        "|u_z|/H"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The first length must also accommodate a vertical contribution.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Take the vertical step and divide by the original height.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The second length obeys exactly the same requirement.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The same guaranteed length fits along both sides of either rectangle.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Each defining maximum is at least its second argument, which is the same nonnegative quantity |u_z|/H in both cases. A rectangle with sides U and V therefore contains a square with that shared side length. Make the repeated length visibly identical in the two rectangles while the camera remains close to the mixed term.",
+      "common_misreading": "The vertical quantity provides a guaranteed lower bound even when it loses both maximum comparisons. It does not have to equal either chosen length."
+    },
+    {
+      "id": "single_rectangle_bound",
+      "act_number": 5,
+      "latex_parts": [
+        "UV",
+        "\\ge",
+        "\\frac{|u_z|}{H}",
+        "\\cdot",
+        "\\frac{|u_z|}{H}",
+        "=",
+        "\\frac{|u_z|^2}{H^2}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "One rectangle has the two chosen lengths as its sides.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The first side contains the guaranteed vertical length.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The second side contains another copy of that length.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Their product guarantees this much area inside each rectangle.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "From U≥|u_z|/H and V≥|u_z|/H, multiply the two bounds using nonnegativity to obtain UV≥|u_z|²/H². Equivalently, construct the guaranteed square inside a U-by-V rectangle. The second congruent rectangle admits the same construction, with the side directions exchanged.",
+      "common_misreading": "Multiplication of these lower bounds is justified because the quantities are nonnegative. It would require additional care for unrestricted signed quantities."
+    },
+    {
+      "id": "height_square_recall",
+      "act_number": 5,
+      "latex_parts": [
+        "H^2",
+        "=",
+        "(\\sqrt2)^2",
+        "=",
+        "2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Recall the height separating the tetrahedron's two horizontal edges.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Square that same physical height.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Its square is exactly two, matching our two rectangles.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The tetrahedron was defined with H=√2, the height that made its connecting edges have length two. Squaring gives H²=2 exactly. Restore the original height marker at this moment so the cancellation in the next expression has a recognizable geometric origin.",
+      "common_misreading": "The two comes from the actual height squared. Its equality with the number of mixed rectangles is the precise numerical relationship this proof needs."
+    },
+    {
+      "id": "mixed_term_vertical_guarantee",
+      "act_number": 5,
+      "latex_parts": [
+        "2UV",
+        "\\ge",
+        "\\frac{2|u_z|^2}{H^2}",
+        "=",
+        "|u_z|^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Together, these rectangles always cover the missing vertical square.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Each rectangle contributes at least one of the two guaranteed squares.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Their guaranteed areas add to the vertical component squared.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Doubling the preceding rectangle bound gives 2UV≥2|u_z|²/H². The established identity H²=2 turns the right-hand side into |u_z|² exactly. Continue the existing close view of the mixed term from the expansion, letting the guaranteed squares fill while the unused portions of both rectangles remain visible. Pull back to the whole expansion once the third component has been recovered.",
+      "common_misreading": "The guaranteed portion equals the vertical square exactly. The entire mixed term may be larger, so the inequality must remain visible and any excess must remain unfilled."
+    },
+    {
+      "id": "complete_square_bound",
+      "act_number": 5,
+      "latex_parts": [
+        "(U+V)^2",
+        "\\ge",
+        "|u_x|^2",
+        "+",
+        "|u_y|^2",
+        "+",
+        "2|u_z|^2/H^2",
+        "=",
+        "1."
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Reassemble the entire square built from our two lengths.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The first corner guarantees the first horizontal square.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The second corner guarantees the other horizontal square.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The two rectangles supply at least the entire vertical square.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "Those three guaranteed squares account for a whole unit direction.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Reorder the expanded square as U²+V²+2UV and apply the three separately justified lower bounds. The vertical contribution 2|u_z|²/H² equals |u_z|² because H²=2. The resulting sum of the three component squares equals one by the unit-length condition, giving the source inequality exactly. No special direction has been selected anywhere in this comparison.",
+      "common_misreading": "The final equality applies to the guaranteed component sum. The square on the left can exceed one, which is why the first relation is an inequality."
+    },
+    {
+      "id": "nonnegative_square_root",
+      "act_number": 5,
+      "latex_parts": [
+        "U+V",
+        "\\ge",
+        "0",
+        ",\\qquad",
+        "(U+V)^2",
+        "\\ge",
+        "1",
+        "\\quad\\Longrightarrow\\quad",
+        "U+V",
+        "\\ge",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Both measurements are lengths, so their sum cannot be negative.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The square of their combined length reaches at least one.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The combined length must therefore reach at least one.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 10,
+          "plain_words": "Neither measurement can shrink enough to evade this shared limit.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The definitions of U and V are maxima of nonnegative quantities, giving U+V≥0. On the nonnegative numbers, taking a square root preserves order. Consequently the previous bound on the squared sum gives U+V≥1.",
+      "common_misreading": "A number with square at least one could also be at most minus one. The nonnegative length interpretation rules out that alternative here."
+    },
+    {
+      "id": "universal_shadow_bound",
+      "act_number": 5,
+      "latex_parts": [
+        "A(u)",
+        "=",
+        "H",
+        "(U+V)",
+        "\\ge",
+        "H"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This is the actual shadow area in any chosen direction.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Restore the tetrahedron's positive height factor.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The two scaled measurements always add to at least one.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "Every direction gives at least the square root of two square units.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Substitute U+V≥1 into the exact identity A(u)=H(U+V). Multiplication by the positive number H preserves the inequality, proving the source conclusion A(u)=H(U+V)≥H. Because the input direction was an arbitrary unit vector, this rules out every smaller orthogonal shadow of the given tetrahedron.",
+      "common_misreading": "The proof covers all unit directions simultaneously, including directions with exactly zero components and directions where a face becomes parallel to the rays. The bound still needs an equality example to establish the minimum."
+    },
+    {
+      "id": "equality_direction",
+      "act_number": 6,
+      "latex_parts": [
+        "u",
+        "=",
+        "(1,0,0)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Return to the projection arrow from our first experiment.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The rays run exactly along the lower edge again.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The universal argument is complete, so a particular direction may now be selected to test attainability. Choose the exact direction from the source proof, with first horizontal component one and both remaining components zero. Restore the original projection geometry, preserving the same face colors and physical scale.",
+      "common_misreading": "This direction is a witness that the bound is attainable. The proof requires only one such direction and does not establish that this is the only one."
+    },
+    {
+      "id": "equality_maxima",
+      "act_number": 6,
+      "latex_parts": [
+        "U",
+        "=",
+        "\\max(1,0)",
+        "=",
+        "1",
+        ",\\qquad",
+        "V",
+        "=",
+        "\\max(0,0)",
+        "=",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The first comparison retains the full horizontal step.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "There is no competing vertical contribution in this direction.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The first measurement is exactly one.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The other comparison has no remaining horizontal or vertical step.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 10,
+          "plain_words": "The second measurement vanishes exactly.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Substitute |u_x|=1, |u_y|=0 and |u_z|=0 into the source definitions of U and V. Since H is positive, the shared vertical contribution is zero. The two maximum comparisons give U=1 and V=0, producing equality in every lower-bound step.",
+      "common_misreading": "The second comparison vanishes because both its arguments are exactly zero. The corresponding faces remain part of the tetrahedron, although their projected areas vanish in this alignment."
+    },
+    {
+      "id": "equality_area_prediction",
+      "act_number": 6,
+      "latex_parts": [
+        "A(u)",
+        "=",
+        "H",
+        "(",
+        "1",
+        "+",
+        "0",
+        ")",
+        "=",
+        "H"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The general formula now predicts our original triangle's area.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The first pair supplies the full scaled measurement.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The other pair contributes exactly zero area.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 9,
+          "plain_words": "The predicted shadow area reaches the universal lower bound.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Use the exact area identity with the calculated U=1 and V=0. Their sum is one, giving A(u)=H with equality in the universal inequality. In the face picture the coral and gold projected triangles coincide, while the blue and olive faces project to segments.",
+      "common_misreading": "Two coincident nondegenerate face shadows still enclose one triangular area. The earlier correction for double counting is already built into this expression."
+    },
+    {
+      "id": "equality_triangle_recheck",
+      "act_number": 6,
+      "latex_parts": [
+        "\\frac{1}{2}",
+        "\\cdot 2",
+        "\\cdot H",
+        "=",
+        "H"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Measure the triangular region directly one final time.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Its base is still the complete two-unit upper edge.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Its perpendicular height is the original separation between the edges.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The measured triangle agrees exactly with the proof.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "With the rays fixed along the x-axis, the two bottom corners share one landing point and the upper edge remains perpendicular to the projection direction. Its full length survives, and its midpoint lies directly H units above the collapsed point in the receiving plane. The independent base-times-height calculation recovers the same area as the general formula.",
+      "common_misreading": "Moving the observing camera into alignment makes the geometry easier to read. The equality follows from distances on the receiving plane and remains true throughout the camera movement."
+    },
+    {
+      "id": "minimum",
+      "act_number": 6,
+      "latex_parts": [
+        "A_{\\min}(K)",
+        "=",
+        "H"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "This is the smallest orthogonal shadow area of our tetrahedron.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The smallest shadow has area exactly the square root of two.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Every unit direction gives A(u)≥H, and the direction u=(1,0,0) gives A(u)=H. Together these establish the supplied conclusion of Lemma 2.1 in Section 2 of OpenAI's September 27, 2026 preprint “Finite angular cylinder covers below the half-area bound,” at openai/math revision 0364b3e06d1c3b91010358658966a9ae79491f15. Retain the source conclusion as its own uninterrupted display, recalling that H=√2. The final image may evoke an orthographic technical drawing because its parallel projection lines meet the drawing plane perpendicularly.",
+      "common_misreading": "This proves the minimum for orthogonal projections of this edge-two tetrahedron. It leaves open the classification of other equality directions and makes no assertion about perspective shadows, other solids or cylinder coverings."
+    }
+  ],
+  "color_identity": {
+    "K": "structure",
+    "H": "structure",
+    "H^2": "structure",
+    "\\sqrt2": "structure",
+    "x": "structure",
+    "y": "structure",
+    "z": "structure",
+    "t": "structure",
+    "C": "structure",
+    "p": "structure",
+    "q": "structure",
+    "d": "structure",
+    "s": "structure",
+    "u": "light",
+    "u_x": "light",
+    "u_y": "light",
+    "u_z": "light",
+    "|u_x|": "light",
+    "|u_y|": "light",
+    "|u_z|": "light",
+    "|u_x|^2": "light",
+    "|u_y|^2": "light",
+    "|u_z|^2": "light",
+    "\\lVert u\\rVert": "light",
+    "P_u": "light",
+    "P_u(p)": "light",
+    "S": "matter",
+    "N": "matter",
+    "N_i": "matter",
+    "N_x": "matter",
+    "N_y": "matter",
+    "N_z": "matter",
+    "\\widehat{n}": "structure",
+    "N_{\\mathrm{in}}": "matter",
+    "N_{\\mathrm{out}}": "matter",
+    "N_{x+}": "matter",
+    "N_{x-}": "interaction",
+    "N_{y+}": "light",
+    "N_{y-}": "structure",
+    "(H,0,1)": "matter",
+    "(-H,0,1)": "interaction",
+    "(0,H,-1)": "light",
+    "(0,-H,-1)": "structure",
+    "(\\pm H,0,1)": "matter",
+    "(0,\\pm H,-1)": "light",
+    "(0,0,2)": "interaction",
+    "(0,0,-2)": "structure",
+    "\\mathbf{0}": "structure",
+    "a": "matter",
+    "b": "matter",
+    "a'": "matter",
+    "b'": "matter",
+    "a\\times b": "matter",
+    "a'\\times b'": "matter",
+    "a\\cdot u": "interaction",
+    "b\\cdot u": "interaction",
+    "N\\cdot u": "interaction",
+    "|N\\cdot u|": "interaction",
+    "N_i\\cdot u": "interaction",
+    "|N_i\\cdot u|": "interaction",
+    "A_{\\mathrm{face}}(u)": "interaction",
+    "A(u)": "interaction",
+    "A((1,0,0))": "interaction",
+    "A_{\\min}(K)": "interaction",
+    "|Hu_x+u_z|": "matter",
+    "|Hu_x-u_z|": "interaction",
+    "|Hu_y-u_z|": "light",
+    "|Hu_y+u_z|": "structure",
+    "\\max": "interaction",
+    "\\max(H|u_x|,|u_z|)": "matter",
+    "\\max(H|u_y|,|u_z|)": "light",
+    "U": "matter",
+    "V": "light",
+    "U^2": "matter",
+    "V^2": "light",
+    "UV": "interaction",
+    "2UV": "interaction",
+    "U+V": "structure",
+    "(U+V)^2": "structure",
+    "|u_z|/H": "interaction",
+    "\\frac{|u_z|}{H}": "interaction",
+    "\\frac{|u_z|^2}{H^2}": "interaction",
+    "\\frac{2|u_z|^2}{H^2}": "interaction",
+    "2|u_z|^2/H^2": "interaction",
+    "\\frac{1}{2}": "interaction"
+  },
+  "numbers": [
+    {
+      "id": "coordinate_zero",
+      "value": "0",
+      "exact_expression": "0",
+      "why": "Zero fixes the lower edge's height, records absent coordinate components and distinguishes exact collapse from a small positive projected area. A zero scalar product gives a genuinely edge-on face. At equality both u_y and u_z vanish, making the second maximum exactly zero."
+    },
+    {
+      "id": "coordinate_unit",
+      "value": "1",
+      "exact_expression": "2/2",
+      "why": "One is the half-length of every edge of length two and the magnitude of each nonzero horizontal endpoint coordinate. It also sets the normalization of the direction arrow, making its three squared components sum to one. This exact unit reference is the target of the lower-bound argument."
+    },
+    {
+      "id": "negative_coordinate_unit",
+      "value": "-1",
+      "exact_expression": "-2/2",
+      "why": "The negative endpoint coordinates identify the opposite sides of the two horizontal edges. The negative vertical coefficients of the y-family area vectors give both of those faces downward outward components. Keep the signs visible until absolute values explicitly remove orientation."
+    },
+    {
+      "id": "edge_length",
+      "value": "2",
+      "exact_expression": "1-(-1)",
+      "why": "The horizontal edges each span two units, and the chosen height makes every connecting edge have this same length. This fixes the scale of the tetrahedron, the base of the candidate shadow and the equilateral face calculation. The final area claim depends on this exact scale."
+    },
+    {
+      "id": "height_and_minimum",
+      "value": "√2",
+      "exact_expression": "\\sqrt2",
+      "why": "The supplied height is exactly the square root of two. It fixes the coordinate placement, makes all six edges equal and later supplies the identity H²=2. The attained minimum has the same numerical value in square units. Retain the radical throughout because the proof requires its exact square."
+    },
+    {
+      "id": "height_squared",
+      "value": "2",
+      "exact_expression": "H^2=(\\sqrt2)^2",
+      "why": "The two guaranteed mixed rectangles contribute a factor of two, while their shared inner squares have denominator H². The exact equality H²=2 makes the combined guarantee equal the required vertical component squared. This is the decisive numerical fact in the proof."
+    },
+    {
+      "id": "connecting_edge_squared",
+      "value": "4",
+      "exact_expression": "1^2+1^2+H^2=2^2",
+      "why": "The four connecting edges have squared length four. Show the three perpendicular displacements that produce this calculation, then recover the actual length two by taking the square root."
+    },
+    {
+      "id": "face_altitude",
+      "value": "√3",
+      "exact_expression": "\\sqrt{2^2-1^2}",
+      "why": "The perpendicular altitude of a triangular face follows from a right triangle with hypotenuse two and half-base one. This length differs from the tetrahedron's vertical separation H, so the two physical segments must remain distinguishable."
+    },
+    {
+      "id": "equilateral_face_area",
+      "value": "√3",
+      "exact_expression": "\\frac{1}{2}\\cdot2\\cdot\\sqrt{2^2-1^2}",
+      "why": "Every triangular face has this exact area in square units. It supplies the required numerical length of an outward face area vector. The coincidence between the face area and its altitude is specific to the two-unit base."
+    },
+    {
+      "id": "area_vector_norm",
+      "value": "√3",
+      "exact_expression": "\\sqrt{H^2+1}",
+      "why": "All four supporting-plane coefficient vectors have this norm. Its equality with the face area verifies that no normalization or further multiplication is missing when the displayed coefficient vectors are used directly as area vectors."
+    },
+    {
+      "id": "triangle_half",
+      "value": "1/2",
+      "exact_expression": "\\frac{1}{2}",
+      "why": "A parallelogram is divided by a diagonal into two equal triangles. This factor enters both the elementary triangle-area calculation and the construction N=(a×b)/2. Use an exact fraction so its geometric origin remains apparent."
+    },
+    {
+      "id": "covering_half",
+      "value": "1/2",
+      "exact_expression": "\\frac{1}{2}",
+      "why": "The entrance faces and exit faces each cover the shadow once in area. Summing all four projected face areas therefore doubles the desired result. This second appearance of one half has a different justification from the triangular area factor."
+    },
+    {
+      "id": "face_count",
+      "value": "4",
+      "exact_expression": "2+2",
+      "why": "The tetrahedron has four faces, represented by the two independent pairs of signed supporting-plane equations. The absolute-area sum runs over these four faces exactly once. Their vector contributions combine into two opposite vertical resultants."
+    },
+    {
+      "id": "edge_count",
+      "value": "6",
+      "exact_expression": "\\binom{4}{2}",
+      "why": "The four vertices determine six edges, consisting of two horizontal edges and four connecting edges. Their equal lengths justify treating every face as an equilateral triangle of side two."
+    },
+    {
+      "id": "opposite_vertical_resultants",
+      "value": "2 and −2",
+      "exact_expression": "1+1=2,\\qquad -1-1=-2",
+      "why": "After the opposite horizontal components cancel, the two x-family arrows leave a vertical component two and the two y-family arrows leave minus two. Together they give exactly the zero vector. Animate the computed vector sums without independently choosing arrow lengths."
+    },
+    {
+      "id": "center_height",
+      "value": "√2/2",
+      "exact_expression": "H/2",
+      "why": "The centroid C=(0,0,H/2) is the average of the four supplied vertices. It provides a convenient origin for the receiving-plane offset and the illustrative chord. This is a construction quantity that can remain implicit in the visible film."
+    },
+    {
+      "id": "receiver_clearance",
+      "value": "√(3/2)",
+      "exact_expression": "\\sqrt{1+(H/2)^2}",
+      "why": "Every vertex lies this distance from C. Choosing d above this value places the perpendicular receiving plane beyond all four vertices in every unit direction. A construction choice d=3 also leaves room for the coral face's completed parallelogram, whose extra corner is √(11/2) units from C. The receiver offset need not appear as a numerical label."
+    },
+    {
+      "id": "oblique_direction_normalizer",
+      "value": "3",
+      "exact_expression": "\\sqrt{2^2+2^2+1^2}",
+      "why": "The vector (2,2,1) has length three, so the illustrative direction (2,2,1)/3 has exact components 2/3, 2/3 and 1/3. These fractions provide two distinct entrance faces and two distinct exit faces while keeping the projected triangles nondegenerate."
+    },
+    {
+      "id": "oblique_face_components",
+      "value": "((2√2+1)/3, (1−2√2)/3, (2√2−1)/3, −(2√2+1)/3)",
+      "exact_expression": "\\left(\\frac{2H+1}{3},\\frac{1-2H}{3},\\frac{2H-1}{3},-\\frac{2H+1}{3}\\right)",
+      "why": "These signed scalar products are ordered coral, gold, blue and olive. Their signs identify the coral and blue faces as exits and the gold and olive faces as entrances. They provide exact checks for projected face areas and chord orientations. The numerical tuple can remain behind the demonstration."
+    },
+    {
+      "id": "oblique_center_chord",
+      "value": "±3√2/[2(2√2+1)]",
+      "exact_expression": "\\pm\\frac{3H}{2(2H+1)}",
+      "why": "For the line C+su in the illustrative oblique direction, each supporting plane has slack H/2 at C. Dividing this slack by the appropriate signed scalar products gives the tight entry and exit parameters. The endpoints lie on the olive and coral faces respectively and project to the same point. Compute the highlighted segment from the inequalities even when these parameters remain off screen."
+    },
+    {
+      "id": "edge_on_test_family",
+      "value": "√3|s|",
+      "exact_expression": "\\left|N\\cdot\\left(\\sqrt{1-s^2}\\,w+s\\widehat n\\right)\\right|=\\sqrt3|s|",
+      "why": "With the coral face's unit tangent w=(1,0,−H)/√3 and unit outward normal n=(H,0,1)/√3, this is the exact area at every point of the edge-on demonstration for −1≤s≤1. At s=0 the projected area is exactly zero. If a small positive checkpoint is held, choosing |s|=1/8 gives the exact area √3/8 square units, which should be stated while the thin triangle remains visible."
+    },
+    {
+      "id": "absolute_pair_multiplier",
+      "value": "2",
+      "exact_expression": "|a+b|+|a-b|=2\\max(|a|,|b|)",
+      "why": "The sum of the distances on the number-line schematic is either the full interval width or twice the external point's distance from zero. The factor two cancels the earlier correction for double covering when applied to each complementary face pair."
+    },
+    {
+      "id": "mixed_rectangle_count",
+      "value": "2",
+      "exact_expression": "UV+VU=2UV",
+      "why": "Expanding the square of the combined length produces two separate congruent rectangles. Both contain the guaranteed square of side |u_z|/H. Together they provide the exact factor needed to recover the missing vertical squared component."
+    },
+    {
+      "id": "equality_values",
+      "value": "U=1, V=0",
+      "exact_expression": "U=\\max(1,0)=1,\\qquad V=\\max(0,0)=0",
+      "why": "Projection along (1,0,0) has a first horizontal component of one and vanishing other components. The scaled measurements sum to exactly one, the algebraic prediction becomes H, and the directly measured triangular shadow attains it. This supplies the required equality example without asserting uniqueness."
+    },
+    {
+      "id": "exactness_convention",
+      "value": "No rounded mathematical constants are required.",
+      "exact_expression": "H=\\sqrt2,\\qquad S=\\sqrt3,\\qquad A_{\\min}(K)=H",
+      "why": "All proof quantities admit exact integer, fractional or radical expressions. Compute them from the same vertex, direction, area-vector and projection functions used by the geometry. If an intermediate moving measurement needs decimal digits for readability, calculate it from the current geometric state, mark it as approximate and preserve enough digits to distinguish every highlighted positive area from zero."
+    }
+  ]
+}

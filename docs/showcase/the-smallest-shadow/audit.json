@@ -1,0 +1,47 @@
+{
+  "mathematics": 0.97,
+  "pedagogy": 0.73,
+  "visual_design": 0.84,
+  "implementation": 0.88,
+  "verified": true,
+  "defects": [
+    "The storyboard compresses the unfamiliar vector and projection arguments into reading intervals too short for the intended audience. Beats 19–24 and 27–32 require substantially more explanatory time.",
+    "The scene introduces the face-area-vector formula before establishing its two geometric ingredients and gives the signed-total equation less than one second before removing it. These choices weaken two essential connections in the proof."
+  ],
+  "feedback": "The mathematics is faithful to the supplied lemma. Independent calculations recover six edges of length two, four outward area vectors of norm √3 summing to zero, and agreement between projected triangle areas and the two-maxima formula for the illustrative directions. The universal argument correctly uses both shared vertical bounds, H²=2 and nonnegativity. The equality example gives U=1, V=0 and area √2.\n\nThe spatial construction is effective. frames/t0006.50s.png distinguishes the two horizontal edges and their green separation. frames/t0014.30s.png shows the solid, parallel blue guides and a distinct receiving plane with four projected vertices. The lower caption is almost invisible at this sampled transition. frames/t0020.80s.png catches the height transfer in progress, with the green segment still displaced from the triangle. frames/t0033.75s.png clearly establishes the equilateral altitude using matching half-base ticks and a right-angle mark. frames/t0043.05s.png shows the rectangular slice, although four overlapping extended face outlines compete with its width markers. frames/t0050.80s.png preserves the four arrow colors, but the rear arrows are considerably foreshortened and their construction guides are faint.\n\nframes/t0067.00s.png makes the triangle's half-parallelogram relationship particularly clear. frames/t0079.00s.png retains a genuinely thin coral triangle and the readable √3/8 measurement. frames/t0089.00s.png connects the olive entrance and coral exit to one receiver point, although the chord and illuminated patches overlap around the exit. frames/t0105.25s.png shows the closed four-arrow loop and opposed resultant arrows beside the projected solid. The signed-sum equation is legible in this still. In scene.py lines 2700–2768 its fade starts only 0.58 seconds into the two-second move and finishes at 0.92 seconds. Retain it through the completed component comparison and provide a settled reading interval.\n\nThe principal repair belongs in storyboard beats 11, 19–24 and 27–32. In scene.py lines 1339–1357 the N=S n̂ card appears before either unit perpendicular grows. Establish the outward unit arrow, extend it to the measured area, then introduce the notation. Lines 1976–1995 allocate 1.18 seconds to both edge-coordinate triples and 0.6 seconds apiece to the thin, zero and reversed thin measurements, including fades. Lines 2185–2196 give the first transverse cross product only 0.7 seconds. Separate the edge construction, subtraction of ray components, and preservation of the perpendicular component into independently readable explanations. Explicitly explain why a cross product involving u is perpendicular to u. Hold the two colored subdivisions with their different seams long enough to compare them. Reallocate or extend the affected beats before implementing the revised timing.\n\nframes/t0115.15s.png preserves the four face identities in a long but readable equation. frames/t0123.40s.png shows the maximum comparison with its left side dimmed and displaced during the pullback. frames/t0141.25s.png isolates U² effectively. frames/t0154.75s.png makes the common vertical lower bound prominent, and frames/t0166.00s.png distinguishes guaranteed filled regions from hatched excess. The latter caption refers to three squares while four filled regions remain visible. Explain explicitly that the two gold squares together represent the vertical contribution. frames/t0183.75s.png and frames/t0194.25s.png return to the original alignment and transfer its height onto the receiver. frames/t0203.00s.png resolves the construction cleanly with a centered triangle, perpendicular altitude, unobstructed minimum formula and plain-English numerical result. Preserve this ending and the consistent mathematical colors. Standardize the visibly changing caption typefaces across acts.",
+  "evidence": [
+    "01_intent.json",
+    "02_knowledge_map.json",
+    "03_curriculum.json",
+    "04_math_dossier.json",
+    "05_shot_list.json",
+    "06_scene_spec.json",
+    "scene.py",
+    "metadata.json",
+    "frames/t0006.50s.png",
+    "frames/t0014.30s.png",
+    "frames/t0020.80s.png",
+    "frames/t0033.75s.png",
+    "frames/t0043.05s.png",
+    "frames/t0050.80s.png",
+    "frames/t0067.00s.png",
+    "frames/t0079.00s.png",
+    "frames/t0089.00s.png",
+    "frames/t0105.25s.png",
+    "frames/t0115.15s.png",
+    "frames/t0123.40s.png",
+    "frames/t0141.25s.png",
+    "frames/t0154.75s.png",
+    "frames/t0166.00s.png",
+    "frames/t0183.75s.png",
+    "frames/t0194.25s.png",
+    "frames/t0203.00s.png"
+  ],
+  "limitations": [
+    "Verification covers the supplied source, planning artifacts, metadata and 18 rendered stills. Continuous motion, transient occlusions and playback smoothness cannot be established from these samples.",
+    "The exact edge-on collapse, completed entrance and exit subdivisions, central 2UV close-up and complete universal inequality are supported by source inspection but lack dedicated rendered stills.",
+    "Metadata reports 210 seconds at 1920×1080 and 60 fps, matching the final scene specification. Timing observations are derived from source scheduling and sampled frames.",
+    "Independent mathematical checks are analytical and numerical, without a formal proof certificate."
+  ],
+  "repair_stage": "storyboard"
+}

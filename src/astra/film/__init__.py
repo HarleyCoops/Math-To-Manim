@@ -1,1 +1,1 @@
-"""Astra film production, ported from the Astra act chain at e503cc4."""
+"""Astra film production, with the Mythos planning and act-coder prompts."""

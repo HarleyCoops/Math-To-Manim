@@ -2,6 +2,12 @@
 
 > Back to the [main README](../README.md) · [Playable Gallery](index.html)
 
+## The Smallest Shadow
+
+[Watch the film · 3 min 30 s](showcase/assets/the-smallest-shadow.mp4) · [1080p60 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/the-smallest-shadow-film-2026-12-27/the-smallest-shadow-1080p60.mp4) · [Chapters and production record](showcase/the-smallest-shadow/)
+
+Follow one ray through a regular tetrahedron. The two faces it crosses project onto the same spot, giving a way to measure the shadow from any direction.
+
 ## What the Zeros Leave Behind
 
 [Watch the film](showcase/assets/what-the-zeros-leave-behind.mp4) · [1080p60 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/what-the-zeros-leave-behind-film-2026-12-27/what-the-zeros-leave-behind-1080p60.mp4) · [Astra production record](showcase/what-the-zeros-leave-behind/)

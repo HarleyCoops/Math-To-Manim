@@ -13,6 +13,7 @@ authors = [{ name = "Christian H. Cooper" }]
 keywords = ["manim", "animation", "mathematics", "astra", "codex", "agents"]
 dependencies = [
   "pydantic>=2,<3",
+  "tomli>=2; python_version < '3.11'",
   "typesafe-sdk==0.7.5",
 ]
 
@@ -23,7 +24,6 @@ astra = [
 ]
 dev = [
   "pytest>=8",
-  "tomli>=2; python_version < '3.11'",
   "numpy>=1.26",
   "httpx>=0.27",
   "fastapi>=0.110",

@@ -15,6 +15,7 @@ class FixtureClient:
         self.planners = []
         self.inspections = []
         self.coded = []
+        self.threads = {}
 
     def call(self, prompt, *, output, cwd, schema, model, images=(), **kw):
         assert model == 'gpt-6.3-astra'
@@ -24,6 +25,7 @@ class FixtureClient:
                               verified=True, defects=[], feedback='fixture', limitations=[],
                               evidence=kw['evidence_paths'], repair_stage='scene')
         if schema is Inspection:
+            assert 'MATH DOSSIER' in prompt and 'Respond with exactly one fenced' not in prompt
             assert len(images) == 6 and all(p.exists() for p in images)
             self.inspections.append(cwd.name)
             reject = cwd.name == 'act_01' and self.inspections.count(cwd.name) == 1
@@ -32,9 +34,21 @@ class FixtureClient:
         if cwd.name.startswith('act_'):
             self.coded.append(cwd.name)
             assert (cwd/'dossier/04_math_dossier.json').exists()
-            return Reply(content=f'from astra_kit import *\ndef {cwd.name}(self):\n'
-                         '    self.add(Cube().move_to(self.S))\n'
-                         '    self.cam(phi=60, theta=-60, run_time=1)\n')
+            source = (f'from mythos_kit import *\ndef {cwd.name}(self):\n'
+                      '    self.add(Cube().move_to(self.S))\n'
+                      '    self.cam(phi=60, theta=-60, run_time=1)\n')
+            agent = kw.get('agent')
+            if agent is None:
+                return Reply(content=source)
+            assert agent.work == cwd
+            if cwd.name in self.threads:
+                assert agent is self.threads[cwd.name]
+                assert 'correct the first act' in prompt
+            else:
+                assert 'call render_draft' in prompt and 'FILES IN YOUR FOLDER' in prompt
+                self.threads[cwd.name] = agent
+            (cwd/f'{cwd.name}.py').write_text(source)
+            return Reply(content='Draft inspected.')
         stage = STAGES[len(self.planners)]
         assert output.name.startswith(stage.stem)
         assert 'CAMERA IS THE NARRATOR' in prompt
