@@ -2,6 +2,12 @@
 
 > Back to the [main README](../README.md) · [Playable Gallery](index.html)
 
+## What the Zeros Leave Behind
+
+[Watch the film](showcase/assets/what-the-zeros-leave-behind.mp4) · [1080p60 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/what-the-zeros-leave-behind-film-2026-12-27/what-the-zeros-leave-behind-1080p60.mp4) · [Astra production record](showcase/what-the-zeros-leave-behind/)
+
+A sequel to [The Rank Is Hidden in the Point Counts](showcase/rank-hidden-in-point-counts/). The earlier film asks how many powers vanish. This one asks what determines the first surviving coefficient in the conductor-389 example.
+
 ## The Sixth Expert
 
 [Watch the film · 3 min 37.2 s](showcase/assets/the-sixth-expert.mp4) · [Production notes and checked scene](showcase/the-sixth-expert/) · [Experiment](https://github.com/HarleyCoops/Substrate/tree/main/08-intellect4-pi5/pi/results/2026-12-25-router-boundaries)

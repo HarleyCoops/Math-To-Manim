@@ -30,6 +30,14 @@
   <a href="docs/SHOWCASE.md"><b>Full Showcase →</b></a>
 </p>
 
+## What the Zeros Leave Behind
+
+[![Astra film showing the three leading powers as a bowl, a disk and a cone](docs/showcase/assets/what-the-zeros-leave-behind.png)](docs/showcase/assets/what-the-zeros-leave-behind.mp4)
+
+**[Watch the film](docs/showcase/assets/what-the-zeros-leave-behind.mp4)** · [1080p60 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/what-the-zeros-leave-behind-film-2026-12-27/what-the-zeros-leave-behind-1080p60.mp4) · [Astra run and Manim source](docs/showcase/what-the-zeros-leave-behind/)
+
+How can two products vanish at the same point and still tell us something different? In [OpenAI’s December 25 preprint](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026), a rank-two elliptic curve and two twists give a quotient that looks like 0/0. Follow the cancellation, then count points modulo three to see what survives.
+
 ## Quickstart
 
 Turn a new [`openai/math`](https://github.com/openai/math) result into a 3D film of up to four minutes. This is the Mythos pipeline on Claude Fable 5.2, the one behind [The Rank Is Hidden in the Point Counts](docs/showcase/rank-hidden-in-point-counts/README.md). Six planning stages turn the paper into a scene spec. One coder per act then writes the Manim code, renders a draft, looks at the frames, and fixes what it sees. Your computer renders the final acts and joins them.
