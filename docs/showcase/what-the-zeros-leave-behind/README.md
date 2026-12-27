@@ -6,7 +6,7 @@ Two products of L-functions vanish at the same point. One pairs a double zero wi
 
 This silent film follows the conductor-389 example in §1.1 of [OpenAI’s December 25, 2026 preprint](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026). It explains one comparison. Independent verification of the paper’s proof is outside the scope of the film.
 
-![Leading powers in Act 3](../assets/what-the-zeros-leave-behind.png)
+[![A bowl, a disk and a cone show how three functions behave near zero, followed by a count of points modulo three](../assets/what-the-zeros-leave-behind.gif)](../assets/what-the-zeros-leave-behind.mp4)
 
 ## Chapters
 
