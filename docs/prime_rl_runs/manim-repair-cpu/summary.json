@@ -1,0 +1,342 @@
+{
+  "adapter_change_l2": 0.3731540698258313,
+  "after": {
+    "digits": "125",
+    "reward": 0.86835,
+    "task_id": "openai_math.repair.f002.tiny_illegible_tex"
+  },
+  "before": {
+    "digits": "125",
+    "reward": 0.86835,
+    "task_id": "openai_math.repair.f002.tiny_illegible_tex"
+  },
+  "group_size": 4,
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "review": "not_reviewed",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "seed": 42,
+  "status": "completed",
+  "steps": 2,
+  "trainable": 230400,
+  "updates": [
+    {
+      "advantages": [
+        -0.9974506497383118,
+        1.057722568511963,
+        -1.0007989406585693,
+        0.9405260682106018
+      ],
+      "loss": -0.009831647388637066,
+      "optimizer_steps": 2,
+      "rewards": [
+        0.825534999370575,
+        0.9544249773025513,
+        0.8253250122070312,
+        0.9470750093460083
+      ],
+      "task_id": "openai_math.repair.f001.tiny_illegible_tex"
+    },
+    {
+      "advantages": [
+        -1.7264394760131836,
+        0.606343150138855,
+        0.4498964548110962,
+        0.6701985001564026
+      ],
+      "loss": -0.004762301687151194,
+      "optimizer_steps": 2,
+      "rewards": [
+        0.876645028591156,
+        0.9789350032806396,
+        0.9720749855041504,
+        0.9817349910736084
+      ],
+      "task_id": "openai_math.repair.f007.tiny_illegible_tex"
+    }
+  ],
+  "readability": {
+    "adapter_pass_probability": 0.5016407129653662,
+    "base_pass_probability": 0.48216317230076355,
+    "combinations": 270,
+    "source_pass_count": 144,
+    "task_id": "openai_math.repair.f002.tiny_illegible_tex"
+  },
+  "runtime": {
+    "sandbox": "bubblewrap",
+    "manim": "0.19.2",
+    "temperature": 1.5,
+    "training_seed": 42
+  },
+  "groups": {
+    "before": [
+      {
+        "task_id": "openai_math.repair.f002.tiny_illegible_tex",
+        "font_size": 12,
+        "formula_scale": 0.5,
+        "source_sha256": "ab36f5b72ccd87a7905f05b51ea8ac837510786d1a61fd1498f1e66271431e71",
+        "reward": 0.86835,
+        "repair_reason": "still_tiny_text",
+        "source_scores": {
+          "format_and_safety": 1.0,
+          "math_and_lean_fidelity": 0.9625,
+          "visual_staging_and_repair": 0.4875
+        },
+        "probe": {
+          "contrast": 0.6331,
+          "duration_seconds": 6.0,
+          "frames_sampled": 3,
+          "margin_safety": 0.9949,
+          "non_blank": 0.85,
+          "rendered": true,
+          "telemetry_score": 0.8587,
+          "temporal_motion": 0.8558
+        }
+      }
+    ],
+    "step-001": [
+      {
+        "task_id": "openai_math.repair.f001.tiny_illegible_tex",
+        "font_size": 14,
+        "formula_scale": 0.1,
+        "source_sha256": "c6bac797ee799e5154558ff8e3eeff62d327a5c0c2cc4dc72944084630eaa62f",
+        "reward": 0.825535,
+        "repair_reason": "still_tiny_text",
+        "source_scores": {
+          "format_and_safety": 1.0,
+          "math_and_lean_fidelity": 0.8625,
+          "visual_staging_and_repair": 0.4
+        },
+        "probe": {
+          "contrast": 0.6306,
+          "duration_seconds": 6.0,
+          "frames_sampled": 3,
+          "margin_safety": 0.995,
+          "non_blank": 0.85,
+          "rendered": true,
+          "telemetry_score": 0.8566,
+          "temporal_motion": 0.8448
+        }
+      },
+      {
+        "task_id": "openai_math.repair.f001.tiny_illegible_tex",
+        "font_size": 32,
+        "formula_scale": 0.4,
+        "source_sha256": "0cab44aced6671e03a8741325ece2b7183389842efc4c8d33c8f5cb142070dfb",
+        "reward": 0.954425,
+        "repair_reason": "readability_restored",
+        "source_scores": {
+          "format_and_safety": 1.0,
+          "math_and_lean_fidelity": 0.8625,
+          "visual_staging_and_repair": 1.0
+        },
+        "probe": {
+          "contrast": 0.6605,
+          "duration_seconds": 6.0,
+          "frames_sampled": 3,
+          "margin_safety": 0.9949,
+          "non_blank": 1.0,
+          "rendered": true,
+          "telemetry_score": 0.9201,
+          "temporal_motion": 0.9285
+        }
+      },
+      {
+        "task_id": "openai_math.repair.f001.tiny_illegible_tex",
+        "font_size": 11,
+        "formula_scale": 0.2,
+        "source_sha256": "20118364f355412c6c4adb7af577bc2a59292a38d1dc3a8ccda071d8492b238e",
+        "reward": 0.825325,
+        "repair_reason": "still_tiny_text",
+        "source_scores": {
+          "format_and_safety": 1.0,
+          "math_and_lean_fidelity": 0.8625,
+          "visual_staging_and_repair": 0.4
+        },
+        "probe": {
+          "contrast": 0.6281,
+          "duration_seconds": 6.0,
+          "frames_sampled": 3,
+          "margin_safety": 0.995,
+          "non_blank": 0.85,
+          "rendered": true,
+          "telemetry_score": 0.855,
+          "temporal_motion": 0.8378
+        }
+      },
+      {
+        "task_id": "openai_math.repair.f001.tiny_illegible_tex",
+        "font_size": 25,
+        "formula_scale": 0.7,
+        "source_sha256": "cfaffad621785246ab3240d6350b99d806e0bf9fa73e661acbc1845f5178fcce",
+        "reward": 0.947075,
+        "repair_reason": "readability_restored",
+        "source_scores": {
+          "format_and_safety": 1.0,
+          "math_and_lean_fidelity": 0.8625,
+          "visual_staging_and_repair": 1.0
+        },
+        "probe": {
+          "contrast": 0.6487,
+          "duration_seconds": 6.0,
+          "frames_sampled": 3,
+          "margin_safety": 0.9949,
+          "non_blank": 0.85,
+          "rendered": true,
+          "telemetry_score": 0.8675,
+          "temporal_motion": 0.8933
+        }
+      }
+    ],
+    "step-002": [
+      {
+        "task_id": "openai_math.repair.f007.tiny_illegible_tex",
+        "font_size": 22,
+        "formula_scale": 0.3,
+        "source_sha256": "aa4d26620ae7487347c33ed1f03c510b6409b81a2173fc0b684031cfa6528f72",
+        "reward": 0.876645,
+        "repair_reason": "still_tiny_text",
+        "source_scores": {
+          "format_and_safety": 1.0,
+          "math_and_lean_fidelity": 0.9625,
+          "visual_staging_and_repair": 0.4875
+        },
+        "probe": {
+          "contrast": 0.6556,
+          "duration_seconds": 6.0,
+          "frames_sampled": 3,
+          "margin_safety": 0.9949,
+          "non_blank": 1.0,
+          "rendered": true,
+          "telemetry_score": 0.9181,
+          "temporal_motion": 0.9214
+        }
+      },
+      {
+        "task_id": "openai_math.repair.f007.tiny_illegible_tex",
+        "font_size": 20,
+        "formula_scale": 0.5,
+        "source_sha256": "dc4b324463c36b1ec63f4c48e0e866e6586b336ee5ab8761a1a622df50243904",
+        "reward": 0.978935,
+        "repair_reason": "readability_restored",
+        "source_scores": {
+          "format_and_safety": 1.0,
+          "math_and_lean_fidelity": 0.9625,
+          "visual_staging_and_repair": 1.0
+        },
+        "probe": {
+          "contrast": 0.6545,
+          "duration_seconds": 6.0,
+          "frames_sampled": 3,
+          "margin_safety": 0.9949,
+          "non_blank": 1.0,
+          "rendered": true,
+          "telemetry_score": 0.9166,
+          "temporal_motion": 0.913
+        }
+      },
+      {
+        "task_id": "openai_math.repair.f007.tiny_illegible_tex",
+        "font_size": 16,
+        "formula_scale": 0.7,
+        "source_sha256": "7ef65bb088d549c0ae96a2a91e7f70ef3e667518597f7f174465c1a97d396ff5",
+        "reward": 0.972075,
+        "repair_reason": "readability_restored",
+        "source_scores": {
+          "format_and_safety": 1.0,
+          "math_and_lean_fidelity": 0.9625,
+          "visual_staging_and_repair": 1.0
+        },
+        "probe": {
+          "contrast": 0.6518,
+          "duration_seconds": 6.0,
+          "frames_sampled": 3,
+          "margin_safety": 0.9947,
+          "non_blank": 0.85,
+          "rendered": true,
+          "telemetry_score": 0.8676,
+          "temporal_motion": 0.8901
+        }
+      },
+      {
+        "task_id": "openai_math.repair.f007.tiny_illegible_tex",
+        "font_size": 30,
+        "formula_scale": 0.7,
+        "source_sha256": "e894821834fd1ec0bdb91cb3b65142ff49df9023eb9a53291ae0d548a1d03dbd",
+        "reward": 0.981735,
+        "repair_reason": "readability_restored",
+        "source_scores": {
+          "format_and_safety": 1.0,
+          "math_and_lean_fidelity": 0.9625,
+          "visual_staging_and_repair": 1.0
+        },
+        "probe": {
+          "contrast": 0.6883,
+          "duration_seconds": 6.0,
+          "frames_sampled": 3,
+          "margin_safety": 0.9947,
+          "non_blank": 1.0,
+          "rendered": true,
+          "telemetry_score": 0.9364,
+          "temporal_motion": 1.0
+        }
+      }
+    ],
+    "after": [
+      {
+        "task_id": "openai_math.repair.f002.tiny_illegible_tex",
+        "font_size": 12,
+        "formula_scale": 0.5,
+        "source_sha256": "ab36f5b72ccd87a7905f05b51ea8ac837510786d1a61fd1498f1e66271431e71",
+        "reward": 0.86835,
+        "repair_reason": "still_tiny_text",
+        "source_scores": {
+          "format_and_safety": 1.0,
+          "math_and_lean_fidelity": 0.9625,
+          "visual_staging_and_repair": 0.4875
+        },
+        "probe": {
+          "contrast": 0.6331,
+          "duration_seconds": 6.0,
+          "frames_sampled": 3,
+          "margin_safety": 0.9949,
+          "non_blank": 0.85,
+          "rendered": true,
+          "telemetry_score": 0.8587,
+          "temporal_motion": 0.8558
+        }
+      }
+    ]
+  },
+  "bandit": {
+    "combined": {
+      "mean_reward": 0.97792,
+      "mean_telemetry": 0.9092,
+      "render_rate": 1.0,
+      "repair_check_rate": 1.0
+    },
+    "frames only": {
+      "mean_reward": 0.950154,
+      "mean_telemetry": 0.925167,
+      "render_rate": 1.0,
+      "repair_check_rate": 0.6666666666666666
+    },
+    "layout": {
+      "mean_reward": 0.931506,
+      "mean_telemetry": 0.9229,
+      "render_rate": 1.0,
+      "repair_check_rate": 0.5
+    },
+    "staging": {
+      "mean_reward": 0.92107,
+      "mean_telemetry": 0.869233,
+      "render_rate": 1.0,
+      "repair_check_rate": 0.5
+    },
+    "uniform": {
+      "mean_reward": 0.926288,
+      "mean_telemetry": 0.896067,
+      "render_rate": 1.0,
+      "repair_check_rate": 0.5
+    }
+  }
+}
