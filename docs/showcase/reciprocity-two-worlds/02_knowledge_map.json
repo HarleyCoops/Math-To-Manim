@@ -1,0 +1,518 @@
+{
+  "target": "CORE CLAIM, RESTATED PRECISELY. Let F be a number field. On one side (coral, #d97757) stands a geometric semisimple Galois representation rho : G_F -> GL_n over the l-adic numbers. At almost every place v it gives a Frobenius motion, and that motion has n eigenvalues. On the other side (blue, #6a9bcc) stands an algebraic isobaric automorphic representation pi of GL_n over the adeles of F, a wave with exact symmetry. At almost every v it has n Satake parameters. Reciprocity says that the two kinds of object pair up so that, at almost every v, the two lists of n numbers are the same list. Neither side is defined by means of the other. The library states this for every number field F, every n and every prime l (AdicReciprocity in Challenge.lean, lines 23721 to 23729). It also states that each side determines the other up to isomorphism, and that rho is irreducible exactly when pi is cuspidal. WHAT THE VIEWER WITHOUT NOTATION MUST LEAVE WITH: 'An equation and a wave, built with no reference to each other, give the same number at almost every prime. An anonymous library states that this always happens, for a very wide class of such objects.' WHAT THE FILM MUST NOT LEAVE BEHIND: the belief that the film proved this, that the examples test the library, or that the agreement is claimed at literally every prime. DIRECTION OF THE EDGES IN THIS MAP: [a, b] means that a must be understood before b. A larger depth is closer to the foundations.",
+  "nodes": [
+    {
+      "id": "reciprocity",
+      "name": "Reciprocity: two worlds, one list of numbers",
+      "why_needed": "This is the target: the single sentence that every other concept in the map serves.",
+      "depth": 0,
+      "assumed": false,
+      "visual_seed": "Acts 7 and 8. The camera rises until both lands are visible in one dark space: the coral triangle on its deck, the blue wave surface on its own deck, and between them two rows of numbers with gold links. The links run on past the last computed prime and fade into the dark, because the claim continues where our table stops. The two decks are never joined by a solid bridge; only the numbers are gold. The arrangement of the two lands is a metaphor and carries the small label 'schematic'. After this view the text clears and the status plate stands alone."
+    },
+    {
+      "id": "adic_reciprocity_clauses",
+      "name": "What the library states: the pairing goes both ways and is unique",
+      "why_needed": "The target is more than one coincidence, so the viewer must hear that every suitable wave has a partner, every suitable representation has a partner, and the partner is unique up to isomorphism.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "Act 7. Two short columns of tokens face each other, coral and blue. A gold thread leaves a blue token and finds one coral token; then a thread leaves a coral token and finds one blue token. If a second thread tries to leave the same token, it lands on the same partner. Then one token that cannot be split (irreducible) lights up together with its blue partner (cuspidal). Label the drawing 'schematic'. Four plain captions, one at a time, each introduced once by 'the library states': 'Every algebraic wave of this kind has a Galois partner.' 'Every geometric representation has a wave.' 'Each one determines the other.' 'Unsplittable on one side means cuspidal on the other.' TRAP FOR THE CODER: in the Lean structure, the field named 'galois' starts from the wave and produces rho, and the field named 'automorphic' starts from rho and produces the wave. The name tells what comes out, not what goes in, so the thread for 'galois' must travel from blue to coral. Show at most these two fields and label the view 'excerpt'."
+    },
+    {
+      "id": "library_status",
+      "name": "Stated is not the same as settled",
+      "why_needed": "The target contains the words 'an anonymous Lean library states', and a viewer can only weigh that sentence after hearing who checked what, and what remains open.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "Act 8. A calm, nearly empty frame. If the count of checks is shown, show eight small tiles together: 4 filled (passed), 2 with a slow pulse (still running), 2 gray and open (no verdict, export too large), with the line 'None rejected the proofs.' All eight tiles must appear in the same moment, since '4 passed' alone would mislead. Then everything leaves, and the required plate stands without competition: 'Anonymous Lean library. Checks in progress on 29 December 2026. This film proves nothing.' With only 20 seconds in the act, the plate has priority; the tiles are the first thing to drop."
+    },
+    {
+      "id": "l_function_equality",
+      "name": "The same lists give the same product: L(s, rho) = L(s, pi)",
+      "why_needed": "It packs all the separate matches into one line, so the target can be seen as one equality and not as an endless list of small ones.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "Act 7. A long line of factor tiles, one for each place v. Each tile has a coral upper face and a blue lower face, and they carry the same expression. The line is the product over v of the factors, with L(s, rho) at the left end and L(s, pi) at the right end. The camera flies into ONE tile, where the n small factors (1 - alpha_{v,i} q_v^{-s}) sit side by side, one for each number in the list. Then it pulls back until the tiles become a fine texture. Caption: 'Multiply one factor for each prime: both sides build the same function.' HONESTY: matching is a claim about the good places, so the finitely many excluded tiles stay gray and are not discussed. Do not mention zeros; they belong to another explainer."
+    },
+    {
+      "id": "langlands_history",
+      "name": "January 1967: the idea in a letter",
+      "why_needed": "It places the target in time, so that the viewer knows the idea is about sixty years old and did not start with the library.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "Act 8, one beat. A thin gray line on the floor with two separate marks: 'January 1967: Langlands writes to Weil', and beside it, clearly apart, the README's own dates '12/25/66 to 12/25/26'. The two must not merge into one mark. No portrait, no imitation of a handwritten letter, no invented quotation."
+    },
+    {
+      "id": "lean_matching",
+      "name": "The definition 'Matching' read as a picture",
+      "why_needed": "The clauses of the library all speak of Matching, so the viewer must see that this one line of code says exactly what the gold links have been showing.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "Act 7. The two lines of Lean, lines 23713 to 23714 of Challenge.lean, lie on the floor exactly as copied, in a monospace face, mostly dim. Three parts light up in turn. First '\u2203 b' in gold: 'there is one list b'. Then 'HasFrobeniusEigenvalues \u03c8 b' in blue: 'the wave has this list'. Then '\u2200\u1da0 v in cofinite, Eigenvalues \u03b9 \u03c1 v.asIdeal (b v)' in coral: 'at almost every v, the Galois side has this list too'. This is a gift for the film: the code does not compare two lists, it names ONE list b and says that both sides carry it, which is the title of the film. Each lit part sends a thin line to the matching object seen earlier. The reading follows the names in the code; do not claim that we have checked the definitions behind the names. The symbols \u2203, \u2200\u1da0, \u2115, \u2097 and similar need a font that has them, so test the glyphs before rendering."
+    },
+    {
+      "id": "finite_check_vs_theorem",
+      "name": "A checked table is not an infinite statement",
+      "why_needed": "Without this distinction the viewer would take our finite tables as evidence for the library, which would falsify the status plate.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "Acts 5 and 6. A bright stretch of floor holds the primes we checked, and it ends at a visible edge marked 'below 1000' for the cubic and 'below 600' for the curve. Beyond the edge the row continues as faint outlines without numbers. Caption for the cubic: 'Checked at every prime below 1000, except 23.' For the curve, the credit appears beside the faint part: 'All primes: Wiles, Taylor\u2013Wiles, Breuil\u2013Conrad\u2013Diamond\u2013Taylor.' The viewer sees two kinds of knowledge with two different looks."
+    },
+    {
+      "id": "matching_lists",
+      "name": "Matching: two lists of n numbers, equal at almost every place",
+      "why_needed": "This is the exact relation that the Lean definition encodes and that the L-function multiplies together.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "Act 7. At one place v, a coral column of n small discs stands opposite a blue column of n small discs. The blue column shuffles its order and still fits, because a list of eigenvalues has no preferred order. The columns slide together and a gold outline closes around them. Then the camera moves back along a corridor of such columns, one for each place, nearly all gold and a few gray. For general n this is a schematic and says so. For n = 2 the discs can carry real computed values from the cubic."
+    },
+    {
+      "id": "list_of_n",
+      "name": "From one number to a list of n numbers",
+      "why_needed": "The examples match one number per prime, but the general claim matches n numbers per place, so the film must show that the single number is the sum of a short list.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "Start of Act 7. The gold -1 at the prime 2 opens like a seed and shows two points on the unit circle, one third of a turn up and one third of a turn down; their sum is -1. A small dial shows the sum as two arrows placed end to end. Then a slider for n moves from 2 to 3 to 'n', and the column of discs grows. COMPUTABLE ON BOTH SIDES for the cubic: on the coral side, take the two eigenvalues of the 2 x 2 matrix. On the blue side, use two coefficients of the wave: the sum is a_p and the product is a_p^2 - a_{p^2}. At p = 2 this gives sum -1 and product (-1)^2 - 0 = 1; at p = 5 it gives sum 0 and product 0 - 1 = -1, so the list is 1 and -1, as for a reflection. This relation is standard for such a wave at good primes and lets the scene file produce the blue list with no use of the triangle. One example is enough; a caption such as 'Each number was the sum of two hidden numbers' carries it."
+    },
+    {
+      "id": "almost_every",
+      "name": "Almost every: all except finitely many",
+      "why_needed": "The general claim holds with a finite set of exceptions, and a sceptical viewer will listen for exactly this phrase.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "Act 7, recalling Acts 5 and 6. An endless line of gold posts seen from a low camera, with a few gray ones close to the viewer. As the camera moves forward the gray ones pass and do not return. 23 was gray for the cubic, 11 was gray for the curve. Caption: 'Almost every means: all except finitely many.' The same phrase is then lit inside the Lean line as '\u2200\u1da0 v in cofinite'. Do not suggest that the general case has exactly one exception."
+    },
+    {
+      "id": "number_fields_places",
+      "name": "Beyond the ordinary numbers: a number field F and its places v",
+      "why_needed": "The library states the claim for every number field, so 'prime' must be allowed to become 'place' without a new lesson.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "Act 7, one short beat, texture only. The row of primes on the floor becomes one row among many parallel rows, each labelled with a different F, and the letter p at the head of the row turns into v. Caption: 'Other number systems have their own primes, called places.' Give no definition of adeles. Label the rows 'schematic'."
+    },
+    {
+      "id": "second_match",
+      "name": "It happens again: the curve of conductor 11 and its wave",
+      "why_needed": "One match can look like a special trick; a second match with a different kind of object and wilder numbers is what makes the step to 'every n, every F' feel natural.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "Act 6. The same two-row floor as in Act 5, so the viewer knows at once what to watch, but now the numbers are drawn as posts with true signed height: -2, -1, 1, -2 at p = 2, 3, 5, 7, then gray at 11, then 4, -2, 0, -1, 0, 7 at 13, 17, 19, 23, 29, 31. Coral posts and blue posts have the same height at every good prime and gold caps close on them in a quick LaggedStart. At p = 89 the post rises to 15, far above the others. All heights use one linear scale. NOTE: 23 is a good prime for this curve and must be coloured normally here; only 11 is gray. Caption: 'New equation, new wave. The numbers agree again.'"
+    },
+    {
+      "id": "galois_representation",
+      "name": "A Galois representation turns primes into matrices",
+      "why_needed": "This names the coral side in general, so that the word 'representation' in Act 7 refers to something the viewer has already watched.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "End of Act 3. A procession of primes enters a coral gate from the left, and at the gate each one becomes a 2 x 2 matrix with a small triangle moving above it. Three kinds of matrix come out, and only three. The sentence comes first as a headline: 'A Galois representation turns primes into matrices.' The symbol \\rho(\\mathrm{Frob}_p) appears only after it. The prime 23 waits outside the gate in gray."
+    },
+    {
+      "id": "automorphic_form",
+      "name": "An automorphic form is a wave with exact symmetry",
+      "why_needed": "This names the blue side in general, so that 'automorphic' in Act 7 refers to the surface the viewer has already flown around.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "Act 4. The word 'exact symmetry' needs an honest image, and the picture over the disc of q does not supply it: any power series in q would look like a rippled disc. A computable picture of real symmetry exists. Over the upper half-plane take the height h(z) = \\sqrt{y}\\,|\\eta(z)\\eta(23z)|, with y the height of the point z. This h has the same value at z and at -1/(23z), and it repeats when z moves by 1. So a marker walks on the surface, its partner at -1/(23z) walks elsewhere, and both always stand at the same height, with the two values computed live from the product. Use this as a short beat if the act has room; if not, keep the sentence as a caption and do not say that the disc picture displays the symmetry. Caption: 'Two far points, one height: the wave has exact symmetry.'"
+    },
+    {
+      "id": "two_at_59",
+      "name": "The 2 at the prime 59",
+      "why_needed": "It is the single event in which the coincidence becomes impossible to dismiss, and it is the seed that every later generalisation repeats.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "THE BIG ZOOM, Act 5. Coral 2 lit alone, the blue place below it empty, everything else dim. The camera goes straight down into the empty place, which opens onto the expanded product: q - q^2 - q^3 and onward. It flies along the powers to q^{59} and falls into the coefficient until the digit fills the frame. Silence for about one second. The blue 2 rises, meets the coral 2, and they fuse in gold. One continuous pull-back then shows the locked row with the still triangle on one side and the wave on the other. Caption: 'The wave never saw the equation. At 59, both say two.' COMPUTATION: obtain the coefficient by multiplying out the product to at least q^{59} with exact integers; obtain the coral 2 by counting roots modulo 59, which gives the three roots 4, 13 and 42, minus one. The two routines must share no code beyond the prime 59 itself. COUNT WITH CARE: sixteen primes come before 59, but one of them is 23, so fifteen good pairs have locked before this moment."
+    },
+    {
+      "id": "curve_points",
+      "name": "Counting the points of a curve over a finite grid",
+      "why_needed": "It gives the coral numbers of the second example by the same kind of act as in the first one: count solutions, then compare with what you expect.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "Act 6, a 3D floor. A 7 x 7 grid of small pegs for p = 7. The scene file tests y^2 + y = x^3 - x^2 at all 49 pairs; the pegs that satisfy it rise and turn coral. Nine rise, and a tenth point stands apart above the grid, the point at infinity. So #E = 10 and 7 + 1 - 10 = -2. Caption: 'Count the points; compare with p + 1.' The grid is a real computation, not a decoration. The smooth real curve may lie faintly under the grid for one moment, but do not suggest that the pegs are samples of it."
+    },
+    {
+      "id": "curve_wave",
+      "name": "The second wave: \\eta(z)^2 \\eta(11z)^2",
+      "why_needed": "It supplies the blue numbers of the second example from a product that, again, never mentions the curve.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "Act 6. The blue surface from Act 4 is not reused: a new surface is computed from q \\prod (1 - q^m)^2 (1 - q^{11m})^2 over a disc of radius below 1, visibly different in its ridges. Keep it at the edge of the station with the same height rule as in Act 4, so the viewer sees 'another wave of the same family'. Its expansion starts q - 2q^2 - q^3 and the first coefficients drop onto the blue row."
+    },
+    {
+      "id": "rarity_of_three_roots",
+      "name": "How often each motion occurs (Chebotarev)",
+      "why_needed": "The gasp at 59 needs the viewer to feel that a 2 is rare, and the tally shows this honestly.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "End of Act 3, if time allows; otherwise cut. Three glass columns fill with 167 small beads, one for each prime below 1000 except 23: 55 for the third-turn, 87 for the flip, 25 for the still triangle. Beside each column a thin line marks the limit density 1/3, 1/2 or 1/6. The bead levels stand at 0.329, 0.521 and 0.150, near the lines but visibly not on them. Caption: 'The still triangle is the rarest: 25 of 167 primes.' Do not draw the levels at the limit lines."
+    },
+    {
+      "id": "pairing_rows",
+      "name": "Put the two rows face to face",
+      "why_needed": "The match at 59 only has force after the viewer has learned the game of pairing on the small, easy primes.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "First half of Act 5. One long floor with the primes engraved on a centre line. Coral numbers arrive from the triangle's side, blue numbers from the wave's side, and each prime keeps one fixed place for the entire act. At p = 2, -1 meets -1 slowly. At 3 the same. At 5, 0 meets 0. Then the rhythm speeds up: 7, 11, 13, 17, 19. At 23 the place is gray and nothing locks, although the table contains a 1 there. Then 29, 31 and on to 53. Gold appears only at the instant of contact. Every value comes from the two computations in the scene file."
+    },
+    {
+      "id": "two_worlds",
+      "name": "Two worlds in one dark space",
+      "why_needed": "The match can only surprise if the viewer has first accepted that the two sides look unrelated.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "Act 1, a 3D set piece, camera always moving. From darkness a coral deck lights up: a triangle floats over it, turning by thirds and flipping, with the equation small on the floor. Far away a blue deck lights up: one rippling surface, computed from the eta product. The camera flies between them across an empty gap, and the emptiness is the message. Headline: 'Two worlds. The same numbers.' Leave the gap open: no bridge, no gold in this act. The distance between the lands is a metaphor."
+    },
+    {
+      "id": "trace",
+      "name": "The trace: one number that labels a motion",
+      "why_needed": "It turns the picture of a moving triangle into the coral number that can be compared with the wave.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "Act 3. The matrix lies on the floor; the two diagonal entries glow and slide together into one number. For the third-turn, -1/2 and -1/2 make -1. For a flip, 1 and -1 make 0. For the still triangle, 1 and 1 make 2. Beside it stands the second reading: the number of corners that stay in place, minus one, gives 0 - 1, 1 - 1 and 3 - 1. The two readings give the same number, and this is why Act 2 subtracted one. Caption: 'Corners that stay, minus one: that is the trace.' Compute the trace and the eigenvalues from the matrices."
+    },
+    {
+      "id": "wave_coefficients",
+      "name": "The wave is a sum of pure vibrations, and a_n is the strength of number n",
+      "why_needed": "It turns the surface into the blue row of whole numbers that can be compared with the traces.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "Second half of Act 4. The surface is lifted into thin layers: the layer for n is a ripple that goes round the disc n times, with strength a_n. Layers with a_n = 0 are absent, so the stack has gaps; after q, -q^2 and -q^3 the next layer is q^6. When the stack drops back together it makes the same surface again. Then the product is expanded on the floor: q - q^2 - q^3 + q^6 + q^8 - q^{13} and onward, computed with exact integers. Caption: 'The number before q^n says how strong vibration n is.' HONESTY: on a circle of radius r the layer n has true size |a_n| r^n, so high layers are extremely thin. If layers are drawn with a common size, say 'each layer rescaled' on screen; the coefficients themselves are read from the expanded product, not from the picture."
+    },
+    {
+      "id": "excluded_prime_23",
+      "name": "The prime set aside: 23",
+      "why_needed": "The match is claimed at good primes only, and the film must name the exception before the rows are compared.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "Act 2, one beat. The ring with 23 positions is drawn in gray. Two of the three roots have come together: the position 3 is a simple root and the position 10 is a double root, so there are only 2 different ones. Small text: 'discriminant -23'. Caption: 'At 23 two roots collide, so we set it aside.' Afterwards 23 is always a gray tile in Act 5. The tile stays visible; it is not hidden."
+    },
+    {
+      "id": "motion_as_matrix",
+      "name": "A motion of the plane written as a 2 x 2 matrix",
+      "why_needed": "The trace and the eigenvalues belong to a matrix, so the viewer must see that the matrix is only a written record of the motion.",
+      "depth": 9,
+      "assumed": false,
+      "visual_seed": "Act 3. The triangle lies on a floor with two arrows, one along each axis. As the triangle turns by a third, the arrows turn with it, and their new end points fall into the two columns of the matrix. For a flip, one arrow stays and the other reverses. For the identity nothing moves and the matrix is 1, 0, 0, 1. The eigenvalues appear as small dots on a circle: the third-turn gives two dots at one third of a turn on either side, the flip gives 1 and -1, the identity gives 1 and 1. Caption: 'A matrix is a motion, written down as four numbers.'"
+    },
+    {
+      "id": "frobenius_motion",
+      "name": "Each prime moves the triangle (the Frobenius element)",
+      "why_needed": "It is the step that makes the irregular root counts into motions, so that the traces have a source.",
+      "depth": 9,
+      "assumed": false,
+      "visual_seed": "Act 3, a 3D set piece with a slow theta sweep. A prime falls onto the deck like a stone and the triangle answers. At 2 it turns by a third and no corner stays. At 5 it flips in space around an axis through one corner, and that corner stays. At 59 it does not move, and the stillness itself is held for a moment so that Act 5 can use it. Caption: 'Each prime moves the triangle: a turn, a flip, or nothing.' HONESTY: the motion is known only up to conjugacy, so use 'a flip' and 'a third-turn'; do not mark one particular axis or direction as the one belonging to the prime. Good wording for a small note: 'which flip: not determined'."
+    },
+    {
+      "id": "wave_surface",
+      "name": "The product seen as a landscape",
+      "why_needed": "It gives the blue world a body that can be watched before anyone is asked to read a coefficient.",
+      "depth": 9,
+      "assumed": false,
+      "visual_seed": "First half of Act 4, the second 3D set piece. The real part of q \\prod (1 - q^m)(1 - q^{23m}) is raised as a surface over the disc |q| <= r, with r below 1 and fixed in the scene file. Near the centre it is a gentle slope, because q leads there; toward the rim, ripples multiply. The camera sweeps around it and never stops. Cyan-free palette: blue surface, off-white grid lines, no gold. The caption must say what the height is: 'Height: the real part of the product, on a disc.' State the radius r in small text. Stop at r < 1, because the ripples become infinitely fine near the edge of the full disc. Use one linear height scale and do not clip peaks."
+    },
+    {
+      "id": "roots_are_corners",
+      "name": "The three roots are the three corners",
+      "why_needed": "It is the missing link between Act 2 and Act 3: a root that exists modulo p corresponds to a corner that stays in place.",
+      "depth": 10,
+      "assumed": false,
+      "visual_seed": "Opening of Act 3. The cubic has three roots among the complex numbers, computed in the scene file: one on the real line near 1.32 and a pair above and below it. The three points light up, are joined by lines, and glide into the corners of an equal-sided triangle. The caption must cover this glide: 'Name the corners after the three roots.' The true root positions do not form an equal-sided triangle; the symmetry is in how the names can be exchanged, not in the distances, so the glide is a relabelling. Then the rule is shown: corners that stay = roots modulo p. A ring with one lit position stands next to a triangle with one still corner."
+    },
+    {
+      "id": "eta_product",
+      "name": "A recipe with no equation in it: q \\prod (1 - q^m)(1 - q^{23m})",
+      "why_needed": "The later surprise depends on the viewer having seen that the wave is built only from repeated multiplication and never mentions the cubic.",
+      "depth": 10,
+      "assumed": false,
+      "visual_seed": "Opening of Act 4. Headline first: 'Now forget the equation.' All coral leaves the frame. Then blue factor tiles arrive one after another: (1 - q)(1 - q^2)(1 - q^3), and in a second line, much more widely spaced, (1 - q^{23})(1 - q^{46}). With each new tile the surface behind takes a more detailed shape, computed from the partial product. Only then does the full line \\eta(z)\\eta(23z) appear, with the caption 'A wave made only by multiplying.' An attentive viewer will notice the 23 in both worlds. Let it be visible and do not hide it: the level of the wave and the discriminant of the cubic share this number, and it is an honest first hint."
+    },
+    {
+      "id": "pure_vibration",
+      "name": "A complicated wave is a mixture of simple ones",
+      "why_needed": "It lets the viewer read a coefficient as 'how much of vibration n', which is the whole meaning of a_n in this film.",
+      "depth": 10,
+      "assumed": true,
+      "visual_seed": "Act 4, a nod only. A string shows one hump, two humps, three humps, and then their mixture; or directly on the disc, ripples that go round once, twice, three times. The audience knows this from music: one sound, many tones. Caption: 'Like a chord: one sound made of pure tones.' No Fourier vocabulary."
+    },
+    {
+      "id": "count_roots",
+      "name": "Counting the roots of x^3 - x - 1 modulo p",
+      "why_needed": "It is the first concrete number attached to a prime, and it needs nothing beyond trying each value.",
+      "depth": 11,
+      "assumed": false,
+      "visual_seed": "Act 2. A ring of p positions seen from straight above. A small light runs once around the ring and tests every position; at each solution a coral post rises. For p = 2 nothing rises. For p = 5 one post rises, at 2. For p = 7 one post rises, at 5. For p = 59 three posts rise, at 4, 13 and 42. The positions come from a brute-force test in the scene file. Then the counts 0, 1, 1, 3 pass through a gate marked 'minus one' and leave as -1, 0, 0, 2. Caption: 'Try every value. Count the ones that solve it.' The reason for 'minus one' is promised here and paid in Act 3. Let the disorder of the counts be felt; do not hint at a pattern."
+    },
+    {
+      "id": "triangle_symmetry",
+      "name": "A triangle can be turned, flipped, or left alone",
+      "why_needed": "The six symmetries of the triangle are the group S_3 that governs the cubic, and they are the body of the coral world.",
+      "depth": 11,
+      "assumed": true,
+      "visual_seed": "Acts 1 and 3. An equal-sided triangle with three marked corners floats over the deck. It turns by a third, turns back, flips through space around an axis, and returns to its own outline each time. Six small copies can stand in a ring, one for each symmetry: one still, two turns, three flips. This ring also shows why the flip is the most common case and the still one the rarest: 3, 2 and 1 out of 6. The name S_3 is written once and small."
+    },
+    {
+      "id": "clock_arithmetic",
+      "name": "Arithmetic on a ring of p positions",
+      "why_needed": "To ask if the equation has a solution 'at a prime', the viewer needs numbers that go round and return to zero after p steps.",
+      "depth": 12,
+      "assumed": false,
+      "visual_seed": "Act 2, the first beat. A straight line of numbers bends into a ring with 5 positions; 5 lands on 0, 6 lands on 1. Everybody knows this from a clock or from the days of the week, so one motion and one caption are enough: 'Count around a ring: after p steps you are back at zero.' One worked test makes it real: at p = 5, the value 2 gives 8 - 2 - 1 = 5, and on this ring 5 is 0, so 2 solves the equation."
+    },
+    {
+      "id": "equation_solution",
+      "name": "An equation can have solutions, or none",
+      "why_needed": "Counting roots only makes sense if the viewer accepts that the number of solutions can change with the world in which we look.",
+      "depth": 12,
+      "assumed": true,
+      "visual_seed": "Act 1 or 2, a nod. The line x^3 - x - 1 = 0 lies on the floor in coral, with the caption 'One small equation. Which numbers solve it?' No graph is needed. If a graph of the cubic is used, it crosses zero once, and the caption must not mix this real crossing with the counts modulo p."
+    },
+    {
+      "id": "primes",
+      "name": "Prime numbers",
+      "why_needed": "The primes are the places where both worlds are sampled, so they form the common floor line of the entire film.",
+      "depth": 13,
+      "assumed": true,
+      "visual_seed": "The primes 2, 3, 5, 7, 11, 13 and onward as small stones set into the floor in off-white, a street that runs through the dark. The same street returns in Acts 2, 3, 5, 6 and 7 with the same spacing rule. No definition; at most the caption 'Primes: numbers that cannot be split.'"
+    }
+  ],
+  "edges": [
+    [
+      "primes",
+      "clock_arithmetic"
+    ],
+    [
+      "primes",
+      "excluded_prime_23"
+    ],
+    [
+      "clock_arithmetic",
+      "count_roots"
+    ],
+    [
+      "equation_solution",
+      "count_roots"
+    ],
+    [
+      "equation_solution",
+      "two_worlds"
+    ],
+    [
+      "triangle_symmetry",
+      "two_worlds"
+    ],
+    [
+      "pure_vibration",
+      "two_worlds"
+    ],
+    [
+      "count_roots",
+      "excluded_prime_23"
+    ],
+    [
+      "count_roots",
+      "roots_are_corners"
+    ],
+    [
+      "triangle_symmetry",
+      "roots_are_corners"
+    ],
+    [
+      "triangle_symmetry",
+      "motion_as_matrix"
+    ],
+    [
+      "roots_are_corners",
+      "frobenius_motion"
+    ],
+    [
+      "frobenius_motion",
+      "trace"
+    ],
+    [
+      "motion_as_matrix",
+      "trace"
+    ],
+    [
+      "frobenius_motion",
+      "rarity_of_three_roots"
+    ],
+    [
+      "frobenius_motion",
+      "galois_representation"
+    ],
+    [
+      "trace",
+      "galois_representation"
+    ],
+    [
+      "eta_product",
+      "wave_surface"
+    ],
+    [
+      "wave_surface",
+      "wave_coefficients"
+    ],
+    [
+      "pure_vibration",
+      "wave_coefficients"
+    ],
+    [
+      "wave_surface",
+      "automorphic_form"
+    ],
+    [
+      "wave_coefficients",
+      "automorphic_form"
+    ],
+    [
+      "two_worlds",
+      "pairing_rows"
+    ],
+    [
+      "trace",
+      "pairing_rows"
+    ],
+    [
+      "wave_coefficients",
+      "pairing_rows"
+    ],
+    [
+      "excluded_prime_23",
+      "pairing_rows"
+    ],
+    [
+      "pairing_rows",
+      "two_at_59"
+    ],
+    [
+      "rarity_of_three_roots",
+      "two_at_59"
+    ],
+    [
+      "clock_arithmetic",
+      "curve_points"
+    ],
+    [
+      "wave_coefficients",
+      "curve_wave"
+    ],
+    [
+      "two_at_59",
+      "second_match"
+    ],
+    [
+      "curve_points",
+      "second_match"
+    ],
+    [
+      "curve_wave",
+      "second_match"
+    ],
+    [
+      "two_at_59",
+      "finite_check_vs_theorem"
+    ],
+    [
+      "second_match",
+      "finite_check_vs_theorem"
+    ],
+    [
+      "galois_representation",
+      "list_of_n"
+    ],
+    [
+      "automorphic_form",
+      "list_of_n"
+    ],
+    [
+      "second_match",
+      "list_of_n"
+    ],
+    [
+      "motion_as_matrix",
+      "list_of_n"
+    ],
+    [
+      "excluded_prime_23",
+      "almost_every"
+    ],
+    [
+      "second_match",
+      "almost_every"
+    ],
+    [
+      "primes",
+      "number_fields_places"
+    ],
+    [
+      "list_of_n",
+      "matching_lists"
+    ],
+    [
+      "almost_every",
+      "matching_lists"
+    ],
+    [
+      "number_fields_places",
+      "matching_lists"
+    ],
+    [
+      "matching_lists",
+      "l_function_equality"
+    ],
+    [
+      "matching_lists",
+      "lean_matching"
+    ],
+    [
+      "lean_matching",
+      "adic_reciprocity_clauses"
+    ],
+    [
+      "finite_check_vs_theorem",
+      "library_status"
+    ],
+    [
+      "adic_reciprocity_clauses",
+      "reciprocity"
+    ],
+    [
+      "l_function_equality",
+      "reciprocity"
+    ],
+    [
+      "langlands_history",
+      "reciprocity"
+    ],
+    [
+      "library_status",
+      "reciprocity"
+    ]
+  ],
+  "spine": [
+    "two_worlds",
+    "clock_arithmetic",
+    "count_roots",
+    "excluded_prime_23",
+    "roots_are_corners",
+    "frobenius_motion",
+    "motion_as_matrix",
+    "trace",
+    "galois_representation",
+    "eta_product",
+    "wave_surface",
+    "wave_coefficients",
+    "automorphic_form",
+    "pairing_rows",
+    "two_at_59",
+    "curve_points",
+    "curve_wave",
+    "second_match",
+    "list_of_n",
+    "almost_every",
+    "matching_lists",
+    "lean_matching",
+    "adic_reciprocity_clauses",
+    "library_status",
+    "reciprocity"
+  ]
+}

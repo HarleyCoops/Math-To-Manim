@@ -1,11 +1,11 @@
 # Math-To-Manim
 
-> **Update, 29 December 2026, 16:08 UTC: three films about the `gln` Lean library are in production.**
+> **Update, 29 December 2026, 18:40 UTC: the first of three films about the `gln` Lean library is here.** [Watch *Two Worlds, the Same Numbers*](https://github.com/HarleyCoops/Math-To-Manim/releases/download/reciprocity-two-worlds-film-2026-12-29/reciprocity-two-worlds-720p.mp4).
 > The Mythos chain (`math-to-manim-mythos`, Claude Opus 5.6) started at **16:04:01 UTC** on 29 December 2026, run `20261229-160401`.
 >
 > - **Clone we run from:** [HarleyCoops/gln](https://github.com/HarleyCoops/gln) at commit [`9924a35`](https://github.com/HarleyCoops/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451), a copy of [constantterm/gln](https://github.com/constantterm/gln) by an anonymous author (Apache 2.0).
-> - **Films, one after another:** 1. Reciprocity · 2. The Circle and the Line · 3. Points Are Loops. Prompts: [`papers/gln`](papers/gln/README.md).
-> - **Status of the mathematics:** claims stated in Lean. On [Andrew Sutherland's check page](https://math.mit.edu/~drew/gln/) (06:34 UTC), 4 of 8 checks passed, 2 were running, 2 gave no verdict, and none rejected the proofs. We did not build the library, and we know of no completed expert review of the definitions.
+> - **Films:** 1. [Two Worlds, the Same Numbers](docs/showcase/reciprocity-two-worlds/README.md) (complete) · 2. The Circle and the Line (in production) · 3. Points Are Loops (queued). Prompts: [`papers/gln`](papers/gln/README.md).
+> - **Status of the mathematics:** claims stated in Lean. On [Andrew Sutherland's check page](https://math.mit.edu/~drew/gln/) (15:31 UTC), 5 of 8 checks passed, 1 was running, 2 gave no verdict, and none rejected the proofs. We did not build the library, and we know of no completed expert review of the definitions.
 
 <a href="https://www.star-history.com/?repos=HarleyCoops%2FMath-To-Manim&type=date&legend=top-left">
   <picture>
@@ -36,6 +36,14 @@
   <b>12</b> <a href="docs/showcase/assets/hopf-fibration.gif">Hopf Fibration</a> ·
   <a href="docs/SHOWCASE.md"><b>Full Showcase →</b></a>
 </p>
+
+## Two Worlds, the Same Numbers
+
+[![Scenes from Two Worlds, the Same Numbers: a triangle and a wave, rings of numbers modulo a prime, a prime that moves the triangle, the wave as stacked layers, two rows of numbers that lock in gold, posts for an elliptic curve and its wave, and the status plate](docs/showcase/assets/reciprocity-two-worlds.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/reciprocity-two-worlds-film-2026-12-29/reciprocity-two-worlds-720p.mp4)
+
+**[Watch the film · 3 min 54 s](https://github.com/HarleyCoops/Math-To-Manim/releases/download/reciprocity-two-worlds-film-2026-12-29/reciprocity-two-worlds-720p.mp4)** · [1080p30 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/reciprocity-two-worlds-film-2026-12-29/reciprocity-two-worlds-1080p30.mp4) · [Contact sheet](docs/showcase/assets/reciprocity-two-worlds-contact-sheet.jpg) · [Run record, status and known defects](docs/showcase/reciprocity-two-worlds/README.md) · [Manim source](examples/mythos/reciprocity_two_worlds.py)
+
+Count the solutions of $x^3 - x - 1 = 0$ modulo a prime and subtract one. Then multiply out $\eta(z)\,\eta(23z)$, a wave that never mentions the equation. At every prime except 23 the two numbers agree. At 59, both say 2. This is reciprocity, and the example is known mathematics. The [`gln` library](https://github.com/HarleyCoops/gln) states it in Lean for $\mathrm{GL}_n$ over every number field. **That claim is not settled:** the author is anonymous, independent checks are in progress, and the film proves nothing.
 
 ## The Smallest Shadow
 

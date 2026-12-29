@@ -1,0 +1,85 @@
+{
+  "acts": [
+    {
+      "act_number": 1,
+      "title": "Two Worlds",
+      "opening_question": "What could a small equation and a rippling wave possibly have to do with each other?",
+      "teaches": "two_worlds",
+      "narrative": "Out of darkness a coral deck lights up: an equal-sided triangle floats over it, turning by a third and then flipping through space, with the line x^3 - x - 1 = 0 lying small on the floor beneath it, captioned 'One small equation. Which numbers solve it?'. The camera, which never stops moving in this act, swings away across a wide and completely empty gap, and the emptiness is held long enough to be felt. On the far side a blue deck lights up: one rippling landscape, computed from the eta product and not from any noise function, with ripples crowding toward its rim. One last wide sweep holds both lands in a single dark space, set side by side across the frame so that neither lies far along the view axis, with a small gray label 'schematic', because the distance between them is a metaphor. No bridge is drawn and no gold appears anywhere, since nothing has matched yet. The closing caption plants the riddle, 'Neither one was built from the other. Yet they share a list.', and the camera begins to sink toward the coral equation to find where such a list could come from.",
+      "headline": "Two worlds. The same numbers.",
+      "payoff": "There is a world of equations and a world of waves, and someone claims that they carry the same list of numbers.",
+      "estimated_seconds": 26
+    },
+    {
+      "act_number": 2,
+      "title": "Count the Solutions",
+      "opening_question": "What list of numbers can one small equation carry?",
+      "teaches": "count_roots",
+      "narrative": "A straight line of numbers bends into a ring of 5 positions, and 5 lands on 0: 'Count around a ring: after p steps you are back at zero.' A small light runs once around the ring and tests every position in x^3 - x - 1, and at 2 a coral post rises, because 8 - 2 - 1 = 5, which is zero here. The camera glides past three more rings whose posts come from the same brute-force test in the scene file: p = 2 where nothing rises, p = 7 where one post rises at 5, and p = 59 where three posts rise at 4, 13 and 42. The counts 0, 1, 1, 3 for the primes 2, 5, 7, 59 pass through a small gate marked 'minus one' and leave as -1, 0, 0, 2, with the reason openly promised for later. One last ring, p = 23, is drawn in gray with 3 as a simple root and 10 as a double root: 'At 23 two roots collide, so we set it aside.', with 'discriminant -23' in small text. The film lets the disorder of the counts be felt, does not hint at a pattern, and leaves the viewer looking at that unexplained 'minus one'.",
+      "headline": "Try every number. Count the solutions.",
+      "payoff": "At each prime I can count the solutions of this equation, and the count is 0, 1 or 3 at every prime except 23.",
+      "estimated_seconds": 28
+    },
+    {
+      "act_number": 3,
+      "title": "Each Prime Moves a Triangle",
+      "opening_question": "Why only 0, 1 or 3 solutions, and why subtract one?",
+      "teaches": "frobenius_motion",
+      "narrative": "The three complex roots of the cubic, at their computed positions, light up and glide into the corners of an equal-sided triangle, under the caption 'Name the corners after the three roots.', which makes clear that the glide is a relabelling and not a claim about distances. Now primes fall onto the deck like stones and the triangle answers in full 3D while the camera sweeps slowly around it: at 2 it makes a third-turn and no corner stays, at 5 it flips through space and one corner stays, and at 59 it does not move at all. The stillness at 59 is held for a full beat, because the climax will need it. Each motion is then written on the floor as a 2 x 2 matrix, its two diagonal entries glow and slide together, and the traces -1, 0 and 2 appear beside the caption 'Corners that stay, minus one: that is the trace.', which pays the debt of Act 2. A small gray note says 'which flip: not determined', since the motion of a prime is known only up to conjugacy, and the eigenvalues may appear only as unexplained dots on a circle, to be used in Act 7. The act closes on the line 'A Galois representation turns primes into matrices.', with the tally of 25 still triangles among 167 primes as an optional last beat that is the first thing to cut, and then every trace of coral leaves the frame.",
+      "headline": "A prime can move a triangle.",
+      "payoff": "Each good prime turns, flips or leaves still a triangle, and one number, the trace, records which of these it did.",
+      "estimated_seconds": 32
+    },
+    {
+      "act_number": 4,
+      "title": "A Wave That Never Saw the Equation",
+      "opening_question": "The equation has its list. What could a wave, built with no equation at all, have to say?",
+      "teaches": "wave_coefficients",
+      "narrative": "The camera crosses the empty gap to the blue land, where factor tiles arrive one after another, (1 - q)(1 - q^2)(1 - q^3) in a dense line and (1 - q^23)(1 - q^46) in a sparse one, and the surface behind them sharpens with each partial product: 'A wave made only by multiplying.' The repeated 23 is left in plain sight as an honest first hint, and nothing is said about it. Then the full landscape stands complete, a true 3D surface over a disc of radius r below 1, and the camera sweeps around it without stopping while the caption states the height exactly: 'Height: the real part of the product, on a disc.' The surface separates into thin rippling layers that go round once, twice, three times and then six times, with gaps where a layer is absent, and a small note says 'each layer rescaled': 'Like a chord: one sound made of pure tones.' The layers fall back together, and on the floor the product is multiplied out with exact integers, q - q^2 - q^3 + q^6 + q^8 - q^13 and onward, while the camera flies into one coefficient: 'The number before q^n says how strong vibration n is.' The spoken name 'automorphic form: a wave with exact symmetry' appears only as a caption, without claiming that the disc picture displays that symmetry, and the act ends with a row of blue whole numbers standing alone, looking strangely familiar.",
+      "headline": "Now forget the equation.",
+      "payoff": "A wave is a sum of pure vibrations, and it carries its own list of whole numbers: the strength of each vibration.",
+      "estimated_seconds": 32
+    },
+    {
+      "act_number": 5,
+      "title": "The Match",
+      "opening_question": "What happens if we lay the triangle's list beside the wave's list?",
+      "teaches": "two_at_59",
+      "narrative": "One long floor carries the primes on a centre line; coral numbers arrive from the triangle's side and blue numbers from the wave's side, and at p = 2 a slow -1 meets a slow -1 and the first gold of the entire film appears. The pairs at 3 and 5 lock, then the rhythm quickens through 7, 11, 13, 17 and 19; at 23 the tile is gray and nothing locks; then 29 onward to 53, until fifteen good pairs stand in gold and every one of them is only a -1 or a 0, so that a sceptic may still call it luck. This first half takes about 22 seconds, so that the big zoom begins near 60 percent of the film. At 59 the coral 2 is lit alone above an empty blue place, the world dims, and the camera drops straight down into that emptiness, which opens onto the expanded product, flies along the powers of q to q^59 and falls into its coefficient until a single digit fills the frame: 2, produced by exact integer multiplication in a routine that shares no code with the root count. After about one second of silence the blue 2 rises to meet the coral 2, they fuse in gold, and one continuous pull-back shows the locked row between the still triangle and the wave: 'The wave never saw the equation. At 59, both say two.' The bright floor ends at a visible edge with faint empty outlines beyond it, and the last caption is exact: 'Checked at every prime below 1000, except 23.'",
+      "headline": "Put the two lists face to face.",
+      "payoff": "The wave never saw the equation, and yet at 59, as at every prime checked except 23, the two give the same number.",
+      "estimated_seconds": 36
+    },
+    {
+      "act_number": 6,
+      "title": "It Happens Again",
+      "opening_question": "Was that a lucky accident of one equation and one wave?",
+      "teaches": "second_match",
+      "narrative": "A new equation, y^2 + y = x^3 - x^2, lies in coral beside a real 7 x 7 grid of pegs; the scene file tests all 49 pairs, nine pegs rise in coral, and a tenth point stands apart above the grid as the point at infinity. The caption 'Count the points; compare with p + 1.' leads to 7 + 1 - 10 = -2, computed on screen from the same count. At the edge of the station stands a second blue landscape, freshly computed from the product with (1 - q^m)^2 (1 - q^(11m))^2 and visibly different in its ridges, whose expansion begins q - 2q^2 - q^3. The two-row floor of Act 5 returns, but now the numbers are posts with true signed height on one linear scale, -2, -1, 1, -2 at 2, 3, 5, 7, and gold caps close on them in a quick wave; here only 11 is gray, and 23 is an ordinary good prime. The camera runs low along the row until the pair at 89 towers over the others at 15, coral and blue at the same height. At the edge marked 'below 600' the row turns into faint outlines with the credit 'All primes: Wiles, Taylor\u2013Wiles, Breuil\u2013Conrad\u2013Diamond\u2013Taylor.', so that our finite check and their theorem look like two different kinds of knowledge.",
+      "headline": "It happens again.",
+      "payoff": "It was not one lucky pair: a different equation and a different wave agree too, and for curves like this one it is a known theorem.",
+      "estimated_seconds": 26
+    },
+    {
+      "act_number": 7,
+      "title": "One List, Two Owners",
+      "opening_question": "If it happens twice, how far does it go, and how would you even say it for everything at once?",
+      "teaches": "matching_lists",
+      "narrative": "The gold -1 at the prime 2 opens like a seed and shows two points on a circle, a third of a turn to either side, whose arrows add to -1: 'Each number was the sum of two hidden numbers.' The pair grows into a column of n discs, coral facing blue, the blue column shuffles its order and still fits, and a gold outline closes around both; the camera then pulls back along a 3D corridor of such columns, labelled 'schematic', where a few gray columns pass near the start and no more come: 'Almost every means: all except finitely many.' The letter p at the head of the row turns into v, a single passing beat for number fields and their places, and one line on a card, L(s, rho) = L(s, pi) with its product over v, may appear as texture if time allows and is the first thing to cut. The two Lean lines of Matching, Challenge.lean lines 23713 to 23714, then lie on the floor exactly as copied, and the camera flies into three lit parts in turn: '\u2203 b' in gold for 'there is one list b', 'HasFrobeniusEigenvalues \u03c8 b' in blue for 'the wave has it', and '\u2200\u1da0 v in cofinite, Eigenvalues \u03b9 \u03c1 v.asIdeal (b v)' in coral for 'at almost every v, the Galois side has it too'. This is the quiet second revelation, because the code does not compare two lists but names one list and gives it two owners. Finally a gold thread runs from a blue token to its one coral partner and another runs back, a schematic of the fields 'galois' and 'automorphic' of AdicReciprocity, captioned one after the other: 'The library states: every algebraic wave of this kind has a Galois partner.' and 'And every geometric semisimple representation has a wave. Each determines the other.'",
+      "headline": "One list. Both sides carry it.",
+      "payoff": "Reciprocity says that there is one list of n numbers at almost every prime, and that a wave and a Galois representation both carry it.",
+      "estimated_seconds": 36
+    },
+    {
+      "act_number": 8,
+      "title": "What We Know Tonight",
+      "opening_question": "The library states it for every n and every number field. So is it settled?",
+      "teaches": "reciprocity",
+      "narrative": "After the headline, the camera rises into the widest and calmest view of the film: the coral triangle on its deck, the blue wave on its own, and between them only the gold numbers, running on past our last computed prime and fading into the dark, with the small label 'schematic'. The core claim is now said in full and in plain words: 'An equation and a wave: the same numbers at almost every prime.' One fact from the world gives it its age, a single gray mark on the floor that reads 'January 1967: Langlands writes to Weil', and if the README's own dates 12/25/66 to 12/25/26 are shown, they stand as a clearly separate mark. If, and only if, time allows, eight tiles appear in the same instant, 4 passed, 2 still running, 2 with no verdict, with the line 'None rejected the proofs.'; they are the first thing to cut, and no part of them may appear alone. Then both lands dim, all other text leaves, and the plate stands without competition for at least five seconds: 'Anonymous Lean library. Checks in progress on 29 December 2026. This film proves nothing.' Behind the plate the triangle makes one last slow third-turn and the wave keeps moving, so that the film ends on wonder and honesty together and not on a triumph.",
+      "headline": "Stated is not the same as settled.",
+      "payoff": "An idea from a 1967 letter says that two worlds share one list at almost every prime; an anonymous library now states it for every n and every number field, and the checking is still in progress.",
+      "estimated_seconds": 20
+    }
+  ],
+  "through_line": "The film is one riddle passed from hand to hand. Act 1 claims that two unrelated worlds carry the same numbers, which makes the viewer ask what numbers an equation could carry at all. Act 2 answers with a count of solutions at each prime, but the count is only ever 0, 1 or 3 at the good primes and it is reduced by one for no stated reason, so the viewer wants the hidden cause. Act 3 supplies it: each good prime moves a triangle, and the trace of that motion is exactly the count minus one; the coral list is now understood, and the promise of a second list becomes pressing. Act 4 leaves the equation behind and builds a wave from multiplication alone, and it ends with a row of blue numbers that look suspiciously familiar. Act 5 lays the two rows side by side, lets the small values lock in gold, and then dives into the coefficient of q^59, where a rare 2 meets a rare 2 at a little over 60 percent of the film; the gasp immediately raises the sceptic's question of whether this was luck. Act 6 replies with a different equation, a different wave and wilder numbers that agree again, and so the question grows from 'is it luck?' to 'how far does it go?'. Act 7 opens each single number into a list of n, says 'almost every' with care, and finds the whole film inside two lines of Lean that name one list and give it two owners; because the library states this for every number field, every n and every prime l, the last question must be whether it is settled. Act 8 answers honestly: the idea has been waiting since a letter of January 1967, the library states it, the checks are in progress, and this film proves nothing. Color carries the same argument without words: coral is always the equation's side, blue is always the wave's side, gray is always a prime set aside, and gold exists only where two numbers have met."
+}

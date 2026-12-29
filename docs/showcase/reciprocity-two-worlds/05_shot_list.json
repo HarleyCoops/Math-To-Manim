@@ -1,0 +1,1862 @@
+{
+  "shots": [
+    {
+      "beat": 1,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'Two worlds. The same numbers.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.8,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "font_size": 72,
+        "timing": "fade in 0.8, hold 1.8, fade out 0.6",
+        "notes": "Text #faf9f5 on #0c0c0b, on two lines. Nothing else is lit. No gold anywhere in this act."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 2,
+      "act_number": 1,
+      "verb": "TILT_3D",
+      "target": "The coral land: a solid triangular prism floating over a round coral deck, with the equation x^3 - x - 1 = 0 small on the floor in front of the deck",
+      "params": {
+        "zoom": 1.1,
+        "phi": 62,
+        "theta": -100,
+        "run_time": 2.4,
+        "frame_center": [
+          -4.4,
+          0,
+          0.3
+        ],
+        "position": [
+          -4.4,
+          0,
+          0
+        ],
+        "geometry": "Deck: disc of radius 2.8 at z = -0.4, colors #2a1a14 to #4a2a1e. Prism: corners at radius 1.9, half thickness 0.18, centre height z = 1.3, leaning 40 degrees about the x axis, faces #8f4630 / #d97757 / #f3b79f, a ball of radius 0.27 on each corner. Formula: font_size 34, flat on the floor at (-4.4, -3.2, 0), coral.",
+        "motion": "The deck lights up during the first 0.8 s of the camera move. As the camera arrives, the prism turns by exactly one third of a turn in its own plane (1.6 s, smooth) and lands on its own outline.",
+        "camera_after_arrival": "Ambient rotation at rate 0.06. The camera does not stop.",
+        "still_checked": "Rendered. The thick prism with corner balls reads as a solid. Thin tubes alone look like a wire frame, so do not use tubes for the triangle."
+      },
+      "caption_text": "One small equation. Which numbers solve it?",
+      "formula_id": "a1_cubic",
+      "part_index": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "seconds": 5.0
+    },
+    {
+      "beat": 3,
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "The same prism, flipping through space about the axis through one corner",
+      "params": {
+        "zoom": 1.1,
+        "phi": 62,
+        "theta": "drifts on from its present value",
+        "rate": 0.08,
+        "run_time": 4.0,
+        "frame_center": [
+          -4.4,
+          0,
+          0.3
+        ],
+        "position": [
+          -4.4,
+          0,
+          1.3
+        ],
+        "motion": "Half-turn (180 degrees) about the in-plane axis through the centre and one corner, 2.0 s, smooth. Then hold the triangle still for 1.2 s while the camera keeps drifting. The equation on the floor fades to opacity 0.35 so that it does not compete with the caption."
+      },
+      "caption_text": "A triangle can be turned, flipped, or left alone.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 4,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "Flight across the empty gap to the blue land: one rippling surface computed from the eta product, over its own dark blue deck",
+      "params": {
+        "zoom": 1.1,
+        "phi": 60,
+        "theta": -76,
+        "run_time": 2.8,
+        "frame_center": [
+          4.4,
+          0,
+          0.5
+        ],
+        "position": [
+          4.4,
+          0,
+          0
+        ],
+        "geometry": "Surface over |q| <= 0.8: point (4.4 + 2.5*(|q|/0.8)*cos t, 2.5*(|q|/0.8)*sin t, 0.9 + 0.75*Re f(q)) with f(q) = q*prod_{m=1..80}(1-q^m)(1-q^(23m)). Deck: disc of radius 2.8 at z = -0.4, colors #121a24 to #1d2c3e.",
+        "surface_build": "Use 12 angular patches, all in the one color #6a9bcc, and let the light give the relief. A color gradient on each patch produces visible pie-slice seams, and a single patch is too coarse at the rim.",
+        "motion": "The coral land dims to opacity 0.25 as the camera leaves. For about 0.8 s in the middle of the flight nothing new is lit: the emptiness is the message. The blue deck and surface light up only in the last 1.0 s. No bridge, no line between the lands.",
+        "camera_after_arrival": "Ambient rotation at rate 0.08."
+      },
+      "caption_text": "Far away, a wave. It was built only by multiplying.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.6
+    },
+    {
+      "beat": 5,
+      "act_number": 1,
+      "verb": "PULL_BACK",
+      "target": "Both lands side by side in one dark space, the gap between them open",
+      "params": {
+        "zoom": 0.85,
+        "phi": 66,
+        "theta": -84,
+        "run_time": 2.4,
+        "frame_center": [
+          0,
+          0,
+          0.3
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "notes": "The coral land returns to full light. Small gray label 'schematic' (font_size 22, #b0aea5), fixed in the upper right corner: it is the second and last text block. The equation on the floor is hidden from here on.",
+        "camera_after_arrival": "Ambient rotation at rate 0.06, triangle makes one slow third-turn.",
+        "still_checked": "Rendered at phi 66, theta -84, zoom 0.85. Both lands are fully in frame, both read as lit solids, and neither lies far along the view axis."
+      },
+      "caption_text": "Neither one was built from the other. Yet they share a list.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.5
+    },
+    {
+      "beat": 6,
+      "act_number": 1,
+      "verb": "RETURN_2D",
+      "target": "Rest pose above the station, the camera sinking toward the coral side as it levels out",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.5,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "notes": "The caption and the 'schematic' label fade in the first 0.4 s. Stop any ambient rotation before this move."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.5
+    },
+    {
+      "beat": 1,
+      "act_number": 2,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'Try every number. Count the solutions.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.7,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "font_size": 68,
+        "timing": "fade in 0.7, hold 1.8, fade out 0.5"
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 2,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "A straight line of the numbers 0 to 6 that bends into a ring of 5 positions",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.4,
+        "position": [
+          0,
+          0.8,
+          0
+        ],
+        "geometry": "Ring radius 1.7, tube radius 0.12, olive #788c5d. Position x stands at angle 90 degrees minus 360*x/5, so 0 is at the top and counting goes clockwise. Off-white balls of radius 0.14 at the positions, numbers 0 to 4 outside the ring, font_size 34, #faf9f5.",
+        "motion": "The line rolls up; 5 lands exactly on 0 and 6 lands exactly on 1, each with a small pulse. The labels 5 and 6 then fade."
+      },
+      "caption_text": "Count around a ring: after p steps you are back at zero.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.4
+    },
+    {
+      "beat": 3,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "A small light runs once around the ring and tests every position; at 2 a coral post appears, and the worked test lies below the ring",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "position": [
+          0,
+          -2.2,
+          0
+        ],
+        "geometry": "Formula font_size 48, centred at (0, -2.2, 0). The coral disc at position 2 is the top of a post that will be seen in the tilt.",
+        "motion": "The light visits 0, 1, 2, 3, 4 in 1.2 s. The file computes (x**3 - x - 1) % 5 for each. At 2 the ball turns coral, and the parts of the formula appear in reading order.",
+        "notes": "Compute 2^3 - 2 - 1 in the file. Do not type the 5."
+      },
+      "caption_text": "Put in 2: eight minus two minus one is five.",
+      "formula_id": "a2_ring_test_5",
+      "part_index": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "seconds": 3.2
+    },
+    {
+      "beat": 4,
+      "act_number": 2,
+      "verb": "ZOOM_IN",
+      "target": "The end of the test line: 5, the three-bar sign, and 0",
+      "params": {
+        "zoom": 2.2,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "frame_center": "centre of the group of parts 6 to 8, near (1.2, -2.2, 0)",
+        "position": [
+          1.2,
+          -2.2,
+          0
+        ],
+        "notes": "Dim parts 0 to 5 to opacity 0.3. The three-bar sign and 'mod 5' are olive. The bottom arc of the ring may stay visible at the top of the frame."
+      },
+      "caption_text": "On this ring, 5 and 0 are the same place.",
+      "formula_id": "a2_ring_test_5",
+      "part_index": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "seconds": 2.4
+    },
+    {
+      "beat": 5,
+      "act_number": 2,
+      "verb": "PULL_BACK",
+      "target": "The whole ring again; the formula fades and the ring shrinks and glides to its place in a row of four rings",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          -3.5,
+          0.2,
+          0
+        ],
+        "geometry": "The ring for p = 5 goes to centre (-3.5, 0.2), radius 0.95. Its number labels fade as it shrinks."
+      },
+      "caption_text": "So 2 solves the equation on this ring.",
+      "formula_id": "a2_ring_test_5",
+      "part_index": null,
+      "seconds": 1.4
+    },
+    {
+      "beat": 6,
+      "act_number": 2,
+      "verb": "TILT_3D",
+      "target": "Four rings in a row for p = 2, 5, 7, 59, with a coral post at every solution",
+      "params": {
+        "zoom": 0.9,
+        "phi": 56,
+        "theta": -84,
+        "run_time": 2.0,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0.2,
+          0
+        ],
+        "geometry": "Centres and radii: p=2 at x=-5.8, R=0.65; p=5 at x=-3.5, R=0.95; p=7 at x=-0.7, R=1.15; p=59 at x=3.7, R=2.5; all at y=0.2. Olive rings with tube radius 0.12, built from 4 patches of one color. Non-solutions: off-white balls of radius min(0.14, 1.7*R/p). Solutions: coral posts of radius 0.17 and height 1.5 with round caps. Inside each ring, flat on the floor, the count (font_size 60, coral). In front of each ring its prime (font_size 30, off-white).",
+        "motion": "The posts rise ring by ring from left to right, computed by brute force: none; then 2; then 5; then 4, 13 and 42. Each count appears when its ring is finished.",
+        "camera_after_arrival": "Ambient rotation at rate 0.05.",
+        "still_checked": "Rendered. The three posts on the large ring stand well apart, and the scene reads as deep and solid."
+      },
+      "caption_text": "Primes 2, 5, 7, 59: none, one, one, three solutions.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.6
+    },
+    {
+      "beat": 7,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "The four counts 0, 1, 1, 3 become -1, 0, 0, 2",
+      "params": {
+        "zoom": 0.9,
+        "phi": 56,
+        "theta": "continues to drift, rate 0.05",
+        "run_time": 1.4,
+        "position": [
+          0,
+          0.2,
+          0
+        ],
+        "card": "One fixed card at the top of the frame with a dark plate: parts 0 to 2 of the formula only. The '- 1' pulses once in coral.",
+        "motion": "Each count dips through a thin coral line on the floor and comes back up reduced by one, left to right with a LaggedStart. Why: this is the number that Act 3 will explain as the trace, so the change must be seen as one operation applied to all four."
+      },
+      "caption_text": "Now subtract one. The reason comes in a moment.",
+      "formula_id": "a2_count_minus_one",
+      "part_index": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 2.8
+    },
+    {
+      "beat": 8,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "The ring for the prime 23, completely gray, with one post at 3 and two posts that merge into one at 10",
+      "params": {
+        "zoom": 1.0,
+        "phi": 50,
+        "theta": -84,
+        "run_time": 1.6,
+        "frame_center": [
+          2.6,
+          0.2,
+          0.2
+        ],
+        "position": [
+          3.7,
+          0.2,
+          0
+        ],
+        "geometry": "The ring for 59 fades out and the gray ring takes its place: centre (3.7, 0.2), R=2.0, everything in #b0aea5. A single gray post stands at 3. At 10 two slim gray posts slide together and become one thicker post.",
+        "notes": "The card is removed first. One small gray note 'discriminant -23' (font_size 24), computed in the file as -4*(-1)**3 - 27*(-1)**2, fixed at the upper right. No gold, no coral on this ring. The other three rings are dimmed to 0.3.",
+        "camera_after_arrival": "Ambient rotation at rate 0.04."
+      },
+      "caption_text": "At 23 two roots collide, so we set it aside.",
+      "formula_id": "a2_discriminant",
+      "part_index": 6,
+      "seconds": 3.0
+    },
+    {
+      "beat": 9,
+      "act_number": 2,
+      "verb": "RETURN_2D",
+      "target": "Rest pose above the row of rings; the four reduced numbers -1, 0, 0, 2 are the last coral things still lit",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.0,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "notes": "The number 2 of the ring for 59 is shown again on the floor at (3.7, 0.2) as the gray ring fades."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.0
+    },
+    {
+      "beat": 1,
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'A prime can move a triangle.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.7,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "font_size": 72,
+        "timing": "fade in 0.7, hold 1.6, fade out 0.5"
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 2,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "The three complex roots of the cubic glide into the corners of an equal-sided triangle",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "geometry": "Start: numpy roots of [1, 0, -1, -1], drawn at 1.6 units per unit, as three coral balls with thin lines between them. End: corners at radius 2.2 and angles 0, 120 and 240 degrees. The real root goes to the corner at 0 degrees.",
+        "motion": "Why: it is a relabelling, the roots become names for corners. It is not a claim about distances, and the caption must be on screen before the glide starts."
+      },
+      "caption_text": "Name the corners after the three roots.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 3,
+      "act_number": 3,
+      "verb": "TILT_3D",
+      "target": "The triangle becomes a solid prism above a coral deck; the prime 2 falls on the deck and the prism makes a third-turn",
+      "params": {
+        "zoom": 0.85,
+        "phi": 62,
+        "theta": -60,
+        "run_time": 1.6,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0.9
+        ],
+        "geometry": "Deck: disc of radius 3.2 at z = -1.2 with a coral rim. Prism: corners at radius 2.2, half thickness 0.2, centre height z = 0.9, corner balls of radius 0.32. The prime is an off-white number standing on a small stone that drops to the front of the deck at (0, -2.5, -1.2).",
+        "motion": "The stone lands, a ring of light runs over the deck, and the prism rotates by 120 degrees about the vertical axis in 1.4 s. All three corner balls leave their places and stay coral: an off-white ball means 'this corner stays', and here there is none.",
+        "camera_after_arrival": "Theta sweep at rate 0.08."
+      },
+      "caption_text": "At 2: a third of a turn. No corner stays.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 4,
+      "act_number": 3,
+      "verb": "ORBIT",
+      "target": "The prime 5 falls and the prism flips through space; one corner stays",
+      "params": {
+        "zoom": 0.85,
+        "phi": 62,
+        "theta": "continues, rate 0.08",
+        "run_time": 3.6,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0.9
+        ],
+        "geometry": "Axis: a gray rod along the x axis at z = 0.9, drawn only OUTSIDE the prism, from x = -3.2 to -1.15 and from 2.5 to 3.4. A rod drawn through the prism shows through it and looks wrong.",
+        "motion": "Half-turn about the x axis in 1.6 s. The corner at 0 degrees turns off-white and does not move; the other two exchange places.",
+        "notes": "One small gray note 'which flip: not determined' (font_size 24), fixed at the upper right.",
+        "still_checked": "Rendered in the middle of the flip, at 50 degrees. The solid prism, the fixed white corner and the deck below are clear."
+      },
+      "caption_text": "At 5: a flip. One corner stays.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 5,
+      "act_number": 3,
+      "verb": "ORBIT",
+      "target": "The prime 59 falls and the prism does not move at all",
+      "params": {
+        "zoom": 0.9,
+        "phi": 60,
+        "theta": "slows to rate 0.03",
+        "run_time": 2.6,
+        "frame_center": [
+          0,
+          0,
+          0.1
+        ],
+        "position": [
+          0,
+          0,
+          0.9
+        ],
+        "motion": "The stone lands at 0.7 s and the same ring of light runs over the deck. The prism stays exactly where it is, and all three corner balls turn off-white together. Hold this stillness for the full remaining 1.9 s. Act 5 depends on it.",
+        "notes": "The note about the flip and the axis rod are gone before the stone lands."
+      },
+      "caption_text": "At 59: nothing moves. All three corners stay.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 6,
+      "act_number": 3,
+      "verb": "RETURN_2D",
+      "target": "Three matrices lie side by side on the floor, one for each motion, with a small flat triangle above each",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": "columns at x = -4.5, 0, 4.5; small triangles at y = 2.4; matrices at y = 0.7; the trace lines will appear at y = -1.1",
+        "geometry": "Each matrix is a Manim Matrix built from the entry strings of the dossier, font_size about 36, coral, with rho(Frob_2) ~, rho(Frob_5) ~ and rho(Frob_59) = to the left (font_size 30). Triangles of radius 0.6 with one corner at 0 degrees; corners that stay are off-white.",
+        "notes": "The prism splits into the three small triangles during the camera move. This shot shows a3_matrix_turn, a3_matrix_flip and a3_matrix_still together, as one row."
+      },
+      "caption_text": "A matrix is a motion, written down as four numbers.",
+      "formula_id": "a3_matrix_turn",
+      "part_index": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 2.6
+    },
+    {
+      "beat": 7,
+      "act_number": 3,
+      "verb": "TERM_TOUR",
+      "target": "Three stops, one on each matrix: the two diagonal entries glow, slide down, and join into the trace",
+      "params": {
+        "zoom": 2.2,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.7,
+        "position": [
+          -4.5,
+          -0.1,
+          0
+        ],
+        "stops": [
+          {
+            "frame_center": [
+              -4.5,
+              -0.1,
+              0
+            ],
+            "formula_id": "a3_trace_turn",
+            "part_index": 5,
+            "caption": "A third-turn gives minus one.",
+            "seconds": 1.6
+          },
+          {
+            "frame_center": [
+              0,
+              -0.1,
+              0
+            ],
+            "formula_id": "a3_trace_flip",
+            "part_index": 5,
+            "caption": "A flip gives zero.",
+            "seconds": 1.6
+          },
+          {
+            "frame_center": [
+              4.5,
+              -0.1,
+              0
+            ],
+            "formula_id": "a3_trace_still",
+            "part_index": 5,
+            "caption": "Standing still gives two. Remember it.",
+            "seconds": 1.6
+          }
+        ],
+        "notes": "Move 0.7 s, then 0.9 s at each stop. Use get_entries()[0] and get_entries()[3] for the diagonal and compute the trace from the matrix. On screen only the two entries and their sum are needed below the matrix. The columns that are not visited are dimmed to 0.25. The coral 2 of the third stop gets one glow layer, because it returns in Act 5."
+      },
+      "caption_text": "A third-turn gives minus one. / A flip gives zero. / Standing still gives two. Remember it.",
+      "formula_id": "a3_trace_still",
+      "part_index": 5,
+      "seconds": 4.8
+    },
+    {
+      "beat": 8,
+      "act_number": 3,
+      "verb": "PULL_BACK",
+      "target": "All three columns with their traces -1, 0 and 2, and the rule in one line below them",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.4,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          -2.3,
+          0
+        ],
+        "geometry": "Rule: font_size 42, centred at (0, -2.3, 0).",
+        "motion": "The off-white corners of the small triangles pulse and are counted: 0, 1, 3. The '- 1' of the rule pulses. This pays the debt of Act 2."
+      },
+      "caption_text": "Corners that stay, minus one: that is the trace.",
+      "formula_id": "a3_trace_rule",
+      "part_index": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "seconds": 3.4
+    },
+    {
+      "beat": 9,
+      "act_number": 3,
+      "verb": "CAPTION",
+      "target": "The name for what has been seen; the rule fades and the three matrices stay for a moment",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.5,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": "lower third",
+        "motion": "During the last 0.6 s every coral object fades to black, so that Act 4 starts with no coral in the frame."
+      },
+      "caption_text": "A Galois representation turns primes into matrices.",
+      "formula_id": "a3_matrix_still",
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 1,
+      "act_number": 4,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'Now forget the equation.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.6,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "font_size": 76,
+        "timing": "fade in 0.6, hold 1.3, fade out 0.5"
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 2,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "Blue factor tiles arrive one after another: a dense family, then a sparse family that steps by 23",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.2,
+        "position": "dense line at y = 0.8 (parts 0 to 4), sparse line at y = -0.8 (parts 5 to 7)",
+        "geometry": "Font_size 48, blue #6a9bcc, each factor on a dark tile with a thin blue edge.",
+        "motion": "LaggedStart with a lag of 0.22 s. The 23 stays in plain view and nothing is said about it."
+      },
+      "caption_text": "A wave made only by multiplying.",
+      "formula_id": "a4_factor_tiles",
+      "part_index": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "seconds": 3.2
+    },
+    {
+      "beat": 3,
+      "act_number": 4,
+      "verb": "TILT_3D",
+      "target": "The blue landscape: the real part of the product raised over the disc |q| <= 0.8",
+      "params": {
+        "zoom": 0.95,
+        "phi": 60,
+        "theta": -20,
+        "run_time": 2.6,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "geometry": "Point (4.4*(|q|/0.8)*cos t, 4.4*(|q|/0.8)*sin t, 1.15*Re f(q)). One linear height scale, no clipping (true height from about -1.36 to 1.41). 12 angular patches in the one color #6a9bcc, plus a glow tube along the rim, cut into 6 arcs so that it stays smooth.",
+        "motion": "The tiles sink into the floor. The surface appears in four steps with the partial products M = 1, 2, 5 and 80, each a Transform of 0.6 s, so that the rim gains its ripples while the camera descends. Near the centre it remains a gentle slope.",
+        "card": "One fixed card at the top with a dark plate: the height formula with |q| <= 0.8, written from the constant in the file.",
+        "camera_after_arrival": "Ambient rotation at rate 0.1. The camera is never still.",
+        "still_checked": "Rendered at theta -20: the ripples along the rim are clearly visible against the dark. Theta -55 hides them. White contour rings on the surface look like cables, so leave them out."
+      },
+      "caption_text": "Height: the real part of the product, on a disc.",
+      "formula_id": "a4_height",
+      "part_index": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "seconds": 5.4
+    },
+    {
+      "beat": 4,
+      "act_number": 4,
+      "verb": "ORBIT",
+      "target": "The surface separates into a tower of thin rippling layers: n = 1, 2, 3, 6, 8",
+      "params": {
+        "zoom": 0.85,
+        "phi": 70,
+        "theta": "-20 to about -50, one slow sweep",
+        "rate": 0.1,
+        "run_time": 5.0,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "geometry": "Layer number j (j = 0 to 4) at height z = -2.6 + 1.3*j, radius 2.7: point height 0.38*a_n*(r/2.7)^n*cos(n*t). Take n and a_n from the computed coefficient list, so that the layers 4, 5 and 7 are missing because their strength is 0. Color #6a9bcc, 6 patches per layer, a blue glow tube on each rim.",
+        "motion": "The surface shrinks to radius 2.7 and its layers lift one after another, from the bottom: one crest, two crests, three, six, eight.",
+        "notes": "The card is removed. Small gray note 'each layer rescaled' (font_size 24), fixed at the upper right. It must be visible for the whole shot.",
+        "still_checked": "Rendered. This is one of the strongest pictures of the film: a tower of scalloped discs with the number of ripples growing upward."
+      },
+      "caption_text": "Like a chord: one sound made of pure tones.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 5.0
+    },
+    {
+      "beat": 5,
+      "act_number": 4,
+      "verb": "RETURN_2D",
+      "target": "The layers fall back together, and the wave settles behind the floor as a dim disc",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.7,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "motion": "The tower collapses into the same full surface as before, not into the sum of the five visible layers. Then the surface dims to opacity 0.15.",
+        "notes": "The note 'each layer rescaled' leaves when the layers have merged."
+      },
+      "caption_text": "Put all the layers back: the same wave.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.0
+    },
+    {
+      "beat": 6,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "The product line becomes the expanded line q - q^2 - q^3 + q^6 + q^8 - q^13 - q^16 + q^23 - ...",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "position": "product line at (0, 1.6, 0), font_size 44; expanded line at (0, 0.2, 0), font_size 50",
+        "motion": "Show the product line for 0.9 s. Then its factors flow down and become the terms, from left to right. Why: the viewer must see that the whole numbers are forced by the multiplication and not chosen.",
+        "notes": "Terms are built from the coefficient list computed with exact integers. The product line dims to 0.3 once the expansion is complete. End of the line: a_4_eta_product is the source, a4_expansion is the result."
+      },
+      "caption_text": "Multiply it out, and whole numbers appear.",
+      "formula_id": "a4_expansion",
+      "part_index": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "seconds": 3.0
+    },
+    {
+      "beat": 7,
+      "act_number": 4,
+      "verb": "ZOOM_IN",
+      "target": "The second term, -q^2",
+      "params": {
+        "zoom": 2.6,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "frame_center": "centre of part 1 of the expansion",
+        "position": "centre of part 1, near (-4.0, 0.2, 0)",
+        "motion": "All other parts dim to 0.3. Under the lone minus sign the full number -1 appears in blue (font_size 40, 0.6 units below the term), because a lone minus sign means -1."
+      },
+      "caption_text": "The number in front says how strong that vibration is.",
+      "formula_id": "a4_expansion",
+      "part_index": 1,
+      "seconds": 3.0
+    },
+    {
+      "beat": 8,
+      "act_number": 4,
+      "verb": "PULL_BACK",
+      "target": "The coefficients at the primes 2, 3, 5, 7, 11, 13 drop out of the line and form a blue row",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": "primes at y = -1.3 (off-white, font_size 30), blue numbers at y = -2.0 (font_size 48), x = -4.0 to 4.0 with a step of 1.6",
+        "motion": "The values come from the list: -1, -1, 0, 0, 0, -1. The zeros appear out of the gaps in the line.",
+        "notes": "This caption is only a name. No picture here claims to display the symmetry."
+      },
+      "caption_text": "An automorphic form: a wave with exact symmetry, and a list.",
+      "formula_id": "a4_expansion",
+      "part_index": null,
+      "seconds": 3.2
+    },
+    {
+      "beat": 9,
+      "act_number": 4,
+      "verb": "BEAT",
+      "target": "The blue row stands alone",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.4,
+        "position": [
+          0,
+          -1.7,
+          0
+        ],
+        "notes": "The expanded line fades. Only the primes and the blue numbers stay lit. Complete stillness."
+      },
+      "caption_text": "At the primes: minus one, minus one, zero, zero, zero, minus one.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.6
+    },
+    {
+      "beat": 1,
+      "act_number": 5,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'Put the two lists face to face.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.7,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "font_size": 68,
+        "timing": "fade in 0.7, hold 1.6, fade out 0.5"
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 2,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "The prime street from 2 to 59, the small prism at the back left, the small wave at the back right; the first pair meets at the prime 2",
+      "params": {
+        "zoom": 0.95,
+        "phi": 20,
+        "theta": -90,
+        "run_time": 1.0,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          -6.24,
+          -1.3,
+          0
+        ],
+        "geometry": "17 places at x_i = (i - 8)*0.78 for i = 0 to 16, so 2 is at x = -6.24, 23 at x = 0 and 59 at x = 6.24. Coral slot y = -0.9, blue slot y = -1.65, contact line y = -1.3, engraved primes at y = -2.25 (font_size 26, off-white; 23 in gray). Prism: centre (-3.7, 2.4, 0.9), corner radius 1.8, half thickness 0.18, lying flat, off-white corner balls. Wave: centre (3.7, 2.4), radius 2.1, height 0.9 + 0.6*Re f(q), color #6a9bcc in 8 patches.",
+        "motion": "A coral -1 leaves the prism and lands in the coral slot at 2. A blue -1 leaves the wave and lands in the blue slot. Pause 0.4 s. They slide together and, only at contact, become one gold disc (radius 0.34, height 0.22) with the number in dark ink #0c0c0b on top. This is the first gold of the whole film: give it a short glow.",
+        "notes": "Coral values: root count modulo p, minus 1. Blue values: coefficient list of the product. Two separate routines."
+      },
+      "caption_text": "From the triangle, minus one. From the wave, minus one.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 3,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "The pairs at 3 and at 5 lock",
+      "params": {
+        "zoom": 0.95,
+        "phi": 20,
+        "theta": -90,
+        "run_time": 2.4,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          -5.07,
+          -1.3,
+          0
+        ],
+        "motion": "1.3 s for the pair at 3 (-1 and -1), 1.1 s for the pair at 5 (0 and 0). Same arrival, same contact, same gold."
+      },
+      "caption_text": "Gold means that two numbers have met.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.0
+    },
+    {
+      "beat": 4,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "The rhythm quickens: 7, 11, 13, 17, 19, then the gray place at 23, then 29 to 53",
+      "params": {
+        "zoom": 0.95,
+        "phi": 20,
+        "theta": -90,
+        "run_time": 4.6,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          -1.3,
+          0
+        ],
+        "motion": "The five pairs up to 19 take 1.8 s together, each faster than the one before. At 23 a gray disc with a gray 1 appears and nothing slides, nothing locks: 0.7 s of interrupted rhythm. Then 29, 31, 37, 41, 43, 47 and 53 run through in 2.0 s as a LaggedStart.",
+        "notes": "The gray disc stays visible for the rest of the act. The place at 59 stays empty and dark."
+      },
+      "caption_text": "Twenty-three is set aside. Every other pair locks.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.8
+    },
+    {
+      "beat": 5,
+      "act_number": 5,
+      "verb": "BEAT",
+      "target": "Fifteen gold discs, one gray disc, one empty place",
+      "params": {
+        "zoom": 0.95,
+        "phi": 20,
+        "theta": -90,
+        "run_time": 0.4,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          -1.3,
+          0
+        ],
+        "notes": "No motion except the change of caption. The fifteen is counted in the file."
+      },
+      "caption_text": "Fifteen pairs, all minus one or zero. Only luck?",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.6
+    },
+    {
+      "beat": 6,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "The coral 2 lands at 59 and is lit alone; the blue place below it is empty; the world dims",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          6.24,
+          -0.9,
+          0
+        ],
+        "motion": "The prism stands still and its three white corners pulse once. The coral 2 leaves it and lands at (6.24, -0.9). Then prism, wave and all other discs dim to 0.12. The empty blue slot at (6.24, -1.65) shows only a thin blue outline. The camera levels to the top-down pose at the same time, ready to fall."
+      },
+      "caption_text": "At 59 the triangle stands still. Its number is two.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.2
+    },
+    {
+      "beat": 7,
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "THE BIG ZOOM, part one: straight down into the empty blue place, which opens onto the expanded wave, then a flight along the powers of q as far as q^59",
+      "params": {
+        "zoom": 3.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 4.8,
+        "frame_center": "from (6.24, -1.65, 0), then along the line to the coefficient of q^59",
+        "position": [
+          6.24,
+          -1.65,
+          0
+        ],
+        "geometry": "The expanded line starts in the empty slot and runs to the RIGHT along y = -1.65. It holds every nonzero term from q to +q^62, built from the exact integer list: 24 terms up to 59. Font_size 24, average step about 0.55 units, blue; the full line is about 14 units long. The window from -q^54 to +q^62 uses the parts of the dossier, with the 2 as its own part.",
+        "motion": "1.5 s: the camera falls to zoom 3 above the slot, whose outline opens like an iris and shows the first term q. 3.3 s: one eased flight to the right along the line, slow, fast, slow, no stop, arriving with the coefficient of q^59 near the centre of the frame.",
+        "notes": "Everything else in the act is at opacity 0 during the flight. The surface is not used here: at this height the layer is far too thin to see, so the number comes from the product and not from the picture."
+      },
+      "caption_text": "The same wave, multiplied out further. Small terms pass by.",
+      "formula_id": "a5_expansion_59",
+      "part_index": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "seconds": 5.0
+    },
+    {
+      "beat": 8,
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "THE BIG ZOOM, part two: the coefficient of q^59, the single digit 2, until it fills the frame; then silence",
+      "params": {
+        "zoom": 3.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "frame_center": "exact centre of part 4",
+        "position": "exact centre of part 4",
+        "motion": "First 0.9 s: only 'q^59' is lit and the caption names it. Then the neighbours fade, and the digit grows in place to about 1.4 units high, more than half of the visible height at zoom 3, while the camera settles on its centre (1.2 s). Last 1.1 s: complete stillness. No glow pulse, no drift.",
+        "notes": "The caption fades out as the digit begins to grow, so the frame holds the digit and nothing else. The digit is the string of the computed coefficient; do not type it."
+      },
+      "caption_text": "This is vibration number 59.",
+      "formula_id": "a5_expansion_59",
+      "part_index": 4,
+      "seconds": 3.2
+    },
+    {
+      "beat": 9,
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "One continuous move: the camera carries the blue 2 back to its place, it meets the coral 2, they fuse in gold, and the whole locked row appears between the still triangle and the wave",
+      "params": {
+        "zoom": 0.88,
+        "phi": 52,
+        "theta": -90,
+        "run_time": 2.8,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          6.24,
+          -1.3,
+          0
+        ],
+        "geometry": "The disc at 59 is taller than the others: height 0.5 instead of 0.22, with the gold 2 on top.",
+        "motion": "The camera starts back along the line and rises at the same time. The blue 2 shrinks to its normal size and travels with it to the slot at (6.24, -1.65), arriving at 1.5 s. The rest of the expanded line is removed. At 1.7 s blue meets coral, gold flashes once. The prism, the wave and the row come back to full light while the camera reaches the tilted view. Then a slow theta drift at rate 0.03 until the end of the shot.",
+        "notes": "This is the slowest and largest gesture of the film. Do not cut it into two camera moves.",
+        "still_checked": "Rendered at phi 52, zoom 0.88: 17 discs across the front with 23 in gray and a tall 59, the solid triangle behind on the left and the wave behind on the right. The numbers on the discs are easy to read."
+      },
+      "caption_text": "The wave never saw the equation. At 59, both say two.",
+      "formula_id": "a5_lock_59",
+      "part_index": 2,
+      "seconds": 4.0
+    },
+    {
+      "beat": 10,
+      "act_number": 5,
+      "verb": "RETURN_2D",
+      "target": "Rest pose; behind the row a field of small beads appears, one for each prime below 1000, with a visible edge and faint outlines beyond it",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.3,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          1.4,
+          0
+        ],
+        "geometry": "4 rows of 42 beads, step 0.3 in x and 0.4 in y, bead radius 0.09, rows from y = 2.0 down to y = 0.8. The prism and the wave fade out to make room. 167 beads are gold because the file compared both lists at that prime, and the bead of 23 is gray. After the last bead a thin gray edge line labelled 'below 1000' (font_size 22), and past it a few empty outlines without numbers.",
+        "motion": "The beads fill in 1.0 s during the camera move, then stillness."
+      },
+      "caption_text": "Checked at every prime below 1000, except 23.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 1,
+      "act_number": 6,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'It happens again.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.5,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "font_size": 80,
+        "timing": "fade in 0.5, hold 1.1, fade out 0.4"
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.0
+    },
+    {
+      "beat": 2,
+      "act_number": 6,
+      "verb": "TILT_3D",
+      "target": "A 7 by 7 field of gray pegs; nine of them rise in coral, and a tenth point hangs above the field",
+      "params": {
+        "zoom": 0.88,
+        "phi": 58,
+        "theta": -78,
+        "run_time": 1.8,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          -2.6,
+          0,
+          -0.8
+        ],
+        "geometry": "Plate 5.6 x 5.6 centred at (-2.6, 0, -0.8), colors #1c1c1a to #30302c. Peg of (X, Y) at (-2.6 + (X-3)*0.8, (Y-3)*0.8). Gray pegs: radius 0.11, height 0.16. Solutions: coral, radius 0.2, height 1.3, round caps. Point at infinity: a pale coral ball of radius 0.34 at (-2.6, 0, 2.1), apart from the grid.",
+        "motion": "The file tests (Y*Y + Y - X**3 + X*X) % 7 == 0 at all 49 pairs. A line of light sweeps over the field and the nine solutions rise behind it. Then the tenth ball lights up above.",
+        "card": "One fixed card at the top: y^2 + y = x^3 - x^2 in coral.",
+        "camera_after_arrival": "Ambient rotation at rate 0.06.",
+        "still_checked": "Rendered. With the ball at height 2.1 and zoom 0.88 everything is inside the frame. A ball at height 3.6 is cut off."
+      },
+      "caption_text": "Nine pegs solve it, and one point stands at infinity.",
+      "formula_id": "a6_curve",
+      "part_index": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "seconds": 4.6
+    },
+    {
+      "beat": 3,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "The count on the card: 7 + 1 - 10 = -2",
+      "params": {
+        "zoom": 0.95,
+        "phi": 56,
+        "theta": "continues, rate 0.06",
+        "run_time": 1.2,
+        "frame_center": [
+          -1.2,
+          0,
+          0.2
+        ],
+        "position": "fixed card at the top of the frame",
+        "motion": "The new card replaces the old one. The ten coral objects pulse together as the 10 appears, then the -2 appears in coral.",
+        "notes": "The 10 and the -2 are written from the count in the file."
+      },
+      "caption_text": "Count the points; compare with p + 1.",
+      "formula_id": "a6_count_7",
+      "part_index": [
+        4,
+        5,
+        6
+      ],
+      "seconds": 3.2
+    },
+    {
+      "beat": 4,
+      "act_number": 6,
+      "verb": "ORBIT",
+      "target": "The second blue landscape lights up on the right of the field",
+      "params": {
+        "zoom": 0.95,
+        "phi": 58,
+        "theta": "continues, rate 0.1",
+        "run_time": 2.8,
+        "frame_center": [
+          1.6,
+          0,
+          0.1
+        ],
+        "position": [
+          4.0,
+          0,
+          0.1
+        ],
+        "geometry": "Point (4.0 + 2.3*(|q|/0.8)*cos t, 2.3*(|q|/0.8)*sin t, 0.1 + 0.4*Re g(q)) with g(q) = q*prod_{m=1..60}(1-q^m)^2(1-q^(11m))^2, |q| <= 0.8. 8 to 12 patches, one color #6a9bcc.",
+        "card": "The card changes to the second product.",
+        "notes": "The height scale differs from the one in Act 4. Do not suggest a common scale.",
+        "still_checked": "Rendered next to the peg field. Its ridges are deeper and more numerous than those of the first wave, so it clearly reads as another wave."
+      },
+      "caption_text": "A second wave, again made only by multiplying.",
+      "formula_id": "a6_eta_product",
+      "part_index": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "seconds": 2.8
+    },
+    {
+      "beat": 5,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "Two rows of posts with true signed height for the primes 2 to 101, coral in front, blue behind; gold bars close on every good pair",
+      "params": {
+        "zoom": 0.95,
+        "phi": 66,
+        "theta": -68,
+        "run_time": 1.8,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "geometry": "26 primes at x = (i - 12.5)*0.5. Coral posts at y = -0.55 with height 0.2*(p + 1 - #E), blue posts at y = 0.55 with height 0.2*a_p, radius 0.17, round caps, negative values below the floor. Two thin glowing lines mark height zero, coral at y = -0.55 and blue at y = 0.55. A gold bar joins the two caps of each good pair. The pair at 11 is gray and has no bar. A zero value is a small flat cap on the line.",
+        "motion": "The peg field, the wave and the card leave as the camera moves. The posts grow from the zero lines in 1.4 s, then the gold bars close from left to right in 1.0 s.",
+        "notes": "23 is an ordinary good prime here: normal colors. Do NOT put an opaque floor plate under the posts; it hides the negative ones.",
+        "camera_after_arrival": "Ambient rotation at rate 0.08.",
+        "still_checked": "Rendered. Without a plate the posts above and below the zero lines are all readable and the equal heights are obvious."
+      },
+      "caption_text": "New equation, new wave. The numbers agree again.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.8
+    },
+    {
+      "beat": 6,
+      "act_number": 6,
+      "verb": "ZOOM_IN",
+      "target": "The tallest pair, at the prime 89: two posts of exactly the same height",
+      "params": {
+        "zoom": 2.0,
+        "phi": 72,
+        "theta": -58,
+        "run_time": 1.2,
+        "frame_center": [
+          5.25,
+          0,
+          1.5
+        ],
+        "position": [
+          5.25,
+          0,
+          0
+        ],
+        "card": "One fixed card at the top: 89 + 1 - 75 = 15 = a_89, the 15 in gold, the 75 coral, a_89 blue. All values computed.",
+        "motion": "The camera runs low along the row toward 89 and the pair rises above the frame centre. Continuous drift at rate 0.05 after arrival."
+      },
+      "caption_text": "At 89: fifteen on both sides.",
+      "formula_id": "a6_peak_89",
+      "part_index": 6,
+      "seconds": 2.4
+    },
+    {
+      "beat": 7,
+      "act_number": 6,
+      "verb": "PULL_BACK",
+      "target": "The whole row from above, a band of beads for our check, its edge at 600, and the credit for the theorem beside the faint part",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          1.7,
+          0
+        ],
+        "geometry": "Band above the row: 109 beads in 3 rows (step 0.3 in x, 0.35 in y) near y = 1.7, left part of the frame: 108 gold because both lists were compared, 11 in gray. A thin gray edge line after the last bead, then empty outlines to the right.",
+        "notes": "One text block for the credit, off-white, font_size 28, at (0, -1.9, 0): 'Wiles, Taylor\u2013Wiles, Breuil\u2013Conrad\u2013Diamond\u2013Taylor'. It stays at least 2.4 s. The camera ends in the rest pose; no further move is needed."
+      },
+      "caption_text": "We checked below 600, except 11. The theorem covers all good primes.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 1,
+      "act_number": 7,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'One list. Both sides carry it.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.6,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "font_size": 72,
+        "timing": "fade in 0.6, hold 1.5, fade out 0.5"
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.6
+    },
+    {
+      "beat": 2,
+      "act_number": 7,
+      "verb": "TRANSFORM",
+      "target": "The gold -1 of the prime 2 opens like a seed into two points on a circle, whose arrows add up to -1",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.6,
+        "position": [
+          0,
+          0.5,
+          0
+        ],
+        "geometry": "Unit circle drawn with radius 1.8, thin off-white line, centre (0, 0.5). The two points are the eigenvalues of the third-turn matrix, computed in the file. The small formula lies at (0, -2.2, 0), font_size 34.",
+        "motion": "The gold disc at the centre splits and its halves fly to the two points. The two arrows are then placed end to end: up and down cancel, and the tip lands on -1. Why: the single number of the earlier acts was the sum of a short list, and the general statement is about the list.",
+        "notes": "The blue list is the pair of roots of X^2 - a_2 X + (a_2^2 - a_4), taken from the wave alone. Draw it as thin blue rings around the same two points at the end of the shot."
+      },
+      "caption_text": "Each number was the sum of two hidden numbers.",
+      "formula_id": "a7_seed",
+      "part_index": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "seconds": 4.0
+    },
+    {
+      "beat": 3,
+      "act_number": 7,
+      "verb": "TILT_3D",
+      "target": "The list grows into a column of balls, coral facing blue; the blue column changes its order and still fits; a gold frame closes around both",
+      "params": {
+        "zoom": 0.95,
+        "phi": 62,
+        "theta": -72,
+        "run_time": 1.6,
+        "frame_center": [
+          0,
+          -4.5,
+          -0.9
+        ],
+        "position": [
+          0,
+          -4.5,
+          -0.95
+        ],
+        "geometry": "First column pair of the corridor: coral balls at x = -1.5, blue balls at x = 1.5, radius 0.34, heights z = -1.9, -0.95 and 0. Gold frame: rounded rectangle with half width 2.15 and half height 1.5, centre height -0.95.",
+        "motion": "The balls rise from the floor. The blue balls change places once (0.8 s) and settle opposite the coral ones. The gold frame draws itself around both columns.",
+        "notes": "Small gray note 'schematic' (font_size 24), fixed at the upper right, visible in this shot and the next. For general n these are not computed values.",
+        "camera_after_arrival": "Ambient rotation at rate 0.05."
+      },
+      "caption_text": "Now n numbers each side: the same list, in any order.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.0
+    },
+    {
+      "beat": 4,
+      "act_number": 7,
+      "verb": "ORBIT",
+      "target": "A corridor of matched columns that runs into the depth; two gray pairs near the start, then only gold frames",
+      "params": {
+        "zoom": 0.72,
+        "phi": 62,
+        "theta": "-72 to about -62",
+        "rate": 0.05,
+        "run_time": 3.6,
+        "frame_center": [
+          0,
+          0.5,
+          -0.6
+        ],
+        "position": [
+          0,
+          1.5,
+          -0.95
+        ],
+        "geometry": "7 column pairs at y = -4.5 + 2.0*k for k = 0 to 6. The pairs k = 1 and k = 2 are gray and have no frame. The last frames fade to opacity 0.4.",
+        "motion": "The pairs light up one after another into the depth while the camera pulls back and rises (first 1.8 s), then only the slow sweep. On the floor in front of the first pair a small olive letter p turns into v.",
+        "notes": "Do not suggest that the general case has exactly two or one exceptions; the gray pairs simply stop.",
+        "still_checked": "Rendered at zoom 0.72, theta -72. The full corridor is in frame and the depth is clear. At zoom 0.85 the far end is cut off at the top."
+      },
+      "caption_text": "Almost every means: all except finitely many.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 3.6
+    },
+    {
+      "beat": 5,
+      "act_number": 7,
+      "verb": "RETURN_2D",
+      "target": "The two Lean lines of Matching lie on the floor, exactly as copied",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.5,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": "line 1 at y = 0.7, line 2 at y = -0.1, both starting at x = -6.5, line 2 indented by the width of two spaces",
+        "geometry": "Both lines at one common scale; the longer line is about 13 units wide. Monospace face. All code dimmed to 0.45 except the word Matching, which is gold.",
+        "notes": "One small gray label 'Challenge.lean, lines 23713 to 23714' (font_size 22) at (0, 1.7, 0). The corridor sinks out of the frame before the text appears. Test the glyphs before rendering."
+      },
+      "caption_text": "The library gives this meeting a name: Matching.",
+      "formula_id": "a7_lean_line_1",
+      "part_index": 1,
+      "seconds": 3.0
+    },
+    {
+      "beat": 6,
+      "act_number": 7,
+      "verb": "TERM_TOUR",
+      "target": "Three stops along the second Lean line: the list, the wave, the Galois side",
+      "params": {
+        "zoom": 3.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.9,
+        "position": "along line 2, y = -0.1",
+        "stops": [
+          {
+            "frame_center": "centre of parts 0 to 1",
+            "zoom": 3.0,
+            "formula_id": "a7_lean_line_2",
+            "part_index": [
+              0,
+              1
+            ],
+            "color": "gold #d4a27f",
+            "caption": "There is one list, called b.",
+            "seconds": 2.0
+          },
+          {
+            "frame_center": "centre of parts 3 to 4",
+            "zoom": 2.6,
+            "formula_id": "a7_lean_line_2",
+            "part_index": [
+              3,
+              4
+            ],
+            "color": "blue #6a9bcc, the b in gold",
+            "caption": "The wave has this list.",
+            "seconds": 2.0
+          },
+          {
+            "frame_center": "centre of parts 6 to 9",
+            "zoom": 2.1,
+            "formula_id": "a7_lean_line_2",
+            "part_index": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "color": "coral #d97757, the b in gold",
+            "caption": "At almost every v, the Galois side has it too.",
+            "seconds": 2.6
+          }
+        ],
+        "notes": "0.9 s of travel, the rest is stillness at each stop. Only the visited part is at full light. Check the width of the third group and lower its zoom, but not below 2.0, if it does not fit."
+      },
+      "caption_text": "There is one list, called b. / The wave has this list. / At almost every v, the Galois side has it too.",
+      "formula_id": "a7_lean_line_2",
+      "part_index": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "seconds": 6.6
+    },
+    {
+      "beat": 7,
+      "act_number": 7,
+      "verb": "PULL_BACK",
+      "target": "The whole definition again; the three letters b pulse together in gold",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.1,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0.3,
+          0
+        ],
+        "motion": "psi stays blue, rho stays coral, the three b's (part 1, part 4 and the b inside part 9) pulse once at the same moment. This is the quiet second revelation: let it stand."
+      },
+      "caption_text": "One list, two owners.",
+      "formula_id": "a7_lean_line_2",
+      "part_index": [
+        1,
+        4,
+        9
+      ],
+      "seconds": 2.2
+    },
+    {
+      "beat": 8,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "Two short columns of tokens; a gold thread leaves a blue token and finds one coral token",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 2.0,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": "coral tokens at x = -4.0, blue tokens at x = 4.0, y = 2.0, 0.7 and -0.6",
+        "geometry": "Discs of radius 0.4. The first coral disc carries the letter rho, the first blue disc carries the letter pi.",
+        "motion": "The Lean lines fade first. The thread travels from RIGHT to LEFT, blue to coral, 1.6 s: the field named 'galois' starts from the wave and gives rho.",
+        "notes": "One small gray note 'schematic, excerpt of AdicReciprocity' (font_size 22) at (0, 3.0, 0)."
+      },
+      "caption_text": "The library states: every algebraic wave of this kind has a Galois partner.",
+      "formula_id": "a7_wave_to_galois",
+      "part_index": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 3.6
+    },
+    {
+      "beat": 9,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "A second gold thread runs back from a coral token to one blue token; then the partners stay joined",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.6,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0.7,
+          0
+        ],
+        "motion": "This thread travels from LEFT to RIGHT, coral to blue, 1.3 s: the field named 'automorphic' starts from rho and gives the wave. Then the remaining pair joins, and every token has exactly one thread. The act ends in the rest pose."
+      },
+      "caption_text": "And every geometric semisimple representation has a wave. Each determines the other.",
+      "formula_id": "a7_galois_to_wave",
+      "part_index": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 3.2
+    },
+    {
+      "beat": 1,
+      "act_number": 8,
+      "verb": "HEADLINE",
+      "target": "Full-screen statement: 'Stated is not the same as settled.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.6,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "font_size": 66,
+        "timing": "fade in 0.6, hold 1.4, fade out 0.4"
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.4
+    },
+    {
+      "beat": 2,
+      "act_number": 8,
+      "verb": "TILT_3D",
+      "target": "The widest view: the coral prism on its deck, the blue wave on its deck, and between them a file of gold numbers that runs away and fades into the dark",
+      "params": {
+        "zoom": 0.85,
+        "phi": 66,
+        "theta": -84,
+        "run_time": 2.4,
+        "frame_center": [
+          0,
+          0,
+          0.3
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "geometry": "Same two lands as in Act 1: decks of radius 2.8 at (-4.4, 0, -0.4) and (4.4, 0, -0.4), prism at height 1.3, wave with radius 2.5. Between them, standing upright at x = 0, the matched values for 2, 3, 5, 7, 11, 13, 17 and 19 in gold, font_size 40, at y = -3.2 + 1.1*i, opacity falling from 1 to 0.1.",
+        "motion": "The prism makes slow third-turns, each 2 s long with a 1 s rest. The gold numbers light up from front to back.",
+        "notes": "Small gray label 'schematic', fixed at the upper right. No bridge: only the numbers stand in the gap.",
+        "camera_after_arrival": "Ambient rotation at rate 0.04, the calmest of the film.",
+        "still_checked": "Rendered. Both lands are lit solids at equal distance, and the gold numbers recede into the dark between them."
+      },
+      "caption_text": "An equation and a wave: the same numbers at almost every prime.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 4.4
+    },
+    {
+      "beat": 3,
+      "act_number": 8,
+      "verb": "ORBIT",
+      "target": "The same view; the age of the idea",
+      "params": {
+        "zoom": 0.85,
+        "phi": 66,
+        "theta": "continues, rate 0.04",
+        "run_time": 2.8,
+        "frame_center": [
+          0,
+          0,
+          0.3
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "notes": "Only the caption changes. The README's own dates are not shown here, so they cannot be confused with the date of the letter. The checks tiles are left out: there is no time to show all of their parts together."
+      },
+      "caption_text": "January 1967: Langlands writes the idea to Weil.",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 2.8
+    },
+    {
+      "beat": 4,
+      "act_number": 8,
+      "verb": "RETURN_2D",
+      "target": "The camera rises to the top-down pose; both lands dim; every text leaves",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 1.2,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "notes": "Prism and wave fade to opacity 0.12. The gold numbers, the caption and the label go to 0."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 1.2
+    },
+    {
+      "beat": 5,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "The final plate, three lines: 'Anonymous Lean library.' 'Checks in progress on 29 December 2026.' 'This film proves nothing.'",
+      "params": {
+        "zoom": 1.0,
+        "phi": 0,
+        "theta": -90,
+        "run_time": 0.7,
+        "frame_center": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "font_size": 48,
+        "geometry": "Three centred lines at y = 1.0, 0 and -1.0, off-white, on a dark plate with opacity 0.85. All three appear together.",
+        "motion": "Behind the plate the dim prism makes one last third-turn over 4 s. The camera does not move. Hold the plate for at least 5.2 s.",
+        "notes": "No caption, no label, no number beside the plate. It is the last thing that the viewer reads."
+      },
+      "caption_text": "",
+      "formula_id": null,
+      "part_index": null,
+      "seconds": 6.0
+    }
+  ],
+  "camera_score": "Total 236 seconds: 210.4 seconds of shots and 25.6 seconds of automatic flights and clear-outs, in eight acts of 26, 28, 32, 32, 36, 26, 36 and 20 seconds. Play the film as one long breath with a single held note at its centre. ACT 1 is a slow opening sweep: the camera never stops, it crosses the empty gap without hurry, and it lets the dark between the two lands be felt. ACT 2 is light and quick, a walk past four rings, with one small dive into '5 and 0' to teach the viewer that every zoom comes back. ACT 3 slows around the solid triangle: turn, flip, and then a camera that almost stops when the triangle does not move at 59. Remember that stillness, because the whole film leans on it. The three trace stops that follow are even and calm, like a count: minus one, zero, two. ACT 4 is the most fluid movement of the score: a sweep around the wave at the fastest permitted rate of 0.1, a tower of ripples seen from low down, and then a sudden quiet over a row of blue numbers. ACT 5 is the climax. Its first half accelerates pair by pair, stumbles once on purpose at the gray 23, runs on, and stops dead before 59. Then comes the deepest move of the film, which begins at about 58 percent of the running time: straight down into the empty place, a long eased flight along the powers of q at zoom 3, and a fall into one digit. Hold there for a full second with no drift, no glow and no caption. The way out is one continuous gesture that carries the blue 2 home, turns it to gold and opens to the whole row; nothing may cut it. ACT 6 is brisk and confident, low and close to the posts, with one rush toward the tall pair at 89, and it ends flat and sober at the edge of what was checked. ACT 7 pulls back along the corridor to its largest scale and then becomes a reader: three patient stops on one line of code, and a pull-back in which only the three gold letters move. ACT 8 has the slowest orbit of all, at rate 0.04, and then the camera levels out and does not move again, because the last plate must be read and not admired. Three rules hold throughout. In a 3D set piece the camera always drifts; over a formula it stands still; and gold never appears before the first contact in Act 5. For the build: draw each wave from 8 to 12 angular patches in one single blue, keep the triangle a thick prism with corner balls, and never put an opaque plate under posts that go below zero. Those three choices were tested in rendered stills and make the difference between a solid lit world and a flat diagram."
+}

@@ -2,6 +2,12 @@
 
 > Back to the [main README](../README.md) · [Playable Gallery](index.html)
 
+## Two Worlds, the Same Numbers
+
+[Watch the film · 3 min 54 s](https://github.com/HarleyCoops/Math-To-Manim/releases/download/reciprocity-two-worlds-film-2026-12-29/reciprocity-two-worlds-720p.mp4) · [1080p30 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/reciprocity-two-worlds-film-2026-12-29/reciprocity-two-worlds-1080p30.mp4) · [Run record, status and known defects](showcase/reciprocity-two-worlds/)
+
+A cubic equation and a wave carry the same number at every prime except 23. The first of three films about the anonymous Lean library `gln`, whose claims are not settled.
+
 ## The Smallest Shadow
 
 [Watch the film · 3 min 30 s](showcase/assets/the-smallest-shadow.mp4) · [1080p60 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/the-smallest-shadow-film-2026-12-27/the-smallest-shadow-1080p60.mp4) · [Chapters and production record](showcase/the-smallest-shadow/)

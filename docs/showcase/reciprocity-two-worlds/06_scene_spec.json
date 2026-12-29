@@ -1,0 +1,1367 @@
+{
+  "scene_name": "ReciprocityTwoWorldsStory",
+  "scene_class": "ThreeDScene",
+  "palette": {
+    "background": "#0c0c0b",
+    "text": "#faf9f5",
+    "coral": "#d97757",
+    "blue": "#6a9bcc",
+    "olive": "#788c5d",
+    "gold": "#d4a27f",
+    "gray": "#b0aea5",
+    "material_shades": {
+      "coral_deck": [
+        "#2a1a14",
+        "#4a2a1e"
+      ],
+      "prism_side": "#8f4630",
+      "prism_face": "#d97757",
+      "prism_edge": "#f3b79f",
+      "blue_deck": [
+        "#121a24",
+        "#1d2c3e"
+      ],
+      "neutral_plate": [
+        "#1c1c1a",
+        "#30302c"
+      ],
+      "ink_on_gold": "#0c0c0b",
+      "point_at_infinity": "#f3b79f"
+    },
+    "color_identity": {
+      "x, y (unknowns of the two equations)": "matter: coral #d97757",
+      "x^3 - x - 1 and its roots, root counts, corners that stay": "matter: coral #d97757 (a corner ball that does not move turns off-white #faf9f5)",
+      "y^2 + y = x^3 - x^2, E, \\#E(\\mathbb{F}_p)": "matter: coral #d97757",
+      "\\rho": "matter: coral #d97757 (also inside the Lean lines)",
+      "\\mathrm{Frob}_p, \\operatorname{tr}\\rho(\\mathrm{Frob}_p) and the 2 x 2 matrices": "matter: coral #d97757",
+      "G_{\\mathbb{Q}}, G_F, Gal(AlgebraicClosure F/F)": "matter: coral #d97757",
+      "\\alpha_{v,i}": "matter: coral #d97757",
+      "q (disc variable) and q^n": "light: blue #6a9bcc",
+      "\\eta(z)\\eta(23z), \\eta(z)^2\\eta(11z)^2 and all their factors": "light: blue #6a9bcc",
+      "a_n, a_p": "light: blue #6a9bcc (always the wave; the coral side is never called a_p)",
+      "\\beta_{v,i}": "light: blue #6a9bcc",
+      "\\pi (automorphic representation)": "light: blue #6a9bcc",
+      "\\psi (the library's letter for the wave side)": "light: blue #6a9bcc",
+      "b (the one list in the Lean definition, at all three places)": "interaction: gold #d4a27f",
+      "Matching": "interaction: gold #d4a27f",
+      "the equals sign between a coral side and a blue side, and every locked pair of numbers": "interaction: gold #d4a27f (never before the first lock at p = 2 in Act 5; all other equals signs are text #faf9f5)",
+      "p, v (primes and places, as letters in formulas)": "mass/structure: olive #788c5d (numbers engraved on the prime street are text #faf9f5)",
+      "n (length of the list), F, \\ell": "mass/structure: olive #788c5d (n in a_n and q^n is part of the blue symbol)",
+      "=, \\equiv, \\sim, +, -, brackets and unlit Lean code": "neutral text #faf9f5, dimmed when not in focus",
+      "23 in Acts 2 to 5, and 11 in Act 6 (the primes set aside)": "secondary gray #b0aea5. In the factors (1-q^{23m}) and (1-q^{11m}) the numbers are blue. In Act 6 the prime 23 is an ordinary good prime."
+    }
+  },
+  "objects": [
+    {
+      "id": "a1_headline",
+      "kind": "Text",
+      "spec": "Act 1. Full-screen headline, fixed in frame, font_size 72, off-white, two centred lines: 'Two worlds.' / 'The same numbers.'"
+    },
+    {
+      "id": "a1_coral_deck",
+      "kind": "Surface",
+      "spec": "Act 1. Disc of radius 2.8 centred at (-4.4, 0, -0.4), lit_surface with colors #2a1a14 to #4a2a1e. Start the radial range at 0.001 so that no hole shows at the centre."
+    },
+    {
+      "id": "a1_prism",
+      "kind": "VGroup",
+      "spec": "Act 1. Solid triangular prism above the coral deck. In its own frame the corners stand at radius 1.9 and angles 90, 210 and 330 degrees, with half thickness 0.18. Lean it 40 degrees about the x axis, then put its centre at (-4.4, 0, 1.3). Build it from filled Polygons: top face #d97757 with a #f3b79f edge of width 2, sides and bottom #8f4630, plus one coral ball of radius 0.27 on each corner. Do not use thin tubes, because they read as a wire frame. Keep its own normal axis and one in-plane axis (centre to a corner) as vectors, so that turns and flips are exact."
+    },
+    {
+      "id": "a1_cubic",
+      "kind": "MathTex",
+      "latex_parts": [
+        "x^3",
+        "-",
+        "x",
+        "-",
+        "1",
+        "=",
+        "0"
+      ],
+      "spec": "Act 1. font_size 52, coral, flat on the deck at (-4.4, -2.0, -0.3)."
+    },
+    {
+      "id": "a1_blue_deck",
+      "kind": "Surface",
+      "spec": "Act 1. Disc of radius 2.8 centred at (4.4, 0, -0.4), colors #121a24 to #1d2c3e."
+    },
+    {
+      "id": "a1_wave",
+      "kind": "Surface",
+      "spec": "Act 1. Computed landscape. f(q) = q * prod_{m=1..60} (1-q^m)(1-q^(23m)), q = r*exp(i t), 0.001 <= r <= 0.8. Point: (4.4 + 2.5*(r/0.8)*cos t, 2.5*(r/0.8)*sin t, 0.9 + 0.75*Re f(q)). 12 angular patches of 30 degrees, each with the one color #6a9bcc given twice; the light makes the relief."
+    },
+    {
+      "id": "a1_schematic_note",
+      "kind": "Text",
+      "spec": "Act 1. Fixed in frame, upper right corner, font_size 22, gray: 'schematic'."
+    },
+    {
+      "id": "a2_headline",
+      "kind": "Text",
+      "spec": "Act 2. Full-screen headline, fixed in frame, font_size 68, two centred lines: 'Try every number.' / 'Count the solutions.'"
+    },
+    {
+      "id": "a2_number_line",
+      "kind": "VGroup",
+      "spec": "Act 2. A straight olive line with off-white balls and the labels 0 to 6 (font_size 34), centred at (0, 0.8, 0). It rolls up into a2_big_ring."
+    },
+    {
+      "id": "a2_big_ring",
+      "kind": "VGroup",
+      "spec": "Act 2. Olive ring for p = 5, centre (0, 0.8, 0), radius 1.7, tube radius 0.12, built from 4 patches of one color. Position x stands at the angle 90 - 360*x/5 degrees, so 0 is at the top and counting is clockwise. Off-white balls of radius 0.14; labels 0 to 4 outside the ring, font_size 34."
+    },
+    {
+      "id": "a2_scan_light",
+      "kind": "Dot",
+      "spec": "Act 2. Small off-white glowing dot that runs over the positions of a ring in order and tests each one."
+    },
+    {
+      "id": "a2_ring_test_5",
+      "kind": "MathTex",
+      "latex_parts": [
+        "2^3",
+        "-",
+        "2",
+        "-",
+        "1",
+        "=",
+        "5",
+        "\\equiv",
+        "0",
+        "\\pmod{5}"
+      ],
+      "spec": "Act 2. font_size 48, centred at (0, -2.2, 0). Parts 0, 2, 4 and 6 coral, parts 7 and 9 olive, the rest off-white. Make the string of part 6 from 2**3 - 2 - 1 computed in the file."
+    },
+    {
+      "id": "a2_four_rings",
+      "kind": "VGroup",
+      "spec": "Act 2. Four olive rings (4 patches each, tube radius 0.12) with centres at y = 0.2: p=2 at x=-5.8, R=0.65; p=5 at x=-3.5, R=0.95; p=7 at x=-0.7, R=1.15; p=59 at x=3.7, R=2.5. Position x at the angle 90 - 360*x/p degrees. Non-solutions: off-white balls of radius min(0.14, 1.7*R/p) at z = 0.12. The prime stands in front of each ring at y = 0.2 - R - 0.45, font_size 30, off-white."
+    },
+    {
+      "id": "a2_posts",
+      "kind": "VGroup",
+      "spec": "Act 2. Coral posts with round caps, radius 0.17, at every x with (x**3 - x - 1) % p == 0, found by brute force: none for 2; 2 for 5; 5 for 7; 4, 13 and 42 for 59. Height 1.5, but 1.1 on the ring for p = 5, so that this post does not cover the count inside the ring."
+    },
+    {
+      "id": "a2_counts",
+      "kind": "VGroup",
+      "spec": "Act 2. Four coral numbers, font_size 60, flat on the floor at the ring centres (the one for p = 5 is moved 0.2 to the left). Values len(solutions): 0, 1, 1, 3. After the subtraction: -1, 0, 0, 2."
+    },
+    {
+      "id": "a2_count_minus_one",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\#\\{\\text{solutions mod } p\\}",
+        "-",
+        "1",
+        "\\in",
+        "\\{-1,\\,0,\\,2\\}",
+        "\\qquad (p\\neq 23)"
+      ],
+      "spec": "Act 2. On screen use the parts 0 to 2 only, on one fixed card at the top of the frame with a dark plate, font_size 40, coral with an off-white minus sign. The parts 3 to 5 stay hidden."
+    },
+    {
+      "id": "a2_gray_ring_23",
+      "kind": "VGroup",
+      "spec": "Act 2. Ring for p = 23, all of it gray #b0aea5: centre (3.7, 0.2, 0), R = 2.0, 23 gray balls of radius min(0.14, 1.7*R/23). One gray post (radius 0.17, height 1.5) at 3. At 10, two slim gray posts (radius 0.11) that start 0.35 apart along the ring and slide together into one post of radius 0.22. Find the roots 3 and 10 by brute force; 10 is double because 3*10*10 - 1 = 299 = 13*23."
+    },
+    {
+      "id": "a2_discriminant",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\Delta",
+        "=",
+        "-4(-1)^3",
+        "-",
+        "27(-1)^2",
+        "=",
+        "-23"
+      ],
+      "spec": "Act 2. The full line is not shown. On screen: one small gray Text, fixed at the upper right, font_size 24: 'discriminant -23', with the number computed as -4*(-1)**3 - 27*(-1)**2."
+    },
+    {
+      "id": "a3_headline",
+      "kind": "Text",
+      "spec": "Act 3. Full-screen headline, fixed in frame, font_size 72, two centred lines: 'A prime can' / 'move a triangle.'"
+    },
+    {
+      "id": "a3_root_points",
+      "kind": "VGroup",
+      "spec": "Act 3. Three coral balls at the complex roots of x^3 - x - 1 from numpy.roots([1, 0, -1, -1]), drawn at 1.6 units per unit around the station centre, joined by thin coral lines. No decimals on screen."
+    },
+    {
+      "id": "a3_deck",
+      "kind": "VGroup",
+      "spec": "Act 3. Disc of radius 3.2 at z = -1.2, colors #2a1a14 to #4a2a1e, with a coral glow rim cut into 6 arcs and raised to z = -1.14. A single closed rim in the plane of the disc looks dashed."
+    },
+    {
+      "id": "a3_prism",
+      "kind": "VGroup",
+      "spec": "Act 3. Solid prism with corners at radius 2.2 and angles 0, 120 and 240 degrees, half thickness 0.2, centre (0, 0, 0.9), corner balls of radius 0.32. Same materials as a1_prism: top #d97757 with a #f3b79f edge, sides and bottom #8f4630. The corner at 0 degrees lies on the x axis; this makes the matrix (1, 0; 0, -1) a true symmetry."
+    },
+    {
+      "id": "a3_prime_stone",
+      "kind": "VGroup",
+      "spec": "Act 3. An off-white prime number (2, then 5, then 59), font_size 60, standing upright on a small gray stone at the front of the deck, (0, -2.5, -0.75). It drops from z = 2 in 0.4 s. On landing, a coral ring of light runs out over the deck in 0.5 s."
+    },
+    {
+      "id": "a3_axis_rod",
+      "kind": "VGroup",
+      "spec": "Act 3. Two gray lines along the x axis at z = 0.9, from x = -3.2 to -1.15 and from x = 2.5 to 3.4. Never draw the rod through the prism."
+    },
+    {
+      "id": "a3_flip_note",
+      "kind": "Text",
+      "spec": "Act 3. Fixed at the upper right, font_size 24, gray: 'which flip: not determined'."
+    },
+    {
+      "id": "a3_matrix_turn",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\rho(\\mathrm{Frob}_{2})",
+        "\\sim",
+        "\\begin{pmatrix} -\\tfrac12 & -\\tfrac{\\sqrt3}{2} \\\\[2pt] \\tfrac{\\sqrt3}{2} & -\\tfrac12 \\end{pmatrix}"
+      ],
+      "spec": "Act 3. Column at x = -4.5, y = 0.7. Label font_size 30. Build part 2 as a Manim Matrix from the same four strings with round brackets, left_bracket='(' and right_bracket=')', entries at font_size 36, h_buff 1.1, v_buff 0.85, scaled 0.85, coral. Then get_entries()[0] and get_entries()[3] are the diagonal. Group label and matrix with a gap of 0.15 and centre the group on the column."
+    },
+    {
+      "id": "a3_matrix_flip",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\rho(\\mathrm{Frob}_{5})",
+        "\\sim",
+        "\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}"
+      ],
+      "spec": "Act 3. Column at x = 0, y = 0.7. Built like a3_matrix_turn."
+    },
+    {
+      "id": "a3_matrix_still",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\rho(\\mathrm{Frob}_{59})",
+        "=",
+        "\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}"
+      ],
+      "spec": "Act 3. Column at x = 4.5, y = 0.7. Built like a3_matrix_turn. The equals sign is exact here and stays off-white."
+    },
+    {
+      "id": "a3_small_triangles",
+      "kind": "VGroup",
+      "spec": "Act 3. Three flat coral triangles of radius 0.6, fill opacity 0.5, centred at (-4.5, 2.5), (0, 2.5) and (4.5, 2.5), one corner at 0 degrees, corner dots of radius 0.1. Dots of corners that stay are off-white: 0 for the turn, 1 for the flip (the corner at 0 degrees), 3 for the still triangle."
+    },
+    {
+      "id": "a3_trace_turn",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\operatorname{tr}\\rho(\\mathrm{Frob}_{2})",
+        "=",
+        "-\\tfrac12",
+        "-\\tfrac12",
+        "=",
+        "-1"
+      ],
+      "spec": "Act 3. On screen use only the parts 2 and 3 for a moment (copies of the diagonal entries that slide down) and then part 5, font_size 64, coral, at (-4.5, -0.9, 0). Compute the value as the sum of the diagonal."
+    },
+    {
+      "id": "a3_trace_flip",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\operatorname{tr}\\rho(\\mathrm{Frob}_{5})",
+        "=",
+        "1",
+        "-1",
+        "=",
+        "0"
+      ],
+      "spec": "Act 3. Same use as a3_trace_turn. Part 5 at (0, -0.9, 0), font_size 64."
+    },
+    {
+      "id": "a3_trace_still",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\operatorname{tr}\\rho(\\mathrm{Frob}_{59})",
+        "=",
+        "1",
+        "+1",
+        "=",
+        "2"
+      ],
+      "spec": "Act 3. Same use as a3_trace_turn. Part 5 at (4.5, -0.9, 0), font_size 64, with one soft coral glow layer."
+    },
+    {
+      "id": "a3_trace_rule",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\operatorname{tr}\\rho(\\mathrm{Frob}_p)",
+        "=",
+        "\\#\\{\\text{corners that stay}\\}",
+        "-",
+        "1"
+      ],
+      "spec": "Act 3. font_size 42, centred at (0, -2.1, 0). Parts 0, 2 and 4 coral, the rest off-white."
+    },
+    {
+      "id": "a4_headline",
+      "kind": "Text",
+      "spec": "Act 4. Full-screen headline, fixed in frame, font_size 76, two centred lines: 'Now forget' / 'the equation.'"
+    },
+    {
+      "id": "a4_factor_tiles",
+      "kind": "MathTex",
+      "latex_parts": [
+        "q",
+        "(1-q)",
+        "(1-q^2)",
+        "(1-q^3)",
+        "\\cdots",
+        "(1-q^{23})",
+        "(1-q^{46})",
+        "\\cdots"
+      ],
+      "spec": "Act 4. font_size 48, blue. Parts 0 to 4 in a row at y = 0.8, parts 5 to 7 in a row at y = -0.8, both centred on x = 0. Behind each factor stands a dark tile (#121a24) with a thin blue edge."
+    },
+    {
+      "id": "a4_wave",
+      "kind": "Surface",
+      "spec": "Act 4. f_M(q) = q * prod_{m=1..M} (1-q^m)(1-q^(23m)), q = r*exp(i t), 0.001 <= r <= R_MAX with R_MAX = 0.8 as one constant in the file. Point: (4.4*(r/0.8)*cos t, 4.4*(r/0.8)*sin t, 1.15*Re f_M(q)). One linear height scale, no clipping. 12 angular patches in the single color #6a9bcc and a blue glow tube along the rim cut into 6 arcs. Four versions: M = 1, 2, 5 and 60. No contour rings on the surface."
+    },
+    {
+      "id": "a4_height",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\operatorname{Re}\\Bigl(",
+        "q",
+        "\\prod_{m\\ge 1}",
+        "(1-q^m)",
+        "(1-q^{23m})",
+        "\\Bigr)",
+        "\\qquad |q|\\le 0.8"
+      ],
+      "spec": "Act 4. One fixed card at the top of the frame with a dark plate, font_size 34. Parts 0 to 5 blue, part 6 gray. Write the number in part 6 from R_MAX."
+    },
+    {
+      "id": "a4_layer_tower",
+      "kind": "VGroup",
+      "spec": "Act 4. Five layers from the computed coefficient list: the first five n with a_n not 0, which are 1, 2, 3, 6, 8. Layer j (0 to 4): point (r*cos t, r*sin t, -2.6 + 1.3*j + 0.38*a_n*(r/2.7)^n*cos(n*t)), 0.001 <= r <= 2.7. 6 patches per layer in #6a9bcc and a blue glow rim cut into 6 arcs. The layers 4, 5 and 7 are missing because their coefficients are 0."
+    },
+    {
+      "id": "a4_rescaled_note",
+      "kind": "Text",
+      "spec": "Act 4. Fixed at the upper right, font_size 24, gray: 'each layer rescaled'."
+    },
+    {
+      "id": "a4_eta_product",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\eta(z)\\,\\eta(23z)",
+        "=",
+        "q",
+        "\\prod_{m\\ge 1}",
+        "(1-q^m)",
+        "(1-q^{23m})"
+      ],
+      "spec": "Act 4. font_size 44, centred at (0, 1.6, 0), blue with an off-white equals sign."
+    },
+    {
+      "id": "a4_expansion",
+      "kind": "MathTex",
+      "latex_parts": [
+        "q",
+        "-q^2",
+        "-q^3",
+        "+q^6",
+        "+q^8",
+        "-q^{13}",
+        "-q^{16}",
+        "+q^{23}",
+        "-\\cdots"
+      ],
+      "spec": "Act 4. font_size 50, centred at (0, 0.2, 0), blue, at most 12.5 units wide. Build the strings from the exact integer coefficients of the product; they must give exactly these parts."
+    },
+    {
+      "id": "a4_minus_one",
+      "kind": "MathTex",
+      "latex_parts": [
+        "-1"
+      ],
+      "spec": "Act 4. Blue, font_size 40, 0.6 units below part 1 of a4_expansion. String of a_2 from the list."
+    },
+    {
+      "id": "a4_blue_row",
+      "kind": "VGroup",
+      "spec": "Act 4. The primes 2, 3, 5, 7, 11, 13 in off-white (font_size 30) at y = -1.3 and the coefficients at these primes in blue (font_size 48) at y = -2.0, x = -4.0 to 4.0 in steps of 1.6. Values from the list: -1, -1, 0, 0, 0, -1."
+    },
+    {
+      "id": "a5_headline",
+      "kind": "Text",
+      "spec": "Act 5. Full-screen headline, fixed in frame, font_size 68, two centred lines: 'Put the two lists' / 'face to face.'"
+    },
+    {
+      "id": "a5_street",
+      "kind": "VGroup",
+      "spec": "Act 5. The 17 primes from 2 to 59 at x_i = (i - 8)*0.78, i = 0 to 16: 2 at x = -6.24, 23 at x = 0, 59 at x = 6.24. Engraved primes at y = -2.25, font_size 26, off-white, 23 in gray. Coral slots at y = -0.9, blue slots at y = -1.65, contact line at y = -1.3."
+    },
+    {
+      "id": "a5_coral_numbers",
+      "kind": "VGroup",
+      "spec": "Act 5. One coral number per place, font_size 40. Value: (number of x in range(p) with (x**3 - x - 1) % p == 0) - 1. This routine never reads the coefficient list."
+    },
+    {
+      "id": "a5_blue_numbers",
+      "kind": "VGroup",
+      "spec": "Act 5. One blue number per place, font_size 40. Value: the coefficient of q^p in q * prod (1-q^m)(1-q^(23m)), by integer polynomial multiplication up to q^1000. This routine never reads the root counts."
+    },
+    {
+      "id": "a5_gold_discs",
+      "kind": "VGroup",
+      "spec": "Act 5. One solid gold disc per good pair at (x_i, -1.3), radius 0.34, height 0.22, with the shared number on top in dark ink #0c0c0b, font_size 34. The disc of 59 has height 0.5. Create a disc only if the two separate values are equal, and only at the moment of contact."
+    },
+    {
+      "id": "a5_gray_disc_23",
+      "kind": "VGroup",
+      "spec": "Act 5. Gray disc at (0, -1.3), radius 0.34, height 0.22, with the coefficient a_23 (it is 1) in dark ink. It never turns gold and no pair slides there."
+    },
+    {
+      "id": "a5_prism",
+      "kind": "VGroup",
+      "spec": "Act 5. Small solid prism, lying flat, centre (-3.7, 2.4, 0.9), corners at radius 1.8 and angles 0, 120 and 240 degrees, half thickness 0.18, three off-white corner balls of radius 0.27. Coral materials as in the palette. It stands still for the whole act."
+    },
+    {
+      "id": "a5_wave",
+      "kind": "Surface",
+      "spec": "Act 5. Small wave: point (3.7 + 2.1*(r/0.8)*cos t, 2.4 + 2.1*(r/0.8)*sin t, 0.9 + 0.6*Re f(q)) with f(q) = q * prod_{m=1..60} (1-q^m)(1-q^(23m)), 0.001 <= r <= 0.8. 8 patches in the single color #6a9bcc."
+    },
+    {
+      "id": "a5_empty_slot",
+      "kind": "VGroup",
+      "spec": "Act 5. Thin blue outline (rounded square of side 0.62) at (6.24, -1.65, 0). It marks the missing blue number at 59 and opens like an iris in the dive."
+    },
+    {
+      "id": "a5_long_expansion",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\cdots",
+        "-q^{54}",
+        "+q^{58}",
+        "+",
+        "2",
+        "q^{59}",
+        "+q^{62}",
+        "+\\cdots"
+      ],
+      "spec": "Act 5. These latex_parts are the last window of the line; this object is dossier formula a5_expansion_59. In the scene, build ONE MathTex that holds every nonzero term from q to +q^{62} followed by +\\cdots, font_size 24, blue, on y = -1.65, with its left end at x = 6.1. Make the parts from the exact integer list. When |a_n| > 1, split the term into sign, digit and power, so that the digit is its own part. Checked still: 24 nonzero terms up to q^59, total width 15.66 units, digit at about x = 20.16, digit part index 24 in the full line. In place of the opening \\cdots of the window the real terms from q to -q^{50} stand here."
+    },
+    {
+      "id": "a5_digit",
+      "kind": "MathTex",
+      "latex_parts": [
+        "2"
+      ],
+      "spec": "Act 5. The coefficient part of q^{59} in a5_long_expansion (part 4 of the dossier window). It grows about its own centre with scale_to_fit_height(1.4)."
+    },
+    {
+      "id": "a5_lock_59",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\operatorname{tr}\\rho(\\mathrm{Frob}_{59})",
+        "=",
+        "2",
+        "=",
+        "a_{59}"
+      ],
+      "spec": "Act 5. Reference for the fused state. On screen only part 2 is used: it is the number on the tall gold disc at 59. Do not show the full line; the caption says it."
+    },
+    {
+      "id": "a5_bead_field",
+      "kind": "VGroup",
+      "spec": "Act 5. One flat bead for each of the 168 primes below 1000, in 4 rows of 42: x = -6.15 + 0.3*col, y = 2.6 - 0.4*row, radius 0.09. A bead is gold if the file finds the root count minus 1 equal to a_p at that prime (167 beads). The bead of 23 is gray. Thin gray edge line at x = 6.45 from y = 2.8 to 1.2, gray label 'below 1000' (font_size 22) at (5.6, 0.8, 0), and 4 faint empty circles at x = 6.75 beyond the edge."
+    },
+    {
+      "id": "a6_headline",
+      "kind": "Text",
+      "spec": "Act 6. Full-screen headline, fixed in frame, font_size 80: 'It happens again.'"
+    },
+    {
+      "id": "a6_peg_field",
+      "kind": "VGroup",
+      "spec": "Act 6. Plate 5.6 x 5.6 centred at (-2.6, 0, -0.8), colors #1c1c1a to #30302c. The peg of (X, Y), 0 <= X, Y <= 6, stands at (-2.6 + (X-3)*0.8, (Y-3)*0.8), base at z = -0.74. Non-solutions: gray, radius 0.11, height 0.16. Solutions of (Y*Y + Y - X**3 + X*X) % 7 == 0: coral, radius 0.2, height 1.3. Close each peg with a half-sphere cap (upper half only), otherwise the cap shows below the plate. Nine pegs are solutions."
+    },
+    {
+      "id": "a6_infinity_ball",
+      "kind": "Surface",
+      "spec": "Act 6. Pale coral ball (#f3b79f) of radius 0.34 at (-0.6, 2.6, 2.0), apart from the grid. This place was checked: it covers no peg and stays under the card."
+    },
+    {
+      "id": "a6_curve",
+      "kind": "MathTex",
+      "latex_parts": [
+        "y^2",
+        "+",
+        "y",
+        "=",
+        "x^3",
+        "-",
+        "x^2"
+      ],
+      "spec": "Act 6. Fixed card at the top with a dark plate, font_size 40, coral with an off-white equals sign."
+    },
+    {
+      "id": "a6_count_7",
+      "kind": "MathTex",
+      "latex_parts": [
+        "7",
+        "+",
+        "1",
+        "-",
+        "10",
+        "=",
+        "-2"
+      ],
+      "spec": "Act 6. Fixed card at the top, font_size 44. Part 0 olive, parts 4 and 6 coral, the rest off-white. Write 10 and -2 from the count in the file: 9 pegs + 1 point at infinity."
+    },
+    {
+      "id": "a6_wave",
+      "kind": "Surface",
+      "spec": "Act 6. Second wave: g(q) = q * prod_{m=1..60} (1-q^m)^2 (1-q^(11m))^2, 0.001 <= r <= 0.8. Point (4.0 + 2.3*(r/0.8)*cos t, 2.3*(r/0.8)*sin t, 0.1 + 0.4*Re g(q)). 12 patches in the single color #6a9bcc. It has its own height scale; do not compare it with another wave."
+    },
+    {
+      "id": "a6_eta_product",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\eta(z)^2\\,\\eta(11z)^2",
+        "=",
+        "q",
+        "\\prod_{m\\ge 1}",
+        "(1-q^m)^2",
+        "(1-q^{11m})^2"
+      ],
+      "spec": "Act 6. Fixed card at the top, font_size 36, blue with an off-white equals sign."
+    },
+    {
+      "id": "a6_post_rows",
+      "kind": "VGroup",
+      "spec": "Act 6. The 26 primes from 2 to 101 at x_i = (i - 12.5)*0.5. Coral posts at y = -0.55 with signed height 0.2*(p + 1 - #E), where #E = 1 + the number of solutions modulo p by brute force. Blue posts at y = 0.55 with signed height 0.2*a_p from the coefficients of the second product. Radius 0.17, round caps; negative posts hang below z = 0; a zero is one small ball on the line. The pair at 11 is gray. Two thin glow lines at height zero, coral at y = -0.55 and blue at y = 0.55, from x = -6.6 to 6.6. No plate under the posts, because it would hide the negative ones."
+    },
+    {
+      "id": "a6_gold_bars",
+      "kind": "VGroup",
+      "spec": "Act 6. For each good prime with equal values v, one gold line (stroke width 7) that joins the two cap tips: from (x_i, -0.55, h) to (x_i, 0.55, h) with h = 0.2*v + 0.17 if v >= 0 and h = 0.2*v - 0.17 if v < 0. No bar at 11."
+    },
+    {
+      "id": "a6_prime_labels",
+      "kind": "VGroup",
+      "spec": "Act 6. Primes flat on the floor at y = -1.35. In the tilted view show only 2, 11 (gray), 23 and 89, font_size 34, because small labels for all 26 primes collide with the hanging posts. In the last top-down view show all 26, font_size 22."
+    },
+    {
+      "id": "a6_peak_89",
+      "kind": "MathTex",
+      "latex_parts": [
+        "89",
+        "+",
+        "1",
+        "-",
+        "75",
+        "=",
+        "15",
+        "=",
+        "a_{89}"
+      ],
+      "spec": "Act 6. Fixed card at the top, font_size 44. Part 0 olive, part 4 coral, part 6 gold, the second equals sign (part 7) gold, part 8 blue, the rest off-white. Write all numbers from the computed count and coefficient."
+    },
+    {
+      "id": "a6_bead_band",
+      "kind": "VGroup",
+      "spec": "Act 6. One flat bead for each of the 109 primes below 600, 37 per row: x = -6.15 + 0.3*col, y = 2.2 - 0.35*row, radius 0.09. Gold where the file finds both values equal (108 beads), gray for 11. Thin gray edge line at x = 4.95 from y = 2.4 to 1.3. Faint empty circles at x = 5.25, 5.55, 5.85, 6.15 and 6.45 in the 3 rows beyond the edge."
+    },
+    {
+      "id": "a6_credit",
+      "kind": "Text",
+      "spec": "Act 6. Flat on the floor at (0, -2.2, 0), font_size 28, off-white: 'Wiles, Taylor\u2013Wiles, Breuil\u2013Conrad\u2013Diamond\u2013Taylor'."
+    },
+    {
+      "id": "a7_headline",
+      "kind": "Text",
+      "spec": "Act 7. Full-screen headline, fixed in frame, font_size 72, two centred lines: 'One list.' / 'Both sides carry it.'"
+    },
+    {
+      "id": "a7_circle",
+      "kind": "VGroup",
+      "spec": "Act 7. Thin off-white circle of radius 1.8 centred at (0, 0.5, 0) with short gray axes. One unit = 1.8. It carries two coral points, the eigenvalues of the third-turn matrix from numpy.linalg.eigvals, and two coral arrows from the centre to these points. At the end two thin blue rings go around the points; they stand at the roots of X^2 - a_2 X + (a_2^2 - a_4), computed from the wave coefficients alone."
+    },
+    {
+      "id": "a7_gold_seed",
+      "kind": "VGroup",
+      "spec": "Act 7. Gold disc of radius 0.34 at the centre of a7_circle with '-1' in dark ink."
+    },
+    {
+      "id": "a7_seed",
+      "kind": "MathTex",
+      "latex_parts": [
+        "-1",
+        "=",
+        "e^{2\\pi i/3}",
+        "+",
+        "e^{-2\\pi i/3}"
+      ],
+      "spec": "Act 7. font_size 34, at (0, -2.2, 0). Part 0 gold, parts 2 and 4 coral, the rest off-white."
+    },
+    {
+      "id": "a7_corridor",
+      "kind": "VGroup",
+      "spec": "Act 7. Schematic. 7 column pairs at y = -4.5 + 2.0*k, k = 0 to 6. In each pair, coral balls at x = -1.5 and blue balls at x = 1.5, radius 0.34, heights z = -1.9, -0.95 and 0. Around each pair a gold rounded rectangle, width 4.3, height 3.0, corner radius 0.3, upright in the x-z plane, centre height -0.95, stroke width 5, stroke opacity 1 - 0.1*k. The pairs k = 1 and k = 2 are gray and have no frame."
+    },
+    {
+      "id": "a7_letter_v",
+      "kind": "MathTex",
+      "latex_parts": [
+        "p"
+      ],
+      "spec": "Act 7. Olive letter p, font_size 56, upright to the camera, at (-3.3, -4.5, -0.95). It turns once into the olive letter v."
+    },
+    {
+      "id": "a7_schematic_note",
+      "kind": "Text",
+      "spec": "Act 7. Fixed at the upper right, font_size 24, gray: 'schematic'."
+    },
+    {
+      "id": "a7_lean_line_1",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\texttt{def }",
+        "\\texttt{Matching}",
+        "\\texttt{ (}\\rho\\texttt{ : Gal(AlgebraicClosure F/F) }{\\to}\\texttt{* GL (Fin r) (PadicAlgCl }\\ell\\texttt{))}",
+        "\\texttt{ (}\\psi\\texttt{ : Fam F r)}",
+        "\\texttt{ : Prop :=}"
+      ],
+      "spec": "Act 7. Left end at x = -6.5, y = 0.7, same scale factor as a7_lean_line_2. Use a TexTemplate whose preamble contains \\AtBeginDocument{\\frenchspacing}; without it LaTeX prints a double space after each colon and the copy is not exact. Both checked: the line compiles and is 11.58 units wide. Unlit code off-white at opacity 0.45; Matching gold; the glyph rho coral and the glyph psi blue when lit."
+    },
+    {
+      "id": "a7_lean_line_2",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\exists",
+        "\\texttt{ b}",
+        "\\texttt{, CompletedLFunctionResults.}",
+        "\\texttt{HasFrobeniusEigenvalues }\\psi",
+        "\\texttt{ b}",
+        "\\texttt{ }{\\land}\\texttt{ }",
+        "\\forall^{\\texttt{f}}\\texttt{ v in cofinite}",
+        "\\texttt{, }",
+        "\\texttt{Eigenvalues }\\iota\\texttt{ }\\rho\\texttt{ v.asIdeal}",
+        "\\texttt{ (b v)}"
+      ],
+      "spec": "Act 7. Left end at x = -6.27 (the two spaces of the file), y = -0.1. Scale the line to a width of 12.6 and use the same factor for line 1. Same TexTemplate as line 1. Group centres relative to the station (checked): parts 0-1 at x = -6.10, width 0.33; parts 3-4 at x = -1.15, width 3.12; parts 6-9 at x = 3.56, width 5.53. Part 9 has the four glyphs ( b v ), so its b is submobject 1. All three b's are gold when lit."
+    },
+    {
+      "id": "a7_lean_source_label",
+      "kind": "Text",
+      "spec": "Act 7. Flat at (0, 1.7, 0), font_size 22, gray: 'Challenge.lean, lines 23713 to 23714'."
+    },
+    {
+      "id": "a7_tokens",
+      "kind": "VGroup",
+      "spec": "Act 7. Schematic. Three coral discs at x = -4.0 and three blue discs at x = 4.0, radius 0.4, y = 2.0, 0.7 and -0.6. The first coral disc carries \\rho and the first blue disc carries \\pi, in dark ink, font_size 40."
+    },
+    {
+      "id": "a7_wave_to_galois",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\pi",
+        "\\longmapsto",
+        "\\rho"
+      ],
+      "spec": "Act 7. Drawn as a picture: \\pi is the letter on the first blue token, \\rho the letter on the first coral token, and part 1 is a gold thread that travels from right to left at y = 2.0. Do not print the formula line."
+    },
+    {
+      "id": "a7_galois_to_wave",
+      "kind": "MathTex",
+      "latex_parts": [
+        "\\rho",
+        "\\longmapsto",
+        "\\pi"
+      ],
+      "spec": "Act 7. Drawn as a picture: a gold thread that travels from left to right at y = 0.7, from the second coral token to the second blue token. Do not print the formula line."
+    },
+    {
+      "id": "a7_excerpt_note",
+      "kind": "Text",
+      "spec": "Act 7. Flat at (0, 3.0, 0), font_size 22, gray. First text: 'schematic, excerpt of AdicReciprocity'. Second text, which replaces the first: 'schematic: every number field, every n, every prime \u2113'."
+    },
+    {
+      "id": "a8_headline",
+      "kind": "Text",
+      "spec": "Act 8. Full-screen headline, fixed in frame, font_size 66, two centred lines: 'Stated is not the same' / 'as settled.'"
+    },
+    {
+      "id": "a8_coral_land",
+      "kind": "VGroup",
+      "spec": "Act 8. Deck: disc of radius 2.8 at (-4.4, 0, -0.4), colors #2a1a14 to #4a2a1e. Prism: corners at radius 1.9 and angles 90, 210 and 330 degrees, half thickness 0.18, leaning 40 degrees about the x axis, centre (-4.4, 0, 1.3), top #d97757 with a #f3b79f edge, sides #8f4630, coral corner balls of radius 0.27."
+    },
+    {
+      "id": "a8_blue_land",
+      "kind": "VGroup",
+      "spec": "Act 8. Deck: disc of radius 2.8 at (4.4, 0, -0.4), colors #121a24 to #1d2c3e. Wave: point (4.4 + 2.5*(r/0.8)*cos t, 2.5*(r/0.8)*sin t, 0.9 + 0.75*Re f(q)) with f(q) = q * prod_{m=1..60} (1-q^m)(1-q^(23m)), 0.001 <= r <= 0.8, 12 patches in the single color #6a9bcc."
+    },
+    {
+      "id": "a8_gold_file",
+      "kind": "VGroup",
+      "spec": "Act 8. The matched values at the primes 2, 3, 5, 7, 11, 13, 17 and 19, from the coefficient list: -1, -1, 0, 0, 0, -1, 0, 0. Gold, font_size 40, upright in the x-z plane at (0, -3.2 + 1.1*i, 0.1), i = 0 to 7, opacity 1 - 0.9*i/7. No line and no bridge between the lands."
+    },
+    {
+      "id": "a8_schematic_note",
+      "kind": "Text",
+      "spec": "Act 8. Fixed at the upper right, font_size 22, gray: 'schematic'."
+    },
+    {
+      "id": "a8_plate",
+      "kind": "VGroup",
+      "spec": "Act 8. Fixed in frame. Dark plate (#0c0c0b, opacity 0.85, 12 x 4 units) with three centred lines, off-white, font_size 48, at y = 1.0, 0 and -1.0: 'Anonymous Lean library.' / 'Checks in progress on 29 December 2026.' / 'This film proves nothing.'"
+    }
+  ],
+  "acts": [
+    {
+      "act": 1,
+      "title": "Two Worlds",
+      "seconds": 26,
+      "set_piece": "A solid coral triangle over one deck and a rippling blue landscape over another stand side by side in one dark space with an empty gap between them; every height of the landscape is computed from the product q(1-q^m)(1-q^(23m)), and the turn and the flip of the triangle are exact symmetries.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3.2,
+          "do": "Rest pose (phi 0, theta -90, zoom 1). a1_headline fades in for 0.8 s, holds 1.8 s, fades out for 0.6 s. Nothing else is lit. No gold in this act.",
+          "target": "a1_headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "TILT_3D",
+          "s": 5.0,
+          "do": "One camera move of 2.4 s to phi 62, theta -100, zoom 1.0, frame_center (-4.4, -0.5, 0.1). During its first 0.8 s a1_coral_deck, a1_prism and a1_cubic fade in. On arrival start an ambient rotation at rate 0.06. Then a1_prism turns by exactly 120 degrees in its own plane, about its own normal axis, in 1.6 s and lands on its own outline. Hold 1.0 s. The equation lies flat on the front of the deck and is easy to read there.",
+          "target": "a1_cubic parts 0-6, with a1_prism",
+          "caption": "One small equation. Which numbers solve it?"
+        },
+        {
+          "b": 3,
+          "verb": "ORBIT",
+          "s": 4.0,
+          "do": "The camera keeps drifting at rate 0.08, no other camera move. a1_cubic dims to opacity 0.35 in 0.4 s. a1_prism makes a half-turn (180 degrees) about its in-plane axis through the centre and one corner in 2.0 s, smooth. Then the prism is still for 1.6 s while the camera drifts on.",
+          "target": "a1_prism",
+          "caption": "A triangle can be turned, flipped, or left alone."
+        },
+        {
+          "b": 4,
+          "verb": "SHOW",
+          "s": 4.6,
+          "do": "Stop the ambient rotation. One camera move of 2.8 s to phi 60, theta -76, zoom 1.0, frame_center (4.4, 0, 0.3). In the first 0.8 s the coral land dims to opacity 0.25 and a1_cubic goes to 0. From 0.8 s to 1.8 s nothing new is lit: the emptiness is the message. In the last 1.0 s of the move a1_blue_deck and a1_wave fade in. Then 1.8 s of ambient rotation at rate 0.08. Draw no line between the lands.",
+          "target": "a1_wave",
+          "caption": "Far away, a wave. It was built only by multiplying."
+        },
+        {
+          "b": 5,
+          "verb": "PULL_BACK",
+          "s": 4.5,
+          "do": "Stop the rotation. One camera move of 2.4 s to phi 66, theta -84, zoom 0.85, frame_center (0, 0, 0). The coral land returns to full light during the move and a1_schematic_note fades in. Then 2.1 s of ambient rotation at rate 0.06 while a1_prism makes one slow third-turn (2.0 s). Checked still: both lands are fully in frame, lit and solid, and the caption zone is free.",
+          "target": "a1_coral_deck, a1_prism, a1_blue_deck, a1_wave",
+          "caption": "Neither one was built from the other. Yet they share a list."
+        },
+        {
+          "b": 6,
+          "verb": "RETURN_2D",
+          "s": 1.5,
+          "do": "Stop the rotation. In the first 0.4 s the caption and a1_schematic_note fade out. One camera move of 1.5 s back to the rest pose: phi 0, theta -90, zoom 1, centre of the station.",
+          "target": "station centre",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "title": "Count the Solutions",
+      "seconds": 28,
+      "set_piece": "Four number rings for the primes 2, 5, 7 and 59 with a coral post at every solution of x^3 - x - 1 = 0, where every position is found by testing all values modulo p in the file.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3.0,
+          "do": "Rest pose. a2_headline fades in for 0.7 s, holds 1.8 s, fades out for 0.5 s.",
+          "target": "a2_headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 3.4,
+          "do": "Rest pose. a2_number_line appears in 0.5 s. In 1.9 s it rolls up into a2_big_ring: 5 lands exactly on 0 and 6 lands exactly on 1, each with a small pulse. The labels 5 and 6 fade in 0.3 s. Hold 0.7 s.",
+          "target": "a2_number_line, then a2_big_ring",
+          "caption": "Count around a ring: after p steps you are back at zero."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 3.2,
+          "do": "Rest pose. a2_scan_light visits 0, 1, 2, 3, 4 in 1.2 s; the file computes (x**3 - x - 1) % 5 at each stop. At 2 the ball turns coral. Then the parts 0 to 8 of a2_ring_test_5 appear in reading order in 1.2 s (part 9 waits for the zoom). Hold 0.8 s.",
+          "target": "a2_ring_test_5 parts 0-8",
+          "caption": "Put in 2: eight minus two minus one is five."
+        },
+        {
+          "b": 4,
+          "verb": "ZOOM_IN",
+          "s": 2.4,
+          "do": "Dim the parts 0 to 5 to opacity 0.3. One camera move of 1.2 s to zoom 2.2, phi 0, theta -90, frame_center = centre of the group of parts 6 to 8. Part 9 fades in during the move. Stillness for 1.2 s; the olive three-bar sign pulses once.",
+          "target": "a2_ring_test_5 parts 6-9",
+          "caption": "On this ring, 5 and 0 are the same place."
+        },
+        {
+          "b": 5,
+          "verb": "PULL_BACK",
+          "s": 1.4,
+          "do": "One camera move of 1.2 s to zoom 1 at the centre of the station. At the same time a2_ring_test_5 fades out, the labels of a2_big_ring fade, and the ring shrinks and glides to its place in a2_four_rings: centre (-3.5, 0.2), radius 0.95. The coral ball stays at position 2.",
+          "target": "a2_big_ring",
+          "caption": "So 2 solves the equation on this ring."
+        },
+        {
+          "b": 6,
+          "verb": "TILT_3D",
+          "s": 4.6,
+          "do": "One camera move of 2.0 s to phi 56, theta -84, zoom 0.9, frame_center (0, 0, 0). The other three rings of a2_four_rings and the four primes fade in during the first half of the move. Then ambient rotation at rate 0.05 while a2_posts rise ring by ring from left to right in 1.8 s: none for 2; 2 for 5; 5 for 7; 4, 13 and 42 for 59. Each number of a2_counts appears when its ring is finished. Hold 0.8 s. Checked still: the three posts of the large ring stand well apart.",
+          "target": "a2_four_rings, a2_posts, a2_counts",
+          "caption": "Primes 2, 5, 7, 59: none, one, one, three solutions."
+        },
+        {
+          "b": 7,
+          "verb": "TRANSFORM",
+          "s": 2.8,
+          "do": "The drift continues at rate 0.05. The card with a2_count_minus_one parts 0 to 2 fades in at the top in 0.4 s and its '- 1' pulses once. Then in 1.4 s, left to right with a LaggedStart, each count dips through a thin coral line on the floor and comes back reduced by one: 0, 1, 1, 3 become -1, 0, 0, 2. Hold 1.0 s. It must look like one operation applied to all four.",
+          "target": "a2_counts, a2_count_minus_one parts 0-2",
+          "caption": "Now subtract one. The reason comes in a moment."
+        },
+        {
+          "b": 8,
+          "verb": "SHOW",
+          "s": 3.0,
+          "do": "Stop the drift and remove the card. One camera move of 1.2 s to phi 50, theta -84, zoom 1.0, frame_center (2.6, 0.2, 0). The ring for 59 with its posts and its number fades out; the other rings dim to 0.3. a2_gray_ring_23 fades in at the same place, with the note 'discriminant -23' (a2_discriminant) at the upper right. In the next 0.9 s the two slim posts at 10 slide together into one thicker post; the post at 3 stays single. Hold 0.9 s with a drift at rate 0.04. No coral and no gold on this ring.",
+          "target": "a2_gray_ring_23, a2_discriminant part 6",
+          "caption": "At 23 two roots collide, so we set it aside."
+        },
+        {
+          "b": 9,
+          "verb": "RETURN_2D",
+          "s": 1.0,
+          "do": "Stop the drift. One camera move of 1.0 s to the rest pose. a2_gray_ring_23 and the note fade out; the reduced number 2 comes back at (3.7, 0.2, 0). The four coral numbers -1, 0, 0, 2 are the last things lit.",
+          "target": "a2_counts",
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "title": "Each Prime Moves a Triangle",
+      "seconds": 32,
+      "set_piece": "A solid coral triangle above a deck answers three primes with a third-turn, a flip through space and complete stillness; the motions, the fixed corners, the matrices and the traces are computed from one set of corner coordinates at 0, 120 and 240 degrees.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.8,
+          "do": "Rest pose. a3_headline fades in for 0.7 s, holds 1.6 s, fades out for 0.5 s.",
+          "target": "a3_headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "TRANSFORM",
+          "s": 2.8,
+          "do": "Rest pose. a3_root_points and the caption appear together in 0.5 s. After 0.4 s the three balls glide in 1.4 s to the corners of an equal-sided triangle at radius 2.2 and angles 0, 120 and 240 degrees; the real root goes to 0 degrees. Hold 0.5 s. It is a relabelling, so the caption must be on screen before the glide starts.",
+          "target": "a3_root_points",
+          "caption": "Name the corners after the three roots."
+        },
+        {
+          "b": 3,
+          "verb": "TILT_3D",
+          "s": 4.0,
+          "do": "One camera move of 1.5 s to phi 62, theta -60, zoom 0.85, frame_center (0, 0, 0). During the move the flat triangle rises and becomes a3_prism, and a3_deck fades in. Then drift at rate 0.08. a3_prime_stone with the number 2 drops in 0.4 s, the ring of light runs over the deck, and a3_prism turns by 120 degrees about the vertical axis in 1.4 s. All three corner balls stay coral, because no corner keeps its place. Hold 0.7 s.",
+          "target": "a3_prism, a3_prime_stone (2)",
+          "caption": "At 2: a third of a turn. No corner stays."
+        },
+        {
+          "b": 4,
+          "verb": "ORBIT",
+          "s": 3.6,
+          "do": "The drift continues at rate 0.08. The stone changes to 5 and drops in 0.4 s; a3_axis_rod and a3_flip_note fade in. The corner ball at 0 degrees turns off-white. a3_prism makes a half-turn about the x axis through its centre in 1.6 s: the white corner does not move and the other two change places. Hold 1.6 s. Checked still in the middle of the flip: prism, white corner, rod and deck are all clear.",
+          "target": "a3_prism, a3_axis_rod, a3_prime_stone (5)",
+          "caption": "At 5: a flip. One corner stays."
+        },
+        {
+          "b": 5,
+          "verb": "ORBIT",
+          "s": 2.6,
+          "do": "In the first 0.3 s a3_axis_rod and a3_flip_note fade out and the drift slows to rate 0.03. The stone changes to 59 and lands at 0.7 s; the ring of light runs over the deck. a3_prism does not move at all, and all three corner balls turn off-white together. Hold this stillness for the remaining 1.9 s; no other motion except the slow drift.",
+          "target": "a3_prism, a3_prime_stone (59)",
+          "caption": "At 59: nothing moves. All three corners stay."
+        },
+        {
+          "b": 6,
+          "verb": "RETURN_2D",
+          "s": 2.6,
+          "do": "Stop the drift. One camera move of 1.4 s to the rest pose. During the move a3_deck and the stone fade, and a3_prism splits into a3_small_triangles. In the last 0.6 s of the move a3_matrix_turn, a3_matrix_flip and a3_matrix_still fade in as one row at y = 0.7. Hold 1.2 s. Checked still: the three columns fit side by side with clear gaps.",
+          "target": "a3_matrix_turn, a3_matrix_flip, a3_matrix_still",
+          "caption": "A matrix is a motion, written down as four numbers."
+        },
+        {
+          "b": 7,
+          "verb": "ZOOM_IN",
+          "s": 1.6,
+          "do": "The other two columns dim to 0.25. One camera move of 0.7 s to zoom 2.2, phi 0, theta -90, frame_center (-4.5, -0.1, 0). The two diagonal entries glow, and copies of them slide down and join into the trace at (-4.5, -0.9, 0) in 0.6 s, starting at 0.4 s. Stillness to the end.",
+          "target": "a3_trace_turn part 5",
+          "caption": "A third-turn gives minus one."
+        },
+        {
+          "b": 8,
+          "verb": "PAN",
+          "s": 1.6,
+          "do": "The middle column comes to full light and the first dims to 0.25. One camera move of 0.7 s at zoom 2.2 to frame_center (0, -0.1, 0). The diagonal entries 1 and -1 glow, slide down and join into 0 at (0, -0.9, 0) in 0.6 s, starting at 0.4 s.",
+          "target": "a3_trace_flip part 5",
+          "caption": "A flip gives zero."
+        },
+        {
+          "b": 9,
+          "verb": "PAN",
+          "s": 1.6,
+          "do": "The right column comes to full light and the middle one dims to 0.25. One camera move of 0.7 s at zoom 2.2 to frame_center (4.5, -0.1, 0). The diagonal entries 1 and 1 glow, slide down and join into 2 at (4.5, -0.9, 0) in 0.6 s, starting at 0.4 s. The 2 gets one soft coral glow layer.",
+          "target": "a3_trace_still part 5",
+          "caption": "Standing still gives two. Remember it."
+        },
+        {
+          "b": 10,
+          "verb": "PULL_BACK",
+          "s": 3.4,
+          "do": "One camera move of 1.2 s to zoom 1 at the centre of the station; all columns return to full light. a3_trace_rule fades in at (0, -2.1, 0) in 0.5 s. The off-white corners of a3_small_triangles pulse column by column (0, 1, 3) in 0.8 s, then the '- 1' of the rule pulses once. Hold 0.9 s. This pays the debt of the earlier 'subtract one'.",
+          "target": "a3_trace_rule parts 0-4",
+          "caption": "Corners that stay, minus one: that is the trace."
+        },
+        {
+          "b": 11,
+          "verb": "CAPTION",
+          "s": 2.2,
+          "do": "Rest pose. a3_trace_rule fades out in 0.4 s and the caption changes. The three columns stand still for 1.2 s. In the last 0.6 s every coral object fades out.",
+          "target": "a3_matrix_turn, a3_matrix_flip, a3_matrix_still",
+          "caption": "A Galois representation turns primes into matrices."
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "title": "A Wave That Never Saw the Equation",
+      "seconds": 32,
+      "set_piece": "The real part of the product q(1-q^m)(1-q^(23m)) stands as a blue landscape over a disc of radius 0.8 and then separates into a tower of rippling layers n = 1, 2, 3, 6, 8, whose strengths are the exact integer coefficients of the same product.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.4,
+          "do": "Rest pose. a4_headline fades in for 0.6 s, holds 1.3 s, fades out for 0.5 s. No coral in this act.",
+          "target": "a4_headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 3.2,
+          "do": "Rest pose. The tiles of a4_factor_tiles arrive with a LaggedStart (lag 0.22 s, 2.2 s in total), first the dense row at y = 0.8, then the sparse row at y = -0.8. Hold 1.0 s. The number 23 stays in plain view and no text comments on it.",
+          "target": "a4_factor_tiles parts 0-7",
+          "caption": "A wave made only by multiplying."
+        },
+        {
+          "b": 3,
+          "verb": "TILT_3D",
+          "s": 5.4,
+          "do": "The tiles sink into the floor in 0.4 s. One camera move of 2.2 s to phi 60, theta -20, zoom 0.85, frame_center (0, 0, -0.5). During the move a4_wave appears in four steps, M = 1, 2, 5 and 60, about 0.5 s each, so that the rim gains its ripples. The card a4_height fades in at the top. Then 2.8 s of ambient rotation at rate 0.1; the camera never stops. Checked stills at theta -20 and -5: the ripples of the rim show against the dark, and both the card zone and the caption zone are free.",
+          "target": "a4_wave, a4_height parts 0-6",
+          "caption": "Height: the real part of the product, on a disc."
+        },
+        {
+          "b": 4,
+          "verb": "ORBIT",
+          "s": 5.0,
+          "do": "Remove the card. a4_rescaled_note appears and stays for the whole beat. One camera move of 1.6 s to phi 74, theta -35, zoom 0.76, frame_center (0, 0, -0.5), while a4_wave shrinks to radius 2.7. From 0.8 s the layers of a4_layer_tower lift out one after another from the bottom, in 2.2 s: one crest, two, three, six, eight. Then a slow sweep from theta -35 towards -45 at rate 0.08 until the end. Checked still at phi 74, theta -45: the tower is complete, clear of the caption, and the layers are well separated.",
+          "target": "a4_layer_tower",
+          "caption": "Like a chord: one sound made of pure tones."
+        },
+        {
+          "b": 5,
+          "verb": "RETURN_2D",
+          "s": 2.0,
+          "do": "Stop the sweep. One camera move of 1.7 s to the rest pose. The tower collapses in 1.0 s into the full surface a4_wave (M = 60), not into the sum of the five visible layers. a4_rescaled_note fades out after the layers have merged. The surface dims to opacity 0.12 behind the floor.",
+          "target": "a4_layer_tower, then a4_wave",
+          "caption": "Put all the layers back: the same wave."
+        },
+        {
+          "b": 6,
+          "verb": "TRANSFORM",
+          "s": 3.0,
+          "do": "Rest pose. a4_eta_product appears at (0, 1.6, 0) in 0.4 s and holds 0.5 s. Its factors flow down and become the terms of a4_expansion at (0, 0.2, 0), from left to right, in 1.4 s. a4_eta_product dims to 0.3. Hold 0.7 s. The viewer must see that the whole numbers are forced by the multiplication.",
+          "target": "a4_eta_product, then a4_expansion parts 0-8",
+          "caption": "Multiply it out, and whole numbers appear."
+        },
+        {
+          "b": 7,
+          "verb": "ZOOM_IN",
+          "s": 3.0,
+          "do": "All parts except part 1 dim to 0.3. One camera move of 1.2 s to zoom 2.6, phi 0, theta -90, frame_center = centre of part 1 of a4_expansion. a4_minus_one fades in below the term in 0.4 s, because a lone minus sign means -1. Stillness for 1.4 s.",
+          "target": "a4_expansion part 1",
+          "caption": "The number in front says how strong that vibration is."
+        },
+        {
+          "b": 8,
+          "verb": "PULL_BACK",
+          "s": 3.2,
+          "do": "One camera move of 1.2 s to zoom 1 at the centre of the station; a4_minus_one fades. The coefficients at 2, 3, 5, 7, 11 and 13 drop out of the line and form a4_blue_row in 1.2 s; the zeros come out of the gaps in the line. Hold 0.8 s. The caption gives only a name; no picture here claims to display the symmetry.",
+          "target": "a4_blue_row",
+          "caption": "An automorphic form: a wave with exact symmetry, and a list."
+        },
+        {
+          "b": 9,
+          "verb": "BEAT",
+          "s": 1.6,
+          "do": "Rest pose. a4_expansion, a4_eta_product and a4_wave fade out in 0.4 s. Only a4_blue_row stays lit. Complete stillness for 1.2 s.",
+          "target": "a4_blue_row",
+          "caption": "Here is the wave's own list of numbers."
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "title": "The Match",
+      "seconds": 36,
+      "set_piece": "A row of solid discs over the primes 2 to 59 lies between the still triangle and the wave, and a disc turns gold only if the root count minus one and the coefficient of the product, from two separate routines, are equal.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.8,
+          "do": "Rest pose. a5_headline fades in for 0.7 s, holds 1.6 s, fades out for 0.5 s.",
+          "target": "a5_headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 3.6,
+          "do": "One camera move of 1.0 s to phi 20, theta -90, zoom 0.95, frame_center (0, 0, 0). a5_street, a5_prism and a5_wave fade in during the move. A coral -1 leaves a5_prism and lands in the coral slot at 2 (0.6 s); a blue -1 leaves a5_wave and lands in the blue slot (0.6 s, starting 0.3 s later). Pause 0.4 s. They slide together in 0.4 s and, only at contact, become the first gold disc at (-6.24, -1.3). This is the first gold of the whole film: one short glow. Hold 0.9 s.",
+          "target": "a5_coral_numbers, a5_blue_numbers, a5_gold_discs at p = 2",
+          "caption": "From the triangle, minus one. From the wave, minus one."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 3.0,
+          "do": "Same camera. The pair at 3 (-1 and -1) arrives and locks in 1.3 s. The pair at 5 (0 and 0) arrives and locks in 1.1 s. Same arrival, same contact, same gold. Hold 0.6 s.",
+          "target": "a5_gold_discs at p = 3 and 5",
+          "caption": "Gold means that two numbers have met."
+        },
+        {
+          "b": 4,
+          "verb": "SHOW",
+          "s": 4.8,
+          "do": "Same camera. The pairs at 7, 11, 13, 17 and 19 lock in 1.8 s, each faster than the one before. At 23 a5_gray_disc_23 appears and nothing slides: 0.7 s of interrupted rhythm. Then 29, 31, 37, 41, 43, 47 and 53 lock in 2.0 s as a LaggedStart. Hold 0.3 s. The place at 59 stays empty and dark.",
+          "target": "a5_gold_discs at p = 7 to 53, a5_gray_disc_23",
+          "caption": "Twenty-three is set aside. Every other pair here locks."
+        },
+        {
+          "b": 5,
+          "verb": "BEAT",
+          "s": 1.6,
+          "do": "Nothing moves except the change of caption. Fifteen gold discs, one gray disc, one empty place. Count the fifteen in the file.",
+          "target": "a5_gold_discs",
+          "caption": "Fifteen pairs, all minus one or zero. Only luck?"
+        },
+        {
+          "b": 6,
+          "verb": "SHOW",
+          "s": 2.2,
+          "do": "One camera move of 1.2 s to phi 0, theta -90, zoom 1, station centre. At the same time the three white corners of a5_prism pulse once and a coral 2 leaves it and lands at (6.24, -0.9, 0). Then a5_prism, a5_wave and all discs dim to 0.12 in 0.5 s. a5_empty_slot is drawn at (6.24, -1.65, 0). Hold 0.5 s.",
+          "target": "a5_coral_numbers at p = 59, a5_empty_slot",
+          "caption": "At 59 the triangle stands still. Its number is two."
+        },
+        {
+          "b": 7,
+          "verb": "ZOOM_IN",
+          "s": 4.8,
+          "do": "THE BIG ZOOM, part one. 1.4 s: one camera move straight down to zoom 3.0, phi 0, theta -90, frame_center (6.24, -1.65, 0); a5_empty_slot opens like an iris and shows the first term q of a5_long_expansion; everything else goes to opacity 0. 3.4 s: one eased camera move (smooth, no stop) at zoom 3.0 to the right along y = -1.65, past every term, to frame_center = exact centre of the coefficient part of q^{59}, at about x = 20.16. Do not fade out the terms during the flight.",
+          "target": "a5_long_expansion, from q to q^{59}",
+          "caption": "The same wave, multiplied out further. Small terms pass by."
+        },
+        {
+          "b": 8,
+          "verb": "ZOOM_IN",
+          "s": 3.4,
+          "do": "THE BIG ZOOM, part two. The camera stays at zoom 3.0 on the exact centre of a5_digit. 1.1 s: the neighbours dim to 0.25, q^{59} is lit, the caption names it. 1.2 s: the caption and all other terms fade out, and a5_digit grows about its own centre to a height of 1.4 units, more than half of the visible height. 1.1 s: complete stillness, no glow, no drift, no caption. The digit is the string of the computed coefficient.",
+          "target": "a5_digit (coefficient of q^{59} in a5_long_expansion)",
+          "caption": "This is vibration number 59."
+        },
+        {
+          "b": 9,
+          "verb": "PULL_BACK",
+          "s": 4.0,
+          "do": "ONE continuous camera move of 2.8 s to phi 52, theta -90, zoom 0.88, frame_center (0, 0, 0). Run the object animations inside this same move. From 0 to 1.5 s the blue 2 shrinks to font_size 40 and travels to the slot at (6.24, -1.65, 0). At 1.5 to 1.8 s it meets the coral 2 at (6.24, -1.3) and they become the tall gold disc of 59 (height 0.5) with one gold flash. From 1.0 to 2.6 s a5_prism, a5_wave, a5_street and all discs return to full light. The new caption appears at 1.8 s. Then 1.2 s of slow drift at rate 0.03. Checked still: all 17 discs, the gray 23, the tall 59, the triangle on the left and the wave on the right are in frame and readable.",
+          "target": "a5_lock_59 part 2 on the gold disc at 59",
+          "caption": "The wave never saw the equation. At 59, both say two."
+        },
+        {
+          "b": 10,
+          "verb": "RETURN_2D",
+          "s": 2.6,
+          "do": "Stop the drift. One camera move of 1.2 s to the rest pose while a5_prism and a5_wave fade out. a5_bead_field fills from left to right, row by row, in 1.0 s, starting at 0.4 s; then the edge line, the label 'below 1000' and the faint empty circles beyond it appear in 0.3 s. Stillness for the rest. Checked still: the beads and the disc row fit together above the caption.",
+          "target": "a5_bead_field",
+          "caption": "Checked at every prime below 1000, except 23."
+        }
+      ]
+    },
+    {
+      "act": 6,
+      "title": "It Happens Again",
+      "seconds": 26,
+      "set_piece": "A 7 by 7 field of pegs, where exactly the nine solutions of y^2 + y = x^3 - x^2 modulo 7 rise, stands beside a second computed wave, and then two rows of posts for the primes 2 to 101 show both lists at true signed height.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.0,
+          "do": "Rest pose. a6_headline fades in for 0.5 s, holds 1.1 s, fades out for 0.4 s.",
+          "target": "a6_headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "TILT_3D",
+          "s": 4.6,
+          "do": "One camera move of 1.6 s to phi 58, theta -78, zoom 0.88, frame_center (0, 0, 0). a6_peg_field fades in with all 49 pegs low and gray, and the card a6_curve fades in at the top. Then drift at rate 0.06. A line of light sweeps over the field in 1.4 s and the nine solutions rise behind it and turn coral. a6_infinity_ball lights up in 0.4 s. Hold 1.2 s. Checked still: the ball covers no peg.",
+          "target": "a6_peg_field, a6_infinity_ball, a6_curve parts 0-6",
+          "caption": "Nine pegs solve it, and one point stands at infinity."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 3.2,
+          "do": "The camera only drifts, rate 0.06. The card a6_count_7 replaces the card a6_curve. The parts 0 to 3 show first; then the ten coral objects pulse together as the 10 appears; then '=' and '-2' appear. All within 1.8 s. Hold 1.4 s.",
+          "target": "a6_count_7 parts 4-6",
+          "caption": "Count the points; compare with p + 1."
+        },
+        {
+          "b": 4,
+          "verb": "ORBIT",
+          "s": 2.8,
+          "do": "No camera move except the drift, now at rate 0.1; field and wave are in frame together at zoom 0.88. a6_wave rises from flat to its computed height in 1.2 s on the right of the field. The card a6_eta_product replaces a6_count_7. Hold 1.6 s with the drift. Checked still at theta -70.",
+          "target": "a6_wave, a6_eta_product parts 0-5",
+          "caption": "A second wave, again made only by multiplying."
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 3.8,
+          "do": "Stop the drift. One camera move of 1.4 s to phi 66, theta -68, zoom 0.95, frame_center (0, 0, 0), while the field, the ball, the wave and the card fade out. The two zero lines appear, and the posts of a6_post_rows grow from them in 1.2 s, starting at 0.8 s, with the four labels 2, 11, 23 and 89 of a6_prime_labels. Then a6_gold_bars close from left to right in 0.9 s. The pair at 11 stays gray and has no bar; 23 has normal colors. Drift at rate 0.08 for the rest. Checked still: posts above and below zero are readable and the equal heights are obvious.",
+          "target": "a6_post_rows, a6_gold_bars",
+          "caption": "New equation, new wave. The numbers agree again."
+        },
+        {
+          "b": 6,
+          "verb": "ZOOM_IN",
+          "s": 2.4,
+          "do": "All posts and bars except the pair at 89 dim to 0.25. One camera move of 1.1 s to phi 70, theta -55, zoom 1.7, frame_center (5.0, 0, 1.9). The card a6_peak_89 fades in at the top. Hold 1.3 s with a drift at rate 0.05. The pair at 89 stands at x = 5.25; both posts are 0.2*15 = 3.0 high. frame_center z = 1.9 keeps the tips below the card.",
+          "target": "a6_post_rows at p = 89, a6_peak_89 part 6",
+          "caption": "At 89: fifteen on both sides."
+        },
+        {
+          "b": 7,
+          "verb": "PULL_BACK",
+          "s": 4.0,
+          "do": "Stop the drift and remove the card. One camera move of 1.3 s to the rest pose: phi 0, theta -90, zoom 1, station centre. The posts and bars settle at opacity 0.2 and all 26 labels appear. a6_bead_band fills in 0.8 s, starting at 0.5 s, then its edge line and the faint empty circles. a6_credit fades in at 1.4 s and stays for at least 2.4 s. The credit belongs to the theorem for all good primes; the gold beads are only our finite check.",
+          "target": "a6_bead_band, a6_credit",
+          "caption": "We checked below 600, except 11. The theorem covers all good primes."
+        }
+      ]
+    },
+    {
+      "act": 7,
+      "title": "One List, Two Owners",
+      "seconds": 36,
+      "set_piece": "A corridor of facing coral and blue columns in gold frames, marked as a schematic, runs into the depth with two gray pairs near its start; the first pair grows out of the two eigenvalues at the prime 2, which are computed once from the matrix and once from the wave.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.6,
+          "do": "Rest pose. a7_headline fades in for 0.6 s, holds 1.5 s, fades out for 0.5 s.",
+          "target": "a7_headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "TRANSFORM",
+          "s": 4.0,
+          "do": "Rest pose. a7_circle (without points) and a7_gold_seed appear in 0.4 s. The gold disc splits and its halves fly to the two coral points in 0.9 s; the arrows from the centre grow with them. Then the second arrow is moved to the tip of the first (1.0 s): up and down cancel and the end point is -1. a7_seed fades in at (0, -2.2, 0). In the last 0.5 s of the motion the two thin blue rings close around the points; their positions come from the wave coefficients a_2 and a_4 alone. Hold 0.8 s.",
+          "target": "a7_circle, a7_gold_seed, a7_seed parts 0-4",
+          "caption": "Each number was the sum of two hidden numbers."
+        },
+        {
+          "b": 3,
+          "verb": "TILT_3D",
+          "s": 4.0,
+          "do": "The circle, the arrows and a7_seed fade out in the first 0.5 s. One camera move of 1.5 s to phi 62, theta -72, zoom 0.95, frame_center (0, -4.5, -1.3). The first pair (k = 0) of a7_corridor rises from below in 0.8 s, starting at 0.7 s, and a7_schematic_note appears. The blue balls change places once in 0.8 s and settle opposite the coral ones. The gold frame draws itself around both columns in 0.6 s. Drift at rate 0.05 to the end.",
+          "target": "a7_corridor, pair k = 0",
+          "caption": "Now n numbers each side: the same list, in any order."
+        },
+        {
+          "b": 4,
+          "verb": "ORBIT",
+          "s": 3.6,
+          "do": "One camera move of 1.6 s to phi 66, theta -66, zoom 0.68, frame_center (0, -0.6, -1.7), while the pairs k = 1 to 6 light up one after another into the depth. The pairs k = 1 and 2 are gray, all later ones are gold. Then 2.0 s of drift at rate 0.05. a7_letter_v turns from p into v at 1.8 s, in 0.5 s. a7_schematic_note stays. Checked still at theta -62: the whole corridor is in frame and above the caption zone.",
+          "target": "a7_corridor, a7_letter_v",
+          "caption": "Almost every means: all except finitely many."
+        },
+        {
+          "b": 5,
+          "verb": "RETURN_2D",
+          "s": 3.0,
+          "do": "Stop the drift. a7_corridor, a7_letter_v and a7_schematic_note fade out in 0.5 s, during one camera move of 1.2 s to the rest pose. a7_lean_line_1 and a7_lean_line_2 fade in at opacity 0.45 in 0.6 s, with a7_lean_source_label above them. The word Matching (part 1 of line 1) turns gold at full opacity. Hold 1.0 s.",
+          "target": "a7_lean_line_1 part 1",
+          "caption": "The library gives this meeting a name: Matching."
+        },
+        {
+          "b": 6,
+          "verb": "ZOOM_IN",
+          "s": 2.0,
+          "do": "All code dims to 0.3. Parts 0 and 1 turn gold at full opacity. One camera move of 0.9 s to zoom 2.8, phi 0, theta -90, frame_center = centre of parts 0 to 1. Stillness for 1.1 s.",
+          "target": "a7_lean_line_2 parts 0-1",
+          "caption": "There is one list, called b."
+        },
+        {
+          "b": 7,
+          "verb": "PAN",
+          "s": 2.0,
+          "do": "Part 3 turns blue and part 4 (b) gold at full opacity; the parts 0 to 1 dim to 0.3. One camera move of 0.9 s to zoom 2.6, frame_center = centre of parts 3 to 4. Stillness for 1.1 s.",
+          "target": "a7_lean_line_2 parts 3-4",
+          "caption": "The wave has this list."
+        },
+        {
+          "b": 8,
+          "verb": "PAN",
+          "s": 2.6,
+          "do": "Parts 6 and 8 turn coral at full opacity, and part 9 comes to full opacity with only its b (submobject 1) in gold; the parts 3 to 4 dim to 0.3. One camera move of 0.9 s to zoom 2.1, frame_center = centre of parts 6 to 9. Stillness for 1.7 s. Checked still: the whole group fits in the frame at zoom 2.1.",
+          "target": "a7_lean_line_2 parts 6-9",
+          "caption": "At almost every v, the Galois side has it too."
+        },
+        {
+          "b": 9,
+          "verb": "PULL_BACK",
+          "s": 2.2,
+          "do": "One camera move of 1.1 s to zoom 1 at the centre of the station. The code settles at 0.45, with psi blue, rho coral and Matching gold. Then the three b's (part 1, part 4 and submobject 1 of part 9) pulse in gold at the same moment, once, in 0.5 s. Stillness for 0.6 s.",
+          "target": "a7_lean_line_2 parts 1, 4 and 9 (the three b's)",
+          "caption": "One list, two owners."
+        },
+        {
+          "b": 10,
+          "verb": "SHOW",
+          "s": 3.6,
+          "do": "Rest pose. The Lean lines and their label fade out in 0.4 s. a7_tokens and a7_excerpt_note (first text) fade in in 0.5 s. The gold thread of a7_wave_to_galois travels from RIGHT to LEFT, from the blue token with pi to the coral token with rho, in 1.5 s. Hold 1.2 s. This is the Lean field named 'galois': it starts from the wave and gives rho.",
+          "target": "a7_wave_to_galois parts 0-2, a7_tokens",
+          "caption": "The library states: every algebraic wave of this kind has a Galois partner."
+        },
+        {
+          "b": 11,
+          "verb": "SHOW",
+          "s": 3.2,
+          "do": "Rest pose. a7_excerpt_note changes to its second text. The gold thread of a7_galois_to_wave travels from LEFT to RIGHT, from the second coral token to the second blue token, in 1.2 s: the field named 'automorphic' starts from rho and gives the wave. Then the third pair joins in 0.4 s, so that every token has exactly one thread. Hold 1.6 s.",
+          "target": "a7_galois_to_wave parts 0-2, a7_tokens",
+          "caption": "And every geometric semisimple representation has a wave. Each determines the other."
+        }
+      ]
+    },
+    {
+      "act": 8,
+      "title": "What We Know Tonight",
+      "seconds": 20,
+      "set_piece": "Both lands stand in one calm wide view, the solid triangle and the computed wave, and between them a file of gold numbers, the matched values at the first eight primes, fades into the dark.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.4,
+          "do": "Rest pose. a8_headline fades in for 0.6 s, holds 1.4 s, fades out for 0.4 s.",
+          "target": "a8_headline",
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "TILT_3D",
+          "s": 4.4,
+          "do": "One camera move of 2.2 s to phi 66, theta -84, zoom 0.85, frame_center (0, 0, 0). a8_coral_land and a8_blue_land fade in during the first 1.2 s, with a8_schematic_note at the upper right. a8_gold_file lights up from front to back in 1.4 s, starting at 1.4 s. Then drift at rate 0.04. The prism makes a slow third-turn of 2.0 s about its own normal axis. Checked still: both lands are lit solids and the gold numbers recede into the dark between them.",
+          "target": "a8_coral_land, a8_blue_land, a8_gold_file",
+          "caption": "An equation and a wave: the same numbers at almost every prime."
+        },
+        {
+          "b": 3,
+          "verb": "ORBIT",
+          "s": 2.8,
+          "do": "The same view; the drift continues at rate 0.04 and only the caption changes. The dates of the README are not shown, so that they cannot be mixed with the date of the letter.",
+          "target": "a8_gold_file",
+          "caption": "January 1967: Langlands writes the idea to Weil."
+        },
+        {
+          "b": 4,
+          "verb": "RETURN_2D",
+          "s": 1.2,
+          "do": "Stop the drift. One camera move of 1.2 s to the rest pose. a8_coral_land and a8_blue_land fade to opacity 0.12. a8_gold_file, the caption and a8_schematic_note go to 0.",
+          "target": "station centre",
+          "caption": ""
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 6.0,
+          "do": "Rest pose; the camera does not move. a8_plate fades in with all three lines together in 0.7 s and holds for 5.3 s. Behind it the dim prism makes one last third-turn in 4.0 s. No caption, no label and no number beside the plate.",
+          "target": "a8_plate",
+          "caption": ""
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    "Manim CE 0.19 or later, ThreeDScene. Camera moves go through the kit only (self.cam, self.zoom_to, self.pull_back). Never call .animate on the camera.",
+    "Formulas that get zoomed live in world space, flat on the floor. Captions, headlines, notes marked as fixed, and cards are fixed in frame.",
+    "No external assets, no file IO, no network.",
+    "Each act is a separate file with one function act_0N(self). Any top-level helper or constant must start with a0N_ for act N, because all acts share one module; the static check rejects other names. The simplest way is to define helpers inside the act function.",
+    "Give all positions relative to the station and convert them with self.at(x, y, z). The runtime owns the station coordinates and draws a thin gray outline of the station floor; do not draw another one.",
+    "The flight to the station (2.0 s) and the clear-out (1.2 s) are automatic and are not in the beats. The beats of an act add up to its seconds minus 3.2. Each act starts and ends in the rest pose: phi 0, theta -90, zoom 1, station centre.",
+    "Stop every ambient rotation before the next camera move. In a tilted set piece the camera always drifts, at most at rate 0.16. Over a formula it stands still.",
+    "Captions are italic, font_size 28 to 32, in the lower third, at most 14 words. Replace a caption, never stack two. At most one headline, or two text blocks, at the same time. Engraved numbers on the floor are labels, not text blocks.",
+    "A card stands at the top of the frame on a dark plate. A new card replaces the old one.",
+    "Keep set pieces out of the lowest fifth of the frame, where the caption stands. The frame_center values in the beats were chosen for this.",
+    "Draw each wave from 8 to 12 angular patches in one single blue; color gradients on patches make visible pie-slice seams. Start the radial range at 0.001. Cut closed glow tubes into 6 arcs. Use low mesh resolution for small balls and pegs to keep the render time low.",
+    "Compute every number on screen in the file. Root counts and point counts come from brute force; wave coefficients come from exact integer polynomial multiplication. The two routines share no code except the list of primes. If the two values of a good pair were not equal, no gold may appear.",
+    "Gold #d4a27f never appears before the first contact at p = 2 in Act 5.",
+    "23 is gray in Acts 2 to 5 and never locks, although its table value is also 1. In Act 6 only 11 is gray, and 23 is an ordinary good prime.",
+    "Honesty: never say or imply that reciprocity is proved, solved, settled or verified. For the library's theorems use 'the library states'.",
+    "Honesty: in the general statement say 'almost every prime' or 'almost every v'. In the examples name the exceptions, 23 and 11, and the range of the check, below 1000 and below 600.",
+    "Honesty: the examples were known before this library and do not test it. A finite check is not the infinite statement. The credit for the modularity of elliptic curves over Q goes to Wiles, Taylor\u2013Wiles and Breuil\u2013Conrad\u2013Diamond\u2013Taylor.",
+    "Honesty: the motion of a prime is known only up to conjugacy, so say 'a flip' and 'a third of a turn' and keep the note 'which flip: not determined'.",
+    "Honesty: the wave pictures do not display the exact symmetry; 'exact symmetry' is only a name in a caption. The layers of the tower are rescaled and the note says so. The 2 at 59 is read from the multiplied-out product and never from the picture.",
+    "Honesty: the two lands side by side, the corridor of columns and the token drawing are schematics and carry that word.",
+    "Honesty: do not attribute the library to HarleyCoops and do not name or guess its author. Do not show '4 passed' or any other part of the checks alone; this film leaves the check tiles out.",
+    "The Lean text of Matching is exact source text: do not rename, shorten or reformat it. Use the TexTemplate with \\AtBeginDocument{\\frenchspacing}, so that no double spaces appear after colons. The film reads the names in the code; it does not claim that the definitions behind them were checked.",
+    "Final plate, exact words: 'Anonymous Lean library.' 'Checks in progress on 29 December 2026.' 'This film proves nothing.'"
+  ],
+  "acceptance": [
+    "The film has 8 acts and lasts 236 seconds (at most 240), with acts of 26, 28, 32, 32, 36, 26, 36 and 20 seconds.",
+    "The camera reaches zoom 3.0 in exactly one passage, in Act 5, and that passage ends with the single digit 2 alone in the frame for about one second without a caption. The way out is one continuous camera move.",
+    "No gold is visible before the pair at the prime 2 locks in Act 5. In Act 5 exactly 15 pairs lock before 59, the disc at 23 stays gray, and the disc at 59 is the tallest.",
+    "Every formula on screen has a plain-English caption of at most 14 words, and two captions are never visible together. The only planned exception is the silent second on the digit 2.",
+    "The solutions stand at the right places: none for 2; 2 for 5; 5 for 7; 4, 13 and 42 for 59. In Act 6 exactly nine pegs rise and the card reads 7 + 1 - 10 = -2.",
+    "In Act 6 the coral post and the blue post of each good prime have the same signed height, 11 is the only gray pair, and both posts at 89 show 15.",
+    "The two Lean lines of Matching agree character by character with Challenge.lean, lines 23713 to 23714, with single spaces after the colons, and the three letters b pulse together in gold.",
+    "The words 'proved', 'solved' and 'verified' never appear about the library. The last thing on screen is the three-line plate, readable for at least 5 seconds with no other text."
+  ]
+}

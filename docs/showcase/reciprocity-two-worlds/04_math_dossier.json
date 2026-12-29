@@ -1,0 +1,1523 @@
+{
+  "formulas": [
+    {
+      "id": "a1_cubic",
+      "act_number": 1,
+      "latex_parts": [
+        "x^3",
+        "-",
+        "x",
+        "-",
+        "1",
+        "=",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Take a number and multiply it by itself three times.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Take the number itself away.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "One small equation. Which numbers solve it?",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "This is Example A of the source text. It is a small cubic whose discriminant is -23 and whose Galois group is S_3, the symmetries of a triangle. In Act 1 it is only shown: small, coral, on the floor of the coral deck, with no explanation. The same MobjectTemplate (same parts, same color) must return in Act 2 so that the viewer recognises it.",
+      "common_misreading": "A newcomer expects to be asked to solve it with the school method. The film never solves it over the ordinary numbers; it only asks how many solutions exist in the arithmetic of each prime. The caption must therefore say 'which numbers solve it?' and not 'solve it'."
+    },
+    {
+      "id": "a2_ring_test_5",
+      "act_number": 2,
+      "latex_parts": [
+        "2^3",
+        "-",
+        "2",
+        "-",
+        "1",
+        "=",
+        "5",
+        "\\equiv",
+        "0",
+        "\\pmod{5}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Put 2 into the equation: 2 times 2 times 2 is 8.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The result is 5.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 7,
+          "plain_words": "On this ring, 5 and 0 are the same place.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 9,
+          "plain_words": "We are counting around a ring of 5 positions.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The number 2 is put into x^3 - x - 1: 8 - 2 - 1 = 5. On a ring of 5 positions, 5 lands on 0, so 2 is a solution modulo 5. It is the only one: the brute-force test of 0, 1, 2, 3, 4 returns the list [2]. If the act has no room for the full line, show only the parts 0 to 8 and let the ring itself say 'modulo 5'.",
+      "common_misreading": "The sign with three bars looks like a decorated equals sign. It means 'the same position on the ring', not 'the same number'. Do not say '5 equals 0' without the words 'on this ring'."
+    },
+    {
+      "id": "a2_count_minus_one",
+      "act_number": 2,
+      "latex_parts": [
+        "\\#\\{\\text{solutions mod } p\\}",
+        "-",
+        "1",
+        "\\in",
+        "\\{-1,\\,0,\\,2\\}",
+        "\\qquad (p\\neq 23)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Try every value on the ring and count those that work.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Then subtract one. The reason comes later.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Only three results are possible: minus one, zero, or two.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The prime 23 is set aside.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "A cubic without a repeated root modulo p has 0, 1 or 3 roots in the arithmetic of p. It cannot have exactly 2, because two linear factors leave a third linear factor. After the subtraction the values are -1, 0 and 2. The source text gives this as trace rho(Frob_p) = (number of roots modulo p) - 1, and Act 3 gives the reason for the 'minus one'. The parts 3 and 4 may be left out when the moving counts already show the three values. The part (p not 23) is drawn in gray.",
+      "common_misreading": "The viewer may think that 'minus one' is an arbitrary trick chosen to make things fit. Say openly that the reason will come, and pay it in Act 3. Do not write a_p here: the symbol a_p is reserved for the wave, otherwise the match in Act 5 would look like a definition."
+    },
+    {
+      "id": "a2_factor_23",
+      "act_number": 2,
+      "latex_parts": [
+        "x^3-x-1",
+        "\\equiv",
+        "(x-3)",
+        "(x-10)^2",
+        "\\pmod{23}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "At 23, the value 3 is an ordinary solution.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "At 23 two roots collide, so we set it aside.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "This happens on the ring with 23 positions.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The factorisation was checked at all 23 values of x. The brute-force list of different roots modulo 23 is [3, 10], and the square on (x - 10) shows that 10 counts twice. The whole formula is drawn in gray #b0aea5, not in coral, because 23 is the excluded prime. It is optional on screen: the gray ring with one double post at 10 carries the same content.",
+      "common_misreading": "The viewer may think that 23 is excluded because the numbers would disagree there. The reason is different: two roots have merged, so 23 does not give a well-defined motion of the triangle. The table value a_23 = 1 also equals 2 - 1, but this is not part of the claim and must never lock in gold."
+    },
+    {
+      "id": "a2_discriminant",
+      "act_number": 2,
+      "latex_parts": [
+        "\\Delta",
+        "=",
+        "-4(-1)^3",
+        "-",
+        "27(-1)^2",
+        "=",
+        "-23"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 6,
+          "plain_words": "One number of the equation names its only bad prime: 23.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "For x^3 + a x + b the discriminant is -4a^3 - 27b^2. Here a = -1 and b = -1, so it is 4 - 27 = -23. A prime makes two roots collide exactly when it divides this number, and 23 is the only such prime. On screen the small text 'discriminant -23' is enough; the full line is here so that the coder can compute the number in the file.",
+      "common_misreading": "The word discriminant sounds like a new idea that must be learned. It is only a label here. Do not open an explanation of it."
+    },
+    {
+      "id": "a3_matrix_turn",
+      "act_number": 3,
+      "latex_parts": [
+        "\\rho(\\mathrm{Frob}_{2})",
+        "\\sim",
+        "\\begin{pmatrix} -\\tfrac12 & -\\tfrac{\\sqrt3}{2} \\\\[2pt] \\tfrac{\\sqrt3}{2} & -\\tfrac12 \\end{pmatrix}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The motion that belongs to the prime 2.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Which direction of turn: not determined.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "A third of a turn, written down as four numbers.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The columns are the places where the two unit arrows land after a turn by 120 degrees: (cos 120, sin 120) and (-sin 120, cos 120). The cubic has no root modulo 2, so no corner stays, and the motion is a third-turn. Compute the entries from cos and sin in the scene file. CODER: the matrix is one LaTeX part, because a pmatrix cannot be cut into parts that compile alone. To light the diagonal, build it as a Manim Matrix from the same four strings and use get_entries()[0] and get_entries()[3].",
+      "common_misreading": "The viewer may think that the prime 2 owns this exact matrix. The motion of a prime is known only up to conjugacy, so the sign ~ means 'is a motion of this kind'. The turn in the other direction would be equally correct, and it has the same trace."
+    },
+    {
+      "id": "a3_matrix_flip",
+      "act_number": 3,
+      "latex_parts": [
+        "\\rho(\\mathrm{Frob}_{5})",
+        "\\sim",
+        "\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The motion that belongs to the prime 5.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Which flip: not determined.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "One arrow stays, the other turns around: a flip.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The cubic has one root modulo 5, so one corner stays and the other two change places. In coordinates where the fixed corner lies on the x axis, the x arrow stays and the y arrow reverses. CODER: this matrix is a symmetry of the triangle only if one corner stands at angle 0, so place the corners at 0, 120 and 240 degrees. With a corner at the top (90 degrees) this matrix would not map the triangle to itself. In 3D the flip is a half-turn through space around the x axis; its effect on the floor plane is this matrix.",
+      "common_misreading": "The viewer may think that the film knows which corner stays at the prime 5. It does not. There are three flips, all conjugate, and one of them is drawn as an example. Keep the small gray note 'which flip: not determined'."
+    },
+    {
+      "id": "a3_matrix_still",
+      "act_number": 3,
+      "latex_parts": [
+        "\\rho(\\mathrm{Frob}_{59})",
+        "=",
+        "\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The motion that belongs to the prime 59.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "At 59 nothing moves. Every arrow stays.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Modulo 59 the cubic has all three roots: 4, 13 and 42. All three corners stay, so the motion is the identity. Here the equals sign is exact, because the identity is alone in its conjugacy class. The prime 59 is the first prime with this property.",
+      "common_misreading": "The viewer may read 'does not move' as 'nothing happens, so the prime is not interesting'. It is the opposite: this is the rarest case and it gives the largest number, 2. Hold the stillness for a full beat."
+    },
+    {
+      "id": "a3_trace_turn",
+      "act_number": 3,
+      "latex_parts": [
+        "\\operatorname{tr}\\rho(\\mathrm{Frob}_{2})",
+        "=",
+        "-\\tfrac12",
+        "-\\tfrac12",
+        "=",
+        "-1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The trace: add the two numbers on the diagonal.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "A third-turn always gives minus one.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The two diagonal entries of the third-turn are both cos 120 degrees = -1/2, and their sum is -1. The other reading agrees: 0 corners stay, and 0 - 1 = -1. Animate the two diagonal entries of the matrix into the parts 2 and 3 of this line.",
+      "common_misreading": "Two halves with minus signs side by side can look like a subtraction problem. The diagonal numbers must be seen to slide in from the matrix, so that the viewer sees an addition of two numbers."
+    },
+    {
+      "id": "a3_trace_flip",
+      "act_number": 3,
+      "latex_parts": [
+        "\\operatorname{tr}\\rho(\\mathrm{Frob}_{5})",
+        "=",
+        "1",
+        "-1",
+        "=",
+        "0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 5,
+          "plain_words": "A flip always gives zero.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The diagonal entries of the flip are 1 and -1, so the trace is 0. The other reading agrees: 1 corner stays, and 1 - 1 = 0. Every one of the three flips has this trace, so it does not matter which one was drawn.",
+      "common_misreading": "Zero may be read as 'no information'. It is a full answer: it says that the motion was a flip."
+    },
+    {
+      "id": "a3_trace_still",
+      "act_number": 3,
+      "latex_parts": [
+        "\\operatorname{tr}\\rho(\\mathrm{Frob}_{59})",
+        "=",
+        "1",
+        "+1",
+        "=",
+        "2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 5,
+          "plain_words": "Standing still gives two. Remember this one.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The diagonal entries of the identity are 1 and 1, so the trace is 2. The other reading agrees: 3 corners stay, and 3 - 1 = 2. This coral 2 is the object that returns, alone and lit, in the big zoom of Act 5.",
+      "common_misreading": "The viewer may expect that no motion gives the number 0. The trace measures how much stays in place, not how much moves, so stillness gives the largest value."
+    },
+    {
+      "id": "a3_trace_rule",
+      "act_number": 3,
+      "latex_parts": [
+        "\\operatorname{tr}\\rho(\\mathrm{Frob}_p)",
+        "=",
+        "\\#\\{\\text{corners that stay}\\}",
+        "-",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "One number that says which motion the prime made.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Corners that stay are the solutions we counted before.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Corners that stay, minus one: that is the trace.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Let S_3 move three separate labels in three-dimensional space. The trace of that motion counts the labels that stay. The direction (1, 1, 1) never moves and contributes exactly 1, and what remains is the plane of the triangle. So the trace on the plane is the number of corners that stay, minus 1. This is the debt from Act 2: the 'one' is the direction that no prime can move. It holds for every prime except 23, with corners that stay equal to roots modulo p.",
+      "common_misreading": "The viewer may take 'corners that stay = solutions modulo p' as a coincidence of small numbers. It is a general fact: Frobenius permutes the roots, and the roots that it leaves in place are exactly the ones that exist modulo p."
+    },
+    {
+      "id": "a3_representation",
+      "act_number": 3,
+      "latex_parts": [
+        "\\rho",
+        "\\colon",
+        "G_{\\mathbb{Q}}",
+        "\\to",
+        "\\mathrm{GL}_2(\\mathbb{C})"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A Galois representation turns primes into matrices.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "All hidden symmetries of the solutions of equations.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The motions of a plane, written as 2 by 2 matrices.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the notation of the source text for Example A: S_3 acts on the plane, and G_Q reaches S_3 through its action on the three roots. Optional on screen. If it is shown, it comes only after the headline sentence and stays small. The act does not need more than the letter rho, because Act 7 uses rho again.",
+      "common_misreading": "The viewer may think that rho is a number or a matrix. It is the rule that assigns a matrix to each symmetry. 'Turns primes into matrices' is a short form: the matrix is attached to the Frobenius motion of a good prime, up to conjugacy."
+    },
+    {
+      "id": "a4_factor_tiles",
+      "act_number": 4,
+      "latex_parts": [
+        "q",
+        "(1-q)",
+        "(1-q^2)",
+        "(1-q^3)",
+        "\\cdots",
+        "(1-q^{23})",
+        "(1-q^{46})",
+        "\\cdots"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "Multiply by one simple factor.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "And another. A wave made only by multiplying.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "A second, sparse family steps by 23.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "These are the first factors of the product, written out. The parts 1 to 4 form the dense family with one factor for every m, and the parts 5 to 7 form the sparse family with one factor for every multiple of 23. After each tile, recompute the surface from the partial product. On |q| <= 0.8 the factors beyond m = 60 change the surface by about one part in a million, because 0.8^60 is about 1.5 x 10^-6.",
+      "common_misreading": "The viewer will notice that 23 appears again. Leave it in view and say nothing. The film must not claim that the wave was made from the equation; the shared 23 is a true feature of both (level and discriminant)."
+    },
+    {
+      "id": "a4_eta_product",
+      "act_number": 4,
+      "latex_parts": [
+        "\\eta(z)\\,\\eta(23z)",
+        "=",
+        "q",
+        "\\prod_{m\\ge 1}",
+        "(1-q^m)",
+        "(1-q^{23m})"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The name of the wave.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Start with one point q inside a disc.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Multiply, again and again, without end.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "One factor for every whole number m.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "One more factor at every step of 23.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Dedekind's eta function is q^(1/24) times the product of (1 - q^m), with q = e^(2 pi i z). For eta(z) eta(23z) the fractional powers join to q^((1+23)/24) = q, so the product starts with a clean q. The result has weight 1 and level 23, as the source text says. No root count and no cubic enters the recipe.",
+      "common_misreading": "The viewer may think that the wave was fitted to the equation. The captions must insist on the recipe: it is only multiplication. The large product sign means 'multiply all of these', and it is not the number pi."
+    },
+    {
+      "id": "a4_height",
+      "act_number": 4,
+      "latex_parts": [
+        "\\operatorname{Re}\\Bigl(",
+        "q",
+        "\\prod_{m\\ge 1}",
+        "(1-q^m)",
+        "(1-q^{23m})",
+        "\\Bigr)",
+        "\\qquad |q|\\le 0.8"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Height: the real part of the product, on a disc.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "We stop at radius 0.8, before the ripples become too fine.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the exact height function of the landscape. It is an instruction for the coder and, if needed, a line for the fixed card; it is not a zoom target. On the disc |q| <= 0.8 the height runs from about -1.36 to 1.41, so one linear scale works with no clipping. If a different radius is chosen, the number in part 6 must be written from the same constant in the file.",
+      "common_misreading": "The viewer may think that this is a photograph of a physical wave. It is a graph: at each point q of the disc we raise the surface by the real part of the product. The picture also does not display the exact symmetry of the form."
+    },
+    {
+      "id": "a4_layer",
+      "act_number": 4,
+      "latex_parts": [
+        "\\operatorname{Re}(a_n q^n)",
+        "=",
+        "a_n",
+        "|q|^n",
+        "\\cos(n\\theta)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "How strong this vibration is.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The true layer gets very thin. Each layer here is rescaled.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "This ripple goes round the disc n times.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Write q = |q| e^(i theta). Then the real part of a_n q^n is a_n |q|^n cos(n theta), a ripple with n crests around the disc. The first layers that exist are n = 1, 2, 3, 6, 8 and 13; the layers 4, 5 and 7 are absent because their coefficients are 0. This line gives the geometry of the layers to the coder and does not need to appear on screen.",
+      "common_misreading": "If all layers are drawn with the same height, the viewer will believe that they are equally large in the surface. At radius 0.8 layer 13 is only 0.055 high while layer 1 is 0.8 high. The words 'each layer rescaled' must be visible."
+    },
+    {
+      "id": "a4_sum",
+      "act_number": 4,
+      "latex_parts": [
+        "\\eta(z)\\,\\eta(23z)",
+        "=",
+        "\\sum_{n\\ge 1}",
+        "a_n",
+        "q^n"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "Like a chord: one sound made of pure tones.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The number before q^n says how strong vibration n is.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Vibration number n: it goes round the disc n times.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "When the product is multiplied out, each power q^n collects one whole number, called a_n. This is the same function as in the product line, only written as a sum. The numbers a_n are the blue list of the film. The caption 'automorphic form: a wave with exact symmetry' may stand here as a name.",
+      "common_misreading": "The viewer may think that a_n was chosen by someone. It is forced by the multiplication. The letter n here counts vibrations; in Act 7 the letter n is the length of a list. Never show the two uses on screen together."
+    },
+    {
+      "id": "a4_expansion",
+      "act_number": 4,
+      "latex_parts": [
+        "q",
+        "-q^2",
+        "-q^3",
+        "+q^6",
+        "+q^8",
+        "-q^{13}",
+        "-q^{16}",
+        "+q^{23}",
+        "-\\cdots"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The first vibration has strength one.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "At 2 the wave says minus one.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "At 3 it says minus one again.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Vibrations 4 and 5 are missing: their strength is zero.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the product multiplied out with exact integers: the nonzero coefficients up to 23 are at n = 1, 2, 3, 6, 8, 13, 16 and 23, with values 1, -1, -1, 1, 1, -1, -1, 1. The next term is -q^24, so the dots carry a minus sign. Build the strings from the computed list. The blue row at the end of the act reads a_2 = -1, a_3 = -1, a_5 = 0, a_7 = 0, a_11 = 0, a_13 = -1.",
+      "common_misreading": "The viewer sees no number in front of q^2 and may think that there is none. A lone minus sign means the number -1, and a missing power means the number 0. The blue row must write -1 and 0 in full."
+    },
+    {
+      "id": "a4_symmetry_optional",
+      "act_number": 4,
+      "latex_parts": [
+        "h(z)",
+        "=",
+        "\\sqrt{y}\\,\\bigl|\\eta(z)\\,\\eta(23z)\\bigr|",
+        "=",
+        "h\\!\\left(-\\tfrac{1}{23z}\\right)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 4,
+          "plain_words": "Two far points, one height: the wave has exact symmetry.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Here y is the imaginary part of z. From eta(-1/z) = sqrt(-iz) eta(z) it follows that h has the same value at z and at -1/(23z), and also at z + 1. We tested it: at z = 0.1 + 0.2i both heights are 0.0995335, and at z = 0.3 + 0.1i both are 0.2365827. OPTIONAL and the first formula of this act to cut. It needs a surface over the upper half-plane, not the disc picture.",
+      "common_misreading": "The viewer may think that the disc landscape shows this symmetry. It does not. Without this extra beat, the words 'exact symmetry' may appear only as a name in a caption."
+    },
+    {
+      "id": "a5_match_rule",
+      "act_number": 5,
+      "latex_parts": [
+        "\\operatorname{tr}\\rho(\\mathrm{Frob}_p)",
+        "=",
+        "a_p",
+        "\\qquad (p\\neq 23,\\ p<1000)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "From the triangle: which motion the prime made.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Gold means that two numbers have met.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "From the wave: the strength of vibration p.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Checked at every prime below 1000, except 23.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The left side comes from the root count modulo p, minus 1. The right side is the coefficient of q^p in the multiplied-out product. We compared them at all 167 primes below 1000 other than 23 and found no difference. The agreement at every prime other than 23 is an older theorem; our table is only a finite check. The equals sign is gold, and it is the first gold formula sign of the film.",
+      "common_misreading": "The viewer may think that a finite check proves the endless statement, or that it tests the library. It does neither. The range 'p < 1000' belongs to the formula and must stay on screen with it. If the whole formula is cut, the caption with 'checked' remains."
+    },
+    {
+      "id": "a5_expansion_59",
+      "act_number": 5,
+      "latex_parts": [
+        "\\cdots",
+        "-q^{54}",
+        "+q^{58}",
+        "+",
+        "2",
+        "q^{59}",
+        "+q^{62}",
+        "+\\cdots"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "Fifty-three vibrations have passed. Every strength was minus one, zero, or one.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The wave never saw the equation. At 59, both say two.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "This is vibration number 59.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "THE BIG ZOOM ends on part 4, the single digit 2, which is its own part so that the camera can center on it. The window is exact: between q^54 and q^62 only q^58 and q^59 have nonzero coefficients. A computed fact makes the moment stronger: for n = 1 to 58 every coefficient a_n is -1, 0 or 1, so this 2 is the first coefficient of the whole wave with size larger than one. The digit must come from integer multiplication up to at least q^62, in a routine that shares no code with the root count. For the flight, place this window to the right of the terms of a4_expansion on the same floor line; build the terms between from the computed list.",
+      "common_misreading": "The viewer may think that the 2 was put there for the film. The flight along the powers of q must show many small terms first. Do not caption the 2 before the camera has stopped, and do not say that this one digit proves the pattern."
+    },
+    {
+      "id": "a5_coral_59",
+      "act_number": 5,
+      "latex_parts": [
+        "\\#\\{\\text{solutions mod } 59\\}",
+        "-",
+        "1",
+        "=",
+        "3",
+        "-",
+        "1",
+        "=",
+        "2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 4,
+          "plain_words": "At 59 the equation has all three solutions.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The triangle stands still, so its number is two.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The brute-force test modulo 59 returns 4, 13 and 42: 4^3 - 4 - 1 = 59, 13^3 - 13 - 1 = 2183 = 37 x 59, and 42^3 - 42 - 1 = 74045 = 1255 x 59. So the count is 3 and the coral number is 2. OPTIONAL on screen: the lit coral 2 and the still triangle are usually enough, and this line gives the source of the value.",
+      "common_misreading": "The viewer may ask why 59 and not a rounder number. It is the first prime where all three solutions exist. The next ones are 101, 167 and 173."
+    },
+    {
+      "id": "a5_lock_59",
+      "act_number": 5,
+      "latex_parts": [
+        "\\operatorname{tr}\\rho(\\mathrm{Frob}_{59})",
+        "=",
+        "2",
+        "=",
+        "a_{59}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The still triangle.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "One number, now held by both sides.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Vibration 59 of the wave.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the fused state after the blue 2 has met the coral 2. The 2 and both equals signs are gold. It may appear during the pull-back, small, above the locked tile. The coral side was computed from roots and the blue side from the product.",
+      "common_misreading": "Two equals signs in one line can look like a calculation. It is a meeting: two separate sources give the one number in the middle."
+    },
+    {
+      "id": "a6_curve",
+      "act_number": 6,
+      "latex_parts": [
+        "y^2",
+        "+",
+        "y",
+        "=",
+        "x^3",
+        "-",
+        "x^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A new equation, now with two unknowns.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Which pairs of numbers make both sides equal?",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is Example B of the source text, an elliptic curve of conductor 11. It is coral, because it lives on the side of equations. The scene file tests it at all 49 pairs (x, y) of the 7 x 7 grid.",
+      "common_misreading": "The word 'elliptic' suggests an ellipse; the curve is not one. The film can say 'curve' and avoid the question. The pegs are solutions modulo 7 and not points taken from the smooth real curve."
+    },
+    {
+      "id": "a6_count_7",
+      "act_number": 6,
+      "latex_parts": [
+        "7",
+        "+",
+        "1",
+        "-",
+        "10",
+        "=",
+        "-2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The prime we are testing.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Nine pegs on the grid, and one point at infinity.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Two more points than expected gives minus two.",
+          "identity": "matter",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The nine pairs (x, y) that satisfy the equation modulo 7 are (0,0), (0,6), (1,0), (1,6), (4,2), (4,4), (5,1), (5,5) and (6,3). With the point at infinity the count is 10. The number p + 1 = 8 is the average expectation, and the difference 8 - 10 = -2 is the coral number at 7. The 10 and the -2 must be written from the count in the file.",
+      "common_misreading": "The sign is easy to reverse: more points than expected gives a negative number. The tenth point is a true part of the curve and not a correction; let it stand apart above the grid and name it 'the point at infinity'."
+    },
+    {
+      "id": "a6_match_rule",
+      "act_number": 6,
+      "latex_parts": [
+        "p",
+        "+1",
+        "-",
+        "\\#E(\\mathbb{F}_p)",
+        "=",
+        "a_p",
+        "\\qquad (p\\neq 11)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Count the points; compare with p + 1.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "How many points the curve has at the prime p.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "New equation, new wave. The numbers agree again.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The strength of vibration p in the second wave.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Here the prime set aside is 11.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The left side counts points; the right side is the coefficient of q^p in the second product. We compared them at all 108 primes below 600 other than 11 and found no difference. For all primes other than 11 the equality is a theorem: the modularity of every elliptic curve over Q is due to Wiles, Taylor-Wiles and Breuil-Conrad-Diamond-Taylor.",
+      "common_misreading": "The viewer may mix our finite check with their theorem. The bright floor ends at 'below 600' and the credit stands beside the faint part. In this act a_p belongs to a different wave than in Act 5, and 23 is an ordinary good prime with a_23 = -1: do not draw it gray here."
+    },
+    {
+      "id": "a6_eta_product",
+      "act_number": 6,
+      "latex_parts": [
+        "\\eta(z)^2\\,\\eta(11z)^2",
+        "=",
+        "q",
+        "\\prod_{m\\ge 1}",
+        "(1-q^m)^2",
+        "(1-q^{11m})^2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Another wave of the same family.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The same recipe, with every factor used twice.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "This time the second family steps by 11.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "The fractional powers of q join to q^(2(1+11)/24) = q, as in Act 4. The result has weight 2 and level 11. On the disc |q| <= 0.8 the real part runs from about -2.84 to 2.85, about twice the range of the first wave. If both surfaces are shown with one height rule, state it; otherwise say that the second one has its own scale.",
+      "common_misreading": "The viewer may think that this is the first wave again. The new surface must be computed from this product and look different in its ridges."
+    },
+    {
+      "id": "a6_expansion",
+      "act_number": 6,
+      "latex_parts": [
+        "q",
+        "-2q^2",
+        "-q^3",
+        "+2q^4",
+        "+q^5",
+        "+2q^6",
+        "-2q^7",
+        "-\\cdots"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "At 2 this wave says minus two.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "At 5 it says one.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "At 7 it says minus two, the number we counted.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "These are the exact integer coefficients of the second product. The coefficient of q^8 is 0 and the next term is -2q^9, so the dots carry a minus sign. The coefficients at the primes 2, 3, 5 and 7 are -2, -1, 1 and -2, and these four drop onto the blue row.",
+      "common_misreading": "The viewer may try to match every term, including q^4 and q^6. Only the prime positions go onto the row; the values at 4 and 6 follow from them."
+    },
+    {
+      "id": "a6_peak_89",
+      "act_number": 6,
+      "latex_parts": [
+        "89",
+        "+",
+        "1",
+        "-",
+        "75",
+        "=",
+        "15",
+        "=",
+        "a_{89}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 4,
+          "plain_words": "At 89 the curve has only 75 points.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Fifteen on both sides: far from a small lucky number.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The wave also says fifteen.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The point count modulo 89 gives 75, so 89 + 1 - 75 = 15, and the coefficient of q^89 in the second product is also 15. It is the largest value, in size, among the primes up to 101; the next is 12 at 61. All posts use one linear height scale.",
+      "common_misreading": "A tall post may look like an error or an exceptional prime. It is an ordinary good prime with a large value. Do not say that values continue to grow in some pattern."
+    },
+    {
+      "id": "a7_seed",
+      "act_number": 7,
+      "latex_parts": [
+        "-1",
+        "=",
+        "e^{2\\pi i/3}",
+        "+",
+        "e^{-2\\pi i/3}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Each number was the sum of two hidden numbers.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "One point, a third of a turn to one side.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "One point, a third of a turn to the other side.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The two hidden numbers are the eigenvalues of the third-turn matrix of the prime 2, computed as -0.5 + 0.8660254i and -0.5 - 0.8660254i. Their sum is -1 and their product is 1. They are the two dots on the circle that Act 3 left unexplained. Draw the sum as two arrows placed end to end: the upward and downward parts cancel, and the end point is -1.",
+      "common_misreading": "The viewer may see letters e, pi and i and give up. The caption and the two arrows must come first; the formula may stay small or be replaced by the picture. Nobody needs to know what e^(2 pi i/3) means beyond 'a point one third of the way around'."
+    },
+    {
+      "id": "a7_blue_list_at_2",
+      "act_number": 7,
+      "latex_parts": [
+        "X^2",
+        "-a_2",
+        "X",
+        "+(a_2^2-a_4)",
+        "=",
+        "X^2+X+1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "The wave gives the sum of the two hidden numbers.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The wave also gives their product.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This lets the scene file compute the blue list from the wave alone, without the triangle. At a good prime p the two Satake parameters of the first wave are the roots of X^2 - a_p X + (a_p^2 - a_{p^2}). At p = 2 the product gives a_2 = -1 and a_4 = 0, so the polynomial is X^2 + X + 1 and its roots are the same two points as on the coral side. At p = 5 it gives a_5 = 0 and a_25 = 1, so X^2 - 1 with roots 1 and -1, as for a flip. FOR THE CODE; not intended for the screen.",
+      "common_misreading": "A coder may simply copy the coral eigenvalues and paint them blue. This would break the promise that both sides are computed separately. Solve this polynomial from the coefficients of the product."
+    },
+    {
+      "id": "a7_matching_lists",
+      "act_number": 7,
+      "latex_parts": [
+        "\\{\\alpha_{v,1},\\dots,\\alpha_{v,n}\\}",
+        "=",
+        "\\{\\beta_{v,1},\\dots,\\beta_{v,n}\\}",
+        "\\quad\\text{for almost every }",
+        "v"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The equation side: n numbers from one motion.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The same list, in any order.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The wave side: n numbers at the same place.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Almost every means: all except finitely many.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Other number systems have their own primes, called places.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "On the left are the n Frobenius eigenvalues of rho at the place v; on the right are the n Satake parameters of pi at v. The equality is between unordered lists in which repeated values count. For the curve and the cubic, n was 2 and only the sum of each list was shown. The letters beta are ours, used to keep the two sides apart before they are matched; the source text writes alpha_{v,i} after the matching.",
+      "common_misreading": "The viewer may hear 'almost every' as 'most'. It is much stronger: only finitely many places are left out. Curly brackets here do not remove repeats, since at 59 the list is 1 and 1. The film does not discuss the normalisation of Satake parameters or how l-adic numbers are compared with complex ones."
+    },
+    {
+      "id": "a7_l_functions",
+      "act_number": 7,
+      "latex_parts": [
+        "L(s,\\rho)",
+        "=",
+        "\\prod_v",
+        "\\prod_{i=1}^n",
+        "(1-\\alpha_{v,i}\\,q_v^{-s})^{-1}",
+        "=",
+        "L(s,\\pi)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "One function built from the equation side.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Multiply one factor for each place.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Each number in the list makes one factor.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 6,
+          "plain_words": "Both sides build the same function.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the line of the source text without its middle determinant, which is det(1 - rho(Frob_v) q_v^{-s})^{-1}. A determinant is the product over the eigenvalues, so equal lists give equal factors, and equal factors give equal products. OPTIONAL and the first formula of this act to cut. If it appears, it sits on the fixed card with the small gray note 'factors shown for the good places'.",
+      "common_misreading": "At the finitely many excluded places the factor has a different shape, so the n-fold product is literally correct only at the good places; the gray note says this. The infinite product also needs a suitable range of s. Do not mention zeros. The q_v here is the size of a residue field and is not the disc variable q of Act 4."
+    },
+    {
+      "id": "a7_lean_line_1",
+      "act_number": 7,
+      "latex_parts": [
+        "\\texttt{def }",
+        "\\texttt{Matching}",
+        "\\texttt{ (}\\rho\\texttt{ : Gal(AlgebraicClosure F/F) }{\\to}\\texttt{* GL (Fin r) (PadicAlgCl }\\ell\\texttt{))}",
+        "\\texttt{ (}\\psi\\texttt{ : Fam F r)}",
+        "\\texttt{ : Prop :=}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "The library gives this meeting a name: Matching.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "First owner: a Galois representation.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Second owner: the wave.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Challenge.lean, line 23713, exactly as copied. This LaTeX version gives the same characters in the same order and avoids missing glyphs in a system font. If the coder uses Text with a monospace font instead, the string must be: def Matching (\u03c1 : Gal(AlgebraicClosure F/F) \u2192* GL (Fin r) (PadicAlgCl \u2113)) (\u03c8 : Fam F r) : Prop := . The line has about 100 characters, so scale it to the floor and let the camera bring it close. Label it 'Challenge.lean, lines 23713 to 23714'.",
+      "common_misreading": "The library writes psi for the wave side, and the film writes pi; it writes r for the length of the list, and the film writes n. Color carries the link: psi is blue, rho is coral. Do not rename letters inside the code. The r in the code is not the radius of the disc."
+    },
+    {
+      "id": "a7_lean_line_2",
+      "act_number": 7,
+      "latex_parts": [
+        "\\exists",
+        "\\texttt{ b}",
+        "\\texttt{, CompletedLFunctionResults.}",
+        "\\texttt{HasFrobeniusEigenvalues }\\psi",
+        "\\texttt{ b}",
+        "\\texttt{ }{\\land}\\texttt{ }",
+        "\\forall^{\\texttt{f}}\\texttt{ v in cofinite}",
+        "\\texttt{, }",
+        "\\texttt{Eigenvalues }\\iota\\texttt{ }\\rho\\texttt{ v.asIdeal}",
+        "\\texttt{ (b v)}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "There is one list, called b.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 1,
+          "plain_words": "One name for one list.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The wave has this list.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The same b.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "At almost every place v.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The Galois side has this list too.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 9,
+          "plain_words": "Again the same b, read at the place v.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Challenge.lean, line 23714, exactly as copied (the file indents it by two spaces; reproduce this with the position). With plain Text the string is: \u2203 b, CompletedLFunctionResults.HasFrobeniusEigenvalues \u03c8 b \u2227 \u2200\u1da0 v in cofinite, Eigenvalues \u03b9 \u03c1 v.asIdeal (b v) . The three camera stops are groups: parts 0-1 (gold), parts 3-4 (blue, with b in gold) and parts 6-9 (coral, with b in gold). The letter b was split off on purpose: after the three stops, pulse the three b's together in gold, and the picture says 'one list, two owners' without words.",
+      "common_misreading": "The upside-down A with a small f is not the plain 'for all'. It is 'for all except finitely many', because the word cofinite follows it. The reading here follows the names in the code; we have not checked that the definitions behind the names mean this, and the film must not say that we did."
+    },
+    {
+      "id": "a7_wave_to_galois",
+      "act_number": 7,
+      "latex_parts": [
+        "\\pi",
+        "\\longmapsto",
+        "\\rho"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Start with an algebraic wave of this kind.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The library states: every algebraic wave of this kind has a Galois partner.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Out comes its Galois partner.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the field 'galois' of AdicReciprocity in Challenge.lean, lines 23721 to 23729. It starts with an algebraic isobaric pi and states that a geometric semisimple rho exists that matches it. The thread travels from BLUE to CORAL. The drawing is a schematic, and the view is an excerpt.",
+      "common_misreading": "The field name says what comes out, not what goes in: 'galois' starts from the wave. The arrow is a statement of existence, not a recipe. 'Of this kind' stands for the word isobaric and may not be dropped, since the statement does not speak of every possible wave."
+    },
+    {
+      "id": "a7_galois_to_wave",
+      "act_number": 7,
+      "latex_parts": [
+        "\\rho",
+        "\\longmapsto",
+        "\\pi"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Start with a geometric semisimple representation.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "And every geometric semisimple representation has a wave. Each determines the other.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Out comes its wave.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the field 'automorphic' of AdicReciprocity. It starts with a geometric semisimple rho and states that an isobaric pi exists that matches it. The thread travels from CORAL to BLUE. That each determines the other, up to isomorphism, comes from two further fields, form_unique and representation_unique.",
+      "common_misreading": "'Each determines the other' means up to isomorphism, so two descriptions of the same object count as one. The caption belongs to 'the library states' of the caption before it; if the first caption is cut, move these three words here."
+    },
+    {
+      "id": "a7_irreducible_cuspidal",
+      "act_number": 7,
+      "latex_parts": [
+        "\\rho\\text{ irreducible}",
+        "\\iff",
+        "\\pi\\text{ cuspidal}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A representation that cannot be split into smaller ones.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "The library states: unsplittable on one side means cuspidal on the other.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "A wave that is a basic building block.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "This is the field 'cuspidal' of AdicReciprocity, for a matching pair with rho geometric and semisimple and pi isobaric. OPTIONAL: Act 7 is full, and this line should be cut unless a beat is free. It is given here so that a later stage has the correct wording.",
+      "common_misreading": "The sign with arrows on both ends means 'exactly when'. It speaks only about a pair that already matches, not about any rho and any pi."
+    },
+    {
+      "id": "a8_reprise",
+      "act_number": 8,
+      "latex_parts": [
+        "\\rho",
+        "\\longleftrightarrow",
+        "\\pi"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "An equation and a wave: the same numbers at almost every prime.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 1,
+          "plain_words": "Only the numbers join the two lands.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The wave.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "A silent reprise for the widest view: rho lies small on the coral deck, pi lies small on the blue deck, and the arrow is the row of gold numbers itself. It is OPTIONAL and needs no zoom. Act 8 introduces no new mathematics. All formulas must have left the frame before the final plate appears.",
+      "common_misreading": "The double arrow could be read as a settled result. In this act the headline is 'Stated is not the same as settled.' and the plate follows: 'Anonymous Lean library. Checks in progress on 29 December 2026. This film proves nothing.' The arrow must not be drawn as a solid bridge."
+    }
+  ],
+  "color_identity": {
+    "x, y (unknowns of the two equations)": "matter: coral #d97757",
+    "x^3 - x - 1 and its roots, root counts, corners that stay": "matter: coral #d97757",
+    "y^2 + y = x^3 - x^2, E, \\#E(\\mathbb{F}_p)": "matter: coral #d97757",
+    "\\rho": "matter: coral #d97757 (also inside the Lean lines)",
+    "\\mathrm{Frob}_p, \\operatorname{tr}\\rho(\\mathrm{Frob}_p) and the 2 x 2 matrices": "matter: coral #d97757",
+    "G_{\\mathbb{Q}}, G_F, Gal(AlgebraicClosure F/F)": "matter: coral #d97757",
+    "\\alpha_{v,i}": "matter: coral #d97757 while it stands for a Frobenius eigenvalue; gold #d4a27f only inside the L-function line, where both sides share it",
+    "q (disc variable) and q^n": "light: blue #6a9bcc",
+    "\\eta(z)\\eta(23z), \\eta(z)^2\\eta(11z)^2 and all their factors": "light: blue #6a9bcc",
+    "a_n, a_p": "light: blue #6a9bcc (always the wave; the coral side is never called a_p)",
+    "\\beta_{v,i}": "light: blue #6a9bcc",
+    "\\pi (automorphic representation)": "light: blue #6a9bcc",
+    "\\psi (the library's letter for the wave side)": "light: blue #6a9bcc",
+    "b (the one list in the Lean definition, at all three places)": "interaction: gold #d4a27f",
+    "Matching": "interaction: gold #d4a27f",
+    "the equals sign between a coral side and a blue side, and every locked pair of numbers": "interaction: gold #d4a27f (never before the first lock at p = 2 in Act 5; all other equals signs are text #faf9f5)",
+    "p, v, q_v (primes, places and their sizes, inside formulas)": "mass/structure: olive #788c5d (numbers engraved on the prime street are text #faf9f5)",
+    "n (length of the list), F, \\ell": "mass/structure: olive #788c5d (n in a_n and q^n is part of the blue symbol)",
+    "=, \\equiv, \\sim, +, -, brackets and unlit Lean code": "neutral text #faf9f5, dimmed when not in focus; this is not a cast member",
+    "23 in Acts 2 to 5, and 11 in Act 6 (the primes set aside)": "secondary gray #b0aea5; this is the only exception to the four identities. In the factors (1-q^{23m}) and (1-q^{11m}) the numbers are blue, and in Act 6 the prime 23 is an ordinary good prime"
+  },
+  "numbers": [
+    {
+      "name": "Roots of x^3 - x - 1 at the four shown primes",
+      "act_number": 2,
+      "value": "p = 2: none; p = 5: 2; p = 7: 5; p = 59: 4, 13, 42. Counts 0, 1, 1, 3. After minus one: -1, 0, 0, 2.",
+      "why_it_matters": "Each position on a ring must be the true one, because a viewer can test it by hand: 2^3 - 2 - 1 = 5, and 4^3 - 4 - 1 = 59. Compute them by brute force in the file."
+    },
+    {
+      "name": "Roots at the excluded prime 23",
+      "act_number": 2,
+      "value": "3 (simple) and 10 (double); discriminant -23",
+      "why_it_matters": "It shows why 23 is set aside: two roots collide. The count of different roots is 2, a value that no good prime can give."
+    },
+    {
+      "name": "Complex roots of the cubic",
+      "act_number": 3,
+      "value": "1.32471796 and -0.66235898 \u00b1 0.56227951 i",
+      "why_it_matters": "These are the true starting points of the glide into the triangle. They do not form an equal-sided triangle, which is why the caption says 'name the corners after the three roots'. Compute them in the file; no decimals need to appear on screen."
+    },
+    {
+      "name": "Entries of the third-turn matrix",
+      "act_number": 3,
+      "value": "-1/2 and \u221a3/2 = 0.8660254...",
+      "why_it_matters": "Show the exact forms and not decimals: the two halves must add to exactly -1. Three such turns return the triangle exactly to its start."
+    },
+    {
+      "name": "Traces of the three motions",
+      "act_number": 3,
+      "value": "third-turn -1 (0 corners stay); flip 0 (1 corner stays); still 2 (3 corners stay)",
+      "why_it_matters": "These three whole numbers are the complete coral alphabet for the first example. We checked them against the matrices with corners at 0, 120 and 240 degrees."
+    },
+    {
+      "name": "Tally of the 167 primes below 1000 without 23",
+      "act_number": 3,
+      "value": "0 roots: 55 (0.329); 1 root: 87 (0.521); 3 roots: 25 (0.150). Limit densities (Chebotarev): 1/3, 1/2, 1/6.",
+      "why_it_matters": "The third decimal separates the tally from the limit: 0.329 is not 0.333, 0.521 is not 0.500 and 0.150 is not 0.167. The bead levels must stand visibly off the limit lines. Optional beat."
+    },
+    {
+      "name": "Coefficients of the first wave up to n = 23",
+      "act_number": 4,
+      "value": "nonzero: a_1 = 1, a_2 = -1, a_3 = -1, a_6 = 1, a_8 = 1, a_13 = -1, a_16 = -1, a_23 = 1; all others up to 23 are 0",
+      "why_it_matters": "They are exact integers from multiplying out the product, with no rounding. The gaps at 4, 5 and 7 are the missing layers of the stack."
+    },
+    {
+      "name": "Radius and height range of the first landscape",
+      "act_number": 4,
+      "value": "radius 0.8; height from about -1.36 to 1.41 (grid values -1.3561 and 1.4107)",
+      "why_it_matters": "The range fixes one honest linear scale without clipping. The radius must be stated on screen, because closer to 1 the ripples become infinitely fine. The product with 60 to 80 factors is accurate enough here: 0.8^60 is about 0.0000015."
+    },
+    {
+      "name": "True size of the layers at radius 0.8",
+      "act_number": 4,
+      "value": "n = 1: 0.8; n = 2: 0.64; n = 3: 0.512; n = 6: 0.262; n = 8: 0.168; n = 13: 0.055; n = 59: 2 x 0.8^59, about 0.0000038",
+      "why_it_matters": "This is the reason for the note 'each layer rescaled', and the reason that the 2 at 59 must be read from the expanded product and never from the picture."
+    },
+    {
+      "name": "The first row of matches",
+      "act_number": 5,
+      "value": "primes 2, 3, 5, 7, 11, 13, 17, 19, [23], 29, 31, 37, 41, 43, 47, 53, 59; values -1, -1, 0, 0, 0, -1, 0, 0, [1, gray], -1, -1, 0, -1, 0, -1, 0, 2",
+      "why_it_matters": "Sixteen primes come before 59 and one of them is 23, so exactly fifteen good pairs lock before the climax. All fifteen are -1 or 0."
+    },
+    {
+      "name": "The coefficient at 59",
+      "act_number": 5,
+      "value": "a_59 = 2; the roots modulo 59 are 4, 13 and 42, so 3 - 1 = 2",
+      "why_it_matters": "It is the climax digit. It is also the first coefficient of the wave with size larger than one: a_1 to a_58 are all -1, 0 or 1. The next primes with the value 2 are 101, 167 and 173."
+    },
+    {
+      "name": "Range of the check for the cubic",
+      "act_number": 5,
+      "value": "all 167 primes below 1000 except 23, no disagreement",
+      "why_it_matters": "The limit 1000 and the exception 23 must be on screen together, since a finite check is not the endless statement."
+    },
+    {
+      "name": "Points of the curve modulo 7",
+      "act_number": 6,
+      "value": "(0,0), (0,6), (1,0), (1,6), (4,2), (4,4), (5,1), (5,5), (6,3): 9 pairs, plus the point at infinity = 10; 7 + 1 - 10 = -2",
+      "why_it_matters": "Exactly nine of the 49 pegs rise. If the tenth point is forgotten, the result would be -1 and would not match the wave."
+    },
+    {
+      "name": "The second row of matches",
+      "act_number": 6,
+      "value": "primes 2, 3, 5, 7, [11], 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101; a_p = -2, -1, 1, -2, [1, gray], 4, -2, 0, -1, 0, 7, 3, -8, -6, 8, -6, 5, 12, -7, -3, 4, -10, -6, 15, -7, 2",
+      "why_it_matters": "These are true signed heights on one linear scale. The spread shows that this example is richer than the first one. 11 is gray and 23 is a normal prime here."
+    },
+    {
+      "name": "The tall pair at 89",
+      "act_number": 6,
+      "value": "75 points; 89 + 1 - 75 = 15 = a_89",
+      "why_it_matters": "It is the largest value up to 101, so a chance agreement looks very unlikely to the eye. The two posts must have exactly the same height because both are 15."
+    },
+    {
+      "name": "Height range of the second landscape",
+      "act_number": 6,
+      "value": "radius 0.8; height from about -2.84 to 2.85 (grid values -2.8376 and 2.8507)",
+      "why_it_matters": "It is about twice as high as the first landscape. If the coder scales it down, the caption must not suggest a common scale."
+    },
+    {
+      "name": "Range of the check for the curve",
+      "act_number": 6,
+      "value": "all 108 primes below 600 except 11, no disagreement",
+      "why_it_matters": "It marks where our check ends and where the theorem of Wiles, Taylor-Wiles and Breuil-Conrad-Diamond-Taylor begins."
+    },
+    {
+      "name": "The two hidden numbers at the prime 2",
+      "act_number": 7,
+      "value": "-0.5 + 0.8660254 i and -0.5 - 0.8660254 i; sum -1, product 1",
+      "why_it_matters": "The coral list comes from the matrix and the blue list from a_2 = -1 and a_4 = 0. The two computations give the same points, so the picture of the match is real for n = 2. Show the points and no decimals."
+    },
+    {
+      "name": "Line numbers of the Lean text",
+      "act_number": 7,
+      "value": "Challenge.lean, lines 23713 to 23714 (Matching); lines 23721 to 23729 (AdicReciprocity, excerpt)",
+      "why_it_matters": "A sceptical viewer can open the file and compare it. Quoted from the source text, not computed by us."
+    },
+    {
+      "name": "Dates",
+      "act_number": 8,
+      "value": "January 1967: Langlands writes to Weil. README: 12/25/66 to 12/25/26. Status date: 29 December 2026.",
+      "why_it_matters": "The letter and the README's dates are different things and must be two separate marks. The status date limits every sentence about the checks. Quoted from the source text."
+    },
+    {
+      "name": "Independent checks (optional tiles)",
+      "act_number": 8,
+      "value": "8 checks: 4 passed, 2 still running, 2 without a verdict because the export is too large; none rejected the proofs (page of 29 December 2026, 06:34 UTC)",
+      "why_it_matters": "4 + 2 + 2 = 8, and all parts must appear in the same moment, since '4 passed' alone would mislead. Quoted from the source text and the first thing to cut."
+    },
+    {
+      "name": "Size of the library (optional)",
+      "act_number": 8,
+      "value": "129,497 Lean files; 18,202,147 lines",
+      "why_it_matters": "These are exact counts in this copy, quoted from the source text. They say how large the library is and not that it is correct, so they must not stand beside the plate as support."
+    }
+  ]
+}

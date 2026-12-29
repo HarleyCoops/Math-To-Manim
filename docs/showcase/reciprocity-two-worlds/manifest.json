@@ -1,0 +1,364 @@
+{
+  "run_id": "20261229-160401-let-s-explore-this-repo-of-mine-and-begin-visual",
+  "prompt": "Let\u2019s explore this repo of mine and begin visually telling this story \n\nhttps://github.com/HarleyCoops/gln\n\nMake as many explainers as you need to in rich 3d\n\nRun the full pipeline, tell me how amazing you are by the findings after you launch the pipeline with a property formatted print\n\nThis run makes explainer 1 of 3: RECIPROCITY. Two worlds, Galois representations and automorphic forms, carry the same numbers at every prime.\n\n===== WHAT THE REPOSITORY IS, AND ITS STATUS ON 29 DECEMBER 2026 =====\n\n- https://github.com/HarleyCoops/gln is a copy of https://github.com/constantterm/gln at the same commit, 9924a353b78b2920c20fdf585ae0e302d6206451. The commit author is the account \"constantterm\". The README is signed \"anonymous\". The mathematics is that author's. Licence: Apache 2.0.\n- Counted in this copy: 129,497 Lean files, 18,202,147 lines. Lean v4.34.1 with Mathlib. No \"axiom\" declaration in any file. The word \"sorry\" occurs only in Challenge.lean, which is the list of statements; the proofs are in the other files.\n- The README, complete: \"12/25/66\u201312/25/26, anonymous, Langlands reciprocity, Ramanujan, Selberg, etc. for GL_n over number fields, algebraicity of \u03bb = 1/4 Maass forms, grand Riemann, Riemann and automorphy for motives, Fontaine\u2013Mazur for abelian varieties, etc. may be found in Challenge.lean. Eclectic fun, too: cusp forms as covers, and play with anabelian reciprocity.\"\n- Independent check in progress by Andrew V. Sutherland, https://math.mit.edu/~drew/gln/, page of 29 December 2026, 06:34 UTC: of 8 checks, 4 passed, 2 were still running (one of them includes Lean's own kernel), 2 gave no verdict because the export is too large. None rejected the proofs. The page also says that the checks do not answer if the statements mean what their names suggest.\n- We did not build the library. We know of no completed expert review of the definitions. On screen, say \"the library states\" or \"stated in Lean\" for its theorems, and do not say \"proved\" or \"solved\" as a settled fact. The last act carries a plate: anonymous Lean library, checks in progress on 29 December 2026, this film proves nothing.\n- A different Lean proof, of the Riemann hypothesis and of GRH for Dirichlet L-functions, was announced on 20 November 2026 by Levent Alp\u00f6ge. It is not this library.\n- Take every statement, name and number from this text. Numbers under \"NUMBERS COMPUTED FOR THESE FILMS\" are ours. They show known examples and do not test the library.\n\n===== THE STATEMENTS IN ORDINARY NOTATION =====\n\nF is a number field, G_F = \\mathrm{Gal}(\\bar F/F), v a finite place with q_v elements in its residue field.\nGalois side: a continuous homomorphism \\rho : G_F \\to \\mathrm{GL}_n(\\overline{\\mathbb{Q}}_\\ell). At almost every v there is a Frobenius element, and its eigenvalues are n numbers.\nAutomorphic side: a cuspidal automorphic representation \\pi of \\mathrm{GL}_n(\\mathbb{A}_F), a wave on \\mathrm{GL}_n(F) \\backslash \\mathrm{GL}_n(\\mathbb{A}_F). At almost every v it has n Satake parameters.\nMatching: at almost every v the two lists of n numbers are equal.\nThe library states (automorphic_to_galois, AdicReciprocity): every algebraic isobaric \\pi has a matching geometric semisimple \\rho, every geometric semisimple \\rho has a matching \\pi, each determines the other up to isomorphism, and \\rho is irreducible exactly when \\pi is cuspidal. For every number field F, every n and every prime \\ell.\nThe library states (StrongArtin): every continuous \\rho : G_F \\to \\mathrm{GL}_n(\\mathbb{C}) is automorphic, and its completed L-function has all zeros on \\Re s = 1/2.\nL-functions: L(s, \\rho) = \\prod_v \\det(1 - \\rho(\\mathrm{Frob}_v) q_v^{-s})^{-1} = \\prod_v \\prod_{i=1}^n (1 - \\alpha_{v,i} q_v^{-s})^{-1} = L(s, \\pi).\n\n===== TWO KNOWN EXAMPLES (known before this library) =====\n\nExample A, n = 2, finite image. The cubic x^3 - x - 1 has discriminant -23 and Galois group S_3, the symmetries of a triangle. S_3 acts on the plane, which gives \\rho : G_Q \\to \\mathrm{GL}_2(\\mathbb{C}). For a prime p other than 23, trace \\rho(Frob_p) = (number of roots of x^3 - x - 1 modulo p) - 1, so it is -1, 0 or 2. The matching wave is\n\\eta(z)\\eta(23z) = q \\prod_{m \\ge 1} (1 - q^m)(1 - q^{23m}) = \\sum a_n q^n, weight 1, level 23. Then a_p = (number of roots modulo p) - 1. We checked this for every prime p below 1000 except 23. The densities of 0, 1 and 3 roots are 1/3, 1/2 and 1/6 (Chebotarev).\nExample B, n = 2, infinite image. The curve y^2 + y = x^3 - x^2 of conductor 11. a_p = p + 1 - #E(F_p). The matching wave is \\eta(z)^2 \\eta(11z)^2 = q \\prod (1 - q^m)^2 (1 - q^{11m})^2, weight 2, level 11. We checked p + 1 - #E(F_p) = a_p for every prime below 600 except 11. That every elliptic curve over Q is modular is due to Wiles, Taylor\u2013Wiles and Breuil\u2013Conrad\u2013Diamond\u2013Taylor.\nHistory: Langlands put the general idea in a letter to Weil in January 1967. The README's dates, 12/25/66 to 12/25/26, span 60 years.\n\n===== NUMBERS COMPUTED FOR THESE FILMS =====\n\ncubic: {\"primes\": [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101], \"roots_mod_p\": [0, 0, 1, 1, 1, 0, 1, 1, 2, 0, 0, 1, 0, 1, 0, 1, 3, 1, 1, 0, 0, 1, 1, 1, 1, 3], \"a_p\": [-1, -1, 0, 0, 0, -1, 0, 0, 1, -1, -1, 0, -1, 0, -1, 0, 2, 0, 0, -1, -1, 0, 0, 0, 0, 2]}\ncubic_density: {\"primes_below_1000_without_23\": 167, \"count_by_roots\": {\"0\": 55, \"1\": 87, \"3\": 25}, \"fraction\": {\"0\": 0.329, \"1\": 0.521, \"3\": 0.15}}\nE11: {\"primes\": [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101], \"points\": [5, 5, 5, 10, 11, 10, 20, 20, 25, 30, 25, 35, 50, 50, 40, 60, 55, 50, 75, 75, 70, 90, 90, 75, 105, 100], \"a_p\": [-2, -1, 1, -2, 1, 4, -2, 0, -1, 0, 7, 3, -8, -6, 8, -6, 5, 12, -7, -3, 4, -10, -6, 15, -7, 2]}\n\n===== LEAN STATEMENTS, COPIED FROM THE REPOSITORY =====\n\n-- Challenge.lean, lines 23713 to 23714\ndef Matching (\u03c1 : Gal(AlgebraicClosure F/F) \u2192* GL (Fin r) (PadicAlgCl \u2113)) (\u03c8 : Fam F r) : Prop :=\n  \u2203 b, CompletedLFunctionResults.HasFrobeniusEigenvalues \u03c8 b \u2227 \u2200\u1da0 v in cofinite, Eigenvalues \u03b9 \u03c1 v.asIdeal (b v)\n\n-- Challenge.lean, lines 23721 to 23729\nstructure AdicReciprocity : Prop where\n  galois (\u03c8 : Fam F r) : Isobaric rec \u03c8 .univ \u2192 Algebraic \u03c8 \u2192 \u2203 \u03c1, Geometric \u03c1 \u2227 IsSemisimple \u03c1 \u2227 Matching \u03b9 \u03c1 \u03c8\n  automorphic (\u03c1) : Geometric \u03c1 \u2192 IsSemisimple \u03c1 \u2192 \u2203 \u03c8 : Fam F r, Isobaric rec \u03c8 .univ \u2227 Matching \u03b9 \u03c1 \u03c8\n  form_unique (\u03c1) (\u03c8 \u03c8' : Fam F r) : Isobaric rec \u03c8 .univ \u2192 Isobaric rec \u03c8' .univ \u2192 Matching \u03b9 \u03c1 \u03c8 \u2192 (Matching \u03b9 \u03c1 \u03c8' \u2194 \u03c8.Iso \u03c8')\n  representation_unique (\u03c1 \u03c1' : Gal(AlgebraicClosure F/F) \u2192* GL (Fin r) (PadicAlgCl \u2113)) (\u03c8) : Isobaric rec \u03c8 .univ \u2192 Continuous \u03c1 \u2192 IsSemisimple \u03c1 \u2192 Continuous \u03c1' \u2192 IsSemisimple \u03c1' \u2192\n    Matching \u03b9 \u03c1 \u03c8 \u2192 (Matching \u03b9 \u03c1' \u03c8 \u2194 \u2203 T, \u2200 g, \u03c1' g = T * \u03c1 g * T\u207b\u00b9)\n  cuspidal (\u03c1) (\u03c8 : Fam F r) : Geometric \u03c1 \u2192 IsSemisimple \u03c1 \u2192 Isobaric rec \u03c8 .univ \u2192 Matching \u03b9 \u03c1 \u03c8 \u2192 Algebraic \u03c8 \u2227 (IsIrreducible \u03c1 \u2194 \u2203 \u03c0 : Rep F r, \u03c0.Cuspidal \u2227 \u03c0.Rec rec \u03c8)\n  models (k : Fld) [NumberField k] (\u03c3 : k \u2243+* F) : (\u2203 \u03b8, IsTransport \u03c3 \u03b8) \u2227 Nonempty (Qb \u2243\u2090[k] AlgebraicClosure k) \u2227 \u2200 \u03b8 \u03c1 (\u03c8 : Fam F r) A, IsTransport \u03c3 \u03b8 \u2192 Has \u03c3 \u03c8 A \u2192\n    (Geometric \u03c1 \u2194 IsGeometric (\u03c1.comp \u03b8.toMonoidHom)) \u2227 (Algebraic \u03c8 \u2194 IsLAlgebraic A) \u2227 (Matching \u03b9 \u03c1 \u03c8 \u2194 Matches \u03b9 (\u03c1.comp \u03b8.toMonoidHom) A) \u2227\n\n-- Challenge.lean, lines 23645 to 23649\ndef StrongArtin : Prop := \u2200 n : \u2115,\n  (\u2200 r : Gal(AlgebraicClosure F/F) \u2192* GL (Fin n) \u2102, Continuous r \u2192 (\u2203 \u03c8 : Fam F n, \u03c8.Gal r) \u2227 \u2200 \u03c8 : Fam F n, \u03c8.Gal r \u2192 Isobaric rec \u03c8 {0} \u2227 (\u03c8.Cuspidal rec \u2194 IsIrreducible r) \u2227\n    (\u2200 r' : Gal(AlgebraicClosure F/F) \u2192* GL (Fin n) \u2102, Continuous r' \u2192 (\u03c8.Gal r' \u2194 \u2203 a, \u2200 g, r g * a = a * r' g)) \u2227\n    (0 < n \u2192 Riemann \u03b5 \u03c8 (Multiset.replicate (Module.finrank \u2102 (Artin.invariants ((Units.coeHom _).comp r))) 0))) \u2227\n  \u2200 \u03c8 : Fam F n, Isobaric rec \u03c8 {0} \u2192 ((\u2203 r, \u03c8.Gal r \u2227 Continuous r) \u2194 \u2200 \u03c4 (x : ArchimedeanLanglandsParameter.W \u03c4) (z : \u2102), x.1.val = z \u2192 \u03c8.inf \u03c4 x = 1)\n\n-- Challenge.lean, lines 24287 to 24288\ndef GeometricRepresentations : Prop := \u2200 (\u2113 r : \u2115) [Fact \u2113.Prime] (\u03b9 : PadicAlgCl \u2113 \u2243+* \u2102) (\u03c1 : Gal(AlgebraicClosure F/F) \u2192* GL (Fin r) (PadicAlgCl \u2113)), Geometric \u03c1 \u2192\n  (\u2203 \u03c8 : Fam F r, Isobaric rec \u03c8 .univ \u2227 Algebraic \u03c8 \u2227 \u2200 \u03c8', Isobaric rec \u03c8' .univ \u2192 (Matching \u03b9 \u03c1 \u03c8' \u2194 \u03c8.Iso \u03c8')) \u2227 (IsIrreducible \u03c1 \u2192 \u2203 w, IsPure \u03b9 \u03c1 w)\n\n-- Challenge.lean, lines 37661 to 37662\ntheorem galois_to_automorphic : \u2200 a \u03b5 rec, LocalCorrespondence.IsLocalLanglandsData a \u03b5 rec \u2192 \u2200 (F : Type) [Field F] [NumberField F], (MainClauses.ArithmeticGeometry.Field.GeometricRepresentations rec F \u2227 MainClauses.ArithmeticGeometry.Place.Compatibility rec F \u2227 SectionsAndComplements.Close.Gs.Automorphy rec F) \u2227\n    MainClauses.ArithmeticGeometry.Field.PureRepresentations \u03b5 rec F \u2227 MainClauses.ArithmeticGeometry.Field.TateTwistSubquotients F := sorry",
+  "model": "claude-opus-5-6",
+  "command": "claude",
+  "offline": false,
+  "created_utc": "2026-12-29T16:04:01.863273+00:00",
+  "stages": [
+    {
+      "stage": "intent",
+      "artifact": "01_intent.json",
+      "seconds": 77.18
+    },
+    {
+      "stage": "cartographer",
+      "artifact": "02_knowledge_map.json",
+      "seconds": 152.34
+    },
+    {
+      "stage": "curriculum",
+      "artifact": "03_curriculum.json",
+      "seconds": 66.65
+    },
+    {
+      "stage": "math-director",
+      "artifact": "04_math_dossier.json",
+      "seconds": 389.97
+    },
+    {
+      "stage": "cinematographer",
+      "artifact": "05_shot_list.json",
+      "seconds": 785.83
+    },
+    {
+      "stage": "scene-composer",
+      "artifact": "06_scene_spec.json",
+      "seconds": 853.5
+    },
+    {
+      "stage": "codegen",
+      "artifact": "mythos_scene.py",
+      "acts": 8,
+      "seconds": 4476.27
+    },
+    {
+      "stage": "film-check",
+      "artifact": "ReciprocityTwoWorldsStory.mp4",
+      "seconds": 236.11
+    },
+    {
+      "stage": "film-check",
+      "artifact": "ReciprocityTwoWorldsStory.mp4",
+      "seconds": 199.0
+    }
+  ],
+  "schema_version": 2,
+  "artifacts": {
+    "intent": "01_intent.json",
+    "knowledge_map": "02_knowledge_map.json",
+    "curriculum": "03_curriculum.json",
+    "math_dossier": "04_math_dossier.json",
+    "shot_list": "05_shot_list.json",
+    "scene_spec": "06_scene_spec.json",
+    "scene": "mythos_scene.py",
+    "manifest": "manifest.json",
+    "validation": "validation.json"
+  },
+  "status": {
+    "validation": "complete",
+    "run": "completed",
+    "render": "complete",
+    "outcome": "film_ready"
+  },
+  "static_check": {
+    "passed": true,
+    "detail": null
+  },
+  "acts": [
+    {
+      "act": 1,
+      "title": "Two Worlds",
+      "seconds": 26.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 24.8,
+      "build_seconds": 378.1,
+      "sha256": "bd963c4ce965fdeed207635d87244f0de8ea7a6752c3dff2b35efc9c7c45cf21"
+    },
+    {
+      "act": 2,
+      "title": "Count the Solutions",
+      "seconds": 28.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 28.266,
+      "build_seconds": 755.6,
+      "sha256": "f8e6a97f4fcd92e452824f56bdc5227a1eb4d4c93290d0f79e3aa24ef6c98284"
+    },
+    {
+      "act": 3,
+      "title": "Each Prime Moves a Triangle",
+      "seconds": 32.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 32.264,
+      "build_seconds": 882.3,
+      "sha256": "b546dbcb8a952689a8fcc344d11ae19357c41cb0e0dd743ecb1c99e4dfd5eee7"
+    },
+    {
+      "act": 4,
+      "title": "A Wave That Never Saw the Equation",
+      "seconds": 32.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 32.267,
+      "build_seconds": 421.9,
+      "sha256": "5744cd5144dbb9281489875609f7140230dfe8c8b8d7ddd2fea33ad26c536b97"
+    },
+    {
+      "act": 5,
+      "title": "The Match",
+      "seconds": 36.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 36.199,
+      "build_seconds": 331.2,
+      "sha256": "a8811d18aaa826036c9a2f24803a9f17760e7f6fe9129344b22db61c8849bdf1"
+    },
+    {
+      "act": 6,
+      "title": "It Happens Again",
+      "seconds": 26.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 26.266,
+      "build_seconds": 522.5,
+      "sha256": "e742e3cb5af41b8aece517dc017450c579c9a7e7ed8219cade037c2d4d6f16ae"
+    },
+    {
+      "act": 7,
+      "title": "One List, Two Owners",
+      "seconds": 36.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 36.199,
+      "build_seconds": 272.5,
+      "sha256": "efa62418ac08803d56ef41a1521175b8f031b5df74f83a621f38f3830291611a"
+    },
+    {
+      "act": 8,
+      "title": "What We Know Tonight",
+      "seconds": 20.0,
+      "ok": true,
+      "driver": "agent",
+      "attempts": 1,
+      "draft_seconds": 20.267,
+      "build_seconds": 357.7,
+      "sha256": "7ac9c26f0a3fab322f2bac6077ecf00b7fa0d8762d3b8f562d53e4d0f50b0cff"
+    }
+  ],
+  "film_plan": {
+    "scene_name": "ReciprocityTwoWorldsStory",
+    "acts": 8,
+    "seconds": 236.0
+  },
+  "film": {
+    "file": "ReciprocityTwoWorldsStory.mp4",
+    "seconds": 234.233,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "quality": "h"
+  },
+  "renders": [
+    {
+      "attempt": 0,
+      "log": "render_0.log",
+      "acts": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "film": "ReciprocityTwoWorldsStory.mp4",
+      "exit_code": 0
+    },
+    {
+      "attempt": 1,
+      "log": "render_1.log",
+      "acts": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "film": "ReciprocityTwoWorldsStory.mp4",
+      "exit_code": 0
+    }
+  ],
+  "film_check": {
+    "status": "faults_left",
+    "rounds": [
+      {
+        "acceptance": [
+          {
+            "check": "The film has 8 acts and lasts 236 seconds (at most 240), with acts of 26, 28, 32, 32, 36, 26, 36 and 20 seconds.",
+            "met": false,
+            "evidence": "The given times show 8 acts and 234.2 s in total. That is under the 240 s limit but 1.8 s short of 236 s. Most of the difference is in Act 1: Act 2 starts at 24.5 s, and the Act 1 headline is already fully lit at 1.5 s, so there is no opening flight. The end is also slightly early: the picture at 234.1 s is black. I saw no beat missing because of this, so I list no fault for it."
+          },
+          {
+            "check": "The camera reaches zoom 3.0 in exactly one passage, in Act 5, and that passage ends with the single digit 2 alone in the frame for about one second without a caption. The way out is one continuous camera move.",
+            "met": true,
+            "evidence": "137.5 s, 139.6 s and 142.2 s show the close flight along the terms, ending at 2q^59 with the coefficient 2 in the centre. 143.2 s shows only a blue 2, about half the frame height, with no caption. 145.6 s still shows only the 2, already smaller and moving. 146.6 s and 148.2 s show the street coming back in one move, with no sign of a stop. Limit: I judge the zoom value from the picture size, and I no longer have the pictures of the Act 7 zoom stops (199.4 s, 201.4 s, 204.0 s) to compare with it."
+          },
+          {
+            "check": "No gold is visible before the pair at the prime 2 locks in Act 5. In Act 5 exactly 15 pairs lock before 59, the disc at 23 stays gray, and the disc at 59 is the tallest.",
+            "met": true,
+            "evidence": "The pictures I have from Acts 1 to 4 show no gold. At 122.6 s and 123.4 s the coral and blue -1 stand at 2, still without gold. At 125.8 s the first gold disc is at 2. At 135.2 s there are 15 gold discs (2, 3, 5, 7, 11, 13, 17, 19, 29, 31, 37, 41, 43, 47, 53), a gray disc at 23 and an open place at 59. At 148.2 s the disc at 59 is clearly the tallest and 23 is still gray."
+          },
+          {
+            "check": "Every formula on screen has a plain-English caption of at most 14 words, and two captions are never visible together. The only planned exception is the silent second on the digit 2.",
+            "met": true,
+            "evidence": "Every settled formula in the pictures I have has one caption of at most 14 words, for example at 38.0 s, 80.6 s, 95.5 s, 110.0 s, 142.2 s, 160.8 s, 165.2 s, 173.2 s and 205.4 s. No picture shows two captions. Limit: the first-pass pictures were dropped from my view before I had written notes on them, and I have no looks left. So this answer does not cover 175 to 184 s, 196 to 205 s or 206 to 226 s, which includes the two long captions of Act 7, beats 10 and 11."
+          },
+          {
+            "check": "The solutions stand at the right places: none for 2; 2 for 5; 5 for 7; 4, 13 and 42 for 59. In Act 6 exactly nine pegs rise and the card reads 7 + 1 - 10 = -2.",
+            "met": false,
+            "evidence": "Not fully confirmed; I saw no error. At 44.3 s the ring for 2 has no post, the ring for 5 has one at position 2, the ring for 7 has one at position 5, and the ring for 59 has three at the places of 4, 13 and 42, counted clockwise from the top. The counts read 0, 1, 1, 3. At 160.8 s exactly nine coral pegs stand at (0,0), (1,0), (5,1), (4,2), (6,3), (4,4), (5,5), (0,6) and (1,6). At 162.2 s the card reads 7 + 1 - 10, with free space for the rest. I no longer have the 164.0 s picture, so I cannot confirm that '= -2' appears."
+          },
+          {
+            "check": "In Act 6 the coral post and the blue post of each good prime have the same signed height, 11 is the only gray pair, and both posts at 89 show 15.",
+            "met": true,
+            "evidence": "At 171.8 s and 173.2 s the coral and blue posts in view, roughly the right half of the row, are joined at the tips by bars and go the same way, up or down. The two posts at 89 are equally tall apart from perspective, and the card reads 89 + 1 - 75 = 15 = a_89. At 174.0 s the only gray pair in view is 11, and 23 has normal colors. Limit: I did not confirm the heights in the left half of the row, because I no longer have the pictures at 168.5 s and 170.6 s."
+          },
+          {
+            "check": "The two Lean lines of Matching agree character by character with Challenge.lean, lines 23713 to 23714, with single spaces after the colons, and the three letters b pulse together in gold.",
+            "met": false,
+            "evidence": "The text is right. At 205.4 s both lines agree with the source text I was given, with single spaces after the colons, the second line indented, and the label 'Challenge.lean, lines 23713 to 23714' above. All three b's are gold. The pulse is the problem: in the same picture a small gold mark stands under the first b and the second b, and none under the third b in '(b v)'. See the Act 7 fault."
+          },
+          {
+            "check": "The words 'proved', 'solved' and 'verified' never appear about the library. The last thing on screen is the three-line plate, readable for at least 5 seconds with no other text.",
+            "met": true,
+            "evidence": "The three-line plate has the exact words and is fully readable at 227.8 s, 229.0 s, 231.0 s and 233.0 s, so for at least 5.2 s, with no other text. At 234.1 s the screen is black. None of the three words appears in the pictures I have. Limit: I no longer have the pictures at 197.3 s, 209.7 s and 212.8 s, so I did not confirm the 'library states' captions of Act 7 as they appear on screen."
+          }
+        ],
+        "faults": [
+          {
+            "act": 4,
+            "time": 101.8,
+            "problem": "Small. The five layers of the finished tower are not well separated, as the checked still of beat 4 asks. On the right side, near x = 820 of 1280, the first and second layers touch at about y = 480 of 720, and the second and third touch at about y = 380. The low front edge of the fourth layer runs into the third near x = 690, y = 300. The layers are half transparent, so their edges mix there. The left side has clear gaps.",
+            "fix": "Reduce the drawn height of each rescaled layer by about 25 to 30 percent and keep the present spacing, so that a dark gap stays between neighbouring layers all the way round at phi 74, theta -45. Do not make the tower taller: its top is already close to the note 'each layer rescaled'. Keep the note."
+          },
+          {
+            "act": 5,
+            "time": 137.1,
+            "problem": "At the start of the big zoom, the street label '59' is still at full brightness and slides into the caption 'The same wave, multiplied out further. Small terms pass by.' The caption plate cuts off the bottom of the digits near x = 1120, y = 630, just above the words 'pass by'. The lower edge of the blue iris frame also runs into the caption plate. It is short: at 137.5 s the label is almost gone.",
+            "fix": "Fade the label 59 to 0 in the first 0.3 s of the 1.4 s zoom, before it reaches the caption zone. Fade the iris outline early too, or keep its lower edge above the caption plate. Do not change the camera move or the terms."
+          },
+          {
+            "act": 6,
+            "time": 167.1,
+            "problem": "At the end of the drift the set piece reaches the card. The tip of the back left coral peg at (0,6) touches the lower border of the eta-product card near x = 462, y = 145, and the peg beside it is only a few pixels lower. At 165.2 s there was still a small gap.",
+            "fix": "Keep the pegs clear of the card until the end of beat 4. Use zoom 0.82 instead of 0.88 for the field and wave view, or lower the drift rate in this beat from 0.1 to about 0.05. Do not simply move the picture down: the lowest tip of the wave is already at about y = 605, close above the caption."
+          },
+          {
+            "act": 6,
+            "time": 173.2,
+            "problem": "The set piece runs under its caption. Several dimmed coral and blue posts with negative values, between about x = 505 and x = 780, pass behind the caption 'At 89: fifteen on both sides.' and go out through the bottom of the frame. The label '89' also stands directly on top of the caption plate, with almost no gap. The picture at 171.8 s shows the same.",
+            "fix": "In beat 6, fade the neighbouring posts and bars that reach the caption zone (about p = 67 to 101, except 89) to opacity 0 instead of 0.25, and bring them back in the pull-back. Move the label 89 up or to the side of the coral post, so that a clear gap stays above the caption plate. Keep the two posts at 89 and the card as they are."
+          },
+          {
+            "act": 7,
+            "time": 205.4,
+            "problem": "The three b's do not pulse together. A small gold mark is visible under the first b (x = 102, y = 387) and under the second b (x = 674, y = 387), but there is none under the third b in '(b v)' near x = 1177. I saw this in one picture only and had no look left to check the frames beside it.",
+            "fix": "Put all three b's (part 1, part 4 and submobject 1 of part 9 of a7_lean_line_2) in one group and run one single pulse on that group, with the same start time, the same length and the same mark or glow for each. Check that the target in part 9 is really the glyph b and not the bracket or an empty submobject. Do not change the Lean text."
+          }
+        ],
+        "corrected_acts": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "acceptance": [
+          {
+            "check": "The film has 8 acts and lasts 236 seconds (at most 240), with acts of 26, 28, 32, 32, 36, 26, 36 and 20 seconds.",
+            "met": true,
+            "evidence": "This comes from the act table I was given, not from a picture. It lists 8 acts of 26, 28, 32, 32, 36, 26, 36 and 20 s. The joined film is 234.2 s, not 236 s, mostly because act 2 starts at 24.5 s, 1.5 s before act 1 ends. It is under the limit of 240 s. The picture at 234.0 s is the dark frame after the final plate."
+          },
+          {
+            "check": "The camera reaches zoom 3.0 in exactly one passage, in Act 5, and that passage ends with the single digit 2 alone in the frame for about one second without a caption. The way out is one continuous camera move.",
+            "met": true,
+            "evidence": "137.2 s: the camera is close in and the line starts q - q^2 - q^3. 139.8 s: the terms q^29 to q^49 pass. 141.6 s and 142.1 s: 2q^59 is lit, its neighbours are dim, and the caption is 'This is vibration number 59.' 142.6 s: the digit grows while the rest fades. 143.9 s and 144.4 s: the same picture twice, one large blue 2 with nothing else and no caption. 146.0 s, 146.6 s and 147.8 s are consistent with one continuous way out. Still pictures cannot measure the zoom number or prove that there is no short stop between them."
+          },
+          {
+            "check": "No gold is visible before the pair at the prime 2 locks in Act 5. In Act 5 exactly 15 pairs lock before 59, the disc at 23 stays gray, and the disc at 59 is the tallest.",
+            "met": true,
+            "evidence": "123.4 s: a coral -1 and a blue -1 stand in the slots at 2, and there is no gold in the frame. The pictures of Acts 1 to 4 that I could compare at the end show no gold object. 134.0 s: 15 gold discs, at 2, 3, 5, 7, 11, 13, 17, 19, 29, 31, 37, 41, 43, 47 and 53. The disc at 23 is gray and the place at 59 is empty. 147.8 s: the gold disc at 59 shows 2 and is clearly the tallest, and 23 is still gray."
+          },
+          {
+            "check": "Every formula on screen has a plain-English caption of at most 14 words, and two captions are never visible together. The only planned exception is the silent second on the digit 2.",
+            "met": true,
+            "evidence": "Formulas with one short caption: 8.5 s (cubic), 37.8 s (5 and 0 on the ring), 46.5 s (card with minus 1), 74.0, 75.7 and 77.3 s (matrices), 80.0 s (trace rule), 95.5 s (height card), 106.4 s and 109.6 s (expansion), 139.8 s (long expansion) and 160.0 s (curve card). At the caption changes at 97.6, 161.4, 171.0 and 171.4 s only one caption is visible, partly faded. No picture shows two captions. Limit: the pictures of the Lean lines and the token drawing in Act 7, and of the later cards in Act 6, were no longer available when I wrote this report. This result covers the other pictures."
+          },
+          {
+            "check": "The solutions stand at the right places: none for 2; 2 for 5; 5 for 7; 4, 13 and 42 for 59. In Act 6 exactly nine pegs rise and the card reads 7 + 1 - 10 = -2.",
+            "met": false,
+            "evidence": "NOT CONFIRMED IN FULL; no fault was seen. The ring part is met. At 51.2 s the ring for 2 has no coral ball, the ring for 5 has one at position 2, and the ring for 7 has one at position 5. The angles of the three coral balls on the ring for 59 give positions 4, 13 and 42, counted clockwise from 0 at the top. The peg part is met: 160.0 s shows exactly nine tall coral pegs and the separate ball for infinity. The card part is open: at 161.4 s the card shows only '7 + 1 -' while it is being built. The picture of the finished card was no longer available when I wrote this report, so I cannot state that it reads '10 = -2'. Compare the string in the act 6 file, or take one picture near 163 s."
+          },
+          {
+            "check": "In Act 6 the coral post and the blue post of each good prime have the same signed height, 11 is the only gray pair, and both posts at 89 show 15.",
+            "met": true,
+            "evidence": "171.0 s: each coral post has a blue partner on the same side of zero, and a straight gold bar joins their ends. The pair at 11 is the only gray pair and has no bar, and 23 has normal colors. 171.4 s: the two posts at 89 are equally tall and joined by a bar, and the caption 'At 89: fifteen on both sides.' fades in. The heights were judged by eye in perspective. I could not re-read the card for 89 when I wrote this report. A separate fault in how the other posts dim is listed under faults."
+          },
+          {
+            "check": "The two Lean lines of Matching agree character by character with Challenge.lean, lines 23713 to 23714, with single spaces after the colons, and the three letters b pulse together in gold.",
+            "met": false,
+            "evidence": "NOT CONFIRMED; no fault was seen. I asked for pictures of the Lean passage at 196.5, 199.0, 201.0, 203.5 and 206.0 s in the first pass, but they were no longer available when I wrote this report, and all 14 looks are used. I made no character-by-character comparison, and I cannot confirm the common gold pulse. Compare the strings in the act 7 file with lines 23713 to 23714, and take one picture of the whole code and one of the pulse, between about 204 s and 207 s."
+          },
+          {
+            "check": "The words 'proved', 'solved' and 'verified' never appear about the library. The last thing on screen is the three-line plate, readable for at least 5 seconds with no other text.",
+            "met": true,
+            "evidence": "None of the pictures I could compare at the end contains one of these words about the library. 195.2 s reads 'The library gives this meeting a name: Matching.' and 218.0 s reads 'Stated is not the same as settled.' The plate is already legible at 227.5 s, at full strength at 228.0, 229.0, 231.0 and 233.0 s, and fading at 233.4 s. That is at least 5 s. Its lines are 'Anonymous Lean library.', 'Checks in progress on 29 December 2026.' and 'This film proves nothing.', with no other text. The frame is dark at 234.0 s. Limit: I could not re-read the token captions of Act 7 when I wrote this report."
+          }
+        ],
+        "faults": [
+          {
+            "act": 6,
+            "time": 171.4,
+            "problem": "The posts do not dim evenly when the camera flies to the pair at 89. At 171.0 s the posts from 2 to 61 are still at full light, but the pairs at 67, 71, 73, 79, 83, 97 and 101 are already dark. At 171.4 s those seven pairs and their gold bars are completely gone. Only bare zero lines remain between 61 and 89 and to the right of 89, while the posts up to 61 are still clearly visible. At 174.0 s the same seven pairs are almost invisible, although their labels 67 to 101 are fading in below them, and the posts from 2 to 61 are clearly lit. It looks as if these primes have no values.",
+            "fix": "In the ZOOM_IN beat, dim all posts and bars except the pair at 89 in one animation, with the same start, the same duration and the same target opacity of 0.25. Check that the group contains every prime from 2 to 101 and that no part of it is faded twice or faded to 0. In the PULL_BACK beat, bring all posts and bars, including 67 to 83, 97 and 101, to the same opacity of 0.2 at the same time. Check stills at 171.4 s, in the hold on 89, and at 174 s."
+          },
+          {
+            "act": 4,
+            "time": 112.2,
+            "problem": "Text runs over text while the coefficients drop from the expansion into the blue row. At 112.2 s, at the lower left, the moving copy of -q^2 lies on the white prime label 2. The blue minus sign and the white 2 together read as '-2', although the coefficient at 2 is -1. At 112.7 s, below the middle of the expansion, the copy of -q^13 is a garbled shape with overlapping exponents, and a loose 0 stands between the labels 7 and 11. The overlap is short, but it falls on the moment when the viewer should read the numbers.",
+            "fix": "Keep the falling numbers off the prime labels. For example, let each number land in the lower row first and fade in its prime label only after that, or move the copies on a path that does not cross the label row. Replace the glyph morph from '-q^n' to the number by a cross-fade: fade out the copy of the term near the expansion line and fade in the finished -1 or 0, so that no half-changed glyphs are visible. Keep the final row as it is at 114.5 s, because it is correct there."
+          }
+        ]
+      }
+    ],
+    "film_sha256": "e37ffe5a5111ee4440fffe6837f7e01637866a71df85e8e8a30b9d21d9953f5f"
+  },
+  "scene_file": ".\\runs\\mythos\\20261229-160401-let-s-explore-this-repo-of-mine-and-begin-visual\\mythos_scene.py",
+  "scene_name": "ReciprocityTwoWorldsStory",
+  "completed_utc": "2026-12-29T18:37:50.972880+00:00"
+}
