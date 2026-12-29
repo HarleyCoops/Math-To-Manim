@@ -1,0 +1,106 @@
+{
+  "scene_name": "ShapeOfIntelligenceJourney",
+  "total_wall_seconds": 476.22,
+  "master_1080p30": {
+    "file": "shape-of-intelligence-intellect4-1080p30.mp4",
+    "bytes": 28392103,
+    "sha256": "781e2d22a55eaf316ca20843f217cc85d417271d4d77f842e9f1edd10b703a93",
+    "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "duration_s": 166.3,
+      "frames": 4989
+    }
+  },
+  "copy_720p30": {
+    "file": "shape-of-intelligence-intellect4-720p30.mp4",
+    "bytes": 12772281,
+    "sha256": "b168e974c871c98f570096c5821290ba43c332e88a5c3c35a6dbccbfa711b893",
+    "probe": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30.0,
+      "duration_s": 166.3,
+      "frames": 4989
+    }
+  },
+  "contact_sheet": {
+    "file": "shape-of-intelligence-intellect4-contact-sheet.jpg",
+    "bytes": 567004,
+    "sha256": "23489d0f83084ae1bb5a598f49e6baaad024f1a22c90da93b822f247ffc15432"
+  },
+  "preview_gif": {
+    "file": "shape-of-intelligence-intellect4-preview.gif",
+    "bytes": 3659954,
+    "sha256": "1f2a936cbea11b97803af83aa29fb4f1e4f74355ee98ba53a8151d1fbfc8764b"
+  },
+  "segments": [
+    {
+      "act": 1,
+      "render_seconds": 232.01,
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.001,
+        "duration_s": 26.599,
+        "frames": 798
+      }
+    },
+    {
+      "act": 2,
+      "render_seconds": 112.13,
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.001,
+        "duration_s": 28.099,
+        "frames": 843
+      }
+    },
+    {
+      "act": 3,
+      "render_seconds": 80.5,
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.001,
+        "duration_s": 28.099,
+        "frames": 843
+      }
+    },
+    {
+      "act": 4,
+      "render_seconds": 355.21,
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.001,
+        "duration_s": 28.099,
+        "frames": 843
+      }
+    },
+    {
+      "act": 5,
+      "render_seconds": 224.0,
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.001,
+        "duration_s": 29.099,
+        "frames": 873
+      }
+    },
+    {
+      "act": 6,
+      "render_seconds": 407.72,
+      "probe": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.001,
+        "duration_s": 27.099,
+        "frames": 813
+      }
+    }
+  ]
+}

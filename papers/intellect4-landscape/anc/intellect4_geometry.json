@@ -1,0 +1,273 @@
+{
+  "model": "PrimeIntellect/INTELLECT-4",
+  "total_parameters": 284330000000,
+  "active_parameters_per_token": 13800000000,
+  "layers": 43,
+  "routed_experts_per_layer": 256,
+  "total_routed_experts": 11008,
+  "active_routed_experts_per_layer": 6,
+  "store_bytes": 67912630272,
+  "store_sha256": "2a8e33453322bea68efe7fa2f8fc4f1d30dde7827d50ea94388fb9a33a3584b6",
+  "gguf_bytes": 67893579968,
+  "gguf_sha256": "7a2330e2df0c3d98a6315be7813d11bcd793e8f86d75f5a8c78824b2c3989ff6",
+  "surfaces_npz_sha256": "3b0b06d30c71a9f6c8d2ec326dc3c2f7c9a983b17ca6b76e2188eb8f8c43da16",
+  "surfaces_npz_bytes": 405348,
+  "extraction_gpu": "NVIDIA H200",
+  "extraction_seconds": 155.62,
+  "calibration_unlocks": {
+    "baseline_covered": 10994,
+    "cree_1865_unlocked": [
+      [
+        17,
+        30
+      ],
+      [
+        22,
+        184
+      ],
+      [
+        40,
+        254
+      ],
+      [
+        41,
+        74
+      ]
+    ],
+    "dakota_1890_unlocked": [
+      [
+        41,
+        230
+      ]
+    ],
+    "manim_rosenfeld_vizing_unlocked": [
+      [
+        20,
+        90
+      ]
+    ],
+    "multilingual_final_8_unlocked": [
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        173
+      ],
+      [
+        16,
+        60
+      ],
+      [
+        37,
+        130
+      ],
+      [
+        39,
+        122
+      ],
+      [
+        40,
+        58
+      ],
+      [
+        42,
+        121
+      ],
+      [
+        42,
+        245
+      ]
+    ],
+    "final_covered": 11008
+  },
+  "landmark_expert_bricks": {
+    "L27_E172_habitual": {
+      "layer": 27,
+      "expert": 172,
+      "calibration_samples": 3077.0,
+      "activation_energy_l2": 810.5121459960938,
+      "w1_frobenius_norm": 77.8971939086914,
+      "w2_frobenius_norm": 73.47281646728516,
+      "w1_sigma_max": 4.559490203857422,
+      "w1_sigma_median": 1.5639193058013916,
+      "w1_effective_rank": 1894.293701171875,
+      "w1_unique_values_in_32x32_patch": 96
+    },
+    "L20_E090_manim": {
+      "layer": 20,
+      "expert": 90,
+      "calibration_samples": 20.0,
+      "activation_energy_l2": 78.8720703125,
+      "w1_frobenius_norm": 76.18949890136719,
+      "w2_frobenius_norm": 72.69387817382812,
+      "w1_sigma_max": 6.345190525054932,
+      "w1_sigma_median": 1.4832980632781982,
+      "w1_effective_rank": 1873.8543701171875,
+      "w1_unique_values_in_32x32_patch": 96
+    },
+    "L41_E230_dakota": {
+      "layer": 41,
+      "expert": 230,
+      "calibration_samples": 42.0,
+      "activation_energy_l2": 226.894287109375,
+      "w1_frobenius_norm": 76.80050659179688,
+      "w2_frobenius_norm": 79.36331939697266,
+      "w1_sigma_max": 9.23564624786377,
+      "w1_sigma_median": 1.3994474411010742,
+      "w1_effective_rank": 1826.7679443359375,
+      "w1_unique_values_in_32x32_patch": 96
+    },
+    "L41_E074_cree": {
+      "layer": 41,
+      "expert": 74,
+      "calibration_samples": 115.0,
+      "activation_energy_l2": 338.9355163574219,
+      "w1_frobenius_norm": 75.77335357666016,
+      "w2_frobenius_norm": 79.50800323486328,
+      "w1_sigma_max": 9.525766372680664,
+      "w1_sigma_median": 1.448876142501831,
+      "w1_effective_rank": 1861.47900390625,
+      "w1_unique_values_in_32x32_patch": 96
+    }
+  },
+  "landscape_391_multiply": {
+    "target_token_id": 23005,
+    "target_token_str": "391",
+    "position_index": 177,
+    "differentiated_active_ffn_parameters": 176160768,
+    "parity": {
+      "active_layer42_experts": [
+        27,
+        186,
+        147,
+        12,
+        155,
+        40
+      ],
+      "max_abs_logit_diff_vs_llama_cpp": 0.20936965942382812,
+      "pearson_r_129280_logits": 0.999950707457115,
+      "oracle_top5_token_ids": [
+        23005,
+        1002,
+        23123,
+        2116,
+        17979
+      ],
+      "pytorch_top5_token_ids": [
+        23005,
+        1002,
+        23123,
+        2116,
+        17979
+      ],
+      "top1_exact_match": true
+    },
+    "loss_at_theta0": 1.9907753085135482e-05,
+    "loss_min_on_grid": 0.0,
+    "loss_max_on_grid": 151.20960998535156,
+    "grad_l2_norm": 0.001372786471620202,
+    "curvature_along_grad_d1": 0.09890450537204742,
+    "hessian_top_orth_eigenvalue_d2": -0.005086125340312719,
+    "per_expert_grad_norms": [
+      {
+        "expert_id": 27,
+        "grad_l2": 0.000308307897828103
+      },
+      {
+        "expert_id": 186,
+        "grad_l2": 0.0002498210715634289
+      },
+      {
+        "expert_id": 147,
+        "grad_l2": 0.0008832962452880841
+      },
+      {
+        "expert_id": 12,
+        "grad_l2": 0.0005575684246341775
+      },
+      {
+        "expert_id": 155,
+        "grad_l2": 0.0003140139768805114
+      },
+      {
+        "expert_id": 40,
+        "grad_l2": 0.0007270561278606725
+      },
+      {
+        "expert_id": -1,
+        "label": "shared",
+        "grad_l2": 9.364020202957348e-05
+      }
+    ]
+  },
+  "landscape_wow_U_vs_6": {
+    "token_U_id": 628,
+    "token_U_str": "\u0120U",
+    "token_6_id": 24,
+    "token_6_str": "6",
+    "parity": {
+      "active_layer42_experts": [
+        217,
+        120,
+        178,
+        137,
+        45,
+        189
+      ],
+      "max_abs_logit_diff_vs_llama_cpp": 0.35927343368530273,
+      "pearson_r_129280_logits": 0.9999619396969185,
+      "oracle_top5_token_ids": [
+        628,
+        56955,
+        223,
+        47523,
+        3955
+      ],
+      "pytorch_top5_token_ids": [
+        628,
+        56955,
+        223,
+        47523,
+        3955
+      ],
+      "top1_exact_match": true
+    },
+    "nll_U_at_theta0": 0.3418998718261719,
+    "margin_6_minus_U_at_theta0": -8.997110366821289,
+    "margin_grad_l2_norm": 102.46736145019531,
+    "margin_hessian_top_orth_eigenvalue": -371.2657470703125,
+    "per_expert_grad_norms": [
+      {
+        "expert_id": 217,
+        "grad_l2": 29.97607937667809
+      },
+      {
+        "expert_id": 120,
+        "grad_l2": 38.00116640107784
+      },
+      {
+        "expert_id": 178,
+        "grad_l2": 89.46834830667949
+      },
+      {
+        "expert_id": 137,
+        "grad_l2": 8.07273983341274
+      },
+      {
+        "expert_id": 45,
+        "grad_l2": 5.87365833140312
+      },
+      {
+        "expert_id": 189,
+        "grad_l2": 5.773501859107461
+      },
+      {
+        "expert_id": -1,
+        "label": "shared",
+        "grad_l2": 4.395358835919262
+      }
+    ]
+  }
+}
