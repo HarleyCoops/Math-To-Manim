@@ -42,6 +42,27 @@ zeros_zeta: [14.1347, 21.022, 25.0109, 30.4249, 32.9351, 37.5862, 40.9187, 43.32
 zeros_g23: [5.1157, 7.1593, 8.8814, 10.282, 11.43, 12.9344, 14.6625]
 zeros_E11_centered: [6.3626, 8.6035, 10.0355, 11.4513, 13.5686, 15.9141]
 
+===== THE LOOK (this section takes precedence over the default look) =====
+
+Rich 3D. Treat each frame as a picture that a person would stop to look at.
+
+- A world, not a void. A dark mirrored floor that goes to the horizon, a deep star field with parallax, and a faint indigo-to-teal haze with a warm edge. The background is never flat black.
+- Fill the frame. The main subject takes at least half of the frame height. If the subject is small, move the camera close to it or build the world around it.
+- Lit, solid objects: shaded surfaces with bright rims, tubes with a glow, pools of light on the floor. No hairlines.
+- Depth in each shot: something near the camera, the subject, and a far layer.
+- A camera that flies: push in on a discovery, rise for a reveal, orbit a finished structure. Carry one object across each act boundary.
+- Formulas are large, on a dark glass plate with a thin bright edge. Symbols have the colours of their objects.
+- One short caption at the bottom. No text on top of other text. All text is inside the frame with a margin.
+- Fewer, larger, richer objects. Build a heavy object once and move the camera. Each act must still render in the time limit.
+- The look does not change the status rules. The status plate stays readable.
+
+Set pieces for this film (use these or beat them):
+
+- The numbers tau(p)/(2p^(11/2)) as lights on a glowing circle or band that they never leave, with one light for each prime in the data.
+- A hyperbolic surface as a real shaded landscape that vibrates. A Maass form drawn on it is a schematic and carries that word.
+- The twelve Sato–Tate bins as solid columns of light that grow under the arch of the sin^2 law.
+- The critical line as a bright rail in space, with the computed zeros as beacons at their true heights. Three rails: zeta, the weight 1 form of level 23, and the curve of conductor 11.
+
 ===== LEAN STATEMENTS, COPIED FROM THE REPOSITORY =====
 
 -- Challenge.lean, lines 23629 to 23630

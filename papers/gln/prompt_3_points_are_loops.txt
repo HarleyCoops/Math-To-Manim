@@ -36,6 +36,27 @@ The genus 2 curve y^2 = x^6 + 4x^5 + 6x^4 + 2x^3 + x^2 + 2x + 1, a model of the 
 
 "Cusp forms as covers" in the README (theorem cusp_forms_are_covers, definition IsCover): each cuspidal eigenform on GL_n over a number field gives an irreducible unitary representation of dimension n of a group built from covers, and at almost every place the eigenvalues of Frobenius there are the Satake parameters of the form. The library builds that group from its own objects ("Lin", "World", "Cover"); treat them as a black box and do not invent a picture of their inside.
 
+===== THE LOOK (this section takes precedence over the default look) =====
+
+Rich 3D. Treat each frame as a picture that a person would stop to look at.
+
+- A world, not a void. A dark mirrored floor that goes to the horizon, a deep star field with parallax, and a faint indigo-to-teal haze with a warm edge. The background is never flat black.
+- Fill the frame. The main subject takes at least half of the frame height. If the subject is small, move the camera close to it or build the world around it.
+- Lit, solid objects: shaded surfaces with bright rims, tubes with a glow, pools of light on the floor. No hairlines.
+- Depth in each shot: something near the camera, the subject, and a far layer.
+- A camera that flies: push in on a discovery, rise for a reveal, orbit a finished structure. Carry one object across each act boundary.
+- Formulas are large, on a dark glass plate with a thin bright edge. Symbols have the colours of their objects.
+- One short caption at the bottom. No text on top of other text. All text is inside the frame with a margin.
+- Fewer, larger, richer objects. Build a heavy object once and move the camera. Each act must still render in the time limit.
+- The look does not change the status rules. The status plate stays readable.
+
+Set pieces for this film (use these or beat them):
+
+- A true genus 2 surface, large, shaded and slowly turning, with the loops a_1, b_1, a_2, b_2 as glowing tubes on it.
+- A finite cover as real stacked sheets above the surface. A loop below lifts to a path above that ends on a different sheet.
+- The six rational points as six bright lamps on the curve. Six section arrows rise from them, one for each lamp.
+- The exact sequence as three lit platforms with bridges. A section is a bridge that goes back up.
+
 ===== LEAN STATEMENTS, COPIED FROM THE REPOSITORY =====
 
 -- Challenge.lean, lines 29470 to 29501
