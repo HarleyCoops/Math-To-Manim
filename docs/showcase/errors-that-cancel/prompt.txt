@@ -1,0 +1,1021 @@
+Make a large, visually stunning 3D film about one idea of a new OpenAI mathematics preprint.
+
+The paper is "The Riemann hypothesis for elliptic curves over Q and their symmetric powers". The author line is "OpenAI". It is dated December 19, 2026 and is in the public repository openai/math, family 386. Below are: the aspect to film, the status rules, the formulas of the paper, numbers computed for this film, the look, and the paper's own sketch of the proof.
+
+===== THE ASPECT: ERRORS THAT CANCEL =====
+
+Start from the outcome and reason backward. The outcome: a landscape over the complex plane, the height of the L-function of an elliptic curve. Its zeros are deep pits. Every pit stands on one straight line. The film must make the viewer see why a straight line of pits is the same thing as a cancellation between errors in counting points.
+
+The viewer must leave with three things: (a) each prime p gives one error a_p = p + 1 - #E(F_p), and this error is an angle theta_p; (b) "all zeros on the line" says that these errors cancel when we add them over a short window of primes, down to a bounded sum; (c) the paper states a proof that turns the sum of errors into an intersection number of graphs, and gets the bound because one inequality has to hold for a plus sign and for a minus sign.
+
+A suggested order. You may change it, but keep every item.
+
+1. The outcome. Fly over the real landscape of 37a1. Deep pits, all in one canyon, Re s = 1. The question: why on a line?
+2. The curve and its shadows. y^2 + y = x^3 - x over the real numbers, then over F_p: a finite set of points on a p by p grid that closes into a torus. Count. The error a_p. Hasse: |a_p| <= 2 sqrt(p).
+3. The error is an angle. a_p = 2 sqrt(p) cos(theta_p). Each prime is a point on a half circle. Many primes: the angles pile up to the Sato-Tate shape (2/pi) sin^2(theta). Real histogram below.
+4. The product. The angles build L(E, s). Its logarithmic derivative is a sum over prime powers. The mirror s <-> 2 - s of the completed function. A zero off the line would come with a mirror partner, so it is enough to exclude zeros on the right.
+5. What a zero off the line would do. Slide a short window along the axis log p: the sum S_h(d). If the errors had no cancellation the sum would grow like e^(d/2). The paper states it stays bounded. Show both real curves below: the envelope with absolute values climbs, the real sum stays flat. The Laplace transform turns "bounded" into "no zero to the right".
+6. The model where it is geometry. Over a finite field, graphs of Frobenius on the square of a curve. The diagonal and the graph of F^n cross exactly at the points to count. Intersection number = count. On the square of an elliptic curve the form -(D°)^2/2 is never negative (Hodge index).
+7. One factor is enough. Over Q nobody has the square "Spec Z x Spec Z". The paper keeps one factor and works with what the projection would give: evaluation maps, a kernel and its degree. Bands of log frequency replace the graphs. When two bands differ by j log p, they share conditions at p, turned by the phase h_p^j with 2 Re(h_p^j) = b(p^j).
+8. Plus and minus. The same bound holds for the profile with + v and with - v. So A + B <= C and A - B <= C, so |B| <= C - A. A one-sided bound traps the errors from both sides. This is the heart of the film: let it breathe.
+9. The tower of symmetric powers. From one angle theta, the m + 1 angles m theta, (m-2) theta, ..., -m theta. Each m >= 1 has its own L-function and its own line, Re s = (m+1)/2. Show the real zeros for m = 1, 2, 3 of 11a3 on three parallel canyons.
+10. The statement and its status.
+
+===== STATUS RULES (keep them in every stage) =====
+
+- The paper is a preprint. We know of no peer review. Say "the paper states" for Theorem 1.1, Theorem 1.2, the bound (1.2) and every step of the proof sketch.
+- The repository says that Lean checks the case m = 1: for every elliptic curve over Q, every zero of the completed L-function has real part 1. It also says: "The third paper's extension to higher symmetric powers is not part of this formalization." Show both facts. We did not run the Lean files ourselves.
+- Known before, as the paper recalls: Hasse's theorem; modularity (Wiles, Taylor-Wiles, Breuil-Conrad-Diamond-Taylor), so the completed function is entire and has the mirror symmetry; Weil's proof for curves over finite fields; a positive proportion of zeros on the line (Bernard; Andersen-Thorner). Symmetric powers: Barnet-Lamb, Geraghty, Harris, Taylor; Newton-Thorne. The Sato-Tate distribution of the angles was known before.
+- Theorem 1.1 is not the classical Riemann hypothesis for zeta(s). Say so once.
+- It leaves the order of the zero at s = 1 open. Do not discuss the rank beyond one line.
+- The curves 11a3 and 37a1 and the numbers below are not from the paper. Label them "computed for this film". Numbers on a few curves illustrate the statement. They do not test or prove it.
+- The closing act has a plate: preprint, author line OpenAI, December 19, 2026, not refereed as far as we know, this film proves nothing.
+
+===== FORMULAS OF THE PAPER =====
+
+\Lambda(E,s) = \left(\frac{\sqrt N}{2\pi}\right)^s \Gamma(s) L(E,s), \qquad \Lambda(E,s) = \pm\Lambda(E,2-s)
+Theorem 1.1. For every elliptic curve E over \mathbb{Q}, every zero of \Lambda(E,s) has real part 1.
+Theorem 1.2 (the zeros). For every E/\mathbb{Q} and integer m \ge 1, all zeros of \Lambda_m(s-m/2) lie on \Re s = (m+1)/2.
+a_p = p+1-\#E(\mathbb{F}_p), \quad 1-a_pX+pX^2 = (1-\pi_pX)(1-\bar\pi_pX), \quad |\pi_p| = \sqrt p
+a_p = 2\sqrt p\cos\theta_p, \quad b(p^j) = 2\cos(j\theta_p) at a good prime; b(p^j) = (a_p/\sqrt p)^j at a bad prime
+Factor of the m-th symmetric power at a good prime: \prod_{k=0}^m (1-\pi_p^{m-k}\bar\pi_p^{k}p^{-s})^{-1}
+(1.2) S_h(d) = \sum_p\sum_{j\ge1} \frac{\log p}{p^j} a_{p,j} (h-|d-j\log p|)_+ = O_{E,h}(1), \quad a_{p,j} = p^{j/2} b(p^j)
+(1.3) \int_0^\infty S_h(x)e^{-zx}dx = -\left(\frac{2\sinh(hz/2)}{z}\right)^2 \frac{L'}{L}(E,1+z)
+On the square of C = E over F_p, with \Gamma_i the graph (F^i y, y): \Gamma_0\cdot\Gamma_j = \#C(\mathbb{F}_{p^j}), and -\tfrac12(D^\circ)^2 = \left|\sum_i n_i\pi_p^i\right|^2 \ge 0
+(1.4) (t,\gamma) and (t+j\log p, \gamma h_p^j), \quad 2\Re(h_p^j) = b(p^j)
+(1.5) E(P,w-\mu) = -d(K_w(P))-(w-\mu)\nu \ge 0
+(1.6) \mathcal R(P)-\mu\nu \le \sum_I \xi(P_I)
+The two signs: e^{t/2}P_\pm(t,\gamma) = 1_I(t)(2+u(\gamma)) + 1_J(t)(2\pm v(\gamma)); \quad A+B\le C,\ A-B\le C \Rightarrow |B|\le C-A
+
+===== NUMBERS COMPUTED FOR THIS FILM (not in the paper) =====
+
+Computed from the Weierstrass equations. Check: in each box below the number of zeros on the line equals the number of all zeros in the box -0.8 <= Re u <= 1.8, |Im| <= T, counted by a contour integral.
+
+37a1: y^2 + y = x^3 - x, N = 37, sign -1. Bad prime 37.
+a_p for p = 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31: -2, -3, -2, -1, -5, -2, 0, 0, 2, 6, -4. #E(F_p) = p + 1 - a_p.
+Zeros s = 1 + i t with 0 <= t < 11: t = 0, 5.003, 6.870, 8.014, 9.933, 10.775  (and the mirror images -t).
+11a3: y^2 + y = x^3 - x^2, N = 11, sign +1. Bad prime 11.
+Zeros on the critical line, height t, for the symmetric powers of 11a3 (critical line Re s = (m+1)/2):
+  m = 1, t < 12: 6.363, 8.604, 10.036, 11.451
+  m = 2, t < 8: 3.899, 4.735, 6.189, 7.312
+  m = 3, t < 5: 2.320, 3.592, 4.623
+
+Sato-Tate for 37a1, the 6056 good primes below 60000: number of theta_p in 24 equal bins of [0, pi]:
+  [5, 23, 41, 97, 153, 214, 292, 327, 419, 469, 489, 489, 512, 448, 455, 407, 366, 292, 243, 157, 86, 55, 11, 6]
+S_h(d) for 37a1 with h = 0.3, as (d, S_h(d), the same sum with Hasse's bound 2 sqrt(p^j) in place of a_(p,j)):
+  (0.0, 0, 0); (0.5, -0.074, 0.1); (1.0, -0.221, 0.26); (1.5, -0.123, 0.4); (2.0, 0.046, 0.55); (2.5, -0.318, 0.63); (3.0, -0.012, 0.81); (3.5, -0.03, 0.98); (4.0, -0.101, 1.26); (4.5, -0.066, 1.67); (5.0, 0.045, 2.19); (5.5, -0.088, 2.85); (6.0, 0.179, 3.68); (6.5, -0.269, 4.7); (7.0, -0.109, 5.96); (7.5, -0.265, 7.64); (8.0, -0.001, 9.77); (8.5, -0.042, 12.61); (9.0, -0.062, 16.24); (9.5, 0.058, 20.85); (10.0, -0.396, 26.86); (10.5, 0.255, 34.39)
+
+The landscape. Plot height(Re s, Im s) = log(1 + 4 |Lambda| e^(pi |Im s| / 2)) with the completed function. The pits are the zeros: the height is 0 there. It is symmetric under Re s -> 2 - Re s and Im s -> -Im s. It grows to about 5. This numpy code was run and its pits agree with the zeros above (label the picture "computed for this film"):
+
+import numpy as np
+A37 = [1, -2, -3, 2, -2, 6, -1, 0, 6, 4, -5, -6, -2, 2, 6, -4, 0, -12, 0, -4, 3, 10, 2, 0, -1, 4, -9, -2, 6, -12, -4, 8, 15, 0, 2, 12, -1, 0, 6, 0]
+A11 = [1, -2, -1, 2, 1, 2, -2, 0, -2, -2, 1, -2, 4, 4, -1, -4, -2, 4, 0, 2, 2, -2, -1, 0, -4, -8, 5, -4, 0, 2, 7, 8, -1, 4, -2, -4, 3, 0, -4, 0]
+def landscape(a, N, eps):
+    n = np.arange(1, len(a) + 1); b = np.array(a) / np.sqrt(n)
+    w = np.linspace(0, 3.2, 801); x = np.outer(np.exp(w), n) / np.sqrt(N)
+    theta = (b * 2 * np.sqrt(x) * np.exp(-2 * np.pi * x)).sum(axis=1)
+    q = np.ones(801); q[1:-1:2] = 4; q[2:-1:2] = 2; g = theta * q * (w[1] - w[0]) / 3
+    def height(re_s, im_s):
+        u = re_s - 0.5 + 1j * im_s
+        lam = ((np.exp(u * w) + eps * np.exp((1 - u) * w)) * g).sum()
+        return np.log1p(4 * abs(lam) * np.exp(np.pi * abs(im_s) / 2))
+    return height
+
+# 37a1: landscape(A37, 37, -1); 11a3: landscape(A11, 11, 1). A pit is narrow: put grid lines of the surface on Re s = 1 and on the heights t of the zeros.
+
+===== THE LOOK =====
+
+- Every frame is a picture that a person would stop to look at. The main subject takes at least half of the frame height. No frame is mostly empty.
+- Real 3D: lit surfaces, glowing tubes, depth. The landscape with its canyon of pits is the hero of the film. It opens the film, it returns when the cancellation is proved, and it ends the film as three parallel canyons.
+- One fixed colour for each idea through the whole film: the critical line, positive errors, negative errors, the phase, the window.
+- A world, not a void: a star field and haze behind the subject, a floor that catches light.
+- The camera flies, and carries one object across each act boundary.
+- Formulas large, in full LaTeX, written term by term in step with the picture. One short plain caption at the bottom. No overlapping text.
+- Set pieces to use or beat: the flight through the canyon; the grid of points that rolls into a torus; the primes as beads on a glowing half circle that pile up to the Sato-Tate hill; the window that slides along log p while one curve climbs and the other stays flat; the square of a curve with the diagonal and Frobenius graphs crossing at bright points; the plus and minus profile as two mirror-image reliefs closing on the error from above and below; the fan of angles that opens one more ray for each symmetric power.
+
+===== THE PAPER'S OWN INTRODUCTION AND SKETCH (LaTeX source, figures removed) =====
+
+Let $E/\mathbb Q$ be an elliptic curve of conductor $N$. Write
+$L(E,s)$ for its Hasse--Weil $L$-function and put
+\[
+ \Lambda(E,s)=\left(\frac{\sqrt N}{2\pi}\right)^s\Gamma(s)L(E,s).
+\]
+By the modularity theorem for elliptic curves over $\mathbb Q$,
+proved in the semistable case by Wiles \cite[Theorems~0.4 and~5.2]{Wi95}
+using the work of Taylor--Wiles \cite[Theorem~1]{TW}, and in general by Breuil,
+Conrad, Diamond and Taylor \cite[Theorem~A]{BCDT}, the function
+$\Lambda(E,s)$ is entire and satisfies $\Lambda(E,s)=\pm\Lambda(E,2-s)$.
+
+\begin{theorem}[Riemann hypothesis for $E$]\leavevmode
+For every elliptic curve $E$ over $\mathbb Q$, every zero of
+$\Lambda(E,s)$ has real part $1$.
+\end{theorem}
+
+More generally, for every $m\ge1$ we prove the Riemann
+hypothesis for $\operatorname{Sym}^m E$. In the arithmetic
+normalization the \emph{critical line} is $\Re s=(m+1)/2$
+(Theorem~\ref{st:1.2}).
+
+The proof is modeled on an intersection calculation over the
+function field $\mathbb F_q(B)$ of a smooth projective curve $B$.
+The closed points of $B$ play the role of primes. For $n\ge1$,
+intersecting the diagonal with the graph of the $n$th power of
+Frobenius on $B\times_{\mathbb F_q}B$ selects the prime powers
+of norm $q^n$.
+To imitate this argument over $\mathbb Q$, we develop a synthetic
+arithmetic intersection theory for analogues of the Frobenius
+graphs on the putative square
+\mbox{$\operatorname{Spec}\mathbb Z\times_{\mathbb F_1}\operatorname{Spec}\mathbb Z$}.
+Section~\ref{sub:1.2} explains how we work with the data that
+projection to one factor would give. For $E$ itself
+we also recover the order of vanishing at $s=1$ as a limit of
+arithmetic degrees (Section~\ref{sub:1.3}).
+
+\paragraph{Previous work.}
+For holomorphic newforms of even weight and trivial character,
+Bernard \cite[Corollary~1]{Bernard} proved that a positive proportion
+of the nontrivial zeros of the $L$-function lie on the critical line
+when the level is square-free. Andersen and Thorner
+\cite[Theorem~1.1]{AT} removed the restriction on the level.
+For the newforms of weight two attached to elliptic curves over
+$\mathbb Q$, Theorem~\ref{st:1.1} puts every zero of the completed
+$L$-function on this line.
+
+For every positive symmetric power of an elliptic curve over
+a totally real field, Barnet-Lamb, Geraghty, Harris and Taylor
+\cite[Corollary~8.8]{BLGHT} proved meromorphic continuation and
+the functional equation. For $\operatorname{Sym}^m E$, this equation
+pairs zeros of the completed $L$-function at $s$ and $m+1-s$.
+Thus to prove the assertion about zeros in Theorem~\ref{st:1.2}
+it suffices to exclude zeros with $\Re s>(m+1)/2$.
+
+For a non-CM elliptic curve of square-free conductor, the effective
+Sato--Tate estimate of Rouse and Thorner
+\cite[Conjecture~1.1 and Theorem~1.2]{RT} counts the good primes
+$p\le x$ whose Frobenius angle lies in a given interval, with
+error $O_E(x^{3/4})$. Their hypotheses include the Riemann
+hypothesis for every symmetric power. Theorem~\ref{st:1.2}
+supplies it for $m\ge1$. The case $m=0$ concerns $\zeta(s)$ and
+follows separately from Lemma~\ref{B:dedekind}.
+
+\readersec{1.1}{Symmetric powers and the central order}
+At a prime $p$ of good reduction write
+\[
+ a_p=p+1-\#E(\mathbb F_p),\qquad
+ 1-a_pX+pX^2=(1-\pi_pX)(1-\bar\pi_pX).
+\]
+For $X=p^{-s}$ this quadratic is the \emph{inverse Euler factor} of
+$L(E,s)$. The eigenvalues of geometric Frobenius on $H^1$ are
+$\pi_p,\bar\pi_p$, of absolute value $\sqrt p$ by Hasse's
+theorem [\hyperlink{ref:Has}{Has}, III, \S4]. At bad primes the
+inverse Euler factor is $1-a_pX$, with $a_p=1,-1,0$ for split
+multiplicative, nonsplit multiplicative and additive reduction,
+respectively. In the power sums at these primes $a_p^j$ replaces
+$\pi_p^j+\bar\pi_p^j$.
+
+At a good prime the eigenvalues on the $m$th symmetric power
+give the inverse Euler factor
+\[
+ \prod_{k=0}^m(1-\pi_p^{m-k}\bar\pi_p^{\,k}p^{-s}).
+\]
+
+\begin{definition}[Completed $L$-functions of symmetric powers]
+We use the \emph{unitary variable} $u=s-m/2$ and write
+$L_m(u)=L(\operatorname{Sym}^m E,u+m/2)$.
+At a finite prime $p$ we twist the Weil--Deligne parameter of
+$H^1_{\mathrm{\acute et}}(E_{\overline{\mathbb Q}},\mathbb Q_\ell)$,
+$\ell\ne p$, by the unramified character taking geometric Frobenius
+$\operatorname{Fr}_p$ to $p^{-1/2}$. The resulting parameter
+$(r,D)$ satisfies
+$r(\operatorname{Fr}_p)D r(\operatorname{Fr}_p)^{-1}=p^{-1}D$.
+Let $(r_m,D_m)$ be its symmetric power on $V_m$, so that $D_m$
+is the induced derivation. Writing $I_p$ for inertia, we put
+$W_p=(\ker D_m)^{I_p}$. The \emph{local factor} is
+\[
+ \det(1-p^{-u}r_m(\operatorname{Fr}_p)\mid W_p)^{-1}.
+\]
+Thus for $m=1$ the reciprocal roots at a good prime are
+$\pi_p/\sqrt p,\bar\pi_p/\sqrt p$. At a prime of multiplicative
+reduction the $m$th symmetric power contributes a single line
+with Frobenius eigenvalue $(a_p/\sqrt p)^m$ \cite[\S\S2--4]{DMW}.
+The exponent of any finite prime in the \emph{conductor} $N_m$ is the
+Artin conductor of $r_m$ plus $\dim V_m^{I_p}-\dim W_p$.
+
+With $\Gamma_{\mathbb R}(u)=\pi^{-u/2}\Gamma(u/2)$ and
+$\Gamma_{\mathbb C}(u)=2(2\pi)^{-u}\Gamma(u)$, we define
+\[
+ \Lambda_m(u)=N_m^{u/2}L_m(u)
+ \prod_{0\le k<m/2}\Gamma_{\mathbb C}\big(u+(m-2k)/2\big)
+ \begin{cases}
+ 1 & m\ \text{odd},\\
+ \Gamma_{\mathbb R}(u+\epsilon)&m\ \text{even},
+ \end{cases}
+\]
+where in the even case $\epsilon\in\{0,1\}$ is congruent to $m/2$
+modulo $2$. In arithmetic normalization the completion is
+$\Lambda_m(s-m/2)$.
+\end{definition}
+
+With these conventions $\Lambda_1(u)=2N^{-1/4}\Lambda(E,u+1/2)$,
+and $\Lambda_0(u)=\Gamma_{\mathbb R}(u)\zeta(u)$ retains its two poles.
+
+\begin{theorem}[Symmetric powers]\leavevmode
+For every elliptic curve $E/\mathbb Q$ and integer $m\ge1$, all
+zeros of $\Lambda_m(s-m/2)$ lie on $\Re s=(m+1)/2$.
+If $E$ has complex multiplication over $\overline{\mathbb Q}$ and
+$4\mid m$, the only poles are simple poles at $m/2$ and $m/2+1$.
+In every other case the completion is entire.
+\end{theorem}
+
+For $m=1$ the functional equation follows by taking the Mellin
+transform of the newform of weight two, level $N$ and trivial
+character attached to $E$ (see the proof of Lemma~\ref{st:11.4}).
+For $m\ge2$ and $E$ without complex multiplication, analytic
+continuation and the functional equation follow from the symmetric
+power transfer of Newton and Thorne \cite[Theorem~A and Corollary~B]{NT}
+and the theory of standard $L$-functions \cite{GJ}. For curves with
+complex multiplication (CM) we use the decomposition into Hecke
+$L$-functions \cite[Propositions~3.1 and~3.4]{HL}.
+
+The possible poles come from the middle summand. For CM by an
+order in $K$ and even $m$, its character is $\epsilon_K^{m/2}$,
+where $\epsilon_K$ is the quadratic character of $K$. For the finite
+factors see Martin and Watkins \cite[\S3.5, (5)]{MW}. Thus for $m=2$
+we get a quadratic factor and for $m=4$ a zeta factor. Whenever
+the zeta factor occurs we remove it, including its factors at the
+ramified primes and at infinity. We will prove the assertion about
+zeros for the entire quotient as well, by establishing cancellation
+between primes.
+
+\paragraph{The analytic rank.}
+Theorem~\ref{st:1.1} leaves open the multiplicity of a possible
+zero at $s=1$. We recover the analytic rank
+$\rankan=\operatorname{ord}_{s=1}L(E,s)$ in two ways.
+The first uses the coefficients in the expansion
+\[
+ -\frac{L'}{L}(E,\tfrac12+u)
+  =\sum_p\sum_{j\ge1}(\log p)b(p^j)p^{-ju},\qquad \Re u>1.
+\]
+For $p\nmid N$, choose $\theta_p\in[0,\pi]$ with
+$a_p=2\sqrt p\cos\theta_p$. Then $b(p^j)=2\cos(j\theta_p)$.
+For $p\mid N$, $b(p^j)=(a_p/\sqrt p)^j$.
+
+\begin{corollary}[A weighted count of prime powers]\leavevmode\ignorespaces
+As $x\to+\infty$,
+\readermath{intro-prime}{1.1}{%
+-\sum_{p^j\le e^x} (x-j\log p)(\log p)\,p^{-j/2}b(p^j)
+ = \frac{\rankan}{2}\,x^2+
+  \left(\log\frac{2\pi}{\sqrt N}+\gamma_{\rm Euler}\right)x+O_E(1).
+}
+Here $\gamma_{\rm Euler}$ is Euler's constant.
+\end{corollary}
+
+Under the Riemann hypothesis for $E$, Mestre
+[\hyperlink{ref:Mestre}{Mestre}, \S II, pp.~216--219] and Bober
+[\hyperlink{ref:Bober}{Bober}, \S2A, pp.~138--139] use prime sums
+to bound $\rankan$ from above. With the triangular weight in
+\eqref{eq:1.1}, Bober recovers $\rankan$ as the limit of the left
+hand side divided by $x^2/2$ (take $x=2\pi\Delta$ in his formula~(2)).
+Theorem~\ref{st:1.1} supplies the hypothesis. The full expansion
+follows from Suzuki's explicit formula
+[\hyperlink{ref:Suzuki}{Suzuki}, \S3.1 and Theorem~4.1].
+After two integrations each zero at $s=1$ contributes $x^2/2$,
+whereas a pair at $1\pm iu$, $u>0$, contributes $2(1-\cos ux)/u^2$.
+The latter contributions have bounded sum, counting multiplicities.
+
+By the rank conjecture of Birch and Swinnerton-Dyer
+[\hyperlink{ref:BSD1}{BSD1}, p.~7], [\hyperlink{ref:BSD2}{BSD2}, \S\S1--2],
+the coefficient of $x^2/2$ in \eqref{eq:1.1} should equal the rank
+of $E(\mathbb Q)$. For the relation with
+algebraic cycles see Tate [\hyperlink{ref:TateS}{TateS}, \S4, (C) and (d)].
+For $\rankan\le1$ the equality $\rankan=\operatorname{rank} E(\mathbb Q)$
+follows from Gross--Zagier
+[\hyperlink{ref:GZ}{GZ}, Chapter~V, \S2, Theorem~2.1] and Kolyvagin
+[\hyperlink{ref:Kol}{Kol}], [\hyperlink{ref:Gross}{Gross}, Theorem~1.3],
+together with modularity and nonvanishing results for twists
+[\hyperlink{ref:BFH}{BFH}, introduction, (i)--(ii)],
+[\hyperlink{ref:Wiles}{Wiles}, pp.~3--4]. See also Coates and Wiles
+[\hyperlink{ref:CW}{CW}] for CM curves and Kato
+[\hyperlink{ref:Kato}{Kato}, \S14, Corollary~14.3] for modular forms.
+
+\paragraph{From prime sums to intersection degrees.}
+Can we recover the same coefficient directly from the
+intersections used to prove Theorem~\ref{st:1.1}?
+In Section~\ref{sub:1.3} we choose, for each interval $(-L,0)$
+with $L\ge1$, an evaluation map whose kernel has arithmetic
+degree $d_L$. By Theorem~\ref{wI:degree},
+\[
+                   0\le -d_L-\rankan\ll_E L^{-1}.
+\]
+Thus $-d_L$ tends to $\rankan$ as $L\to\infty$. This calculation
+works for every analytic rank and does not use the rank conjecture.
+
+\readersec{1.2}{Sketch of the proof}
+
+Hasse's theorem bounds the error in estimating
+$\#E(\mathbb F_p)$ by $p+1$ at each good prime. For the
+Riemann hypothesis we need cancellation among these errors.
+What geometry relates point counts over different fields?
+
+Consider the analogue over the function field of a curve $B$
+over $\mathbb F_q$. The curves whose points we count are fibers
+of an elliptic surface $S\to B$. For $Q=q^n$ we sum the Frobenius
+traces on $H^1$ of the fibers over $B(\mathbb F_Q)$. On a smooth
+fiber $S_y$ this trace is the error $Q+1-\#S_y(\mathbb F_Q)$,
+of absolute value at most $2\sqrt Q$. There are about $Q$ terms,
+so estimating them separately gives $O(Q^{3/2})$. Yet their sum
+is only $O(Q)$ after we account for possible poles of the
+$L$-function. The cancellation takes place between fibers.
+We prove this by comparing the count of $S(\mathbb F_Q)$
+fiber by fiber with the trace formula for the whole surface.
+
+For the passage to $\mathbb Q$, the key is to write the sum
+as a weighted intersection. Let $F$ be the $q$-power Frobenius
+of $B$. Since $y\in B(\mathbb F_Q)$ if and only if $F^ny=y$,
+the diagonal and the graph of $F^n$ on $B\times_{\mathbb F_q}B$
+meet precisely at the points $(y,y)$ indexing the sum. The
+weight at $(y,y)$ is the trace on the fiber $S_y$.
+
+\newcommand{\sketchheading}[2]{%
+ \par\Needspace{5\baselineskip}
+ %
+ \paragraph{#2.}}
+\sketchheading{square}{Intersection theory on the arithmetic square}
+With $\operatorname{Spec}\mathbb Z$ in the role of $B$, we
+would like to intersect analogues of the Frobenius graphs on
+\[
+ \operatorname{Spec}\mathbb Z\ \times_{\mathbb F_1}\
+ \operatorname{Spec}\mathbb Z .
+\]
+What does it mean to do intersection theory on this putative
+surface? The idea is to work on one factor with the data that
+projection from the square would give.
+
+Return to the graph of $F^n$ and the diagonal. Project
+$B\times B$ to the second factor. Above a point $y$ the two
+graphs pick out the points $F^ny$ and $y$ on the first factor.
+Choose a very ample line bundle $L$ on that factor. Evaluation
+at these two points gives, as $y$ varies, a map of bundles on
+the second factor,
+\[
+ H^0(B,L)\otimes\mathcal O_B\longrightarrow (F^n)^*L\oplus L .
+\]
+We can prescribe the two values of a section independently
+unless $F^ny=y$, when they must agree. Thus we can recover
+the intersection on $B\times B$ from the failure of surjectivity
+of a map on $B$.
+
+This observation suggests a \emph{synthetic} arithmetic
+intersection theory. We keep one copy of $\operatorname{Spec}\mathbb Z$
+and construct directly over it the data that pushforward from
+the square would give, without assuming the existence of the
+product over $\mathbb F_1$. The other factor enters through its
+spaces of sections and the graphs through the maps that evaluate
+these sections. We construct these bundles and maps in an
+arithmetic category built from lattices.
+
+In place of the degrees $q^i$ of powers of Frobenius we use
+positive real frequencies. When two frequencies have ratio
+$p^j$, we seek congruences at $p$ between the corresponding
+evaluations. These play the role of intersections above $p$.
+
+Can the congruences also account for the weight at $p^j$?
+At a good prime $p$
+let $C$ be the reduction of $E$. On $C\times C$ the graph
+of the $j$th power of Frobenius meets the diagonal in
+$\#C(\mathbb F_{p^j})$ points. Subtracting this intersection
+number from $p^j+1$ gives the trace. We imitate both
+intersection calculations with one family of evaluation maps.
+
+\paragraph{A global height and local intersections.}
+Congruences at many primes now constrain the same space of
+sections. We measure the cost of imposing vanishing along
+several graphs by an arithmetic degree. The local intersections
+give a lower bound for the saving when we impose the conditions
+together. The global difficulty is to recover the symmetry
+between the two factors from data on just one of them.
+This symmetry gives a height inequality bounding the cost
+from below, hence the total saving from above.
+
+How can a one-sided bound detect errors of either sign?
+We vary the orders of vanishing to reverse the sign of the
+trace term while keeping the other main term fixed. Bounding
+the common term separately gives a two-sided estimate.
+
+\paragraph{The cancellation needed for the Riemann hypothesis.}
+Consider first $E$ itself. By the functional equation it suffices
+to exclude zeros with $\Re s>1$. Write $a_{p,j}=p^{j/2}b(p^j)$,
+so that $a_{p,j}=1+p^j-\#E(\mathbb F_{p^j})$ at a good prime
+and $a_{p,j}=a_p^j$ otherwise. The $p^j$ term of
+$-L'/L(E,1+z)$ is then $(\log p)a_{p,j}p^{-j}e^{-zj\log p}$.
+Hasse's bound gives absolute convergence for $\Re z>1/2$.
+How much cancellation among the traces would suffice for
+holomorphy in $\Re z>0$?
+
+Fix a sufficiently small $h>0$ and write $x_+=\max(x,0)$.
+We shall prove, uniformly for $d\ge0$,
+\readermath{intro-test}{1.2}{%
+ S_h(d):=\sum_p\sum_{j\ge1}\frac{\log p}{p^j}\,a_{p,j}\,
+                (h-|d-j\log p|)_+=O_{E,h}(1).
+}
+The triangular weight selects the prime powers with $|j\log p-d|<h$.
+For $j=1$, replacing $a_{p,1}$ in \eqref{eq:1.2} by Hasse's bound
+$2\sqrt p$ gives a sum of order $e^{d/2}$ by the prime number theorem.
+
+The bound \eqref{eq:1.2} makes the Laplace transform of $S_h$
+holomorphic for $\Re z>0$. By \eqref{eq:1.3}, a zero $\rho$
+with $\Re\rho>1$ would give the transform a pole at $z=\rho-1$.
+
+\par\Needspace{14\baselineskip}
+\sketchheading{surface}{Counting the points of an elliptic surface}
+To understand the saving from $e^{d/2}$ to $O(1)$ in \eqref{eq:1.2},
+let us examine the analogous sum over a function field.
+
+Let $\pi\colon S\to B$ be a relatively minimal elliptic surface
+over $\mathbb F_q$ with zero section $O$. Take $S$ smooth and
+projective and $B$ a smooth projective geometrically connected curve.
+Write $L(s)$ for the $L$-function of the generic fiber over
+$\mathbb F_q(B)$. The closed points $v$ of $B$ play the role of
+primes. For $\Re s>3/2$, grouping prime powers by their norm $Q=q^n$ gives
+\[
+ -\frac{L'}{L}(s)=\sum_{n\ge1} c_n q^{n(1-s)},\qquad
+ \frac{c_n}{\log q}=\frac1Q\sum_{r\mid n}\ \sum_{\deg v=r} r\,a_{v,n/r}.
+\]
+Here $a_{v,j}$ is the trace of the $j$th power of geometric
+Frobenius on $H^1$ of the fiber at $v$. We use geometric
+$\ell$-adic cohomology with $\ell\nmid q$. A place $v$ of degree
+$r\mid n$ gives $r$ points $y$ of $B(\mathbb F_Q)$. This accounts
+for the factor $r\log q$ from logarithmic differentiation.
+At each such $y$ with smooth fiber we have
+$a_{v,n/r}=Q+1-\#S_y(\mathbb F_Q)$. Bounding the traces separately
+gives $c_n=O_S(\sqrt Q)$. What cancels when we add them?
+
+Count the points of $S$ fiber by fiber. Each fiber contributes
+$1$ from $H^0$. In $H^2$ the component meeting $O$ contributes $Q$.
+Let $b_n$ count the other geometric fiber components fixed by
+the $n$th power of Frobenius. Each contributes a further $Q$. Since the trace on $H^1$ enters with a minus sign, we get
+\[
+ \#S(\mathbb F_Q)=(Q+1)\#B(\mathbb F_Q)+Qb_n-Q\,\frac{c_n}{\log q}.
+\]
+For this comparison of the Euler factors see Ulmer
+[\hyperlink{ref:Ulmer}{Ulmer}, Lecture~3, \S6].
+
+Now apply the trace formula to the whole surface
+[\hyperlink{ref:MilLec}{MilLec}, Theorem~25.1 and Lemma~25.6].
+Write $t_n$ for
+the trace of the $n$th power of geometric Frobenius $\operatorname{Fr}$
+on $H^1(B)$ and $e_n$ for its trace on $H^1(S)/\pi^*H^1(B)$.
+Since $O^*\pi^*=1$, the trace on $H^1(S)$ is $t_n+e_n$.
+By hard Lefschetz the trace on $H^3(S)$ is $Q(t_n+e_n)$. Thus
+\[
+ \begin{aligned}
+ (Q+1)\#B(\mathbb F_Q)&=1+Q^2-(1+Q)t_n+2Q,\\
+       \#S(\mathbb F_Q)&=1+Q^2-(1+Q)t_n-(1+Q)e_n
+                  +\operatorname{Tr}(\operatorname{Fr}^n\mid H^2(S)).
+ \end{aligned}
+\]
+The terms of weights $0$ and $4$ cancel, as do the terms of
+weights $1$ and $3$ coming from the base. Dividing by $Q$ and
+collecting the remaining odd weights on the left gives
+\[
+ \underbrace{(1+Q^{-1})e_n}_{R_n}-\frac{c_n}{\log q}
+   =\frac{\operatorname{Tr}(\operatorname{Fr}^n\mid H^2(S))}{Q}-(2+b_n)
+   =\sum_i u_i^n.
+\]
+On the right we have removed from $H^2(S)$ the classes of a fiber,
+the zero section and the extra fiber components. The first two
+each contribute $1$ after normalization, and Frobenius permutes
+the others. The $u_i$ are the remaining eigenvalues divided by $q$.
+By purity [\hyperlink{ref:DelI}{DelI}, \S1, (1.6)] each $|u_i|=1$.
+
+\paragraph{The central zero and the critical line.}
+A factor $1-uq^{1-s}$ in the numerator of $L(s)$ contributes
+$-u^n$ to $c_n/\log q$, and one in the denominator contributes
+$+u^n$. The powers in $R_n$ have bases of absolute value $\sqrt q$
+or $1/\sqrt q$ and account for the poles. Averaging
+$R_n-c_n/\log q$ over $n$ singles out the terms with $u_i=1$.
+Their number is the order of vanishing at $s=1$.
+
+For the Riemann hypothesis we keep the whole sum. A zero $\rho$
+with $\Re\rho>1$ would give a term with $u_i=q^{\rho-1}$ of
+absolute value greater than one. We can express the argument
+in a form that carries over to $\mathbb Q$. Suppose that
+$H^1(S)=\pi^*H^1(B)$. Then $R_n=0$, and we have proved
+$c_n=O_S(1)$ in place of $O_S(\sqrt Q)$. The series for $-L'/L$
+therefore converges locally uniformly on $\Re s>1$, excluding
+every zero there.
+
+\sketchheading{1}{The square of the base curve}
+For $E/\mathbb Q$ there are no pole terms, since $L(E,s)$
+is entire. To pass from the sum over $\mathbb F_Q$ to the one
+in \eqref{eq:1.2}, let us vary the two graphs on
+$B\times_{\mathbb F_q}B$. We used the diagonal and the graph
+of $F^n$ to select the fibers contributing to $c_n$. What
+changes if we apply the same power of Frobenius to the first
+coordinate of both graphs?
+
+\begin{example}[The contribution of a place]
+Write $\Phi_i$ for the graph $(F^i y,y)$, $i\ge0$. We call
+its degree $q^i$ over the first factor its \emph{frequency}.
+For $n>0$ the intersection of $\Phi_i$ and $\Phi_{i+n}$ is
+the pullback by $F^i$ of the fixed points of $F^n$. These are
+simple since $dF^n=0$, so the intersection has length $q^i$ at each of its
+geometric points. A place $v$ of degree $r$ contributes $r q^i$
+if $r\mid n$, and zero otherwise.
+
+For $n=rj$ put $Q_v=q^r$. The ratio of the frequencies is
+$Q_v^j$. Dividing the multiplicity by the larger frequency and
+inserting the trace on the fiber gives
+\[
+ (\log q)\,\frac{(\Phi_i\cdot\Phi_{i+n})_v}{q^{i+n}}\,a_{v,j}
+  =\underbrace{\frac{\log Q_v}{Q_v^{j/2}}}_{\text{normalized intersection}}\ \cdot\,
+   \underbrace{\frac{a_{v,j}}{Q_v^{j/2}}}_{\text{normalized fiber trace}} .
+\]
+This is the $v^j$ term of $-L'/L$ evaluated individually
+at $s=1$. It is independent of $i$.
+\end{example}
+
+Summing over all $v$ of degree dividing $n$ gives $c_n$
+for every pair $(\Phi_i,\Phi_{i+n})$. Thus for $M$ consecutive
+graphs we obtain
+\[
+ \sum_{0\le i<k<M} c_{k-i}=\sum_{n=1}^{M-1}(M-n)c_n .
+\]
+The triangular weight counts the pairs on the highlighted
+diagonal in Figure~\ref{wI:overlap}. Each pair contributes the
+same $c_n$.
+
+\paragraph{From degrees to log frequencies.}
+Over $\mathbb Q$ the corresponding coefficient in \eqref{eq:1.2}
+at a good prime is
+\[
+ \frac{\log p}{p^j}\big(1+p^j-\#E(\mathbb F_{p^j})\big)
+      =(\log p)p^{-j/2}b(p^j).
+\]
+Many places of $B$ can have the same norm. Over $\mathbb Q$
+the norm $p^j$ determines both $p$ and $j$. We therefore group
+together prime powers whose logarithms lie in a short interval. To retain
+the rule that a ratio of frequencies selects a prime power,
+we allow all positive real \emph{frequencies} $e^t$. The analogue
+of $q^{i+n}/q^i=Q_v^j$ is then $e^{t'}/e^t=p^j$, or
+$t'-t=j\log p$.
+
+\par\Needspace{5\baselineskip}
+Riemann \cite{Rie} related the count of prime powers to the zeros
+of the zeta function. In the explicit formula of Weil \cite{WeilEF}
+one can vary the test function. We vary the separation of two
+short intervals of log frequencies. In the right panel of
+Figure~\ref{wI:overlap} the length of the horizontal projection
+replaces the number of pairs on a diagonal.
+
+Take $h$ as in \eqref{eq:1.2}, with $2h<\log2$, and put
+$I=(0,h)$ and $J=(d,d+h)$. The pairs in $I\times J$ with
+$t'-t=j\log p$ have first coordinates in $I\cap(J-j\log p)$.
+Thus the triangular weight in $S_h(d)$ is the length
+\[
+ \bigl|I\cap(J-j\log p)\bigr|=(h-|d-j\log p|)_+.
+\]
+The uniform bound on $S_h(d)$ in \eqref{eq:1.2} plays the role
+of $c_n=O_S(1)$. It suffices to prove it for one fixed $h$.
+Only the terms with $j=1$ require cancellation. For $j\ge2$
+the sum is bounded even in absolute value, by the prime number
+theorem for squares and absolute convergence for higher powers.
+
+For a related use of varying the separation, with a finite
+Galois group and an exponentially weighted autocorrelation, see
+[\hyperlink{ref:LiuFC}{LiuFC}, \S\S2--4].
+
+
+
+\paragraph{From the bound to the critical line.}
+Over the function field, boundedness of the $c_n$ gave convergence
+of a power series in $q^{1-s}$. Here the separation $d$ varies
+continuously. By \eqref{eq:1.2} the Laplace transform of $S_h$
+is holomorphic on $\Re z>0$. On $\Re z>1/2$ absolute convergence
+allows us to integrate term by term, giving
+\readermath{intro-transform}{1.3}{%
+ \int_0^\infty S_h(x)e^{-zx}\,dx
+ =-\left(\frac{2\sinh(hz/2)}{z}\right)^2\frac{L'}{L}(E,1+z).
+}
+Indeed, setting $u=x-j\log p$ gives the full triangle
+$(h-|u|)_+$ since $j\log p>h$. Its transform is the squared
+factor in \eqref{eq:1.3}, and translation supplies $p^{-jz}$.
+The zeros of $\sinh(hz/2)$ are purely imaginary. Thus no pole
+of the logarithmic derivative in $\Re z>0$ can be cancelled.
+Since $\Gamma(1+z)$ is regular and nonvanishing there, the
+completion has no zero to the right of the critical line,
+hence none to the left by the functional equation. It remains
+to prove \eqref{eq:1.2}.
+
+\sketchheading{2}{The square of an elliptic curve}
+On $B\times B$ the intersections selected the places, and we
+supplied the traces as weights. To see how the trace itself
+can arise as an intersection number, fix a good prime $p$
+and consider the square of the elliptic curve
+$C=E_{\mathbb F_p}$. We follow Weil's proof for curves
+[\hyperlink{ref:WeilC}{WeilC}, II, \S IV, Theorem~13 and
+Corollaries~2--3].
+
+Let $F$ now be the $p$-power Frobenius of $C$ and $\Gamma_i$
+the graph $(F^i y,y)$. For $j>0$ the diagonal $\Gamma_0$ meets $\Gamma_j$
+in $\#C(\mathbb F_{p^j})$ points. To isolate the error in this
+count we project away from the two fiber classes
+$V=\{O\}\times C$ and $H=C\times\{O\}$.
+For an effective sum of graphs put
+\[
+ D=\sum_i n_i\Gamma_i,\qquad
+ \mu=D\cdot H=\sum_i n_i,\qquad
+ \nu=D\cdot V=\sum_i n_i p^i .
+\]
+The class $D^\circ=D-\mu V-\nu H$ is orthogonal to the fibers.
+By the Hodge index theorem the form $D\mapsto-(D^\circ)^2/2$
+is nonnegative. Its cross terms are the traces we want. Indeed,
+for $j>0$ the fixed point calculation gives
+\[
+ \begin{aligned}
+ -\Gamma_i^\circ\cdot\Gamma_{i+j}^\circ
+   &=p^i+p^{i+j}-p^i\#C(\mathbb F_{p^j})\\
+   &=p^i(\pi_p^j+\bar\pi_p^j).
+ \end{aligned}
+\]
+Subtracting the fiber contributions removes the traces on $H^0$
+and $H^2$ of the individual elliptic curve, leaving its $H^1$
+trace. It was the sum of these fiber traces that we recovered
+from $H^2$ of the elliptic surface over $\mathbb F_q$.
+Dividing by $p^{i+j}$ gives
+$p^{-j/2}b(p^j)$, with the sign in \eqref{eq:1.2}.
+For the trace formula see also \cite{MilEC}.
+
+Since $\Gamma_i^2=0$, summing the pairings gives
+\[
+  -\tfrac12(D^\circ)^2=\mu\nu-\tfrac12D^2
+          =\left|\sum_i n_i\pi_p^i\right|^2 .
+\]
+This is the canonical height of $\sum_i n_i F^i(\eta)$ on the
+constant curve over $\mathbb F_p(C)$, where $\eta$ is the
+generic point of $C$. In the degree normalization for $[O]$
+the height is $\deg(\sum_i n_i F^i)$. The degree form has
+the indicated polarization since
+$\deg(F^i-F^k)=\Gamma_i\cdot\Gamma_k$ for $i\ne k$.
+
+To treat many primes at once we need another description of
+this height. We can recover it and the intersection numbers
+by projecting to one factor.
+
+\begin{example}[Projection to one factor]
+Write $f=\operatorname{pr}_2\colon C^2\to C$.
+Choose a line bundle $L$ of degree $w>\mu$ on the first factor
+and put $\mathcal L=\operatorname{pr}_1^*L$. The bundle
+\[
+ \mathcal K_w(D)=f_*\big(\mathcal L(-D)\big)
+       \ \subseteq\ H^0(C,L)\otimes\mathcal O_C
+\]
+has rank $w-\mu$. Its fiber at a geometric point $y$ is
+$H^0(C,L(-\sum_i n_i[F^i y]))$. At a coincidence the
+multiplicities add, as in
+Figure~\ref{wI:projection-fig}.
+
+
+
+The projection $f$ is not affine. Its fibers are complete curves,
+and $f_*\mathcal O_{C^2}=\mathcal O_C$. The divisor $D$ is
+finite flat of degree $\mu$ over $C$, since it is proper over
+$C$ with every fiber of length $\mu$. Thus the algebra
+$f_*\mathcal O_D$ determines $D$ over $C$.
+
+Take $D=\Gamma_i+\Gamma_k$ with $i\ne k$. Identifying the
+scheme-theoretic intersection $Z$ with its image on the base,
+we have
+\[
+      f_*\mathcal O_D=\mathcal O_C\times_{\mathcal O_Z}\mathcal O_C .
+\]
+Two functions on the graphs glue precisely when they agree
+along $Z$. Put $L_i=(F^i)^*L$. The same gluing condition for
+sections of $\mathcal L$ gives an exact sequence on $C$
+\[
+ 0\longrightarrow\mathcal K_w(D)
+ \longrightarrow H^0(C,L)\otimes\mathcal O_C
+ \longrightarrow L_i\oplus L_k
+ \longrightarrow L_i|_Z\longrightarrow 0 .
+\]
+The map to $L_i|_Z$ takes the difference of the two restrictions
+to $Z$. Every pair agreeing on $Z$ lifts locally on the base,
+since $w>2$ gives vanishing of $H^1$ on the fibers after
+subtracting $D$. The cokernel of joint evaluation on the two
+graphs therefore has length $\Gamma_i\cdot\Gamma_k$ over
+$\overline{\mathbb F}_p$.
+
+For general $D$, suppose we have imposed vanishing along $D'$ and add
+one copy of $\Gamma_i$, with $D'+\Gamma_i\le D$. Restriction to
+$\Gamma_i$ gives
+\[
+ 0\longrightarrow\mathcal K_w(D'+\Gamma_i)
+ \longrightarrow\mathcal K_w(D')
+ \longrightarrow (F^i)^*L\otimes\mathcal O(-D')|_{\Gamma_i}
+ \longrightarrow 0 .
+\]
+Here we identify $\Gamma_i$ with the base. Exactness on the
+right follows from vanishing of $H^1$ on the fibers, whose
+remaining degree is positive. The quotient has degree
+$wp^i-D'\cdot\Gamma_i$. Each distinct earlier graph
+lowers this degree by its intersection length with $\Gamma_i$.
+Earlier copies of $\Gamma_i$ contribute zero since $\Gamma_i^2=0$.
+Starting with $\mathcal K_w(0)$ of degree zero, we obtain
+\[
+ \underbrace{(w-\mu)\nu}_{\text{height bound}}
+ \ \le\ -\deg\mathcal K_w(D)
+ \ =\ \underbrace{w\nu-\tfrac12D^2}_{\text{successive restrictions}} .
+\]
+Thus the excess of $-\deg\mathcal K_w(D)$ over $(w-\mu)\nu$
+is the height $-(D^\circ)^2/2$.
+\end{example}
+
+\sketchheading{5}{The arithmetic restriction maps}
+We began by evaluating on two graphs separately. In
+Example~\ref{wI:projection} we saw how to compare this with
+restriction to their union. For any sum $D$ of graphs in that
+example, pushing forward $\mathcal L\to\mathcal L|_D$ along $f$
+gives the first map below. Over $\mathbb Q$ we construct the
+second map in its place.
+\[
+ \begin{aligned}
+ f_*\mathcal L=H^0(C,L)\otimes\mathcal O_C &\longrightarrow
+    f_*(\mathcal L|_D),\\
+ T(w) &\longrightarrow S_{I,c}(w).
+ \end{aligned}
+\]
+The first map has kernel $\mathcal K_w(D)$. To compute its
+degree we need only the map of bundles, even though the target
+also carries an action of $f_*\mathcal O_D$. We call the second
+map a \emph{restriction} by analogy.
+
+In both lines the source has rank $w$ and degree zero.
+The first target has rank $\sum_i n_i$, the number of graphs
+counted with multiplicity. In the second line we prescribe
+vanishing of \emph{thickness} $c>0$ over a short open interval $I$
+of log frequencies. The target has rank $c|I|$. Thus a band
+of frequencies with a prescribed thickness plays the role of
+a sum of graphs. An isolated frequency has measure zero.
+
+We work in a \emph{coherent arithmetic category}
+(Definition~\ref{1h:coherent}). In particular it is a $\mathbb Q$-linear
+abelian category with a symmetric tensor product and an exact
+generic fiber functor. Rank and degree are real valued and
+additive in exact sequences. Bundles are the torsion-free objects.
+Chapter~\ref{ch:5} constructs such categories from diagrams of
+lattices. Theorem~\ref{st:6.1} constructs the maps simultaneously
+for all widths and short bands. Restriction to a smaller band
+or a smaller thickness commutes with evaluation on $T(w)$.
+We normalize ranks and degrees by the common multiplier of the
+family (Definition~\ref{1i:restriction}).
+
+What takes the place of $Z$? Take two disjoint bands with
+the sum of the target ranks at most $w$. The joint evaluation
+is generically surjective. At $p$, if the bands differ by
+$j\log p$, the two restrictions may impose common conditions.
+As for the two graphs, we measure the overlap by the length
+of a local cokernel (Example~\ref{wI:row}). This gives a lower
+bound on the loss in degree of the joint image. For ordinary
+lattices with the induced metric the loss is the logarithm
+of the index \cite{Arakelov,GilSou}, [\hyperlink{ref:BC}{BC},
+p.~440], so a cokernel of length $k$ at $p$ contributes
+$k\log p$.
+
+The ratio of frequencies detects the prime power. How do we
+make the intersection depend on $E$? On the elliptic square
+$\Gamma_i$ entered the height through
+$\pi_p^i=p^{i/2}(\pi_p/\sqrt p)^i$. The frequency $p^i$ gives
+$|\pi_p^i|^2$. To recover the trace we need an
+analogue of the \emph{phase} $(\pi_p/\sqrt p)^i$.
+
+\begin{definition}[Log frequency and phase]
+We index the restrictions by a real number $t$, the \emph{logarithm of
+a frequency}, and a \emph{phase} $\gamma$ in a compact group $G$ of unit
+quaternions. In the non-CM case $G=\mathrm{SU}(2)$. In the CM case
+$G$ is the normalizer of the complex unit circle in $\mathrm{SU}(2)$.
+On $\mathbb R\times G$ we use the measure $d\kappa=dt\,d\gamma$, with Haar probability
+measure on the second factor.
+\end{definition}
+
+To see how the phase enters, consider the filtrations by
+order of vanishing at torsion points of $E$ used in constructing
+the restrictions. At a good prime $p$ outside a fixed finite
+set, the matching points for the lower and higher frequencies
+reduce to a pair $(x,y)$ on the graph $x=F^j y$
+(Proposition~\ref{st:9.11}). We show in Theorem~\ref{st:9.1}
+that this relation on the special fiber pairs the parameters
+\readermath{intro-phase}{1.4}{%
+ (t,\gamma)\quad\text{and}\quad
+ (t+j\log p,\gamma h_p^j),\qquad
+                    2\Re(h_p^j)=b(p^j).
+}
+The quaternion $h_p$ may vary with the evaluation at $p$, but its
+trace is fixed. It is essential that the rotation for $p^j$ be the
+$j$th power of the rotation for $p$ at the \emph{same} evaluation.
+Indeed, the trace of the product of two conjugate elements may
+differ from the trace of the square of either one.
+
+\begin{definition}[A profile and its three degrees]
+A \emph{profile} is a bounded nonnegative lower semicontinuous function
+$P$ of compact support on $\mathbb R\times G$, specifying the
+thickness of each restriction. Its \emph{mass}, \emph{comass} and \emph{mixed degree}
+are respectively
+\[
+ \mu=\int P\,d\kappa,\qquad
+ \nu=\int e^tP\,d\kappa,\qquad
+ q(P)=\int e^{t/2}\gamma P\,d\kappa .
+\]
+Interchanging the two variables of the arithmetic square replaces
+$P$ by the \emph{reversed profile} $\check P$, given by
+$\check P(-t,\gamma^{-1})=e^tP(t,\gamma)$. Thus reversal exchanges
+the mass and comass and conjugates the quaternionic mixed degree.
+\end{definition}
+
+The three integrals correspond to $\sum n_i$, $\sum n_i p^i$
+and $\sum n_i\pi_p^i$ on the elliptic square.
+For $P$ we impose the indicated orders of vanishing on $T(w)$
+and denote the common kernel by $K_w(P)$. More precisely, for a
+step profile we impose the conditions separately on each band
+and phase set. For general $P$ we take the limit in rank distance
+of the generic kernels for increasing dyadic approximations from
+below (Definition~\ref{1l:kernel}).
+
+\paragraph{The global degree bound.}
+We bound the cost from below by counting the same sections in
+two ways, one for each projection.
+
+For $w>\mu$ the kernel $K_w(P)$ has normalized rank $w-\mu$.
+Its \emph{degree} is the supremum of the degrees of subobjects of
+$T(w)$ with this generic fiber. It is $-\infty$ if there are
+none and is finite for our tests. We call $-d(K_w(P))$ the
+\emph{cost} of the restrictions. Subtracting the rank times the
+comass gave the height in Example~\ref{wI:projection}. On
+the arithmetic square we call the difference the \emph{energy}.
+Our analogue of the Hodge index inequality is
+\readermath{intro-energy}{1.5}{%
+ E(P,w-\mu):=-d(K_w(P))-(w-\mu)\nu\ \ge\ 0 .
+}
+How can we interchange the factors when we started with
+data on just one of them? On the elliptic square the two
+projections give, for line bundles $L,M$ of degrees $w>\mu,v>\nu$,
+\[
+ H^0(C,M\otimes\mathcal K_w(D))
+ \simeq H^0(C^2,(L\boxtimes M)(-D))
+ \simeq H^0(C,L\otimes\mathcal K_v(D^{\rm t})),
+\]
+where $D^{\rm t}$ is the transpose of $D$ and the last kernel
+is formed using $M$ in place of $L$.
+
+Here we need a way to take sections with coefficients in
+$K_w(P)$. In Figure~\ref{wI:projection-fig} the subspace of
+permitted coefficients varies with the point of the base.
+In the arithmetic construction it varies by translation of
+the profile. Inside $T(v)\otimes T(w)$ we take the largest
+generic subobject whose evaluations in the first factor have
+coefficients in the corresponding translates of $K_w(P)$.
+More precisely, for a test of mass $m$ the rank of the
+image modulo the translated kernel must be $o(m)$, uniformly
+in the translate as the support radius and the thickness tend
+to zero (Definitions~\ref{1m:focus} and~\ref{1m:sections}).
+
+Theorem~\ref{st:10.2} gives two descriptions of this subobject
+under interchange of the factors \eqref{eq:10.13}. It also
+computes the normalized rank of the sections with coefficients
+in $K$ as
+\[
+ H(K,v)=\max_{X\subseteq K}\bigl(d(X)+v|X|\bigr),
+\]
+where $|X|$ denotes rank. Thus for $w>\mu$ and $v>\nu$,
+\[
+                  H(K_w(P),v)=H(K_v(\check P),w).
+\]
+Fix $v>\nu$. By vanishing of sections the right hand side is zero
+at $w=\mu$, the comass of the reversed profile. As we increase the
+width we maximize over subobjects of a fixed kernel. Each subobject
+of finite degree contributes an affine function whose slope is its
+rank, hence at most $v-\nu$, the rank of $K_v(\check P)$. Thus
+\[
+                 (w-\mu)(v-\nu)-H(K_w(P),v)\ge0.
+\]
+As $v$ tends to infinity the left hand side tends to the energy
+in \eqref{eq:1.5}. The symmetry and the limit are proved in
+\eqref{eq:10.44} and \eqref{eq:10.45}, respectively.
+
+\paragraph{The local contributions.}
+For the upper bound on cost we compare the restrictions to
+individual bands with their joint restriction. Write $P$ as
+a sum of profiles $P_I$ on finitely many disjoint short open
+bands $I$, ignoring endpoints. Assume each $P_I$ has finite
+cost at all sufficiently large widths. Such profiles are called
+\emph{regular} (Definition~\ref{1l:kernel}).
+
+Return to the line $t'-t=j\log p$ in
+Figure~\ref{wI:overlap}. By \eqref{eq:1.4} an intersection
+along this line also relates the two phases. Multiplying the
+two thicknesses and summing over these intersections gives
+the analogue of $D^2/2$ in Example~\ref{wI:projection},
+\[
+ \mathcal R(P)=\sum_{p,j}(\log p)
+ \int e^tP(t,\gamma)\,\mathbb E_p P(t+j\log p,\gamma h_p^j)\,d\kappa .
+\]
+Here we sum over the cofinite set of good primes above and all
+positive exponents, and $\mathbb E_p$ averages over evaluations.
+The factor $e^t$ is the smaller frequency,
+corresponding to the local intersection multiplicity $q^i$
+in Example~\ref{wI:place}.
+
+Taking $c$ larger than the supremum of the thickness on $I$, we
+impose the conditions of $P_I$ by passing to a quotient of
+$S_{I,c}(w)$. Its degree is
+$w\nu(P_I)+\xi(P_I)$, where by \eqref{eq:9.33}
+\[
+ \xi(P_I)=\lim_{u\to\infty}\big(-d(K_u(P_I))-u\nu(P_I)\big).
+\]
+It is important to compare all the bands at once. A condition
+shared by three restrictions could be counted three times
+in a sum over pairs. The length estimate \eqref{eq:9.43} for
+the joint image justifies the full sum. Proposition~\ref{st:9.21},
+applied with no prior conditions, gives a loss in degree of at
+least $\mathcal R(P)$. Since $T(w)$ has degree zero, the degree
+of the image is $-d(K_w(P))$. Combining the two bounds gives
+\[
+ \underbrace{(w-\mu)\nu}_{\text{global bound}}
+ \ \le\ -d(K_w(P))
+ \ \le\ \underbrace{w\nu+\sum_I\xi(P_I)-\mathcal R(P)}_
+                    {\text{local bound}} .
+\]
+On the elliptic square successive restrictions gave an equality
+on the right. Here the local calculation gives only a lower
+bound for the loss in degree. This suffices, since the terms
+linear in $w$ cancel and we obtain
+\readermath{intro-saving}{1.6}{%
+                  \mathcal R(P)-\mu\nu\ \le\ \sum_I \xi(P_I).
+}
+For the corresponding bound in the presence of prior
+conditions see Lemma~\ref{st:11.2}.
+
+\sketchheading{3}{Recovering the sign of the trace}
+
+On $B\times B$ we weighted each intersection by the trace on
+the fiber. How do we recover this weight from the arithmetic
+intersections? The local saving in \eqref{eq:1.6} has a fixed sign, whereas the
+trace in \eqref{eq:1.2} can have either sign. We shall vary the
+thickness in such a way that the scalar term stays fixed and
+the term involving the trace changes sign.
+
+Let $I,J$ be disjoint short open intervals, in that order. Take
+\[
+ e^{t/2}P_\pm(t,\gamma)
+     =1_I(t)(2+u(\gamma))+1_J(t)(2\pm v(\gamma)),
+\]
+where $u,v$ are real polynomial functions of Haar mean zero and
+absolute value at most one, so that either sign gives positive
+thickness on both intervals. For fixed polynomial degree the
+right hand side of \eqref{eq:1.6} is bounded uniformly in the
+positions of the intervals. Since we cannot assume finite cost
+for restriction to an arbitrary measurable set, we first construct
+nonzero profiles of finite cost with arbitrarily small support.
+Sorting by maxima and minima and averaging translates then give
+the bound for the positive polynomial tests (Lemma~\ref{st:11.3}).
+
+On the left hand side the terms linear in $u,v$ vanish by Haar
+invariance and the mean zero condition. The constant
+terms together with $-\mu\nu$ give a scalar prime sum with its pole
+terms subtracted. By the explicit formula for $\zeta$ and
+Lemma~\ref{B:dedekind} this sum is bounded independently of the
+separation (see \eqref{eq:11.8} in Lemma~\ref{st:11.4}).
+
+Since neither interval meets its translate by $j\log p$, only
+translations from the first to the second contribute. On the
+overlap the smaller frequency and the two thickness factors give
+$e^t e^{-t/2}e^{-(t+j\log p)/2}=p^{-j/2}$. Thus the remaining term
+is the correlation of $u$ on $I$ with $v$ on $J$, taken with sign
+$+$ or $-$. Writing $A$ for the scalar contribution and $B$ for
+this weighted correlation, we obtain $A+B\le C$ and $A-B\le C$.
+Hence $|B|\le C-A$, uniformly in the separation by the scalar bound.
+
+We apply the estimate to each of the four real coordinates of
+$\gamma$, taking $u=v$ equal to that coordinate. Summing the
+correlations amounts to taking the inner product
+\[
+          \langle\gamma,\gamma h_p^j\rangle=\Re(h_p^j).
+\]
+Twice this inner product is $b(p^j)$ at every evaluation, and
+integration over log frequency gives the length of the overlap.
+Restoring finitely many Euler factors costs a bounded amount.
+This proves \eqref{eq:1.2} for disjoint intervals, which suffices
+since bounded separations involve only finitely many prime powers.
+
+For symmetric powers the same calculation uses the real and
+imaginary parts of matrix entries of the corresponding unitary
+representation in place of the four coordinates. Since Haar
+averaging projects onto the invariants, subtracting the means of
+the entries removes the invariant summand. This summand occurs
+precisely when $E$ has CM and $4\mid m$, in which case it gives
+one copy of the trivial representation. Thus the Laplace transform
+argument of \eqref{eq:1.3} gives the critical line for
+$\Lambda_m/\Lambda_0$ in this case and for $\Lambda_m$ in all
+other cases. The zeros of the omitted factor $\Lambda_0$ lie on
+the same line by Lemma~\ref{B:dedekind}. This proves the assertion
+for every symmetric power (Theorem~\ref{st:11.6}).
+

@@ -158,6 +158,24 @@ math-to-manim-astra run --brief-file brief.txt -q h --review-mode off
 
 ## Featured Films
 
+### Latest: Errors That Cancel (`math-to-manim-mythos` · Claude Opus 5.6, 12 acts, 7 min 50 s)
+
+[![Scenes from Errors That Cancel: a computed landscape whose pits stand on one line, a grid that closes into a torus, errors between the two Hasse walls, 6056 angles piled into the Sato-Tate hill, a cliff beside a flat ribbon, two reliefs closing on the errors, and three canyons](docs/showcase/assets/errors-that-cancel.gif)](https://github.com/HarleyCoops/Math-To-Manim/releases/download/errors-that-cancel-film-2026-12-22/errors-that-cancel-720p.mp4)
+
+> **[Watch 720p](https://github.com/HarleyCoops/Math-To-Manim/releases/download/errors-that-cancel-film-2026-12-22/errors-that-cancel-720p.mp4)** · **[1080p30 master](https://github.com/HarleyCoops/Math-To-Manim/releases/download/errors-that-cancel-film-2026-12-22/errors-that-cancel-1080p30.mp4)** · **[Contact sheet](docs/showcase/assets/errors-that-cancel-contact-sheet.jpg)** · **[Manim source](examples/mythos/errors_that_cancel.py)** · **[Run record, status & credits](docs/showcase/errors-that-cancel/README.md)** · **[Production prompt](docs/showcase/errors-that-cancel/prompt.txt)** · **[The preprint](https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf)**
+>
+> Follows one idea of *The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers* (author line "OpenAI", 19 December 2026, [openai/math family 386](https://github.com/openai/math/blob/main/CONTENTS.md#family-386)). The zeros of an elliptic curve's $L$-function are pits in a landscape, and the preprint states that every pit stands on one straight line, $\Re s = 1$. Why a line?
+>
+> Count the solutions of the curve modulo each prime $p$. The count misses $p + 1$ by a small error, $`a_p = p + 1 - \#E(\mathbb{F}_p)`$. A pit off the line would mean that these errors refuse to cancel. The preprint states that they do cancel: slide a window along $\log p$, and the sum inside it stays bounded,
+>
+> ```math
+> S_h(d) = \sum_p \sum_{j \ge 1} \frac{\log p}{p^j}\, a_{p,j}\, (h - |d - j \log p|)_+ = O_{E,h}(1).
+> ```
+>
+> On the curve in the film, without cancellation the sum would reach 34.39 at $d = 10.5$. The real sum is 0.255. The trap is one bound used twice, with a plus sign and with a minus sign: $A + B \le C$ and $A - B \le C$ give $|B| \le C - A$.
+>
+> **Status:** a preprint; we know of no peer review. The repository says that Lean checks the elliptic curve case but not the higher symmetric powers. We did not run the Lean files or check the proof. This is not the classical Riemann hypothesis for $\zeta(s)$. The numbers were computed for this film ([script](papers/elliptic-riemann/anc/curve_numbers.py)); two curves illustrate the statement and cannot test it. Made by the Mythos chain, with corrections after a look at early frames; the run record lists the known defects, including dark gaps between acts. Not made or approved by OpenAI.
+
 ### The Sixth Expert · INTELLECT-4 on a Raspberry Pi 5 and an H200
 
 [![A field of expert replacements, the sixth-place contest and the crossing between two measured router inputs](docs/showcase/assets/the-sixth-expert.gif)](docs/showcase/assets/the-sixth-expert.mp4)

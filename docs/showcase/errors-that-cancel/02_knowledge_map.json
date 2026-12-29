@@ -1,0 +1,645 @@
+{
+  "target": "CORE CLAIM, RESTATED PRECISELY. For an elliptic curve E over Q, each good prime p gives one integer error a_p = p + 1 - #E(F_p), and a_p = 2 sqrt(p) cos(theta_p) makes that error an angle. The completed function Lambda(E, s) is a landscape over the complex plane whose pits are its zeros. All pits stand on the line Re s = 1 exactly when the errors cancel in this sense: for a small fixed h, the windowed sum S_h(d) = sum_p sum_{j>=1} (log p / p^j) a_{p,j} (h - |d - j log p|)_+ stays bounded for all d >= 0, instead of growing like e^(d/2), which is the size allowed by Hasse's bound taken term by term. The direction the film explains step by step is 'bounded sum => no zero to the right => (mirror) no zero to the left'. The converse is carried by the picture 'a zero off the line would force growth'. The paper STATES a proof that the sum is bounded: it imitates an intersection calculation on the square of a curve, keeps only one factor of the square that nobody has over Q, obtains a one-sided inequality, and applies it to two profiles that differ only in the sign of one term. From A + B <= C and A - B <= C it follows that |B| <= C - A. The same calculation is stated for every symmetric power m >= 1, with critical line Re s = (m+1)/2. WHAT THE VIEWER SHOULD BE ABLE TO SAY AFTERWARD: 'A pit off the line would be errors that refuse to cancel.' STATUS THAT BELONGS TO THE CLAIM: preprint, author line OpenAI, December 19, 2026, not refereed as far as we know; the repository says that Lean checks the case m = 1 and that the higher symmetric powers are not part of that formalization; we did not run the Lean files; the numbers for 37a1 and 11a3 were computed for this film and prove nothing.",
+  "nodes": [
+    {
+      "id": "line_is_cancellation",
+      "name": "A straight line of pits is a cancellation of errors",
+      "why_needed": "This is the target: the viewer must see the canyon and the flat sum as two pictures of one fact, stated by the paper for E and for every symmetric power.",
+      "depth": 0,
+      "assumed": false,
+      "visual_seed": "The last wide shot. Three long canyons run side by side into haze under a star field, and a thin gold line burns along the floor of each. The thread that trembled between the two reliefs is now visibly the same object as the canyon floor. The camera rises slowly, the pits become points of light on three straight lines, and one caption reads: 'A pit off the line would be errors that refuse to cancel.' The shot must not feel like a victory. The light is calm and the status plate follows."
+    },
+    {
+      "id": "statement_and_status",
+      "name": "What the paper states, and what is known about its status",
+      "why_needed": "The target is honest only in the form 'the paper states', so the viewer must know exactly who states what before the film ends.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "Theorem 1.1 is written large on the dark floor in ivory, with only the words 'real part 1' in gold. Theorem 1.2 follows beneath it after the first has been read. Then a plain stone plate stands at the mouth of the three canyons, lit from one side, with short lines: Preprint. Author line: OpenAI. December 19, 2026. openai/math, family 386. Not refereed, as far as we know. This film proves nothing. No stamps, no trophies, no rising music cue. Split the text into two successive plates so that each one is large and readable."
+    },
+    {
+      "id": "lean_two_facts",
+      "name": "The two Lean facts, always together",
+      "why_needed": "Specialists will look for overclaiming here, and the first fact alone would suggest more than the repository says.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "The three parallel canyons seen from above. A cool outline draws itself around the first canyon only, with the label 'm = 1: the repository says Lean checks this'. The other two canyons keep no outline, and the exact sentence appears: 'The third paper's extension to higher symmetric powers is not part of this formalization.' A small third line reads: 'We did not run the Lean files.' All of this is visible inside one act, with the first line replaced or reduced before the second arrives."
+    },
+    {
+      "id": "not_classical_zeta",
+      "name": "This is not the classical Riemann hypothesis for zeta(s)",
+      "why_needed": "The words 'Riemann hypothesis' reach this audience as a rumour, and one clear sentence prevents the wrong headline.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "One caption, said once, over the statement of Theorem 1.1: 'This is not the classical Riemann hypothesis for zeta(s).' No zeta landscape is drawn and no comparison is staged. The same act may carry the single permitted line on the central zero: 'The order of a possible zero at s = 1 is left open.'"
+    },
+    {
+      "id": "numbers_illustrate",
+      "name": "Numbers on a few curves illustrate and do not test",
+      "why_needed": "The film is full of real computed data, and without this rule the beauty of the data would act as false evidence.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "A small gray tag, 'computed for this film', that sits in the same corner whenever 37a1 or 11a3 data is on screen. At the end of the window act the two curves simply stop at d = 10.5 and the axis log p runs on into darkness beyond them. The empty continuation of the axis is the picture: a finite table says nothing about 'for ever'."
+    },
+    {
+      "id": "symmetric_tower",
+      "name": "The tower of symmetric powers",
+      "why_needed": "The claim is about a whole family: one angle theta_p produces a new set of errors, a new L-function and a new line for every m >= 1.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "A circle of light with rays. For m = 1 there are two rays, theta and -theta. For m = 2 there are three: 2 theta, 0, -2 theta. For m = 3 there are four: 3 theta, theta, -theta, -3 theta. The fan gains one ray at each step, like a hand opening. For 11a3 the prime p = 2 gives a beautiful exact case: a_2 = -2, so cos(theta_2) = -1/sqrt(2) and theta_2 = 135 degrees; the four rays of m = 3 then point to the corners of a square. Compute this in the file. Each fan drops onto the floor and becomes the mouth of a canyon, with the lines labelled Re s = 1, 3/2, 2. Pits stand at the supplied heights: m = 1: 6.363, 8.604, 10.036, 11.451; m = 2: 3.899, 4.735, 6.189, 7.312; m = 3: 2.320, 3.592, 4.623. Only the m = 1 surface comes from the supplied code; the walls for m = 2 and m = 3 carry the label 'walls schematic, pits computed'. Each canyon must visibly end at its computed range (t < 12, t < 8, t < 5) by fading into haze, so that the missing part does not look like an absence of zeros. If the canyons are spread apart for the camera, the spacing is not to scale and the labels carry the true values."
+    },
+    {
+      "id": "trap_to_line",
+      "name": "Reading the chain back: trapped sum, no pit on the right, straight canyon",
+      "why_needed": "The viewer has the links one by one and must feel them close into a single chain that starts at the plus-minus trap and ends at the first image of the film.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "The great pull-back. The trapped thread is recognised as the flat curve of the window act. It lies down, stretches, turns gold and becomes the floor line of the 37a1 canyon, and the walls rise out of the dark on both sides. A faint ghost pit tries to open on the right slope; its growing wave would need room that the thread no longer has, so the ghost closes, and by the mirror its partner on the left closes too. Three short captions, one after another: 'The sum stays bounded.' 'So no pit on the right.' 'By the mirror, none on the left.' Attribute the first one: 'The paper states: the sum stays bounded.' The camera then repeats the opening flight, and the same picture now has a meaning."
+    },
+    {
+      "id": "plus_minus_trap",
+      "name": "Plus and minus: one inequality, used twice, traps the errors from both sides",
+      "why_needed": "This is the heart of the film: it converts a bound that works in one direction only into control of a sum that could drift either way.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "THE BIG ZOOM. The formula e^{t/2} P_\\pm(t,\\gamma) = 1_I(t)(2+u(\\gamma)) + 1_J(t)(2\\pm v(\\gamma)) lies on the floor, read from straight above. Everything dims except the one mark \\pm, and the camera falls into it. The sign parts: plus rises, minus sinks, and each unfolds into a relief. Between them hangs B, a thin trembling thread, coral where it is positive and blue where it is negative. The upper relief writes A + B <= C and the thread can no longer rise. There is a pause in which it can still fall. Then the lower relief writes A - B <= C and it can no longer fall. This one-then-the-other order matters: the viewer must feel that one bound alone leaves an escape. Then a full silent beat, and |B| <= C - A. The logic can also be drawn on a plain vertical number line: a ceiling at C - A, a floor at -(C - A), and B between them. Caption: 'The same bound holds for both signs.' The implication itself is elementary and the film may show it completely; that the two inequalities hold is what the paper states."
+    },
+    {
+      "id": "signed_profile",
+      "name": "The two profiles P_+ and P_-",
+      "why_needed": "The trick works only because one can flip the sign of the error term while every other term stays the same.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "Two glowing slabs over a floor with axes t (log frequency) and phase: band I on the left and band J on the right. The height is computed from the formula: e^{-t/2}(2 + u) over I and e^{-t/2}(2 +- v) over J, with u and v equal to one coordinate of a unit quaternion, for example cos(phi), which has mean zero and absolute value at most one. Because 2 - 1 > 0 the relief never touches the floor, and this can be seen. When the sign flips, ONLY band J changes: its hills become valleys and its valleys become hills, while band I stands still. That detail is correct and also beautiful, so do not mirror band I. Label it 'schematic slice of the paper's profile', since the true phase space is a group of unit quaternions."
+    },
+    {
+      "id": "scalar_part_bounded",
+      "name": "The scalar part A is bounded separately",
+      "why_needed": "The trap has a finite width C - A only if A does not run away when the two bands move apart.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "Beside the trembling thread stands a solid gray column marked A. As the bands I and J glide apart, the column wavers slightly and keeps its size. Caption: 'The paper bounds A by a separate argument.' Do not call A easy or trivial: it is a prime sum with its main growth subtracted, and the paper uses the explicit formula and a separate lemma for it. A specialist will ask about this point, so the word 'separate' must be on screen. The film does not discuss that lemma."
+    },
+    {
+      "id": "b_is_the_error_sum",
+      "name": "B carries the errors: four coordinates add up to the window sum",
+      "why_needed": "The viewer must accept that the thread trapped by the two reliefs is the flat curve from the window act and not some new quantity.",
+      "depth": 4,
+      "assumed": false,
+      "visual_seed": "Four thin strands, one for each real coordinate of the phase, twist into a single cord. Precise version for the specialist: for one coordinate, B is the correlation of u on I with v on J; summing over the four coordinates gives the inner product <\\gamma, \\gamma h_p^j> = \\Re(h_p^j) = b(p^j)/2, and the overlap length is exactly the triangular weight (h - |d - j log p|)_+. So the four strands together are half of S_h(d), up to a bounded amount from finitely many primes. One caption is enough: 'Four such sums, added, give the window sum.' Never print B = S_h(d)."
+    },
+    {
+      "id": "one_sided_inequality",
+      "name": "One inequality in one direction: savings cannot exceed a bound",
+      "why_needed": "Plus and minus need something to act on: a single inequality that the paper states for every allowed profile.",
+      "depth": 5,
+      "assumed": false,
+      "visual_seed": "A cost gauge between two plates. The lower plate is the global bound: the cost of imposing all conditions is at least (w - \\mu)\\nu, formula (1.5), the paper's analogue of 'a square is never negative'. The upper plate is the local bound: the cost is at most w\\nu + \\sum_I \\xi(P_I) - \\mathcal R(P), because shared conditions save cost. The terms with w cancel on screen, coral stroke through both, and what remains is (1.6): \\mathcal R(P) - \\mu\\nu \\le \\sum_I \\xi(P_I). Plain words: 'Shared conditions save cost, and the saving has a ceiling.' Emphasise that this is a ceiling only; there is no floor yet. That missing floor is the cliffhanger for the plus-minus act. Attribute with 'the paper states'."
+    },
+    {
+      "id": "phase_match",
+      "name": "Matching conditions, turned by a phase",
+      "why_needed": "The meeting of two bands tells us which prime power is present, and only the phase brings in the error of the curve E at that prime.",
+      "depth": 6,
+      "assumed": false,
+      "visual_seed": "Two parallel glowing rails at log frequency t and t + j log p, with small olive arrows on them. A bridge of light snaps across when the distance is exactly j log p, and the arrow that crosses the bridge arrives rotated. The rotation is the olive angle from the half circle, recognisably the same arc: 2\\Re(h_p^j) = b(p^j) = 2\\cos(j\\theta_p) at a good prime. For j = 2 it turns twice by the same rotation. The formula (1.4) is written in two halves, (t,\\gamma) on the left rail and (t+j\\log p, \\gamma h_p^j) on the right one. Label 'schematic'."
+    },
+    {
+      "id": "log_frequency_bands",
+      "name": "Bands of log frequency replace graphs",
+      "why_needed": "Over Q there are no graphs of Frobenius to intersect, so the paper needs another family of objects that meet exactly at prime powers.",
+      "depth": 7,
+      "assumed": false,
+      "visual_seed": "The Frobenius graphs from the previous act lose their second dimension and settle onto one axis as short luminous bars I = (0, h) and J = (d, d + h). Bar J slides away. Whenever the separation comes within h of j log p for some prime power, the shifted bar overlaps I and the overlap lights up. The length of the lit piece is (h - |d - j log p|)_+, exactly the triangle weight of the window act. The viewer sees the window again, now produced by geometry. Compute the overlap from the formula."
+    },
+    {
+      "id": "one_factor_evaluation",
+      "name": "One factor is enough: read a crossing from a single copy",
+      "why_needed": "Nobody has the square 'Spec Z x Spec Z', so the argument must recover intersections from data on one copy.",
+      "depth": 8,
+      "assumed": false,
+      "visual_seed": "The glowing square from the finite-field act folds down onto one edge, like a stage set lowered to the floor. Above each point y of that edge hover two marks, y and F^n y: two places where a section is evaluated. Two sliders set the two values freely and independently. When the marks collide, F^n y = y, the sliders lock together and one freedom is lost. That lock is the crossing, seen from one factor only. Then the scene changes to Q: the square is drawn as a dashed, empty outline with the caption 'Over Q, nobody has this square', and only the lit edge remains. Second caption: 'The paper keeps one factor.' Plain words for the kernel: 'what is left after all conditions are imposed'; for its degree: 'the cost of the conditions'. One honest sentence may say that most of the paper's work lies in this construction."
+    },
+    {
+      "id": "index_positivity",
+      "name": "Geometry forbids a negative value",
+      "why_needed": "Counting by crossings becomes powerful only when some quantity cannot be negative, and this is the pattern that the paper imitates over Q.",
+      "depth": 9,
+      "assumed": false,
+      "visual_seed": "A smooth bowl standing on the floor, never dipping below it: the form -\\tfrac12(D^\\circ)^2 = \\left|\\sum_i n_i\\pi_p^i\\right|^2 \\ge 0. A computable version: for D = n_0 \\Gamma_0 + n_1 \\Gamma_1 the height over the (n_0, n_1) plane is n_0^2 + a_p n_0 n_1 + p n_1^2, and for p = 5 and a_5 = -2 this is n_0^2 - 2 n_0 n_1 + 5 n_1^2, a slightly tilted elliptic bowl. The error a_p is the tilt. If a_p were larger than 2 sqrt(p) in size, the bowl would break through the floor, and this is Hasse's bound seen as geometry. One slider moves a_p from -2 toward the edge and back again; label the moved bowl 'hypothetical'. This is known mathematics (Hasse, Weil, the Hodge index theorem), so it may be said without 'the paper states'."
+    },
+    {
+      "id": "counting_is_crossing",
+      "name": "Over a finite field, counting points is counting crossings",
+      "why_needed": "It turns the arithmetic question 'how many points?' into the geometric question 'where do two graphs meet?', which is the idea the paper carries to Q.",
+      "depth": 10,
+      "assumed": false,
+      "visual_seed": "A real, computed picture for 37a1 at p = 5: a 32 by 32 floor of dim points, one row and one column for each of the 32 points of E over F_25 (25 + 1 - a_{5,2} with a_{5,2} = a_5^2 - 2*5 = -6). The diagonal \\Gamma_0 lights as a gold-free ivory line of 32 beads. The graph of Frobenius \\Gamma_1, the points (F y, y), lights as a second set of 32 beads. They coincide in exactly 8 places, and those 8 flare: the 8 points over F_5 that the viewer counted by hand in act 2. Then \\Gamma_0\\cdot\\Gamma_j = \\#C(\\mathbb F_{p^j}) is written term by term. If the 8 fixed points are listed first, the remaining beads sit in 12 swapped pairs beside the diagonal, which is a pretty and correct pattern. Any smooth glossy surface with crossing curves must be labelled 'schematic'. Keep gold for the critical line only."
+    },
+    {
+      "id": "frobenius_map",
+      "name": "Frobenius: the map that fixes exactly the points we count",
+      "why_needed": "The second graph in the crossing picture is the graph of this map, and its fixed points are the points over F_p.",
+      "depth": 11,
+      "assumed": false,
+      "visual_seed": "Thirty-two beads on a ring. One pulse and every bead jumps to the place given by raising its coordinates to the 5th power: 24 beads swap in 12 pairs and 8 do not move. The 8 still beads glow. Caption: 'One map moves the points. The points we count stay still.' No field theory is needed; the stillness is the lesson."
+    },
+    {
+      "id": "bounded_means_no_zero_right",
+      "name": "A bounded sum leaves no room for a zero on the right",
+      "why_needed": "This is the bridge that turns the target into a statement about sums: if S_h stays bounded, then no zero has real part greater than 1.",
+      "depth": 11,
+      "assumed": false,
+      "visual_seed": "The formula \\int_0^\\infty S_h(x)e^{-zx}dx = -\\left(\\frac{2\\sinh(hz/2)}{z}\\right)^2\\frac{L'}{L}(E,1+z) lies on the floor in two halves. The left half is tied to the flat curve: multiply it by the fading curtain e^{-zx} and the area under it is finite for every Re z > 0. The right half is tied to the landscape: a zero at 1 + z would be an infinitely high needle there. A finite area cannot equal an infinite needle, so the needle disappears. Zoom into two terms only, S_h and L'/L. Caption: 'Bounded on the left means no blow-up on the right.' For the specialist: the zeros of the sinh factor lie on the imaginary axis, so this factor cannot hide a pole with Re z > 0. That can be one small gray note or silence."
+    },
+    {
+      "id": "off_line_zero_growth",
+      "name": "A zero off the line would force a growing wave",
+      "why_needed": "It makes the abstract implication physical: position of the pit to the right of the line equals rate of growth in the sum.",
+      "depth": 12,
+      "assumed": false,
+      "visual_seed": "Pull one hypothetical pit off the gold line to 1 + delta + i t. Under it a wave runs along the log p axis with amplitude e^{delta d}: with delta = 0 the wave keeps the same height for ever, and with every small step to the right it opens like a horn. Link the pit and the wave with one slider so that the viewer moves the pit and watches the horn open. Clear label: 'hypothetical, not a zero of 37a1'. Each pit on the line is a steady wave; the flat curve is all those steady waves together. Compute the wave from the formula e^{delta d} cos(t d) and choose t from a real zero height, for example 5.003."
+    },
+    {
+      "id": "absolute_envelope",
+      "name": "What the sum would be without cancellation",
+      "why_needed": "The word 'cancel' needs a scale, and the envelope shows the size of the same sum when no error is allowed to help against another.",
+      "depth": 12,
+      "assumed": false,
+      "visual_seed": "Two curves on one honest vertical scale over the axis d = log of the prime power. The gray envelope climbs from 0 to 34.39 at d = 10.5 like a cliff, and the real sum runs along its foot, 0.255 at the same d, with its largest absolute value in the table 0.396 at d = 10.0. The camera must first show both at the true scale, so that the real sum looks almost like the floor, and only then fly down to it for a magnified view marked 'magnified'. In close-up the real curve wriggles, coral above zero and blue below, small and not zero. The envelope follows 2 h^2 e^{d/2}, which is about 34.3 at d = 10.5, so the smooth law can be computed and laid over the table points."
+    },
+    {
+      "id": "sliding_window_sum",
+      "name": "The sliding window sum S_h(d)",
+      "why_needed": "Boundedness must be a property of something definite, and this is the paper's exact quantity: errors weighted and added over a short window of prime powers.",
+      "depth": 13,
+      "assumed": false,
+      "visual_seed": "The axis log p is a long glowing runway with a post at each j log p. The post is coral and points up for a positive error, or blue and points down for a negative one, with height proportional to its term. An ivory triangular tent of half width h = 0.3 glides along; posts inside it light up according to the tent height above them, and posts outside stay dark. As the tent moves right the posts crowd together from a few to thousands, yet the running total beside it hardly moves. The formula is written in step with the picture: the errors a_{p,j}, then the weight log p / p^j, then the tent (h-|d-j\\log p|)_+, then the sum. Then (1.2) receives its last piece, = O_{E,h}(1), in plain words 'stays bounded', with the caption 'The paper states: this sum stays bounded.' Use the supplied table for the two curves."
+    },
+    {
+      "id": "log_derivative_sum",
+      "name": "The logarithmic derivative turns the product into a sum of errors",
+      "why_needed": "A product over primes cannot be scanned by a window, but its logarithmic derivative is a sum with one term for each prime power, and it blows up exactly at the zeros.",
+      "depth": 14,
+      "assumed": false,
+      "visual_seed": "The chain of factors is laid across the floor. A sweep of light passes over it and each closed link opens into a row of separate beads p, p^2, p^3, ..., each with its own colour and its angle theta, 2 theta, 3 theta. At the same moment every pit in the landscape inverts into a needle: zeros of L become poles of L'/L. Caption: 'The product becomes a sum. The pits become needles.' Do not derive it; one flip is enough."
+    },
+    {
+      "id": "mirror_symmetry",
+      "name": "The mirror s <-> 2 - s",
+      "why_needed": "It halves the work: a zero on one side of the line has a partner on the other side, so it is enough to exclude the right side.",
+      "depth": 14,
+      "assumed": false,
+      "visual_seed": "A thin gold sheet of light stands upright along Re s = 1 through the whole landscape, and each half is the reflection of the other. A ghost pit placed at 1 + delta makes a second ghost appear at 1 - delta at the same height, and pits already on the sheet are their own reflection. Precise version: \\Lambda(E,s) = \\pm\\Lambda(E,2-s) is a half turn about the point s = 1, and together with the reflection in the real axis (the coefficients are real) it gives the left-right mirror at equal height. Caption: 'Exclude the right side, and the left side follows.' Known mathematics, through modularity (Wiles; Taylor-Wiles; Breuil-Conrad-Diamond-Taylor): give the credit in one compact line."
+    },
+    {
+      "id": "completed_height",
+      "name": "The completed function and the height we plot",
+      "why_needed": "The canyon is a picture of a definite function, and the viewer must know that the height is on a log scale and that a pit means exactly zero.",
+      "depth": 15,
+      "assumed": false,
+      "visual_seed": "The formula \\Lambda(E,s) = \\left(\\frac{\\sqrt N}{2\\pi}\\right)^s\\Gamma(s)L(E,s) sits on one dark card above the terrain. L(E,s) is bright and the other two factors are gray: 'extra factors that make the mirror exact'. A small tag reads: 'height on a log scale, computed for this film'. The surface is log(1 + 4|\\Lambda| e^{\\pi|\\Im s|/2}) for 37a1 from the supplied code, with grid lines placed on Re s = 1 and on the zero heights so that each narrow pit really reaches 0."
+    },
+    {
+      "id": "sato_tate_hill",
+      "name": "The angles pile up into the Sato-Tate hill",
+      "why_needed": "It shows that the errors are balanced between plus and minus on average, which makes cancellation plausible and also shows why plausible is not enough.",
+      "depth": 15,
+      "assumed": false,
+      "visual_seed": "Thousands of beads rain onto the half circle, slide into 24 bins and grow into a lit hill. The real heights are [5, 23, 41, 97, 153, 214, 292, 327, 419, 469, 489, 489, 512, 448, 455, 407, 366, 292, 243, 157, 86, 55, 11, 6], 6056 good primes below 60000 for 37a1. The smooth curve (2/\\pi)\\sin^2\\theta is laid over the hill, scaled by the number of primes and the bin width, and the bars miss it a little in both directions; do not smooth them. One half of the hill is tinted coral (theta < pi/2, positive error) and the other half blue. The two halves nearly balance. Caption: 'Balanced on average. How well do they cancel?' The distribution was known before this paper."
+    },
+    {
+      "id": "product_over_primes",
+      "name": "The product that builds L(E, s) from the angles",
+      "why_needed": "It is the only link between the separate primes and the single landscape: every error is a factor of the same function.",
+      "depth": 16,
+      "assumed": false,
+      "visual_seed": "Beads leave the half circle one at a time and lock into a growing chain, each bead becoming one factor (1 - a_p p^{-s} + p^{1-2s})^{-1}. Behind the chain the landscape condenses out of haze as more factors arrive. Label the condensation as schematic: the product itself converges only for Re s > 3/2, and the canyon at Re s = 1 needs the continuation that modularity gives. Honest caption: 'All the errors together make one function.' For the good primes show 1-a_pX+pX^2 = (1-\\pi_pX)(1-\\bar\\pi_pX) as two olive arrows of length sqrt(p) at the angles theta and -theta. Bad primes (only 37 here) get one short caption at most."
+    },
+    {
+      "id": "error_is_angle",
+      "name": "The error is an angle",
+      "why_needed": "It puts the errors of all primes on one common scale and supplies the phase that returns in the bands, in the reliefs and in the tower.",
+      "depth": 17,
+      "assumed": false,
+      "visual_seed": "A glowing half circle of radius sqrt(p) above the floor. The error a_p is a length on the diameter, stretched from the centre to 2 sqrt(p) cos(theta) after doubling, and a vertical beam lifts it to the arc, where a bead appears; the olive arc from the right end to the bead is theta_p. For p = 5: cos(theta_5) = -2/(2 sqrt 5), so theta_5 is about 116.6 degrees, computed in the file. For p = 29, a_29 = 6 gives a bead on the coral side. The half circle is then rescaled to radius 1 and all primes share it. Write a_p = 2\\sqrt p\\cos\\theta_p term by term: first a_p, then the size 2 sqrt(p), then the angle. The bead that was the counted dot is the carried object."
+    },
+    {
+      "id": "hasse_bound",
+      "name": "Hasse: the error is never larger than 2 sqrt(p)",
+      "why_needed": "Without this bound the error could not be written as 2 sqrt(p) times a cosine, and the envelope of the window act would have no height.",
+      "depth": 18,
+      "assumed": false,
+      "visual_seed": "A sideways parabola of light, +-2 sqrt(p), opens along the axis of primes, and the errors of 37a1 stand inside it as coral and blue posts: -2, -3, -2, -1, -5, -2, 0, 0, 2, 6, -4 for p = 2 to 31. None touches the wall. The post at p = 11 comes closest in feeling: -5 against a wall at about 6.63. Caption: 'The miss is small: at most 2 sqrt(p).' Known theorem, credit Hasse by name."
+    },
+    {
+      "id": "counting_error",
+      "name": "One prime, one count, one error",
+      "why_needed": "The word 'error' is the main character of the film, and the viewer must have made one with their own fingers.",
+      "depth": 19,
+      "assumed": false,
+      "visual_seed": "p = 5. Seven dots light on the 5 by 5 grid: (0,0), (0,4), (1,0), (1,4), (2,2), (4,0), (4,4), computed in the file. An eighth bead, the point at infinity, floats beside the grid. A counter runs 1 to 8. A gray row of 6 empty rings shows the expected number, p + 1. Eight beads try to fill six rings and two are left over: a_5 = 5 + 1 - 8 = -2. The surplus turns blue. Note the sign: more points than expected gives a NEGATIVE error. A second quick example with the other sign, p = 29: 24 points against 30 rings, a_29 = +6, six empty rings glow coral. Caption: 'Expected: p + 1. The miss is the error a_p.'"
+    },
+    {
+      "id": "curve_mod_p",
+      "name": "The curve and its shadows modulo p",
+      "why_needed": "The errors come from somewhere concrete: the same equation, solved with a finite set of numbers.",
+      "depth": 20,
+      "assumed": false,
+      "visual_seed": "The real curve y^2 + y = x^3 - x, an oval and an open branch, stands as a glowing tube. A light sweeps through it and its shadow on the floor is no longer a curve but a scatter of dots on a p by p grid. Changing p changes the shadow completely: 5, then 29, then a larger prime, a different constellation each time. One equation, one shadow for each prime. Caption: 'Same equation. Only remainders after division by p.' The word 'shadow' is a metaphor; the dots are solutions computed modulo p and not projections of points on the tube."
+    },
+    {
+      "id": "point_at_infinity",
+      "name": "The one extra point at infinity",
+      "why_needed": "Without it every count is wrong by one and the first worked example does not give -2.",
+      "depth": 20,
+      "assumed": false,
+      "visual_seed": "One separate ivory bead, hovering well clear of the grid and of the torus, tied to them by nothing. It blinks when the counter reaches its last number. Caption: 'Plus one point at infinity.' It must never be drawn on the torus."
+    },
+    {
+      "id": "canyon_question",
+      "name": "The outcome: every pit lies in one straight canyon",
+      "why_needed": "The film reasons backward, so the viewer must first own the astonishing picture and the question 'why a line?' before any explanation has value.",
+      "depth": 21,
+      "assumed": false,
+      "visual_seed": "Cold open. A low flight over a dark lit landscape computed from 37a1, haze ahead, stars above. The ground falls away into a pit directly under the camera, then into another, then another: t = 0, 5.003, 6.870, 8.014, 9.933, 10.775 and the mirror heights -t. The camera banks and climbs, and from above the pits snap into one straight gold line, Re s = 1. The line is drawn only after the eye has already found it. Headline: 'Why a line?' The only labels are the plain names 'zeros' and 'computed for this film'. One pit then shrinks into a single point of light, and this point becomes the first dot of the next act."
+    },
+    {
+      "id": "torus_wrap",
+      "name": "Arithmetic modulo p wraps the grid into a torus",
+      "why_needed": "It gives the finite count a home in 3D and explains why the grid has no edges, but the argument itself does not need it.",
+      "depth": 21,
+      "assumed": false,
+      "visual_seed": "The flat grid lifts off the floor, its left and right edges meet to form a tube, and the tube bends until its ends meet. The dots ride along and stay lit. A larger prime such as 29 or 31 gives a richer torus than p = 5, so count on the flat 5 by 5 grid and roll up the larger one. Caption: 'After p - 1 comes 0 again.' The torus is the wrapped grid of all pairs (x, y). It is not the curve; the dots on it are the curve."
+    },
+    {
+      "id": "primes",
+      "name": "Prime numbers",
+      "why_needed": "There is one count, and so one error, for each prime.",
+      "depth": 22,
+      "assumed": true,
+      "visual_seed": "2, 3, 5, 7, 11 as lit posts on a dark runway, the same runway that later becomes the log p axis. A nod of one second."
+    },
+    {
+      "id": "plane_curve",
+      "name": "A curve as the set of solutions of an equation",
+      "why_needed": "The viewer must accept that a pair (x, y) either fits the equation or does not, because the count uses nothing else.",
+      "depth": 22,
+      "assumed": true,
+      "visual_seed": "A spark runs along the tube of y^2 + y = x^3 - x and leaves light where the equation holds."
+    },
+    {
+      "id": "complex_plane",
+      "name": "A complex number is a point of a plane",
+      "why_needed": "The landscape stands over this plane, and 'real part 1' is simply an east-west position.",
+      "depth": 22,
+      "assumed": true,
+      "visual_seed": "A faint coordinate floor under the terrain: Re s across, Im s along the flight direction. The flight along the canyon is motion in Im s."
+    },
+    {
+      "id": "height_as_size",
+      "name": "Height shows the size of a function, a pit shows a zero",
+      "why_needed": "It lets a newcomer read the hero image without any formula.",
+      "depth": 22,
+      "assumed": true,
+      "visual_seed": "A map with relief. A bead rolls down a slope and comes to rest at the bottom of a pit, where a small 0 lights up."
+    },
+    {
+      "id": "cosine_angle",
+      "name": "The cosine of an angle on a circle",
+      "why_needed": "Errors become angles through a cosine, and the tower uses multiples of the same angle.",
+      "depth": 22,
+      "assumed": true,
+      "visual_seed": "A point on a half circle and its shadow on the diameter, moving together."
+    },
+    {
+      "id": "signed_sums",
+      "name": "Plus and minus terms can cancel",
+      "why_needed": "The whole claim is about this everyday fact, made quantitative.",
+      "depth": 22,
+      "assumed": true,
+      "visual_seed": "Coral steps up and blue steps down on a staircase that ends near the height where it began. This fixes the two colours for the rest of the film."
+    },
+    {
+      "id": "logs_and_growth",
+      "name": "Logarithms and exponential growth",
+      "why_needed": "The window moves along log p, and 'grows like e^(d/2)' must feel different from 'stays bounded'.",
+      "depth": 22,
+      "assumed": true,
+      "visual_seed": "The runway of primes is squeezed so that each equal step multiplies the prime by the same factor. A curve that doubles at equal steps leaves the frame at the top."
+    }
+  ],
+  "edges": [
+    [
+      "complex_plane",
+      "canyon_question"
+    ],
+    [
+      "height_as_size",
+      "canyon_question"
+    ],
+    [
+      "primes",
+      "torus_wrap"
+    ],
+    [
+      "primes",
+      "curve_mod_p"
+    ],
+    [
+      "plane_curve",
+      "curve_mod_p"
+    ],
+    [
+      "canyon_question",
+      "curve_mod_p"
+    ],
+    [
+      "torus_wrap",
+      "curve_mod_p"
+    ],
+    [
+      "plane_curve",
+      "point_at_infinity"
+    ],
+    [
+      "curve_mod_p",
+      "counting_error"
+    ],
+    [
+      "point_at_infinity",
+      "counting_error"
+    ],
+    [
+      "signed_sums",
+      "counting_error"
+    ],
+    [
+      "counting_error",
+      "hasse_bound"
+    ],
+    [
+      "counting_error",
+      "error_is_angle"
+    ],
+    [
+      "hasse_bound",
+      "error_is_angle"
+    ],
+    [
+      "cosine_angle",
+      "error_is_angle"
+    ],
+    [
+      "error_is_angle",
+      "product_over_primes"
+    ],
+    [
+      "error_is_angle",
+      "sato_tate_hill"
+    ],
+    [
+      "complex_plane",
+      "product_over_primes"
+    ],
+    [
+      "product_over_primes",
+      "completed_height"
+    ],
+    [
+      "canyon_question",
+      "completed_height"
+    ],
+    [
+      "completed_height",
+      "mirror_symmetry"
+    ],
+    [
+      "product_over_primes",
+      "log_derivative_sum"
+    ],
+    [
+      "log_derivative_sum",
+      "sliding_window_sum"
+    ],
+    [
+      "sato_tate_hill",
+      "sliding_window_sum"
+    ],
+    [
+      "signed_sums",
+      "sliding_window_sum"
+    ],
+    [
+      "logs_and_growth",
+      "sliding_window_sum"
+    ],
+    [
+      "sliding_window_sum",
+      "absolute_envelope"
+    ],
+    [
+      "hasse_bound",
+      "absolute_envelope"
+    ],
+    [
+      "sliding_window_sum",
+      "off_line_zero_growth"
+    ],
+    [
+      "logs_and_growth",
+      "off_line_zero_growth"
+    ],
+    [
+      "absolute_envelope",
+      "bounded_means_no_zero_right"
+    ],
+    [
+      "off_line_zero_growth",
+      "bounded_means_no_zero_right"
+    ],
+    [
+      "sliding_window_sum",
+      "bounded_means_no_zero_right"
+    ],
+    [
+      "mirror_symmetry",
+      "bounded_means_no_zero_right"
+    ],
+    [
+      "log_derivative_sum",
+      "bounded_means_no_zero_right"
+    ],
+    [
+      "curve_mod_p",
+      "frobenius_map"
+    ],
+    [
+      "frobenius_map",
+      "counting_is_crossing"
+    ],
+    [
+      "counting_error",
+      "counting_is_crossing"
+    ],
+    [
+      "bounded_means_no_zero_right",
+      "counting_is_crossing"
+    ],
+    [
+      "counting_is_crossing",
+      "index_positivity"
+    ],
+    [
+      "hasse_bound",
+      "index_positivity"
+    ],
+    [
+      "counting_is_crossing",
+      "one_factor_evaluation"
+    ],
+    [
+      "index_positivity",
+      "one_factor_evaluation"
+    ],
+    [
+      "one_factor_evaluation",
+      "log_frequency_bands"
+    ],
+    [
+      "sliding_window_sum",
+      "log_frequency_bands"
+    ],
+    [
+      "log_frequency_bands",
+      "phase_match"
+    ],
+    [
+      "error_is_angle",
+      "phase_match"
+    ],
+    [
+      "phase_match",
+      "one_sided_inequality"
+    ],
+    [
+      "index_positivity",
+      "one_sided_inequality"
+    ],
+    [
+      "one_factor_evaluation",
+      "one_sided_inequality"
+    ],
+    [
+      "one_sided_inequality",
+      "signed_profile"
+    ],
+    [
+      "one_sided_inequality",
+      "scalar_part_bounded"
+    ],
+    [
+      "phase_match",
+      "b_is_the_error_sum"
+    ],
+    [
+      "sliding_window_sum",
+      "b_is_the_error_sum"
+    ],
+    [
+      "signed_profile",
+      "plus_minus_trap"
+    ],
+    [
+      "scalar_part_bounded",
+      "plus_minus_trap"
+    ],
+    [
+      "b_is_the_error_sum",
+      "plus_minus_trap"
+    ],
+    [
+      "one_sided_inequality",
+      "plus_minus_trap"
+    ],
+    [
+      "plus_minus_trap",
+      "trap_to_line"
+    ],
+    [
+      "bounded_means_no_zero_right",
+      "trap_to_line"
+    ],
+    [
+      "mirror_symmetry",
+      "trap_to_line"
+    ],
+    [
+      "canyon_question",
+      "trap_to_line"
+    ],
+    [
+      "error_is_angle",
+      "symmetric_tower"
+    ],
+    [
+      "trap_to_line",
+      "symmetric_tower"
+    ],
+    [
+      "trap_to_line",
+      "statement_and_status"
+    ],
+    [
+      "lean_two_facts",
+      "statement_and_status"
+    ],
+    [
+      "not_classical_zeta",
+      "statement_and_status"
+    ],
+    [
+      "numbers_illustrate",
+      "statement_and_status"
+    ],
+    [
+      "absolute_envelope",
+      "numbers_illustrate"
+    ],
+    [
+      "symmetric_tower",
+      "line_is_cancellation"
+    ],
+    [
+      "statement_and_status",
+      "line_is_cancellation"
+    ],
+    [
+      "trap_to_line",
+      "line_is_cancellation"
+    ]
+  ],
+  "spine": [
+    "canyon_question",
+    "curve_mod_p",
+    "counting_error",
+    "error_is_angle",
+    "product_over_primes",
+    "mirror_symmetry",
+    "log_derivative_sum",
+    "sliding_window_sum",
+    "bounded_means_no_zero_right",
+    "counting_is_crossing",
+    "index_positivity",
+    "one_factor_evaluation",
+    "log_frequency_bands",
+    "phase_match",
+    "one_sided_inequality",
+    "plus_minus_trap",
+    "trap_to_line",
+    "symmetric_tower",
+    "statement_and_status",
+    "line_is_cancellation"
+  ]
+}

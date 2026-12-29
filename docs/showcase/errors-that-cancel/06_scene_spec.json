@@ -1,0 +1,2737 @@
+{
+  "scene_name": "ErrorsThatCancelStory",
+  "scene_class": "ThreeDScene",
+  "palette": {
+    "background": "#0c0c0b",
+    "text": "#faf9f5",
+    "accents": {
+      "coral": "#d97757",
+      "blue": "#6a9bcc",
+      "olive": "#788c5d",
+      "gold": "#d4a27f",
+      "gray": "#b0aea5"
+    },
+    "terrain_slate": [
+      "#07090c",
+      "#1a222b",
+      "#3f4d5a",
+      "#93a1ad"
+    ],
+    "terrain_note": "All landscapes, the torus, the horn and the canyon walls use this neutral slate ramp. The shot list asked for a ramp that ends in #6a9bcc. That blue is reserved for negative errors, so it is replaced everywhere. The slate ramp was checked in stills and keeps the relief.",
+    "floor": [
+      "#1b222a",
+      "#27313b"
+    ],
+    "relief_ramp": [
+      "#1b2a3d",
+      "#788c5d",
+      "#d8d6cc"
+    ],
+    "gray_wall_ramp": [
+      "#4a4a4a",
+      "#8c8a84",
+      "#d8d6cc"
+    ],
+    "color_identity": {
+      "critical line, 'real part 1', (m+1)/2, L'/L and its needles": "gold #d4a27f, used for nothing else",
+      "positive error; the symbols a_p, a_{p,j}, b(p^j), R(P), B": "coral #d97757",
+      "negative error; the values -2, -6; the part of a signed curve below zero": "blue #6a9bcc",
+      "phase and angle: theta_p, pi_p and its conjugate, gamma, h_p^j, u, v, the graph Gamma_j of Frobenius": "olive #788c5d",
+      "window: the tent, h, the bands I and J": "ivory #faf9f5 with a glow",
+      "S_h(d) as a symbol": "ivory #faf9f5; its curve is coral above zero and blue below zero",
+      "Gamma_0 (the diagonal), Lambda, L(E,s), P, K_w(P), C": "ivory #faf9f5",
+      "the plus-minus mark in act 9": "bright ivory #faf9f5 with glow copies",
+      "the plus-minus sign in the mirror equation of act 4": "gray #b0aea5, quiet",
+      "Gamma(s), the conductor factor, A, mu, nu, w, xi(P_I), the envelope 2h^2 e^{d/2}, p+1, tags": "gray #b0aea5",
+      "a hypothetical pit (ghost)": "ivory #faf9f5, dashed, low opacity, always tagged 'hypothetical'"
+    }
+  },
+  "objects": [
+    {
+      "id": "landscape_fn",
+      "kind": "function",
+      "spec": "numpy, defined INSIDE the act function. n = np.arange(1,41); b = np.array(A)/np.sqrt(n); w = np.linspace(0,3.2,801); x = np.outer(np.exp(w),n)/np.sqrt(N); th = (b*2*np.sqrt(x)*np.exp(-2*np.pi*x)).sum(axis=1); q = np.ones(801); q[1:-1:2] = 4; q[2:-1:2] = 2; g = th*q*(w[1]-w[0])/3. H(r,t): u = r-0.5+1j*t; lam = ((np.exp(u*w)+eps*np.exp((1-u)*w))*g).sum(); return np.log1p(4*abs(lam)*np.exp(np.pi*abs(t)/2)). For 37a1: N = 37, eps = -1, A = [1,-2,-3,2,-2,6,-1,0,6,4,-5,-6,-2,2,6,-4,0,-12,0,-4,3,10,2,0,-1,4,-9,-2,6,-12,-4,8,15,0,2,12,-1,0,6,0]. For 11a3: N = 11, eps = +1, A = [1,-2,-1,2,1,2,-2,0,-2,-2,1,-2,4,4,-1,-4,-2,4,0,2,2,-2,-1,0,-4,-8,5,-4,0,2,7,8,-1,4,-2,-4,3,0,-4,0]."
+    },
+    {
+      "id": "knot_fn",
+      "kind": "function",
+      "spec": "knot(u,K): k = min(int(u), len(K)-2); s = u-k; s = s-0.9*np.sin(2*np.pi*s)/(2*np.pi); return K[k]+(K[k+1]-K[k])*s. It puts grid lines exactly on the list K and slows down near them. A uniform grid shows no pits, so this is compulsory for every landscape."
+    },
+    {
+      "id": "terrain_37",
+      "kind": "Surface",
+      "spec": "The hero landscape of 37a1, computed. lit_surface((u,v) -> self.at(4.2*(r-1), 1.5*(t-7.7), 1.05*H(r,t)-3.0)) with r = knot(u,[0,1,1.55]), t = knot(v,[4.0,5.0032,6.8704,8.0144,9.9332,10.7752,11.4]), u in (0,2), v in (0,6), slate ramp, resolution (30,84). The cut at Re s = 1.55 lets the funnels hang free in the side view. Re s runs along x, Im s along y, so right of the line is right on screen at theta = -90. About 7 s to build one still."
+    },
+    {
+      "id": "terrain_37_full",
+      "kind": "Surface",
+      "spec": "Same as terrain_37 with r = knot(u,[0,1,2]): the complete symmetric landscape for every view along the canyon (theta near -90)."
+    },
+    {
+      "id": "terrain_37_near",
+      "kind": "Surface",
+      "spec": "The near end of the same landscape for act 1 only: t = knot(v,[-1.6,0,2.5,4.0]), v in (0,3), r = knot(u,[0,1,1.55]), resolution (30,40). It meets terrain_37 at t = 4.0 and contains the pit at t = 0."
+    },
+    {
+      "id": "pit_rings",
+      "kind": "VGroup",
+      "spec": "For each computed zero t0: glow_tube over a in (0,TAU) at r = 1+0.12*cos(a), t = t0+0.16*sin(a), z = 1.05*H(r,t)-3.0+0.16, ivory, radius 0.03, halo=False. In the side view add 0.06 to x. An offset of only 0.05 lets the ring sink into the terrain and break. Rings at t0 = 5.0032, 6.8704, 8.0144, 9.9332, 10.7752; act 1 has one more at t0 = 0."
+    },
+    {
+      "id": "gold_line",
+      "kind": "ParametricFunction",
+      "spec": "glow_tube y -> self.at(0,y,1.6), y in (-5.5,5.5), gold #d4a27f, radius 0.03. Straight, at one height above all saddles (the highest saddle is at about z = 1.35). It must not follow the terrain."
+    },
+    {
+      "id": "mirror_sheet",
+      "kind": "Surface",
+      "spec": "Vertical gold plane x = 0, y in (-5.5,5.5), z from 1.6 to 3.2, opacity 0.25."
+    },
+    {
+      "id": "ghost_pits",
+      "kind": "VGroup",
+      "spec": "Two dashed ivory rings on the terrain, centres Re s = 1+0.357 and 1-0.357 (x = +1.5 and -1.5), both at t = 7.4; nine dashes each, half axes 0.12 in Re s and 0.3 in t, z offset 0.2, radius 0.03, halo=False, opacity 0.6. Always with the tag 'hypothetical'."
+    },
+    {
+      "id": "star_field",
+      "kind": "VGroup",
+      "spec": "About 120 small ivory dots, opacity 0.15 to 0.6, fixed random seed, placed 8 to 16 units from the frame centre and behind the subject. Never between the camera and the subject. It is built in every act."
+    },
+    {
+      "id": "haze",
+      "kind": "VGroup",
+      "spec": "Two or three large soft slate planes of opacity 0.05 to 0.1 behind the subject, so that far ends fade and the background is not an empty void."
+    },
+    {
+      "id": "floor_plate",
+      "kind": "Surface",
+      "spec": "Lit slate floor, colours #1b222a and #27313b, 13 by 7 units, at least 0.35 below the lowest solid object. A floor closer than that tears through the solids."
+    },
+    {
+      "id": "tag",
+      "kind": "Text",
+      "spec": "Small gray #b0aea5 text, fixed in frame, upper right corner, font size 20 to 22, one line. The exact words are given in the beat. It is replaced and never stacked."
+    },
+    {
+      "id": "carried_point",
+      "kind": "Dot3D",
+      "spec": "One ivory point of light, radius 0.10, with a soft halo."
+    },
+    {
+      "id": "a01_critical_line",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\Re s",
+          "=",
+          "1"
+        ],
+        "color": "gold",
+        "font_size": 44
+      }
+    },
+    {
+      "id": "ap_fn",
+      "kind": "function",
+      "spec": "Point counts of 37a1, computed inside the act function. a_2 = -2 and a_37 = -1. For every other odd prime p: a_p = -sum over x mod p of chi(4x^3-4x+1), where chi is the quadratic character, from a numpy residue table: x = np.arange(p, dtype=np.int64); sq = -np.ones(p,int); sq[(x*x)%p] = 1; sq[0] = 0. Powers: s_0 = 2, s_1 = a_p, s_{j+1} = a_p*s_j - p*s_{j-1}, and a_{p,j} = s_j. At the bad prime 37 use a_{37,j} = (-1)^j."
+    },
+    {
+      "id": "real_curve",
+      "kind": "VGroup",
+      "spec": "Glow tubes of y^2+y = x^3-x, from y = (-1 +- sqrt(4x^3-4x+1))/2 where the root is real: an oval and an open branch, ivory, scaled to 6 units high, centre x = -2.8."
+    },
+    {
+      "id": "grid_5",
+      "kind": "VGroup",
+      "spec": "5 by 5 dim gray points, spacing 1.15, centre (-2.8,0), small gray axis numbers 0 to 4."
+    },
+    {
+      "id": "dots_5",
+      "kind": "VGroup",
+      "spec": "Ivory beads at the computed solutions of y^2+y = x^3-x mod 5: (0,0), (0,4), (1,0), (1,4), (2,2), (4,0), (4,4)."
+    },
+    {
+      "id": "infinity_bead",
+      "kind": "Dot3D",
+      "spec": "One separate ivory bead for the point at infinity. It never touches the grid or the torus."
+    },
+    {
+      "id": "counter",
+      "kind": "Integer",
+      "spec": "Large ivory counter, font size 96, driven by the number of lit beads."
+    },
+    {
+      "id": "expected_rings",
+      "kind": "VGroup",
+      "spec": "p+1 empty gray rings: 6 in one row for p = 5; 30 in three rows of ten for p = 29."
+    },
+    {
+      "id": "a02_curve",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "y^2+y",
+          "=",
+          "x^3-x"
+        ],
+        "font_size": 60
+      }
+    },
+    {
+      "id": "a02_curve_mod_5",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "y^2+y",
+          "\\equiv",
+          "x^3-x",
+          "\\pmod{5}"
+        ],
+        "font_size": 54
+      }
+    },
+    {
+      "id": "a02_error_definition",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "a_p",
+          "=",
+          "p+1",
+          "-",
+          "\\#E(\\mathbb{F}_p)"
+        ],
+        "colors": {
+          "0": "coral",
+          "2": "gray",
+          "4": "ivory"
+        },
+        "font_size": 64
+      }
+    },
+    {
+      "id": "a02_error_p5",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "a_5",
+          "=",
+          "5+1",
+          "-",
+          "8",
+          "=",
+          "-2"
+        ],
+        "colors": {
+          "0": "blue",
+          "2": "gray",
+          "4": "ivory",
+          "6": "blue"
+        },
+        "font_size": 64,
+        "note": "8 and -2 are formatted from the count of dots_5 plus the infinity bead."
+      }
+    },
+    {
+      "id": "a02_error_p29",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "a_{29}",
+          "=",
+          "29+1",
+          "-",
+          "24",
+          "=",
+          "+6"
+        ],
+        "colors": {
+          "0": "coral",
+          "2": "gray",
+          "4": "ivory",
+          "6": "coral"
+        },
+        "font_size": 64,
+        "note": "24 and +6 are formatted from the computed count for p = 29."
+      }
+    },
+    {
+      "id": "a02_hasse",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "|a_p|",
+          "\\le",
+          "2\\sqrt{p}"
+        ],
+        "colors": {
+          "0": "coral",
+          "2": "gray"
+        },
+        "use": "card, font size 46"
+      }
+    },
+    {
+      "id": "torus_29",
+      "kind": "Surface",
+      "spec": "Torus of the 29 by 29 grid: a = TAU*x/29, b = TAU*y/29, point ((3.0+1.35 cos b) cos a, (3.0+1.35 cos b) sin a, 0.6+1.35 sin b), resolution (58,29), slate ramp without the darkest colour. The 23 computed solutions ride on it as ivory spheres, radius 0.15, lifted 0.13 off the skin."
+    },
+    {
+      "id": "hasse_walls",
+      "kind": "VGroup",
+      "spec": "Two gray lit walls in the plane y = 0.35: height from 0 to +0.28*2*sqrt(p) and from 0 to -0.28*2*sqrt(p), with x = -5.5+11*(p-2)/29 for p from 1.6 to 31.6, and a gray glow tube along each outer edge."
+    },
+    {
+      "id": "error_posts",
+      "kind": "VGroup",
+      "spec": "Posts at y = 0 for p = 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31 with the computed a_p = -2, -3, -2, -1, -5, -2, 0, 0, 2, 6, -4. Tube radius 0.09, ball radius 0.13, vertical scale 0.28 per unit. The OUTER end of the ball is at the value, so no post seems to pass the wall. Coral up, blue down, a small gray ball for error zero."
+    },
+    {
+      "id": "half_circle",
+      "kind": "VGroup",
+      "spec": "Ivory glowing half circle with its gray diameter. In beat 2 of act 3 the drawn radius 3.4 stands for 2 sqrt(5), centre (-2.6,-1.6). Later it is the common unit circle: drawn radius 4.2, centre (0,-2.0)."
+    },
+    {
+      "id": "error_bar",
+      "kind": "Line",
+      "spec": "Solid blue horizontal bar for a_5 = -2."
+    },
+    {
+      "id": "theta_arc",
+      "kind": "VGroup",
+      "spec": "Olive arc from the right end of the half circle to a bead. For p = 5: arccos(-1/sqrt(5)) = 116.6 degrees. For p = 29: arccos(6/(2 sqrt(29))) = 56.1 degrees. Both are computed from a_p."
+    },
+    {
+      "id": "a03_error_is_angle",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "a_p",
+          "=",
+          "2\\sqrt{p}",
+          "\\cos",
+          "\\theta_p"
+        ],
+        "colors": {
+          "0": "coral",
+          "2": "gray",
+          "3": "ivory",
+          "4": "olive"
+        },
+        "font_size": 68
+      }
+    },
+    {
+      "id": "a03_theta_5",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\cos\\theta_5",
+          "=",
+          "\\frac{-2}{2\\sqrt{5}}",
+          ",\\quad",
+          "\\theta_5",
+          "\\approx",
+          "116.6^\\circ"
+        ],
+        "colors": {
+          "0": "olive",
+          "2": "blue",
+          "4": "olive",
+          "6": "olive"
+        },
+        "font_size": 40
+      }
+    },
+    {
+      "id": "a03_sato_tate",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\frac{2}{\\pi}",
+          "\\sin^2",
+          "\\theta"
+        ],
+        "colors": {
+          "0": "gray",
+          "1": "ivory",
+          "2": "olive"
+        },
+        "use": "card, font size 46"
+      }
+    },
+    {
+      "id": "sato_tate_hill",
+      "kind": "VGroup",
+      "spec": "24 solid blocks on an arc, inner radius 3.55, outer radius 4.85, block i from angle i*pi/24 to (i+1)*pi/24, arc centre (0,-2), height 3.6*count/512 with count = [5,23,41,97,153,214,292,327,419,469,489,489,512,448,455,407,366,292,243,157,86,55,11,6]. Each block has five lit faces: inner, outer, two radial sides and a top. Without the radial sides black holes show. Blocks 1 to 12 coral (#7a3f2c, #d97757, #f0b49c), 13 to 24 blue (#2c4664, #6a9bcc, #b5cfe8). In block 13 the lowest 26 of 512 is a gray slab for error zero."
+    },
+    {
+      "id": "sato_tate_curve",
+      "kind": "ParametricFunction",
+      "spec": "Ivory glow tube on radius 4.95, same arc centre, height 3.6*(6056/12)*sin(theta)^2/512."
+    },
+    {
+      "id": "arrow_pair",
+      "kind": "VGroup",
+      "spec": "Two olive arrows from one origin to -1+2i and -1-2i, scale 1.2 per unit, computed as sqrt(5) e^{+-i theta_5}."
+    },
+    {
+      "id": "a04_local_factor",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "1-a_pX+pX^2",
+          "=",
+          "(1-\\pi_pX)",
+          "(1-\\bar\\pi_pX)"
+        ],
+        "colors": {
+          "0": "coral",
+          "2": "olive",
+          "3": "olive"
+        },
+        "font_size": 48
+      }
+    },
+    {
+      "id": "prime_chain",
+      "kind": "VGroup",
+      "spec": "Eleven solid tori, one for each p = 2 to 31, major radius 0.62, minor radius 0.14, spacing 1.0, centre of link i at (-5+i,-6.4,-0.4), tilted alternately by 0.3 and 1.41 radians about x so that they interlock. Blue, coral or gray by the sign of a_p; 17 and 19 are gray."
+    },
+    {
+      "id": "a04_euler_product",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "L(E,s)",
+          "=",
+          "\\prod_{p\\,\\nmid N}",
+          "\\left(1-a_p\\,p^{-s}+p^{1-2s}\\right)^{-1}",
+          "\\prod_{p\\,\\mid N}",
+          "\\left(1-a_p\\,p^{-s}\\right)^{-1}"
+        ],
+        "use": "card, font size 36. Show all six parts if they fit in 12 units. If only parts 0 to 3 fit, the tag must say 'good primes shown'."
+      }
+    },
+    {
+      "id": "a04_completed",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\Lambda(E,s)",
+          "=",
+          "\\left(\\frac{\\sqrt N}{2\\pi}\\right)^s",
+          "\\Gamma(s)",
+          "L(E,s)"
+        ],
+        "colors": {
+          "0": "ivory",
+          "2": "gray",
+          "3": "gray",
+          "4": "ivory"
+        },
+        "use": "card, font size 40"
+      }
+    },
+    {
+      "id": "a04_mirror",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\Lambda(E,s)",
+          "=",
+          "\\pm",
+          "\\Lambda(E,2-s)"
+        ],
+        "colors": {
+          "0": "ivory",
+          "2": "gray",
+          "3": "ivory"
+        },
+        "use": "card, font size 42"
+      }
+    },
+    {
+      "id": "a04_log_derivative",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "-\\frac{L'}{L}(E,1+z)",
+          "=",
+          "\\sum_p\\sum_{j\\ge1}",
+          "\\frac{\\log p}{p^j}",
+          "a_{p,j}",
+          "e^{-zj\\log p}"
+        ],
+        "colors": {
+          "0": "gold",
+          "2": "ivory",
+          "3": "gray",
+          "4": "coral",
+          "5": "gray"
+        },
+        "use": "card, font size 36"
+      }
+    },
+    {
+      "id": "gold_needles",
+      "kind": "VGroup",
+      "spec": "Five vertical gold glow tubes, radius 0.05, at x = 0, y = 1.5*(t0-7.7) for the five computed zeros, from z = -1.0 to the common cut z = 3.2."
+    },
+    {
+      "id": "power_beads",
+      "kind": "VGroup",
+      "spec": "A row of small stacks along x at y = -6.2, one stack for each p up to 31, with three beads for p, p^2, p^3 of radius 0.20, 0.16, 0.12 at z = 0.2, 0.65, 1.10. Every bead takes its OWN colour from the sign of the computed a_{p,j}. The three beads of a stack do not share a colour by default."
+    },
+    {
+      "id": "log_runway",
+      "kind": "VGroup",
+      "spec": "Axis x = 1.9*(d-3.4), d from 0 to 6.7, on a narrow lit strip 0.5 wide. A wide floor hides the blue posts that go downward."
+    },
+    {
+      "id": "prime_power_posts",
+      "kind": "VGroup",
+      "spec": "At each d = j log p a post of signed height 1.7*(log p/p^j)*a_{p,j}, coral up and blue down, from ap_fn. Tube radius 0.05 below d = 4.5; beyond that thin strokes without a halo, because halos on every post are very slow. Skip heights below 0.01."
+    },
+    {
+      "id": "tent",
+      "kind": "VGroup",
+      "spec": "Two lit ivory roof planes, opacity 0.45, half width 0.3 on the axis, drawn height 1.5, depth 2.2 along y, with a glowing ridge."
+    },
+    {
+      "id": "a05_window_sum",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "S_h(d)",
+          "=",
+          "\\sum_p\\sum_{j\\ge1}",
+          "\\frac{\\log p}{p^j}",
+          "a_{p,j}",
+          "(h-|d-j\\log p|)_+",
+          "=",
+          "O_{E,h}(1)"
+        ],
+        "colors": {
+          "0": "ivory",
+          "2": "ivory",
+          "3": "gray",
+          "4": "coral",
+          "5": "ivory",
+          "7": "ivory"
+        },
+        "font_size": 50
+      }
+    },
+    {
+      "id": "a05_envelope",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "2h^2",
+          "e^{d/2}"
+        ],
+        "color": "gray",
+        "use": "small card at the UPPER LEFT, font size 42, with the word 'about' before it, because the cliff stands at the upper right"
+      }
+    },
+    {
+      "id": "sum_fn",
+      "kind": "function",
+      "spec": "S_h(d) = sum over prime powers of (log p/p^j)*a_{p,j}*max(0.3-|d-j log p|,0), and U_h(d) = the same sum with 2 p^{j/2} in place of a_{p,j}. For d up to 10.5 use every prime power up to e^10.8 = 49021. Evaluate on a grid of step 0.01 with a sorted array and np.searchsorted. Check: S_h(10.5) = 0.255, U_h(10.5) = 34.39, minimum of S_h = -0.613 near d = 6.38. Never draw a line through the 22 table rows."
+    },
+    {
+      "id": "cliff",
+      "kind": "Surface",
+      "spec": "Gray wall with x = 1.12*(d-5.25), y = 0.2+3.0v, z = k*U_h(d)*(3v^2-2v^3), k = 4.6/34.39, resolution (60,14), gray_wall_ramp."
+    },
+    {
+      "id": "real_sum_thread",
+      "kind": "VGroup",
+      "spec": "S_h(d) drawn with the SAME k and the same x at y = -1.4, in tube pieces of length 0.1 in d, radius 0.05, halo=False, coral above zero and blue below. One long tube with a halo turns dark, so use pieces."
+    },
+    {
+      "id": "wave_ribbon",
+      "kind": "Surface",
+      "spec": "The exact term of the real zero r = 5.0032i in S_h: z = -2 Re[(2 sinh(h r/2)/r)^2 e^{r d}], h = 0.3, x = 1.15*(d-5), d in (0,10), y from -2.6 to -2.0, ivory, resolution (160,3). Its amplitude is 0.149 for every d."
+    },
+    {
+      "id": "horn_sheet",
+      "kind": "Surface",
+      "spec": "The same expression with r = delta + 5.0032i, delta = 0.25*v across the sheet, y = -0.6+3.8v, colours #3f4d5a, #93a1ad, #faf9f5, resolution (160,16)."
+    },
+    {
+      "id": "pit_marker",
+      "kind": "VGroup",
+      "spec": "At the left end x = -6.3 a gold line along y, from -3 to 3.4 at z = 0, and an ivory ring on it for the real pit. A second pale dashed ring is the hypothetical pit."
+    },
+    {
+      "id": "a06_growth",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "e^{\\delta d}",
+          "\\cos(td)"
+        ],
+        "colors": {
+          "0": "ivory",
+          "1": "gray"
+        },
+        "use": "card, font size 46, with the small words 'shape of the wave'"
+      }
+    },
+    {
+      "id": "a06_bridge",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\int_0^\\infty",
+          "S_h(x)",
+          "e^{-zx}dx",
+          "=",
+          "-",
+          "\\left(\\frac{2\\sinh(hz/2)}{z}\\right)^2",
+          "\\frac{L'}{L}(E,1+z)"
+        ],
+        "colors": {
+          "0": "gray",
+          "1": "ivory",
+          "2": "gray",
+          "5": "gray",
+          "6": "gold"
+        },
+        "font_size": 50
+      }
+    },
+    {
+      "id": "points_f25",
+      "kind": "data",
+      "spec": "All 32 points of y^2+y = x^3-x over F_25 = F_5[r], r^2 = 2, with the point at infinity, listed by program. Frobenius raises both coordinates to the 5th power: 8 points stay fixed and 24 are swapped in 12 pairs. Order for the picture: fixed points at the places 2, 6, 10, 14, 17, 21, 25, 29, and every swapped pair at (k, 31-k)."
+    },
+    {
+      "id": "bead_ring",
+      "kind": "VGroup",
+      "spec": "32 beads on a circle of radius 3.1 in the order of points_f25. The point at infinity is one of the 8 fixed beads and carries a small ring."
+    },
+    {
+      "id": "square_floor",
+      "kind": "Surface",
+      "spec": "Lit slate square 8.7 by 8.7, resolution (32,32), z = -0.06; place k is at 0.27*(k-15.5) on both axes."
+    },
+    {
+      "id": "diagonal_beads",
+      "kind": "VGroup",
+      "spec": "Gamma_0: 32 ivory spheres of radius 0.085 at (k,k)."
+    },
+    {
+      "id": "frobenius_beads",
+      "kind": "VGroup",
+      "spec": "Gamma_1: spheres of radius 0.085 at (F(k),k), olive with a lit side; at the 8 fixed places they coincide with the ivory ones."
+    },
+    {
+      "id": "crossing_columns",
+      "kind": "VGroup",
+      "spec": "8 ivory light columns of height 1.6 at the common points."
+    },
+    {
+      "id": "a07_crossing_p5",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\Gamma_0\\cdot\\Gamma_1",
+          "=",
+          "\\#C(\\mathbb{F}_5)",
+          "=",
+          "8"
+        ],
+        "colors": {
+          "0": "olive",
+          "2": "ivory",
+          "4": "ivory"
+        },
+        "use": "card, font size 44"
+      }
+    },
+    {
+      "id": "a07_crossing",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\Gamma_0\\cdot\\Gamma_j",
+          "=",
+          "\\#C(\\mathbb{F}_{p^j})"
+        ],
+        "colors": {
+          "0": "olive",
+          "2": "ivory"
+        },
+        "font_size": 72
+      }
+    },
+    {
+      "id": "bowl",
+      "kind": "Surface",
+      "spec": "z = 0.5*(n0^2 + a*n0*n1 + 5*n1^2) over the FIXED footprint n0^2 - 2 n0 n1 + 5 n1^2 <= 6. Build it with the eigenvectors V and eigenvalues e of [[1,-1],[-1,5]]: n = V.(sqrt(6) rho (cos t/sqrt(e0), sin t/sqrt(e1))), rho in (0.001,1), t in (0,TAU), x = 1.25 n0, y = 1.25 n1, resolution (30,64). Colours #1b2a3d, #788c5d, #faf9f5; the part under the floor is blue #6a9bcc. The parameter a is a ValueTracker, true value -2."
+    },
+    {
+      "id": "a07_positivity",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "-\\tfrac12(D^\\circ)^2",
+          "=",
+          "\\left|\\sum_i n_i\\pi_p^i\\right|^2",
+          "\\ge 0"
+        ],
+        "colors": {
+          "0": "ivory",
+          "2": "olive",
+          "3": "ivory"
+        },
+        "use": "card, font size 40"
+      }
+    },
+    {
+      "id": "a07_bowl_general",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "n_0^2",
+          "+",
+          "a_p",
+          "n_0n_1",
+          "+",
+          "p\\,n_1^2"
+        ],
+        "colors": {
+          "2": "coral"
+        },
+        "use": "card, font size 44"
+      }
+    },
+    {
+      "id": "dashed_square",
+      "kind": "VGroup",
+      "spec": "Gray dashed outline 5.6 by 5.6; its lower edge is a solid glowing ivory line."
+    },
+    {
+      "id": "a08_missing_square",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\operatorname{Spec}\\mathbb{Z}",
+          "\\times",
+          "\\operatorname{Spec}\\mathbb{Z}"
+        ],
+        "colors": {
+          "0": "ivory",
+          "1": "gray",
+          "2": "gray"
+        },
+        "font_size": 48
+      }
+    },
+    {
+      "id": "edge_sliders",
+      "kind": "VGroup",
+      "spec": "A horizontal ivory edge at y = -1.0, 9 units long, with two ivory marks above it for y and F^n y. Each mark carries a short vertical slider with one bright bead."
+    },
+    {
+      "id": "bands",
+      "kind": "VGroup",
+      "spec": "Two ivory vaults, one lit_surface each: height (1.35+0.12 cos(TAU v + c))*(1-(2u-1)^6), 5.2 long, resolution (24,24), colours #8c8a84, #d8d6cc, #faf9f5. The x axis is TRUE TO SCALE in log frequency: 6.333 units for 1, so h = 0.3 is the width 1.9. Band I has its centre at x = -4.0. Band J has its centre at x = -4.0+6.333*d and stops at x = 3.8, that is d = 1.2316."
+    },
+    {
+      "id": "phase_arches",
+      "kind": "VGroup",
+      "spec": "Four olive arches at y = -1.95, -0.65, 0.65, 1.95 that join t on I to t + log p on J: horizontal span exactly 6.333*log p, z = 1.75+1.5 sin(pi s). They exist only while h-|d-log p| > 0: first for p = 2, then for p = 3. At the stop only p = 3 is drawn (log 3 = 1.0986, overlap 0.167), and the tag says so."
+    },
+    {
+      "id": "phase_arrows",
+      "kind": "VGroup",
+      "spec": "Dark olive #5d6e45 sticks of length 0.65 with a small ball at the tip, at both feet of each arch. The direction on J is the direction on I turned by theta_3 = arccos(-3/(2 sqrt 3)) = 150 degrees, computed from a_3 = -3."
+    },
+    {
+      "id": "a08_phase",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "(t,\\gamma)",
+          "\\;\\longleftrightarrow\\;",
+          "(t+j\\log p,",
+          "\\gamma h_p^j",
+          ")",
+          ",\\quad",
+          "2\\Re(h_p^j)",
+          "=",
+          "b(p^j)"
+        ],
+        "colors": {
+          "0": "olive",
+          "2": "ivory",
+          "3": "olive",
+          "6": "olive",
+          "8": "coral"
+        },
+        "use": "card, font size 36"
+      }
+    },
+    {
+      "id": "a08_overlap",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\bigl|I\\cap(J-j\\log p)\\bigr|",
+          "=",
+          "(h-|d-j\\log p|)_+"
+        ],
+        "colors": {
+          "0": "ivory",
+          "2": "ivory"
+        },
+        "use": "card, font size 38"
+      }
+    },
+    {
+      "id": "a08_energy",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "E(P,w-\\mu)",
+          "=",
+          "-d(K_w(P))",
+          "-",
+          "(w-\\mu)\\nu",
+          "\\ge 0"
+        ],
+        "colors": {
+          "0": "gray",
+          "2": "ivory",
+          "4": "gray",
+          "5": "ivory"
+        },
+        "font_size": 56
+      }
+    },
+    {
+      "id": "a08_saving",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\mathcal R(P)",
+          "-",
+          "\\mu\\nu",
+          "\\le",
+          "\\sum_I\\xi(P_I)"
+        ],
+        "colors": {
+          "0": "coral",
+          "2": "gray",
+          "3": "ivory",
+          "4": "gray"
+        },
+        "font_size": 68
+      }
+    },
+    {
+      "id": "bound_plate",
+      "kind": "Surface",
+      "spec": "Flat gray glowing bar 9 by 0.18 units, first below the formula and then above it."
+    },
+    {
+      "id": "ceiling_plate",
+      "kind": "Surface",
+      "spec": "Heavy gray slab 10 by 4 units at z = 2.0 with a front face 0.35 high, slightly uneven, lit."
+    },
+    {
+      "id": "loose_thread",
+      "kind": "VGroup",
+      "spec": "Schematic thread along x from -5 to 5 at y = -0.6, tube pieces of length 0.25, radius 0.06, halo=False, coral above its middle height and blue below, trembling."
+    },
+    {
+      "id": "a09_two_profiles",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "e^{t/2}",
+          "P_\\pm(t,\\gamma)",
+          "=",
+          "1_I(t)",
+          "(2+u(\\gamma))",
+          "+",
+          "1_J(t)",
+          "(2",
+          "\\pm",
+          "v(\\gamma))"
+        ],
+        "colors": {
+          "0": "gray",
+          "1": "ivory",
+          "3": "ivory",
+          "4": "olive",
+          "6": "ivory",
+          "7": "ivory",
+          "8": "bright ivory",
+          "9": "olive"
+        },
+        "width": "12.4 units, one row"
+      }
+    },
+    {
+      "id": "relief_plus",
+      "kind": "Surface",
+      "spec": "Scaled height e^{t/2}P_+, hung upside down: x in (-5.4,5.4), y in (-2.2,2.2), phi = TAU*v, z = 2.7 - 0.6*(e_I(x)(2+cos phi) + e_J(x)(2+cos phi)), with soft bands e(x) = max(0, 1-((x-c)/2.2)^6), c = -2.9 for I and +2.9 for J. Resolution (54,24), relief_ramp."
+    },
+    {
+      "id": "relief_minus",
+      "kind": "Surface",
+      "spec": "Standing relief: z = -2.7 + 0.6*(e_I(2+cos phi) + e_J(2+s*cos phi)). The ValueTracker s goes from +1 to -1 once. The final state is s = -1. On each band the bracket stays between 1 and 3."
+    },
+    {
+      "id": "sign_plus",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "+"
+        ],
+        "color": "bright ivory, glow copies",
+        "font_size": 96
+      }
+    },
+    {
+      "id": "sign_minus",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "-"
+        ],
+        "color": "bright ivory, glow copies",
+        "font_size": 96
+      }
+    },
+    {
+      "id": "thread_B",
+      "kind": "VGroup",
+      "spec": "Schematic thread along x from -5.2 to 5.2 at y = -2.45, in front of the reliefs: z = m + amp*sin(1.7x+phase)*cos(0.6x+0.4). Trackers: m (middle height), amp (0.30, at the end 0.16), phase (trembling). Tube pieces of length 0.325, coral above zero and blue below."
+    },
+    {
+      "id": "column_A",
+      "kind": "VGroup",
+      "spec": "Solid gray cylinder, radius 0.25, at (5.9,-1), z from -1.3 to 1.3, with a gray letter A beside it. Its height wavers by a few percent."
+    },
+    {
+      "id": "a09_plus",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "A",
+          "+",
+          "B",
+          "\\le",
+          "C"
+        ],
+        "colors": {
+          "0": "gray",
+          "1": "ivory",
+          "2": "coral",
+          "4": "ivory"
+        },
+        "use": "card, font size 46"
+      }
+    },
+    {
+      "id": "a09_minus",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "A",
+          "-",
+          "B",
+          "\\le",
+          "C"
+        ],
+        "colors": {
+          "0": "gray",
+          "1": "ivory",
+          "2": "blue",
+          "4": "ivory"
+        },
+        "use": "same card, directly under a09_plus, letters aligned, font size 46"
+      }
+    },
+    {
+      "id": "a09_trap",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "|B|",
+          "\\le",
+          "C",
+          "-",
+          "A"
+        ],
+        "colors": {
+          "0": "coral",
+          "2": "ivory",
+          "4": "gray"
+        },
+        "use": "card, font size 60"
+      }
+    },
+    {
+      "id": "four_strands",
+      "kind": "VGroup",
+      "spec": "Four thin tubes along x from -5 to 5 at y = -1.0 on a helix, phases 0, pi/2, pi, 3pi/2, whose radius shrinks from 0.7 to 0.08. All four are coral and blue like the thread."
+    },
+    {
+      "id": "a10_cord",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "B_1+B_2+B_3+B_4",
+          "=",
+          "\\tfrac12",
+          "S_h(d)",
+          "+",
+          "O_{E,h}(1)"
+        ],
+        "colors": {
+          "0": "coral",
+          "2": "gray",
+          "3": "ivory",
+          "5": "gray"
+        },
+        "font_size": 50
+      }
+    },
+    {
+      "id": "a10_chain",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "S_h(d)=O_{E,h}(1)",
+          "\\;\\Longrightarrow\\;",
+          "\\Re\\rho\\le 1",
+          "\\;\\Longrightarrow\\;",
+          "\\Re\\rho=1"
+        ],
+        "colors": {
+          "0": "ivory",
+          "2": "gold",
+          "4": "gold"
+        },
+        "use": "card, font size 38; the parts arrive one after another at their final places"
+      }
+    },
+    {
+      "id": "ray_circle",
+      "kind": "VGroup",
+      "spec": "Thin gray circle of radius 2.7, centre (-3.0,0), with olive glow rays and bright tips. The angles are (m-2k)*theta_2 for k = 0..m, theta_2 = arccos(-2/(2 sqrt 2)) = 135 degrees, with a_2 = -2 counted from y^2+y = x^3-x^2 mod 2."
+    },
+    {
+      "id": "a11_fan_m1",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "m=1",
+          ":\\quad",
+          "\\theta_p",
+          ",\\;",
+          "-\\theta_p"
+        ],
+        "colors": {
+          "0": "ivory",
+          "2": "olive",
+          "4": "olive"
+        },
+        "font_size": 56
+      }
+    },
+    {
+      "id": "a11_fan_m2",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "m=2",
+          ":\\quad",
+          "2\\theta_p",
+          ",\\;",
+          "0",
+          ",\\;",
+          "-2\\theta_p"
+        ],
+        "colors": {
+          "0": "ivory",
+          "2": "olive",
+          "4": "olive",
+          "6": "olive"
+        },
+        "font_size": 56
+      }
+    },
+    {
+      "id": "a11_fan_m3",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "m=3",
+          ":\\quad",
+          "3\\theta_p",
+          ",\\;",
+          "\\theta_p",
+          ",\\;",
+          "-\\theta_p",
+          ",\\;",
+          "-3\\theta_p"
+        ],
+        "colors": {
+          "0": "ivory",
+          "2": "olive",
+          "4": "olive",
+          "6": "olive",
+          "8": "olive"
+        },
+        "font_size": 50
+      }
+    },
+    {
+      "id": "a11_sym_factor",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\prod_{k=0}^m",
+          "(1-",
+          "\\pi_p^{m-k}\\bar\\pi_p^{k}",
+          "p^{-s}",
+          ")^{-1}"
+        ],
+        "colors": {
+          "0": "ivory",
+          "2": "olive",
+          "3": "gray"
+        },
+        "font_size": 56
+      }
+    },
+    {
+      "id": "three_canyons",
+      "kind": "VGroup",
+      "spec": "Canyon axes at x = -4.5, 0, 4.5; y = 0.72 t - 4.6; half width 1.9. m = 1: the real 11a3 surface, z = 0.55*H(r,t)-1.9 with r = knot(u,[0,1,2]), t = knot(v,[0,6.363,8.604,10.036,11.451,12]). m = 2 and 3: schematic walls z = 0.55*log(1+4*(4.9*|r-1|^1.6+1.6*min(1,D)))-1.9, D = the smallest hypot(2.2(r-1),1.4(t-c)) over the computed zeros c, up to t = 8 and t = 5. Resolution (20,40) each, slate ramp. Gold tube on each axis at z = 0.35. Ivory spheres of radius 0.11 on the lines at 6.363, 8.604, 10.036, 11.451; 3.899, 4.735, 6.189, 7.312; 2.320, 3.592, 4.623. There is no pit at t = 0. The last 0.6 of each range fades into haze."
+    },
+    {
+      "id": "a11_line_m2",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\Re s",
+          "=",
+          "\\tfrac{3}{2}"
+        ],
+        "color": "gold",
+        "font_size": 38
+      }
+    },
+    {
+      "id": "a11_line_m3",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\Re s",
+          "=",
+          "2"
+        ],
+        "color": "gold",
+        "font_size": 38
+      }
+    },
+    {
+      "id": "a11_theorem_1_2",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\text{For every }",
+          "E/\\mathbb{Q}",
+          "\\text{ and integer }",
+          "m\\ge 1",
+          ",\\text{ all zeros of }",
+          "\\Lambda_m(s-m/2)",
+          "\\text{ lie on }",
+          "\\Re s",
+          "=",
+          "(m+1)/2",
+          "."
+        ],
+        "colors": {
+          "9": "gold",
+          "others": "ivory"
+        },
+        "layout": "two rows, break after part 4, total width 12 units, font size 46"
+      }
+    },
+    {
+      "id": "three_gold_lines",
+      "kind": "VGroup",
+      "spec": "Three gold tubes along y at x = -4.5, 0, 4.5 with the lengths of the three canyons."
+    },
+    {
+      "id": "a12_theorem_1_1",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\text{For every elliptic curve }",
+          "E",
+          "\\text{ over }",
+          "\\mathbb{Q}",
+          ",\\text{ every zero of }",
+          "\\Lambda(E,s)",
+          "\\text{ has }",
+          "\\text{real part }1",
+          "."
+        ],
+        "colors": {
+          "7": "gold",
+          "others": "ivory"
+        },
+        "layout": "two rows, break after part 3, font size 54"
+      }
+    },
+    {
+      "id": "lean_outline",
+      "kind": "VGroup",
+      "spec": "Cool gray-white #e6e4dc tube, radius 0.035, along the four edges of the first canyon surface at x = -4.5+1.95(r-1), z = 0.55 H(r,t)-1.9+0.06. A flat rectangle floats beside the canyon and looks wrong, so follow the surface."
+    },
+    {
+      "id": "stone_slab",
+      "kind": "VGroup",
+      "spec": "Gray stone slab 10.4 wide in the plane y = -5.6, z from -1.3 to 1.7, top face 0.5 deep, lit from the left, colours #4b4a47, #77756f, #d8d6cc."
+    },
+    {
+      "id": "plate_one",
+      "kind": "Text",
+      "spec": "Fixed-in-frame dark plate over the slab, four rows, font size 34: 'Preprint. Author line: OpenAI. December 19, 2026' / 'The Riemann hypothesis for elliptic curves over Q' / 'and their symmetric powers' / 'Repository openai/math, family 386'."
+    },
+    {
+      "id": "plate_two",
+      "kind": "Text",
+      "spec": "Same plate, two rows, font size 38: 'The numbers for 37a1 and 11a3 were computed for this film.' / 'A few curves illustrate. They do not test the statement.'"
+    }
+  ],
+  "acts": [
+    {
+      "act": 1,
+      "title": "Why a line?",
+      "seconds": 32.0,
+      "set_piece": "The landscape log(1+4|Lambda|e^{pi|Im s|/2}) of 37a1 seen from the side, with pits hanging below the ground as dark funnels; every height and every pit position is computed from the coefficients of the curve.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "TILT_3D",
+          "s": 5.0,
+          "do": "Build terrain_37, terrain_37_near, pit_rings (six, not yet lit), star_field and haze from landscape_fn and knot_fn while they are still invisible. Set the camera in 0.1 s to phi 60, theta -24, zoom 1.0, centre (-0.6,-7.8,-0.6) while the screen is dark. Fade the light in over 0.8 s. Then one glide of 4.0 s along +y to centre (-0.8,-3.0,0), phi 57, theta -16, zoom 0.95. The pit at t = 0 lies near the lower left at the start (checked still); its ring lights first. tag: 'computed for this film'. No other text.",
+          "target": {
+            "object": "terrain_37_near",
+            "part": null
+          },
+          "caption": "This landscape was computed from one short equation."
+        },
+        {
+          "b": 2,
+          "verb": "TILT_3D",
+          "s": 5.0,
+          "do": "Camera run 4.4 s, slow at both ends, to phi 54, theta -8, zoom 0.92, centre (-1.2,0,0.6). Checked still: the terrain fills the frame and five funnels hang below the front edge. terrain_37_near leaves the frame on the left. The five pit_rings light from left to right as the camera arrives.",
+          "target": {
+            "object": "pit_rings",
+            "part": null
+          },
+          "caption": "The ground falls into deep pits. Each pit is a zero."
+        },
+        {
+          "b": 3,
+          "verb": "ORBIT",
+          "s": 3.5,
+          "do": "Slow drift of theta from -8 at 0.06 rad/s for 3.5 s, everything else fixed. No new object.",
+          "target": {
+            "object": "terrain_37",
+            "part": null
+          },
+          "caption": "Height is on a log scale. In a pit it is exactly zero."
+        },
+        {
+          "b": 4,
+          "verb": "TILT_3D",
+          "s": 5.0,
+          "do": "One unbroken bank and climb of 4.4 s to phi 24, theta -90, zoom 0.57, centre (0,-0.7,0). In the first half fade terrain_37 into terrain_37_full, so that the right slope is complete, and fade terrain_37_near out. The five pit_rings now stand in one vertical row. Do not draw the line yet: the eye must find it first. Hold 0.6 s.",
+          "target": {
+            "object": "terrain_37_full",
+            "part": null
+          },
+          "caption": "From above, every pit in view stands in one row."
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 3.3,
+          "do": "gold_line burns in from near to far in 1.6 s and passes over each ring. Then a01_critical_line fades in, fixed in frame, to the right of the near end of the line, clear of the terrain. Hold.",
+          "target": {
+            "object": "a01_critical_line",
+            "part": 2
+          },
+          "caption": "One straight line. Every pit in view has position one."
+        },
+        {
+          "b": 6,
+          "verb": "HEADLINE",
+          "s": 3.2,
+          "do": "Remove the caption, the tag and a01_critical_line first (0.3 s). Dim terrain_37_full and pit_rings to 30 percent; gold_line stays lit. Headline 'Why a line?', font size 96, centre, fade in 0.5 s, hold 1.8 s, fade out 0.6 s.",
+          "target": {
+            "object": "gold_line",
+            "part": null
+          },
+          "caption": ""
+        },
+        {
+          "b": 7,
+          "verb": "ZOOM_IN",
+          "s": 2.2,
+          "do": "Camera run 1.8 s to phi 10, theta -90, zoom 2.2, centred on the ring of t = 6.870 at (0,-1.24) on the terrain. This ring of pit_rings closes into carried_point. terrain_37_full, gold_line and the other rings fade.",
+          "target": {
+            "object": "pit_rings",
+            "part": null
+          },
+          "caption": "Keep one pit. It becomes one point of light."
+        },
+        {
+          "b": 8,
+          "verb": "PULL_BACK",
+          "s": 1.6,
+          "do": "pull_back in 1.3 s to phi 0, theta -90, zoom 1, station centre, while carried_point glides to the station centre. Only carried_point and star_field remain.",
+          "target": {
+            "object": "carried_point",
+            "part": null
+          },
+          "caption": "Where does it come from? From a curve."
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "title": "Every prime makes one small error",
+      "seconds": 42.0,
+      "set_piece": "The 29 by 29 grid of remainders rolled into a torus that carries the 23 computed solutions as lights, followed by the computed errors of the first eleven primes standing between two curved walls at plus and minus 2 sqrt(p).",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3.0,
+          "do": "carried_point (this act builds its own copy) waits at the centre at 30 percent. star_field behind. Headline in two rows, font size 72: 'Every prime makes / one small error'. In 0.6 s, hold 1.8 s, out 0.6 s.",
+          "target": {
+            "object": "carried_point",
+            "part": null
+          },
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 3.4,
+          "do": "Camera to phi 18 in 0.8 s. carried_point becomes a spark that runs once around the oval of real_curve and up its open branch in 2.4 s, leaving light behind it. a02_curve is written at (3.6,1.5) at the same time.",
+          "target": {
+            "object": "a02_curve",
+            "part": 0
+          },
+          "caption": "A short equation. Its solutions form a curve."
+        },
+        {
+          "b": 3,
+          "verb": "TRANSFORM",
+          "s": 3.6,
+          "do": "Camera back to phi 0 in 0.8 s. real_curve fades out while grid_5 fades in at the same place. Do not slide points of the curve onto the grid: the dots are solutions in another number system. ReplacementTransform a02_curve into a02_curve_mod_5 in 1.4 s; the part (mod 5) arrives last and pulses.",
+          "target": {
+            "object": "a02_curve_mod_5",
+            "part": 3
+          },
+          "caption": "Now use only the remainders after division by five."
+        },
+        {
+          "b": 4,
+          "verb": "SHOW",
+          "s": 4.2,
+          "do": "a02_curve_mod_5 leaves (0.3 s). dots_5 light one by one, 0.35 s each, in the order (0,0), (0,4), (1,0), (1,4), (2,2), (4,0), (4,4); counter at (3.6,0) follows from 1 to 7. Pause 0.3 s. infinity_bead blinks at (0.6,2.8), clear of the grid, and counter becomes 8.",
+          "target": {
+            "object": "dots_5",
+            "part": null
+          },
+          "caption": "Count: seven on the grid, plus one point at infinity."
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 4.2,
+          "do": "grid_5 and counter fade. Six expected_rings appear in one row at y = -0.6, spacing 1.0, while part 2 (p+1) of a02_error_definition is written at y = 1.8. The eight beads (dots_5 and infinity_bead) fly over while part 4 is written; part 0, a_p, comes last. Six beads fill the rings. Two are left over at the right end and turn blue.",
+          "target": {
+            "object": "a02_error_definition",
+            "part": 0
+          },
+          "caption": "Expected: p plus one. The miss is the error."
+        },
+        {
+          "b": 6,
+          "verb": "ZOOM_IN",
+          "s": 3.0,
+          "do": "In 0.6 s a02_error_definition becomes a02_error_p5 in place, and the two blue beads move to just below part 6. zoom_to part 6 at zoom 2.4 in 1.4 s, phi 0. All other parts at 25 percent.",
+          "target": {
+            "object": "a02_error_p5",
+            "part": 6
+          },
+          "caption": "Two points too many, so the error is minus two."
+        },
+        {
+          "b": 7,
+          "verb": "PULL_BACK",
+          "s": 3.4,
+          "do": "pull_back to zoom 1 in 1.2 s while a02_error_p5 becomes a02_error_p29 at y = 2.2 and expected_rings becomes 30 rings in three rows of ten below it. 24 beads fill rings in one wave (1.0 s). The six empty rings glow coral.",
+          "target": {
+            "object": "a02_error_p29",
+            "part": 6
+          },
+          "caption": "Prime 29: six places stay empty. The error is plus six."
+        },
+        {
+          "b": 8,
+          "verb": "TILT_3D",
+          "s": 4.6,
+          "do": "Formula and rings fade (0.3 s). A flat 29 by 29 sheet with its 23 lights curls into a tube and then bends into torus_29 (2.6 s; two morphs between three surfaces of equal resolution are enough). Camera moves at once to phi 50, theta -60, zoom 0.88, centre (0,0,0), and theta sweeps on to -40 without a stop. Checked still at theta -45: a heavy lit solid, about 15 lights visible. infinity_bead hovers apart at (5.4,1.0,2.4) and never touches the torus. tag: 'the wrapped grid, not the curve'.",
+          "target": {
+            "object": "torus_29",
+            "part": null
+          },
+          "caption": "After 28 comes 0 again, so the grid closes up."
+        },
+        {
+          "b": 9,
+          "verb": "TRANSFORM",
+          "s": 4.4,
+          "do": "torus_29 and infinity_bead sink and fade (0.6 s). Camera to phi 80, theta -98, zoom 0.90, centre (0,0,0.3) in 1.8 s. hasse_walls open from left to right (1.2 s). Then error_posts grow from the axis at an even beat (1.4 s), with values from ap_fn. Keep phi near 80: at a lower camera angle the posts seem to pass the wall. a02_hasse on the card with the small gray word 'Hasse'.",
+          "target": {
+            "object": "a02_hasse",
+            "part": 2
+          },
+          "caption": "Hasse proved it: every error stays between these two walls."
+        },
+        {
+          "b": 10,
+          "verb": "ORBIT",
+          "s": 2.6,
+          "do": "theta drifts from -98 at 0.06 rad/s. The blue posts pulse once, then the coral posts. At the end the post of p = 5 in error_posts brightens. The card stays.",
+          "target": {
+            "object": "error_posts",
+            "part": null
+          },
+          "caption": "Blue: too many points. Coral: too few."
+        },
+        {
+          "b": 11,
+          "verb": "RETURN_2D",
+          "s": 2.4,
+          "do": "Card, hasse_walls and all other posts fade. Camera to phi 0, theta -90, zoom 1, station centre in 1.8 s, while the post of p = 5 lies down and becomes the horizontal blue error_bar at the centre.",
+          "target": {
+            "object": "error_bar",
+            "part": null
+          },
+          "caption": "Take the error of the prime five with us."
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "title": "Each error is an angle",
+      "seconds": 40.0,
+      "set_piece": "An amphitheatre of 24 solid blocks on a half circle, the real histogram of the angles of 6056 primes, coral on one half and blue on the other, with the Sato-Tate curve as a tube along its rim; heights and curve are computed from the counts.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 3.0,
+          "do": "error_bar lies at the centre at 30 percent, star_field behind. Headline 'Each error is an angle', font size 80. In 0.6 s, hold 1.8 s, out 0.6 s.",
+          "target": {
+            "object": "error_bar",
+            "part": null
+          },
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4.0,
+          "do": "half_circle draws itself (1.0 s) at centre (-2.6,-1.6), radius 3.4 = 2 sqrt(5). error_bar moves onto the diameter and runs from the centre to the left, length 3.4/sqrt(5) = 1.52. A thin vertical beam rises from its end to the arc (0.7 s) and lights a bead. theta_arc then opens from the right end to the bead (1.0 s).",
+          "target": {
+            "object": "theta_arc",
+            "part": null
+          },
+          "caption": "Lay the error flat. A beam lifts it to the circle."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 4.6,
+          "do": "a03_error_is_angle is written at (3.6,1.2) in three steps of about 1.2 s: parts 0 and 1 while error_bar flashes; part 2 while the radius of half_circle flashes gray; parts 3 and 4 while theta_arc flashes. Hold 1 s.",
+          "target": {
+            "object": "a03_error_is_angle",
+            "part": 2
+          },
+          "caption": "The error is its largest size times a cosine."
+        },
+        {
+          "b": 4,
+          "verb": "ZOOM_IN",
+          "s": 3.0,
+          "do": "zoom_to part 4 at zoom 2.8 in 1.5 s, phi 0. Other parts at 20 percent. A small olive copy of theta_arc draws itself around the symbol. Hold 1.2 s.",
+          "target": {
+            "object": "a03_error_is_angle",
+            "part": 4
+          },
+          "caption": "The angle carries the whole error of this prime."
+        },
+        {
+          "b": 5,
+          "verb": "PULL_BACK",
+          "s": 2.6,
+          "do": "pull_back to zoom 1 in 1.2 s. a03_error_is_angle and error_bar leave. half_circle slides to its common form, radius 4.2, centre (0,-2.0). A blue bead stands at 116.6 degrees and a coral bead arrives at 56.1 degrees. a03_theta_5 stands above the arc at y = 3.1.",
+          "target": {
+            "object": "a03_theta_5",
+            "part": 6
+          },
+          "caption": "Prime five: 116.6 degrees. Prime 29: 56.1 degrees."
+        },
+        {
+          "b": 6,
+          "verb": "TILT_3D",
+          "s": 5.6,
+          "do": "a03_theta_5 leaves. Camera to phi 60, theta -75, zoom 0.82, centre (0,0,1.0) in 2.0 s. About 200 beads rain onto the arc (LaggedStart, 3.4 s) while the blocks of sato_tate_hill grow under them to their real heights. Bead colours follow the side. tag: '37a1, primes below 60000, computed for this film'.",
+          "target": {
+            "object": "sato_tate_hill",
+            "part": null
+          },
+          "caption": "6056 primes fall into 24 equal groups of angles."
+        },
+        {
+          "b": 7,
+          "verb": "ORBIT",
+          "s": 4.0,
+          "do": "theta sweeps from -75 to -98 at 0.1 rad/s. The light rakes over the uneven tops. The bars are not smoothed.",
+          "target": {
+            "object": "sato_tate_hill",
+            "part": null
+          },
+          "caption": "Few errors reach their limit. Most angles stand in the middle."
+        },
+        {
+          "b": 8,
+          "verb": "SHOW",
+          "s": 4.4,
+          "do": "sato_tate_curve draws itself from right to left in 2.2 s while theta drifts on to about -106. a03_sato_tate on the card, with the small gray words 'known before this paper'. The tube passes a little above some bars and a little below others.",
+          "target": {
+            "object": "a03_sato_tate",
+            "part": 1
+          },
+          "caption": "A smooth law, known before this paper: Sato-Tate."
+        },
+        {
+          "b": 9,
+          "verb": "BEAT",
+          "s": 3.2,
+          "do": "The card fades. The coral half of sato_tate_hill pulses once, then the blue half. theta drifts at 0.04 rad/s. Nothing else.",
+          "target": {
+            "object": "sato_tate_hill",
+            "part": null
+          },
+          "caption": "Balanced on average. But how well do the errors cancel?"
+        },
+        {
+          "b": 10,
+          "verb": "RETURN_2D",
+          "s": 2.4,
+          "do": "sato_tate_hill sinks and fades with sato_tate_curve and the tag. Camera to the rest pose in 1.8 s. The bead of p = 5 with a small theta_arc glides to the station centre.",
+          "target": {
+            "object": "theta_arc",
+            "part": null
+          },
+          "caption": "One bead and its angle travel on."
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "title": "All the errors build one landscape",
+      "seconds": 38.0,
+      "set_piece": "A chain of heavy interlocked rings, one for each prime and coloured by its computed error, in front of the full symmetric landscape of 37a1, whose five pits later flip into gold needles at the computed zeros.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.8,
+          "do": "One blue bead with a small olive theta_arc glows at the centre at 30 percent, star_field behind. Headline in two rows, font size 72: 'All the errors / build one landscape'. In 0.6 s, hold 1.6 s, out 0.6 s.",
+          "target": {
+            "object": "theta_arc",
+            "part": null
+          },
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4.2,
+          "do": "The bead moves to (-4.0,0) and opens into arrow_pair (1.0 s), with tips exactly at -1+2i and -1-2i. a04_local_factor is written at (1.8,0.6): part 0 first (1.0 s), then parts 1 and 2 with the upper arrow, then part 3 with the lower arrow. Small gray note below: 'pi_p is a complex number, not 3.14159'.",
+          "target": {
+            "object": "a04_local_factor",
+            "part": 0
+          },
+          "caption": "The prime five becomes two arrows and one small factor."
+        },
+        {
+          "b": 3,
+          "verb": "TILT_3D",
+          "s": 4.8,
+          "do": "Formula, note and arrow_pair fade into the third link of prime_chain. Camera to phi 50, theta -90, zoom 0.54, centre (0,-1.0,0) in 2.0 s. The links lock from left to right (2.8 s); with each group of links one more slice of terrain_37_full (from landscape_fn and knot_fn) comes out of haze, and pit_rings light last. a04_euler_product on the card. tag: 'assembly is schematic'. Never say that the product converges at the canyon. Checked still at zoom 0.58 without a card; 0.54 leaves room for the card.",
+          "target": {
+            "object": "a04_euler_product",
+            "part": 3
+          },
+          "caption": "One link for each prime. Together they make one function."
+        },
+        {
+          "b": 4,
+          "verb": "TRANSFORM",
+          "s": 3.8,
+          "do": "The card changes: L(E,s) moves from a04_euler_product to its place in a04_completed (1.2 s), then the two gray factors arrive. prime_chain dims to 35 percent. theta drifts from -90 to -86. tag: 'computed for this film, log scale'.",
+          "target": {
+            "object": "a04_completed",
+            "part": 4
+          },
+          "caption": "The height comes from this. Two gray factors complete it."
+        },
+        {
+          "b": 5,
+          "verb": "TRANSFORM",
+          "s": 3.8,
+          "do": "Camera to phi 32, theta -90, zoom 0.50, centre (0,-0.2,0) in 1.8 s; prime_chain fades to 15 percent. gold_line lights and mirror_sheet rises from it (1.0 s). The card becomes a04_mirror with a small gray second row: 'known: Wiles; Taylor-Wiles; Breuil-Conrad-Diamond-Taylor'. One pulse of light runs up the right slope and its reflection up the left slope at the same time.",
+          "target": {
+            "object": "a04_mirror",
+            "part": 3
+          },
+          "caption": "Known through modularity: left and right mirror each other."
+        },
+        {
+          "b": 6,
+          "verb": "SHOW",
+          "s": 4.0,
+          "do": "Camera to phi 30, zoom 0.54 in 1.0 s. The right ring of ghost_pits opens at x = +1.5, t = 7.4 (0.7 s); its partner opens at x = -1.5 at the same height 0.3 s later. tag: 'hypothetical'. Checked still: two dashed rings on the two slopes, clearly off the row of real pits.",
+          "target": {
+            "object": "ghost_pits",
+            "part": null
+          },
+          "caption": "A pit on the right would have a partner on the left."
+        },
+        {
+          "b": 7,
+          "verb": "BEAT",
+          "s": 2.6,
+          "do": "mirror_sheet flashes once. The right ghost goes out and the left one goes out 0.2 s later. Hold.",
+          "target": {
+            "object": "ghost_pits",
+            "part": null
+          },
+          "caption": "So it is enough to exclude the right side."
+        },
+        {
+          "b": 8,
+          "verb": "TRANSFORM",
+          "s": 4.4,
+          "do": "mirror_sheet, gold_line, the tag and pit_rings fade. Camera to phi 54, theta -80, zoom 0.56, centre (0,-1.0,0.2) in 1.8 s. A sweep of light crosses prime_chain from left to right and each link opens into its stack of power_beads (colours from ap_fn). terrain_37_full dims to 35 percent and gold_needles shoot up from the five pits (1.0 s). a04_log_derivative on the card. tag: 'needles cut off at the top'.",
+          "target": {
+            "object": "a04_log_derivative",
+            "part": 0
+          },
+          "caption": "The product becomes a sum. The pits become needles."
+        },
+        {
+          "b": 9,
+          "verb": "ORBIT",
+          "s": 2.2,
+          "do": "theta drifts from -80 at 0.08 rad/s. Part 4 of a04_log_derivative brightens in coral while power_beads swell by 15 percent and settle.",
+          "target": {
+            "object": "a04_log_derivative",
+            "part": 4
+          },
+          "caption": "Each bead is one prime power and its error."
+        },
+        {
+          "b": 10,
+          "verb": "RETURN_2D",
+          "s": 2.2,
+          "do": "Terrain, gold_needles, card and tag fade. Camera to the rest pose in 1.7 s, while power_beads regroup into one horizontal row through the station centre.",
+          "target": {
+            "object": "power_beads",
+            "part": null
+          },
+          "caption": "A long row of errors, some up, some down."
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "title": "Add the errors in a sliding window",
+      "seconds": 43.0,
+      "set_piece": "A gray cliff, the window sum with Hasse's largest size in place of every error, towers over a thin coral and blue thread, the real window sum of 37a1, at one common vertical scale; both are computed from the point counts of all primes up to 49021.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.8,
+          "do": "A horizontal row of coral and blue beads (power_beads, own copy, all beads on one line) glows at the centre at 30 percent. Headline in two rows, font size 72: 'Add the errors / in a sliding window'. In 0.6 s, hold 1.6 s, out 0.6 s.",
+          "target": {
+            "object": "power_beads",
+            "part": null
+          },
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "TILT_3D",
+          "s": 3.8,
+          "do": "Camera to phi 68, theta -100, zoom 1.0, centre (0,0,0) in 2.0 s. The beads spread to their places on log_runway, and prime_power_posts grow from them, left to right (1.8 s), coral up and blue down, heights from ap_fn. star_field and haze behind.",
+          "target": {
+            "object": "prime_power_posts",
+            "part": null
+          },
+          "caption": "Every prime power stands on the axis log p."
+        },
+        {
+          "b": 3,
+          "verb": "SHOW",
+          "s": 4.0,
+          "do": "tent fades in at d = 1.0 and glides to d = 6.0 in 3.2 s, at first slowly. Posts under the tent brighten in proportion to 1-|d-j log p|/0.3; all others stand at 30 percent. The frame centre follows the tent by about 1.5 units. A short vertical bar at the left shows the running total from sum_fn.",
+          "target": {
+            "object": "tent",
+            "part": null
+          },
+          "caption": "A tent slides along and adds the errors inside it."
+        },
+        {
+          "b": 4,
+          "verb": "RETURN_2D",
+          "s": 4.4,
+          "do": "Camera to phi 0, theta -90, zoom 1 in 1.2 s. The runway dims to 15 percent at y = -2.2 and the bar leaves. a05_window_sum at y = 0.6, 12 units wide with all its parts; parts 6 and 7 stay invisible. Write in the order part 4, part 3, part 5, part 2, part 0 with part 1 (2.6 s). Small gray note: 'h = 0.3 in this film'.",
+          "target": {
+            "object": "a05_window_sum",
+            "part": 4
+          },
+          "caption": "The errors, their small weights, and the tent."
+        },
+        {
+          "b": 5,
+          "verb": "ZOOM_IN",
+          "s": 2.6,
+          "do": "zoom_to part 5 at zoom 2.4 in 1.2 s. Other parts at 20 percent. A small ivory triangle draws itself above the symbols.",
+          "target": {
+            "object": "a05_window_sum",
+            "part": 5
+          },
+          "caption": "Full weight in the middle, nothing outside."
+        },
+        {
+          "b": 6,
+          "verb": "PULL_BACK",
+          "s": 1.6,
+          "do": "pull_back in 1.0 s. Part 0 brightens. In the last 0.4 s the formula, the note and the runway fade.",
+          "target": {
+            "object": "a05_window_sum",
+            "part": 0
+          },
+          "caption": "One number for each place of the window."
+        },
+        {
+          "b": 7,
+          "verb": "TILT_3D",
+          "s": 5.2,
+          "do": "Camera to phi 66, theta -106, zoom 0.78, centre (0,0,1.5) in 2.0 s. floor_plate at z = -0.4. cliff and real_sum_thread grow together from d = 0 to d = 10.5 (3.4 s) at the same scale k = 4.6/34.39, with values from sum_fn. a05_envelope on a small card at the upper left. Checked still: the cliff is a huge swept wall at the right, the thread lies at its foot.",
+          "target": {
+            "object": "a05_envelope",
+            "part": 1
+          },
+          "caption": "If nothing cancelled, the sum would climb like this cliff."
+        },
+        {
+          "b": 8,
+          "verb": "ORBIT",
+          "s": 3.2,
+          "do": "The card leaves. theta moves from -106 at 0.08 rad/s. A thin vertical gauge at d = 10.5 shows two numbers from sum_fn, 34.39 at the top in gray and 0.255 at the foot in coral. tag: '37a1, computed for this film'.",
+          "target": {
+            "object": "cliff",
+            "part": null
+          },
+          "caption": "At 10.5 the cliff stands at 34.39. The real sum is 0.255."
+        },
+        {
+          "b": 9,
+          "verb": "ZOOM_IN",
+          "s": 4.2,
+          "do": "The gauge fades and cliff dims to 25 percent. Camera to phi 62, theta -92, zoom 2.2, centre on real_sum_thread at d = 5.5 in 1.6 s. Only after the arrival stretch the thread vertically (0.6 s) to 1.0 unit for 1.0, with the tag 'magnified' and a small axis from -0.7 to 0.4. Then slide along it to d = 8.5 (1.8 s). The curve wriggles around about -0.09 and reaches -0.613 near d = 6.38. Never write 'at most 0.4'.",
+          "target": {
+            "object": "real_sum_thread",
+            "part": null
+          },
+          "caption": "Magnified: the real sum is small, but it is not zero."
+        },
+        {
+          "b": 10,
+          "verb": "PULL_BACK",
+          "s": 3.8,
+          "do": "Undo the magnification in view (0.5 s): the thread sinks back to true scale and the tag changes to 'computed for this film'. Camera to phi 62, theta -100, zoom 0.80, centre (0,0,1.4) in 1.6 s; cliff returns to full light. Card with parts 0, 6 and 7 of a05_window_sum: S_h(d) = O_{E,h}(1). The caption is on screen before the last part arrives.",
+          "target": {
+            "object": "a05_window_sum",
+            "part": 7
+          },
+          "caption": "The paper states: this sum stays bounded, for every d."
+        },
+        {
+          "b": 11,
+          "verb": "BEAT",
+          "s": 2.4,
+          "do": "The card leaves. The frame centre moves 1.5 units to the right, past the end of the data. Both curves stop at d = 10.5 and only a thin gray axis runs on into haze and star_field.",
+          "target": {
+            "object": "real_sum_thread",
+            "part": null
+          },
+          "caption": "Our numbers stop here. A finite table proves nothing."
+        },
+        {
+          "b": 12,
+          "verb": "RETURN_2D",
+          "s": 1.8,
+          "do": "cliff, floor_plate, axis and tag fade. Camera to the rest pose in 1.5 s; real_sum_thread glides to a horizontal line through the station centre.",
+          "target": {
+            "object": "real_sum_thread",
+            "part": null
+          },
+          "caption": "Keep hold of the flat curve."
+        }
+      ]
+    },
+    {
+      "act": 6,
+      "title": "A stray pit would make the sum grow",
+      "seconds": 34.0,
+      "set_piece": "A sheet of waves that opens into a horn as a hypothetical zero moves off the line, behind the steady ribbon of the real zero at height 5.003; both are drawn from the exact term of that zero in the window sum.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.6,
+          "do": "A thin horizontal coral and blue real_sum_thread (own copy, d from 2 to 8, from ap_fn and sum_fn with primes up to e^8.3) lies at the centre at 30 percent. Headline in two rows, font size 72: 'A stray pit would / make the sum grow'. In 0.5 s, hold 1.6 s, out 0.5 s.",
+          "target": {
+            "object": "real_sum_thread",
+            "part": null
+          },
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "TILT_3D",
+          "s": 4.0,
+          "do": "The thread fades into wave_ribbon. Camera to phi 62, theta -116, zoom 0.86, centre (0,0.2,0.1) in 2.0 s. floor_plate at z = -1.9. pit_marker at the left end: the gold line and the ivory ring of the real pit at t = 5.003. A pulse of light leaves the ring and runs along the ribbon without changing height (1.6 s). tag: 'one wave of 37a1, computed for this film'.",
+          "target": {
+            "object": "wave_ribbon",
+            "part": null
+          },
+          "caption": "A pit on the line gives a wave of constant height."
+        },
+        {
+          "b": 3,
+          "verb": "TRANSFORM",
+          "s": 5.0,
+          "do": "One ValueTracker delta runs from 0 to 0.25 in 4.0 s. The dashed ring of pit_marker leaves the gold line toward the far side, and horn_sheet unrolls behind the ribbon up to the current delta. wave_ribbon stays in front for comparison. a06_growth on the card at the top. tag, permanent: 'hypothetical, not a zero of 37a1'. theta drifts slowly. Checked still: ridges rise toward the far right like a fan.",
+          "target": {
+            "object": "a06_growth",
+            "part": 0
+          },
+          "caption": "Hypothetical: move the pit to the right, and its wave grows."
+        },
+        {
+          "b": 4,
+          "verb": "ORBIT",
+          "s": 2.4,
+          "do": "Camera to zoom 0.95, centre (2.0,0.8,0.3) while theta drifts from -116 at 0.1 rad/s. The last ridge of horn_sheet brightens. Beside it stands the number round(exp(0.25*10),1) = 12.2, computed in the file.",
+          "target": {
+            "object": "a06_growth",
+            "part": 0
+          },
+          "caption": "One quarter to the right: 12.2 times higher at d = 10."
+        },
+        {
+          "b": 5,
+          "verb": "RETURN_2D",
+          "s": 4.4,
+          "do": "horn_sheet folds down, wave_ribbon, pit_marker, floor, card and tag fade. Camera to phi 0, theta -90, zoom 1 in 1.2 s. a06_bridge at y = 0.4, 12.4 units wide: parts 0 to 2 (1.0 s), part 3, then parts 4 to 6 (1.0 s). Under the left half, at y = -1.8, a short piece of real_sum_thread under a fading gray curtain. Under the right half a small slate tile with a vertical gold line. Small gray note: 's = 1 + z'.",
+          "target": {
+            "object": "a06_bridge",
+            "part": 3
+          },
+          "caption": "The bridge: the window sum on one side, zeros on the other."
+        },
+        {
+          "b": 6,
+          "verb": "TERM_TOUR",
+          "s": 2.6,
+          "do": "zoom_to part 1 at zoom 2.4 in 1.2 s. Other parts at 20 percent. The small area under the curtain fills with soft ivory light and stops.",
+          "target": {
+            "object": "a06_bridge",
+            "part": 1
+          },
+          "caption": "A bounded curve under a fading curtain has finite area."
+        },
+        {
+          "b": 7,
+          "verb": "TERM_TOUR",
+          "s": 2.8,
+          "do": "Level flight at zoom 2.4 to part 6 in 1.3 s; part 6 lights in gold and part 1 dims. On the tile, to the right of the gold line, a gold streak grows and runs out of the top of the frame. tag: 'hypothetical'.",
+          "target": {
+            "object": "a06_bridge",
+            "part": 6
+          },
+          "caption": "A pit on the right would be an infinite needle here."
+        },
+        {
+          "b": 8,
+          "verb": "PULL_BACK",
+          "s": 3.4,
+          "do": "pull_back in 1.4 s to the whole of a06_bridge. The left area glows, finite. The streak goes out (0.5 s). The gold line on the tile flashes once, and a faint ghost ring on its left goes out as well. The tag leaves.",
+          "target": {
+            "object": "a06_bridge",
+            "part": 3
+          },
+          "caption": "Finite area, so no needle. The mirror clears the left."
+        },
+        {
+          "b": 9,
+          "verb": "RETURN_2D",
+          "s": 3.6,
+          "do": "a06_bridge, note, tile and curtain fade (0.5 s). real_sum_thread stretches to the full width. Camera dips to phi 22 in 1.4 s, follows the thread 1.5 units toward the haze, and settles in the rest pose at the station centre in 1.3 s. The right end of the thread is loose and trembles.",
+          "target": {
+            "object": "real_sum_thread",
+            "part": null
+          },
+          "caption": "What could hold this ribbon down for ever?"
+        }
+      ]
+    },
+    {
+      "act": 7,
+      "title": "Counting points is counting crossings",
+      "seconds": 41.0,
+      "set_piece": "The square of the curve for p = 5 as a lit 32 by 32 floor on which the diagonal and the graph of Frobenius cross as a wide X and flare in exactly 8 places, followed by the bowl of the form n0^2 - 2 n0 n1 + 5 n1^2; points, map and surface are all computed.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.8,
+          "do": "A horizontal ivory line at the centre at 30 percent breaks into 32 small beads. Headline in two rows, font size 72: 'Counting points / is counting crossings'. In 0.6 s, hold 1.6 s, out 0.6 s.",
+          "target": {
+            "object": "bead_ring",
+            "part": null
+          },
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4.6,
+          "do": "The beads form bead_ring from points_f25 (1.0 s), camera to phi 14. Pause 0.4 s. One pulse of Frobenius: 24 beads cross the ring along olive arcs in 12 swapped pairs (1.6 s), while 8 beads do not move and turn bright ivory. The small ring around the point at infinity stays visible. tag: '37a1 over the field with 25 elements'.",
+          "target": {
+            "object": "bead_ring",
+            "part": null
+          },
+          "caption": "Our curve over a bigger field: 24 points move, 8 stay."
+        },
+        {
+          "b": 3,
+          "verb": "TILT_3D",
+          "s": 5.0,
+          "do": "bead_ring unrolls into the two front edges of square_floor (1.4 s). Camera to phi 57, theta -78, zoom 0.88, centre (0,0,0) in 2.2 s. diagonal_beads light along the diagonal (1.0 s), then frobenius_beads (1.2 s) as the other arm of a wide X. tag: 'order of the points chosen for the picture'. Checked still at theta -72.",
+          "target": {
+            "object": "frobenius_beads",
+            "part": null
+          },
+          "caption": "Ivory: each point with itself. Olive: each point with its image."
+        },
+        {
+          "b": 4,
+          "verb": "ORBIT",
+          "s": 3.6,
+          "do": "theta sweeps from -78 at 0.1 rad/s, phi 60, zoom 0.95, while the frame centre travels from (-1.5,-1.5,0) to (1,1,0). The 8 crossing_columns rise one after another from the near corner to the far one, 0.35 s apart. a07_crossing_p5 on the card; its last number counts from 1 to 8 with the columns.",
+          "target": {
+            "object": "a07_crossing_p5",
+            "part": 4
+          },
+          "caption": "The two graphs meet in exactly 8 places."
+        },
+        {
+          "b": 5,
+          "verb": "RETURN_2D",
+          "s": 3.6,
+          "do": "The card and the tag leave. Camera to phi 0, theta -90, zoom 1 in 1.4 s. square_floor and all beads dim to 20 percent; the 8 common points stay bright. a07_crossing is written at the centre on a dark plate: part 0, part 1, part 2 (1.4 s).",
+          "target": {
+            "object": "a07_crossing",
+            "part": 2
+          },
+          "caption": "Count the crossings, and you have counted the points."
+        },
+        {
+          "b": 6,
+          "verb": "ZOOM_IN",
+          "s": 2.4,
+          "do": "zoom_to part 0 at zoom 2.3 in 1.1 s. Other parts at 20 percent. The dot between the two symbols opens into a small bright cross of one ivory and one olive stroke.",
+          "target": {
+            "object": "a07_crossing",
+            "part": 0
+          },
+          "caption": "This dot is no product. It counts the crossings."
+        },
+        {
+          "b": 7,
+          "verb": "PULL_BACK",
+          "s": 1.6,
+          "do": "pull_back in 1.0 s; the formula and its plate fade in the last 0.4 s and square_floor lights up again.",
+          "target": {
+            "object": "a07_crossing",
+            "part": 2
+          },
+          "caption": "It holds for every power of the map."
+        },
+        {
+          "b": 8,
+          "verb": "TILT_3D",
+          "s": 4.8,
+          "do": "Beads and crossing_columns fade to 0. Camera to phi 62, theta -65, zoom 0.80, centre (0,0,1.5) in 2.0 s. bowl with a = -2 grows out of the floor from its lowest point (2.2 s); that point touches square_floor at the station centre. a07_positivity on the card. Checked still: a deep lit bowl with a visible inside. Keep theta moving slowly.",
+          "target": {
+            "object": "a07_positivity",
+            "part": 3
+          },
+          "caption": "A squared length is never negative: the bowl stays above the floor."
+        },
+        {
+          "b": 9,
+          "verb": "TRANSFORM",
+          "s": 4.6,
+          "do": "The card becomes a07_bowl_general. Camera to phi 70, theta -50, zoom 0.72, centre (0,0,1.7) in 1.6 s. square_floor becomes 45 percent transparent. A small slider for a_p stands at the lower left, above the caption. a goes from -2 to -2 sqrt(5) = -4.472 (1.6 s), where the bowl touches the floor along a whole line; pause 0.3 s; then on to -5.2 (0.9 s), and the parts under the floor turn blue. The footprint stays fixed. tag, permanent: 'hypothetical'.",
+          "target": {
+            "object": "a07_bowl_general",
+            "part": 2
+          },
+          "caption": "Hypothetical: a larger error would break through the floor."
+        },
+        {
+          "b": 10,
+          "verb": "BEAT",
+          "s": 2.6,
+          "do": "a returns to -2 in 1.0 s and bowl stands above the floor again. Card, slider and tag leave. theta drifts at 0.05 rad/s.",
+          "target": {
+            "object": "bowl",
+            "part": null
+          },
+          "caption": "Known mathematics: Hasse, Weil, and the Hodge index theorem."
+        },
+        {
+          "b": 11,
+          "verb": "RETURN_2D",
+          "s": 2.2,
+          "do": "bowl sinks into the floor. Camera to the rest pose in 1.7 s. Only square_floor with a glowing edge remains, scaled to 5.6 by 5.6 at the station centre.",
+          "target": {
+            "object": "square_floor",
+            "part": null
+          },
+          "caption": "Can we take this square to the rational numbers?"
+        }
+      ]
+    },
+    {
+      "act": 8,
+      "title": "Over the rationals, the square is missing",
+      "seconds": 43.0,
+      "set_piece": "Two ivory vaults, the bands I and J on an axis of log frequency drawn to scale, joined by olive arches of length exactly log 3, whose arrows arrive turned by the computed angle of the prime 3, 150 degrees.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.8,
+          "do": "A glowing slate square_floor, 5.6 by 5.6, lies at the centre at 30 percent. Headline in two rows, font size 72: 'Over the rationals, / the square is missing'. In 0.6 s, hold 1.6 s, out 0.6 s.",
+          "target": {
+            "object": "square_floor",
+            "part": null
+          },
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 3.2,
+          "do": "The light drains out of square_floor and only dashed_square remains (1.0 s). a08_missing_square is written inside it (1.0 s): part 0 bright, parts 1 and 2 gray. At the end part 0 moves to the glowing lower edge and part 2 fades.",
+          "target": {
+            "object": "a08_missing_square",
+            "part": 0
+          },
+          "caption": "Nobody has this square. The paper keeps one side."
+        },
+        {
+          "b": 3,
+          "verb": "TRANSFORM",
+          "s": 4.4,
+          "do": "a08_missing_square fades. dashed_square folds down onto its lower edge, which becomes the edge of edge_sliders (0.9 s). Camera to phi 24, theta -90, zoom 1.15. The two marks glide toward each other above the edge while their beads move up and down independently (1.6 s). When the marks meet, both beads snap to one height, a short bright ring marks the place, and they move together (0.8 s). tag: 'schematic, one side of the finite-field square'.",
+          "target": {
+            "object": "edge_sliders",
+            "part": null
+          },
+          "caption": "Where two marks collide, their values lock. That is a crossing."
+        },
+        {
+          "b": 4,
+          "verb": "TILT_3D",
+          "s": 5.0,
+          "do": "edge_sliders fade. floor_plate at z = -0.5. Camera to phi 52, theta -80, zoom 0.88, centre (0,0,0.7) in 2.0 s. bands rise: I at x = -4.0 and J beside it at d = 0.36. J glides to d = 1.2316, x = 3.8, in 2.8 s. phase_arches for p = 2 snap on while d is between 0.393 and 0.993 and go out; those for p = 3 snap on from d = 0.80 and stay. tag: 'schematic; at the end only the prime 3 is drawn'. Checked still.",
+          "target": {
+            "object": "bands",
+            "part": null
+          },
+          "caption": "In the paper, bands of log frequency replace the graphs."
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 4.6,
+          "do": "phase_arrows appear on I (0.6 s). A pulse carries each one along its arch in phase_arches (1.6 s), and it arrives on J turned by 150 degrees; a small olive arc beside one arrow shows the turn. a08_phase on the card: parts 0 to 4 first, then parts 5 to 8. theta drifts to -76. Small gray note on the card: 'here p = 3; in the paper the phase is a unit quaternion'.",
+          "target": {
+            "object": "a08_phase",
+            "part": 3
+          },
+          "caption": "The paper states: each match arrives turned by the prime's angle."
+        },
+        {
+          "b": 6,
+          "verb": "ORBIT",
+          "s": 2.6,
+          "do": "theta sweeps at 0.08 rad/s. phase_arrows and phase_arches dim. A pale copy of J slides back by 6.333*log 3 = 6.958 units over I (1.0 s), and the common part, 1.06 units wide, lights up. The number h-|d-log 3| = 0.167 is computed. For half a second a small ivory tent stands on it. a08_overlap replaces the card.",
+          "target": {
+            "object": "a08_overlap",
+            "part": 2
+          },
+          "caption": "The shared length is exactly our sliding tent."
+        },
+        {
+          "b": 7,
+          "verb": "RETURN_2D",
+          "s": 3.6,
+          "do": "bands, arches, floor, card and tag fade. Camera to the rest pose in 1.2 s. a08_energy is written at y = 0.8 (1.4 s), part 2 bright. bound_plate glows below it at y = -0.6. Small gray note: 'E is the energy here, not the curve'.",
+          "target": {
+            "object": "a08_energy",
+            "part": 5
+          },
+          "caption": "The paper states: the cost of all conditions has a floor."
+        },
+        {
+          "b": 8,
+          "verb": "TRANSFORM",
+          "s": 4.2,
+          "do": "The note leaves. a08_energy morphs into a08_saving in 1.6 s: mu and nu keep their identity, the coral R(P) arrives and pulses. bound_plate moves from below the formula to above it at y = 2.2. Small gray note: 'uses the local bound for shared conditions'. Hold 1.4 s.",
+          "target": {
+            "object": "a08_saving",
+            "part": 0
+          },
+          "caption": "So the saving from shared conditions has a ceiling, it states."
+        },
+        {
+          "b": 9,
+          "verb": "ZOOM_IN",
+          "s": 2.4,
+          "do": "zoom_to part 3 at zoom 2.6 in 1.1 s. All else at 15 percent. The sign glows ivory.",
+          "target": {
+            "object": "a08_saving",
+            "part": 3
+          },
+          "caption": "But the bound works in one direction only."
+        },
+        {
+          "b": 10,
+          "verb": "PULL_BACK",
+          "s": 2.0,
+          "do": "pull_back in 1.0 s to the whole of a08_saving. Hold still.",
+          "target": {
+            "object": "a08_saving",
+            "part": 4
+          },
+          "caption": "Most of the paper's work lies in this construction."
+        },
+        {
+          "b": 11,
+          "verb": "TILT_3D",
+          "s": 3.2,
+          "do": "The formula and its note fade and bound_plate thickens into ceiling_plate. Camera to phi 76, theta -80, zoom 0.95, centre (0,0,0.2) in 1.4 s. loose_thread rises, touches the ceiling once and is stopped, then sags to z = -1.6 with nothing below it. No floor in this shot, only star_field. tag: 'schematic'. Checked still.",
+          "target": {
+            "object": "loose_thread",
+            "part": null
+          },
+          "caption": "There is a ceiling. The sum can still fall."
+        },
+        {
+          "b": 12,
+          "verb": "RETURN_2D",
+          "s": 1.8,
+          "do": "ceiling_plate and tag fade. Camera to the rest pose in 1.5 s. loose_thread lies horizontally through the station centre and keeps trembling.",
+          "target": {
+            "object": "loose_thread",
+            "part": null
+          },
+          "caption": "What stops it from falling?"
+        }
+      ]
+    },
+    {
+      "act": 9,
+      "title": "One bound, used twice",
+      "seconds": 45.0,
+      "set_piece": "Two glowing reliefs, the plus profile hanging from above and the minus profile standing below, computed as 2 + cos and 2 - cos on the second band and identical on the first, close from both sides on one thin coral and blue thread.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.6,
+          "do": "thread_B, laid flat at the centre, trembles at 30 percent. Headline 'One bound, used twice', font size 84. In 0.6 s, hold 1.4 s, out 0.6 s. Everything is slower from here on.",
+          "target": {
+            "object": "thread_B",
+            "part": null
+          },
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4.4,
+          "do": "thread_B moves to y = -2.4 at 40 percent. a09_two_profiles is written from left to right in 3.0 s, alone on the dark floor. Part 8 is a little brighter than the rest.",
+          "target": {
+            "object": "a09_two_profiles",
+            "part": 1
+          },
+          "caption": "Two profiles that differ in one small sign."
+        },
+        {
+          "b": 3,
+          "verb": "ZOOM_IN",
+          "s": 5.6,
+          "do": "THE BIG ZOOM, the only zoom 3.0 of the film. zoom_to part 8 (NOT the sign inside part 1) at zoom 3.0 in 3.8 s with a very soft start and end, phi 0. All other parts, including part 1, and thread_B go to 8 percent. During the fall part 8 grows by a factor 2.5 with three soft glow copies, so that it fills the frame. Hold 1.8 s. Nothing else moves.",
+          "target": {
+            "object": "a09_two_profiles",
+            "part": 8
+          },
+          "caption": "One small mark: plus or minus."
+        },
+        {
+          "b": 4,
+          "verb": "PULL_BACK",
+          "s": 3.2,
+          "do": "pull_back to zoom 1 in 2.6 s. The mark splits into sign_plus, which rises to z = +2.7, and sign_minus, which sinks to z = -2.7. a09_two_profiles returns to 60 percent for one second, whole and with part 8 back at its normal size, and then fades. thread_B fades out.",
+          "target": {
+            "object": "a09_two_profiles",
+            "part": 8
+          },
+          "caption": "The sign comes apart into two cases."
+        },
+        {
+          "b": 5,
+          "verb": "TILT_3D",
+          "s": 4.6,
+          "do": "Camera to phi 70, theta -80, zoom 0.80, centre (0,0,0.25) in 2.2 s. relief_plus unfolds from above and relief_minus from below (2.0 s). relief_minus first appears with s = +1, the same shape as the plus profile, and then s runs to -1 in 1.4 s: on band J hills become valleys, band I does not move. sign_plus and sign_minus stand as labels near x = -6.0. tag: 'schematic slice, scaled height'. Checked still at zoom 0.86; 0.80 leaves room for card and caption.",
+          "target": {
+            "object": "relief_minus",
+            "part": null
+          },
+          "caption": "Only the second band changes: its hills become valleys."
+        },
+        {
+          "b": 6,
+          "verb": "ORBIT",
+          "s": 4.0,
+          "do": "theta sweeps from -80 at 0.06 rad/s. thread_B appears at z = 0 in front of the reliefs, amp 0.30, trembling, with a coral letter B at its left end. column_A rises at the right with its gray letter A and wavers by a few percent.",
+          "target": {
+            "object": "thread_B",
+            "part": null
+          },
+          "caption": "B adds the errors. The paper bounds A by a separate argument."
+        },
+        {
+          "b": 7,
+          "verb": "TRANSFORM",
+          "s": 4.0,
+          "do": "a09_plus on the card (0.8 s). relief_plus moves down by 0.55 in 2.0 s, so that its lowest hills stand at z = 0.35. thread_B rises to m = 0.2, meets the ceiling and is stopped softly. sign_plus and the plus sign on the card light up together. theta drifts at 0.04 rad/s.",
+          "target": {
+            "object": "a09_plus",
+            "part": 2
+          },
+          "caption": "The paper states: with plus, the errors meet a ceiling."
+        },
+        {
+          "b": 8,
+          "verb": "BEAT",
+          "s": 1.6,
+          "do": "thread_B sags to m = -0.8 and turns blue. Nothing else moves except the drift of theta at 0.03 rad/s. The viewer must feel that the thread can escape.",
+          "target": {
+            "object": "thread_B",
+            "part": null
+          },
+          "caption": "But they can still fall."
+        },
+        {
+          "b": 9,
+          "verb": "TRANSFORM",
+          "s": 4.0,
+          "do": "a09_minus appears directly under a09_plus on the same card, letters aligned; only the one mark differs, and it glows. relief_minus rises by 0.55 in 2.2 s, so that its highest hills stand at z = -0.35, and lifts thread_B back to m = 0. sign_minus lights up.",
+          "target": {
+            "object": "a09_minus",
+            "part": 1
+          },
+          "caption": "The paper states: with minus, they meet a floor."
+        },
+        {
+          "b": 10,
+          "verb": "BEAT",
+          "s": 2.4,
+          "do": "No new text, no new object; card and caption stay as they are. The amplitude of thread_B dies down from 0.30 to 0.16 and stays there. The thread keeps moving a little: it is held, but it is not zero. theta drifts at 0.02 rad/s. Checked still of the closed state.",
+          "target": {
+            "object": "thread_B",
+            "part": null
+          },
+          "caption": "The paper states: with minus, they meet a floor."
+        },
+        {
+          "b": 11,
+          "verb": "SHOW",
+          "s": 3.2,
+          "do": "The two lines on the card slide together and become a09_trap (1.2 s). A thin ivory bracket at x = -5.8 marks the gap above and below zero, with equal halves. theta drifts at 0.03 rad/s.",
+          "target": {
+            "object": "a09_trap",
+            "part": 0
+          },
+          "caption": "The same bound holds for both signs. The errors are trapped."
+        },
+        {
+          "b": 12,
+          "verb": "RETURN_2D",
+          "s": 2.2,
+          "do": "The card, column_A, bracket, signs and tag fade; relief_plus dissolves upward and relief_minus downward. Camera to the rest pose in 1.8 s. The quiet thread_B lies horizontally through the station centre.",
+          "target": {
+            "object": "thread_B",
+            "part": null
+          },
+          "caption": "The paper states both lines. The last step is simple logic."
+        }
+      ]
+    },
+    {
+      "act": 10,
+      "title": "The line is the cancellation",
+      "seconds": 32.0,
+      "set_piece": "Four strands twist into one cord that lies down as the gold line, and the computed landscape of 37a1 rises around it until the first view of the film returns, now with the line in it.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.6,
+          "do": "One quiet coral and blue strand of four_strands lies at the centre at 30 percent. Headline 'The line is the cancellation', font size 76. In 0.5 s, hold 1.6 s, out 0.5 s.",
+          "target": {
+            "object": "four_strands",
+            "part": null
+          },
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4.2,
+          "do": "Camera to phi 12. Three more strands arrive, and four_strands twist into one cord along x at y = -1.0 (2.0 s). a10_cord is written above it at y = 1.6 (1.6 s). The gray parts 2 and 5, one half and O(1), must be readable. Never write B = S_h(d). Small gray note: 'one strand for each coordinate of the phase'.",
+          "target": {
+            "object": "a10_cord",
+            "part": 3
+          },
+          "caption": "Four trapped sums make half the window sum, plus a bounded rest."
+        },
+        {
+          "b": 3,
+          "verb": "TILT_3D",
+          "s": 4.6,
+          "do": "a10_cord and the note fade. The cord takes the shape of real_sum_thread (d from 2 to 8, from ap_fn and sum_fn with primes up to e^8.3) and holds it for 0.8 s, so that it is recognised. Then it turns to the y axis, straightens, turns gold and becomes gold_line (1.4 s). Camera to phi 40, theta -90, zoom 0.54, centre (0,-0.8,0) in 2.4 s. terrain_37_full, from landscape_fn and knot_fn, rises on both sides out of haze, and pit_rings light. tag: 'computed for this film'. The change of the curve into the line is an image of the argument and not a formula.",
+          "target": {
+            "object": "gold_line",
+            "part": null
+          },
+          "caption": "We know this thread. It leads back to the canyon."
+        },
+        {
+          "b": 4,
+          "verb": "SHOW",
+          "s": 3.4,
+          "do": "Camera to phi 30, theta -90, zoom 0.50, centre (0,-0.2,0) in 1.2 s. The right ring of ghost_pits starts to open at x = +1.5, t = 7.4 and pulses; a small pale wave tries to spread from it. tag: 'hypothetical'. The card shows part 0 of a10_chain.",
+          "target": {
+            "object": "a10_chain",
+            "part": 0
+          },
+          "caption": "The paper states: the sum stays bounded."
+        },
+        {
+          "b": 5,
+          "verb": "TRANSFORM",
+          "s": 3.0,
+          "do": "Parts 1 and 2 of a10_chain join the card. The pale wave is pressed flat and the right ghost shrinks to nothing (1.4 s). The slope is whole again.",
+          "target": {
+            "object": "a10_chain",
+            "part": 2
+          },
+          "caption": "So there is no pit on the right."
+        },
+        {
+          "b": 6,
+          "verb": "TRANSFORM",
+          "s": 3.0,
+          "do": "The left ring of ghost_pits is still faintly there at x = -1.5. mirror_sheet flashes once and the left ghost goes out. Parts 3 and 4 join the card. gold_line brightens; only the five pit_rings remain.",
+          "target": {
+            "object": "a10_chain",
+            "part": 4
+          },
+          "caption": "By the mirror, there is none on the left."
+        },
+        {
+          "b": 7,
+          "verb": "TILT_3D",
+          "s": 4.6,
+          "do": "The card leaves. Camera in 3.8 s to exactly the side pose of the first act: phi 54, theta -8, zoom 0.92, centre (-1.2,0,0.6). On the way terrain_37_full fades into terrain_37, so that the funnels hang free. Same light and same rings as in the opening, and now gold_line is there. tag: 'computed for this film'.",
+          "target": {
+            "object": "terrain_37",
+            "part": null
+          },
+          "caption": "A pit off the line would be errors that refuse to cancel."
+        },
+        {
+          "b": 8,
+          "verb": "RETURN_2D",
+          "s": 3.4,
+          "do": "Terrain, rings, line and tag sink into haze (1.0 s). Camera to the rest pose in 2.0 s. A small olive theta_arc of 135 degrees with two short rays opens slowly at the station centre.",
+          "target": {
+            "object": "theta_arc",
+            "part": null
+          },
+          "caption": "Known before: a positive proportion on the line (Bernard; Andersen-Thorner)."
+        }
+      ]
+    },
+    {
+      "act": 11,
+      "title": "One angle opens a whole tower",
+      "seconds": 40.0,
+      "set_piece": "Three parallel canyons under three gold lines with eleven bright pits at the computed zeros of the first three symmetric powers of 11a3; the first canyon is the real surface, the walls of the other two are labelled schematic.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.6,
+          "do": "A small olive theta_arc of 135 degrees glows at the centre at 30 percent. Headline in two rows, font size 76: 'One angle opens / a whole tower'. In 0.5 s, hold 1.6 s, out 0.5 s.",
+          "target": {
+            "object": "theta_arc",
+            "part": null
+          },
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 3.4,
+          "do": "ray_circle draws itself at (-3.0,0) with two rays at 135 and 225 degrees (1.6 s). a11_fan_m1 is written at (3.4,0) (1.0 s). tag: '11a3: y^2 + y = x^3 - x^2, computed for this film'.",
+          "target": {
+            "object": "a11_fan_m1",
+            "part": 2
+          },
+          "caption": "Another curve, 11a3. At the prime two: 135 degrees."
+        },
+        {
+          "b": 3,
+          "verb": "TRANSFORM",
+          "s": 2.8,
+          "do": "The two rays of ray_circle swing to 270 and 90 degrees and a third ray opens at 0 degrees (1.4 s). a11_fan_m1 becomes a11_fan_m2; the term 0 appears at the same moment as the new ray.",
+          "target": {
+            "object": "a11_fan_m2",
+            "part": 4
+          },
+          "caption": "Take the angle twice: three rays."
+        },
+        {
+          "b": 4,
+          "verb": "TRANSFORM",
+          "s": 3.2,
+          "do": "Rays go to 45, 135, 225 and 315 degrees (1.6 s). a11_fan_m2 becomes a11_fan_m3. A thin ivory square joins the four tips for 0.8 s and fades.",
+          "target": {
+            "object": "a11_fan_m3",
+            "part": 2
+          },
+          "caption": "Three times: four rays, the corners of a square."
+        },
+        {
+          "b": 5,
+          "verb": "SHOW",
+          "s": 3.0,
+          "do": "a11_fan_m3 fades. ray_circle shrinks and becomes three small fans (m = 1, 2, 3) in a row at x = -5.2, -3.4, -1.6. a11_sym_factor is written at (3.2,0.4) (1.2 s); with part 2 the rays of the three fans light in turn. In the last 0.6 s the formula fades and the fans slide to x = -4.5, 0, 4.5 at y = -3.5 and lie flat. tag: 'good primes'.",
+          "target": {
+            "object": "a11_sym_factor",
+            "part": 2
+          },
+          "caption": "One factor for each ray, one new function for each m."
+        },
+        {
+          "b": 6,
+          "verb": "TILT_3D",
+          "s": 5.2,
+          "do": "The fans dissolve into the mouths of three_canyons (surfaces from landscape_fn and knot_fn). Camera to phi 49, theta -90, zoom 0.80, centre (0,-0.9,0) in 2.6 s. The walls rise (1.6 s), the three gold lines burn in from near to far (1.0 s), then the eleven pits light from near to far. tag: 'm = 2, 3: walls schematic, pits computed'. star_field and haze behind. Checked still.",
+          "target": {
+            "object": "three_canyons",
+            "part": null
+          },
+          "caption": "Three functions, three canyons. The pits stand at computed heights."
+        },
+        {
+          "b": 7,
+          "verb": "ORBIT",
+          "s": 3.6,
+          "do": "theta sweeps from -90 toward -78 at 0.06 rad/s. The labels a01_critical_line, a11_line_m2 and a11_line_m3 light one after another above the FAR ends of their lines, facing the camera; the near ends would collide with the caption.",
+          "target": {
+            "object": "a11_line_m2",
+            "part": 2
+          },
+          "caption": "The lines: one, three halves, two. Spacing not to scale."
+        },
+        {
+          "b": 8,
+          "verb": "BEAT",
+          "s": 2.4,
+          "do": "The labels leave. theta drifts at 0.04 rad/s and the frame centre moves 1 unit toward the far ends. haze thickens where each computed range ends, at t = 12, 8 and 5.",
+          "target": {
+            "object": "haze",
+            "part": null
+          },
+          "caption": "Each canyon ends in haze where our computation ends."
+        },
+        {
+          "b": 9,
+          "verb": "RETURN_2D",
+          "s": 5.0,
+          "do": "The new caption appears first. Camera to the rest pose in 1.4 s; the walls of three_canyons dim to 15 percent, the gold lines to 40 percent. a11_theorem_1_2 is written in two rows at the centre on a soft dark plate (2.4 s). Only part 9 is gold. The tag leaves.",
+          "target": {
+            "object": "a11_theorem_1_2",
+            "part": 5
+          },
+          "caption": "The paper states this for every curve and every step m."
+        },
+        {
+          "b": 10,
+          "verb": "ZOOM_IN",
+          "s": 2.2,
+          "do": "zoom_to part 9 at zoom 2.3 in 1.1 s. Other parts at 20 percent. The three gold lines brighten together.",
+          "target": {
+            "object": "a11_theorem_1_2",
+            "part": 9
+          },
+          "caption": "Every step of the tower has its own line."
+        },
+        {
+          "b": 11,
+          "verb": "PULL_BACK",
+          "s": 3.4,
+          "do": "pull_back in 1.2 s to the whole theorem, all parts lit. Hold 1.4 s. In the last 0.6 s the theorem and the walls fade, and three_gold_lines remain in the rest pose.",
+          "target": {
+            "object": "a11_theorem_1_2",
+            "part": 7
+          },
+          "caption": "Mirror symmetry, known before: Barnet-Lamb, Geraghty, Harris, Taylor; Newton-Thorne."
+        }
+      ]
+    },
+    {
+      "act": 12,
+      "title": "What the paper states",
+      "seconds": 42.0,
+      "set_piece": "The three canyons again, with a cool outline around the first one only and a stone slab at their mouth, and then a slow climb until only eleven points of light on three gold lines are left; surface and pits are the computed ones.",
+      "beats": [
+        {
+          "b": 1,
+          "verb": "HEADLINE",
+          "s": 2.4,
+          "do": "three_gold_lines lie at 25 percent, star_field behind. Headline 'What the paper states', font size 80. In 0.5 s, hold 1.4 s, out 0.5 s.",
+          "target": {
+            "object": "three_gold_lines",
+            "part": null
+          },
+          "caption": ""
+        },
+        {
+          "b": 2,
+          "verb": "SHOW",
+          "s": 4.8,
+          "do": "The caption is on screen first (0.5 s). a12_theorem_1_1 is written in two rows at the centre on a soft dark plate (2.6 s). Only part 7 is gold. Hold 1.6 s. No flourish.",
+          "target": {
+            "object": "a12_theorem_1_1",
+            "part": 5
+          },
+          "caption": "The paper states: every pit of every such curve is on the line."
+        },
+        {
+          "b": 3,
+          "verb": "ZOOM_IN",
+          "s": 2.2,
+          "do": "zoom_to part 7 at zoom 2.2 in 1.1 s. Other parts at 20 percent. The first of three_gold_lines brightens.",
+          "target": {
+            "object": "a12_theorem_1_1",
+            "part": 7
+          },
+          "caption": "Real part one: the gold line."
+        },
+        {
+          "b": 4,
+          "verb": "PULL_BACK",
+          "s": 2.8,
+          "do": "pull_back in 1.1 s, all parts of a12_theorem_1_1 lit. Hold. This sentence is said once in the film. Draw no zeta landscape.",
+          "target": {
+            "object": "a12_theorem_1_1",
+            "part": 4
+          },
+          "caption": "This is not the classical Riemann hypothesis for zeta(s)."
+        },
+        {
+          "b": 5,
+          "verb": "BEAT",
+          "s": 2.4,
+          "do": "Only the caption changes. In the last 0.5 s a12_theorem_1_1 and its plate fade.",
+          "target": {
+            "object": "a12_theorem_1_1",
+            "part": 4
+          },
+          "caption": "The order of a possible zero at s = 1 stays open."
+        },
+        {
+          "b": 6,
+          "verb": "TILT_3D",
+          "s": 4.0,
+          "do": "Camera to phi 49, theta -90, zoom 0.80, centre (0,-0.9,0) in 1.8 s while the walls of three_canyons (from landscape_fn and knot_fn) rise around three_gold_lines and the pits light. Small ivory labels m = 1, m = 2, m = 3 above the far ends. lean_outline draws itself around the first canyon only (1.4 s). tag: 'm = 2, 3: walls schematic, pits computed'. Checked still.",
+          "target": {
+            "object": "lean_outline",
+            "part": null
+          },
+          "caption": "The repository says: Lean, a proof checker, checks the case m = 1."
+        },
+        {
+          "b": 7,
+          "verb": "SHOW",
+          "s": 4.4,
+          "do": "The caption changes to the repository's own sentence, word for word and in quotation marks, with a small gray 'openai/math' above it. The second and third canyons dim to 60 percent; lean_outline stays, so both facts are visible together. theta drifts at 0.03 rad/s.",
+          "target": {
+            "object": "three_canyons",
+            "part": null
+          },
+          "caption": "'The third paper's extension to higher symmetric powers is not part of this formalization.'"
+        },
+        {
+          "b": 8,
+          "verb": "BEAT",
+          "s": 2.0,
+          "do": "The canyons return to equal light. theta drifts at 0.03 rad/s. The small 'openai/math' leaves.",
+          "target": {
+            "object": "three_canyons",
+            "part": null
+          },
+          "caption": "We did not run the Lean files ourselves."
+        },
+        {
+          "b": 9,
+          "verb": "SHOW",
+          "s": 4.4,
+          "do": "lean_outline, the m labels and the tag fade. Camera to phi 50, theta -90, zoom 0.78, centre (0,-1.9,0) in 0.9 s. stone_slab rises at the mouth of the canyons, and plate_one appears over it, centred at y = -1.2 in the frame, clear of the caption. The canyons stay visible above it. No stamp, no trophy.",
+          "target": {
+            "object": "plate_one",
+            "part": null
+          },
+          "caption": "Not refereed, as far as we know."
+        },
+        {
+          "b": 10,
+          "verb": "TRANSFORM",
+          "s": 3.6,
+          "do": "plate_one fades, stone_slab turns once about its long axis (0.9 s), plate_two appears. Hold 2.0 s. In the last 0.5 s plate_two fades and stone_slab sinks into haze.",
+          "target": {
+            "object": "plate_two",
+            "part": null
+          },
+          "caption": "This film proves nothing."
+        },
+        {
+          "b": 11,
+          "verb": "ORBIT",
+          "s": 4.2,
+          "do": "One slow climb of 4.2 s: phi 50 to 30, zoom 0.78 to 0.66, centre back to (0,-0.4,0), theta from -90 at 0.05 rad/s. The walls of three_canyons darken to 10 percent, until eleven points of light stand on three straight gold lines under star_field. No label, no plate, no gesture of victory.",
+          "target": {
+            "object": "three_canyons",
+            "part": null
+          },
+          "caption": "A pit off the line would be errors that refuse to cancel."
+        },
+        {
+          "b": 12,
+          "verb": "RETURN_2D",
+          "s": 1.6,
+          "do": "Camera to the rest pose in 1.0 s. The points of light go out first, then star_field, and three_gold_lines last. The caption is gone.",
+          "target": {
+            "object": "three_gold_lines",
+            "part": null
+          },
+          "caption": ""
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    "Manim CE 0.19+, class ErrorsThatCancelStory(ThreeDScene), import only from mythos_kit. No external assets, no file IO, no network.",
+    "All acts share one module: every top-level name in an act file must start with 'aNN_' (a01_, a02_, ...). The static check rejects anything else. The simplest way is to define every helper and every constant inside the act function.",
+    "Timing: the twelve acts take 472.0 s in total (limit 480). The beats of an act add up to its seconds minus 3.2. The flight to the station (2.0 s) and the clear-out (1.2 s) are automatic; do not animate them.",
+    "All positions are relative to the station centre; pass them through self.at(x, y, z). Never write station coordinates.",
+    "Camera moves only through self.cam, self.zoom_to and self.pull_back. Never call .animate on the camera. Pass a frame centre as center=self.at(...).",
+    "Every act starts and ends in the rest pose: phi 0, theta -90, zoom 1, centred on the station. During a set piece the camera is never quite still; ambient rotation is at most 0.16 rad/s.",
+    "No object persists from one act to the next. An object that is 'carried' is built again by the next act at its own station centre.",
+    "Formulas that get zoomed live in world space on the floor and are read from straight above. Captions, headlines, tags and cards are fixed in frame.",
+    "Captions: italic, font size 28 to 32, at most 14 words, lower third, replaced and never stacked. At most one headline or two text blocks at once. The tag and a small gray note on a card belong to the block next to them.",
+    "A card is one dark plate at the top of the frame, at most about 1.3 units high. The camera poses above leave room for it. If a picture still touches the card or the caption, lower the zoom by 0.04 to 0.08 and do not shrink the text.",
+    "The kit draws a thin gray deck frame around a station. It crosses the set pieces in the stills. If the kit allows it, fade that frame while phi is above 25 degrees.",
+    "Lit surfaces and glow tubes: keep the floor at least 0.35 below solids; split long thin tubes into short pieces; use halo=False for rings on the terrain and for thin threads. Otherwise surfaces tear or tubes turn dark.",
+    "Keep every visible object within 20 units of the frame centre along the view axis.",
+    "Geometry and numbers are computed in the act file from the functions given in the objects. A number on screen is formatted from the computed value. The histogram counts and the zero heights are the supplied data and may be typed as data. Fixed caption copy may repeat a computed number.",
+    "One colour for each idea: gold only for the critical line and what stands on it, coral for positive errors, blue for negative errors and values below zero, olive for the phase, ivory for the window. Terrain is slate and never blue.",
+    "Honesty: the film never says 'proved', 'solved', 'settled' or 'confirmed' in its own voice about Theorem 1.1 or Theorem 1.2. 'The paper states' introduces both theorems, the bound (1.2), the energy inequality, the saving bound and the two sign inequalities. Only the step from the two inequalities to |B| <= C - A is shown as plain logic.",
+    "Honesty: the errors cancel to a bounded sum and not to zero. The real sum is first shown at the same scale as the cliff; the close view carries the tag 'magnified'. Its true range is -0.613 to 0.319 for d up to 10.5.",
+    "Honesty: numbers and pictures of 37a1 and 11a3 carry 'computed for this film'. They illustrate and do not test the statement.",
+    "Honesty: every ghost pit, the horn and the tilted bowl carry the tag 'hypothetical'. The chain assembly, the sliders, the bands, the reliefs and the threads carry 'schematic'. For m = 2 and m = 3 the walls are schematic and the pits are computed.",
+    "Honesty: the torus is the wrapped grid and not the curve; the point at infinity never touches it. The arithmetic square is never shown as an existing object. Never write B = S_h(d).",
+    "Honesty: say exactly once that Theorem 1.1 is not the classical Riemann hypothesis for zeta(s). The rank gets no more than the one line on the order of a possible zero at s = 1.",
+    "Honesty: the two Lean facts stay together, both attributed to the repository, followed by 'We did not run the Lean files ourselves.' The repository's sentence is shown word for word."
+  ],
+  "acceptance": [
+    "The film runs 472 s (+- 3 s) in 12 acts, no act is longer than 45 s, and every act begins and ends top-down at zoom 1.",
+    "The camera reaches zoom 3.0 exactly once, on part 8 (the plus-minus mark) of a09_two_profiles, and the mark fills the frame for about 1.8 s with everything else at 8 percent.",
+    "In the side views of acts 1 and 10 five funnels hang visibly below the terrain at t = 5.003, 6.870, 8.014, 9.933 and 10.775, the two poses are the same, and the gold line is present only in act 10. In act 1 the line appears only after the pits already stand in one row.",
+    "In act 5 the cliff and the real sum share one vertical scale, the numbers 34.39 and 0.255 appear, the close view is tagged 'magnified', and the caption 'A finite table proves nothing' follows.",
+    "In act 7 exactly 8 columns rise at common points of the two graphs and 24 beads move under Frobenius. In act 2 the count goes to 7 on the grid and to 8 with the separate point at infinity.",
+    "In act 9 the upper relief closes first, the thread then falls, and only after that the lower relief closes. Band I is identical in both reliefs, and the thread is still moving when |B| <= C - A appears.",
+    "Every formula has a plain caption while it is on screen, no caption is longer than 14 words, and no text overlaps other text or the main subject. Coral, blue, olive and gold keep their meaning from the first act to the last.",
+    "The status is complete: 'the paper states' stands with both theorems, the zeta(s) sentence appears once, both Lean facts and 'We did not run the Lean files ourselves' appear, and the plates show preprint, OpenAI, December 19, 2026, openai/math, family 386, not refereed as far as we know, computed for this film, and 'This film proves nothing'."
+  ]
+}
