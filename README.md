@@ -1,5 +1,12 @@
 # Math-To-Manim
 
+> **Update, 29 December 2026, 16:08 UTC: three films about the `gln` Lean library are in production.**
+> The Mythos chain (`math-to-manim-mythos`, Claude Opus 5.6) started at **16:04:01 UTC** on 29 December 2026, run `20261229-160401`.
+>
+> - **Clone we run from:** [HarleyCoops/gln](https://github.com/HarleyCoops/gln) at commit [`9924a35`](https://github.com/HarleyCoops/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451), a copy of [constantterm/gln](https://github.com/constantterm/gln) by an anonymous author (Apache 2.0).
+> - **Films, one after another:** 1. Reciprocity · 2. The Circle and the Line · 3. Points Are Loops. Prompts: [`papers/gln`](papers/gln/README.md).
+> - **Status of the mathematics:** claims stated in Lean. On [Andrew Sutherland's check page](https://math.mit.edu/~drew/gln/) (06:34 UTC), 4 of 8 checks passed, 2 were running, 2 gave no verdict, and none rejected the proofs. We did not build the library, and we know of no completed expert review of the definitions.
+
 <a href="https://www.star-history.com/?repos=HarleyCoops%2FMath-To-Manim&type=date&legend=top-left">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=HarleyCoops/Math-To-Manim&type=date&theme=dark&legend=top-left&sealed_token=EjITEOSI8nKcGNkepdjUHZ8WTRNOw4dKGtyggkiM_yrNBnjxIr00U2Pgt5DqaUF8Qgx4-WIhM4WdOM2ipFiXTXOJxhJU87yp_iOKrGOHkaIBES1Wrpn1f7i_TMd8chdgnaa09DKge1DJ93Hwe4MmjX0YO1PpzSsDF9ebqWr0MDDTnpRzPNbPUvweMI00" />

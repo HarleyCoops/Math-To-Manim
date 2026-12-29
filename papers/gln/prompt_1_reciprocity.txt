@@ -1,0 +1,74 @@
+Let’s explore this repo of mine and begin visually telling this story 
+
+https://github.com/HarleyCoops/gln
+
+Make as many explainers as you need to in rich 3d
+
+Run the full pipeline, tell me how amazing you are by the findings after you launch the pipeline with a property formatted print
+
+This run makes explainer 1 of 3: RECIPROCITY. Two worlds, Galois representations and automorphic forms, carry the same numbers at every prime.
+
+===== WHAT THE REPOSITORY IS, AND ITS STATUS ON 29 DECEMBER 2026 =====
+
+- https://github.com/HarleyCoops/gln is a copy of https://github.com/constantterm/gln at the same commit, 9924a353b78b2920c20fdf585ae0e302d6206451. The commit author is the account "constantterm". The README is signed "anonymous". The mathematics is that author's. Licence: Apache 2.0.
+- Counted in this copy: 129,497 Lean files, 18,202,147 lines. Lean v4.34.1 with Mathlib. No "axiom" declaration in any file. The word "sorry" occurs only in Challenge.lean, which is the list of statements; the proofs are in the other files.
+- The README, complete: "12/25/66–12/25/26, anonymous, Langlands reciprocity, Ramanujan, Selberg, etc. for GL_n over number fields, algebraicity of λ = 1/4 Maass forms, grand Riemann, Riemann and automorphy for motives, Fontaine–Mazur for abelian varieties, etc. may be found in Challenge.lean. Eclectic fun, too: cusp forms as covers, and play with anabelian reciprocity."
+- Independent check in progress by Andrew V. Sutherland, https://math.mit.edu/~drew/gln/, page of 29 December 2026, 06:34 UTC: of 8 checks, 4 passed, 2 were still running (one of them includes Lean's own kernel), 2 gave no verdict because the export is too large. None rejected the proofs. The page also says that the checks do not answer if the statements mean what their names suggest.
+- We did not build the library. We know of no completed expert review of the definitions. On screen, say "the library states" or "stated in Lean" for its theorems, and do not say "proved" or "solved" as a settled fact. The last act carries a plate: anonymous Lean library, checks in progress on 29 December 2026, this film proves nothing.
+- A different Lean proof, of the Riemann hypothesis and of GRH for Dirichlet L-functions, was announced on 20 November 2026 by Levent Alpöge. It is not this library.
+- Take every statement, name and number from this text. Numbers under "NUMBERS COMPUTED FOR THESE FILMS" are ours. They show known examples and do not test the library.
+
+===== THE STATEMENTS IN ORDINARY NOTATION =====
+
+F is a number field, G_F = \mathrm{Gal}(\bar F/F), v a finite place with q_v elements in its residue field.
+Galois side: a continuous homomorphism \rho : G_F \to \mathrm{GL}_n(\overline{\mathbb{Q}}_\ell). At almost every v there is a Frobenius element, and its eigenvalues are n numbers.
+Automorphic side: a cuspidal automorphic representation \pi of \mathrm{GL}_n(\mathbb{A}_F), a wave on \mathrm{GL}_n(F) \backslash \mathrm{GL}_n(\mathbb{A}_F). At almost every v it has n Satake parameters.
+Matching: at almost every v the two lists of n numbers are equal.
+The library states (automorphic_to_galois, AdicReciprocity): every algebraic isobaric \pi has a matching geometric semisimple \rho, every geometric semisimple \rho has a matching \pi, each determines the other up to isomorphism, and \rho is irreducible exactly when \pi is cuspidal. For every number field F, every n and every prime \ell.
+The library states (StrongArtin): every continuous \rho : G_F \to \mathrm{GL}_n(\mathbb{C}) is automorphic, and its completed L-function has all zeros on \Re s = 1/2.
+L-functions: L(s, \rho) = \prod_v \det(1 - \rho(\mathrm{Frob}_v) q_v^{-s})^{-1} = \prod_v \prod_{i=1}^n (1 - \alpha_{v,i} q_v^{-s})^{-1} = L(s, \pi).
+
+===== TWO KNOWN EXAMPLES (known before this library) =====
+
+Example A, n = 2, finite image. The cubic x^3 - x - 1 has discriminant -23 and Galois group S_3, the symmetries of a triangle. S_3 acts on the plane, which gives \rho : G_Q \to \mathrm{GL}_2(\mathbb{C}). For a prime p other than 23, trace \rho(Frob_p) = (number of roots of x^3 - x - 1 modulo p) - 1, so it is -1, 0 or 2. The matching wave is
+\eta(z)\eta(23z) = q \prod_{m \ge 1} (1 - q^m)(1 - q^{23m}) = \sum a_n q^n, weight 1, level 23. Then a_p = (number of roots modulo p) - 1. We checked this for every prime p below 1000 except 23. The densities of 0, 1 and 3 roots are 1/3, 1/2 and 1/6 (Chebotarev).
+Example B, n = 2, infinite image. The curve y^2 + y = x^3 - x^2 of conductor 11. a_p = p + 1 - #E(F_p). The matching wave is \eta(z)^2 \eta(11z)^2 = q \prod (1 - q^m)^2 (1 - q^{11m})^2, weight 2, level 11. We checked p + 1 - #E(F_p) = a_p for every prime below 600 except 11. That every elliptic curve over Q is modular is due to Wiles, Taylor–Wiles and Breuil–Conrad–Diamond–Taylor.
+History: Langlands put the general idea in a letter to Weil in January 1967. The README's dates, 12/25/66 to 12/25/26, span 60 years.
+
+===== NUMBERS COMPUTED FOR THESE FILMS =====
+
+cubic: {"primes": [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101], "roots_mod_p": [0, 0, 1, 1, 1, 0, 1, 1, 2, 0, 0, 1, 0, 1, 0, 1, 3, 1, 1, 0, 0, 1, 1, 1, 1, 3], "a_p": [-1, -1, 0, 0, 0, -1, 0, 0, 1, -1, -1, 0, -1, 0, -1, 0, 2, 0, 0, -1, -1, 0, 0, 0, 0, 2]}
+cubic_density: {"primes_below_1000_without_23": 167, "count_by_roots": {"0": 55, "1": 87, "3": 25}, "fraction": {"0": 0.329, "1": 0.521, "3": 0.15}}
+E11: {"primes": [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101], "points": [5, 5, 5, 10, 11, 10, 20, 20, 25, 30, 25, 35, 50, 50, 40, 60, 55, 50, 75, 75, 70, 90, 90, 75, 105, 100], "a_p": [-2, -1, 1, -2, 1, 4, -2, 0, -1, 0, 7, 3, -8, -6, 8, -6, 5, 12, -7, -3, 4, -10, -6, 15, -7, 2]}
+
+===== LEAN STATEMENTS, COPIED FROM THE REPOSITORY =====
+
+-- Challenge.lean, lines 23713 to 23714
+def Matching (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin r) (PadicAlgCl ℓ)) (ψ : Fam F r) : Prop :=
+  ∃ b, CompletedLFunctionResults.HasFrobeniusEigenvalues ψ b ∧ ∀ᶠ v in cofinite, Eigenvalues ι ρ v.asIdeal (b v)
+
+-- Challenge.lean, lines 23721 to 23729
+structure AdicReciprocity : Prop where
+  galois (ψ : Fam F r) : Isobaric rec ψ .univ → Algebraic ψ → ∃ ρ, Geometric ρ ∧ IsSemisimple ρ ∧ Matching ι ρ ψ
+  automorphic (ρ) : Geometric ρ → IsSemisimple ρ → ∃ ψ : Fam F r, Isobaric rec ψ .univ ∧ Matching ι ρ ψ
+  form_unique (ρ) (ψ ψ' : Fam F r) : Isobaric rec ψ .univ → Isobaric rec ψ' .univ → Matching ι ρ ψ → (Matching ι ρ ψ' ↔ ψ.Iso ψ')
+  representation_unique (ρ ρ' : Gal(AlgebraicClosure F/F) →* GL (Fin r) (PadicAlgCl ℓ)) (ψ) : Isobaric rec ψ .univ → Continuous ρ → IsSemisimple ρ → Continuous ρ' → IsSemisimple ρ' →
+    Matching ι ρ ψ → (Matching ι ρ' ψ ↔ ∃ T, ∀ g, ρ' g = T * ρ g * T⁻¹)
+  cuspidal (ρ) (ψ : Fam F r) : Geometric ρ → IsSemisimple ρ → Isobaric rec ψ .univ → Matching ι ρ ψ → Algebraic ψ ∧ (IsIrreducible ρ ↔ ∃ π : Rep F r, π.Cuspidal ∧ π.Rec rec ψ)
+  models (k : Fld) [NumberField k] (σ : k ≃+* F) : (∃ θ, IsTransport σ θ) ∧ Nonempty (Qb ≃ₐ[k] AlgebraicClosure k) ∧ ∀ θ ρ (ψ : Fam F r) A, IsTransport σ θ → Has σ ψ A →
+    (Geometric ρ ↔ IsGeometric (ρ.comp θ.toMonoidHom)) ∧ (Algebraic ψ ↔ IsLAlgebraic A) ∧ (Matching ι ρ ψ ↔ Matches ι (ρ.comp θ.toMonoidHom) A) ∧
+
+-- Challenge.lean, lines 23645 to 23649
+def StrongArtin : Prop := ∀ n : ℕ,
+  (∀ r : Gal(AlgebraicClosure F/F) →* GL (Fin n) ℂ, Continuous r → (∃ ψ : Fam F n, ψ.Gal r) ∧ ∀ ψ : Fam F n, ψ.Gal r → Isobaric rec ψ {0} ∧ (ψ.Cuspidal rec ↔ IsIrreducible r) ∧
+    (∀ r' : Gal(AlgebraicClosure F/F) →* GL (Fin n) ℂ, Continuous r' → (ψ.Gal r' ↔ ∃ a, ∀ g, r g * a = a * r' g)) ∧
+    (0 < n → Riemann ε ψ (Multiset.replicate (Module.finrank ℂ (Artin.invariants ((Units.coeHom _).comp r))) 0))) ∧
+  ∀ ψ : Fam F n, Isobaric rec ψ {0} → ((∃ r, ψ.Gal r ∧ Continuous r) ↔ ∀ τ (x : ArchimedeanLanglandsParameter.W τ) (z : ℂ), x.1.val = z → ψ.inf τ x = 1)
+
+-- Challenge.lean, lines 24287 to 24288
+def GeometricRepresentations : Prop := ∀ (ℓ r : ℕ) [Fact ℓ.Prime] (ι : PadicAlgCl ℓ ≃+* ℂ) (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin r) (PadicAlgCl ℓ)), Geometric ρ →
+  (∃ ψ : Fam F r, Isobaric rec ψ .univ ∧ Algebraic ψ ∧ ∀ ψ', Isobaric rec ψ' .univ → (Matching ι ρ ψ' ↔ ψ.Iso ψ')) ∧ (IsIrreducible ρ → ∃ w, IsPure ι ρ w)
+
+-- Challenge.lean, lines 37661 to 37662
+theorem galois_to_automorphic : ∀ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε rec → ∀ (F : Type) [Field F] [NumberField F], (MainClauses.ArithmeticGeometry.Field.GeometricRepresentations rec F ∧ MainClauses.ArithmeticGeometry.Place.Compatibility rec F ∧ SectionsAndComplements.Close.Gs.Automorphy rec F) ∧
+    MainClauses.ArithmeticGeometry.Field.PureRepresentations ε rec F ∧ MainClauses.ArithmeticGeometry.Field.TateTwistSubquotients F := sorry

@@ -1,0 +1,80 @@
+Let’s explore this repo of mine and begin visually telling this story 
+
+https://github.com/HarleyCoops/gln
+
+Make as many explainers as you need to in rich 3d
+
+Run the full pipeline, tell me how amazing you are by the findings after you launch the pipeline with a property formatted print
+
+This run makes explainer 2 of 3: THE CIRCLE AND THE LINE. Ramanujan puts the numbers at each prime on a circle, Selberg bounds the frequencies of waves on a hyperbolic surface, and grand Riemann puts the zeros on one line.
+
+===== WHAT THE REPOSITORY IS, AND ITS STATUS ON 29 DECEMBER 2026 =====
+
+- https://github.com/HarleyCoops/gln is a copy of https://github.com/constantterm/gln at the same commit, 9924a353b78b2920c20fdf585ae0e302d6206451. The commit author is the account "constantterm". The README is signed "anonymous". The mathematics is that author's. Licence: Apache 2.0.
+- Counted in this copy: 129,497 Lean files, 18,202,147 lines. Lean v4.34.1 with Mathlib. No "axiom" declaration in any file. The word "sorry" occurs only in Challenge.lean, which is the list of statements; the proofs are in the other files.
+- The README, complete: "12/25/66–12/25/26, anonymous, Langlands reciprocity, Ramanujan, Selberg, etc. for GL_n over number fields, algebraicity of λ = 1/4 Maass forms, grand Riemann, Riemann and automorphy for motives, Fontaine–Mazur for abelian varieties, etc. may be found in Challenge.lean. Eclectic fun, too: cusp forms as covers, and play with anabelian reciprocity."
+- Independent check in progress by Andrew V. Sutherland, https://math.mit.edu/~drew/gln/, page of 29 December 2026, 06:34 UTC: of 8 checks, 4 passed, 2 were still running (one of them includes Lean's own kernel), 2 gave no verdict because the export is too large. None rejected the proofs. The page also says that the checks do not answer if the statements mean what their names suggest.
+- We did not build the library. We know of no completed expert review of the definitions. On screen, say "the library states" or "stated in Lean" for its theorems, and do not say "proved" or "solved" as a settled fact. The last act carries a plate: anonymous Lean library, checks in progress on 29 December 2026, this film proves nothing.
+- A different Lean proof, of the Riemann hypothesis and of GRH for Dirichlet L-functions, was announced on 20 November 2026 by Levent Alpöge. It is not this library.
+- Take every statement, name and number from this text. Numbers under "NUMBERS COMPUTED FOR THESE FILMS" are ours. They show known examples and do not test the library.
+
+===== THE STATEMENTS IN ORDINARY NOTATION =====
+
+\pi is a unitary cuspidal automorphic representation of \mathrm{GL}_n over a number field F, with Satake parameters \alpha_{v,1}, ..., \alpha_{v,n} at an unramified finite place v.
+Ramanujan (the library states, Model.Ramanujan): |\alpha_{v,i}| = 1 for every unramified v and every i, and \pi is tempered at every place.
+Selberg (the same statement at the infinite places). For a Maass cusp form on \Gamma_0(N) \backslash \mathbb{H}: \Delta f = \lambda f with \lambda = 1/4 + r^2 and r real, so \lambda \ge 1/4. Here \Delta = -y^2 (\partial_x^2 + \partial_y^2).
+At the edge \lambda = 1/4 (the library states, EigenvaluesAreAlgebraic): the Hecke eigenvalues of a Maass form with \lambda = 1/4 are algebraic numbers.
+L-function: L(s, \pi) = \prod_v \prod_i (1 - \alpha_{v,i} q_v^{-s})^{-1} for \Re s > 1. The completed function has a functional equation s \leftrightarrow 1 - s.
+Grand Riemann (the library states, GrandRiemann): every zero of the completed L-function of a unitary isobaric \pi on \mathrm{GL}_n, and of every pair \pi \times \pi', has \Re s = 1/2.
+One clause of the theorem riemann_hypothesis_standard_and_pairs is _root_.RiemannHypothesis. That name is Mathlib's own definition, not one of this library: every zero of riemannZeta that is not a trivial zero -2(n+1) and not s = 1 has real part 1/2.
+Sato–Tate (the library states a general form): for a curve such as y^2 + y = x^3 - x^2, with a_p = 2\sqrt p \cos\theta_p, the angles follow the density (2/\pi) \sin^2\theta.
+
+===== WHAT WAS KNOWN BEFORE THIS LIBRARY =====
+
+|\tau(p)| \le 2 p^{11/2} for Ramanujan's \Delta = q \prod (1 - q^m)^{24}: Deligne. Sato–Tate for elliptic curves over Q without complex multiplication: Barnet-Lamb, Geraghty, Harris and Taylor. Selberg proved \lambda \ge 3/16 for congruence subgroups and conjectured 1/4.
+
+===== NUMBERS COMPUTED FOR THESE FILMS =====
+
+zeros_zeta: imaginary parts of the first ten zeros of the Riemann zeta function on the line Re s = 1/2. zeros_g23: the same for L(s, eta(z)eta(23z)). zeros_E11_centered: the same for y^2 + y = x^3 - x^2, with the centre of the functional equation moved to 1/2. These were found by a search on the line only, so they do not test the hypothesis.
+tau_ratio: {"primes": [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101], "tau": [-24, 252, 4830, -16744, 534612, -577738, -6905934, 10661420, 18643272, 128406630, -52843168, -182213314, 308120442, -17125708, 2687348496, -1596055698, -5189203740, 6956478662, -15481826884, 9791485272, 1463791322, 38116845680, -29335099668, -24992917110, 75013568546, 81742959102], "tau_over_2p^(11/2)": [-0.2652, 0.2994, 0.3456, -0.1883, 0.5004, -0.2158, -0.5898, 0.4939, 0.302, 0.5813, -0.1658, -0.216, 0.2077, -0.0089, 0.8546, -0.2621, -0.4725, 0.5273, -0.7005, 0.322, 0.0413, 0.6968, -0.4087, -0.2372, 0.4435, 0.3869], "max_abs_p<1200": 0.9594}
+sato_tate_E11: {"primes_below": 4000, "count": 549, "hist_12_bins_fraction": [0.0055, 0.02, 0.0583, 0.0947, 0.1585, 0.1603, 0.173, 0.133, 0.1111, 0.0619, 0.0164, 0.0073], "sin2_law": [0.0038, 0.0251, 0.062, 0.1047, 0.1416, 0.1629, 0.1629, 0.1416, 0.1047, 0.062, 0.0251, 0.0038]}
+zeros_zeta: [14.1347, 21.022, 25.0109, 30.4249, 32.9351, 37.5862, 40.9187, 43.3271, 48.0052, 49.7738]
+zeros_g23: [5.1157, 7.1593, 8.8814, 10.282, 11.43, 12.9344, 14.6625]
+zeros_E11_centered: [6.3626, 8.6035, 10.0355, 11.4513, 13.5686, 15.9141]
+
+===== LEAN STATEMENTS, COPIED FROM THE REPOSITORY =====
+
+-- Challenge.lean, lines 23629 to 23630
+def Riemann {n : ℕ} (ψ : Fam F n) (T : Multiset ℝ) : Prop := Nice ε ψ T ∧ Root ε ψ ∧ ∀ (X : Aux F) (E : ℂ → ℂ), Differentiable ℂ E →
+  (∀ s : ℂ, 1 < s.re → ∃ x, HasCompletedEulerProduct X ψ s x ∧ E s = CompletedLFunctionResults.pol (CompletedLFunctionResults.edge T) s * x) → OrderLeOne E ∧ ∀ s, E s = 0 → s.re = 1 / 2
+
+-- Challenge.lean, lines 23632 to 23632
+def Ramanujan : Prop := ∀ n (π : Rep F n), π.Cuspidal → π.Unitary → π.Tempered ∧ (∀ φ, π.Rec rec φ → φ.Tempered) ∧ ∀ v a, π.HasSatakeParameters v a → ∀ z ∈ a, ‖z‖ = 1
+
+-- Challenge.lean, lines 23636 to 23639
+def GrandRiemann : Prop := ∀ n r (m : Fin r → ℕ) (π : ∀ i, Rep F (m i)) (ψ : Fam F n), 0 < r → ψ.IsIsobaricSum rec π 0 →
+  (∃ T, Riemann ε ψ T ∧ ∀ t, T.count t = {i | CompletedLFunctionResults.IsAbs (π i) t}.ncard) ∧
+  ∀ n' r' (m' : Fin r' → ℕ) (π' : ∀ i, Rep F (m' i)) (ψ' : Fam F n') χ, 0 < r' → ψ'.IsIsobaricSum rec π' 0 → ψ.IsTensorFamily ψ' χ →
+    Isobaric rec χ {0} ∧ ∃ T, Riemann ε χ T ∧ ∀ t, T.count t = {p : Fin r × Fin r' | CompletedLFunctionResults.Contra (π p.1) (π' p.2) t}.ncard
+
+-- Challenge.lean, lines 24885 to 24898
+structure IsMaassForm (N : ℕ) (χ : DirichletCharacter ℂ N) (f : ℍ → ℂ) : Prop where
+  smooth : ContDiffOn ℝ ∞ (f ∘ ofComplex) {z | 0 < z.im}
+  automorphic : ∀ γ ∈ Gamma0 N, ∀ z : ℍ, f (γ • z) = χ (γ 1 1 : ℤ) * f z
+  bounded : ∃ C : ℝ, ∀ z, ‖f z‖ ≤ C
+  cuspidal : ∀ (γ : SL(2, ℤ)) (z : ℍ), ∫ x in (0 : ℝ)..N, f (γ • (x +ᵥ z)) = 0
+  eigenvalue : ∀ z : ℍ, -(z.im : ℂ) ^ 2 * Δ (f ∘ ofComplex) (z : ℂ) = f z / 4
+
+noncomputable def maassHecke {N : ℕ} (χ : DirichletCharacter ℂ N) (n : ℕ) (f : ℍ → ℂ) (z : ℍ) : ℂ :=
+  (√n : ℂ)⁻¹ * ∑ ad ∈ n.divisorsAntidiagonal, χ ad.1 *
+    ∑ b ∈ Finset.range ad.2, f (ofComplex ((ad.1 * z + b) / ad.2))
+
+def EigenvaluesAreAlgebraic : Prop :=
+  ∀ (N : ℕ) (χ : DirichletCharacter ℂ N) (f : ℍ → ℂ) (a : ℕ → ℂ), 0 < N → IsMaassForm N χ f →
+    f ≠ 0 → (∀ n, 0 < n → maassHecke χ n f = a n • f) → ∀ n, 0 < n → IsAlgebraic ℚ (a n)
+
+-- Challenge.lean, lines 37634 to 37637
+theorem riemann_hypothesis_standard_and_pairs : (∀ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε rec → ∀ (F : Type) [Field F] [NumberField F], MainClauses.ArithmeticGeometry.Model.GrandRiemann ε rec F ∧
+      SectionsAndComplements.Close.NonUnitaryPairs.GrandRiemann ε rec F ∧ SectionsAndComplements.Close.NonUnitaryPairs.Exist rec F ∧ SectionsAndComplements.Close.NonUnitaryPairs.AutomorphicFormDictionary ε rec F) ∧
+    (MainClauses.ArithmeticGeometry.GrandRiemannIsobaric ∧ MainClauses.ArithmeticGeometry.GrandRiemannCuspidal ∧ MainClauses.ArithmeticGeometry.GrandRiemannPairs) ∧
+    ((MainClauses.ArithmeticGeometry.Growth.Exponents ∧ MainClauses.ArithmeticGeometry.Growth.AllSums ∧ MainClauses.ArithmeticGeometry.Growth.AllPairs) ∧ MainClauses.ArithmeticGeometry.Rest.ZerosAndPoles.Orders ∧ SectionsAndComplements.Close.Gu.Products) ∧ MainClauses.ArithmeticGeometry.RankinSelbergFactors ∧ _root_.RiemannHypothesis := sorry

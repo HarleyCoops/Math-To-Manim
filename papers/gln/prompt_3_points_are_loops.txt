@@ -1,0 +1,80 @@
+Let’s explore this repo of mine and begin visually telling this story 
+
+https://github.com/HarleyCoops/gln
+
+Make as many explainers as you need to in rich 3d
+
+Run the full pipeline, tell me how amazing you are by the findings after you launch the pipeline with a property formatted print
+
+This run makes explainer 3 of 3: POINTS ARE LOOPS. The section conjecture: on a curve of genus at least 2, rational points are the same thing as sections of a map of fundamental groups.
+
+===== WHAT THE REPOSITORY IS, AND ITS STATUS ON 29 DECEMBER 2026 =====
+
+- https://github.com/HarleyCoops/gln is a copy of https://github.com/constantterm/gln at the same commit, 9924a353b78b2920c20fdf585ae0e302d6206451. The commit author is the account "constantterm". The README is signed "anonymous". The mathematics is that author's. Licence: Apache 2.0.
+- Counted in this copy: 129,497 Lean files, 18,202,147 lines. Lean v4.34.1 with Mathlib. No "axiom" declaration in any file. The word "sorry" occurs only in Challenge.lean, which is the list of statements; the proofs are in the other files.
+- The README, complete: "12/25/66–12/25/26, anonymous, Langlands reciprocity, Ramanujan, Selberg, etc. for GL_n over number fields, algebraicity of λ = 1/4 Maass forms, grand Riemann, Riemann and automorphy for motives, Fontaine–Mazur for abelian varieties, etc. may be found in Challenge.lean. Eclectic fun, too: cusp forms as covers, and play with anabelian reciprocity."
+- Independent check in progress by Andrew V. Sutherland, https://math.mit.edu/~drew/gln/, page of 29 December 2026, 06:34 UTC: of 8 checks, 4 passed, 2 were still running (one of them includes Lean's own kernel), 2 gave no verdict because the export is too large. None rejected the proofs. The page also says that the checks do not answer if the statements mean what their names suggest.
+- We did not build the library. We know of no completed expert review of the definitions. On screen, say "the library states" or "stated in Lean" for its theorems, and do not say "proved" or "solved" as a settled fact. The last act carries a plate: anonymous Lean library, checks in progress on 29 December 2026, this film proves nothing.
+- A different Lean proof, of the Riemann hypothesis and of GRH for Dirichlet L-functions, was announced on 20 November 2026 by Levent Alpöge. It is not this library.
+- Take every statement, name and number from this text. Numbers under "NUMBERS COMPUTED FOR THESE FILMS" are ours. They show known examples and do not test the library.
+
+===== THE STATEMENT IN ORDINARY NOTATION =====
+
+K is a number field with absolute Galois group G_K. X is a smooth proper geometrically connected curve over K of genus g \ge 2. The étale fundamental group \pi_1(X) is the symmetry group of all finite covers of X. It sits in an exact sequence
+1 \to \pi_1(X_{\bar K}) \to \pi_1(X) \to G_K \to 1.
+A rational point x \in X(K) gives a section s_x : G_K \to \pi_1(X), a homomorphism that goes back up the last arrow, well defined up to conjugation by \pi_1(X_{\bar K}): the Galois group permutes the sheets of every cover above x.
+Section conjecture (Grothendieck, in his letter to Faltings, 1983): X(K) \to \{\text{sections}\} / \text{conjugation} is a bijection.
+The library states it (SectionConjecture) for every number field K and every such X, and it states a version for open curves and a birational version.
+Injectivity was known before (it follows from the Mordell–Weil theorem). Faltings proved in 1983 that X(K) is finite when g \ge 2.
+The geometric group for genus g: \pi_1 of the surface is \langle a_1, b_1, ..., a_g, b_g \mid [a_1, b_1] \cdots [a_g, b_g] = 1 \rangle, and \pi_1(X_{\bar K}) is its profinite completion.
+
+===== A KNOWN EXAMPLE (known before this library) =====
+
+The genus 2 curve y^2 = x^6 + 4x^5 + 6x^4 + 2x^3 + x^2 + 2x + 1, a model of the modular curve X_1(13). It has exactly six rational points over Q: (0, 1), (0, -1), (-1, 1), (-1, -1) and two points at infinity. That the list is complete is a known theorem. A search by us over all x = a/b with |a|, b \le 1000 found no others. On this curve the statement reads: six points, six classes of sections.
+
+===== THE SAME IDEA IN THE REST OF THE LIBRARY =====
+
+"Cusp forms as covers" in the README (theorem cusp_forms_are_covers, definition IsCover): each cuspidal eigenform on GL_n over a number field gives an irreducible unitary representation of dimension n of a group built from covers, and at almost every place the eigenvalues of Frobenius there are the Satake parameters of the form. The library builds that group from its own objects ("Lin", "World", "Cover"); treat them as a black box and do not invent a picture of their inside.
+
+===== LEAN STATEMENTS, COPIED FROM THE REPOSITORY =====
+
+-- Challenge.lean, lines 29470 to 29501
+structure Section (ξ : GeomPoint X) where
+  toHom : Gal K →ₜ* EtaleFundamentalGroup ξ
+  above (σ : Gal K) : Above (toHom σ) σ
+
+def Section.IsGeometricallyConjugate {ξ : GeomPoint X} (s t : Section ξ) : Prop :=
+  ∃ δ : EtaleFundamentalGroup ξ, Above δ 1 ∧ ∀ σ, t.toHom σ = δ * s.toHom σ * δ⁻¹
+
+def RatPoint.geometricPoint₂ (x : RatPoint X) : GeomPoint X :=
+  Over.homMk (V := Over.mk (𝟙 _)) (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K)))) (Category.comp_id _) ≫ x
+
+def RatPoint.act (x : RatPoint X) (σ : Gal K) {Y : Cover X} (y : (fibre x.geometricPoint₂).obj Y) : (fibre x.geometricPoint₂).obj Y :=
+  Over.homMk (U := Over.mk x.geometricPoint₂.left) (V := Over.mk x.geometricPoint₂.left) (spec σ) (by
+    change spec σ ≫ Spec.map _ ≫ x.left = Spec.map _ ≫ x.left
+    rw [← Category.assoc, spec, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    congr 3
+    exact RingHom.ext σ.commutes) ≫ y
+
+def Section.IsSectionOfPoint {ξ : GeomPoint X} (s : Section ξ) (x : RatPoint X) : Prop :=
+  ∃ p : fibre x.geometricPoint₂ ≅ fibre ξ, Above p 1 ∧
+    ∀ (σ : Gal K) (Y : Cover X) (y : (fibre x.geometricPoint₂).obj Y), (s.toHom σ).hom.app Y (p.hom.app Y y) = p.hom.app Y (x.act σ y)
+
+end fundamentalGroup
+
+structure Conclusion (X : Over (Spec (.of K))) : Prop where
+  basePoint : Nonempty (GeomPoint X)
+  projection (ξ : GeomPoint X) : ∃ pr : EtaleFundamentalGroup ξ →ₜ* Gal K, Function.Surjective pr ∧ ∀ γ σ, pr γ = σ ↔ Above γ σ
+  equivalence (ξ : GeomPoint X) : Equivalence (Section.IsGeometricallyConjugate (ξ := ξ))
+  bijection (ξ : GeomPoint X) : ∃ e : RatPoint X ≃ Quot (Section.IsGeometricallyConjugate (ξ := ξ)), ∀ x s, e x = Quot.mk _ s ↔ s.IsSectionOfPoint x
+
+def SectionConjecture : Prop :=
+  ∀ (K : Type) [Field K] [NumberField K] (X : Over (Spec (.of K))) [SmoothOfRelativeDimension 1 X.hom] [IsProper X.hom]
+    [GeometricallyConnected X.hom], 2 ≤ genus X → Conclusion X
+
+-- Challenge.lean, lines 15347 to 15351
+def IsCover (f : Eigenform n E) : Prop :=
+  ∀ (L : Lin) [World L] [Integers.Large L] (Θ : Integers.Theta L) (Z : Flow) (N : Integers.Cover Θ Z), Equipped L → IsAbsolute N →
+    Nonempty (Labels N E) ∧ ∀ Λ : Labels N E, ∃ ρ : Λ.group →ₜ* Matrix.unitaryGroup (Fin n) ℂ,
+      (∀ᶠ v in cofinite, (∃ u, Λ.IsFrob v u) ∧ ∀ u, Λ.IsFrob v u → (ρ u).1.charpoly.roots = params f v) ∧
+      ∀ V : Submodule ℂ (Fin n → ℂ), (∀ g, ∀ x ∈ V, (ρ g).1.mulVec x ∈ V) → V = ⊥ ∨ V = ⊤
